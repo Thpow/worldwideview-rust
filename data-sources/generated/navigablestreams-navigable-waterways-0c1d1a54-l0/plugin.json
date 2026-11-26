@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gisdata.in.gov/server/rest/services/Hosted/Navigable_Waterways_RO/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Navigable Waterways' from 'NavigableStreams'. Indiana's navigable streams",
+  "format": "declarative",
+  "id": "arcgis.0c1d1a54bb97.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Navigable Streams \u2014 Navigable Waterways",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0c1d1a54bb97415f80f5601d180f3b0f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0c1d1a54bb97415f80f5601d180f3b0f",
+    "layerName": "Navigable Waterways",
+    "license": "see upstream item/service terms",
+    "modified": 1684344875000,
+    "numViews": 149650,
+    "owner": "dnrgis_indnr",
+    "packageVersion": 1,
+    "serviceUrl": "https://gisdata.in.gov/server/rest/services/Hosted/Navigable_Waterways_RO/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

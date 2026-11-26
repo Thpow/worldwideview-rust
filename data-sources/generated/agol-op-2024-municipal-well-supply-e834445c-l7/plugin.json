@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/FkQ7EeWcZFoXIXH7/arcgis/rest/services/AGOL_OP_2024/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Municipal Well Supply' from 'AGOL_OP_2024'. Official Plan 2024 - Data Layers. Last published: 2025-08-20.",
+  "format": "declarative",
+  "id": "arcgis.e834445c9943.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "AGOL OP 2024 \u2014 Municipal Well Supply",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e834445c99434c68a849358c41062a21",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e834445c99434c68a849358c41062a21",
+    "layerName": "Municipal Well Supply",
+    "license": "see upstream item/service terms",
+    "modified": 1755700611000,
+    "numViews": 67285,
+    "owner": "cop.blee",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/FkQ7EeWcZFoXIXH7/arcgis/rest/services/AGOL_OP_2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/sdPY5hi6k7a8Q48c/arcgis/rest/services/FY23_SMOKE_TESTING_MANHOLES/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FY23_SMOKE_TESTING_MANHOLES' from 'FY23_SMOKE_TESTING_MANHOLES'.",
+  "format": "declarative",
+  "id": "arcgis.6505cb624bc4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "FY23 SMOKE Testing Manholes",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6505cb624bc44ce68f5ed080a14532c3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6505cb624bc44ce68f5ed080a14532c3",
+    "layerName": "FY23_SMOKE_TESTING_MANHOLES",
+    "license": "see upstream item/service terms",
+    "modified": 1691702681000,
+    "numViews": 62299,
+    "owner": "cmarlowe.vis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/sdPY5hi6k7a8Q48c/arcgis/rest/services/FY23_SMOKE_TESTING_MANHOLES/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

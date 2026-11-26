@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/poQdgvLD6DHnbpsT/arcgis/rest/services/Disaster_Impact_Assessment/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Volcano' from 'Disaster Impact Assessment'. Disaster Impact Assessment",
+  "format": "declarative",
+  "id": "arcgis.7bac62a0f6ec.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Disaster Impact Assessment \u2014 Volcano",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7bac62a0f6ec4ce5b7e23795f2d7df2f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7bac62a0f6ec4ce5b7e23795f2d7df2f",
+    "layerName": "Volcano",
+    "license": "see upstream item/service terms",
+    "modified": 1606103032000,
+    "numViews": 52141,
+    "owner": "ldrapete",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/poQdgvLD6DHnbpsT/arcgis/rest/services/Disaster_Impact_Assessment/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

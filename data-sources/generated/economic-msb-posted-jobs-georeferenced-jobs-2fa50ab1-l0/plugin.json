@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/fX5IGselyy1TirdY/arcgis/rest/services/georeferenced_jobs/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'georeferenced_jobs' from 'Economic_MSB_Posted_Jobs'. This feature layer provides a dataset of government job listings from regions in Alaska, including Matanuska-Susitna Borough, Palmer, Wasilla, and the State of Alaska. It is a useful resource for analyzing job availability, trends, and for helping job seekers identify relevant positions in Alaska's public sector.",
+  "format": "declarative",
+  "id": "arcgis.2fa50ab1387b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Economic MSB Posted Jobs \u2014 georeferenced jobs",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2fa50ab1387b4316bf7fd45bb66c484d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2fa50ab1387b4316bf7fd45bb66c484d",
+    "layerName": "georeferenced_jobs",
+    "license": "see upstream item/service terms",
+    "modified": 1729730187000,
+    "numViews": 132296,
+    "owner": "Sebastian.SanchezBernal@matsu.gov_msb",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/fX5IGselyy1TirdY/arcgis/rest/services/georeferenced_jobs/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

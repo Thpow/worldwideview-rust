@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/5ZjkDcAQQjFnTEkh/arcgis/rest/services/Combined_Precipitation_Gauges_24_hr_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Precipitation Totals 24 hour' from 'Combined_Precipitation_Gauges_24_hr_view'. Combined USGS and MADIS gauge readings for the last 24 hours. Metrological Assimilations Data Ingestion System MADIS ingests data files from NOAA data sources and non-NOAA data providers, decodes the data and then encodes all of the observational data into a common format with uniform observation units and time stamps.",
+  "format": "declarative",
+  "id": "arcgis.c788846f7031.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Combined Precipitation Gauges 24 hr view \u2014 Precipitation Totals 24 hour",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c788846f70314d0f954c33372ccff0c0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c788846f70314d0f954c33372ccff0c0",
+    "layerName": "Precipitation Totals 24 hour",
+    "license": "see upstream item/service terms",
+    "modified": 1712610962000,
+    "numViews": 24823,
+    "owner": "esriadmin@wilco.org_WILCO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/5ZjkDcAQQjFnTEkh/arcgis/rest/services/Combined_Precipitation_Gauges_24_hr_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

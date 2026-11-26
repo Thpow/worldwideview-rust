@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/New_Jersey_Planning_Viewer_Basemap/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FEMA Region 2 Facilities - 2022' from 'New Jersey Planning Viewer Basemap'. New Jersey Planning Viewer Basemap",
+  "format": "declarative",
+  "id": "arcgis.d1f90dcec933.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "New Jersey Planning Viewer Basemap \u2014 FEMA Region 2 Facilities - 2022",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d1f90dcec93348d8b4bf19805749e61f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d1f90dcec93348d8b4bf19805749e61f",
+    "layerName": "FEMA Region 2 Facilities - 2022",
+    "license": "see upstream item/service terms",
+    "modified": 1747077457000,
+    "numViews": 42903,
+    "owner": "FEMA_Region2_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/New_Jersey_Planning_Viewer_Basemap/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

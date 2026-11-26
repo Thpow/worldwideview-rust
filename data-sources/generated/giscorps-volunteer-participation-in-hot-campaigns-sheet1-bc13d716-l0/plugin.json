@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/8ZpVMShClf8U8dae/arcgis/rest/services/Completed_HOT_Projects_for_AGO/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sheet1' from 'GISCorps Volunteer Participation in HOT Campaigns'. Locations of every Humanitarian OpenStreetMap Team project that GISCorps has been asked to contribute to.",
+  "format": "declarative",
+  "id": "arcgis.bc13d716595a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "GISCorps Volunteer Participation in HOT Campaigns \u2014 Sheet1",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bc13d716595a4b72a041b17c38d615ef",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bc13d716595a4b72a041b17c38d615ef",
+    "layerName": "Sheet1",
+    "license": "see upstream item/service terms",
+    "modified": 1618940772000,
+    "numViews": 35254,
+    "owner": "htorpey_GC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/8ZpVMShClf8U8dae/arcgis/rest/services/Completed_HOT_Projects_for_AGO/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/YFNj7IqppWGZsn5o/arcgis/rest/services/Protected_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Coral_Reef_Preserves' from 'Bermuda's Protected Areas'. This hosted feature layer contains data on Bermuda's protected areas. These are both marine protected areas and terrestrial conservation areas. ",
+  "format": "declarative",
+  "id": "arcgis.08cf4434252c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Bermuda's Protected Areas \u2014 Coral Reef Preserves",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "08cf4434252c431fac3ec8e888daef91",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=08cf4434252c431fac3ec8e888daef91",
+    "layerName": "Coral_Reef_Preserves",
+    "license": "see upstream item/service terms",
+    "modified": 1758291148000,
+    "numViews": 34170,
+    "owner": "dmdickinson_BDAGOV",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/YFNj7IqppWGZsn5o/arcgis/rest/services/Protected_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

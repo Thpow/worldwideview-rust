@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/SqbRuGmmUbhRpdi1/arcgis/rest/services/GIS_GISDATA_wildlife_corridors_adopted_2023_v3/FeatureServer/60/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wildlife Corridors' from 'Wildlife Corridors 2023 (Adopted)'. Wildlife corridors Byron Shire Adopted by council December 2023.",
+  "format": "declarative",
+  "id": "arcgis.bf81ff946138.l60",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Wildlife Corridors 2023 (Adopted) \u2014 Wildlife Corridors",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bf81ff946138461d833434fa30eac4a0",
+    "arcgisLayerId": 60,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bf81ff946138461d833434fa30eac4a0",
+    "layerName": "Wildlife Corridors",
+    "license": "see upstream item/service terms",
+    "modified": 1705900133000,
+    "numViews": 86312,
+    "owner": "ras_byron",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/SqbRuGmmUbhRpdi1/arcgis/rest/services/GIS_GISDATA_wildlife_corridors_adopted_2023_v3/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

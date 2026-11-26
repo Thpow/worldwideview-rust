@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/FCC_Broadband_Data_Collection_June_2022/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'States' from 'FCC Broadband Data Collection December 2022 - Tracts'. The Broadband Data Collection (BDC) shows fixed broadband availability for every Census Block and H3 Resolution-8 hexagonal area in the U.S. and outlying territories. This layer summarizes the December 2022 BDC data showing the number of served, underserved, and unserved Broadband Serviceable Locations (BSLs) by transmission technology in a given g",
+  "format": "declarative",
+  "id": "arcgis.305b9b51b27f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "FCC Broadband Data Collection December 2022 - Tracts \u2014 States",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "305b9b51b27f4c36b454daf99c513b64",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=305b9b51b27f4c36b454daf99c513b64",
+    "layerName": "States",
+    "license": "see upstream item/service terms",
+    "modified": 1693598015000,
+    "numViews": 26513,
+    "owner": "anuG_TheHenryFord",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/FCC_Broadband_Data_Collection_June_2022/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/CEFA_Hourly_Forecast_Public_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CEFA_Hourly_Forecast' from 'CEFA Hourly Observed Feature Layer'. A public view of the Climate, Environment and Fire Applications (CEFA) hourly observation index, distributed by the Desert Research Institute. This data shows the last day of observed fire danger data and is updated every 15 minutes.",
+  "format": "declarative",
+  "id": "arcgis.60598e051fa7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CEFA Hourly Observed \u2014 CEFA Hourly Forecast",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "60598e051fa7478aad72d836d854d039",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=60598e051fa7478aad72d836d854d039",
+    "layerName": "CEFA_Hourly_Forecast",
+    "license": "see upstream item/service terms",
+    "modified": 1698359725000,
+    "numViews": 166515,
+    "owner": "WFTIIC_DM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/CEFA_Hourly_Forecast_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

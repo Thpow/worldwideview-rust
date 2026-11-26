@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/5aaQCuq3e4GRvkFG/arcgis/rest/services/Significant_Lands_Water_Line/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SEV_Water_Line' from 'Significant Lands - Water Lines'. The Inventory of Unconveyed State School Lands & Tide & Submerged Lands Possessing Significant Environmental Values, colloquially referred to as the \"Significant Lands Inventory\" was a report published by State Lands Commission staff in 1975. This dataset represents a digitization of the Spatial and Tabular data from the aforementioned report. USGS",
+  "format": "declarative",
+  "id": "arcgis.9ff6a8ad6dbb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Significant Lands - Water Lines \u2014 SEV Water Line",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9ff6a8ad6dbb48c7ad554aba346b83d8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9ff6a8ad6dbb48c7ad554aba346b83d8",
+    "layerName": "SEV_Water_Line",
+    "license": "see upstream item/service terms",
+    "modified": 1749159166000,
+    "numViews": 25174,
+    "owner": "CA_State_Lands_Commission",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/5aaQCuq3e4GRvkFG/arcgis/rest/services/Significant_Lands_Water_Line/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

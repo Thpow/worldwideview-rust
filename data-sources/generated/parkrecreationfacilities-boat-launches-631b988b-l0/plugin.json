@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/RLKshC6KfXm2kCVy/arcgis/rest/services/ParkRecreationFacilities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Boat Launches' from 'ParkRecreationFacilities'. Natural spaces set aside for recreation or the protection of wildlife or natural habitats.",
+  "format": "declarative",
+  "id": "arcgis.631b988b9db0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Park Recreation Facilities \u2014 Boat Launches",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "631b988b9db0468e841efbdaad3aed8f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=631b988b9db0468e841efbdaad3aed8f",
+    "layerName": "Boat Launches",
+    "license": "see upstream item/service terms",
+    "modified": 1743625042000,
+    "numViews": 167743,
+    "owner": "gis_onslow",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/RLKshC6KfXm2kCVy/arcgis/rest/services/ParkRecreationFacilities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

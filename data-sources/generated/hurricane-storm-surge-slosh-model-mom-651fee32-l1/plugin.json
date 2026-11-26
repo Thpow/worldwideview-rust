@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/emqdvAOVfTSmahz0/arcgis/rest/services/Hurricane_Storm_Surge/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SLOSH Model MoM' from 'Hurricane Storm Surge'. SLOSH",
+  "format": "declarative",
+  "id": "arcgis.651fee322589.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Hurricane Storm Surge \u2014 SLOSH Model MoM",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "651fee3225894691ad3514311b12bc83",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=651fee3225894691ad3514311b12bc83",
+    "layerName": "SLOSH Model MoM",
+    "license": "see upstream item/service terms",
+    "modified": 1568047304000,
+    "numViews": 60399,
+    "owner": "rjcoleman",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/emqdvAOVfTSmahz0/arcgis/rest/services/Hurricane_Storm_Surge/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

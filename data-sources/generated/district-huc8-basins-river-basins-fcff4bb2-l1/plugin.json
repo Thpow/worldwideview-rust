@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/HUC8Basinscorrectclip/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'River Basins' from 'District HUC8 Basins'. These 9 River Basins are Hydrologic Unit Code 8 basins (HUC8 Basins) that overlap the Metropolitan North Georgia Water Planning District Boundary. They are the 9 River Basins of the River Basin Profiles (RBP). The river basins are clipped to the District's boundaries. The intent of defining Hydrologic Units (HU) within the Watershed Boundary Datase",
+  "format": "declarative",
+  "id": "arcgis.fcff4bb249e2.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "District HUC8 Basins \u2014 River Basins",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fcff4bb249e249c3a9162d48334e97fa",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fcff4bb249e249c3a9162d48334e97fa",
+    "layerName": "River Basins",
+    "license": "see upstream item/service terms",
+    "modified": 1698082681000,
+    "numViews": 87880,
+    "owner": "smiller_arc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/HUC8Basinscorrectclip/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

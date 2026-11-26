@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/8O9UlSTnqjKptoda/arcgis/rest/services/Snow_Response/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Operation Hub' from 'Snow Removal Reference'. Reference layers for snow-removal operations in the City of Lawrence, Kansas. ",
+  "format": "declarative",
+  "id": "arcgis.d1eb1071ecc7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Snow Removal Reference \u2014 Operation Hub",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d1eb1071ecc74421a19f2dc9d0b29c66",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d1eb1071ecc74421a19f2dc9d0b29c66",
+    "layerName": "Operation Hub",
+    "license": "see upstream item/service terms",
+    "modified": 1795538807000,
+    "numViews": 128476,
+    "owner": "cmiller_lawrenceks",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/8O9UlSTnqjKptoda/arcgis/rest/services/Snow_Response/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

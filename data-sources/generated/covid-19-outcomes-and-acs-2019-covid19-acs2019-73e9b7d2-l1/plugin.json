@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/IyvyFk20mB7Wpc95/arcgis/rest/services/COVID19_ACS2019_view/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'covid19_acs2019' from 'COVID-19 Outcomes and ACS (2019)'. This feature layer contains the COVID-19 outcomes and American Community Survey results of 2019 for each county throughout the United States.",
+  "format": "declarative",
+  "id": "arcgis.73e9b7d205cc.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "COVID-19 Outcomes and ACS (2019) \u2014 covid19 acs2019",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "73e9b7d205cc4731a350f6b939477529",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=73e9b7d205cc4731a350f6b939477529",
+    "layerName": "covid19_acs2019",
+    "license": "see upstream item/service terms",
+    "modified": 1670605406000,
+    "numViews": 97308,
+    "owner": "USA.sdsn",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/IyvyFk20mB7Wpc95/arcgis/rest/services/COVID19_ACS2019_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

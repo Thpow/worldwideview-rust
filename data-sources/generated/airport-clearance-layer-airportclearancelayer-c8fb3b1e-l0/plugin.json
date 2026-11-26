@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/QlNjtMU89yOFWrJ8/arcgis/rest/services/Airport_Clearance_Layer_Fin/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AirportClearanceLayer' from 'Airport Clearance Layer '. This layer displays the airport clearance zoning for Orange and Gordonsville airport",
+  "format": "declarative",
+  "id": "arcgis.c8fb3b1e60d4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Airport Clearance Layer",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c8fb3b1e60d44746982dfdb8ee69ef55",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c8fb3b1e60d44746982dfdb8ee69ef55",
+    "layerName": "AirportClearanceLayer",
+    "license": "see upstream item/service terms",
+    "modified": 1764695956000,
+    "numViews": 178576,
+    "owner": "support_civicvanguard",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/QlNjtMU89yOFWrJ8/arcgis/rest/services/Airport_Clearance_Layer_Fin/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

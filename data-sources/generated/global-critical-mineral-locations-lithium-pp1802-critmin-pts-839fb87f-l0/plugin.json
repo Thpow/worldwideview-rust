@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/xsh7pVZv42relbEf/arcgis/rest/services/Global_Critical_Mineral_Locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PP1802_CritMin_pts' from 'Global critical mineral locations (Lithium) '. The data represent the global distribution of selected critical mineral resources in mines, deposits, districts, and regions as of 2017. The geospatial data provide generalized information such as feature name, deposit type, and location description. The data are used in the analysis of current and future supply chains of mineral commodities import",
+  "format": "declarative",
+  "id": "arcgis.839fb87f1352.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Global critical mineral locations (Lithium) \u2014 PP1802 CritMin pts",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "839fb87f13524ea381d52e22d7217ebb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=839fb87f13524ea381d52e22d7217ebb",
+    "layerName": "PP1802_CritMin_pts",
+    "license": "see upstream item/service terms",
+    "modified": 1702049396000,
+    "numViews": 61717,
+    "owner": "BucknellGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/xsh7pVZv42relbEf/arcgis/rest/services/Global_Critical_Mineral_Locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

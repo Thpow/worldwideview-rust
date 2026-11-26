@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/Hydrogeology_of_the_Adelaida_Area_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USGS Sites' from 'Hydrogeology of the Adelaida Area'. This map explores the groundwater and surface water resources of the Adelaida area of San Luis Obispo County, CA. Data layers include USGS and California Dept of Water Resources montioring sites, land use, geology, and California Department of Conservation\u2019s Farmland Mapping and Monitoring Program (FMMP).",
+  "format": "declarative",
+  "id": "arcgis.9ea8bc66546d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Hydrogeology of the Adelaida Area \u2014 USGS Sites",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9ea8bc66546d4c51ae9930e2629a8f97",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9ea8bc66546d4c51ae9930e2629a8f97",
+    "layerName": "USGS Sites",
+    "license": "see upstream item/service terms",
+    "modified": 1774366713000,
+    "numViews": 31269,
+    "owner": "shouse@ios.doi.gov_USGS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/Hydrogeology_of_the_Adelaida_Area_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

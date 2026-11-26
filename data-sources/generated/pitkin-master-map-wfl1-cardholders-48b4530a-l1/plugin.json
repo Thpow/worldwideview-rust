@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/8SGajZCWbDd6E0O0/arcgis/rest/services/Pitkin_Master_Map_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cardholders' from 'Pitkin_Master_Map_WFL1'. Points, boundaries, transportation, and sociodemographic layer groups for the Pitkin County Library Strategic Planning StoryMap",
+  "format": "declarative",
+  "id": "arcgis.48b4530a97ec.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Pitkin Master Map \u2014 Cardholders",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "48b4530a97ec4affbdf18642cb3dd068",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=48b4530a97ec4affbdf18642cb3dd068",
+    "layerName": "Cardholders",
+    "license": "see upstream item/service terms",
+    "modified": 1774460699000,
+    "numViews": 63115,
+    "owner": "WilderResearch",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/8SGajZCWbDd6E0O0/arcgis/rest/services/Pitkin_Master_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

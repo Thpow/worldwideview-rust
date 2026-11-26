@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/mSDBiLWaIfH92NqI/arcgis/rest/services/FCC_RDOF_Auction_904_Results/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FCC RDOF Auction 904 Results' from 'FCC RDOF Auction 904 Results'. In the Rural Digital Opportunity Fund Phase I auction (Auction 904), 180 bidders won $9.2 billion over 10 years to provide broadband to 5.2M locations in 49 states and the Commonwealth of the Northern Mariana Islands. This services outlines awarded census blocks in North Carolina. Award defaults as of 12/16/21 have been removed.",
+  "format": "declarative",
+  "id": "arcgis.b11f1fa0dd6f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "FCC RDOF Auction 904 Results",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b11f1fa0dd6f411ebda0bd26e779d215",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b11f1fa0dd6f411ebda0bd26e779d215",
+    "layerName": "FCC RDOF Auction 904 Results",
+    "license": "see upstream item/service terms",
+    "modified": 1643457679000,
+    "numViews": 36128,
+    "owner": "bdshelton",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/mSDBiLWaIfH92NqI/arcgis/rest/services/FCC_RDOF_Auction_904_Results/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

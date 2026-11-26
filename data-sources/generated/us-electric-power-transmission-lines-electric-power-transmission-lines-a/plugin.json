@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/US_Electric_Power_Transmission_Lines/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Electric_Power_Transmission_Lines_A' from 'US Electric Power Transmission Lines'. Local version of US Electric power transmission lines for use case with Conserve Nashville's Highland Rim Forest. This feature layer, utilizing data from Homeland Infrastructure Foundation-Level Data, depicts electric power transmission lines in the United States.",
+  "format": "declarative",
+  "id": "arcgis.a1dd8f589ab4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "US Electric Power Transmission Lines \u2014 Electric Power Transmission Lines A (emily granstaff@fws.gov fws)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a1dd8f589ab448cd8f07d29ed219f63d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a1dd8f589ab448cd8f07d29ed219f63d",
+    "layerName": "Electric_Power_Transmission_Lines_A",
+    "license": "see upstream item/service terms",
+    "modified": 1714593692000,
+    "numViews": 75195,
+    "owner": "emily_granstaff@fws.gov_fws",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/US_Electric_Power_Transmission_Lines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

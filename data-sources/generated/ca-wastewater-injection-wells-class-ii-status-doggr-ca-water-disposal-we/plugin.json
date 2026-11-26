@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/CA_Water_Disposal_073113/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CA Water Disposal Wells' from 'CA Wastewater Injection Wells Class II Status (DOGGR)'. This data set shows the locations of water disposal wells in California. Updated 7/31/13.",
+  "format": "declarative",
+  "id": "arcgis.ad750bd2edab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "CA Wastewater Injection Wells Class II Status (DOGGR) \u2014 CA Water Disposal Wells",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ad750bd2edab4303a6c36742b2a5a68b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ad750bd2edab4303a6c36742b2a5a68b",
+    "layerName": "CA Water Disposal Wells",
+    "license": "see upstream item/service terms",
+    "modified": 1395358007000,
+    "numViews": 40607,
+    "owner": "Ferrar@FracTracker.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/CA_Water_Disposal_073113/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

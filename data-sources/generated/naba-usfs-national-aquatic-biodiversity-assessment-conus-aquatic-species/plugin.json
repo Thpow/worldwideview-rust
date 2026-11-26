@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/USFS_National_Aquatic_Biodiversity_Assessment_CONUS_aquatic_species_richness/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USFS_National_Aquatic_Biodiversity_Assessment_CONUS_aquatic_species_richness' from 'NABA - USFS National Aquatic Biodiversity Assessment CONUS aquatic species richness'. This dataset summarizes the number of aquatic species by HUC8 watershed. These are further categorized by number of fish, crayfish, and mussel species, as well as number of endemic species.",
+  "format": "declarative",
+  "id": "arcgis.b9a1ea795d4b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NABA - USFS National Aquatic Biodiversity Assessment CONUS aquatic species richness \u2014 USFS",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b9a1ea795d4b455da5a02137c6ba15f0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b9a1ea795d4b455da5a02137c6ba15f0",
+    "layerName": "USFS_National_Aquatic_Biodiversity_Assessment_CONUS_aquatic_species_richness",
+    "license": "see upstream item/service terms",
+    "modified": 1727119652000,
+    "numViews": 49711,
+    "owner": "USFSPacNWResearchStation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/USFS_National_Aquatic_Biodiversity_Assessment_CONUS_aquatic_species_richness/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

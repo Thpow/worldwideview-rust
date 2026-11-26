@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gsi.geodata.gov.ie/server/rest/services/Marine/IE_GSI_MI_Marine_Download_Seabed_Survey_Merged_Data_IE_Waters_WGS84/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IE_GSI_MI_Marine_Download_Seabed_Survey_Merged_Data_IE_Waters_WGS84' from 'Marine Download Merged INFOMAR/INSS Survey Data Irish Waters WGS84'. Download merged survey bathymetry and backscatter data. Data available as geotiffs and ESRI grids in WGS84 and UTM29N projections. Bathymetry is a measure of how deep the sea is. Backscatter shows how hard or soft the seabed is. Knowing the depth, shape and hardness of the seabed is important for a range of reasons such as: making nautical maps, pl",
+  "format": "declarative",
+  "id": "arcgis.aae4fdb16192.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Marine Download Merged Infomar/INSS Survey Data Irish Waters WGS84 \u2014 IE GSI MI Marine Download",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aae4fdb161924973870a4c1e47288831",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aae4fdb161924973870a4c1e47288831",
+    "layerName": "IE_GSI_MI_Marine_Download_Seabed_Survey_Merged_Data_IE_Waters_WGS84",
+    "license": "see upstream item/service terms",
+    "modified": 1731444869000,
+    "numViews": 29522,
+    "owner": "geodata.gov.ie",
+    "packageVersion": 1,
+    "serviceUrl": "https://gsi.geodata.gov.ie/server/rest/services/Marine/IE_GSI_MI_Marine_Download_Seabed_Survey_Merged_Data_IE_Waters_WGS84/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

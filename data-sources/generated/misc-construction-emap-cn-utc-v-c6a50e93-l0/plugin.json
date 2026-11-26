@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/AVP60cs0Q9PEA8rH/arcgis/rest/services/Misc_Construction/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EMAP_CN_UTC_V' from 'Misc Construction'. Features representing Roads Construction division projects for the current calendar year for various Contracted Services projects. These represent projects for Spray Patching, Crack Sealing, Miscellaneous Asphalt Tier 2 Reconstruction, Railway Crossing Upgrades and Road Maintenance upgrade projects. Their purpose is to allow coordination of work be",
+  "format": "declarative",
+  "id": "arcgis.c6a50e9358d8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Misc Construction \u2014 EMAP CN UTC V",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c6a50e9358d84bfb912effaf1918df68",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c6a50e9358d84bfb912effaf1918df68",
+    "layerName": "EMAP_CN_UTC_V",
+    "license": "see upstream item/service terms",
+    "modified": 1742918743000,
+    "numViews": 65345,
+    "owner": "calgary.ca",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/AVP60cs0Q9PEA8rH/arcgis/rest/services/Misc_Construction/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

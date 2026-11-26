@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/VAI453sU9tG9rSmh/arcgis/rest/services/Country_Demographics_WIL_publish/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Country_Demographics' from 'Country Demographics (1e)-Infant Mortality Rate (per 1,000), 2013'. Demographic data for 'Understanding World Regional Geography 1e' and 'Human Geography 11e' activities",
+  "format": "declarative",
+  "id": "arcgis.6220edca1317.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Country Demographics",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6220edca131748fd89a17e7056c4240d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6220edca131748fd89a17e7056c4240d",
+    "layerName": "Country_Demographics",
+    "license": "see upstream item/service terms",
+    "modified": 1523398960000,
+    "numViews": 46027,
+    "owner": "Maps.com_carto",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/VAI453sU9tG9rSmh/arcgis/rest/services/Country_Demographics_WIL_publish/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Lq3V5RFuTBC9I7kv/arcgis/rest/services/Annual_Count_of_Extreme_Summer_Days_Projections_12km_Grid_070223/FeatureServer/224/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'annual_count_of_summer_days_projections_12km' from 'Annual Count of Summer Days - Projections (12km)'. Annual Count of Summer Days (annual number of days where the maximum daily temperature is above 25\u00b0C), projections for a range of future global warming levels from the UK Climate Projections (UKCP18). Provided on a 12km British National Grid (BNG). This dataset forms part of the Met Office Climate Data Portal service where other datasets, help and ",
+  "format": "declarative",
+  "id": "arcgis.74744834e82f.l224",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Annual Count of Summer Days - Projections (12km)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "74744834e82f4b5d9cec25d7720c2a67",
+    "arcgisLayerId": 224,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=74744834e82f4b5d9cec25d7720c2a67",
+    "layerName": "annual_count_of_summer_days_projections_12km",
+    "license": "see upstream item/service terms",
+    "modified": 1789478983000,
+    "numViews": 75601,
+    "owner": "MetOffice_data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Lq3V5RFuTBC9I7kv/arcgis/rest/services/Annual_Count_of_Extreme_Summer_Days_Projections_12km_Grid_070223/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

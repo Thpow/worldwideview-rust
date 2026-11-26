@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/bqfNVPUK3HOnCFmA/arcgis/rest/services/ITS_Network/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Pull Boxes' from 'ITS Network'. This layer contains locations of the City-owned ITS system including fiber optic cable \"pull boxes,\" approximate locations of conduit, and \"Call Before you Dig\" areas in the City of Johns Creek, GA.",
+  "format": "declarative",
+  "id": "arcgis.895075b086c6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "ITS Network \u2014 Pull Boxes",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "895075b086c64ba2886027800ab719de",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=895075b086c64ba2886027800ab719de",
+    "layerName": "Pull Boxes",
+    "license": "see upstream item/service terms",
+    "modified": 1660318822000,
+    "numViews": 142675,
+    "owner": "JohnsCreekGA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/bqfNVPUK3HOnCFmA/arcgis/rest/services/ITS_Network/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

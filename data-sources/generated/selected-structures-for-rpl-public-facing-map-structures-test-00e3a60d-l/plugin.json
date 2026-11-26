@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/1ZHcUS1lwPTg4ms0/arcgis/rest/services/Selected_structures_for_RPL_public_facing_map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Structures_Test' from 'Selected structures for RPL public facing map'. Data extracted from the core Sustrans dataset showing selected structures (bridges, tunnels, viaducts) along the NCN, maintained by Sustrans and/or RPL",
+  "format": "declarative",
+  "id": "arcgis.00e3a60dbfe5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Selected structures for RPL public facing map \u2014 Structures Test",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "00e3a60dbfe54f71a3fc702f5a50ac52",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=00e3a60dbfe54f71a3fc702f5a50ac52",
+    "layerName": "Structures_Test",
+    "license": "see upstream item/service terms",
+    "modified": 1636989926000,
+    "numViews": 47780,
+    "owner": "kimberley.brathwaite_Sustrans_UK",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/1ZHcUS1lwPTg4ms0/arcgis/rest/services/Selected_structures_for_RPL_public_facing_map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

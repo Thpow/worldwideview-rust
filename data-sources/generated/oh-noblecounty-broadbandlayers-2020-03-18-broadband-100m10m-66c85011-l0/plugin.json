@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/R0IGaIgf2sox9aCY/arcgis/rest/services/OH_NobleCounty_BroadbandLayers_2020_03_18/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Broadband - 100M10M' from 'OH_NobleCounty_BroadbandLayers_2020_03_18'. Four layers by speed combination of broadband. 2020_03_18. By FCC Service Availability and Detailed Service Areas.",
+  "format": "declarative",
+  "id": "arcgis.66c850118228.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Broadband - 100M10M",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "66c8501182284811ab9a2498123959f9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=66c8501182284811ab9a2498123959f9",
+    "layerName": "Broadband - 100M10M",
+    "license": "see upstream item/service terms",
+    "modified": 1598885659000,
+    "numViews": 25186,
+    "owner": "bdudek1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/R0IGaIgf2sox9aCY/arcgis/rest/services/OH_NobleCounty_BroadbandLayers_2020_03_18/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/uhXQCh3djCD8zBfu/arcgis/rest/services/parcels/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Parcels_Min_Dissolve' from 'PECO Energy Gas Potential WebLayer'. Natural gas potential.",
+  "format": "declarative",
+  "id": "arcgis.e9db829a9314.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "PECO Energy Gas Potential WebLayer \u2014 Parcels Min Dissolve",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e9db829a931448779e2daeaa578fc23f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e9db829a931448779e2daeaa578fc23f",
+    "layerName": "Parcels_Min_Dissolve",
+    "license": "see upstream item/service terms",
+    "modified": 1549291441000,
+    "numViews": 128758,
+    "owner": "PECO_AppSupp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/uhXQCh3djCD8zBfu/arcgis/rest/services/parcels/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

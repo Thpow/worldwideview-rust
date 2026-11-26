@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/wQnFk5ouCfPzTlPw/arcgis/rest/services/Extent_of_Smoke_from_the_El_Dorado_Fire/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Polygon layer' from 'Extent of Smoke from the El Dorado Fire'.",
+  "format": "declarative",
+  "id": "arcgis.c788922850ff.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Extent of Smoke from the El Dorado Fire \u2014 Polygon layer",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c788922850ff4ff5ababfdda3dcee3af",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c788922850ff4ff5ababfdda3dcee3af",
+    "layerName": "Polygon layer",
+    "license": "see upstream item/service terms",
+    "modified": 1599346314000,
+    "numViews": 48374,
+    "owner": "tdamron@esri.com_prof_services",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/wQnFk5ouCfPzTlPw/arcgis/rest/services/Extent_of_Smoke_from_the_El_Dorado_Fire/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/F6GVRyx2cmmxgZzd/arcgis/rest/services/Breckland_launch_map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'District' from 'Breckland_launch_map'. Breckland Warding Patterns Launch",
+  "format": "declarative",
+  "id": "arcgis.7e9201650869.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "Breckland launch map \u2014 District",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7e920165086948c986289a8132585256",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7e920165086948c986289a8132585256",
+    "layerName": "District",
+    "license": "see upstream item/service terms",
+    "modified": 1714378590000,
+    "numViews": 41085,
+    "owner": "thekingsley",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/F6GVRyx2cmmxgZzd/arcgis/rest/services/Breckland_launch_map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

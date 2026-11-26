@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/IWh1Id1sBCnK9p7O/arcgis/rest/services/Southwest_Harbor_Storymap_Assets_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SWH_OtherAssets' from 'Southwest Harbor Storymap Assets_WFL1'. Layers that may be helpful for the SWH CVA storymap",
+  "format": "declarative",
+  "id": "arcgis.c73505594fe9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Southwest Harbor Storymap Assets \u2014 SWH OtherAssets",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c73505594fe94267b1bd36fbf42c70d4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c73505594fe94267b1bd36fbf42c70d4",
+    "layerName": "SWH_OtherAssets",
+    "license": "see upstream item/service terms",
+    "modified": 1751901030000,
+    "numViews": 36229,
+    "owner": "ssun_gmri",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/IWh1Id1sBCnK9p7O/arcgis/rest/services/Southwest_Harbor_Storymap_Assets_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/8re8zVMbPpUvIikO/arcgis/rest/services/COVID19_pharmacy_vaccine_locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Covid_19_vaccine_pharmacy_ON_2022_01_22' from 'COVID19 pharmacy vaccine locations'. This layer shows the pharmacy locations in Ontario where eligible residents can get COVID-19 vaccines. ",
+  "format": "declarative",
+  "id": "arcgis.453313611275.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "COVID19 pharmacy vaccine locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "453313611275420d9db68c71b86e08eb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=453313611275420d9db68c71b86e08eb",
+    "layerName": "Covid_19_vaccine_pharmacy_ON_2022_01_22",
+    "license": "see upstream item/service terms",
+    "modified": 1642955253000,
+    "numViews": 91931,
+    "owner": "LeddyADC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/8re8zVMbPpUvIikO/arcgis/rest/services/COVID19_pharmacy_vaccine_locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

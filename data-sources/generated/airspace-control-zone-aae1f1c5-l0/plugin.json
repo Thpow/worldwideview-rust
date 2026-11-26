@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/62o2qANhRqripAuB/arcgis/rest/services/Airspace/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Control Zone' from 'Airspace'. Airspace Sample Data",
+  "format": "declarative",
+  "id": "arcgis.aae1f1c5d822.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Airspace \u2014 Control Zone",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aae1f1c5d8224a29b26984385255fda9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aae1f1c5d8224a29b26984385255fda9",
+    "layerName": "Control Zone",
+    "license": "see upstream item/service terms",
+    "modified": 1473874486000,
+    "numViews": 214499,
+    "owner": "jweaver_AviationCharting",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/62o2qANhRqripAuB/arcgis/rest/services/Airspace/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

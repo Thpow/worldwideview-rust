@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/ZvidGQkLaDJxRSJ2/arcgis/rest/services/500Cities_allMeasures_2016/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cities_2016' from '500 Cities Project All Measures 2016'. 500 Cities Project: Local data for better health, 2016 --- This service provides Centers for Disease Control and Prevention 500 Cities Project 2018 release data at city and census tract level for 28 health related measures.",
+  "format": "declarative",
+  "id": "arcgis.04bd589e13c2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "500 Cities Project All Measures 2016 \u2014 Cities 2016",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "04bd589e13c242d98de43e78f90d0d3f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=04bd589e13c242d98de43e78f90d0d3f",
+    "layerName": "Cities_2016",
+    "license": "see upstream item/service terms",
+    "modified": 1561143863000,
+    "numViews": 37683,
+    "owner": "data_cdc_places",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/ZvidGQkLaDJxRSJ2/arcgis/rest/services/500Cities_allMeasures_2016/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

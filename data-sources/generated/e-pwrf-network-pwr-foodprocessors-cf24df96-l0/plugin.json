@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Mrjxd32WJFxUIHrM/arcgis/rest/services/E_PWRF_Network/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'pwr_FoodProcessors' from 'E_PWRF_Network'.",
+  "format": "declarative",
+  "id": "arcgis.cf24df960a61.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "E PWRF Network \u2014 pwr Food Processors",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cf24df960a61423e93f2eae5ba8fa544",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cf24df960a61423e93f2eae5ba8fa544",
+    "layerName": "pwr_FoodProcessors",
+    "license": "see upstream item/service terms",
+    "modified": 1792532872000,
+    "numViews": 30895,
+    "owner": "CityofPasco_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Mrjxd32WJFxUIHrM/arcgis/rest/services/E_PWRF_Network/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

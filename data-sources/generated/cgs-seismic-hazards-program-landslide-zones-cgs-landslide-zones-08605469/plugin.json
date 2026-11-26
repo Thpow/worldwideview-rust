@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/zr3KAIbsRSUyARHG/ArcGIS/rest/services/CGS_Landslide_Zones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CGS Landslide Zones' from 'CGS Seismic Hazards Program: Landslide Zones'. The map is used by cities and counties to regulate development and by property owners selling property within areas where seismic hazard zones have been identified. Local governments can withhold development permits until geologic or soils investigations are conducted for specific sites and mitigation measures are incorporated into development plan",
+  "format": "declarative",
+  "id": "arcgis.0860546963f1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CGS Seismic Hazards Program \u2014 CGS Landslide Zones",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0860546963f147c78db3da52cd7ee413",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0860546963f147c78db3da52cd7ee413",
+    "layerName": "CGS Landslide Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1740154911000,
+    "numViews": 83121,
+    "owner": "gis_cadoc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/zr3KAIbsRSUyARHG/ArcGIS/rest/services/CGS_Landslide_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

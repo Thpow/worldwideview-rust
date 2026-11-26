@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/ethan_Test1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ethan_Test1' from 'AQ_Facility_Map'. Geographic representation of all active facilities as regulated by the NC Division of Air Quality. This data set is intended for general planning and mapping purposes (rather than highly accurate analytical or public health purposes).",
+  "format": "declarative",
+  "id": "arcgis.56ed5a7f4c49.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "AQ Facility Map \u2014 ethan Test1",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "56ed5a7f4c49478b85b5505ef37a4198",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=56ed5a7f4c49478b85b5505ef37a4198",
+    "layerName": "ethan_Test1",
+    "license": "see upstream item/service terms",
+    "modified": 1790695026000,
+    "numViews": 177201,
+    "owner": "mrhoskins_ncdenr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/ethan_Test1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

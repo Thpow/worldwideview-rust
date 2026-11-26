@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Tsunami_evacuation_brochure_index_(DOGAMI_2013)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tsunami_evacuation_brochure_index_(DOGAMI_2013)' from 'Tsunami evacuation brochure index (DOGAMI 2013)'. The intent of this digital data release is to provide seamless, statewide tsunami inundation scenarios in the form of ArcGIS shapefiles for seven scenarios selected for depiction on published Oregon Department of Geology and Mineral Industries (DOGAMI) tsunami inundation maps (TIM\u2019s). These scenarios include five from local Cascadia subduction zone",
+  "format": "declarative",
+  "id": "arcgis.d964b590a3ef.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tsunami evacuation brochure index (Dogami 2013)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d964b590a3ef42f0aa52a6d6c798b2b1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d964b590a3ef42f0aa52a6d6c798b2b1",
+    "layerName": "Tsunami_evacuation_brochure_index_(DOGAMI_2013)",
+    "license": "see upstream item/service terms",
+    "modified": 1748532016000,
+    "numViews": 39817,
+    "owner": "DOGAMI-GSS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Tsunami_evacuation_brochure_index_(DOGAMI_2013)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

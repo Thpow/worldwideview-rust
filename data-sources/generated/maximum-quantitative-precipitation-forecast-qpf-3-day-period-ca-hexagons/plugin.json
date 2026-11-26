@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/NDFD_Maximum_QPF_Entire_3_Day_Period_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NDFD Max QPF 3 Day Period' from 'Maximum Quantitative Precipitation Forecast (QPF), 3-Day Period, CA Hexagons'. This layer displays the aggregated NWS National Digital Forecast Database (NDFD) Maximum Quantitative Precipitation (QPF) forecast for the entire 3-Day Period (Current Day through Day 2), summarized across California-wide hexagonal grid cells.",
+  "format": "declarative",
+  "id": "arcgis.deb61439e613.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Maximum Quantitative Precipitation Forecast (QPF), 3-Day Period, CA Hexagons \u2014 NDFD Max QPF 3",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "deb61439e61340099a52afe93cab06d8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=deb61439e61340099a52afe93cab06d8",
+    "layerName": "NDFD Max QPF 3 Day Period",
+    "license": "see upstream item/service terms",
+    "modified": 1765226340000,
+    "numViews": 24975,
+    "owner": "WFTIIC_DM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/NDFD_Maximum_QPF_Entire_3_Day_Period_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/DgjqnJA1rgO92Soi/arcgis/rest/services/Grant_Awards_and_Applications_View/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Applications_and_Awards_Points' from 'CBO Grant Awards and Applications View'. View layer of CBO Grant awards and applications with polygons and multipoints.",
+  "format": "declarative",
+  "id": "arcgis.a1aa72408219.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-multipoint"
+  ],
+  "name": "CBO Grant Awards and Applications View \u2014 Applications and Awards Points",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a1aa7240821945f5842e55e828c4eb38",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a1aa7240821945f5842e55e828c4eb38",
+    "layerName": "Applications_and_Awards_Points",
+    "license": "see upstream item/service terms",
+    "modified": 1793739798000,
+    "numViews": 54110,
+    "owner": "oit_broadband_COOIT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/DgjqnJA1rgO92Soi/arcgis/rest/services/Grant_Awards_and_Applications_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

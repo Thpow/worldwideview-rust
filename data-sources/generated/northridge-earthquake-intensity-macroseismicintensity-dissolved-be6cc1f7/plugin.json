@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/AgwDJMQH12AGieWa/arcgis/rest/services/Northridge_Earthquake_Intensity/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'macroseismicintensity_Dissolved' from 'Northridge Earthquake Intensity'. Layer of macroseismic intensity as calcuated by ATLAS and published by USGS. Original Layer: https://earthquake.usgs.gov/earthquakes/eventpage/ci3144585/shakemap/intensity",
+  "format": "declarative",
+  "id": "arcgis.be6cc1f7554a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Northridge Earthquake Intensity \u2014 macroseismicintensity Dissolved",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "be6cc1f7554a4bccaded64e41f987d41",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=be6cc1f7554a4bccaded64e41f987d41",
+    "layerName": "macroseismicintensity_Dissolved",
+    "license": "see upstream item/service terms",
+    "modified": 1546891239000,
+    "numViews": 74468,
+    "owner": "CVaillancourt_EsriMedia",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/AgwDJMQH12AGieWa/arcgis/rest/services/Northridge_Earthquake_Intensity/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/eSnyVpqwqWBADfzp/arcgis/rest/services/state_lands_closure_updated/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'state_lands_closure' from 'state_lands_closure_updated'. feature layer showing the state lands closure for the Jolly Mountain Fire",
+  "format": "declarative",
+  "id": "arcgis.6236f5fda840.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "state lands closure updated \u2014 state lands closure",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6236f5fda8404e618a71e1e4bab6436b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6236f5fda8404e618a71e1e4bab6436b",
+    "layerName": "state_lands_closure",
+    "license": "see upstream item/service terms",
+    "modified": 1659641016000,
+    "numViews": 205930,
+    "owner": "KitCoGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/eSnyVpqwqWBADfzp/arcgis/rest/services/state_lands_closure_updated/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

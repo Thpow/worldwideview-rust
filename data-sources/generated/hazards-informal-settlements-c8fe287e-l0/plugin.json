@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/35noZiiZeSuYlpr5/arcgis/rest/services/Hazards/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Informal_Settlements' from 'Hazards'. Hazards",
+  "format": "declarative",
+  "id": "arcgis.c8fe287eba82.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Hazards \u2014 Informal Settlements",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c8fe287eba824f5f88ae714d2d34e89e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c8fe287eba824f5f88ae714d2d34e89e",
+    "layerName": "Informal_Settlements",
+    "license": "see upstream item/service terms",
+    "modified": 1693225992000,
+    "numViews": 112744,
+    "owner": "SuNaR_EWS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/35noZiiZeSuYlpr5/arcgis/rest/services/Hazards/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

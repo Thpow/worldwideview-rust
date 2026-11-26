@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/8GWppU9LKGziPUdG/arcgis/rest/services/ESAs/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ESAs' from 'ESAs'. The primary intended use of the ESA report and associated mapping products is to inform land-use and watershed planning for those areas identified as having high environmental significance, based on the best information available. It should be recognized that there may be environmentally significant areas that have not been identified in this asses",
+  "format": "declarative",
+  "id": "arcgis.1c9d84d63ab7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "ESAs",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1c9d84d63ab74b77a731230ddb1d1713",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1c9d84d63ab74b77a731230ddb1d1713",
+    "layerName": "ESAs",
+    "license": "see upstream item/service terms",
+    "modified": 1679678869000,
+    "numViews": 38044,
+    "owner": "MKartusch",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/8GWppU9LKGziPUdG/arcgis/rest/services/ESAs/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

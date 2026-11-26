@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qWbGMYB49y8mLbRt/arcgis/rest/services/MnSASP_Hub_Airport_Data_(Public_View)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MN Airport Background' from 'MnSASP Hub Airport Data'. This Feature Layer represents the base airport dataset collected throughout the 2022 MnSASP to store all the airport-specific data points that have an FAA ID associated with each record to link tabular and spatial data points together. ",
+  "format": "declarative",
+  "id": "arcgis.1684d5ec3646.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "MnSASP Hub Airport Data \u2014 MN Airport Background",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1684d5ec3646405da6990389589da273",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1684d5ec3646405da6990389589da273",
+    "layerName": "MN Airport Background",
+    "license": "see upstream item/service terms",
+    "modified": 1699639441000,
+    "numViews": 136117,
+    "owner": "damir.hrnjez_mndot",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qWbGMYB49y8mLbRt/arcgis/rest/services/MnSASP_Hub_Airport_Data_(Public_View)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

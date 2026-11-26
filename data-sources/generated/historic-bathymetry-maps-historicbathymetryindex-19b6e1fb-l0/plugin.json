@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/TJH5KDher0W13Kgo/arcgis/rest/services/Historic_Bathymetry_Index/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HistoricBathymetryIndex' from 'Historic Bathymetry Maps'. To access lake maps zoom in on the map and click a lake. Map download links will appear in the pop-up box. This data should never be used for navigation.",
+  "format": "declarative",
+  "id": "arcgis.19b6e1fbfba8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Historic Bathymetry Maps \u2014 Historic Bathymetry Index",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "19b6e1fbfba846cd80a11acda6b9e1d4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=19b6e1fbfba846cd80a11acda6b9e1d4",
+    "layerName": "HistoricBathymetryIndex",
+    "license": "see upstream item/service terms",
+    "modified": 1764278983000,
+    "numViews": 99509,
+    "owner": "OntarioProvincialMapping",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/TJH5KDher0W13Kgo/arcgis/rest/services/Historic_Bathymetry_Index/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/zr3KAIbsRSUyARHG/arcgis/rest/services/Tohoku_Earthquake_Intensity/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Did You Feel It? (USGS)' from 'Tohoku_Earthquake_Intensity'. Tohoku Earthquake Intensity (Model vs. Did You Feel It Observations)",
+  "format": "declarative",
+  "id": "arcgis.02624b917d0f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Tohoku Earthquake Intensity \u2014 Did You Feel It? (USGS)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "02624b917d0f4f4196865234c4a01c4f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=02624b917d0f4f4196865234c4a01c4f",
+    "layerName": "Did You Feel It? (USGS)",
+    "license": "see upstream item/service terms",
+    "modified": 1614653697000,
+    "numViews": 119486,
+    "owner": "gis_cadoc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/zr3KAIbsRSUyARHG/arcgis/rest/services/Tohoku_Earthquake_Intensity/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

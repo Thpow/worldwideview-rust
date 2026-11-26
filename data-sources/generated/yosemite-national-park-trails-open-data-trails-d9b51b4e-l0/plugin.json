@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/YOSE_Trails/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Trails' from 'Yosemite National Park - Trails - Open Data'. These data depict Trail Segment Centerlines and attributes for trails that are managed and maintained by Yosemite National Park. These data may include Trail Bridges and Trail Tunnels.",
+  "format": "declarative",
+  "id": "arcgis.d9b51b4e011d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Yosemite National Park - Trails - Open Data \u2014 Trails",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d9b51b4e011d4ebda836ce3a356b9b8d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d9b51b4e011d4ebda836ce3a356b9b8d",
+    "layerName": "Trails",
+    "license": "see upstream item/service terms",
+    "modified": 1783563937000,
+    "numViews": 30695,
+    "owner": "YOSE_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/YOSE_Trails/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

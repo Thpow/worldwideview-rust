@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/Waterway_Networks/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Waterway_Network_Node' from 'Waterway Networks'. The National Waterway Network (NWN) is a geographic database of navigable waterways and channels in and around the United States, for analytical studies of navigation performance, for compiling commodity flow statistics, and for mapping purposes.",
+  "format": "declarative",
+  "id": "arcgis.ace7645d3056.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Waterway Networks \u2014 Waterway Network Node",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ace7645d305647448a84492a3b909d48",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ace7645d305647448a84492a3b909d48",
+    "layerName": "Waterway_Network_Node",
+    "license": "see upstream item/service terms",
+    "modified": 1760033059000,
+    "numViews": 40932,
+    "owner": "usace_iwr_cac",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/Waterway_Networks/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

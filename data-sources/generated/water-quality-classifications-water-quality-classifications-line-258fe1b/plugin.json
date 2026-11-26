@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/DZHaqZm9cxOD4CWM/arcgis/rest/services/Water_Quality_Classifications/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Quality Classifications (Line)' from 'Water Quality Classifications'. The Water Quality Classifications are used for regulatory and planning purposes in order to protect and enhance the quality of New York State's waters.",
+  "format": "declarative",
+  "id": "arcgis.258fe1be90ff.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Water Quality Classifications \u2014 Water Quality Classifications (Line)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "258fe1be90ff48f385a546cdfd998e24",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=258fe1be90ff48f385a546cdfd998e24",
+    "layerName": "Water Quality Classifications (Line)",
+    "license": "see upstream item/service terms",
+    "modified": 1790254178000,
+    "numViews": 139113,
+    "owner": "srvDECGISPub@srv_cld.ny.gov_nysdec",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/DZHaqZm9cxOD4CWM/arcgis/rest/services/Water_Quality_Classifications/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

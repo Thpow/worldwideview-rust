@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ze0XBzU1FXj94DJq/arcgis/rest/services/RU_Cnty_HurEvac_CIA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RU_UNION_HurEvac_CIA' from 'Coastal Inundation Analysis for New Jersey Hurricane Evacuation Routes 20260618'. Coastal Inundation Analysis for New Jersey hurricane evacuation routes conducted by Rutgers University using Rutgers' Mean Higher High Water (MHHW) Surface for New Jersey (2023), Rutgers' Coastal Inundation Levels and the Esri Federal User Community's Hurricane Evacuation Routes (Archive).",
+  "format": "declarative",
+  "id": "arcgis.6ecd5616338a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "RU UNION HurEvac CIA",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6ecd5616338a4a4d994ecefbfb7c1335",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6ecd5616338a4a4d994ecefbfb7c1335",
+    "layerName": "RU_UNION_HurEvac_CIA",
+    "license": "see upstream item/service terms",
+    "modified": 1781805939000,
+    "numViews": 73452,
+    "owner": "dejonra_rutgers",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ze0XBzU1FXj94DJq/arcgis/rest/services/RU_Cnty_HurEvac_CIA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/Wa5u3F8BOztWahRv/arcgis/rest/services/RunwayProtectionZones_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RunwayProtectionZones' from 'ARCHIVED TO REVIEW: Runway Protection Zones'. ARCHIVED | TO REVIEW 01/29/2024 by Palmer Rogers. DeKalb-Peachtree Airport runway protection overlay zones in Chamblee, GA.",
+  "format": "declarative",
+  "id": "arcgis.dbb6025b4b53.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Archived TO Review \u2014 Runway Protection Zones",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dbb6025b4b534296a3502808859237e0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dbb6025b4b534296a3502808859237e0",
+    "layerName": "RunwayProtectionZones",
+    "license": "see upstream item/service terms",
+    "modified": 1792072666000,
+    "numViews": 46095,
+    "owner": "mvasquez_Chamblee",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/Wa5u3F8BOztWahRv/arcgis/rest/services/RunwayProtectionZones_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Joint_VIIRS_ABI_Five_Day_Satellite_Flood_Extent/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'JointVIIRSABI_5DayCompositeFloodExtent' from 'USA Satellite 5-Day Flood Extent (VIIRS/ABI)'. Composite flood extent based on Joint VIIRS/ABI Floodwater Fraction data showing areas likely impacted by flooding.",
+  "format": "declarative",
+  "id": "arcgis.65960a09d926.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "USA Satellite 5-Day Flood Extent (VIIRS/ABI) \u2014 Joint Viirsabi 5 Day Composite Flood Extent",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "65960a09d926460aa8f827272f791aab",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=65960a09d926460aa8f827272f791aab",
+    "layerName": "JointVIIRSABI_5DayCompositeFloodExtent",
+    "license": "see upstream item/service terms",
+    "modified": 1607963929000,
+    "numViews": 44920,
+    "owner": "FEMA_MAC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Joint_VIIRS_ABI_Five_Day_Satellite_Flood_Extent/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

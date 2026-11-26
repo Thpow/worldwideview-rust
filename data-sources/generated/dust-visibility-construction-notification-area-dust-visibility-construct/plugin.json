@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/SzoH1oFM2apCSkx3/arcgis/rest/services/Dust_Visibility_Construction_Notification_Area/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Dust Visibility Construction Notification Area' from 'Dust Visibility Construction Notification Area'. DO NOT USE! The dust visibility construction notification area defines the regulatory boundary for fugitive dust control rules under the regional haze program. The rule and layer are owned by the Air Quality Improvement Planning Unit.",
+  "format": "declarative",
+  "id": "arcgis.498d260e0a57.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Dust Visibility Construction Notification Area",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "498d260e0a5740978169b5181647ada2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=498d260e0a5740978169b5181647ada2",
+    "layerName": "Dust Visibility Construction Notification Area",
+    "license": "see upstream item/service terms",
+    "modified": 1775832256000,
+    "numViews": 54575,
+    "owner": "adeq_gisnp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/SzoH1oFM2apCSkx3/arcgis/rest/services/Dust_Visibility_Construction_Notification_Area/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

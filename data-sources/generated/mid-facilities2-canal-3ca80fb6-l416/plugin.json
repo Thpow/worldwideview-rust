@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/gs12e7BchRLHYD6P/arcgis/rest/services/MID_Facilities2/FeatureServer/416/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Canal' from 'MID Facilities2'. Line and polygon data showing the location of the Minidoka Irrigation District's facilities. ",
+  "format": "declarative",
+  "id": "arcgis.3ca80fb62935.l416",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "MID Facilities2 \u2014 Canal",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3ca80fb629354b508433a6b3729a9d8f",
+    "arcgisLayerId": 416,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3ca80fb629354b508433a6b3729a9d8f",
+    "layerName": "Canal",
+    "license": "see upstream item/service terms",
+    "modified": 1790955906000,
+    "numViews": 91921,
+    "owner": "gis_minidokairr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/gs12e7BchRLHYD6P/arcgis/rest/services/MID_Facilities2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

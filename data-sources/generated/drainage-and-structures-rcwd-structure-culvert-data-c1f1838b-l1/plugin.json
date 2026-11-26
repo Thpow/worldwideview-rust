@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/m7XfTm3SBjnY2g9T/arcgis/rest/services/Drainage_and_Structures/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RCWD_Structure_Culvert_Data' from 'Drainage_and_Structures'. RCWD Drainage Layers and Structures",
+  "format": "declarative",
+  "id": "arcgis.c1f1838b8ba1.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Drainage and Structures \u2014 RCWD Structure Culvert Data",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c1f1838b8ba1426f80254db3f29d0d81",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c1f1838b8ba1426f80254db3f29d0d81",
+    "layerName": "RCWD_Structure_Culvert_Data",
+    "license": "see upstream item/service terms",
+    "modified": 1773150218000,
+    "numViews": 212030,
+    "owner": "mkocian",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/m7XfTm3SBjnY2g9T/arcgis/rest/services/Drainage_and_Structures/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

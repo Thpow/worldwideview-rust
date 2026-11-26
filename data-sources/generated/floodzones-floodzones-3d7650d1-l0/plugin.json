@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/z3I4HxFCWafiHSiG/arcgis/rest/services/FLOODZONES/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FLOODZONES' from 'FLOODZONES'.  The FIRM is the basis for floodplain management, mitigation, and insurance activities for the National Flood Insurance Program (NFIP). Insurance applications include enforcement of the mandatory purchase requirement of the Flood Disaster Protection Act which \"... requires the puchase of flood insurance by property owners who are being assisted by ",
+  "format": "declarative",
+  "id": "arcgis.3d7650d1f60c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Floodzones (Cityof Edinburg)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3d7650d1f60c48fea5ca3ca75f8bb91f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3d7650d1f60c48fea5ca3ca75f8bb91f",
+    "layerName": "FLOODZONES",
+    "license": "see upstream item/service terms",
+    "modified": 1542829588000,
+    "numViews": 49542,
+    "owner": "CityofEdinburg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/z3I4HxFCWafiHSiG/arcgis/rest/services/FLOODZONES/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

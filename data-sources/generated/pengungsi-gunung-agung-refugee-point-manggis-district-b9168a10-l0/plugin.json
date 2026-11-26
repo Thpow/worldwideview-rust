@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/LvCBNZuwhTWWbvod/arcgis/rest/services/pengungsi_gunung_agung/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Refugee Point_Manggis District' from 'pengungsi_gunung_agung'. test",
+  "format": "declarative",
+  "id": "arcgis.b9168a101924.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "pengungsi gunung agung \u2014 Refugee Point Manggis District",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b9168a1019244af6b9016d8fb8d4e000",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b9168a1019244af6b9016d8fb8d4e000",
+    "layerName": "Refugee Point_Manggis District",
+    "license": "see upstream item/service terms",
+    "modified": 1508044233000,
+    "numViews": 44752,
+    "owner": "fsofi",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/LvCBNZuwhTWWbvod/arcgis/rest/services/pengungsi_gunung_agung/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

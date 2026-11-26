@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/CzWZ8m5FuciqBibe/arcgis/rest/services/Transmission_Lines/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Transmission Lines' from 'MDC District Plan Transmission Lines'. Line feature class containing transmission lines included in the Manawat\u016b District Councils current District Plan.",
+  "format": "declarative",
+  "id": "arcgis.abffeceb99dc.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "MDC District Plan Transmission Lines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "abffeceb99dc484fb33504f5eac712ab",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=abffeceb99dc484fb33504f5eac712ab",
+    "layerName": "Transmission Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1725239246000,
+    "numViews": 26340,
+    "owner": "GIS.MDC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/CzWZ8m5FuciqBibe/arcgis/rest/services/Transmission_Lines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

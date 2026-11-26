@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/Vk5w0Hv3tODiUHXP/arcgis/rest/services/System_Feature_Layer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Rainfall Station' from 'System Feature Layer'.",
+  "format": "declarative",
+  "id": "arcgis.89ace3b9aa25.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "System \u2014 Rainfall Station",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "89ace3b9aa25482fba2119471f72199a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=89ace3b9aa25482fba2119471f72199a",
+    "layerName": "Rainfall Station",
+    "license": "see upstream item/service terms",
+    "modified": 1744961350000,
+    "numViews": 25996,
+    "owner": "ning.guo@ewaters.cn",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/Vk5w0Hv3tODiUHXP/arcgis/rest/services/System_Feature_Layer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

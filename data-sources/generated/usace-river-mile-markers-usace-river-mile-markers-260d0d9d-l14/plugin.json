@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/u5yHfzprqJwnv49V/arcgis/rest/services/USACE_River_Mile_Markers/FeatureServer/14/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USACE River Mile Markers' from 'USACE River Mile Markers'. Sequential mile positions of navigable inland waterways and the Gulf Intracoastal Waterway. https://geospatial-usace.opendata.arcgis.com/datasets/604cdc08fe7d43cb90a0584a0b198875_0/about",
+  "format": "declarative",
+  "id": "arcgis.260d0d9d8777.l14",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "USACE River Mile Markers (Andy.Venuto Gohsep)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "260d0d9d87774a15962e05e59bd3426c",
+    "arcgisLayerId": 14,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=260d0d9d87774a15962e05e59bd3426c",
+    "layerName": "USACE River Mile Markers",
+    "license": "see upstream item/service terms",
+    "modified": 1752503311000,
+    "numViews": 180728,
+    "owner": "Andy.Venuto_GOHSEP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/u5yHfzprqJwnv49V/arcgis/rest/services/USACE_River_Mile_Markers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

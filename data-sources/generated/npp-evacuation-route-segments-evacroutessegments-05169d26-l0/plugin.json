@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/NPP_Evacuation_Route_Segments/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EvacRoutesSegments' from 'NPP Evacuation Route Segments'. This layer illustrates evacuation routes from emergency planning zones to community reception centers. These routes are defined in local and state plans and were traced from the HERE road network for North America. Links containing the route information from Evacuation Time Estimates on NRC ADAMS and Public Information Mailers are included as refer",
+  "format": "declarative",
+  "id": "arcgis.05169d26c564.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "NPP Evacuation Route Segments \u2014 Evac Routes Segments",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "05169d26c5644e08b76924a7d58037a6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=05169d26c5644e08b76924a7d58037a6",
+    "layerName": "EvacRoutesSegments",
+    "license": "see upstream item/service terms",
+    "modified": 1783964314000,
+    "numViews": 48970,
+    "owner": "FEMA_HQ_Preparedness_REPP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/NPP_Evacuation_Route_Segments/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

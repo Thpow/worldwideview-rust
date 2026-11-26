@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/asset_road/FeatureServer/22/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'asset_road' from 'Roads - DCRRA'. Roads in BC with navigation class, surface type, and traffic information.",
+  "format": "declarative",
+  "id": "arcgis.85b984587819.l22",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Roads - DCRRA \u2014 asset road",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "85b98458781943809d6805b6161e5e91",
+    "arcgisLayerId": 22,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=85b98458781943809d6805b6161e5e91",
+    "layerName": "asset_road",
+    "license": "see upstream item/service terms",
+    "modified": 1771615328000,
+    "numViews": 74345,
+    "owner": "PX.DCRRA.Edit",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/asset_road/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

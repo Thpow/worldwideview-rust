@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/CY1LXxl9zlJeBuRZ/arcgis/rest/services/Florida_COVID19_Cases_by_County_Indicators_vw/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Florida_COVID_Cases' from 'Florida COVID19 Cases by County_DataIndicators_vw'. Current cases for COVID-19 reported by the Florida Department of Health including \"Unknown\" county data.",
+  "format": "declarative",
+  "id": "arcgis.ee3aaea8eaf0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Florida COVID19 Cases by County Data Indicators vw \u2014 Florida COVID Cases",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ee3aaea8eaf04a4b8ab25b51fa7ada98",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ee3aaea8eaf04a4b8ab25b51fa7ada98",
+    "layerName": "Florida_COVID_Cases",
+    "license": "see upstream item/service terms",
+    "modified": 1590602346000,
+    "numViews": 160023,
+    "owner": "Epidemiology.GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/CY1LXxl9zlJeBuRZ/arcgis/rest/services/Florida_COVID19_Cases_by_County_Indicators_vw/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

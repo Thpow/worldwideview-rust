@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/RCT_Support/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Stream_Section_Endpoints_pt' from 'RCT Core Geospatial'. The River Conditions Tool supports drought management planning as a one-stop shop that summarizes watershed information including real-time Montana Fish Wildlife and Parks data, Montana DNRC, Colorado DWR, and USGS gage readings, and predetermined watershed conservation targets.",
+  "format": "declarative",
+  "id": "arcgis.574237facc70.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "RCT Core Geospatial \u2014 Stream Section Endpoints pt",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "574237facc704591b5a85c54d07e05b0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=574237facc704591b5a85c54d07e05b0",
+    "layerName": "Stream_Section_Endpoints_pt",
+    "license": "see upstream item/service terms",
+    "modified": 1765553994000,
+    "numViews": 60871,
+    "owner": "matthew_heller@fws.gov_fws",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/RCT_Support/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

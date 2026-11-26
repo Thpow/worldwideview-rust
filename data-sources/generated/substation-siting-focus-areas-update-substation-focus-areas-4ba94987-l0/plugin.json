@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/16nyMR1mdhEaLG41/arcgis/rest/services/Substation_Siting_Focus_Areas_Update/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Substation_Focus_Areas' from 'Substation Siting Focus Areas Update'. Substation Siting Focus Areas Update",
+  "format": "declarative",
+  "id": "arcgis.4ba949871940.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Substation Siting Focus Areas Update \u2014 Substation Focus Areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4ba9498719404b5092dfe2d54304951d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4ba9498719404b5092dfe2d54304951d",
+    "layerName": "Substation_Focus_Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1642026305000,
+    "numViews": 52467,
+    "owner": "Jake.Engelman_CES",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/16nyMR1mdhEaLG41/arcgis/rest/services/Substation_Siting_Focus_Areas_Update/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

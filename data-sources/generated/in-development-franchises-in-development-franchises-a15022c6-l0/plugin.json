@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/qebPoj1e0VcxT68d/arcgis/rest/services/In_Development_Franchises/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'In Development Franchises' from 'In Development Franchises'. Paul Davis franchises currently going through Launch Protocol.",
+  "format": "declarative",
+  "id": "arcgis.a15022c6102a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "In Development Franchises",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a15022c6102a4df3bbfdc47fe17dff42",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a15022c6102a4df3bbfdc47fe17dff42",
+    "layerName": "In Development Franchises",
+    "license": "see upstream item/service terms",
+    "modified": 1756308463000,
+    "numViews": 86623,
+    "owner": "matt.griggs",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/qebPoj1e0VcxT68d/arcgis/rest/services/In_Development_Franchises/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

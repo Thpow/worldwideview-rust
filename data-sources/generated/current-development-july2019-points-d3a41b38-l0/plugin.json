@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/mXWZ2wsX9klsJAJY/arcgis/rest/services/Current_Development_January_2019_ForArcGISOnline/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'July2019_Points' from 'Current_Development'. City of Coral Springs Current Development ",
+  "format": "declarative",
+  "id": "arcgis.d3a41b38ab95.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Current Development \u2014 July2019 Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d3a41b38ab95459ba16e77e85ba9d4b7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d3a41b38ab95459ba16e77e85ba9d4b7",
+    "layerName": "July2019_Points",
+    "license": "see upstream item/service terms",
+    "modified": 1668011462000,
+    "numViews": 38342,
+    "owner": "jlane@coralsprings.gov_COSP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/mXWZ2wsX9klsJAJY/arcgis/rest/services/Current_Development_January_2019_ForArcGISOnline/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

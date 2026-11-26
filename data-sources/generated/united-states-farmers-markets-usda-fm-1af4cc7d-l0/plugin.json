@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/nzS0F0zdNLvs7nc8/arcgis/rest/services/USDA_Farmers_Markets/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USDA_FM' from 'United States Farmers Markets'. USDA database with over 8000 farmers markets in the United States",
+  "format": "declarative",
+  "id": "arcgis.1af4cc7d9e78.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "United States Farmers Markets \u2014 USDA FM",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1af4cc7d9e7849189247c37d1459927c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1af4cc7d9e7849189247c37d1459927c",
+    "layerName": "USDA_FM",
+    "license": "see upstream item/service terms",
+    "modified": 1399933054000,
+    "numViews": 43130,
+    "owner": "StoryMaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/nzS0F0zdNLvs7nc8/arcgis/rest/services/USDA_Farmers_Markets/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

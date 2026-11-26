@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/z6TmTIyYXEYhuNM0/arcgis/rest/services/BoundaryCoralDisease2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BoundaryCoralDisease2' from 'Coral Disease Boundary Data'. Observational coral disease data from multiple sources along the Florida Reef Tract.",
+  "format": "declarative",
+  "id": "arcgis.eb7a91be7fba.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Coral Disease Boundary Data \u2014 Boundary Coral Disease2",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eb7a91be7fba40ba9a634778653623da",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eb7a91be7fba40ba9a634778653623da",
+    "layerName": "BoundaryCoralDisease2",
+    "license": "see upstream item/service terms",
+    "modified": 1691509138000,
+    "numViews": 61522,
+    "owner": "nick.alcaraz",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/z6TmTIyYXEYhuNM0/arcgis/rest/services/BoundaryCoralDisease2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

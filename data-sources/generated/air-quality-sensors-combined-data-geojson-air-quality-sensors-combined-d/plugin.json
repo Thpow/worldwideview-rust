@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/air_quality_sensors_combined_data_geojson/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'air_quality_sensors_combined_data_geojson_points' from 'air_quality_sensors_combined_data_geojson'.",
+  "format": "declarative",
+  "id": "arcgis.102edbcd2a00.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "air quality sensors combined data geojson \u2014 air quality sensors combined data geojson points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "102edbcd2a004098a8185c527b3bcc28",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=102edbcd2a004098a8185c527b3bcc28",
+    "layerName": "air_quality_sensors_combined_data_geojson_points",
+    "license": "see upstream item/service terms",
+    "modified": 1795725704000,
+    "numViews": 49852,
+    "owner": "BostonGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/air_quality_sensors_combined_data_geojson/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

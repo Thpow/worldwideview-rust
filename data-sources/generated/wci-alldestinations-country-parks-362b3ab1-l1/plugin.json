@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services4.arcgis.com/jim2f7B8UyqRDApI/arcgis/rest/services/WCI_AllDestinations/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Country Parks' from 'WCI_AllDestinations'.",
+  "format": "declarative",
+  "id": "arcgis.362b3ab1c2eb.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "WCI All Destinations \u2014 Country Parks",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "362b3ab1c2eb44ecb375826630d3eedb",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=362b3ab1c2eb44ecb375826630d3eedb",
+    "layerName": "Country Parks",
+    "license": "see upstream item/service terms",
+    "modified": 1678534543000,
+    "numViews": 150203,
+    "owner": "transfer_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services4.arcgis.com/jim2f7B8UyqRDApI/arcgis/rest/services/WCI_AllDestinations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

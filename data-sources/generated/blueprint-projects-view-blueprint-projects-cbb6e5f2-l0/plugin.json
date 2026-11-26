@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ptvDyBs1KkcwzQNJ/arcgis/rest/services/InfrastructureProjects_allfundedprojects_c95602d2f4a04b25876903812f58aa6e/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Blueprint_Projects' from 'Blueprint Projects View'. A public view of the InfrastructureProjects layer used by public works personnel to review all funded capital projects and revise those projects as they make their way through the construction life cycle.",
+  "format": "declarative",
+  "id": "arcgis.cbb6e5f2e04a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Blueprint Projects View \u2014 Blueprint Projects",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cbb6e5f2e04a4a1dba7ba6972a9d86a5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cbb6e5f2e04a4a1dba7ba6972a9d86a5",
+    "layerName": "Blueprint_Projects",
+    "license": "see upstream item/service terms",
+    "modified": 1729088085000,
+    "numViews": 30249,
+    "owner": "wetzelz",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ptvDyBs1KkcwzQNJ/arcgis/rest/services/InfrastructureProjects_allfundedprojects_c95602d2f4a04b25876903812f58aa6e/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

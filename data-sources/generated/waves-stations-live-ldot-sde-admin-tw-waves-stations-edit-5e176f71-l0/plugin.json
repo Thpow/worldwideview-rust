@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/67Ks15nDmWoIbK8b/arcgis/rest/services/WAVES_STATIONS_LIVE_ldot/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SDE_ADMIN.TW_WAVES_STATIONS_edit' from 'WAVES_STATIONS_LIVE_ldot'. Waves Station data from LDOT SDE. Update by Lei Tian using FME workbench. APRX located in L:\\Publishing\\ArcGIS Online Projects\\Tide and Waves Station Online Mapping\\FINAL FOR WEBSITE\\APRX\\Wave_Stations_Live Last update manually on 29/06/2026",
+  "format": "declarative",
+  "id": "arcgis.5e176f711231.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "WAVES Stations LIVE ldot \u2014 ADMIN.TW WAVES Stations edit",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5e176f71123145409bbbc2292cf9a2cd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5e176f71123145409bbbc2292cf9a2cd",
+    "layerName": "SDE_ADMIN.TW_WAVES_STATIONS_edit",
+    "license": "see upstream item/service terms",
+    "modified": 1782872334000,
+    "numViews": 161189,
+    "owner": "GIM_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/67Ks15nDmWoIbK8b/arcgis/rest/services/WAVES_STATIONS_LIVE_ldot/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

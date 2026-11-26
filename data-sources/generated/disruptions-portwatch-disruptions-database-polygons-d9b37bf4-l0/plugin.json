@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/portwatch_disruptions_database/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'portwatch_disruptions_database_polygons' from 'Disruptions'. We use the Global Disaster Alert and Coordination System (GDACS) service to collect information on natural disasters (earthquakes, tsunamis, tropical cyclones, floods, volcano, or droughts). Other types of disruptions are also included, such as those caused by geopolitical tensions. We intersect disaster areas with our ports and chokepoints to iden",
+  "format": "declarative",
+  "id": "arcgis.d9b37bf4b210.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Disruptions \u2014 portwatch disruptions database polygons",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d9b37bf4b2104c85aebdcc0c1d8a2ab7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d9b37bf4b2104c85aebdcc0c1d8a2ab7",
+    "layerName": "portwatch_disruptions_database_polygons",
+    "license": "see upstream item/service terms",
+    "modified": 1721156394000,
+    "numViews": 212814,
+    "owner": "IMF-portwatch_imf_dataviz",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/portwatch_disruptions_database/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

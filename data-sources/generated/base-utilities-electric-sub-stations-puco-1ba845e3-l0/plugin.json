@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/FhJ42byMw3LmPYCN/arcgis/rest/services/Base_Utilities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Electric Sub Stations PUCO' from 'Base_Utilities'. Base Utilities for Pickaway County, Ohio. Data from different sources all for the Pickaway County Area",
+  "format": "declarative",
+  "id": "arcgis.1ba845e35749.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Base Utilities \u2014 Electric Sub Stations PUCO",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1ba845e357494ce7aaf52a096ef63e7d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1ba845e357494ce7aaf52a096ef63e7d",
+    "layerName": "Electric Sub Stations PUCO",
+    "license": "see upstream item/service terms",
+    "modified": 1623250451000,
+    "numViews": 43564,
+    "owner": "jgillow@pickaway.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/FhJ42byMw3LmPYCN/arcgis/rest/services/Base_Utilities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

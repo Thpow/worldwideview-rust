@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://maps.oneidacountyny.gov/arcgis/rest/services/ENV/OC_FEDERAL_WETLANDS/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NYS Federal Wetlands' from 'OC_FEDERAL_WETLANDS'. PUBLIC FACING BASEMAP",
+  "format": "declarative",
+  "id": "arcgis.73123092186e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "OC Federal Wetlands \u2014 NYS Federal Wetlands",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "73123092186e43d2bacb52ca99edc72d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=73123092186e43d2bacb52ca99edc72d",
+    "layerName": "NYS Federal Wetlands",
+    "license": "see upstream item/service terms",
+    "modified": 1774019032000,
+    "numViews": 202041,
+    "owner": "HOCCPP16",
+    "packageVersion": 1,
+    "serviceUrl": "https://maps.oneidacountyny.gov/arcgis/rest/services/ENV/OC_FEDERAL_WETLANDS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

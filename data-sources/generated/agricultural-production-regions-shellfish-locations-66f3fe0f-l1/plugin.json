@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/IYrj3otxNjPsrTRD/arcgis/rest/services/WSDOT_Ag_Production_Regions/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Shellfish Locations' from 'Agricultural Production Regions'. Agriculture production region layers include: Grapes/Wine, Apples, Potatoes, Raspberries, Wheat, Dairy Facilities, Shellfish Locations & Growing Regions, and Commercial Fish Activities.",
+  "format": "declarative",
+  "id": "arcgis.66f3fe0f009e.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Agricultural Production Regions \u2014 Shellfish Locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "66f3fe0f009e4ca681ae92a34025aa24",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=66f3fe0f009e4ca681ae92a34025aa24",
+    "layerName": "Shellfish Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1786307201000,
+    "numViews": 117555,
+    "owner": "sfp_wsdot",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/IYrj3otxNjPsrTRD/arcgis/rest/services/WSDOT_Ag_Production_Regions/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

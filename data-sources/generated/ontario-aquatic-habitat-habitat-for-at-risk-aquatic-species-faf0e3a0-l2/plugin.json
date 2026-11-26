@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ue9rwulIoeLEI9bj/arcgis/rest/services/Ontario_Aquatic_Habitat_2/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Habitat For At Risk Aquatic Species' from 'Ontario Aquatic Habitat'. Critical habitat for aquatic species listed as Extirpated, Endangered or Threatened under the Species at Risk Act (SARA).",
+  "format": "declarative",
+  "id": "arcgis.faf0e3a02a8c.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Ontario Aquatic Habitat \u2014 Habitat For At Risk Aquatic Species",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "faf0e3a02a8c4b8c9a8d5d1dd427b467",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=faf0e3a02a8c4b8c9a8d5d1dd427b467",
+    "layerName": "Habitat For At Risk Aquatic Species",
+    "license": "see upstream item/service terms",
+    "modified": 1755799464000,
+    "numViews": 36770,
+    "owner": "EsriTrainingSvc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ue9rwulIoeLEI9bj/arcgis/rest/services/Ontario_Aquatic_Habitat_2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

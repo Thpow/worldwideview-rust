@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/3TzhpgpIaE4cOUGc/arcgis/rest/services/ChangeArea_2025/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ChangeArea_2025' from 'ChangeArea_2025'. Area moved from Idlewood to Smoke Rise in 2025",
+  "format": "declarative",
+  "id": "arcgis.00f404a9eb84.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "ChangeArea 2025",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "00f404a9eb84491597fc01644f798897",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=00f404a9eb84491597fc01644f798897",
+    "layerName": "ChangeArea_2025",
+    "license": "see upstream item/service terms",
+    "modified": 1742247306000,
+    "numViews": 97525,
+    "owner": "davidyoke",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/3TzhpgpIaE4cOUGc/arcgis/rest/services/ChangeArea_2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

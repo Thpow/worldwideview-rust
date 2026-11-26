@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Lq3V5RFuTBC9I7kv/arcgis/rest/services/Monthly_Precipitation_Observations_1991_2020/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Monthly Precipitation Observations 1991-2020' from 'Monthly Precipitation Observations 1991-2020'. Monthly averages of rainfall amount (mm) for 1991-2020 from HadUK gridded data (v1.1.0.0), provided on a 2km British National Grid (BNG). This dataset forms part of the Met Office Climate Data Portal service where other datasets, help and guidance can be found: https://climatedataportal.metoffice.gov.uk/",
+  "format": "declarative",
+  "id": "arcgis.d81726930104.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Monthly Precipitation Observations 1991-2020",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d817269301044beeba61b707cc50d059",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d817269301044beeba61b707cc50d059",
+    "layerName": "Monthly Precipitation Observations 1991-2020",
+    "license": "see upstream item/service terms",
+    "modified": 1789479087000,
+    "numViews": 93947,
+    "owner": "MetOffice_data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Lq3V5RFuTBC9I7kv/arcgis/rest/services/Monthly_Precipitation_Observations_1991_2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

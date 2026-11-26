@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/sdTb0lsRURdKFejG/arcgis/rest/services/BWT_GIS_View_New/FeatureServer/13/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'River Miles' from 'BWT_GIS_View_New'. GIS Data for the BWT and Alabama River",
+  "format": "declarative",
+  "id": "arcgis.465bab8e33f0.l13",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "BWT GIS View New \u2014 River Miles",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "465bab8e33f042e39898aa9405c38684",
+    "arcgisLayerId": 13,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=465bab8e33f042e39898aa9405c38684",
+    "layerName": "River Miles",
+    "license": "see upstream item/service terms",
+    "modified": 1757614217000,
+    "numViews": 100688,
+    "owner": "jww_cesamusace",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/sdTb0lsRURdKFejG/arcgis/rest/services/BWT_GIS_View_New/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

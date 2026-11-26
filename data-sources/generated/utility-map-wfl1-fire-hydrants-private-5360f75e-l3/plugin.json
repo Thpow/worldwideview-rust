@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/4MdqIsNzxG7xyTvf/arcgis/rest/services/Utility_Map_WFL1/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire Hydrants Private' from 'Utility_Map_WFL1'. CRM Utility Map for Public Works",
+  "format": "declarative",
+  "id": "arcgis.5360f75e8db4.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Utility Map \u2014 Fire Hydrants Private",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5360f75e8db44baaa6d6f0249caf30a8",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5360f75e8db44baaa6d6f0249caf30a8",
+    "layerName": "Fire Hydrants Private",
+    "license": "see upstream item/service terms",
+    "modified": 1623847844000,
+    "numViews": 74065,
+    "owner": "CORMGIS1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/4MdqIsNzxG7xyTvf/arcgis/rest/services/Utility_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

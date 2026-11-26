@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ZzrwjTRez6FJiOq4/arcgis/rest/services/Approximate_Dam_Location/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Approximate Dam Location' from 'Approximate Dam Location'. The dashed red line is the approximate location of the Bonneville shoreline where it came to overflow point at the low point of the Marsh Creek alluvial fan. The alluvial fan (where it abutted the landslide deposits) was the for the lake, but the dam was not shaped like dam for a modern reservoir. It's not possible to trace the exact position the s",
+  "format": "declarative",
+  "id": "arcgis.91c630a20146.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Approximate Dam Location",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "91c630a201464440b1443bcba878750b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=91c630a201464440b1443bcba878750b",
+    "layerName": "Approximate Dam Location",
+    "license": "see upstream item/service terms",
+    "modified": 1616529475000,
+    "numViews": 108290,
+    "owner": "mackenziecope",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ZzrwjTRez6FJiOq4/arcgis/rest/services/Approximate_Dam_Location/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

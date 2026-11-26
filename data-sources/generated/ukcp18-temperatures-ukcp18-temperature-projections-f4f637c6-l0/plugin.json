@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XSeYKQzfXnEgju9o/arcgis/rest/services/UKCP18_Temperatures/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'UKCP18 Temperature Projections' from 'UKCP18 Temperatures'. UKCP18 Temperature Projections for the UK to the mid and late 21st century. Data from the Met Office UKCP18.",
+  "format": "declarative",
+  "id": "arcgis.f4f637c67490.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "UKCP18 Temperatures \u2014 UKCP18 Temperature Projections",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f4f637c674904ee1bf9bf8b726ed32f7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f4f637c674904ee1bf9bf8b726ed32f7",
+    "layerName": "UKCP18 Temperature Projections",
+    "license": "see upstream item/service terms",
+    "modified": 1777287868000,
+    "numViews": 75984,
+    "owner": "EBenson@esriuk.com_EsriUkeducation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XSeYKQzfXnEgju9o/arcgis/rest/services/UKCP18_Temperatures/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

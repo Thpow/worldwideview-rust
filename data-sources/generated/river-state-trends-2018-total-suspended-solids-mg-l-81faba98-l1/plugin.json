@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/TWsoAGve3wb3oFHK/arcgis/rest/services/River_State_Trends_2018/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Total Suspended Solids (mg/L)' from 'River State Trends 2018'. Water quality status of 59 local river sites in the Bay of Plenty",
+  "format": "declarative",
+  "id": "arcgis.81faba98cd61.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "River State Trends 2018 \u2014 Total Suspended Solids (mg/L)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "81faba98cd614f68aa14df3f79dc34b0",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=81faba98cd614f68aa14df3f79dc34b0",
+    "layerName": "Total Suspended Solids (mg/L)",
+    "license": "see upstream item/service terms",
+    "modified": 1621306961000,
+    "numViews": 216984,
+    "owner": "BOPRCPublisher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/TWsoAGve3wb3oFHK/arcgis/rest/services/River_State_Trends_2018/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

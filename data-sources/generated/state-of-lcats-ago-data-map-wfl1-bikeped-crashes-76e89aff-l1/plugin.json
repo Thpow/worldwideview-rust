@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/iUkE0nWi3n5kcc8B/arcgis/rest/services/State_of_LCATS_AGO_Data_Map_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BikePed Crashes' from 'State of LCATS AGO Data Map_WFL1'. All the data which individual webmaps will be made from.",
+  "format": "declarative",
+  "id": "arcgis.76e89affc769.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "State of LCATS AGO Data Map \u2014 BikePed Crashes",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "76e89affc7694f74ba3741735f1034b3",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=76e89affc7694f74ba3741735f1034b3",
+    "layerName": "BikePed Crashes",
+    "license": "see upstream item/service terms",
+    "modified": 1708631513000,
+    "numViews": 160051,
+    "owner": "zshultz13",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/iUkE0nWi3n5kcc8B/arcgis/rest/services/State_of_LCATS_AGO_Data_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

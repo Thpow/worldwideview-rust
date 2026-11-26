@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/Tunnels/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tunnels' from 'Tunnels'. location of tunnels occurring along Washington State Park Trails",
+  "format": "declarative",
+  "id": "arcgis.e972792455a7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Tunnels (brian.hall@parks.wa.gov wa stateparks)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e972792455a742af9b8d4be14b815258",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e972792455a742af9b8d4be14b815258",
+    "layerName": "Tunnels",
+    "license": "see upstream item/service terms",
+    "modified": 1636482838000,
+    "numViews": 73132,
+    "owner": "brian.hall@parks.wa.gov_wa_stateparks",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/Tunnels/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/4Z9x989NrBVrvFwm/arcgis/rest/services/FEMA_AECOM_tidaldatums2016/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SF Bay Tidal Datums (2016)' from 'SF Bay Tidal Datums (2016)'. This study is the first comprehensive publication of tidal datums and extreme tides for San Francisco Bay. This modeling was conducted by AECOM as part of the FEMA SF Bay Coastal Study.",
+  "format": "declarative",
+  "id": "arcgis.c07e23a0db56.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "SF Bay Tidal Datums (2016)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c07e23a0db5647bca2b02a87c5a0d65c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c07e23a0db5647bca2b02a87c5a0d65c",
+    "layerName": "SF Bay Tidal Datums (2016)",
+    "license": "see upstream item/service terms",
+    "modified": 1643743439000,
+    "numViews": 56502,
+    "owner": "bayrat_BCDC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/4Z9x989NrBVrvFwm/arcgis/rest/services/FEMA_AECOM_tidaldatums2016/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

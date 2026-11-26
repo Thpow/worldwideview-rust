@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/EV_Charging_Stations/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EV Charging Stations' from 'EV Charging Stations'. Existing EV Chargers as downloaded on 6/9/22 from https://afdc.energy.gov/data_download and filtered to show only fuel_type_code ='ELEC'",
+  "format": "declarative",
+  "id": "arcgis.2b89ccb980fb.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "EV Charging Stations (robevans@HNTB.com HNTBCorp)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2b89ccb980fb4b5fb18d82f3819adada",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2b89ccb980fb4b5fb18d82f3819adada",
+    "layerName": "EV Charging Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1677353252000,
+    "numViews": 81402,
+    "owner": "robevans@HNTB.com_HNTBCorp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/EV_Charging_Stations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

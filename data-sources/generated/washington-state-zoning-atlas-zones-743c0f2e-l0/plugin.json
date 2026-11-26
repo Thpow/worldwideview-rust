@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/WAZA_Prototype_Layers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Zones' from 'Washington State Zoning Atlas'. The Washington State Zoning Atlas (\u201cWAZA\u201d or \u201cAtlas\u201d) is a centralized database of spatial zoning data, hosted by the Washington Department of Commerce. It provides simplified and accessible zoning information for Washington\u2019s 39 counties and 281 cities (320 jurisdictions total) to the public. The interactive map and downloadable database illustrat",
+  "format": "declarative",
+  "id": "arcgis.743c0f2e1c1b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Washington State Zoning Atlas \u2014 Zones",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "743c0f2e1c1b4a438452c4d40ff53d74",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=743c0f2e1c1b4a438452c4d40ff53d74",
+    "layerName": "Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1783007115000,
+    "numViews": 123846,
+    "owner": "teddy.davenport@commerce.wa.gov_WACommerce",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/WAZA_Prototype_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

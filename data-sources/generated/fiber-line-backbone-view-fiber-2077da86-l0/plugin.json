@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/qzGaVFGfQxn25AYB/arcgis/rest/services/Fiber_Line_Backbone_VIEW/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fiber' from 'Fiber Line Backbone VIEW'. This is the fiber line map for the website. It is current as of January 11th, 2018. This is a view of the fiberline data and can't be edited.",
+  "format": "declarative",
+  "id": "arcgis.2077da867ffe.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Fiber Line Backbone VIEW \u2014 Fiber",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2077da867ffe4e2bb2882ce70e8b5654",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2077da867ffe4e2bb2882ce70e8b5654",
+    "layerName": "Fiber",
+    "license": "see upstream item/service terms",
+    "modified": 1786118828000,
+    "numViews": 82280,
+    "owner": "CentennialGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/qzGaVFGfQxn25AYB/arcgis/rest/services/Fiber_Line_Backbone_VIEW/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

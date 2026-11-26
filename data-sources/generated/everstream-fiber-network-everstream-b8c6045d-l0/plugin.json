@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/tH1j0ErvAo6IVI7r/arcgis/rest/services/Everstream/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Everstream' from 'Everstream Fiber Network'. Everstream fiber network within the City of Lakewood.",
+  "format": "declarative",
+  "id": "arcgis.b8c6045d0685.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Everstream Fiber Network \u2014 Everstream",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b8c6045d06854b9e856b91798bddb430",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b8c6045d06854b9e856b91798bddb430",
+    "layerName": "Everstream",
+    "license": "see upstream item/service terms",
+    "modified": 1580325337000,
+    "numViews": 33831,
+    "owner": "josh_conrad",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/tH1j0ErvAo6IVI7r/arcgis/rest/services/Everstream/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

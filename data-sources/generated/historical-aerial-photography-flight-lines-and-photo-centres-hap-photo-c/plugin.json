@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/ypkPEy1AmwPKGNNv/arcgis/rest/services/HAP_DAA_DIST_Mar26_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HAP_Photo_Centres' from 'Historical Aerial Photography Flight Lines and Photo Centres'. Positions of historical aerial photography flight lines and photo centres.",
+  "format": "declarative",
+  "id": "arcgis.21ae7edad9b0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Historical Aerial Photography Flight Lines and Photo Centres \u2014 HAP Photo Centres",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "21ae7edad9b040d288eeb2b23913514d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=21ae7edad9b040d288eeb2b23913514d",
+    "layerName": "HAP_Photo_Centres",
+    "license": "see upstream item/service terms",
+    "modified": 1793753032000,
+    "numViews": 66604,
+    "owner": "aus_digitalatlas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/ypkPEy1AmwPKGNNv/arcgis/rest/services/HAP_DAA_DIST_Mar26_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/s787ID5Rs3GKchXK/arcgis/rest/services/_ALR/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ALR' from '_ALR'. Agricultural Land Reserve",
+  "format": "declarative",
+  "id": "arcgis.abdad2c8172f.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "ALR",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "abdad2c8172f43af9aac11ed264a10ef",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=abdad2c8172f43af9aac11ed264a10ef",
+    "layerName": "ALR",
+    "license": "see upstream item/service terms",
+    "modified": 1575388256000,
+    "numViews": 117936,
+    "owner": "dlcgis2",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/s787ID5Rs3GKchXK/arcgis/rest/services/_ALR/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

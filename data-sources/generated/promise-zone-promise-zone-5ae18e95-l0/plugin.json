@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ptvDyBs1KkcwzQNJ/arcgis/rest/services/Promise_Zone/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Promise_Zone' from 'Promise Zone'. Promise Zones are high poverty communities where the federal government partners with local leaders to increase economic activity, improve educational opportunities, leverage private investment, reduce violent crime, enhance public health etc...",
+  "format": "declarative",
+  "id": "arcgis.5ae18e95a4a6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Promise Zone",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5ae18e95a4a649ae9c603688fdb45d70",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5ae18e95a4a649ae9c603688fdb45d70",
+    "layerName": "Promise_Zone",
+    "license": "see upstream item/service terms",
+    "modified": 1744648615000,
+    "numViews": 186070,
+    "owner": "TLCGIS_FL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ptvDyBs1KkcwzQNJ/arcgis/rest/services/Promise_Zone/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/UKtII1EgVcU9HY68/arcgis/rest/services/SIRTAQUI_FLUX/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'VISITES_GUIDEES_VILLES_VILLAGES' from 'SIRTAQUI_FLUX'. Flux opendata du SIRTAQUI mis \u00e0 jour mensuellement, en provenance de datalocale.fr",
+  "format": "declarative",
+  "id": "arcgis.e9a7eb187182.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Sirtaqui FLUX \u2014 Visites Guidees Villes Villages",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e9a7eb1871824a3d9efb85e6b4c96618",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e9a7eb1871824a3d9efb85e6b4c96618",
+    "layerName": "VISITES_GUIDEES_VILLES_VILLAGES",
+    "license": "see upstream item/service terms",
+    "modified": 1695308450000,
+    "numViews": 133433,
+    "owner": "arnaudleboucher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/UKtII1EgVcU9HY68/arcgis/rest/services/SIRTAQUI_FLUX/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

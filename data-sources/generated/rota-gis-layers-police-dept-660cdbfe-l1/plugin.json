@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qchgHH9IIeiivY5M/arcgis/rest/services/RotaGISLayers_WFL/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Police_dept' from 'Rota GIS Layers'. An combination of spatial layers representing features on the island of Rota.",
+  "format": "declarative",
+  "id": "arcgis.660cdbfedd29.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Rota GIS Layers \u2014 Police dept",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "660cdbfedd294b3e8685db2bc3e546da",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=660cdbfedd294b3e8685db2bc3e546da",
+    "layerName": "Police_dept",
+    "license": "see upstream item/service terms",
+    "modified": 1563143893000,
+    "numViews": 32745,
+    "owner": "CRMOGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qchgHH9IIeiivY5M/arcgis/rest/services/RotaGISLayers_WFL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

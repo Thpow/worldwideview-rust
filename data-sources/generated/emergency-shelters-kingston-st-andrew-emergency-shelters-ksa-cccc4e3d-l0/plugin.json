@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/3R3y1KXaPJ9BFnsU/arcgis/rest/services/Shealter_Updste/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Emergency Shelters KSA' from 'Emergency Shelters Kingston & St. Andrew'. Disaster Shelters for kingston & St. Andrew.",
+  "format": "declarative",
+  "id": "arcgis.cccc4e3d0618.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Emergency Shelters Kingston & St. Andrew \u2014 Emergency Shelters KSA",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cccc4e3d06184004aab577c4ca672a8f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cccc4e3d06184004aab577c4ca672a8f",
+    "layerName": "Emergency Shelters KSA",
+    "license": "see upstream item/service terms",
+    "modified": 1719934451000,
+    "numViews": 61398,
+    "owner": "adisa.bedward_GOJ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/3R3y1KXaPJ9BFnsU/arcgis/rest/services/Shealter_Updste/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

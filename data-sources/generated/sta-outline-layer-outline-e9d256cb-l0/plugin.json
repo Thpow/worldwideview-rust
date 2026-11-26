@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/650sW8BhgpAHhq6u/arcgis/rest/services/STA_OUTLINE_LAYER/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Outline' from 'STA_OUTLINE_LAYER'. Outline layer for the Sports Tourism app",
+  "format": "declarative",
+  "id": "arcgis.e9d256cbc18b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "STA Outline LAYER \u2014 Outline",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e9d256cbc18b4800863b139e91e82388",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e9d256cbc18b4800863b139e91e82388",
+    "layerName": "Outline",
+    "license": "see upstream item/service terms",
+    "modified": 1718283781000,
+    "numViews": 37901,
+    "owner": "bnies@cityofmyrtlebeach.com_comb",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/650sW8BhgpAHhq6u/arcgis/rest/services/STA_OUTLINE_LAYER/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

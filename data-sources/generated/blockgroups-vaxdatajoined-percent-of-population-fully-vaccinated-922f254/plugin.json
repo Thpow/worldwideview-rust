@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/0jWpHMuhmHsukKE3/arcgis/rest/services/BlockGroups_VaxDataJoined/FeatureServer/16/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Percent of population fully vaccinated' from 'BlockGroups_VaxDataJoined'. BOCO Block Groups with Vaccination data for those 5 and Over",
+  "format": "declarative",
+  "id": "arcgis.922f254e8345.l16",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "BlockGroups Vax Data Joined \u2014 Percent of population fully vaccinated",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "922f254e83454a2d9cf6177f9251f304",
+    "arcgisLayerId": 16,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=922f254e83454a2d9cf6177f9251f304",
+    "layerName": "Percent of population fully vaccinated",
+    "license": "see upstream item/service terms",
+    "modified": 1738188980000,
+    "numViews": 78763,
+    "owner": "tlomas@bouldercounty.gov_bouldercounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/0jWpHMuhmHsukKE3/arcgis/rest/services/BlockGroups_VaxDataJoined/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

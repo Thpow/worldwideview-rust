@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/tNJpAOha4mODLkXz/arcgis/rest/services/Hazard_Layers_Test_0637c/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tsunami_Zone_Boundary_Lines' from 'Hazard Layers Test'. This service feeds the \"Know your Zones\" prototypes",
+  "format": "declarative",
+  "id": "arcgis.98213ce3d962.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Hazard Layers Test \u2014 Tsunami Zone Boundary Lines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "98213ce3d9624d55a189b4b00d5977fd",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=98213ce3d9624d55a189b4b00d5977fd",
+    "layerName": "Tsunami_Zone_Boundary_Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1780685721000,
+    "numViews": 82172,
+    "owner": "holisgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/tNJpAOha4mODLkXz/arcgis/rest/services/Hazard_Layers_Test_0637c/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

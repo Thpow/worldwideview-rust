@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geospatial.mpi.govt.nz/portal/rest/services/MARINE/Quota_Management_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Alfonsino QMAs' from 'Quota Management Areas'. Quota management areas (QMA's) are defined areas used to manage species within the Quota Management System (QMS).",
+  "format": "declarative",
+  "id": "arcgis.e1c5da014c30.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Quota Management Areas \u2014 Alfonsino QMAs",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e1c5da014c304722b085e56cd655c20c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e1c5da014c304722b085e56cd655c20c",
+    "layerName": "Alfonsino QMAs",
+    "license": "see upstream item/service terms",
+    "modified": 1782878290000,
+    "numViews": 43803,
+    "owner": "MPIGeospatialManagement",
+    "packageVersion": 1,
+    "serviceUrl": "https://geospatial.mpi.govt.nz/portal/rest/services/MARINE/Quota_Management_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/U.S._Sea_Level_Rise_Projections_(2022)_Water_Level_Station/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SLR_TF_US_Sea_Level_Projections' from 'U.S. Sea Level Rise Projections - Water Level Station'. U.S. Sea Level Rise Projections for Water Level Stations from the 2022 Interagency Sea Level Rise Task Force Report.",
+  "format": "declarative",
+  "id": "arcgis.368afe46fe7e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "U.S. Sea Level Rise Projections - Water Level Station \u2014 SLR TF US Sea Level Projections",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "368afe46fe7e4bb3b73b9d1a07d9c8f5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=368afe46fe7e4bb3b73b9d1a07d9c8f5",
+    "layerName": "SLR_TF_US_Sea_Level_Projections",
+    "license": "see upstream item/service terms",
+    "modified": 1793121346000,
+    "numViews": 58703,
+    "owner": "esri_oceans",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/U.S._Sea_Level_Rise_Projections_(2022)_Water_Level_Station/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

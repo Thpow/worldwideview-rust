@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/F7DSX1DSNSiWmOqh/arcgis/rest/services/Resca_IA_VF_03052021_gdb/FeatureServer/10/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IA_ResCA_Point' from 'Resca_IA_VF_03052021_gdb'.",
+  "format": "declarative",
+  "id": "arcgis.52d13c9e454c.l10",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "IA ResCA Point",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "52d13c9e454c47d89d5a3c76830bea43",
+    "arcgisLayerId": 10,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=52d13c9e454c47d89d5a3c76830bea43",
+    "layerName": "IA_ResCA_Point",
+    "license": "see upstream item/service terms",
+    "modified": 1621902598000,
+    "numViews": 30587,
+    "owner": "pilar.lozano@tnc.org_TNC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/F7DSX1DSNSiWmOqh/arcgis/rest/services/Resca_IA_VF_03052021_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

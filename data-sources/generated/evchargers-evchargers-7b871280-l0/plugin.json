@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ePzCWD2awZlZQ5jd/arcgis/rest/services/EVChargers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EVChargers' from 'EVChargers'. Locations of electric vehicle charging stations in Woburn, MA.",
+  "format": "declarative",
+  "id": "arcgis.7b87128067d6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "EVChargers (msbarrett74)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7b87128067d64cf1ad022cf235bffe9c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7b87128067d64cf1ad022cf235bffe9c",
+    "layerName": "EVChargers",
+    "license": "see upstream item/service terms",
+    "modified": 1701881809000,
+    "numViews": 46003,
+    "owner": "msbarrett74",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ePzCWD2awZlZQ5jd/arcgis/rest/services/EVChargers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

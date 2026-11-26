@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ttNGmDvKQA7oeDQ3/ArcGIS/rest/services/CPWAdminData/FeatureServer/28/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CPW Offices' from 'All Colorado Parks and Wildlife Administrative Boundary Data Web Services'. CPW Administrative Boundary AGOL hosted web service data to provide public access to CPW data including CPW Facilities, Roads, Trails, Gold Medal Waters, Property Ownership, Game Management Units, Walk In Access Program, and Organizational Boundaries",
+  "format": "declarative",
+  "id": "arcgis.0c363dc22a4a.l28",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "All Colorado Parks and Wildlife Administrative Boundary Data Web Services \u2014 CPW Offices",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0c363dc22a4a4d11b8c157015de8b704",
+    "arcgisLayerId": 28,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0c363dc22a4a4d11b8c157015de8b704",
+    "layerName": "CPW Offices",
+    "license": "see upstream item/service terms",
+    "modified": 1793892683000,
+    "numViews": 186591,
+    "owner": "rsaccoCPW",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ttNGmDvKQA7oeDQ3/ArcGIS/rest/services/CPWAdminData/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

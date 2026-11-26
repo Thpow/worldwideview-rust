@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/RjM4BJrv5ZkqP4XC/arcgis/rest/services/CityofRenoBoundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Reno City Limits Outline' from 'City of Reno Boundaries'. City of Reno NV map with City Limits, Council Ward Boundaries, and Reno Sphere of Influence.",
+  "format": "declarative",
+  "id": "arcgis.dee75dcc493a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "City of Reno Boundaries \u2014 Reno City Limits Outline",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dee75dcc493a465d8f21f6b50db1d34b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dee75dcc493a465d8f21f6b50db1d34b",
+    "layerName": "Reno City Limits Outline",
+    "license": "see upstream item/service terms",
+    "modified": 1644433796000,
+    "numViews": 79401,
+    "owner": "friedlandere_cityofreno",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/RjM4BJrv5ZkqP4XC/arcgis/rest/services/CityofRenoBoundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/FOeNsIAoVWzxh1TN/arcgis/rest/services/Smoke_Control_Areas_vw/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Smoke_Control_Areas_Edit' from 'Smoke_Control_Areas_vw'. Smoke Control Areas",
+  "format": "declarative",
+  "id": "arcgis.632ccd271b0c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Smoke Control Areas vw \u2014 Smoke Control Areas Edit",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "632ccd271b0c4c0aa35750c125ffebfa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=632ccd271b0c4c0aa35750c125ffebfa",
+    "layerName": "Smoke_Control_Areas_Edit",
+    "license": "see upstream item/service terms",
+    "modified": 1742391559000,
+    "numViews": 127160,
+    "owner": "jbarwell@copeland.gov.uk_copelandbc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/FOeNsIAoVWzxh1TN/arcgis/rest/services/Smoke_Control_Areas_vw/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

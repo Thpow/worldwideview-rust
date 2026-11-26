@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/76fFjf8m293cZ7lu/arcgis/rest/services/Settlement_Hierarchy/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Settlement Hierarchy' from 'Settlement Hierarchy'. Settlement Hierarchy",
+  "format": "declarative",
+  "id": "arcgis.a04e191bd8dd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Settlement Hierarchy",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a04e191bd8dd47b9bbc99f245aba74ee",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a04e191bd8dd47b9bbc99f245aba74ee",
+    "layerName": "Settlement Hierarchy",
+    "license": "see upstream item/service terms",
+    "modified": 1582213102000,
+    "numViews": 50737,
+    "owner": "WCC_Chris_Mcwilliams",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/76fFjf8m293cZ7lu/arcgis/rest/services/Settlement_Hierarchy/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

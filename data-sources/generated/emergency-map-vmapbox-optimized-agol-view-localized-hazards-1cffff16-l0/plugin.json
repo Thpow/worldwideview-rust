@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/1vIhDJwtG5eNmiqX/arcgis/rest/services/Emergency_Map_vMapbox_optimized_AGOL_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Localized Hazards' from 'Emergency Map vMapbox_optimized AGOL view'. Public feed of emergency public information from the County of San Diego Office of Emergency Services. This public hosted feature service view utilizes the Mapbox Emergency Map schema, and will be replaced with a new view using the AGOL Emergency Map schema after the mobile app update. ",
+  "format": "declarative",
+  "id": "arcgis.1cffff16e784.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Emergency Map vMapbox optimized AGOL view \u2014 Localized Hazards",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1cffff16e7844e83813ecda158803420",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1cffff16e7844e83813ecda158803420",
+    "layerName": "Localized Hazards",
+    "license": "see upstream item/service terms",
+    "modified": 1754423436000,
+    "numViews": 31192,
+    "owner": "oes_services",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/1vIhDJwtG5eNmiqX/arcgis/rest/services/Emergency_Map_vMapbox_optimized_AGOL_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/1bWTvtvBCBaErVYC/arcgis/rest/services/Utilities/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cellular Towers Near Lansing' from 'Utilities'. Utilities",
+  "format": "declarative",
+  "id": "arcgis.d7fa6d880f27.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Utilities \u2014 Cellular Towers Near Lansing",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d7fa6d880f274831980835ecd0f290c3",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d7fa6d880f274831980835ecd0f290c3",
+    "layerName": "Cellular Towers Near Lansing",
+    "license": "see upstream item/service terms",
+    "modified": 1714496079000,
+    "numViews": 28384,
+    "owner": "khanne@lansingks.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/1bWTvtvBCBaErVYC/arcgis/rest/services/Utilities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

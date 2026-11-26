@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/4LOAHoFXfea6Y3Et/arcgis/rest/services/KCMO_Shootings/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'KCMO_2017_shootings' from 'KCMO Shootings'. 2017-2022 shootings",
+  "format": "declarative",
+  "id": "arcgis.49d4cae7e6f1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "KCMO Shootings \u2014 KCMO 2017 shootings",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "49d4cae7e6f14b83b31bce86c8c9e283",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=49d4cae7e6f14b83b31bce86c8c9e283",
+    "layerName": "KCMO_2017_shootings",
+    "license": "see upstream item/service terms",
+    "modified": 1727877576000,
+    "numViews": 30095,
+    "owner": "UJCho@JACKSONGOV.ORG_jacksoncomo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/4LOAHoFXfea6Y3Et/arcgis/rest/services/KCMO_Shootings/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

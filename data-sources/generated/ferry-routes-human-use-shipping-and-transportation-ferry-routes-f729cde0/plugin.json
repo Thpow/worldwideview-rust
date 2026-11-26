@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/rLkpFp1GxgPDr9HL/arcgis/rest/services/Ferry_routes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Human_use_Shipping_and_Transportation_Ferry_routes' from 'Ferry routes'. Linear extents of ferry routes in Howe Sound/Atl'ka7tsem. ",
+  "format": "declarative",
+  "id": "arcgis.f729cde003eb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Human use Shipping and Transportation Ferry routes",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f729cde003eb47b99c1d9a98c0003270",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f729cde003eb47b99c1d9a98c0003270",
+    "layerName": "Human_use_Shipping_and_Transportation_Ferry_routes",
+    "license": "see upstream item/service terms",
+    "modified": 1620931414000,
+    "numViews": 32198,
+    "owner": "dsfgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/rLkpFp1GxgPDr9HL/arcgis/rest/services/Ferry_routes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

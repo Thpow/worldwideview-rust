@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.adc.govt.nz/server/rest/services/LocalMapsPublic/ADC_3Waters_Utilities_Public/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Valves' from 'ADC_3Waters_Utilities_Public'. Water, sewer, stormwater information for Ashburton District",
+  "format": "declarative",
+  "id": "arcgis.3afaf9e6152e.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "ADC 3Waters Utilities Public \u2014 Water Valves",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3afaf9e6152e49d0856a5bbc5608bd72",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3afaf9e6152e49d0856a5bbc5608bd72",
+    "layerName": "Water Valves",
+    "license": "see upstream item/service terms",
+    "modified": 1783028521000,
+    "numViews": 52047,
+    "owner": "AshburtonDC",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.adc.govt.nz/server/rest/services/LocalMapsPublic/ADC_3Waters_Utilities_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

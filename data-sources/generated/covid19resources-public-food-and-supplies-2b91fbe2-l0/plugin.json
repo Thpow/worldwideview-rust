@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/JisFYcK2mIVg9ueP/arcgis/rest/services/Covid19Resources_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Food and Supplies' from 'Covid19Resources_Public'. Resource locations related to Covid-19 - This view layer has no editing capabilities and for the public",
+  "format": "declarative",
+  "id": "arcgis.2b91fbe219b9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Covid19 Resources Public \u2014 Food and Supplies",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2b91fbe219b941418d3e42b5004aa3cb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2b91fbe219b941418d3e42b5004aa3cb",
+    "layerName": "Food and Supplies",
+    "license": "see upstream item/service terms",
+    "modified": 1587135957000,
+    "numViews": 26634,
+    "owner": "nskinner@bendoregon.gov_bendoregon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/JisFYcK2mIVg9ueP/arcgis/rest/services/Covid19Resources_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

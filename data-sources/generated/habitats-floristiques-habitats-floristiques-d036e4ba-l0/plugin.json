@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/0lL78GhXbg1Po7WO/arcgis/rest/services/Habitats_floristiques/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Habitats_floristiques' from 'Habitats_floristiques'.",
+  "format": "declarative",
+  "id": "arcgis.d036e4ba141d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Habitats floristiques",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d036e4ba141d4383818107dd40a15ff3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d036e4ba141d4383818107dd40a15ff3",
+    "layerName": "Habitats_floristiques",
+    "license": "see upstream item/service terms",
+    "modified": 1606510950000,
+    "numViews": 188761,
+    "owner": "deb_dap",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/0lL78GhXbg1Po7WO/arcgis/rest/services/Habitats_floristiques/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/fBDXdj7Zh91YF2mv/arcgis/rest/services/Bus_Routes_June_2018/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '101 Gig Harbor Trolley' from 'Bus_Routes_September_2018'. Pierce Transit Bus Routes Updated June 2018, Inlcuding Point Defiance Trolley and Gig Harbor Trolley. ",
+  "format": "declarative",
+  "id": "arcgis.5f6abe33b615.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Bus Routes September 2018 \u2014 101 Gig Harbor Trolley",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5f6abe33b61540ca9ac8bab78dd06ff4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5f6abe33b61540ca9ac8bab78dd06ff4",
+    "layerName": "101 Gig Harbor Trolley",
+    "license": "see upstream item/service terms",
+    "modified": 1559320985000,
+    "numViews": 147421,
+    "owner": "joperez_piercetransit",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/fBDXdj7Zh91YF2mv/arcgis/rest/services/Bus_Routes_June_2018/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

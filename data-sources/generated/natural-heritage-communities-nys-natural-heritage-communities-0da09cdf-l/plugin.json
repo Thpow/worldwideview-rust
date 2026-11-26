@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/DZHaqZm9cxOD4CWM/arcgis/rest/services/Natural_Heritage_Communities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NYS Natural Heritage Communities' from 'Natural Heritage Communities'. To create a digital representation of the locations of significant natural communities, for use in biodiversity conservation, natural resource and land management, land use planning, and project and permit screening and review. Data are also used for academic and applied research.",
+  "format": "declarative",
+  "id": "arcgis.0da09cdf37d5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NYS Natural Heritage Communities",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0da09cdf37d549b1be9add9b522ee505",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0da09cdf37d549b1be9add9b522ee505",
+    "layerName": "NYS Natural Heritage Communities",
+    "license": "see upstream item/service terms",
+    "modified": 1789581335000,
+    "numViews": 63229,
+    "owner": "srvDECGISPub@srv_cld.ny.gov_nysdec",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/DZHaqZm9cxOD4CWM/arcgis/rest/services/Natural_Heritage_Communities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

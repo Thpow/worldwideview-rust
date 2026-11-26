@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Cb0IBWD8pc1U8LHX/arcgis/rest/services/SC_Kansas_Housing_Data/FeatureServer/337/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Population Percent Change 2010-2020' from 'SC_Kansas_Housing_Data'. SC_Kansas_Housing_Data",
+  "format": "declarative",
+  "id": "arcgis.73ea7df9706d.l337",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "SC Kansas Housing Data",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "73ea7df9706d4d5a96faea00c0a81200",
+    "arcgisLayerId": 337,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=73ea7df9706d4d5a96faea00c0a81200",
+    "layerName": "Population Percent Change 2010-2020",
+    "license": "see upstream item/service terms",
+    "modified": 1640728487000,
+    "numViews": 117541,
+    "owner": "fhauss_RDG",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Cb0IBWD8pc1U8LHX/arcgis/rest/services/SC_Kansas_Housing_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

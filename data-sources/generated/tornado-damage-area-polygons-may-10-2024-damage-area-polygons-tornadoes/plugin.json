@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ptvDyBs1KkcwzQNJ/arcgis/rest/services/Damage_Area_Polygons_Tornadoes_05102024/FeatureServer/23/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Damage_Area_Polygons_Tornadoes_05102024' from 'Tornado Damage Area Polygons - May 10, 2024'. Spatial polygons delineating tornado and associated wind damage areas in Tallahassee and Leon County, Florida, from the May 10, 2024 tornado event.",
+  "format": "declarative",
+  "id": "arcgis.cc26243d0660.l23",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tornado Damage Area Polygons - May 10, 2024",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cc26243d066041fbb56b193779ab7dcd",
+    "arcgisLayerId": 23,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cc26243d066041fbb56b193779ab7dcd",
+    "layerName": "Damage_Area_Polygons_Tornadoes_05102024",
+    "license": "see upstream item/service terms",
+    "modified": 1773695193000,
+    "numViews": 32505,
+    "owner": "admin_emgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ptvDyBs1KkcwzQNJ/arcgis/rest/services/Damage_Area_Polygons_Tornadoes_05102024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/MACraftBeverage/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Massachusetts Craft Beverage Producers' from 'Massachusetts Craft Beverage Producers (with tasting room)'. Massachusetts Craft Beverage Producers that have tasting rooms. Includes Breweries, Wineries, Cideries, Meaderies, and Distilleries.",
+  "format": "declarative",
+  "id": "arcgis.3deafbbdf613.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Massachusetts Craft Beverage Producers (with tasting room) \u2014 Massachusetts Craft Beverage",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3deafbbdf6134eeb9984498037f011e8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3deafbbdf6134eeb9984498037f011e8",
+    "layerName": "Massachusetts Craft Beverage Producers",
+    "license": "see upstream item/service terms",
+    "modified": 1783527720000,
+    "numViews": 103383,
+    "owner": "Evan.Marshall",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/MACraftBeverage/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

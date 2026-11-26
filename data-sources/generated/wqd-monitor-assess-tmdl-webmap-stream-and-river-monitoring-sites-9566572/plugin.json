@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/TtxLb6QYNGSSARuk/arcgis/rest/services/WQD_Monitor_Assess_TMDL_WebMap/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Stream and River Monitoring Sites' from 'WQD_Monitor_Assess_TMDL_WebMap'. This map displays surface water monitoring sites where WDEQ has collected data in rivers, lakes, and reservoirs. It also displays assessment units (waterbody segments that have been assessed to determine whether the water quality is supporting designated uses). It also displays watersheds for which TMDLs have been completed. ",
+  "format": "declarative",
+  "id": "arcgis.9566572ec058.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "WQD Monitor Assess TMDL WebMap \u2014 Stream and River Monitoring Sites",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9566572ec05849cdb0b5a980802301f8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9566572ec05849cdb0b5a980802301f8",
+    "layerName": "Stream and River Monitoring Sites",
+    "license": "see upstream item/service terms",
+    "modified": 1744822820000,
+    "numViews": 142017,
+    "owner": "joanna.harter",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/TtxLb6QYNGSSARuk/arcgis/rest/services/WQD_Monitor_Assess_TMDL_WebMap/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

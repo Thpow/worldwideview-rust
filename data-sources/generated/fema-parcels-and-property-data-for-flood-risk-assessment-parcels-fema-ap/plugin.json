@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/Parcels_FEMA_App/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Parcels FEMA App' from 'FEMA Parcels and Property Data for Flood Risk Assessment'. This service integrates parcel and tax roll data to support FEMA flood risk assessments and property ownership identification within a defined geographic area.",
+  "format": "declarative",
+  "id": "arcgis.607db8c80d33.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "FEMA Parcels and Property Data for Flood Risk Assessment \u2014 Parcels FEMA App",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "607db8c80d334686885726a8cf336386",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=607db8c80d334686885726a8cf336386",
+    "layerName": "Parcels FEMA App",
+    "license": "see upstream item/service terms",
+    "modified": 1785848687000,
+    "numViews": 122864,
+    "owner": "bcgisdata_BCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/Parcels_FEMA_App/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

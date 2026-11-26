@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/XqaKEQIgV03geG0E/arcgis/rest/services/Singapore_Floods_WFL1/FeatureServer/15/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Topography' from 'Singapore Floods_WFL1'. This map shows the various flooding events in Singapore in 1970s and in 2014.",
+  "format": "declarative",
+  "id": "arcgis.7174768e6333.l15",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Singapore Floods \u2014 Topography",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7174768e633349edae10540d9b168c61",
+    "arcgisLayerId": 15,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7174768e633349edae10540d9b168c61",
+    "layerName": "Topography",
+    "license": "see upstream item/service terms",
+    "modified": 1606837849000,
+    "numViews": 97639,
+    "owner": "mohamed_osman_rahamat",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/XqaKEQIgV03geG0E/arcgis/rest/services/Singapore_Floods_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

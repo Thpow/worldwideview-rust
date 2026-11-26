@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/6j1KwZfY2fZrfNMR/arcgis/rest/services/1_100_000_Geological_Map/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Major Mines' from 'Hong Kong Geological Maps in 1 to 100,000'. This layer shows the Geological Maps of Hong Kong in 1: 100000. It is a subset of the geo-referenced data made available by the Civil Engineering and Development Department ",
+  "format": "declarative",
+  "id": "arcgis.fcd475495f31.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Hong Kong Geological Maps in 1 to 100,000 \u2014 Major Mines",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fcd475495f314b97b47a82833311bd86",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fcd475495f314b97b47a82833311bd86",
+    "layerName": "Major Mines",
+    "license": "see upstream item/service terms",
+    "modified": 1779338933000,
+    "numViews": 86071,
+    "owner": "esrichinahk",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/6j1KwZfY2fZrfNMR/arcgis/rest/services/1_100_000_Geological_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

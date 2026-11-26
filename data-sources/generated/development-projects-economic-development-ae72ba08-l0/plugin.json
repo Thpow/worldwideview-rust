@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/AqMpORZxzXMXwPCf/arcgis/rest/services/service_fac9eddf498043fa936b58f122d2001d/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Economic Development' from 'Development Projects'.",
+  "format": "declarative",
+  "id": "arcgis.ae72ba0857fe.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Development Projects \u2014 Economic Development",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ae72ba0857fe4250928e8f1cd09b51c8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ae72ba0857fe4250928e8f1cd09b51c8",
+    "layerName": "Economic Development",
+    "license": "see upstream item/service terms",
+    "modified": 1761188411000,
+    "numViews": 151040,
+    "owner": "jhummel",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/AqMpORZxzXMXwPCf/arcgis/rest/services/service_fac9eddf498043fa936b58f122d2001d/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

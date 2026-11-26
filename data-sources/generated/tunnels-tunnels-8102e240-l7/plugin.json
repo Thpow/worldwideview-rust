@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/DknzyjEEie5tEW0u/arcgis/rest/services/Tunnels_(Lines)/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tunnels' from 'Tunnels'. Collaboration layer view created for public viewing and displaying assets under the care and management of the Canal & River Trust.",
+  "format": "declarative",
+  "id": "arcgis.8102e2407d1a.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Tunnels",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8102e2407d1a4d4799a532a1a5b2238a",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8102e2407d1a4d4799a532a1a5b2238a",
+    "layerName": "Tunnels",
+    "license": "see upstream item/service terms",
+    "modified": 1679935221000,
+    "numViews": 149964,
+    "owner": "gis_bw",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/DknzyjEEie5tEW0u/arcgis/rest/services/Tunnels_(Lines)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

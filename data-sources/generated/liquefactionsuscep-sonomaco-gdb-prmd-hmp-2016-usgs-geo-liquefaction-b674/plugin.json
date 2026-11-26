@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/LiquefactionSuscep_SonomaCo_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PRMD_HMP_2016_USGS_GEO_LIQUEFACTION' from 'LiquefactionSuscep_SonomaCo_gdb'. Map delineation of the different types and ages of Quaternary deposits supports evaluation of susceptibility to liquefaction, the immediate application of the work, but serves many other purposes as well. It provides a framework for interpreting the architecture and history of the Quaternary sedimentary basins, which is used in estimating earthquak",
+  "format": "declarative",
+  "id": "arcgis.b674ae98bd9b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Liquefaction Suscep SonomaCo \u2014 PRMD HMP 2016 USGS GEO Liquefaction",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b674ae98bd9b4203a9e7c412c1f04c9e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b674ae98bd9b4203a9e7c412c1f04c9e",
+    "layerName": "PRMD_HMP_2016_USGS_GEO_LIQUEFACTION",
+    "license": "see upstream item/service terms",
+    "modified": 1690223658000,
+    "numViews": 63207,
+    "owner": "sc_prmdgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/LiquefactionSuscep_SonomaCo_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

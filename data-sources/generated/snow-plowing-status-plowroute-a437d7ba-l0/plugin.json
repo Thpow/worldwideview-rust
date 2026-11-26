@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/pNPbgWy7hpfFGWoZ/arcgis/rest/services/Snow_Plowing_Progress_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PlowRoute' from 'Snow Plowing Status'. Map showing snow plowing progress within the City of Lansing, MI.",
+  "format": "declarative",
+  "id": "arcgis.a437d7bac9eb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Snow Plowing Status \u2014 PlowRoute",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a437d7bac9eb488686fcb90b6be70bfe",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a437d7bac9eb488686fcb90b6be70bfe",
+    "layerName": "PlowRoute",
+    "license": "see upstream item/service terms",
+    "modified": 1684774719000,
+    "numViews": 83118,
+    "owner": "amiller77",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/pNPbgWy7hpfFGWoZ/arcgis/rest/services/Snow_Plowing_Progress_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

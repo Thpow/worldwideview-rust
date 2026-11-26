@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/1WIA3UeOTguiTsKg/arcgis/rest/services/EST_and_CC_Partners/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EST_CC_Partners_Geocoded' from 'EST and CC Partners'. Energy Saving Trees and Community Canopy Partners",
+  "format": "declarative",
+  "id": "arcgis.eab0863c930c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "EST and CC Partners \u2014 EST CC Partners Geocoded",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eab0863c930c494c9b579fa1d2b58d04",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eab0863c930c494c9b579fa1d2b58d04",
+    "layerName": "EST_CC_Partners_Geocoded",
+    "license": "see upstream item/service terms",
+    "modified": 1787588301000,
+    "numViews": 131198,
+    "owner": "cshield@arborday.org_ArborDay",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/1WIA3UeOTguiTsKg/arcgis/rest/services/EST_and_CC_Partners/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

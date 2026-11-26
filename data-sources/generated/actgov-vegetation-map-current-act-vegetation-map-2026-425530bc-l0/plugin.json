@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Vegetation_Map_(Current)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ACT Vegetation Map 2026' from 'ACTGOV Vegetation Map (Current)'. The ACT Vegetation Map classifies native and derived vegetation across the ACT at 1:10,000 scale into 64 plant communities as at 2026, Australian Capital Territory, Australia.",
+  "format": "declarative",
+  "id": "arcgis.425530bc54b2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "ACTGOV Vegetation Map (Current) \u2014 ACT Vegetation Map 2026",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "425530bc54b24b3ab05113f7c4c6cb89",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=425530bc54b24b3ab05113f7c4c6cb89",
+    "layerName": "ACT Vegetation Map 2026",
+    "license": "see upstream item/service terms",
+    "modified": 1790324655000,
+    "numViews": 58988,
+    "owner": "environment_ACTGOV",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Vegetation_Map_(Current)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

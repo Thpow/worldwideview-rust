@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/6rdFM2yuFcLY3Shu/arcgis/rest/services/OtelcoBoundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'OTELCO_Exchange_Boundary' from 'OtelcoBoundaries'. Otelco Exchange and Fiber Boundaries",
+  "format": "declarative",
+  "id": "arcgis.ed28df362638.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Otelco Boundaries \u2014 Otelco Exchange Boundary",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ed28df3626384874bb4a86ae5e7d5d82",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ed28df3626384874bb4a86ae5e7d5d82",
+    "layerName": "OTELCO_Exchange_Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1742504298000,
+    "numViews": 139054,
+    "owner": "mabu@graymaine.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/6rdFM2yuFcLY3Shu/arcgis/rest/services/OtelcoBoundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

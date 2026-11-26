@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/K5uT7137eoCvGgwj/arcgis/rest/services/BCE_Network_Hosted/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Rectifier' from 'Gas Network (AGOL FS)'. Gas network for Battle Creek",
+  "format": "declarative",
+  "id": "arcgis.953f6e5ae8c6.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Gas Network (AGOL FS) \u2014 Rectifier",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "953f6e5ae8c64ab19d615bbf55d7c50f",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=953f6e5ae8c64ab19d615bbf55d7c50f",
+    "layerName": "Rectifier",
+    "license": "see upstream item/service terms",
+    "modified": 1730850031000,
+    "numViews": 146106,
+    "owner": "DemoAdmin.bce",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/K5uT7137eoCvGgwj/arcgis/rest/services/BCE_Network_Hosted/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

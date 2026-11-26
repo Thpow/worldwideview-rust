@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/wfNKYeHsOyaFyPw3/arcgis/rest/services/Bureau_of_Meteorology_weather_radar_coverage/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bureau_of_Meteorology_weather_radar_coverage' from 'Bureau of Meteorology weather radar coverage (August 2022)'. Radar coverage of the Bureau of Meteorology's weather watch radars ",
+  "format": "declarative",
+  "id": "arcgis.eb42aec02b81.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Bureau of Meteorology weather radar coverage (August 2022) \u2014 Bureau of Meteorology weather",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eb42aec02b81415e91bb0c3836f8f694",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eb42aec02b81415e91bb0c3836f8f694",
+    "layerName": "Bureau_of_Meteorology_weather_radar_coverage",
+    "license": "see upstream item/service terms",
+    "modified": 1729825418000,
+    "numViews": 97566,
+    "owner": "geoscienceaustralia",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/wfNKYeHsOyaFyPw3/arcgis/rest/services/Bureau_of_Meteorology_weather_radar_coverage/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

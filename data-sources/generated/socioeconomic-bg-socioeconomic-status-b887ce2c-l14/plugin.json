@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/0jWpHMuhmHsukKE3/arcgis/rest/services/Socioeconomic_Theme/FeatureServer/14/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Socioeconomic Status' from 'Socioeconomic_BG'. To show socioeconomic status theme by block group in Boulder County. This layer uses 2020-2024 ACS (5-year estimate) data.",
+  "format": "declarative",
+  "id": "arcgis.b887ce2c91d7.l14",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Socioeconomic BG \u2014 Socioeconomic Status",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b887ce2c91d743dbbdb5c6d4e2303ae4",
+    "arcgisLayerId": 14,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b887ce2c91d743dbbdb5c6d4e2303ae4",
+    "layerName": "Socioeconomic Status",
+    "license": "see upstream item/service terms",
+    "modified": 1789577034000,
+    "numViews": 91516,
+    "owner": "mwatson@bouldercounty.gov_bouldercounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/0jWpHMuhmHsukKE3/arcgis/rest/services/Socioeconomic_Theme/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/HRY6x8qt5qjGnAA9/arcgis/rest/services/BCI_Trails/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'POI' from 'Barro Colorado Island Multi-Layer - 2018'. This layer features, among other elements, trails, points of interest, restricted areas and buildings on Barro Colorado Island.",
+  "format": "declarative",
+  "id": "arcgis.5a71858ecd44.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Barro Colorado Island Multi-Layer - 2018 \u2014 POI",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5a71858ecd444678898e1fb7ab514fee",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5a71858ecd444678898e1fb7ab514fee",
+    "layerName": "POI",
+    "license": "see upstream item/service terms",
+    "modified": 1781815924000,
+    "numViews": 49687,
+    "owner": "stridataportal",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/HRY6x8qt5qjGnAA9/arcgis/rest/services/BCI_Trails/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

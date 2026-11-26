@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/Sjtjj6zwMH9eAgbl/arcgis/rest/services/invasive_mammal_data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1771"
+  },
+  "description": "ArcGIS FeatureServer layer 'Alces alces' from 'invasive_mammal_data'. DAMA (Distribution of Alien Mammals) database, a comprehensive source reporting the global distribution of the 230 species of mammals that have established self-sustaining and free-ranging populations outside their native range",
+  "format": "declarative",
+  "id": "arcgis.77c8701c62a7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "invasive mammal data \u2014 Alces alces",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1771
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "77c8701c62a74cb394db914194443f86",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=77c8701c62a74cb394db914194443f86",
+    "layerName": "Alces alces",
+    "license": "see upstream item/service terms",
+    "modified": 1642791470000,
+    "numViews": 38079,
+    "owner": "Lindsey_Labrie",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/Sjtjj6zwMH9eAgbl/arcgis/rest/services/invasive_mammal_data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

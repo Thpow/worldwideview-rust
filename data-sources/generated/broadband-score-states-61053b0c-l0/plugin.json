@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jIL9msH9OI208GCb/ArcGIS/rest/services/NBAM_Omnibus_v4b_Living_Atlas_gdb_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'States' from 'Broadband Score'. This layer shows broadband availability for every neighborhood in the U.S. and outlying areas. It summarizes the Federal Communications Commission (FCC) Form 477 June 2021, data by transmission technology used and speeds offered at Census Block and larger areas. In addition to broadband coverage information, it supplies detailed demographics at fiv",
+  "format": "declarative",
+  "id": "arcgis.61053b0c4000.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Broadband Score \u2014 States",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "61053b0c400047baba7ffab74dd94926",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=61053b0c400047baba7ffab74dd94926",
+    "layerName": "States",
+    "license": "see upstream item/service terms",
+    "modified": 1694571960000,
+    "numViews": 30443,
+    "owner": "dasbury_storymaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jIL9msH9OI208GCb/ArcGIS/rest/services/NBAM_Omnibus_v4b_Living_Atlas_gdb_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

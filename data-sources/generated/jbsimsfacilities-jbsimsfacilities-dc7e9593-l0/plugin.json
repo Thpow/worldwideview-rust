@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/04HiymDgLlsbhaV4/arcgis/rest/services/JBSimsFacilities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'JBSimsFacilities' from 'JBSimsFacilities'. Harbor Island",
+  "format": "declarative",
+  "id": "arcgis.dc7e9593c9a0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "JB Sims Facilities",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dc7e9593c9a041418b4dfee607e7e751",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dc7e9593c9a041418b4dfee607e7e751",
+    "layerName": "JBSimsFacilities",
+    "license": "see upstream item/service terms",
+    "modified": 1697745394000,
+    "numViews": 26137,
+    "owner": "Vanessa.Bauman@hdrinc.com_HDR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/04HiymDgLlsbhaV4/arcgis/rest/services/JBSimsFacilities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

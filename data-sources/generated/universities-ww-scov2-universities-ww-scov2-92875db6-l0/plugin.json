@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/wx8u046p68e0iGuj/arcgis/rest/services/Universities_WW_SCoV2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Universities_WW_SCoV2' from 'Universities_WW_SCoV2'. Universities testing their wastewater for SARS-CoV-2.",
+  "format": "declarative",
+  "id": "arcgis.92875db629f7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Universities WW SCoV2",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "92875db629f7495996427b9fac83a3bb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=92875db629f7495996427b9fac83a3bb",
+    "layerName": "Universities_WW_SCoV2",
+    "license": "see upstream item/service terms",
+    "modified": 1695601200000,
+    "numViews": 177657,
+    "owner": "cnaughton2_ucmerced",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/wx8u046p68e0iGuj/arcgis/rest/services/Universities_WW_SCoV2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/9QlSLDqa0P1cHLhu/arcgis/rest/services/FM_CountyRegion2011/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FM_CountyRegion2011' from 'FM_CountyRegion2011'.",
+  "format": "declarative",
+  "id": "arcgis.bd9af39bf22e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "FM County Region2011",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bd9af39bf22e41f6ad3db2918b7936f7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bd9af39bf22e41f6ad3db2918b7936f7",
+    "layerName": "FM_CountyRegion2011",
+    "license": "see upstream item/service terms",
+    "modified": 1626720705000,
+    "numViews": 221177,
+    "owner": "dylan.severens_GADNRWRD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/9QlSLDqa0P1cHLhu/arcgis/rest/services/FM_CountyRegion2011/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

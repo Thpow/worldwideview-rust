@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ze0XBzU1FXj94DJq/arcgis/rest/services/RU_Cnty_Roads_FEMA_1pct_IA_NJ_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RU_ATLANTIC_Roads_FEMA_1pct_IA_NJ' from 'FEMA 1% Annual Chance Flood Analysis for NJ Roads 20260611 - Statewide Aggregation and Web App Version (Rutgers)'. Inundation analysis for New Jersey roadways conducted by Rutgers University using the FEMA 1% Annual Chance Flood Surface (Rutgers) and NJ Office of GIS's Road Centerlines of NJ \u2013 Next Gen (911). Suitable for aggregating at the state level and for use with web applications.",
+  "format": "declarative",
+  "id": "arcgis.dcfac861949b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "RU ATL",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dcfac861949b455c946cf0b4c69c1af7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dcfac861949b455c946cf0b4c69c1af7",
+    "layerName": "RU_ATLANTIC_Roads_FEMA_1pct_IA_NJ",
+    "license": "see upstream item/service terms",
+    "modified": 1784286501000,
+    "numViews": 98111,
+    "owner": "dejonra_rutgers",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ze0XBzU1FXj94DJq/arcgis/rest/services/RU_Cnty_Roads_FEMA_1pct_IA_NJ_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/GM5KudYVoaALNBe2/arcgis/rest/services/AVL_street_Buffers_Centerlines/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AVL Snow Route Centerline' from 'AVL_street_Buffers_Centerlines Time LYR'. Layer showing the current status of Snow Plow",
+  "format": "declarative",
+  "id": "arcgis.4a48392e54d6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "AVL street Buffers Centerlines Time LYR \u2014 AVL Snow Route Centerline",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4a48392e54d64b9d8b2f843675c818c5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4a48392e54d64b9d8b2f843675c818c5",
+    "layerName": "AVL Snow Route Centerline",
+    "license": "see upstream item/service terms",
+    "modified": 1765386425000,
+    "numViews": 128094,
+    "owner": "CityofAmes",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/GM5KudYVoaALNBe2/arcgis/rest/services/AVL_street_Buffers_Centerlines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

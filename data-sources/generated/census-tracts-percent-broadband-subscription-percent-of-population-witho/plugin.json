@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Census_Tracts_Percent_Broadband_Subscription/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Percent of Population without a Broadband Subscription' from 'Census_Tracts_Percent_Broadband_Subscription'. Census Tracts - Percent of Population without a Broadband Subscription",
+  "format": "declarative",
+  "id": "arcgis.45d7fc003709.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Census Tracts Percent Broadband Subscription \u2014 Percent of Population without a Broadband",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "45d7fc0037094482ad96ff8a36af5ec5",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=45d7fc0037094482ad96ff8a36af5ec5",
+    "layerName": "Percent of Population without a Broadband Subscription",
+    "license": "see upstream item/service terms",
+    "modified": 1756911379000,
+    "numViews": 76337,
+    "owner": "FEMA_HQ_Preparedness_NIC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Census_Tracts_Percent_Broadband_Subscription/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

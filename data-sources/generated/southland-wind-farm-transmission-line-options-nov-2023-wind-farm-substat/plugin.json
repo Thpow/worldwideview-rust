@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/9kxVZCCA82WAfV4x/arcgis/rest/services/Southland_Windfarm_Transmission_Line_Options/FeatureServer/27/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wind Farm Substation' from 'Southland Wind Farm - Transmission Line Options Nov 2023'.",
+  "format": "declarative",
+  "id": "arcgis.f505c15ebe3b.l27",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Southland Wind Farm - Transmission Line Options Nov 2023 \u2014 Wind Farm Substation",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f505c15ebe3b40c881807577dfd85810",
+    "arcgisLayerId": 27,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f505c15ebe3b40c881807577dfd85810",
+    "layerName": "Wind Farm Substation",
+    "license": "see upstream item/service terms",
+    "modified": 1705634272000,
+    "numViews": 36407,
+    "owner": "tom@collaborations",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/9kxVZCCA82WAfV4x/arcgis/rest/services/Southland_Windfarm_Transmission_Line_Options/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

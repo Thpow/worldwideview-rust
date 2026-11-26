@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/LkFvjvW56uBq4pMv/arcgis/rest/services/Houston_Ship_Channel/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Houston_Ship_Channel' from 'Houston Ship Channel'.",
+  "format": "declarative",
+  "id": "arcgis.cbe73ec76d87.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Houston Ship Channel",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cbe73ec76d874afba0541e92d2a5e131",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cbe73ec76d874afba0541e92d2a5e131",
+    "layerName": "Houston_Ship_Channel",
+    "license": "see upstream item/service terms",
+    "modified": 1476378342000,
+    "numViews": 91397,
+    "owner": "phagis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/LkFvjvW56uBq4pMv/arcgis/rest/services/Houston_Ship_Channel/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

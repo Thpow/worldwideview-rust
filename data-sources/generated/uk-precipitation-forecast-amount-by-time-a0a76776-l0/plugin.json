@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qHLhLQrcvEnxjtPr/arcgis/rest/services/UK_Weather_Service_Precipitation_Forecast/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Amount by Time' from 'UK Precipitation Forecast'. UK Precipitation Forecast for the next 72 hours, uses data derived from the NOAA 0.25 Degree Hourly GFS Forecast. This weather forecast is a great way to get regularly updated precipitation data in your maps and apps.",
+  "format": "declarative",
+  "id": "arcgis.a0a76776e867.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "UK Precipitation Forecast \u2014 Amount by Time",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a0a76776e8674eb8bf1e48f7938fa500",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a0a76776e8674eb8bf1e48f7938fa500",
+    "layerName": "Amount by Time",
+    "license": "see upstream item/service terms",
+    "modified": 1795716713000,
+    "numViews": 162323,
+    "owner": "EsriUKContent",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qHLhLQrcvEnxjtPr/arcgis/rest/services/UK_Weather_Service_Precipitation_Forecast/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

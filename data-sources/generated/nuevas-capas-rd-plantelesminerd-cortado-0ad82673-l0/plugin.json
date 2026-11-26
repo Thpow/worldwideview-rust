@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/DYnzeQNyuMo2mJ1o/arcgis/rest/services/nuevas_capas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RD_PlantelesMINERD_cortado' from 'nuevas_capas'.",
+  "format": "declarative",
+  "id": "arcgis.0ad826738183.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "nuevas capas \u2014 RD Planteles Minerd cortado",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0ad8267381834eac9f54ec3d4129a1c5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0ad8267381834eac9f54ec3d4129a1c5",
+    "layerName": "RD_PlantelesMINERD_cortado",
+    "license": "see upstream item/service terms",
+    "modified": 1666982869000,
+    "numViews": 55292,
+    "owner": "mepyd-miguel.montero",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/DYnzeQNyuMo2mJ1o/arcgis/rest/services/nuevas_capas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

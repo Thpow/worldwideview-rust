@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/acgZYxoN5Oj8pDLa/arcgis/rest/services/GeologicRegionsAGOL/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SC Geologic Map' from 'General Geology SC'. This statewide map provides an overview of the geology of South Carolina. It shows simplified geologic units of the state that were created from generalizing more detailed, larger scale information. The descriptions of these units reveal the types of",
+  "format": "declarative",
+  "id": "arcgis.a89e3a066d13.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "General Geology SC \u2014 SC Geologic Map",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a89e3a066d134163aa98ebbeedb895b7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a89e3a066d134163aa98ebbeedb895b7",
+    "layerName": "SC Geologic Map",
+    "license": "see upstream item/service terms",
+    "modified": 1793631826000,
+    "numViews": 201778,
+    "owner": "Geology_scdnr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/acgZYxoN5Oj8pDLa/arcgis/rest/services/GeologicRegionsAGOL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

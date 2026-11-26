@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/7vxqqNxnsIHE3EKt/arcgis/rest/services/Wind_Farms_2_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'windfarms_production080220221706_XYTableToPoint' from 'Wind_Farms_2_WFL1'. Wind_Farms_2",
+  "format": "declarative",
+  "id": "arcgis.032dbb9c4881.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Wind Farms 2",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "032dbb9c48814185a626c26d4bdcd614",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=032dbb9c48814185a626c26d4bdcd614",
+    "layerName": "windfarms_production080220221706_XYTableToPoint",
+    "license": "see upstream item/service terms",
+    "modified": 1644413379000,
+    "numViews": 125998,
+    "owner": "ak3v19",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/7vxqqNxnsIHE3EKt/arcgis/rest/services/Wind_Farms_2_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

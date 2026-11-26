@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HrMiNYsSqqPpLTDE/arcgis/rest/services/Sunshine_upload2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'QLD_WETLAND_AREAS_Clip' from 'Sunshine_upload2'. Second upload for the Maroochy and Moololah map journal",
+  "format": "declarative",
+  "id": "arcgis.5dc9b6cf81a4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Sunshine upload2 \u2014 QLD Wetland AREAS Clip",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5dc9b6cf81a44642afb8a0abbd3802b8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5dc9b6cf81a44642afb8a0abbd3802b8",
+    "layerName": "QLD_WETLAND_AREAS_Clip",
+    "license": "see upstream item/service terms",
+    "modified": 1505358959000,
+    "numViews": 119992,
+    "owner": "wetlands_qgsp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HrMiNYsSqqPpLTDE/arcgis/rest/services/Sunshine_upload2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

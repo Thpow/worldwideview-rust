@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/iA7fZQOnjY9D67Zx/arcgis/rest/services/OSM_AU_Landuse/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'OSM_AU_Landuse' from 'OpenStreetMap Landuse Areas for Australia and Oceania'. This feature layer provides access to OpenStreetMap landuse areas data for Australia and Oceania, which is updated frequently. Zoom in to medium scales (e.g. 1:80k) to see the features display. Click on layer for popup.",
+  "format": "declarative",
+  "id": "arcgis.673845b78736.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Open Street Map Landuse Areas for Australia and Oceania \u2014 OSM AU Landuse",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "673845b787364a059cdeaa733882505d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=673845b787364a059cdeaa733882505d",
+    "layerName": "OSM_AU_Landuse",
+    "license": "see upstream item/service terms",
+    "modified": 1719610652000,
+    "numViews": 115108,
+    "owner": "smoore3_osm",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/iA7fZQOnjY9D67Zx/arcgis/rest/services/OSM_AU_Landuse/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

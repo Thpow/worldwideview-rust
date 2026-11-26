@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/WbGEgSzGTEPg4fr6/arcgis/rest/services/Fiber_Layer_AGOL/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Windstream Fiber' from 'Fiber_Layer_AGOL'. Fiber layer that includes Windstream Fiber, Fiber Optic Cable Ring, Fiber Extras, Conterra Fiber",
+  "format": "declarative",
+  "id": "arcgis.cd3289036f35.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Fiber Layer AGOL \u2014 Windstream Fiber",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cd3289036f35482b97b09046af59d24f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cd3289036f35482b97b09046af59d24f",
+    "layerName": "Windstream Fiber",
+    "license": "see upstream item/service terms",
+    "modified": 1703256919000,
+    "numViews": 57311,
+    "owner": "GIS_Admin_statesvillegis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/WbGEgSzGTEPg4fr6/arcgis/rest/services/Fiber_Layer_AGOL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

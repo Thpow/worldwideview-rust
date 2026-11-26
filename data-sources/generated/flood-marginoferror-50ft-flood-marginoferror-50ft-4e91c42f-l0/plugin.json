@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/0mhlGDIUKwQF6tnJ/arcgis/rest/services/Flood_MarginOfError_50ft/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flood_MarginOfError_50ft' from 'Flood_MarginOfError_50ft'. Citywide Geographic Information System (GIS) layer that shows areas of potential flooding under the Extreme Stormwater Flood with 2050 Sea Level Rise scenario. Please see the New York City Stormwater Resiliency Plan for more information. Please direct questions or comments to StormwaterResiliency@cityhall.nyc.gov. https://www1.nyc.gov/assets/orr/pd",
+  "format": "declarative",
+  "id": "arcgis.4e91c42f3988.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Flood Margin Of Error 50ft",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4e91c42f3988460e9ba3ee5ebb75615d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4e91c42f3988460e9ba3ee5ebb75615d",
+    "layerName": "Flood_MarginOfError_50ft",
+    "license": "see upstream item/service terms",
+    "modified": 1753191110000,
+    "numViews": 68597,
+    "owner": "cheungy",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/0mhlGDIUKwQF6tnJ/arcgis/rest/services/Flood_MarginOfError_50ft/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

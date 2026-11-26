@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/fBDXdj7Zh91YF2mv/arcgis/rest/services/Runner_Proposed_Changes_6_8_25_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Gig Harbor Runner' from 'Runner Boundaries'. Pierce Transit Runner Zones",
+  "format": "declarative",
+  "id": "arcgis.5bd6054779c9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Runner Boundaries \u2014 Gig Harbor Runner",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5bd6054779c9475694d535242909cdc7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5bd6054779c9475694d535242909cdc7",
+    "layerName": "Gig Harbor Runner",
+    "license": "see upstream item/service terms",
+    "modified": 1787948527000,
+    "numViews": 117947,
+    "owner": "benns_piercetransit",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/fBDXdj7Zh91YF2mv/arcgis/rest/services/Runner_Proposed_Changes_6_8_25_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

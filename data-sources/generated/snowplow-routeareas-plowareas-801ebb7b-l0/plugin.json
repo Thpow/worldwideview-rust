@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/SnowPlow_RouteAreas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PlowAreas' from 'SnowPlow_RouteAreas'. This map is for updating the plow areas ",
+  "format": "declarative",
+  "id": "arcgis.801ebb7b7c84.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "SnowPlow RouteAreas \u2014 PlowAreas",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "801ebb7b7c84470295e004ff5fc66665",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=801ebb7b7c84470295e004ff5fc66665",
+    "layerName": "PlowAreas",
+    "license": "see upstream item/service terms",
+    "modified": 1790022765000,
+    "numViews": 70202,
+    "owner": "BC_014",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/SnowPlow_RouteAreas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

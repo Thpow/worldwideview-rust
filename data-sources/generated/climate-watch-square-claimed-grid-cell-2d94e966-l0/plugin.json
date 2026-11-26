@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/lDFzr3JyGEn5Eymu/arcgis/rest/services/ClaimedGridCell/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Claimed Grid Cell' from 'Climate Watch Square'. Climate Watch Square - Climate Watch program volunteers can cliam square from this feature layer. Each square has several species and a summer and winter value. Volunteers may claim one or many species by season (summer or winter). ",
+  "format": "declarative",
+  "id": "arcgis.2d94e966ac56.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Climate Watch Square \u2014 Claimed Grid Cell",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2d94e966ac564b339999b93cdac96641",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2d94e966ac564b339999b93cdac96641",
+    "layerName": "Claimed Grid Cell",
+    "license": "see upstream item/service terms",
+    "modified": 1749739335000,
+    "numViews": 87339,
+    "owner": "ryan.hobbs@audubon.org_audubon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/lDFzr3JyGEn5Eymu/arcgis/rest/services/ClaimedGridCell/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

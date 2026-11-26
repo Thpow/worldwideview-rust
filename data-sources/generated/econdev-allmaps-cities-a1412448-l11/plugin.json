@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/W1uyphp8h2tna3qJ/arcgis/rest/services/Econdev_ALLMAPS/FeatureServer/11/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cities' from 'Econdev_ALLMAPS'. all maps",
+  "format": "declarative",
+  "id": "arcgis.a14124483b3f.l11",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Econdev Allmaps \u2014 Cities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a14124483b3f45ad978b9e051e598e01",
+    "arcgisLayerId": 11,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a14124483b3f45ad978b9e051e598e01",
+    "layerName": "Cities",
+    "license": "see upstream item/service terms",
+    "modified": 1622051769000,
+    "numViews": 53695,
+    "owner": "tbrereto_UO_online",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/W1uyphp8h2tna3qJ/arcgis/rest/services/Econdev_ALLMAPS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

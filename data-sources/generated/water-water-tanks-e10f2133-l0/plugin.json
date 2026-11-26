@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/X3EAXocno9eyvCvV/arcgis/rest/services/WATER/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water_Tanks' from 'WATER'. Water utility asset infrastructure in Edmond, OK.",
+  "format": "declarative",
+  "id": "arcgis.e10f21336fa7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "WATER \u2014 Water Tanks",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e10f21336fa748719b3bf758a234f0f0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e10f21336fa748719b3bf758a234f0f0",
+    "layerName": "Water_Tanks",
+    "license": "see upstream item/service terms",
+    "modified": 1781120663000,
+    "numViews": 46178,
+    "owner": "mottesen_trimble",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/X3EAXocno9eyvCvV/arcgis/rest/services/WATER/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

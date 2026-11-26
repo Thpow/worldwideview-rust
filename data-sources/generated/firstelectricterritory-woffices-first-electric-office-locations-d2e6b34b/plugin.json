@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/0IxqxcQ3RuIhCk9w/arcgis/rest/services/FirstElectricTerritory_wOffices/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'First Electric Office Locations' from 'FirstElectricTerritory_wOffices'. First Electric territory and office locations.",
+  "format": "declarative",
+  "id": "arcgis.d2e6b34b6033.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "First Electric Territory wOffices \u2014 First Electric Office Locations (tim.mcleod)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d2e6b34b6033427a986dca670eba3a82",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d2e6b34b6033427a986dca670eba3a82",
+    "layerName": "First Electric Office Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1562599172000,
+    "numViews": 50554,
+    "owner": "tim.mcleod",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/0IxqxcQ3RuIhCk9w/arcgis/rest/services/FirstElectricTerritory_wOffices/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

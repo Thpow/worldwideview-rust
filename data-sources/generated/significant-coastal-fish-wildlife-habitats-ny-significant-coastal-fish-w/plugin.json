@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/okXm0pb6aWH6XOGI/arcgis/rest/services/SigHabs_NYSDOS_2014_new/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Significant Coastal Fish & Wildlife Habitats - NY' from 'Significant Coastal Fish & Wildlife Habitats - NY'. The dataset consists of boundaries of Significant Coastal Fish and Wildlife Habitats (SCFWH) as identified by NYS Department of State.",
+  "format": "declarative",
+  "id": "arcgis.bfd454f77fbe.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Significant Coastal Fish & Wildlife Habitats - NY",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bfd454f77fbe4598bb04adea2563acd9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bfd454f77fbe4598bb04adea2563acd9",
+    "layerName": "Significant Coastal Fish & Wildlife Habitats - NY",
+    "license": "see upstream item/service terms",
+    "modified": 1728330221000,
+    "numViews": 108071,
+    "owner": "NYSDOS_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/okXm0pb6aWH6XOGI/arcgis/rest/services/SigHabs_NYSDOS_2014_new/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

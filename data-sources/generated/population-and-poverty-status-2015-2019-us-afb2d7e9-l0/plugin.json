@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/DlJzJLOZpPXmMpWi/arcgis/rest/services/Population_and_Poverty_Status_2019/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'US' from 'Population and Poverty Status 2015-2019'. This layer contains the 2015-2019 release of data from the American Community Survey (ACS) about Population and Poverty Status. These are 5-year estimates shown by state and county.",
+  "format": "declarative",
+  "id": "arcgis.afb2d7e9dac2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Population and Poverty Status 2015-2019",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "afb2d7e9dac244079ceb225a2277bdfa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=afb2d7e9dac244079ceb225a2277bdfa",
+    "layerName": "US",
+    "license": "see upstream item/service terms",
+    "modified": 1712168812000,
+    "numViews": 46030,
+    "owner": "Census_OpenData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/DlJzJLOZpPXmMpWi/arcgis/rest/services/Population_and_Poverty_Status_2019/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

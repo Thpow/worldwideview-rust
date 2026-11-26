@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/9ryyft1AtdG7MeaX/arcgis/rest/services/Hydrogen_Demand__Transport__WFL1/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ferries - Hydrogen' from 'Hydrogen Demand _Transport__WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.f704116a6470.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Hydrogen Demand Transport \u2014 Ferries - Hydrogen",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f704116a64704eb0b31a241fa9b1c3cc",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f704116a64704eb0b31a241fa9b1c3cc",
+    "layerName": "Ferries - Hydrogen",
+    "license": "see upstream item/service terms",
+    "modified": 1683301653000,
+    "numViews": 78197,
+    "owner": "rodger_scotent",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/9ryyft1AtdG7MeaX/arcgis/rest/services/Hydrogen_Demand__Transport__WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

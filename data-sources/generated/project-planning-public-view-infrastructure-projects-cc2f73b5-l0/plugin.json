@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/7WaXTZEsI88qiQGw/arcgis/rest/services/Project_Planning_Public_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Infrastructure Projects' from 'Project Planning Public View'. A feature layer of capital planning and construction projects that have been funded and are either in the design or construction phase of the project. ",
+  "format": "declarative",
+  "id": "arcgis.cc2f73b59e71.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Project Planning Public View \u2014 Infrastructure Projects",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cc2f73b59e714fadabcc8be990c664bc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cc2f73b59e714fadabcc8be990c664bc",
+    "layerName": "Infrastructure Projects",
+    "license": "see upstream item/service terms",
+    "modified": 1715175258000,
+    "numViews": 57104,
+    "owner": "wsims6_GTFacilities",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/7WaXTZEsI88qiQGw/arcgis/rest/services/Project_Planning_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

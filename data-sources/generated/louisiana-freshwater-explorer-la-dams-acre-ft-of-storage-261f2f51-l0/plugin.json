@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/F7DSX1DSNSiWmOqh/arcgis/rest/services/LA_Freshwater_Explorer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LA dams (acre-ft of storage)' from 'Louisiana Freshwater Explorer'.",
+  "format": "declarative",
+  "id": "arcgis.261f2f51c33a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Louisiana Freshwater Explorer \u2014 LA dams (acre-ft of storage)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "261f2f51c33a475aaa4108f76d1665e1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=261f2f51c33a475aaa4108f76d1665e1",
+    "layerName": "LA dams (acre-ft of storage)",
+    "license": "see upstream item/service terms",
+    "modified": 1727115821000,
+    "numViews": 52378,
+    "owner": "damaris.crews@tnc.org_TNC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/F7DSX1DSNSiWmOqh/arcgis/rest/services/LA_Freshwater_Explorer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

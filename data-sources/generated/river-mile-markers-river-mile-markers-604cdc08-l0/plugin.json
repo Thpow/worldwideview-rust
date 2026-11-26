@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_river_mile_markers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'River Mile Markers' from 'River Mile Markers'. The Navigation Mile Marker dataset is a collection of over 11,000 waterway milepoints that describe the physical locations of individual mile-markers along inland navigation waterways in the United States. The file includes data primarily sourced from the Corps of Engineers Inland Electronic Navigation Charts (IENC) and additionally contains milepo",
+  "format": "declarative",
+  "id": "arcgis.604cdc08fe7d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "River Mile Markers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "604cdc08fe7d43cb90a0584a0b198875",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=604cdc08fe7d43cb90a0584a0b198875",
+    "layerName": "River Mile Markers",
+    "license": "see upstream item/service terms",
+    "modified": 1773157904000,
+    "numViews": 127930,
+    "owner": "usace_iwr_cac",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/usace_river_mile_markers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

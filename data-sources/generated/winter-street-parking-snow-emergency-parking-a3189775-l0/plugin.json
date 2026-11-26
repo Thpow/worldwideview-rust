@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/WinterStreetParking/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Snow Emergency Parking' from 'Winter Street Parking'. Layers describe various parking scenarios depending on snow conditions.",
+  "format": "declarative",
+  "id": "arcgis.a3189775e0ea.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Winter Street Parking \u2014 Snow Emergency Parking",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a3189775e0ea4f00aeabb83fbab53525",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a3189775e0ea4f00aeabb83fbab53525",
+    "layerName": "Snow Emergency Parking",
+    "license": "see upstream item/service terms",
+    "modified": 1660935832000,
+    "numViews": 146762,
+    "owner": "Al.Davison@ci.stpaul.mn.us_stpaul",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/WinterStreetParking/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

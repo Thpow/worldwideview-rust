@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/ihRA6Ia7xOeMbqC0/arcgis/rest/services/OSR_Viewer_WMS_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Height of tide' from 'OSR_Viewer_WMS_WFL1'. OSR viewer kaart",
+  "format": "declarative",
+  "id": "arcgis.af896cf1db88.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "OSR Viewer WMS \u2014 Height of tide",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "af896cf1db8847f1bdce853ed2bef082",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=af896cf1db8847f1bdce853ed2bef082",
+    "layerName": "Height of tide",
+    "license": "see upstream item/service terms",
+    "modified": 1733752119000,
+    "numViews": 124419,
+    "owner": "WB.Hell@portofrotterdam.com_portmaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/ihRA6Ia7xOeMbqC0/arcgis/rest/services/OSR_Viewer_WMS_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/lRJ41OMLKVzeJ7sN/arcgis/rest/services/UA_112_PAFIO_2023_02/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'R1360_Chemins' from 'UA 112 PAFIO 2023 02'.",
+  "format": "declarative",
+  "id": "arcgis.9f9c1b1acf63.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "R1360 Chemins",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9f9c1b1acf6343a893f57b8fbab3fc65",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9f9c1b1acf6343a893f57b8fbab3fc65",
+    "layerName": "R1360_Chemins",
+    "license": "see upstream item/service terms",
+    "modified": 1683637074000,
+    "numViews": 90919,
+    "owner": "TGIRT_Gaspesie",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/lRJ41OMLKVzeJ7sN/arcgis/rest/services/UA_112_PAFIO_2023_02/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

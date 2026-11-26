@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/bhpkCkUG1RNSYxqM/arcgis/rest/services/MAP_Goulburn_MER_Core_Map_2_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flow_Direction_Combined' from 'MAP_Goulburn_MER_Core_Map_2_WFL1'. Basemap used for Goulburn MER StoryMap",
+  "format": "declarative",
+  "id": "arcgis.6fd324b31ee8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "MAP Goulburn MER Core Map 2 \u2014 Flow Direction Combined",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6fd324b31ee849c2a41581544325103e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6fd324b31ee849c2a41581544325103e",
+    "layerName": "Flow_Direction_Combined",
+    "license": "see upstream item/service terms",
+    "modified": 1668056151000,
+    "numViews": 104152,
+    "owner": "REPORTING",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/bhpkCkUG1RNSYxqM/arcgis/rest/services/MAP_Goulburn_MER_Core_Map_2_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

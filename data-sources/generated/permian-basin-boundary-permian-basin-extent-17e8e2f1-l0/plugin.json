@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/HJzJQeO8rbTv2jiF/arcgis/rest/services/permian_basin_extent/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'permian_basin_extent' from 'Permian Basin Boundary'. This feature class/shapefile represents the Permian Basin extent. Source: EIA based on DrillingInfo Inc., Bureau of Economic Geology, and U.S. Geological Survey. Created December 2017.",
+  "format": "declarative",
+  "id": "arcgis.17e8e2f1b238.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Permian Basin Boundary \u2014 permian basin extent",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "17e8e2f1b2384085b4265d769959a86d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=17e8e2f1b2384085b4265d769959a86d",
+    "layerName": "permian_basin_extent",
+    "license": "see upstream item/service terms",
+    "modified": 1586196166000,
+    "numViews": 99581,
+    "owner": "StoneEnvironmental_edfmaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/HJzJQeO8rbTv2jiF/arcgis/rest/services/permian_basin_extent/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

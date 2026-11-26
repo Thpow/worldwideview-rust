@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/podPgqZpl75POnBL/arcgis/rest/services/WestpowerUnplannedOutageLayer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Unplanned Outages' from 'WestpowerUnplannedOutageLayer'. Unplanned Westpower Outages During Severe Events",
+  "format": "declarative",
+  "id": "arcgis.ed638e2c4cbf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Westpower Unplanned Outage Layer \u2014 Unplanned Outages",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ed638e2c4cbf4f5aadb1892028ee56c3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ed638e2c4cbf4f5aadb1892028ee56c3",
+    "layerName": "Unplanned Outages",
+    "license": "see upstream item/service terms",
+    "modified": 1676576624000,
+    "numViews": 186386,
+    "owner": "deanfrench",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/podPgqZpl75POnBL/arcgis/rest/services/WestpowerUnplannedOutageLayer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

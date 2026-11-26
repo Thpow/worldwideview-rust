@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/9zdKz4c9IFXMrlCe/arcgis/rest/services/LandslideScarps/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MORGAN_LANDSLIDE_SCARPS' from 'LandslideScarps'.",
+  "format": "declarative",
+  "id": "arcgis.2dade236030c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Morgan Landslide Scarps",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2dade236030c42b8affca05edaf7fa5b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2dade236030c42b8affca05edaf7fa5b",
+    "layerName": "MORGAN_LANDSLIDE_SCARPS",
+    "license": "see upstream item/service terms",
+    "modified": 1713892567000,
+    "numViews": 32569,
+    "owner": "MCPlanningTwo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/9zdKz4c9IFXMrlCe/arcgis/rest/services/LandslideScarps/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

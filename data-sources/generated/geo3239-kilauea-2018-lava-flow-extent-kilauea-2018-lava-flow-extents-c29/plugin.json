@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/Kilauea_2018_Lava_Flow_Extents/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Kilauea 2018 Lava Flow Extents' from 'GEO3239 Kilauea 2018 Lava Flow Extent'. In May 2018, the Kilauea volcano on Hawaii\u2019s Big Island erupted from new fissures. This layer represents the generalized extents of the most active fissures and resulting lava flows.",
+  "format": "declarative",
+  "id": "arcgis.c29509cbf6ad.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Kilauea 2018 Lava Flow Extents",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c29509cbf6ad4c4e8a32557e43ed5e5a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c29509cbf6ad4c4e8a32557e43ed5e5a",
+    "layerName": "Kilauea 2018 Lava Flow Extents",
+    "license": "see upstream item/service terms",
+    "modified": 1729068866000,
+    "numViews": 54164,
+    "owner": "dtm202_uoe",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/Kilauea_2018_Lava_Flow_Extents/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

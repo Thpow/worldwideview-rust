@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/kXwWWeP6QRuTrV6b/arcgis/rest/services/Sea_Level_Rise/FeatureServer/13/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CA_SLR_0ft' from 'Sea Level Rise'.",
+  "format": "declarative",
+  "id": "arcgis.290ce7413b24.l13",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Sea Level Rise \u2014 CA SLR 0ft",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "290ce7413b244d51aec412e9efb3f285",
+    "arcgisLayerId": 13,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=290ce7413b244d51aec412e9efb3f285",
+    "layerName": "CA_SLR_0ft",
+    "license": "see upstream item/service terms",
+    "modified": 1666203348000,
+    "numViews": 66684,
+    "owner": "sohrabmikanik",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/kXwWWeP6QRuTrV6b/arcgis/rest/services/Sea_Level_Rise/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

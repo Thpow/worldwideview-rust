@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/RPib7qXCWNRDsyk1/arcgis/rest/services/SurveyCatalogue_PROD/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sample locations' from 'SurveyCatalogue_PROD'. NOD Survey Catalogue includes metadata about performed surveys with purpose of discovering mineral deposits on the Norwegian continental shelf.",
+  "format": "declarative",
+  "id": "arcgis.3ea1e698483c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Survey Catalogue PROD \u2014 Sample locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3ea1e698483c40d7b9f5f69df698d2cd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3ea1e698483c40d7b9f5f69df698d2cd",
+    "layerName": "Sample locations",
+    "license": "see upstream item/service terms",
+    "modified": 1732727675000,
+    "numViews": 86702,
+    "owner": "app.prod-NPD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/RPib7qXCWNRDsyk1/arcgis/rest/services/SurveyCatalogue_PROD/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

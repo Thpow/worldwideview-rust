@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/jjVcwHv9AQEq3DH3/arcgis/rest/services/Bus_Stops/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bus_Stops' from 'Bus Routes and Stops'. Ocean City Seasonal Bus Routes and Stops",
+  "format": "declarative",
+  "id": "arcgis.85a0d62d9524.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Bus Routes and Stops \u2014 Bus Stops",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "85a0d62d95244698bbe9d0141e3c509c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=85a0d62d95244698bbe9d0141e3c509c",
+    "layerName": "Bus_Stops",
+    "license": "see upstream item/service terms",
+    "modified": 1728659916000,
+    "numViews": 211863,
+    "owner": "TOCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/jjVcwHv9AQEq3DH3/arcgis/rest/services/Bus_Stops/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

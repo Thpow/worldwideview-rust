@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/cNDCgk1JvyCTzUa8/arcgis/rest/services/Airport_MIMU_2021/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airport_MIMU_2021' from 'Myanmar Airports'. Location of Airports in Myanmar. Attributes include airport Identification, airport Condition(Active, Not Active, Not Useabel and Military Base ).",
+  "format": "declarative",
+  "id": "arcgis.cc8c0dac3a83.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Myanmar Airports \u2014 Airport MIMU 2021",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cc8c0dac3a834336bf1274655c6bf94d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cc8c0dac3a834336bf1274655c6bf94d",
+    "layerName": "Airport_MIMU_2021",
+    "license": "see upstream item/service terms",
+    "modified": 1791185760000,
+    "numViews": 55179,
+    "owner": "mimuwebgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/cNDCgk1JvyCTzUa8/arcgis/rest/services/Airport_MIMU_2021/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

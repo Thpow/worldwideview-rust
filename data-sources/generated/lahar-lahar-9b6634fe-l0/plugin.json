@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/5K6vnOH0GkPyJs6A/arcgis/rest/services/Lahar/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lahar' from 'Lahar'. Provide information on lahars related to volcanic hazards in Washington State.",
+  "format": "declarative",
+  "id": "arcgis.9b6634fee849.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Lahar",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9b6634fee849453c885765a5e1901737",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9b6634fee849453c885765a5e1901737",
+    "layerName": "Lahar",
+    "license": "see upstream item/service terms",
+    "modified": 1639003903000,
+    "numViews": 63935,
+    "owner": "SCorwin@PuyallupWA.gov_puyallup",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/5K6vnOH0GkPyJs6A/arcgis/rest/services/Lahar/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

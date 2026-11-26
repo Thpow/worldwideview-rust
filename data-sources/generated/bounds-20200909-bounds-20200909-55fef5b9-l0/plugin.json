@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ul2HkPnjmlM1iEE4/arcgis/rest/services/bounds_20200909/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'bounds_20200909' from 'bounds_20200909'. This datalayer provides the legistlatively authoritized town boundaries for Pepperell.",
+  "format": "declarative",
+  "id": "arcgis.55fef5b9d1b9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "bounds 20200909",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "55fef5b9d1b9486d9ea26539be567269",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=55fef5b9d1b9486d9ea26539be567269",
+    "layerName": "bounds_20200909",
+    "license": "see upstream item/service terms",
+    "modified": 1604517283000,
+    "numViews": 36885,
+    "owner": "PepperellAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ul2HkPnjmlM1iEE4/arcgis/rest/services/bounds_20200909/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

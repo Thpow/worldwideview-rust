@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/FWS_R7_Realty_FWS_Managed_Marine_Coastline_feature_layer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FWS Managed Marine Coastline' from 'FWS_R7_Realty_FWS_Managed_Marine_Coastline_feature_layer'. This feature service depicts marine coastline in Alaska that is managed by the U.S. Fish and Wildlife Service. It shows those portions of the marine coastline which are adjacent to public land administered as National Wildlife Refuges by the U.S. Fish and Wildlife Service.",
+  "format": "declarative",
+  "id": "arcgis.d1376e93813d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "FWS R7 Realty FWS Managed Marine Coastline",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d1376e93813d41edbca2ab7b8eca236d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d1376e93813d41edbca2ab7b8eca236d",
+    "layerName": "FWS Managed Marine Coastline",
+    "license": "see upstream item/service terms",
+    "modified": 1794884949000,
+    "numViews": 125890,
+    "owner": "scott_mcgee@fws.gov_fws",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/FWS_R7_Realty_FWS_Managed_Marine_Coastline_feature_layer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/zEv9BLFdYq38maPG/arcgis/rest/services/OP_CoastalWetland/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'OP_CoastalWetland' from 'OP_CoastalWetland'. Coastal Wetland download from GeoHub for the Official Plan. Updated May 21, 2025",
+  "format": "declarative",
+  "id": "arcgis.2f1a4ca10d25.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "OP Coastal Wetland",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2f1a4ca10d254b5e8cd63c29643964d6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2f1a4ca10d254b5e8cd63c29643964d6",
+    "layerName": "OP_CoastalWetland",
+    "license": "see upstream item/service terms",
+    "modified": 1786559986000,
+    "numViews": 165394,
+    "owner": "Sade",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/zEv9BLFdYq38maPG/arcgis/rest/services/OP_CoastalWetland/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

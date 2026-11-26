@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/S9th0jAJ7bqgIRjw/arcgis/rest/services/NEIGHBOURHOOD_APP_ASSAULT/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NEIGHBOURHOOD_ASSAULT' from 'NEIGHBOURHOOD_APP_ASSAULT'. Assault for Neighbourhood Crime App",
+  "format": "declarative",
+  "id": "arcgis.231efe3c1c8a.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Neighbourhood APP Assault \u2014 Neighbourhood Assault",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "231efe3c1c8a45bc8badd56bc8e82a72",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=231efe3c1c8a45bc8badd56bc8e82a72",
+    "layerName": "NEIGHBOURHOOD_ASSAULT",
+    "license": "see upstream item/service terms",
+    "modified": 1770069409000,
+    "numViews": 216770,
+    "owner": "TorontoPoliceService",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/S9th0jAJ7bqgIRjw/arcgis/rest/services/NEIGHBOURHOOD_APP_ASSAULT/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

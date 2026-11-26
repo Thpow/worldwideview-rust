@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Db1xAiSxphB6ddWB/arcgis/rest/services/HurricanePrepOnline/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Category1Max' from 'HurricanePrepOnline'. Hurricane prep layers",
+  "format": "declarative",
+  "id": "arcgis.5e1e8ccca5e3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Hurricane Prep Online \u2014 Category1 Max",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5e1e8ccca5e34552aa7882a2c6bd1b5a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5e1e8ccca5e34552aa7882a2c6bd1b5a",
+    "layerName": "Category1Max",
+    "license": "see upstream item/service terms",
+    "modified": 1445521760000,
+    "numViews": 176721,
+    "owner": "harrellj.domops",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Db1xAiSxphB6ddWB/arcgis/rest/services/HurricanePrepOnline/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

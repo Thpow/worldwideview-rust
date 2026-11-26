@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/Klamath_Basin_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Klamath_Dams' from 'R8 FAC Klamath Basin_WFL1'. Layers for the Klamath Basin web map. These layers include location of dams, polyline layer of Klamath mainstem and transect breaks of Arcata U.S. Fish and Wildlife Service Fisheries and Aquatic Conservation Program's escapement monitoring. ",
+  "format": "declarative",
+  "id": "arcgis.b618e743ade3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "R8 FAC Klamath Basin \u2014 Klamath Dams",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b618e743ade34eafa5a3b27409ead2f2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b618e743ade34eafa5a3b27409ead2f2",
+    "layerName": "Klamath_Dams",
+    "license": "see upstream item/service terms",
+    "modified": 1622049681000,
+    "numViews": 46555,
+    "owner": "samantha_adams@fws.gov_fws",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/Klamath_Basin_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

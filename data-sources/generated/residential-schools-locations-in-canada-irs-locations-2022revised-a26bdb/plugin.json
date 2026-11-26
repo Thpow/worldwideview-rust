@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/8re8zVMbPpUvIikO/arcgis/rest/services/Residential_Schools_Locations_in_Canada/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IRS_Locations_2022revised' from 'Residential Schools Locations in Canada'. The Residential Schools Locations Dataset contains the locations (latitude and longitude) of Residential Schools and student hostels operated by the federal government in Canada. All the residential schools and hostels that are listed in the Indian Residential School Settlement Agreement (IRRSA) are included in this data set. The dataset doesn\u2019t in",
+  "format": "declarative",
+  "id": "arcgis.a26bdb7b7ad4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Residential Schools Locations in Canada \u2014 IRS Locations 2022revised",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a26bdb7b7ad44c9d86f84a2ffcd606a4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a26bdb7b7ad44c9d86f84a2ffcd606a4",
+    "layerName": "IRS_Locations_2022revised",
+    "license": "see upstream item/service terms",
+    "modified": 1662502074000,
+    "numViews": 77143,
+    "owner": "LeddyADC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/8re8zVMbPpUvIikO/arcgis/rest/services/Residential_Schools_Locations_in_Canada/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

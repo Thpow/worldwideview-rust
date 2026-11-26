@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/G0h1rMzpOti8zvlB/arcgis/rest/services/BCMT_Marine_Trails_New/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BCMT_Marine_Trails_New' from 'BCMT_Marine_Trails_New'. New configuration of BCMT Marine Trails layer including optimized length field, photo attachments, and more information",
+  "format": "declarative",
+  "id": "arcgis.1fd6e1739699.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "BCMT Marine Trails New",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1fd6e1739699417f96a8b20f1b38861f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1fd6e1739699417f96a8b20f1b38861f",
+    "layerName": "BCMT_Marine_Trails_New",
+    "license": "see upstream item/service terms",
+    "modified": 1765323511000,
+    "numViews": 154377,
+    "owner": "dev_bcmt",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/G0h1rMzpOti8zvlB/arcgis/rest/services/BCMT_Marine_Trails_New/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

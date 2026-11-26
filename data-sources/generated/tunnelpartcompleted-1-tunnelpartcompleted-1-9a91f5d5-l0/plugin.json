@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/Y8DAeQYFiE82bN2a/arcgis/rest/services/TunnelPartCompleted_1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TunnelPartCompleted_1' from 'TunnelPartCompleted_1'. CRRDA",
+  "format": "declarative",
+  "id": "arcgis.9a91f5d51c92.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Tunnel Part Completed 1",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9a91f5d51c9249038f4bdd00f84bf52b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9a91f5d51c9249038f4bdd00f84bf52b",
+    "layerName": "TunnelPartCompleted_1",
+    "license": "see upstream item/service terms",
+    "modified": 1762819969000,
+    "numViews": 69972,
+    "owner": "GIS@CRRDA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/Y8DAeQYFiE82bN2a/arcgis/rest/services/TunnelPartCompleted_1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/LGtNQDlIZBdntoA9/arcgis/rest/services/CHILDMORTCO16/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CHILDMORTCO16' from '\tCHILD MORTALITY, ALL CAUSES, NEW MEXICO COUNTIES, 2016 - CHILDMORTCO16'. Numbers and rates of child deaths from all causes for five age groups (0-19 years, 0-14 years, 10-19 years, 10-14 years, 15-19 years), in NM Counties, 2016",
+  "format": "declarative",
+  "id": "arcgis.2b254979bae4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CHILD Mortality, ALL Causes, NEW Mexico Counties, 2016 - CHILDMORTCO16",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2b254979bae448bcada2715c5b5ac240",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2b254979bae448bcada2715c5b5ac240",
+    "layerName": "CHILDMORTCO16",
+    "license": "see upstream item/service terms",
+    "modified": 1751486420000,
+    "numViews": 33510,
+    "owner": "EMcRae_NMCDC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/LGtNQDlIZBdntoA9/arcgis/rest/services/CHILDMORTCO16/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

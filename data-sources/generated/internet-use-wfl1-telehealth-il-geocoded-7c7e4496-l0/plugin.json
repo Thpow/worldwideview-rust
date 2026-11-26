@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/GL0fWlNkwysZaKeV/arcgis/rest/services/Internet_Use_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Telehealth_IL_Geocoded' from 'Internet Use_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.7c7e44965c79.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Internet Use \u2014 Telehealth IL Geocoded",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7c7e44965c7944af8bc4d73477fb137c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7c7e44965c7944af8bc4d73477fb137c",
+    "layerName": "Telehealth_IL_Geocoded",
+    "license": "see upstream item/service terms",
+    "modified": 1711346646000,
+    "numViews": 30767,
+    "owner": "kkhant2@illinois.edu_UnivofIllinois_1190444167",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/GL0fWlNkwysZaKeV/arcgis/rest/services/Internet_Use_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

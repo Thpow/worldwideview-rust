@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/4ezfu5dIwH83BUNL/arcgis/rest/services/Michigan_Food_Insecurity_Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Food Bank Council of Michigan' from 'Michigan_Food_Insecurity_Map_WFL1'. michigan food insecurity map",
+  "format": "declarative",
+  "id": "arcgis.59b7d604101b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Michigan Food Insecurity Map \u2014 Food Bank Council of Michigan",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "59b7d604101b43af82602ceafe8990e9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=59b7d604101b43af82602ceafe8990e9",
+    "layerName": "Food Bank Council of Michigan",
+    "license": "see upstream item/service terms",
+    "modified": 1647544271000,
+    "numViews": 81986,
+    "owner": "sjubaed_umich",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/4ezfu5dIwH83BUNL/arcgis/rest/services/Michigan_Food_Insecurity_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

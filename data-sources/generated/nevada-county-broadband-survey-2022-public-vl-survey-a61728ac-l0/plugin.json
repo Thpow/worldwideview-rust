@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/UvqJJ6GFv4u5BZQj/arcgis/rest/services/survey123_39326674eb434812be99637cb60c6bd9_stakeholder/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'Nevada County Broadband Survey 2022 - PUBLIC VL'. View layer of broadband survey responses, to be used for public-facing products. Editing has been disabled and sensitive fields have been removed from the view definition.",
+  "format": "declarative",
+  "id": "arcgis.a61728acf157.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Nevada County Broadband Survey 2022 - Public VL \u2014 survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a61728acf1574ca3959c92697e21b77f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a61728acf1574ca3959c92697e21b77f",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1647017863000,
+    "numViews": 25198,
+    "owner": "CountyofNevada",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/UvqJJ6GFv4u5BZQj/arcgis/rest/services/survey123_39326674eb434812be99637cb60c6bd9_stakeholder/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

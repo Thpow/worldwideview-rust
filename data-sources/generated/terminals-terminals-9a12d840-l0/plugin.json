@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/gUiCLK83ql3nCusz/arcgis/rest/services/Terminals/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Terminals' from 'Terminals'. Port NOLA Terminals",
+  "format": "declarative",
+  "id": "arcgis.9a12d8402c12.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Terminals",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9a12d8402c1243998da32ee9b8c8784e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9a12d8402c1243998da32ee9b8c8784e",
+    "layerName": "Terminals",
+    "license": "see upstream item/service terms",
+    "modified": 1743533290000,
+    "numViews": 123179,
+    "owner": "EngEnv_PortNOLA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/gUiCLK83ql3nCusz/arcgis/rest/services/Terminals/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/833h6XYEsfI2T0wc/arcgis/rest/services/Project_Test_Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '2022 Street Resurfacing' from 'Engineering Project Map 2022'. Engineering Project Map",
+  "format": "declarative",
+  "id": "arcgis.dd781b826628.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Engineering Project Map 2022 \u2014 2022 Street Resurfacing",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dd781b826628406f8cd21bf750130a54",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dd781b826628406f8cd21bf750130a54",
+    "layerName": "2022 Street Resurfacing",
+    "license": "see upstream item/service terms",
+    "modified": 1658322207000,
+    "numViews": 27024,
+    "owner": "sbuzaleski_elgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/833h6XYEsfI2T0wc/arcgis/rest/services/Project_Test_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

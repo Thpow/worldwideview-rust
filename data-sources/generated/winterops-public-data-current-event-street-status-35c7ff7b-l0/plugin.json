@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/JyZag7oO4NteHGiq/arcgis/rest/services/winterops_public_data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Current_Event_Street_Status' from 'winterops_public_data'. WinterOps snowplow public data source item",
+  "format": "declarative",
+  "id": "arcgis.35c7ff7bdd75.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "winterops public data \u2014 Current Event Street Status",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "35c7ff7bdd754848a881f6fadd9d0576",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=35c7ff7bdd754848a881f6fadd9d0576",
+    "layerName": "Current_Event_Street_Status",
+    "license": "see upstream item/service terms",
+    "modified": 1789404413000,
+    "numViews": 140685,
+    "owner": "caggisadmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/JyZag7oO4NteHGiq/arcgis/rest/services/winterops_public_data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

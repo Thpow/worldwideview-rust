@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XSeYKQzfXnEgju9o/arcgis/rest/services/UK_Monthly_Rainfall_1991_2020/FeatureServer/26/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'UK_Monthly_Rainfall_1991_2020' from 'UK_Monthly_Rainfall_1991_2020'. UK average Monthly Rainfall 1991-2010",
+  "format": "declarative",
+  "id": "arcgis.4e50220d6b3f.l26",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "UK Monthly Rainfall 1991 2020",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4e50220d6b3f45d292d9c524d4e33f0d",
+    "arcgisLayerId": 26,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4e50220d6b3f45d292d9c524d4e33f0d",
+    "layerName": "UK_Monthly_Rainfall_1991_2020",
+    "license": "see upstream item/service terms",
+    "modified": 1747655618000,
+    "numViews": 71154,
+    "owner": "TeachHubUK",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XSeYKQzfXnEgju9o/arcgis/rest/services/UK_Monthly_Rainfall_1991_2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

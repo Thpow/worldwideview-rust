@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/XAiBIVuto7zeZj1B/arcgis/rest/services/AZAirportsPoly2018/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AZAirportsPoly2018' from 'Arizona Airports Polygons 2018'. U.S. and Canada Airports provides the boundaries for thousands of airports and runways.",
+  "format": "declarative",
+  "id": "arcgis.75a41332e891.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Arizona Airports Polygons 2018 \u2014 AZ Airports Poly2018",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "75a41332e891439daa79440ba05213e6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=75a41332e891439daa79440ba05213e6",
+    "layerName": "AZAirportsPoly2018",
+    "license": "see upstream item/service terms",
+    "modified": 1713277401000,
+    "numViews": 61690,
+    "owner": "SThompson@azdot.gov_adot",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/XAiBIVuto7zeZj1B/arcgis/rest/services/AZAirportsPoly2018/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/DO4gTjwJVIJ7O9Ca/arcgis/rest/services/Threatened_and_Endangered/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EstimatedSpillExtents_20150522' from 'Threatened_and_Endangered'. This map service contains Threatened and Endangered species whose habitat area intersects the Refugio Oil Spill near Santa Barbara. ",
+  "format": "declarative",
+  "id": "arcgis.ec267bfdf9c5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Threatened and Endangered",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ec267bfdf9c54e2b9bde1134f0af642c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ec267bfdf9c54e2b9bde1134f0af642c",
+    "layerName": "EstimatedSpillExtents_20150522",
+    "license": "see upstream item/service terms",
+    "modified": 1438270019000,
+    "numViews": 57429,
+    "owner": "EsriDRP_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/DO4gTjwJVIJ7O9Ca/arcgis/rest/services/Threatened_and_Endangered/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

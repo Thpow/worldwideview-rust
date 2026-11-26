@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/1vIhDJwtG5eNmiqX/arcgis/rest/services/Nearby_Regional_Hazards_SD/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Nearby_Regional_Hazards_2022' from 'Nearby_Regional_Hazards_SD'. Includes the San Diego County areas that fall outside of the coverage areas for flooding and tsunami data in the Know Your Hazards app.",
+  "format": "declarative",
+  "id": "arcgis.3066cee7a70e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Nearby Regional Hazards SD \u2014 Nearby Regional Hazards 2022",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3066cee7a70e4c54badbf6f8284a6612",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3066cee7a70e4c54badbf6f8284a6612",
+    "layerName": "Nearby_Regional_Hazards_2022",
+    "license": "see upstream item/service terms",
+    "modified": 1665784985000,
+    "numViews": 59172,
+    "owner": "oes_services",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/1vIhDJwtG5eNmiqX/arcgis/rest/services/Nearby_Regional_Hazards_SD/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

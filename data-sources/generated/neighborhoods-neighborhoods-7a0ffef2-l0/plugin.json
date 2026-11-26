@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/Neighborhood/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Neighborhoods' from 'Neighborhoods'. City of Richmond Neighborhoods.",
+  "format": "declarative",
+  "id": "arcgis.7a0ffef23d16.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Neighborhoods",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7a0ffef23d16461e9728c065f27b2790",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7a0ffef23d16461e9728c065f27b2790",
+    "layerName": "Neighborhoods",
+    "license": "see upstream item/service terms",
+    "modified": 1775489222000,
+    "numViews": 156403,
+    "owner": "richard.morton_cor",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/Neighborhood/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

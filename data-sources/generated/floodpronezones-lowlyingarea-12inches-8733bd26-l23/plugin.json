@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/9tC74aDHuml0x5Yz/arcgis/rest/services/FloodProneZones/FeatureServer/23/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LowLyingArea_12Inches' from 'FloodProneZones'. This dataset contains the following layers; - Low Lying Areas 12 inches above sea level - Low Lying Areas 24 inches above sea level - 2019 Oakland Flood Zones",
+  "format": "declarative",
+  "id": "arcgis.8733bd26b444.l23",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Flood Prone Zones \u2014 Low Lying Area 12Inches",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8733bd26b44442118f744e3954c72921",
+    "arcgisLayerId": 23,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8733bd26b44442118f744e3954c72921",
+    "layerName": "LowLyingArea_12Inches",
+    "license": "see upstream item/service terms",
+    "modified": 1650482135000,
+    "numViews": 34366,
+    "owner": "jpunzalan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/9tC74aDHuml0x5Yz/arcgis/rest/services/FloodProneZones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

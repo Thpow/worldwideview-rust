@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/ibMYx98GZWvMOYMm/arcgis/rest/services/Environment/FeatureServer/84/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CML' from 'Environment'.",
+  "format": "declarative",
+  "id": "arcgis.62e3b8c8edc7.l84",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Environment \u2014 CML",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "62e3b8c8edc7422ba3f0705250db75f7",
+    "arcgisLayerId": 84,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=62e3b8c8edc7422ba3f0705250db75f7",
+    "layerName": "CML",
+    "license": "see upstream item/service terms",
+    "modified": 1747839642000,
+    "numViews": 141510,
+    "owner": "gis_george",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/ibMYx98GZWvMOYMm/arcgis/rest/services/Environment/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

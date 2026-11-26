@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/tuxY7TQIaDhLWARO/arcgis/rest/services/California_Wildfires_and_Drought_2020_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire_2020' from 'California Wildfires and Drought 2020_WFL1'. This map shows wildfires and drought in California in 2020.",
+  "format": "declarative",
+  "id": "arcgis.3846ab58f120.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "California Wildfires and Drought 2020 \u2014 Fire 2020",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3846ab58f12046e996ccacd6527916ff",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3846ab58f12046e996ccacd6527916ff",
+    "layerName": "Fire_2020",
+    "license": "see upstream item/service terms",
+    "modified": 1648574677000,
+    "numViews": 33340,
+    "owner": "IDM802167102_ohiostate",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/tuxY7TQIaDhLWARO/arcgis/rest/services/California_Wildfires_and_Drought_2020_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

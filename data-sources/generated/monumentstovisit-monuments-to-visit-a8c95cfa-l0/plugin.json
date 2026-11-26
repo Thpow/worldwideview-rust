@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/NzlPQPKn5QF9v2US/arcgis/rest/services/MonumentsToVisit/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Monuments to visit' from 'MonumentsToVisit'. Monuments to visit in Ireland. This map highlights the locations of national monuments that are of interest for heritage tourism.",
+  "format": "declarative",
+  "id": "arcgis.a8c95cfa80c9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Monuments To Visit",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a8c95cfa80c94c8b944ac5cffbef54b7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a8c95cfa80c94c8b944ac5cffbef54b7",
+    "layerName": "Monuments to visit",
+    "license": "see upstream item/service terms",
+    "modified": 1450342121000,
+    "numViews": 123515,
+    "owner": "nmcguirk_Env",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/NzlPQPKn5QF9v2US/arcgis/rest/services/MonumentsToVisit/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

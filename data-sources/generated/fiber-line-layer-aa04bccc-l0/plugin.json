@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/2KcOCt7Lxga2AytI/arcgis/rest/services/Fiber/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Line layer' from 'Fiber'.",
+  "format": "declarative",
+  "id": "arcgis.aa04bccc3723.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Fiber \u2014 Line layer",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aa04bccc3723497e85123c56f6eca7c5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aa04bccc3723497e85123c56f6eca7c5",
+    "layerName": "Line layer",
+    "license": "see upstream item/service terms",
+    "modified": 1686753038000,
+    "numViews": 68662,
+    "owner": "Robinson.Myers_TelamonCLS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/2KcOCt7Lxga2AytI/arcgis/rest/services/Fiber/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

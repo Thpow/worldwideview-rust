@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/tx6FZh3lAB9ctNb8/arcgis/rest/services/Sewer_System_497fd78d5ecc46c2b5bf9fa92290164e/FeatureServer/900209/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Manhole' from 'Sewer System'. This dataset represents the sanitary sewer infrastructure for the City of Ruston. It was developed using Esri\u2019s Sewer Data Management solution and is intended for general reference, asset management and planning purposes.",
+  "format": "declarative",
+  "id": "arcgis.d5aab1bb7823.l900209",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Sewer System \u2014 Manhole",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d5aab1bb782349868aeb3caca235bc2d",
+    "arcgisLayerId": 900209,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d5aab1bb782349868aeb3caca235bc2d",
+    "layerName": "Manhole",
+    "license": "see upstream item/service terms",
+    "modified": 1752384525000,
+    "numViews": 81672,
+    "owner": "RustonWAGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/tx6FZh3lAB9ctNb8/arcgis/rest/services/Sewer_System_497fd78d5ecc46c2b5bf9fa92290164e/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

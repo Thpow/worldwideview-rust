@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/CPLm4MuWYjfnA2R9/arcgis/rest/services/EcoDev_overlays/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'transit_marta_stations' from 'EcoDev_overlays'. Economic Development Overlays",
+  "format": "declarative",
+  "id": "arcgis.a5c6d331ccec.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "EcoDev overlays \u2014 transit marta stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a5c6d331ccec4b669f004e1a1c6e03da",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a5c6d331ccec4b669f004e1a1c6e03da",
+    "layerName": "transit_marta_stations",
+    "license": "see upstream item/service terms",
+    "modified": 1782322501000,
+    "numViews": 141876,
+    "owner": "tmorgan_eastpointgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/CPLm4MuWYjfnA2R9/arcgis/rest/services/EcoDev_overlays/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/y9LRYRMcZXLzJBeh/arcgis/rest/services/Water_Utilities_Service_Public_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water_Valve' from 'Water Utilities Service Public View'. Water Utilities map",
+  "format": "declarative",
+  "id": "arcgis.84159ada1592.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Water Utilities Service Public View \u2014 Water Valve",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "84159ada15924a37bea783f68ec1e046",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=84159ada15924a37bea783f68ec1e046",
+    "layerName": "Water_Valve",
+    "license": "see upstream item/service terms",
+    "modified": 1631805308000,
+    "numViews": 85153,
+    "owner": "josephjamison",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/y9LRYRMcZXLzJBeh/arcgis/rest/services/Water_Utilities_Service_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

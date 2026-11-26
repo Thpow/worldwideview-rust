@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ALxeDxaeNjQo1Mf0/arcgis/rest/services/Groundwater_risk_to_buildings_for_each_SA1_area_today/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Risk to buildings for each SA1 area' from 'SDF - Risk to buildings from natural hazards for each SA1 area.'. Risk to buildings by SA1 area for different forecast time periods and at different predicted climate change scenarios.",
+  "format": "declarative",
+  "id": "arcgis.305ea72a7d3c.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "SDF - Risk to buildings from natural hazards for each SA1 area. \u2014 Risk to buildings for each",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "305ea72a7d3c4d02959339e6a65f1803",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=305ea72a7d3c4d02959339e6a65f1803",
+    "layerName": "Risk to buildings for each SA1 area",
+    "license": "see upstream item/service terms",
+    "modified": 1753920873000,
+    "numViews": 50375,
+    "owner": "OTAGOREGIONALCOUNCIL_ORCNZ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ALxeDxaeNjQo1Mf0/arcgis/rest/services/Groundwater_risk_to_buildings_for_each_SA1_area_today/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

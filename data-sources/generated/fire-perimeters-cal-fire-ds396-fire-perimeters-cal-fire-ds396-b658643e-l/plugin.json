@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/biosds396_fpu/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire Perimeters _ CAL FIRE _ ds396' from 'Fire Perimeters - CAL FIRE [ds396]'. Provides a reasonable view of the spatial distribution of past large fires but is in no way complete. Due to missing perimeters (please see Use Limitations) this data should be used carefully for statistical analysis and reporting. Please contact the California Department of Forestry and Fire Protection\u2019s Fire and Resource Assessment Program for a ",
+  "format": "declarative",
+  "id": "arcgis.b658643eb73f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Fire Perimeters - CAL FIRE [ds396]",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b658643eb73f4df39a426701d73967f1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b658643eb73f4df39a426701d73967f1",
+    "layerName": "Fire Perimeters _ CAL FIRE _ ds396",
+    "license": "see upstream item/service terms",
+    "modified": 1779296035000,
+    "numViews": 26758,
+    "owner": "BIOS_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/biosds396_fpu/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

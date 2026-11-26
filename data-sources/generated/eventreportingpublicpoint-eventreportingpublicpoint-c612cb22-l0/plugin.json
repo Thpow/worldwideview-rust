@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/T8eS7sop5hLmgRRH/arcgis/rest/services/EventReportingPublicPoint/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EventReportingPublicPoint' from 'EventReportingPublicPoint'. This point layer contains current incidents in Marin County which have been made public. There is a companion polygon layer which should always be used together with this point layer. The point layer contains most of the fields including the popup text and attachment. Content is driven from the Marin WebEOC system's Event Reporting board. This laye",
+  "format": "declarative",
+  "id": "arcgis.c612cb229006.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Event Reporting Public Point",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c612cb2290064fd6aab28827b9dd6d77",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c612cb2290064fd6aab28827b9dd6d77",
+    "layerName": "EventReportingPublicPoint",
+    "license": "see upstream item/service terms",
+    "modified": 1754685853000,
+    "numViews": 115717,
+    "owner": "OEM_MarinCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/T8eS7sop5hLmgRRH/arcgis/rest/services/EventReportingPublicPoint/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

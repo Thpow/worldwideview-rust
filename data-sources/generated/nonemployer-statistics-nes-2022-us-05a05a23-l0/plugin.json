@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/DlJzJLOZpPXmMpWi/arcgis/rest/services/CENSUS_ECON_NES_2022_gdb_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'US' from 'Nonemployer Statistics (NES) 2022'. This layer contains the latest release of data from the U.S. Census Bureau\u2019s Nonemployer Statistics program, which includes data on self-employed persons at the 2-digit North American Industry Classification System (NAICS) codes.",
+  "format": "declarative",
+  "id": "arcgis.05a05a23ad48.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Nonemployer Statistics (NES) 2022",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "05a05a23ad484db1ac94580d5769d456",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=05a05a23ad484db1ac94580d5769d456",
+    "layerName": "US",
+    "license": "see upstream item/service terms",
+    "modified": 1794349788000,
+    "numViews": 101474,
+    "owner": "Census_OpenData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/DlJzJLOZpPXmMpWi/arcgis/rest/services/CENSUS_ECON_NES_2022_gdb_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

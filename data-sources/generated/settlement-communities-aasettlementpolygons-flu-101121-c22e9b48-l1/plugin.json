@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Uw0evtwHRu1s9L1U/arcgis/rest/services/Settlement_Communities/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AASettlementPolygons_FLU_101121' from 'Settlement Communities'.",
+  "format": "declarative",
+  "id": "arcgis.c22e9b487ec7.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Settlement Communities \u2014 AA Settlement Polygons FLU 101121",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c22e9b487ec74bb7a2e4a035fa7519fe",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c22e9b487ec74bb7a2e4a035fa7519fe",
+    "layerName": "AASettlementPolygons_FLU_101121",
+    "license": "see upstream item/service terms",
+    "modified": 1723754738000,
+    "numViews": 98790,
+    "owner": "aagnew_MN",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Uw0evtwHRu1s9L1U/arcgis/rest/services/Settlement_Communities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

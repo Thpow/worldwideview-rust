@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/8cuieNI8NbqQZQVJ/arcgis/rest/services/High_Tides_2050s_2080s_2100s/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer '2050s' from 'High tide'. Future Mean Monthly High Water (MMHW) projections for 2100s, 2080s, 2050s released by the NPCC March 2019.",
+  "format": "declarative",
+  "id": "arcgis.55b5f5ef3b1e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "High tide \u2014 2050s",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "55b5f5ef3b1e481f991745426fbf2d76",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=55b5f5ef3b1e481f991745426fbf2d76",
+    "layerName": "2050s",
+    "license": "see upstream item/service terms",
+    "modified": 1629403836000,
+    "numViews": 34333,
+    "owner": "nycem_adminpub",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/8cuieNI8NbqQZQVJ/arcgis/rest/services/High_Tides_2050s_2080s_2100s/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

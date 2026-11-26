@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/StPsG80YRtvnlCJ8/arcgis/rest/services/MKE_FHVI/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MKE_FHVI' from 'MKE_FHVI'. Flood Health Vulnerability Index created by the New School's Urban Systems Lab in collaboration with Groundwork Milwaukee and Wisconsin Health Professionals for Climate Action.",
+  "format": "declarative",
+  "id": "arcgis.00e5d9eb085a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "MKE FHVI",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "00e5d9eb085a4e6d990bf65532c4e0ec",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=00e5d9eb085a4e6d990bf65532c4e0ec",
+    "layerName": "MKE_FHVI",
+    "license": "see upstream item/service terms",
+    "modified": 1654810188000,
+    "numViews": 136644,
+    "owner": "LawrenceGWMKE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/StPsG80YRtvnlCJ8/arcgis/rest/services/MKE_FHVI/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

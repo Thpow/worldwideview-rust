@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/F7DSX1DSNSiWmOqh/arcgis/rest/services/Bahamas_Ecosystem_Services/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'bhs_moot_reef_EcosystemServices_2022' from 'The Bahamas Ecosystem Services_2022'. Reef unit layer at 1km^2 resolution with ecosystem service and climate refugia scores. Layers include class ranking at national and island level.",
+  "format": "declarative",
+  "id": "arcgis.895ab269ae91.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "The Bahamas Ecosystem Services 2022 \u2014 bhs moot reef Ecosystem Services 2022",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "895ab269ae91443cb7ac6998aa2891c9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=895ab269ae91443cb7ac6998aa2891c9",
+    "layerName": "bhs_moot_reef_EcosystemServices_2022",
+    "license": "see upstream item/service terms",
+    "modified": 1734629219000,
+    "numViews": 67358,
+    "owner": "denise.perez@tnc.org_TNC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/F7DSX1DSNSiWmOqh/arcgis/rest/services/Bahamas_Ecosystem_Services/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

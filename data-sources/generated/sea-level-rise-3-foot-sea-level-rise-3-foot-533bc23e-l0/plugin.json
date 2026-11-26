@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Sea_Level_Rise_3_foot/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sea Level Rise 3 foot' from 'Sea Level Rise 3 foot'. Sea Level Rise 3 foot NOAA Coastal Flood data.",
+  "format": "declarative",
+  "id": "arcgis.533bc23e1c00.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Sea Level Rise 3 foot",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "533bc23e1c004f58804e2ada899a6d6d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=533bc23e1c004f58804e2ada899a6d6d",
+    "layerName": "Sea Level Rise 3 foot",
+    "license": "see upstream item/service terms",
+    "modified": 1727438425000,
+    "numViews": 27215,
+    "owner": "FairfaxCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Sea_Level_Rise_3_foot/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

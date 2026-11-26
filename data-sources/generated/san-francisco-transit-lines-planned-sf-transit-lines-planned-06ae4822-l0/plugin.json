@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/cFEFS0EWrhfDeVw9/arcgis/rest/services/FL__3857__US_SanFrancisco__Transit_lines_planned/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SF_Transit_Lines_Planned' from 'San Francisco transit lines planned'. Transit lines (BART, Caltrain, Muni Metro) of San Francisco which are planned (fictitious)",
+  "format": "declarative",
+  "id": "arcgis.06ae4822669b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "San Francisco transit lines planned \u2014 SF Transit Lines Planned",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "06ae4822669b4b898c75fdbd9c3bc193",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=06ae4822669b4b898c75fdbd9c3bc193",
+    "layerName": "SF_Transit_Lines_Planned",
+    "license": "see upstream item/service terms",
+    "modified": 1498744113000,
+    "numViews": 192051,
+    "owner": "scene_viewer",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/cFEFS0EWrhfDeVw9/arcgis/rest/services/FL__3857__US_SanFrancisco__Transit_lines_planned/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

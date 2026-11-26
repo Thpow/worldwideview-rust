@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/S7DHOirgbYgdtrbR/arcgis/rest/services/Industrial_Sensitive_Lands/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Industrial Sensitive Land' from 'Industrial Sensitive Land'. Taup\u014d District Plan Sensitive Land Overlay",
+  "format": "declarative",
+  "id": "arcgis.a0a8562dde42.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Industrial Sensitive Land",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a0a8562dde424ff38a0a1d7c037c622a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a0a8562dde424ff38a0a1d7c037c622a",
+    "layerName": "Industrial Sensitive Land",
+    "license": "see upstream item/service terms",
+    "modified": 1788929316000,
+    "numViews": 153046,
+    "owner": "TaupoDistrictCouncil",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/S7DHOirgbYgdtrbR/arcgis/rest/services/Industrial_Sensitive_Lands/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

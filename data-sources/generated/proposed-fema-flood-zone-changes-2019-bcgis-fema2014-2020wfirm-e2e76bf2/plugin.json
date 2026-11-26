@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/Proposed_FEMA_Flood_Zone_Changes_2019_NoSymb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BCGIS.FEMA2014_2020wFirm' from 'Proposed FEMA Flood Zone Changes 2019'. A Broward County flood study layer showing proposed FEMA flood zone changes, property and site details, and related flood hazard and insurance attributes.",
+  "format": "declarative",
+  "id": "arcgis.e2e76bf229f4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Proposed FEMA Flood Zone Changes 2019",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e2e76bf229f44bad96ead5bb331801f5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e2e76bf229f44bad96ead5bb331801f5",
+    "layerName": "BCGIS.FEMA2014_2020wFirm",
+    "license": "see upstream item/service terms",
+    "modified": 1785848640000,
+    "numViews": 191016,
+    "owner": "bcgisdata_BCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/Proposed_FEMA_Flood_Zone_Changes_2019_NoSymb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

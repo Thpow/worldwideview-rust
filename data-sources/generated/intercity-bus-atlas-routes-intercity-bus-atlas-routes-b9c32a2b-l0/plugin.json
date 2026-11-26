@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Intercity_Bus_Atlas_Routes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Intercity Bus Atlas Routes' from 'Intercity Bus Atlas Routes'. To allow the use of the Intercity Bus Atlas (ICBA) datasets, intercity bus providers grant the USDOT a Creative Commons Attribution \u2013 Non-commercial 4.0 International (CC-BY-NC 4.0) license. The CC-BY-NC 4.0 license is available at, https://creativecommons.org/licenses/by-nc/4.0/legalcode. For more information about the memorandum of understanding ",
+  "format": "declarative",
+  "id": "arcgis.b9c32a2b8d1f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Intercity Bus Atlas Routes",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b9c32a2b8d1f4434a0466080032b2305",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b9c32a2b8d1f4434a0466080032b2305",
+    "layerName": "Intercity Bus Atlas Routes",
+    "license": "see upstream item/service terms",
+    "modified": 1792508202000,
+    "numViews": 53041,
+    "owner": "USDOT_BTS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Intercity_Bus_Atlas_Routes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

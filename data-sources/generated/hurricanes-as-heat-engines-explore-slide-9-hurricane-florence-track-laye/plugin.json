@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/WSiUmUhlFx4CtMBB/arcgis/rest/services/Hurricane_Florence_Path_New/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AL062018_pts' from 'Hurricanes as Heat Engines - Explore (Slide 9) - Hurricane Florence Track Layer'. This layer contains data on the path of Hurricane Florence between August 28th and September 16th, 2018. This layer is featured in the Explore tab of the Hurricanes as Heat Engines Story Map. ",
+  "format": "declarative",
+  "id": "arcgis.6eef67ccc3c7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Hurricanes as Heat Engines - Explore (Slide 9) - Hurricane Florence Track Layer \u2014 AL062018 pts",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6eef67ccc3c747c3a26337b882dd74b3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6eef67ccc3c747c3a26337b882dd74b3",
+    "layerName": "AL062018_pts",
+    "license": "see upstream item/service terms",
+    "modified": 1628089840000,
+    "numViews": 62378,
+    "owner": "aautore_NASA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/WSiUmUhlFx4CtMBB/arcgis/rest/services/Hurricane_Florence_Path_New/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/CBI_256/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CBI_256' from 'CBI_256 (GCOOS: NRT Observing System)'. Data for ioos-station-CBI-256 for the period 2023/05. 2023/05 time series data for ioos-station-CBI-256 platform served via Gulf of Mexico Coastal Observing System (GCOOS) Data Portal.. CBI_256 was generated with erddap2agol from the erddap.gcoos.org ERDDAP.",
+  "format": "declarative",
+  "id": "arcgis.1fc8b372239c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "CBI 256 (GCOOS \u2014 CBI 256",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1fc8b372239c46f98e14bf58bb03fb22",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1fc8b372239c46f98e14bf58bb03fb22",
+    "layerName": "CBI_256",
+    "license": "see upstream item/service terms",
+    "modified": 1750769429000,
+    "numViews": 51534,
+    "owner": "GCOOS_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/CBI_256/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

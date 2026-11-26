@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/l4TwMwwoiuEVRPw9/arcgis/rest/services/Water_Pressure_Zone_Boundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water_Pressure_Zone' from 'Water_Pressure_Zone_Boundaries'. Published Archive of WPZs for when GIS is down.",
+  "format": "declarative",
+  "id": "arcgis.2023511b5035.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Water Pressure Zone Boundaries \u2014 Water Pressure Zone",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2023511b5035486ebeb7e7c0c81052be",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2023511b5035486ebeb7e7c0c81052be",
+    "layerName": "Water_Pressure_Zone",
+    "license": "see upstream item/service terms",
+    "modified": 1789482505000,
+    "numViews": 31355,
+    "owner": "Andrew.Futrell_carync",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/l4TwMwwoiuEVRPw9/arcgis/rest/services/Water_Pressure_Zone_Boundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

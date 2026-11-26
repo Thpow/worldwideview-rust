@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/s3vGpGobX9nzlLH3/arcgis/rest/services/nemours21_mn_rollup_county20210528/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'nemours21_mn_rollup_county20210528' from 'nemours21_mn_rollup_county'. Nemours 2021 MN rollup of CACFP and Feeding America food insecurity data at the county level. ",
+  "format": "declarative",
+  "id": "arcgis.cf1c2a02ad8c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "nemours21 mn rollup county",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cf1c2a02ad8c40af9d4a6a5e9e10776c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cf1c2a02ad8c40af9d4a6a5e9e10776c",
+    "layerName": "nemours21_mn_rollup_county20210528",
+    "license": "see upstream item/service terms",
+    "modified": 1727704120000,
+    "numViews": 26301,
+    "owner": "jacob.cooper_CCAoA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/s3vGpGobX9nzlLH3/arcgis/rest/services/nemours21_mn_rollup_county20210528/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

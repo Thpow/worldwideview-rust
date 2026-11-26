@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/BIbIT39XnVeg2ywe/arcgis/rest/services/SPLA_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'T1 Junction 33 Park and Ride' from 'SPLA_WFL1'. Strategic Policies and Land Allocation Policies Map -- from Feb 2018",
+  "format": "declarative",
+  "id": "arcgis.6e1da0696aac.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "SPLA \u2014 T1 Junction 33 Park and Ride",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6e1da0696aac46e39ed7410226e8be6c",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6e1da0696aac46e39ed7410226e8be6c",
+    "layerName": "T1 Junction 33 Park and Ride",
+    "license": "see upstream item/service terms",
+    "modified": 1665481708000,
+    "numViews": 72202,
+    "owner": "kdodd@lancaster.gov.uk_lancaster",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/BIbIT39XnVeg2ywe/arcgis/rest/services/SPLA_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

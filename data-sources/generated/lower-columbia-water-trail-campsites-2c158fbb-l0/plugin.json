@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/g8SXAozbYSngoxcz/arcgis/rest/services/Lower_Columbia_Water_Trail/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Campsites' from 'Lower_Columbia_Water_Trail'. The Lower Columbia River Water Trail is a resource for kayakers, canoers, and other paddlers navigating the lower Columbia River.",
+  "format": "declarative",
+  "id": "arcgis.2c158fbb88d4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Lower Columbia Water Trail \u2014 Campsites",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2c158fbb88d444109de39f7be591eb37",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2c158fbb88d444109de39f7be591eb37",
+    "layerName": "Campsites",
+    "license": "see upstream item/service terms",
+    "modified": 1705017542000,
+    "numViews": 151541,
+    "owner": "kmarcoe_LCEP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/g8SXAozbYSngoxcz/arcgis/rest/services/Lower_Columbia_Water_Trail/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

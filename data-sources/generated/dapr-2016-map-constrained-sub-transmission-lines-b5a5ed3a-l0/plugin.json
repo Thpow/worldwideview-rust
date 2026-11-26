@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/DAPR_2016_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Constrained_Sub_transmission_lines' from 'DAPR_2016_Map'. DAPR 2016 Dataset",
+  "format": "declarative",
+  "id": "arcgis.b5a5ed3ac065.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "DAPR 2016 Map \u2014 Constrained Sub transmission lines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b5a5ed3ac06548dbb9c493066a9a87e5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b5a5ed3ac06548dbb9c493066a9a87e5",
+    "layerName": "Constrained_Sub_transmission_lines",
+    "license": "see upstream item/service terms",
+    "modified": 1477016307000,
+    "numViews": 53710,
+    "owner": "tc056_ergon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/DAPR_2016_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/jAZ8ZS8gRYDVOG3F/arcgis/rest/services/All_Combined_Edit/FeatureServer/31/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Projects' from 'All_Combined_Edit'. CU, ERC, IPP, and other layers for the stream management plan",
+  "format": "declarative",
+  "id": "arcgis.b4fe11571ab7.l31",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "All Combined Edit \u2014 Projects",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b4fe11571ab7483c87f1e87ec1964dd8",
+    "arcgisLayerId": 31,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b4fe11571ab7483c87f1e87ec1964dd8",
+    "layerName": "Projects",
+    "license": "see upstream item/service terms",
+    "modified": 1470075803000,
+    "numViews": 85500,
+    "owner": "rmfischer",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/jAZ8ZS8gRYDVOG3F/arcgis/rest/services/All_Combined_Edit/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

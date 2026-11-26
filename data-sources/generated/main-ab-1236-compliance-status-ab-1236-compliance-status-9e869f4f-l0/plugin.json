@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/uknczv4rpevve42E/arcgis/rest/services/AB_1236_Compliance_Status/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AB_1236_Compliance_Status' from 'MAIN - AB 1236 Compliance Status'. This California county map depicts the current level of EV charging station permit streamlining compliance as it relates to AB1236 and AB970.",
+  "format": "declarative",
+  "id": "arcgis.9e869f4f3355.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "MAIN - AB 1236 Compliance Status",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9e869f4f33554c6c80c63af0351cc7bb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9e869f4f33554c6c80c63af0351cc7bb",
+    "layerName": "AB_1236_Compliance_Status",
+    "license": "see upstream item/service terms",
+    "modified": 1750356043000,
+    "numViews": 86055,
+    "owner": "CDT_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/uknczv4rpevve42E/arcgis/rest/services/AB_1236_Compliance_Status/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

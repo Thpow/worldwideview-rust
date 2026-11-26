@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/wjPZ1EYZWKqS3b2o/arcgis/rest/services/CIRAD_Occupation_du_sol_code3/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CIRAD_Occupation_du_sol_code3' from 'CIRAD Occupation du sol code 3'. Occupation du sol selon le code 3 obtenue \u00e0 partir des images satellites acquises entre 2016 et 2017",
+  "format": "declarative",
+  "id": "arcgis.32ed6f1528a8.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "CIRAD Occupation du sol code 3",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "32ed6f1528a8477f87270f8e1359d036",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=32ed6f1528a8477f87270f8e1359d036",
+    "layerName": "CIRAD_Occupation_du_sol_code3",
+    "license": "see upstream item/service terms",
+    "modified": 1575452034000,
+    "numViews": 26083,
+    "owner": "k.singuin_saintdenis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/wjPZ1EYZWKqS3b2o/arcgis/rest/services/CIRAD_Occupation_du_sol_code3/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

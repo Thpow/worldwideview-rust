@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/k6rZTDGNZ7Srk5IB/arcgis/rest/services/ECP_AGIS/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AIRCRAFTGATESTAND' from 'ECP_AGIS'. ECP AGIS",
+  "format": "declarative",
+  "id": "arcgis.b8c70f6a7276.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "ECP AGIS \u2014 Aircraftgatestand",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b8c70f6a72764f07bb40f3975159c9ef",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b8c70f6a72764f07bb40f3975159c9ef",
+    "layerName": "AIRCRAFTGATESTAND",
+    "license": "see upstream item/service terms",
+    "modified": 1700234766000,
+    "numViews": 65901,
+    "owner": "GDA_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/k6rZTDGNZ7Srk5IB/arcgis/rest/services/ECP_AGIS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

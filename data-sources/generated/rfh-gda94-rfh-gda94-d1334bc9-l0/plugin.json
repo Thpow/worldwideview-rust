@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xDL0LTy98rbQTFbo/arcgis/rest/services/RFH_GDA94/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RFH_GDA94' from 'RFH_GDA94'. This dataset provides the basis of the spatial data for the maps tab of the FishSmart app. contact: fisheries.data@dpi.nsw.gov.au",
+  "format": "declarative",
+  "id": "arcgis.d1334bc926e6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "RFH GDA94",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d1334bc926e64b29a5d00f2d8cdb5453",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d1334bc926e64b29a5d00f2d8cdb5453",
+    "layerName": "RFH_GDA94",
+    "license": "see upstream item/service terms",
+    "modified": 1655935166000,
+    "numViews": 96128,
+    "owner": "FishStocking_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xDL0LTy98rbQTFbo/arcgis/rest/services/RFH_GDA94/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

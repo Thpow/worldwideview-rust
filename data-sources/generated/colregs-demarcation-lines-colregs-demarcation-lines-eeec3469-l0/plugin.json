@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://coast.noaa.gov/arcgis/rest/services/Hosted/COLREGSDemarcationLines/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COLREGS Demarcation Lines' from 'COLREGS Demarcation Lines'. COLREGS demarcation lines are the boundaries set by the U.S. Coast Guard separating waters governed by U.S. Inland Navigation Rules (inside the line) and COLREGS (outside the line). COLREGS are the international laws adopted by the International Maritime Organization and apply to the high seas and all waters connected to them that are navigable by ",
+  "format": "declarative",
+  "id": "arcgis.eeec34697952.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Colregs Demarcation Lines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eeec3469795243f7bf91861e00fb6f40",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eeec3469795243f7bf91861e00fb6f40",
+    "layerName": "COLREGS Demarcation Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1767014956000,
+    "numViews": 61835,
+    "owner": "marinecadastre_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://coast.noaa.gov/arcgis/rest/services/Hosted/COLREGSDemarcationLines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

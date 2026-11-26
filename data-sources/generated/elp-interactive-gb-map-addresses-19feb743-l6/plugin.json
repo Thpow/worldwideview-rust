@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/K9HdoWN46MwTFn7q/arcgis/rest/services/ELP_Interactive_GB_Map/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Addresses' from 'ELP Interactive GB Map'. For EPL use only",
+  "format": "declarative",
+  "id": "arcgis.19feb743728b.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "ELP Interactive GB Map \u2014 Addresses",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "19feb743728b4505a83baa9fbeefa327",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=19feb743728b4505a83baa9fbeefa327",
+    "layerName": "Addresses",
+    "license": "see upstream item/service terms",
+    "modified": 1734635878000,
+    "numViews": 205926,
+    "owner": "kbell@groverbeach.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/K9HdoWN46MwTFn7q/arcgis/rest/services/ELP_Interactive_GB_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

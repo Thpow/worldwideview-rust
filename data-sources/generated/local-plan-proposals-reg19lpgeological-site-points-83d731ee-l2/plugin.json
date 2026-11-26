@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/wDcUiJYKtMulHM03/arcgis/rest/services/Local_Plan_Proposals/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Reg19LPGeological_Site_Points' from 'Local_Plan_Proposals'. Layers for Local Plan Online Mapping",
+  "format": "declarative",
+  "id": "arcgis.83d731ee5875.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Local Plan Proposals \u2014 Reg19 LP Geological Site Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "83d731ee587542cbb82d24213a2f125c",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=83d731ee587542cbb82d24213a2f125c",
+    "layerName": "Reg19LPGeological_Site_Points",
+    "license": "see upstream item/service terms",
+    "modified": 1530092254000,
+    "numViews": 155166,
+    "owner": "uttlesford1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/wDcUiJYKtMulHM03/arcgis/rest/services/Local_Plan_Proposals/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

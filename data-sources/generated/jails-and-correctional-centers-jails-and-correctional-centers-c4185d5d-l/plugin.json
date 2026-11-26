@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/XQfPLTVDElDOMEad/arcgis/rest/services/Jails_and_Correctional_Centers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Jails and Correctional Centers' from 'Jails and Correctional Centers'. This file is maintained by DHSEM for use in emergency response situations such as terrorism, natural or manmade disasters, etc..",
+  "format": "declarative",
+  "id": "arcgis.c4185d5dd8da.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Jails and Correctional Centers",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c4185d5dd8da4e0ca5266d75cf471b8a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c4185d5dd8da4e0ca5266d75cf471b8a",
+    "layerName": "Jails and Correctional Centers",
+    "license": "see upstream item/service terms",
+    "modified": 1592926244000,
+    "numViews": 51533,
+    "owner": "Nuvia.E.Villamizar_wvdhsem",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/XQfPLTVDElDOMEad/arcgis/rest/services/Jails_and_Correctional_Centers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

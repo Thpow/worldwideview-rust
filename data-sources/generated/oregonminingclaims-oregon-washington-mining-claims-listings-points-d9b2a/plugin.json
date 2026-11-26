@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/aEZWbbQHTw7fmHLY/arcgis/rest/services/OregonMiningClaims/FeatureServer/13/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Oregon & Washington Mining Claims Listings Points' from 'OregonMiningClaims'.",
+  "format": "declarative",
+  "id": "arcgis.d9b2a56fb9d7.l13",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Oregon Mining Claims \u2014 Oregon & Washington Mining Claims Listings Points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d9b2a56fb9d745a0ba6b843c0fe09d8e",
+    "arcgisLayerId": 13,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d9b2a56fb9d745a0ba6b843c0fe09d8e",
+    "layerName": "Oregon & Washington Mining Claims Listings Points",
+    "license": "see upstream item/service terms",
+    "modified": 1794706806000,
+    "numViews": 76266,
+    "owner": "NVDataMiner",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/aEZWbbQHTw7fmHLY/arcgis/rest/services/OregonMiningClaims/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

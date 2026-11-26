@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/g7OtfotLzNoMMSUp/arcgis/rest/services/Gulf_Access_Route/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GULF_ACCESS_ROUTE' from 'Gulf Access Route'. This data is a subset of the National Waterway Network data. The NWW data is a geographic database of navigable waterways in and around the United States, for analytical studies of waterway performance, for compiling commodity flow statistics, and for mapping purposes. This subset was created to depict the Gulf Access Waterway system along the Gulf",
+  "format": "declarative",
+  "id": "arcgis.3705a5b294ce.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Gulf Access Route",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3705a5b294ce4ec7989a6f7d8d2614be",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3705a5b294ce4ec7989a6f7d8d2614be",
+    "layerName": "GULF_ACCESS_ROUTE",
+    "license": "see upstream item/service terms",
+    "modified": 1527187746000,
+    "numViews": 118745,
+    "owner": "coatsl@mms.gov_BOBSON",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/g7OtfotLzNoMMSUp/arcgis/rest/services/Gulf_Access_Route/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

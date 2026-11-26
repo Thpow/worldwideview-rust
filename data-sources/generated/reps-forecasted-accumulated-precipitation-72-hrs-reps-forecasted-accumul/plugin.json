@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/REPS_Forecasted_Accumulated_Precipitation_72_hrs/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'REPS_Forecasted_Accumulated_Precipitation____72_hrs' from 'REPS Forecasted Accumulated Precipitation  - 72 hrs'. This polygon layer represents accumulated precipitation forecasts from the Regional Ensemble Prediction System (REPS), a regional probabilistic model. It delivers ensemble\u2011based, short\u2011range precipitation forecasts\u2014typically a 72\u2011hour accumulation\u2014that aid in assessing the risk and spatial distribution of rainfall events, supporting hydrological an",
+  "format": "declarative",
+  "id": "arcgis.b6bd544499d3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "REPS Forecasted Accumulated Precipitation - 72 hrs",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b6bd544499d347d9b2924083fb9b2611",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b6bd544499d347d9b2924083fb9b2611",
+    "layerName": "REPS_Forecasted_Accumulated_Precipitation____72_hrs",
+    "license": "see upstream item/service terms",
+    "modified": 1795707764000,
+    "numViews": 67085,
+    "owner": "Manitoba_Government",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/REPS_Forecasted_Accumulated_Precipitation_72_hrs/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

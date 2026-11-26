@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/7WU6MyYwq0ewt100/arcgis/rest/services/rsdb_tunnel/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'rsdb_tunnel_points' from '\u30c8\u30f3\u30cd\u30eb - \u5168\u56fd\u9053\u8def\u65bd\u8a2d\u70b9\u691c\u30c7\u30fc\u30bf\u30d9\u30fc\u30b9 (\u56fd\u571f\u4ea4\u901aDPF)'. \u56fd\u571f\u4ea4\u901aDPF\u306e\u300c\u30c8\u30f3\u30cd\u30eb\u300d\u30c7\u30fc\u30bf\u30bb\u30c3\u30c8\u3067\u3059\u3002",
+  "format": "declarative",
+  "id": "arcgis.c736938138d4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "\u30c8\u30f3\u30cd\u30eb - \u5168\u56fd\u9053\u8def\u65bd\u8a2d\u70b9\u691c\u30c7\u30fc\u30bf\u30d9\u30fc\u30b9 (\u56fd\u571f\u4ea4\u901aDPF) \u2014 rsdb tunnel points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c736938138d44d448114af01a4ed941c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c736938138d44d448114af01a4ed941c",
+    "layerName": "rsdb_tunnel_points",
+    "license": "see upstream item/service terms",
+    "modified": 1793823010000,
+    "numViews": 27308,
+    "owner": "mlit_tec01",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/7WU6MyYwq0ewt100/arcgis/rest/services/rsdb_tunnel/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/BWss3QchpgiQNW02/arcgis/rest/services/Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'street_centerlines' from 'Map_WFL1'. Web map showing vacant and underdeveloped properties within the urban service area.",
+  "format": "declarative",
+  "id": "arcgis.4ef7bbf50fe1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Map \u2014 street centerlines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4ef7bbf50fe1401f8fdb38993e21effb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4ef7bbf50fe1401f8fdb38993e21effb",
+    "layerName": "street_centerlines",
+    "license": "see upstream item/service terms",
+    "modified": 1668817834000,
+    "numViews": 31335,
+    "owner": "Quinn.Tracy_CBJ_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/BWss3QchpgiQNW02/arcgis/rest/services/Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

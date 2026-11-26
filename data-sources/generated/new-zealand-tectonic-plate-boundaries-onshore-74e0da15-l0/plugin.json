@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/NIkwK16KnqB4PR1J/arcgis/rest/services/New_Zealand_Tectonic_Plate_Boundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Onshore' from 'New Zealand Tectonic Plate Boundaries'. Offshore subduction zones and major onshore faults that form the boundary between the Pacific and Australian tectonic plates in the New Zealand region. Data from GNS Science Otago Geology - https://www.otago.ac.nz/geology/index.html",
+  "format": "declarative",
+  "id": "arcgis.74e0da157244.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "New Zealand Tectonic Plate Boundaries \u2014 Onshore",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "74e0da157244482497a9587607e4005c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=74e0da157244482497a9587607e4005c",
+    "layerName": "Onshore",
+    "license": "see upstream item/service terms",
+    "modified": 1651093143000,
+    "numViews": 86122,
+    "owner": "geology_otago",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/NIkwK16KnqB4PR1J/arcgis/rest/services/New_Zealand_Tectonic_Plate_Boundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

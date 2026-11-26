@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/FQMgDfaSplXrXkUI/arcgis/rest/services/SW_Data_Explorer_V5_WFL1/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'South West River Network' from 'SW Data Explorer V5_WFL1'. SW Data Explorer V5",
+  "format": "declarative",
+  "id": "arcgis.3a756bf8726c.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "SW Data Explorer \u2014 South West River Network",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3a756bf8726c4c79b3a7fe1fccdce2c1",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3a756bf8726c4c79b3a7fe1fccdce2c1",
+    "layerName": "South West River Network",
+    "license": "see upstream item/service terms",
+    "modified": 1698764021000,
+    "numViews": 40230,
+    "owner": "h5_west",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/FQMgDfaSplXrXkUI/arcgis/rest/services/SW_Data_Explorer_V5_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

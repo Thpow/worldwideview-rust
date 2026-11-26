@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/F6gGsTn5VEDyNKNB/arcgis/rest/services/Testing_WUN/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'wFitting' from 'Water Utility Network'. Water Utility Networks",
+  "format": "declarative",
+  "id": "arcgis.618f0cb922f4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Water Utility Network \u2014 wFitting",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "618f0cb922f445c281e6ff38f3b84308",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=618f0cb922f445c281e6ff38f3b84308",
+    "layerName": "wFitting",
+    "license": "see upstream item/service terms",
+    "modified": 1765274871000,
+    "numViews": 26214,
+    "owner": "kukamesud",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/F6gGsTn5VEDyNKNB/arcgis/rest/services/Testing_WUN/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

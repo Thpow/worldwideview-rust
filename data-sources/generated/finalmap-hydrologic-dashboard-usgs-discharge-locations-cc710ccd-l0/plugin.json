@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/FinalMap_Hydrologic_Dashboard/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USGS_Discharge_Locations' from 'FinalMap_Hydrologic_Dashboard'. Feature class data designed to support the development of the Final Hydrologic Map used for the Great Plains Texas EFIT Hydrologic Dashboard.",
+  "format": "declarative",
+  "id": "arcgis.cc710ccd32b6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "FinalMap Hydrologic Dashboard \u2014 USGS Discharge Locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cc710ccd32b64b9eaeeb05967a4b70bd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cc710ccd32b64b9eaeeb05967a4b70bd",
+    "layerName": "USGS_Discharge_Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1619123586000,
+    "numViews": 58987,
+    "owner": "TPWD_CoastalFisheries",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/FinalMap_Hydrologic_Dashboard/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

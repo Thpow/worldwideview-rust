@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/PD34KSBxbKxXBglp/arcgis/rest/services/gis_osm_railways_3D/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'gis_osm_railways_3D' from 'Voies ferr\u00e9es Strasbourg - Kehl'. Tron\u00e7ons de voies ferr\u00e9es Strasbourg - Kehl",
+  "format": "declarative",
+  "id": "arcgis.20ddf3be5a24.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Voies ferr\u00e9es Strasbourg - Kehl \u2014 gis osm railways 3D",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "20ddf3be5a244215ba8591d30f2aef56",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=20ddf3be5a244215ba8591d30f2aef56",
+    "layerName": "gis_osm_railways_3D",
+    "license": "see upstream item/service terms",
+    "modified": 1668679139000,
+    "numViews": 66261,
+    "owner": "ote_ingenierie",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/PD34KSBxbKxXBglp/arcgis/rest/services/gis_osm_railways_3D/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

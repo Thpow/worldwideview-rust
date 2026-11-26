@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/7J7WB6yJX0pYke9q/arcgis/rest/services/Nigeria_SubNational_Risk_Analysis/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'nga_lga_allrisks_20210928' from 'Nigeria SubNational Risk Analysis'. Layer showing different threats (floods, epidemics, conflicts) identified with high, medium, low risks for all local government areas or LGAs (admin level2) in Nigeria",
+  "format": "declarative",
+  "id": "arcgis.dde40b4b5c04.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Nigeria SubNational Risk Analysis",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dde40b4b5c04416ca0f0ef2b9df50d25",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dde40b4b5c04416ca0f0ef2b9df50d25",
+    "layerName": "nga_lga_allrisks_20210928",
+    "license": "see upstream item/service terms",
+    "modified": 1657118733000,
+    "numViews": 49187,
+    "owner": "bnorrito_UNICEF",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/7J7WB6yJX0pYke9q/arcgis/rest/services/Nigeria_SubNational_Risk_Analysis/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/NPP_Distance_Range_Rings/FeatureServer/80/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NPP_Distance_Rings' from 'NPP_Distance_Range_Rings'. This layer estimates the approximate 2 mi, 5 mi, 10 mi, and 50 mi distance from an operating commercial nuclear power facility in the United States. Geodesic buffers were created at the listed distances from operating nuclear power facility sites as listed at the following REST Service: https://gis.fema.gov/arcgis/rest/services/Partner/Operating_Nu",
+  "format": "declarative",
+  "id": "arcgis.462ed046c63a.l80",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "NPP Distance Range Rings \u2014 NPP Distance Rings",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "462ed046c63a4c24b639dfefe604b3e1",
+    "arcgisLayerId": 80,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=462ed046c63a4c24b639dfefe604b3e1",
+    "layerName": "NPP_Distance_Rings",
+    "license": "see upstream item/service terms",
+    "modified": 1776699599000,
+    "numViews": 48782,
+    "owner": "FEMA_HQ_Preparedness_REPP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/NPP_Distance_Range_Rings/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

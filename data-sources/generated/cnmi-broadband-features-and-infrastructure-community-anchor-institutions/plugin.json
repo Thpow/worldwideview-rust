@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/4Zeh5m68zOX6235S/arcgis/rest/services/CNMI_Broadband_Features_and_Infrastructure/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Community Anchor Institutions' from 'CNMI Broadband Features and Infrastructure'. Grouping of broadband features and infrastructure, current as of September 2025. Features include Broadband Serviceable Locations (and service status), community anchor institutions, and census tract data used for summarizing serviceable areas.",
+  "format": "declarative",
+  "id": "arcgis.1a57a7fbc016.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CNMI Broadband Features and Infrastructure \u2014 Community Anchor Institutions",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1a57a7fbc0164d0285d1d161fc78ef2c",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1a57a7fbc0164d0285d1d161fc78ef2c",
+    "layerName": "Community Anchor Institutions",
+    "license": "see upstream item/service terms",
+    "modified": 1758753142000,
+    "numViews": 38804,
+    "owner": "PCRP_geospatial",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/4Zeh5m68zOX6235S/arcgis/rest/services/CNMI_Broadband_Features_and_Infrastructure/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

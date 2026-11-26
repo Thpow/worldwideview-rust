@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://utility.arcgis.com/usrsvcs/servers/d4ed586138564aff9ed676079811ca0c/rest/services/geoshield_communities_crime_view_qa/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'crimes' from 'geoshield_communities_crime_view_proxy_qa'.",
+  "format": "declarative",
+  "id": "arcgis.d4ed58613856.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "geoshield communities crime view proxy qa \u2014 crimes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d4ed586138564aff9ed676079811ca0c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d4ed586138564aff9ed676079811ca0c",
+    "layerName": "crimes",
+    "license": "see upstream item/service terms",
+    "modified": 1779295748000,
+    "numViews": 117870,
+    "owner": "geoshield1",
+    "packageVersion": 1,
+    "serviceUrl": "https://utility.arcgis.com/usrsvcs/servers/d4ed586138564aff9ed676079811ca0c/rest/services/geoshield_communities_crime_view_qa/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

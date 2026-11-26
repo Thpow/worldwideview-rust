@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/g7OtfotLzNoMMSUp/arcgis/rest/services/LOUISIANA_CZM_BLOCKS/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LOUISIANA_CZM_BLOCKS' from 'LOUISIANA_CZM_BLOCKS'. (9,673 Blocks) This feature service contains OCS blocks that are within the Louisiana Coastal Zone Management Area. It is used to support coastal and ocean planning and other activities pursuant to the Energy Policy Act, Coastal Zone Management Act, Magnuson-Stevens Fishery Cons. These block polygons and other cadastre information the BOEM products",
+  "format": "declarative",
+  "id": "arcgis.c4a5ac57e649.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Louisiana CZM Blocks",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c4a5ac57e64948b6be57c3331cd0a6ac",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c4a5ac57e64948b6be57c3331cd0a6ac",
+    "layerName": "LOUISIANA_CZM_BLOCKS",
+    "license": "see upstream item/service terms",
+    "modified": 1559589019000,
+    "numViews": 46265,
+    "owner": "coatsl@mms.gov_BOBSON",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/g7OtfotLzNoMMSUp/arcgis/rest/services/LOUISIANA_CZM_BLOCKS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

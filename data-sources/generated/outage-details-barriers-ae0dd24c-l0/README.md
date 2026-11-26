@@ -1,4 +1,4 @@
-# Outage Details — Barriers
+# Outage Details — Barriers (Cityof North Augusta GIS)
 
 WorldWideView Rust data-source package for `arcgis.ae0dd24c77d8.l0`.
 

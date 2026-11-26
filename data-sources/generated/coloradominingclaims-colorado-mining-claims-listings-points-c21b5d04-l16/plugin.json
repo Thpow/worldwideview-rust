@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/aEZWbbQHTw7fmHLY/arcgis/rest/services/ColoradoMiningClaims/FeatureServer/16/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Colorado Mining Claims Listings Points' from 'ColoradoMiningClaims'.",
+  "format": "declarative",
+  "id": "arcgis.c21b5d04d859.l16",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Colorado Mining Claims \u2014 Colorado Mining Claims Listings Points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c21b5d04d85943c58640a09bbfd366c5",
+    "arcgisLayerId": 16,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c21b5d04d85943c58640a09bbfd366c5",
+    "layerName": "Colorado Mining Claims Listings Points",
+    "license": "see upstream item/service terms",
+    "modified": 1794706668000,
+    "numViews": 76939,
+    "owner": "NVDataMiner",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/aEZWbbQHTw7fmHLY/arcgis/rest/services/ColoradoMiningClaims/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

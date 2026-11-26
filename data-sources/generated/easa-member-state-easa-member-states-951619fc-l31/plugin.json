@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/71Lfb7umh2boMcWI/arcgis/rest/services/EASA_Member_State/FeatureServer/31/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EASA Member States' from 'EASA Member State'. European Union Aviation Safety Agency (EASA) \u2013 EASA Member states are the 27 European Union Countries + 4 ( Iceland, Liechtenstein, Norway, Switzerland)",
+  "format": "declarative",
+  "id": "arcgis.951619fccd87.l31",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "EASA Member State \u2014 EASA Member States",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "951619fccd874e889d66eb3cc50a47b1",
+    "arcgisLayerId": 31,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=951619fccd874e889d66eb3cc50a47b1",
+    "layerName": "EASA Member States",
+    "license": "see upstream item/service terms",
+    "modified": 1777017839000,
+    "numViews": 25077,
+    "owner": "Hanna_Pehnert",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/71Lfb7umh2boMcWI/arcgis/rest/services/EASA_Member_State/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/S0EUI1eVapjRPS5e/arcgis/rest/services/Climate_Zones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ClimateZone' from 'Climate_Zones'. Displays 4 climate zones within service territory.",
+  "format": "declarative",
+  "id": "arcgis.46c091a7e679.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Climate Zones \u2014 ClimateZone",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "46c091a7e67940c8bcfdca641aab7fdb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=46c091a7e67940c8bcfdca641aab7fdb",
+    "layerName": "ClimateZone",
+    "license": "see upstream item/service terms",
+    "modified": 1683841861000,
+    "numViews": 157832,
+    "owner": "TMcDermott_sempra",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/S0EUI1eVapjRPS5e/arcgis/rest/services/Climate_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

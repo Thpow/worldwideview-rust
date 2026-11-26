@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/VxFGFP4XeHMTNgVs/arcgis/rest/services/Air_Quality_Boundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Air Quality Boundary' from 'Air Quality Boundary'. Air Quality Boundary as defined by Mike Zopf, 01/26/2011. Boundary does not extend south into Stagecoach as previous layers suggested and follows the section line on the south boundary.",
+  "format": "declarative",
+  "id": "arcgis.89948dae96b2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Air Quality Boundary",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "89948dae96b2417ca72d329f60be7978",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=89948dae96b2417ca72d329f60be7978",
+    "layerName": "Air Quality Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1762987300000,
+    "numViews": 49954,
+    "owner": "RouttGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/VxFGFP4XeHMTNgVs/arcgis/rest/services/Air_Quality_Boundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

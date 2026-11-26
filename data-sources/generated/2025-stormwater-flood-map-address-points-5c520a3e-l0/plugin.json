@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/8L5sOwfzTAvcvQur/arcgis/rest/services/2025_Stormwater_Flood_Risk_Mapping_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Address Points' from '2025 Stormwater Flood Map'. Mapping of the area affected by flooding from the Council's drainage systems, in a 1 in 100 year (1% AEP) rainfall event. Including the properties that are affected by this flood risk (based on data from Vicmap at 30 July 2025).",
+  "format": "declarative",
+  "id": "arcgis.5c520a3ee6c8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "2025 Stormwater Flood Map \u2014 Address Points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5c520a3ee6c84164bc7b45ae448767be",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5c520a3ee6c84164bc7b45ae448767be",
+    "layerName": "Address Points",
+    "license": "see upstream item/service terms",
+    "modified": 1755214011000,
+    "numViews": 49080,
+    "owner": "RSisterson@merri_bek.vic.gov.au",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/8L5sOwfzTAvcvQur/arcgis/rest/services/2025_Stormwater_Flood_Risk_Mapping_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

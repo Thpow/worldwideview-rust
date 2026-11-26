@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/6DdnNWEqLRF18ltQ/arcgis/rest/services/Utility_Water2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water' from 'Utility_Water2'. Water Utilities in Johnson County",
+  "format": "declarative",
+  "id": "arcgis.2f9a0b2dd061.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Utility Water2 \u2014 Water",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2f9a0b2dd0614ebcae12d7f2304de7e9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2f9a0b2dd0614ebcae12d7f2304de7e9",
+    "layerName": "Water",
+    "license": "see upstream item/service terms",
+    "modified": 1674151370000,
+    "numViews": 29451,
+    "owner": "GreenwoodGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/6DdnNWEqLRF18ltQ/arcgis/rest/services/Utility_Water2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

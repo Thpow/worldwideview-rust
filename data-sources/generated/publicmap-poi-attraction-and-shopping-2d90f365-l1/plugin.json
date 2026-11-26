@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.wacotx.gov/server/rest/services/PublicMap/PublicMap_Point_of_Interest/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Attraction and Shopping' from 'PublicMap_POI'. Provides publicly accessible points of interest for the City of Waco, highlighting important community locations such as schools, hospitals, fire stations, attractions, shopping areas, and transportation facilities. Designed to support public map applications and community navigation.",
+  "format": "declarative",
+  "id": "arcgis.2d90f365fa3a.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "PublicMap POI \u2014 Attraction and Shopping",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2d90f365fa3a4156a26a009b8dfc7dea",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2d90f365fa3a4156a26a009b8dfc7dea",
+    "layerName": "Attraction and Shopping",
+    "license": "see upstream item/service terms",
+    "modified": 1773175224000,
+    "numViews": 38545,
+    "owner": "brittanyk@wacotx.gov_WacoGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.wacotx.gov/server/rest/services/PublicMap/PublicMap_Point_of_Interest/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

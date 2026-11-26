@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/poverty_and_shootings_2015to2019/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'poverty_and_shootings_2015to2019' from '2018 ACS Poverty and 2015-2020 Shootings '. Poverty and shooting data aggregated to the census tract level. ",
+  "format": "declarative",
+  "id": "arcgis.013ab4bcbc23.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "2018 ACS Poverty and 2015-2020 Shootings \u2014 poverty and shootings 2015to2019",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "013ab4bcbc234dadb7f5676433171627",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=013ab4bcbc234dadb7f5676433171627",
+    "layerName": "poverty_and_shootings_2015to2019",
+    "license": "see upstream item/service terms",
+    "modified": 1611258815000,
+    "numViews": 77783,
+    "owner": "Jean.Behrend@phila.gov_phl",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/poverty_and_shootings_2015to2019/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

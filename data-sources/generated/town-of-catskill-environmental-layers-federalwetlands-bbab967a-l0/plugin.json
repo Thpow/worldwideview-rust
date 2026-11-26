@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/MVX6tbvWftyS3KBR/arcgis/rest/services/EnvironmentalLayers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FederalWetlands' from 'Town of Catskill Environmental Layers'.",
+  "format": "declarative",
+  "id": "arcgis.bbab967a38cb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Town of Catskill Environmental Layers \u2014 Federal Wetlands",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bbab967a38cb4fcf98d09586a6a11a1e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bbab967a38cb4fcf98d09586a6a11a1e",
+    "layerName": "FederalWetlands",
+    "license": "see upstream item/service terms",
+    "modified": 1588869568000,
+    "numViews": 213188,
+    "owner": "butterfielde",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/MVX6tbvWftyS3KBR/arcgis/rest/services/EnvironmentalLayers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

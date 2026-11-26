@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/p6AtkBQ0z2Evsivu/arcgis/rest/services/Flight_Path_Overlay_District/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flight_Path_Overlay_District' from 'Flight Path Overlay District 06042020'. This overlay district is intended to protect the military flight paths from any encroachment that could prove hazardous to both aircraft using the flight paths and civilians within the flight path.",
+  "format": "declarative",
+  "id": "arcgis.3ed1334427a2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Flight Path Overlay District",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3ed1334427a24ae5b58f380248984f5a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3ed1334427a24ae5b58f380248984f5a",
+    "layerName": "Flight_Path_Overlay_District",
+    "license": "see upstream item/service terms",
+    "modified": 1596742027000,
+    "numViews": 63173,
+    "owner": "hherrmann_coj",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/p6AtkBQ0z2Evsivu/arcgis/rest/services/Flight_Path_Overlay_District/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

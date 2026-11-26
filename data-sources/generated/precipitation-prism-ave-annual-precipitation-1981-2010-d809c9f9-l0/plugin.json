@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/32siQkg0O6da8zFF/arcgis/rest/services/Precipitation/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PRISM Ave. Annual Precipitation 1981-2010' from 'Precipitation'. Average annual precipitation for the State of California, normalized for the 30 year period 1981-2010.",
+  "format": "declarative",
+  "id": "arcgis.d809c9f95f63.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Precipitation",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d809c9f95f634f049fcb30c4530b2244",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d809c9f95f634f049fcb30c4530b2244",
+    "layerName": "PRISM Ave. Annual Precipitation 1981-2010",
+    "license": "see upstream item/service terms",
+    "modified": 1778002921000,
+    "numViews": 66310,
+    "owner": "tcrcd.gis_TC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/32siQkg0O6da8zFF/arcgis/rest/services/Precipitation/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

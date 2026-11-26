@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/HvUYNx7DBK93D1gi/arcgis/rest/services/Call_for_Sites_designations_map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Boundary of Urban Area' from 'Call for Sites designations map'. Call for Sites designations map",
+  "format": "declarative",
+  "id": "arcgis.8f29303044c8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Call for Sites designations map \u2014 Boundary of Urban Area",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8f29303044c844eeb43d18c545834cc4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8f29303044c844eeb43d18c545834cc4",
+    "layerName": "Boundary of Urban Area",
+    "license": "see upstream item/service terms",
+    "modified": 1775555593000,
+    "numViews": 59617,
+    "owner": "sarah.hall_CanterburyCC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/HvUYNx7DBK93D1gi/arcgis/rest/services/Call_for_Sites_designations_map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

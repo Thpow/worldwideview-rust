@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/4a3coBDcTaET3P8W/arcgis/rest/services/Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Catchment Boundaries' from 'Map_WFL1'. Blackadder Creek and Swan Coastal Plain information for Geography students enrolled in Places Landscapes Regions",
+  "format": "declarative",
+  "id": "arcgis.947d0b0098e0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Map \u2014 Catchment Boundaries",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "947d0b0098e0458aa47242aeac153be0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=947d0b0098e0458aa47242aeac153be0",
+    "layerName": "Catchment Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1614831622000,
+    "numViews": 33503,
+    "owner": "213125H@curtin.edu.au_curtin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/4a3coBDcTaET3P8W/arcgis/rest/services/Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

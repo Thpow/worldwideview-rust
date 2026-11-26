@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Promise_Zones/FeatureServer/14/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Promise_Zones' from 'PROMISE ZONES'. This dataset outlines the locations of communities participating in the Promise Zone Program. Promise Zones are high poverty communities where the federal government partners with local leaders to increase economic activity, improve educational opportunities, leverage private investment, reduce violent crime, enhance public health and address other",
+  "format": "declarative",
+  "id": "arcgis.9bdb5dee715a.l14",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Promise ZONES",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9bdb5dee715a44ff9baa1870d6174677",
+    "arcgisLayerId": 14,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9bdb5dee715a44ff9baa1870d6174677",
+    "layerName": "Promise_Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1753813041000,
+    "numViews": 43357,
+    "owner": "HUD.Official.Content",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Promise_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

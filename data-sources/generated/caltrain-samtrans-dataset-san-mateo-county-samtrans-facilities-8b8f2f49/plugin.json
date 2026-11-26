@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/yq3FgOI44hYHAFVZ/arcgis/rest/services/SLR_CalTrain_SamTrans/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SamTrans Facilities' from 'CalTrain SamTrans Dataset, San Mateo County'. Sea Level Rise - CalTrain & SamTrans Lines and Stops",
+  "format": "declarative",
+  "id": "arcgis.8b8f2f498353.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "CalTrain SamTrans Dataset, San Mateo County \u2014 SamTrans Facilities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8b8f2f498353438eb41c09e618f68be1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8b8f2f498353438eb41c09e618f68be1",
+    "layerName": "SamTrans Facilities",
+    "license": "see upstream item/service terms",
+    "modified": 1541010237000,
+    "numViews": 62137,
+    "owner": "sanmateocountygis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/yq3FgOI44hYHAFVZ/arcgis/rest/services/SLR_CalTrain_SamTrans/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

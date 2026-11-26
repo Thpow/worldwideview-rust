@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/kRCuM0PjgVVVv4tK/arcgis/rest/services/Ext2_WFL1/FeatureServer/8/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'School Locations' from 'Ext2_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.da5575ef13e7.l8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Ext2 \u2014 School Locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "da5575ef13e740aa9fee2a9f2bef3b37",
+    "arcgisLayerId": 8,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=da5575ef13e740aa9fee2a9f2bef3b37",
+    "layerName": "School Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1766159424000,
+    "numViews": 196650,
+    "owner": "WaterfordGISAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/kRCuM0PjgVVVv4tK/arcgis/rest/services/Ext2_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

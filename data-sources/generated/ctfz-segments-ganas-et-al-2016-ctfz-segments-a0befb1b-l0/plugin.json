@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/nevghp4ANXYEmvD4/arcgis/rest/services/CTFZ_Segments/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CTFZ_Segments' from 'CTFZ Segments (Ganas et al., 2016)'.",
+  "format": "declarative",
+  "id": "arcgis.a0befb1b73d4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CTFZ Segments (Ganas et al., 2016) \u2014 CTFZ Segments",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a0befb1b73d4457c92c428a9313c1aef",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a0befb1b73d4457c92c428a9313c1aef",
+    "layerName": "CTFZ_Segments",
+    "license": "see upstream item/service terms",
+    "modified": 1566487512000,
+    "numViews": 26681,
+    "owner": "aganas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/nevghp4ANXYEmvD4/arcgis/rest/services/CTFZ_Segments/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

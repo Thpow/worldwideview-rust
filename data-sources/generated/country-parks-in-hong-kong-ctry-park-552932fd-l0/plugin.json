@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/6j1KwZfY2fZrfNMR/arcgis/rest/services/Country_Parks_in_Hong_Kong/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CTRY_PARK' from 'Country Parks in Hong Kong'. This layer shows the location of the Country Parks in Hong Kong. It is a subset of the geo-referenced public facility data made available by the Agriculture, Fisheries and Conservation Department (Item updated: May 21, 2026).",
+  "format": "declarative",
+  "id": "arcgis.552932fd3150.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Country Parks in Hong Kong \u2014 CTRY PARK",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "552932fd31504579a471c97a3a1d4b3f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=552932fd31504579a471c97a3a1d4b3f",
+    "layerName": "CTRY_PARK",
+    "license": "see upstream item/service terms",
+    "modified": 1779334369000,
+    "numViews": 60398,
+    "owner": "esrichinahk",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/6j1KwZfY2fZrfNMR/arcgis/rest/services/Country_Parks_in_Hong_Kong/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

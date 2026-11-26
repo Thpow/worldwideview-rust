@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/HCOT30BFUWvevW8A/arcgis/rest/services/Drainage/FeatureServer/16/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bridge_Reduction' from 'Drainage'. Madison County Engineer Drainage",
+  "format": "declarative",
+  "id": "arcgis.de88c24d31f7.l16",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Drainage \u2014 Bridge Reduction",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "de88c24d31f740e8b10b26d3d3210228",
+    "arcgisLayerId": 16,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=de88c24d31f740e8b10b26d3d3210228",
+    "layerName": "Bridge_Reduction",
+    "license": "see upstream item/service terms",
+    "modified": 1794837470000,
+    "numViews": 143141,
+    "owner": "veades",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/HCOT30BFUWvevW8A/arcgis/rest/services/Drainage/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

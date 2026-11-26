@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/0HvWfm6i99NZFHqu/arcgis/rest/services/FeedingAmerica_2018/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FeedingAmerica_2018' from 'Feeding_America_Food_Insecurity_2018'. Food insecurity data by county from the annual Map The Meal Gap study by Feeding America. This feature layer includes data for 2018.",
+  "format": "declarative",
+  "id": "arcgis.c260c6787e09.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Feeding America Food Insecurity 2018 \u2014 Feeding America 2018",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c260c6787e09449ab7038d7006488a85",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c260c6787e09449ab7038d7006488a85",
+    "layerName": "FeedingAmerica_2018",
+    "license": "see upstream item/service terms",
+    "modified": 1592860674000,
+    "numViews": 116152,
+    "owner": "ed.amrhein-tr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/0HvWfm6i99NZFHqu/arcgis/rest/services/FeedingAmerica_2018/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

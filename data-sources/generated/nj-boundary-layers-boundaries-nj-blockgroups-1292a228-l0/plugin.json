@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/Z0rixLlManVefxqY/arcgis/rest/services/NJ_Boundary_Layers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Boundaries_NJ_BlockGroups' from 'NJ Boundary Layers'. NJ State boundary layers for State, County, Municipality, Census Tract, and Block Groups with select census data.",
+  "format": "declarative",
+  "id": "arcgis.1292a228c09e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NJ Boundary Layers \u2014 Boundaries NJ BlockGroups",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1292a228c09e474f99937e87b99490f1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1292a228c09e474f99937e87b99490f1",
+    "layerName": "Boundaries_NJ_BlockGroups",
+    "license": "see upstream item/service terms",
+    "modified": 1770914110000,
+    "numViews": 159148,
+    "owner": "daniel.armstrong_njhealth",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/Z0rixLlManVefxqY/arcgis/rest/services/NJ_Boundary_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

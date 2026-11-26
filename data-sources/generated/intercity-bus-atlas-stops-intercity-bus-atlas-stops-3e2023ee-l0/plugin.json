@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Intercity_Bus_Atlas_Stops/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Intercity Bus Atlas Stops' from 'Intercity Bus Atlas Stops'. To allow the use of the Intercity Bus Atlas (ICBA) datasets, intercity bus providers grant the USDOT a Creative Commons Attribution \u2013 Non-commercial 4.0 International (CC-BY-NC 4.0) license. The CC-BY-NC 4.0 license is available at, https://creativecommons.org/licenses/by-nc/4.0/legalcode. For more information about the memorandum of understanding ",
+  "format": "declarative",
+  "id": "arcgis.3e2023ee4f06.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Intercity Bus Atlas Stops",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3e2023ee4f064ee38689cc6bc444e9a7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3e2023ee4f064ee38689cc6bc444e9a7",
+    "layerName": "Intercity Bus Atlas Stops",
+    "license": "see upstream item/service terms",
+    "modified": 1792508235000,
+    "numViews": 40702,
+    "owner": "USDOT_BTS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Intercity_Bus_Atlas_Stops/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

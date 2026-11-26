@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/S7DHOirgbYgdtrbR/arcgis/rest/services/Wastewater_Pipe_22092025/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wastewater_Pipes' from 'Wastewater Pipes'. Taup\u014d District Council Wastewater Pipes",
+  "format": "declarative",
+  "id": "arcgis.febd01dc1b88.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Wastewater Pipes",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "febd01dc1b884569920e8c28faa5f734",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=febd01dc1b884569920e8c28faa5f734",
+    "layerName": "Wastewater_Pipes",
+    "license": "see upstream item/service terms",
+    "modified": 1788925484000,
+    "numViews": 156377,
+    "owner": "TaupoDistrictCouncil",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/S7DHOirgbYgdtrbR/arcgis/rest/services/Wastewater_Pipe_22092025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

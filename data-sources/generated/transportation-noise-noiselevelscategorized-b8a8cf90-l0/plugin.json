@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/rGGrs6HCnw87OFOT/arcgis/rest/services/NoiseLevelsCategorized/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NoiseLevelsCategorized' from 'Transportation Noise'. This feature layer, also referred to as an overlay on the Environmental Health Disparities (EHD) Map, shows the average transportation noise over a 24-hour period, measured in Decibels, A-weighted \u2014 Equivalent Continuous Sound Level (dBA LAeq), a unit that reflects how people hear sound. It combines noise from roads, rail, and aircraft into a singl",
+  "format": "declarative",
+  "id": "arcgis.b8a8cf90bb67.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Transportation Noise \u2014 Noise Levels Categorized",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b8a8cf90bb6745dd890682540cc2ddd2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b8a8cf90bb6745dd890682540cc2ddd2",
+    "layerName": "NoiseLevelsCategorized",
+    "license": "see upstream item/service terms",
+    "modified": 1787067706000,
+    "numViews": 31269,
+    "owner": "Shelby.Bradford@doh.wa.gov_WADOH",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/rGGrs6HCnw87OFOT/arcgis/rest/services/NoiseLevelsCategorized/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

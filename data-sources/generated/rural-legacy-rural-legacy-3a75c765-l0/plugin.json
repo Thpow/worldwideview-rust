@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/3BMWkdyrt45RNCrq/arcgis/rest/services/Rural_Legacy/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Rural_Legacy' from 'Rural Legacy'. Maryland\u2019s Rural Legacy Program provides funding to preserve large, contiguous tracts of land and to enhance natural resource, agricultural, forestry and environmental protection while supporting a sustainable land base for natural resource based industries.",
+  "format": "declarative",
+  "id": "arcgis.3a75c765c503.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Rural",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3a75c765c5034a0db7abad4c3acc2f29",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3a75c765c5034a0db7abad4c3acc2f29",
+    "layerName": "Rural_Legacy",
+    "license": "see upstream item/service terms",
+    "modified": 1695323873000,
+    "numViews": 178089,
+    "owner": "gormanglenn",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/3BMWkdyrt45RNCrq/arcgis/rest/services/Rural_Legacy/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

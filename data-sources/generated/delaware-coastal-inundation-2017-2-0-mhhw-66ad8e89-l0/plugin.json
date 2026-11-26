@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Environmental/DE_Coastal_Inundation_2017/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MHHW' from 'Delaware Coastal Inundation 2017 2.0'. LiDAR based 1-m DEM was used to develop new bathtub-model sea-level rise(SLR) coastal inundations maps for the State of Delaware.",
+  "format": "declarative",
+  "id": "arcgis.66ad8e894846.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Delaware Coastal Inundation 2017 2.0 \u2014 MHHW",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "66ad8e894846415dbc4db09ecb836f23",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=66ad8e894846415dbc4db09ecb836f23",
+    "layerName": "MHHW",
+    "license": "see upstream item/service terms",
+    "modified": 1778180774000,
+    "numViews": 106938,
+    "owner": "FirstMap@De",
+    "packageVersion": 1,
+    "serviceUrl": "https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Environmental/DE_Coastal_Inundation_2017/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

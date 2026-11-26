@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/Xoz8Es66HpfM8jP9/arcgis/rest/services/NCRA_regions/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NCRA_regions' from 'NCRA regions'. The geographic regions defined for the National Climate Risk Assessment covering the mainland of Australia.",
+  "format": "declarative",
+  "id": "arcgis.4f8b960fd369.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NCRA regions",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4f8b960fd3694fc28d6ff3d1278e9e75",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4f8b960fd3694fc28d6ff3d1278e9e75",
+    "layerName": "NCRA_regions",
+    "license": "see upstream item/service terms",
+    "modified": 1772607661000,
+    "numViews": 122336,
+    "owner": "ACS_ServiceAccount",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/Xoz8Es66HpfM8jP9/arcgis/rest/services/NCRA_regions/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

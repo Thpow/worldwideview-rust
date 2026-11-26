@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/16nyMR1mdhEaLG41/arcgis/rest/services/Construction_Activity_Webmap/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Existing Project Substation' from 'Construction Activity Webmap'. Construction Activity/Phase Layers",
+  "format": "declarative",
+  "id": "arcgis.b6a5da6c5b46.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Construction Activity Webmap \u2014 Existing Project Substation",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b6a5da6c5b464b788936b51831358287",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b6a5da6c5b464b788936b51831358287",
+    "layerName": "Existing Project Substation",
+    "license": "see upstream item/service terms",
+    "modified": 1785948251000,
+    "numViews": 58451,
+    "owner": "Jake.Engelman_CES",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/16nyMR1mdhEaLG41/arcgis/rest/services/Construction_Activity_Webmap/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

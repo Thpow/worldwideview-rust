@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/v8Kimc579yljmjSP/arcgis/rest/services/EmploymentUpload/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Total_workforce_over_50' from 'EmploymentUpload'. Employment interactive map",
+  "format": "declarative",
+  "id": "arcgis.cdbb85c765f9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Employment Upload \u2014 Total workforce over 50",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cdbb85c765f948ba89fc77eafa8a5454",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cdbb85c765f948ba89fc77eafa8a5454",
+    "layerName": "Total_workforce_over_50",
+    "license": "see upstream item/service terms",
+    "modified": 1642567456000,
+    "numViews": 117191,
+    "owner": "ABSStats",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/v8Kimc579yljmjSP/arcgis/rest/services/EmploymentUpload/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

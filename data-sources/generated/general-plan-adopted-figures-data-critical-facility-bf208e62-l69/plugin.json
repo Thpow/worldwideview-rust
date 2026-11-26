@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/r6QlyAADl0kfhp1m/arcgis/rest/services/General_Plan_Adopted_Figures_Data/FeatureServer/69/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Critical Facility' from 'General Plan Adopted Figures Data'. GIS data layers from the adopted General Plan dated February 27, 2019, including amendents adopted on December 11, 2019 and further updates through June 2021.",
+  "format": "declarative",
+  "id": "arcgis.bf208e62bc23.l69",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "General Plan Adopted Figures Data \u2014 Critical Facility",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bf208e62bc23416980b6836523867778",
+    "arcgisLayerId": 69,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bf208e62bc23416980b6836523867778",
+    "layerName": "Critical Facility",
+    "license": "see upstream item/service terms",
+    "modified": 1628881460000,
+    "numViews": 77272,
+    "owner": "egagoladmin_elkmap",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/r6QlyAADl0kfhp1m/arcgis/rest/services/General_Plan_Adopted_Figures_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

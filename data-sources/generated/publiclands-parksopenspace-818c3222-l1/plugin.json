@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/neOH9wP2I5x0qGmG/arcgis/rest/services/PublicLands/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ParksOpenSpace' from 'PublicLands'. Public Lands with Protection Areas in Grand County, Colorado - updated April 2025",
+  "format": "declarative",
+  "id": "arcgis.818c3222e393.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "PublicLands \u2014 Parks Open Space",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "818c3222e3934449bfe52e366ffa05e5",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=818c3222e3934449bfe52e366ffa05e5",
+    "layerName": "ParksOpenSpace",
+    "license": "see upstream item/service terms",
+    "modified": 1745267155000,
+    "numViews": 127967,
+    "owner": "GrandCO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/neOH9wP2I5x0qGmG/arcgis/rest/services/PublicLands/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

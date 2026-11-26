@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/GEPS_Forecasted_Accumulated_Precipitation_384_hrs_/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GEPS_Forecasted_Accumulated_Precipitation___384_hrs' from 'GEPS Forecasted Accumulated Precipitation - 384 hrs'. This polygon layer displays ensemble-based, medium-range precipitation forecasts from the Global Ensemble Prediction System (GEPS), offering a probabilistic view of future rainfall or snowfall over a 16\u2011day horizon. It aids in uncertainty analysis, risk assessment, and strategic resource planning.",
+  "format": "declarative",
+  "id": "arcgis.31048f1e8bc7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "GEPS Forecasted Accumulated Precipitation - 384 hrs",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "31048f1e8bc745089f5a8f6d8db464d9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=31048f1e8bc745089f5a8f6d8db464d9",
+    "layerName": "GEPS_Forecasted_Accumulated_Precipitation___384_hrs",
+    "license": "see upstream item/service terms",
+    "modified": 1795713075000,
+    "numViews": 31546,
+    "owner": "Manitoba_Government",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/GEPS_Forecasted_Accumulated_Precipitation_384_hrs_/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

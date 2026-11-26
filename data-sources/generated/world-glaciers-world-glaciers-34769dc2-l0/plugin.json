@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/XqaKEQIgV03geG0E/arcgis/rest/services/World_Glaciers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'World Glaciers' from 'World Glaciers'. Feature layer generated from Find Existing Locations",
+  "format": "declarative",
+  "id": "arcgis.34769dc294ea.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "World Glaciers",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "34769dc294ea4d77a64a44c6ebd30ff0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=34769dc294ea4d77a64a44c6ebd30ff0",
+    "layerName": "World Glaciers",
+    "license": "see upstream item/service terms",
+    "modified": 1568863745000,
+    "numViews": 123579,
+    "owner": "GY_admin7",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/XqaKEQIgV03geG0E/arcgis/rest/services/World_Glaciers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

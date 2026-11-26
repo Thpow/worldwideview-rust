@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/hMAx8ICMET6TGbuB/arcgis/rest/services/BRMEMC_Service_Territory/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BRMEMCServiceTerritory' from 'BRMEMC Electric Service Territory'. The Service Territory of Blue Ridge Mountain EMC. This boundary, in Georgia, is defined by documents filed with the Georgia Public Service Commission under the 1977 Georgia Territorial Electric Service Act (O.C.G.A. \u00a7 46-3-1).",
+  "format": "declarative",
+  "id": "arcgis.419cf664610b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Brmemc Electric Service Territory \u2014 Brmemc Service Territory",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "419cf664610b4a21b7a15f6bb69b86aa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=419cf664610b4a21b7a15f6bb69b86aa",
+    "layerName": "BRMEMCServiceTerritory",
+    "license": "see upstream item/service terms",
+    "modified": 1716316315000,
+    "numViews": 157780,
+    "owner": "dfrizzell",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/hMAx8ICMET6TGbuB/arcgis/rest/services/BRMEMC_Service_Territory/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/pCmV4YWmyIH9CmGq/arcgis/rest/services/SourceWater/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer '10' from 'Source Water Layers'. Wellhead Protection Area's, includes only travel time, not vulnerability of area. ",
+  "format": "declarative",
+  "id": "arcgis.dfb2494fb2ac.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Source Water Layers",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dfb2494fb2ac4d10a26af002c2d91d5d",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dfb2494fb2ac4d10a26af002c2d91d5d",
+    "layerName": "10",
+    "license": "see upstream item/service terms",
+    "modified": 1753966613000,
+    "numViews": 117272,
+    "owner": "gisadmin@orangeville.ca_orangeville",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/pCmV4YWmyIH9CmGq/arcgis/rest/services/SourceWater/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/1cOXMgl48vVRhreT/arcgis/rest/services/Part_8_PublicView/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Part 8 Data' from 'Part 8 PublicView'. Local authorities must give public notice, under Part 8 of the planning laws, when they propose to build housing, roads, bridges, tunnels, fire stations, libraries or public swimming pools. You can have an input into the proposal through consultation.",
+  "format": "declarative",
+  "id": "arcgis.a717f8525f20.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Part 8 PublicView \u2014 Part 8 Data",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a717f8525f204cd9bbb3ac22233ac553",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a717f8525f204cd9bbb3ac22233ac553",
+    "layerName": "Part 8 Data",
+    "license": "see upstream item/service terms",
+    "modified": 1759915165000,
+    "numViews": 88408,
+    "owner": "pti-algo-dmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/1cOXMgl48vVRhreT/arcgis/rest/services/Part_8_PublicView/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

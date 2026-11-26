@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/DUEds7wHxhV5Wos2/arcgis/rest/services/Frequent_Datasets_California/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CA_Freeways_2022' from 'CA GIS dataset compilation calstart'. Frequently used GIS datasets in CALSTART deliverables including: - CalEnviroScreen 4.0 - Freeways - DACs (SB 535 & AB 1550) - Tribe Territories - Utility Territories - Air Quality Districts Check layer metadata for more information and credits",
+  "format": "declarative",
+  "id": "arcgis.06ae8735aaae.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "CA GIS dataset compilation calstart \u2014 CA Freeways 2022",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "06ae8735aaae4090b3373289cb8a00e1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=06ae8735aaae4090b3373289cb8a00e1",
+    "layerName": "CA_Freeways_2022",
+    "license": "see upstream item/service terms",
+    "modified": 1691593241000,
+    "numViews": 76183,
+    "owner": "rogerly",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/DUEds7wHxhV5Wos2/arcgis/rest/services/Frequent_Datasets_California/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

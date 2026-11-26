@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/TBjVrb472JlHWFf7/arcgis/rest/services/RiverGaugesSubway_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SE_Gauges' from 'RiverGaugesSubway_View'. View of River gauges for subway dashboard",
+  "format": "declarative",
+  "id": "arcgis.ce60def0713b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "River Gauges Subway View \u2014 SE Gauges",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ce60def0713b43daab7c0f9729f95efa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ce60def0713b43daab7c0f9729f95efa",
+    "layerName": "SE_Gauges",
+    "license": "see upstream item/service terms",
+    "modified": 1638199515000,
+    "numViews": 143519,
+    "owner": "mdattilio.KDEM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/TBjVrb472JlHWFf7/arcgis/rest/services/RiverGaugesSubway_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

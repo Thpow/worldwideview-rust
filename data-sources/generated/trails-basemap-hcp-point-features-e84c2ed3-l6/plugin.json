@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/8MqUfIH3ilrffIf0/arcgis/rest/services/Trails_Basemap/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HCP_POINT_FEATURES' from 'Trails Basemap'. This layer shows the types of land cover, trails, and point features of Hibernia Park.",
+  "format": "declarative",
+  "id": "arcgis.e84c2ed3266a.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Trails Basemap \u2014 HCP POINT Features",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e84c2ed3266a49b181bb2d5094aa504d",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e84c2ed3266a49b181bb2d5094aa504d",
+    "layerName": "HCP_POINT_FEATURES",
+    "license": "see upstream item/service terms",
+    "modified": 1646170401000,
+    "numViews": 28427,
+    "owner": "sreyes1@swarthmore.edu_Swarthmore",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/8MqUfIH3ilrffIf0/arcgis/rest/services/Trails_Basemap/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/zVN3OC2fz0Sgv7ip/arcgis/rest/services/Townships_and_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AdministrativeBoundaries' from 'Townships and Areas'. A series of township and area boundaries that form a continuous index to the province of Ontario.",
+  "format": "declarative",
+  "id": "arcgis.d77d17cf3ec2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Townships and Areas \u2014 Administrative Boundaries",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d77d17cf3ec24c1dbab2ac2f6bbb881d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d77d17cf3ec24c1dbab2ac2f6bbb881d",
+    "layerName": "AdministrativeBoundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1772488359000,
+    "numViews": 106513,
+    "owner": "dorlandge",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/zVN3OC2fz0Sgv7ip/arcgis/rest/services/Townships_and_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

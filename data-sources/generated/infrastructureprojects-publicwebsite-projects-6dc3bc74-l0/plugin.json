@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/2mOVdIcRtNH2JsSF/arcgis/rest/services/InfrastructureProjects_PublicWebsite/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Projects' from 'InfrastructureProjects_PublicWebsite'. A feature layer used to store infrastructure projects.",
+  "format": "declarative",
+  "id": "arcgis.6dc3bc74c512.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Infrastructure Projects Public Website \u2014 Projects",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6dc3bc74c5124b0ab09aa3ac5c9bdaed",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6dc3bc74c5124b0ab09aa3ac5c9bdaed",
+    "layerName": "Projects",
+    "license": "see upstream item/service terms",
+    "modified": 1792680058000,
+    "numViews": 26118,
+    "owner": "Colton.Snelling_OKC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/2mOVdIcRtNH2JsSF/arcgis/rest/services/InfrastructureProjects_PublicWebsite/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

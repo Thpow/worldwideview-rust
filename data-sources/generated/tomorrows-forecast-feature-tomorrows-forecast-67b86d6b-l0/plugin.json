@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/I4NVzmfP3kyPvlVg/arcgis/rest/services/TomorrowsForecast_prod/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tomorrows Forecast' from 'Tomorrows Forecast Feature'. Tomorrow\u2019s Air Quality Forecast Feature. Color-coded map of tomorrows\u2019s air quality forecast, available daily at about noon.",
+  "format": "declarative",
+  "id": "arcgis.67b86d6bc841.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Tomorrows Forecast Feature \u2014 Tomorrows Forecast",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "67b86d6bc8414fb6b977df2ed6e1e171",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=67b86d6bc8414fb6b977df2ed6e1e171",
+    "layerName": "Tomorrows Forecast",
+    "license": "see upstream item/service terms",
+    "modified": 1599087645000,
+    "numViews": 120161,
+    "owner": "jliaqmd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/I4NVzmfP3kyPvlVg/arcgis/rest/services/TomorrowsForecast_prod/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

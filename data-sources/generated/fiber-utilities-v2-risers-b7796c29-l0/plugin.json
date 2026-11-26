@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/BrJrVYDObuVeZdbH/arcgis/rest/services/Fiber_Utilities_V2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Risers' from 'Fiber Utilities V2'. Fiber Utilities",
+  "format": "declarative",
+  "id": "arcgis.b7796c290588.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Fiber Utilities \u2014 Risers",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b7796c29058848fb8b6f16317f23aff1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b7796c29058848fb8b6f16317f23aff1",
+    "layerName": "Risers",
+    "license": "see upstream item/service terms",
+    "modified": 1738254251000,
+    "numViews": 71133,
+    "owner": "MCPW_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/BrJrVYDObuVeZdbH/arcgis/rest/services/Fiber_Utilities_V2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

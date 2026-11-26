@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/SQVxkeGOcRYhZqOD/arcgis/rest/services/Airport_Zoning/FeatureServer/1128/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Runway Safety Area' from 'Airport Zoning'. Airport Zoning layers for Taylor Municipal Airport. ",
+  "format": "declarative",
+  "id": "arcgis.a8fe87ead50a.l1128",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Airport Zoning \u2014 Runway Safety Area",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a8fe87ead50a49b7b400ea72720c8122",
+    "arcgisLayerId": 1128,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a8fe87ead50a49b7b400ea72720c8122",
+    "layerName": "Runway Safety Area",
+    "license": "see upstream item/service terms",
+    "modified": 1743525531000,
+    "numViews": 40762,
+    "owner": "CityOfTaylorGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/SQVxkeGOcRYhZqOD/arcgis/rest/services/Airport_Zoning/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

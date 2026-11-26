@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/qr14biwnHA6Vis6l/arcgis/rest/services/Hurricanes_in_Puerto_Rico_WFL1/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'San_Felipe1928' from 'Hurricanes_in_Puerto_Rico_WFL1'. Hurricanes that affected Puerto Rico from 1899-2022",
+  "format": "declarative",
+  "id": "arcgis.10202f0e57eb.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Hurricanes in Puerto Rico \u2014 San Felipe1928",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "10202f0e57eb4866bde377321824eda5",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=10202f0e57eb4866bde377321824eda5",
+    "layerName": "San_Felipe1928",
+    "license": "see upstream item/service terms",
+    "modified": 1670701071000,
+    "numViews": 61733,
+    "owner": "mia.allison@tamu.edu_tamu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/qr14biwnHA6Vis6l/arcgis/rest/services/Hurricanes_in_Puerto_Rico_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

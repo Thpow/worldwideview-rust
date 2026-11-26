@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/AQtaKb5EvfD9wl7S/arcgis/rest/services/Zoning_20230612/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airport Runway Protection Zone' from 'Zoning_20230612'. Update Zoning with Ord 1403",
+  "format": "declarative",
+  "id": "arcgis.caf957d44d10.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Airport Runway Protection Zone",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "caf957d44d10488f849f62c12bd37c08",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=caf957d44d10488f849f62c12bd37c08",
+    "layerName": "Airport Runway Protection Zone",
+    "license": "see upstream item/service terms",
+    "modified": 1686605720000,
+    "numViews": 35375,
+    "owner": "Sandpoint",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/AQtaKb5EvfD9wl7S/arcgis/rest/services/Zoning_20230612/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

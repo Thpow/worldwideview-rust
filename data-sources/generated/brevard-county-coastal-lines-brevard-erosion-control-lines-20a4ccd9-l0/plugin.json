@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/zfDSLldsAGQfwUz9/arcgis/rest/services/Brevard_Coastal_Lines/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Brevard_Erosion_Control_Lines' from 'Brevard County Coastal Lines'. Coastal line layers for Brevard County, Florida, including erosion control lines, a county coastal setback line, and Florida coastal construction control lines from 1981 and 1986.",
+  "format": "declarative",
+  "id": "arcgis.20a4ccd9467c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Brevard County Coastal Lines \u2014 Brevard Erosion Control Lines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "20a4ccd9467c4dd8a9200222dc4586d3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=20a4ccd9467c4dd8a9200222dc4586d3",
+    "layerName": "Brevard_Erosion_Control_Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1784053396000,
+    "numViews": 166754,
+    "owner": "james.shives.bcbocc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/zfDSLldsAGQfwUz9/arcgis/rest/services/Brevard_Coastal_Lines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

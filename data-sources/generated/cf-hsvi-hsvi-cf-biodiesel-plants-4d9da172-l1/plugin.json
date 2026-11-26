@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/CF_HSVI/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HSVI_CF_Biodiesel_Plants' from 'CF_HSVI'. Critical infrastructure affected by the critical flooding (CF) scenario, and are within the highest social vulnerability (HSVI) zone.",
+  "format": "declarative",
+  "id": "arcgis.4d9da1725f82.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CF HSVI \u2014 HSVI CF Biodiesel Plants",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4d9da1725f82444aaea934f9bb55f1b3",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4d9da1725f82444aaea934f9bb55f1b3",
+    "layerName": "HSVI_CF_Biodiesel_Plants",
+    "license": "see upstream item/service terms",
+    "modified": 1660139072000,
+    "numViews": 70184,
+    "owner": "SustainabilityOffice_cor",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/CF_HSVI/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

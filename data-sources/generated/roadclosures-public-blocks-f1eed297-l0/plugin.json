@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/5aVZxf6eblRfH5Yb/arcgis/rest/services/RoadClosures_public_b8d0118f25054442b907d17d798caa95/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Blocks' from 'RoadClosures_public'. A public feature layer view used to share current, planned, and past road blocks, closures, and detour routes used in 3rd party navigation apps. DO NOT DELETE. ",
+  "format": "declarative",
+  "id": "arcgis.f1eed297c34c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Road Closures public \u2014 Blocks (Richardson GIS)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f1eed297c34c469080b79be1b8640aea",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f1eed297c34c469080b79be1b8640aea",
+    "layerName": "Blocks",
+    "license": "see upstream item/service terms",
+    "modified": 1771009368000,
+    "numViews": 44944,
+    "owner": "RichardsonGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/5aVZxf6eblRfH5Yb/arcgis/rest/services/RoadClosures_public_b8d0118f25054442b907d17d798caa95/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

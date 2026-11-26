@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MMO_MCMS_Point' from 'MCMS_Data'. The marine licensing system under the Marine and Coastal Access Act 2009 (MCAA) has been in force since 6 April 2011. Section 66 of the Act lists the types of activity that are licensable. Broadly these are activities involving a deposit or removal of a substance or object in the UK Marine Area, as defined in Section 42 of the MCAA. The MMO are res",
+  "format": "declarative",
+  "id": "arcgis.58f5dd0fb704.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-multipoint"
+  ],
+  "name": "MCMS Data \u2014 MMO MCMS Point",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "58f5dd0fb70443dbb54a746b8def89e3",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=58f5dd0fb70443dbb54a746b8def89e3",
+    "layerName": "MMO_MCMS_Point",
+    "license": "see upstream item/service terms",
+    "modified": 1569581609000,
+    "numViews": 41085,
+    "owner": "geography.mmo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/MCMS_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

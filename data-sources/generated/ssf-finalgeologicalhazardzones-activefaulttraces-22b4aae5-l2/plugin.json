@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/inY93B27l4TSbT7h/arcgis/rest/services/SSF_FinalGeologicalHazardZones/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ActiveFaultTraces' from 'SSF_FinalGeologicalHazardZones'. SSF Geo Hazards",
+  "format": "declarative",
+  "id": "arcgis.22b4aae56bd8.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "SSF Final Geological Hazard Zones \u2014 Active Fault Traces",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "22b4aae56bd842e3bbd6ea4531cb99cc",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=22b4aae56bd842e3bbd6ea4531cb99cc",
+    "layerName": "ActiveFaultTraces",
+    "license": "see upstream item/service terms",
+    "modified": 1697235371000,
+    "numViews": 65044,
+    "owner": "jhanderson",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/inY93B27l4TSbT7h/arcgis/rest/services/SSF_FinalGeologicalHazardZones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/8NmlvbJP7GiTD9uZ/arcgis/rest/services/Marengo_Watershed_Workshop_WFL1/FeatureServer/240/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ashland County Repetitive Loss Sites' from 'Marengo Watershed Workshop_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.6bcf84149e68.l240",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Marengo Watershed Workshop \u2014 Ashland County Repetitive Loss Sites",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6bcf84149e68404d888da2f56348ce72",
+    "arcgisLayerId": 240,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6bcf84149e68404d888da2f56348ce72",
+    "layerName": "Ashland County Repetitive Loss Sites",
+    "license": "see upstream item/service terms",
+    "modified": 1727971942000,
+    "numViews": 65840,
+    "owner": "gisjason_FloodScienceHub",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/8NmlvbJP7GiTD9uZ/arcgis/rest/services/Marengo_Watershed_Workshop_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

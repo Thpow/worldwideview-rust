@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/KB6uNVj5ZcJr7jUP/arcgis/rest/services/Crop_Map_of_England_2023/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Crop_Map_Of_England_2023' from 'Crop Map of England (CROME) 2023'. The Crop Map of England (CROME) is a polygon vector dataset mainly containing the crop types of England.",
+  "format": "declarative",
+  "id": "arcgis.ccff0731721d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Crop Map of England (CROME) 2023 \u2014 Crop Map Of England 2023",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ccff0731721d48a98f297f9021a5b147",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ccff0731721d48a98f297f9021a5b147",
+    "layerName": "Crop_Map_Of_England_2023",
+    "license": "see upstream item/service terms",
+    "modified": 1744715870000,
+    "numViews": 91003,
+    "owner": "defraopen_data_publisher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/KB6uNVj5ZcJr7jUP/arcgis/rest/services/Crop_Map_of_England_2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

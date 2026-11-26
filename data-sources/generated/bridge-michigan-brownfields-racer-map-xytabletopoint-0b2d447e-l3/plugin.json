@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/HsXtOCMp1Nis1Ogr/arcgis/rest/services/Bridge_Michigan_Brownfields/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RACER_Map_XYTableToPoint' from 'Bridge Michigan Brownfields'. Data was obtained from Bridge Detroit in August 2023. D3 geocoded/spatialized the locations. Three datasets were included in this analysis: EGLE (Environment, Great Lakes, and Energy), NPL (National Priorities List), and RACER (Revitalizing Auto Communities Environmental Response Trust).",
+  "format": "declarative",
+  "id": "arcgis.0b2d447e43eb.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Bridge Michigan Brownfields \u2014 RACER Map XY Table To Point",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0b2d447e43eb403fbf824d734b17fb49",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0b2d447e43eb403fbf824d734b17fb49",
+    "layerName": "RACER_Map_XYTableToPoint",
+    "license": "see upstream item/service terms",
+    "modified": 1710345455000,
+    "numViews": 130849,
+    "owner": "llyons_D3",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/HsXtOCMp1Nis1Ogr/arcgis/rest/services/Bridge_Michigan_Brownfields/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

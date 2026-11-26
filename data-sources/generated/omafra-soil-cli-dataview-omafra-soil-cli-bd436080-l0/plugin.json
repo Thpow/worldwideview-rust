@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/zEv9BLFdYq38maPG/arcgis/rest/services/OMAFRA_Soil_CLI_DataView/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'OMAFRA_Soil_CLI' from 'OMAFRA_Soil_CLI_DataView'. Soil Inventory within SDG. Ontario Ministry of Agriculture, Food, and Rural Affairs and Agriculture and Agri-Food Canada, in cooperation with the MNR, have compiled a geo-soil data mapped on a county basis into a digitally stitched and standardized.",
+  "format": "declarative",
+  "id": "arcgis.bd4360808b3f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Omafra Soil CLI DataView \u2014 Omafra Soil CLI",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bd4360808b3f439ab18a986c120ab4d0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bd4360808b3f439ab18a986c120ab4d0",
+    "layerName": "OMAFRA_Soil_CLI",
+    "license": "see upstream item/service terms",
+    "modified": 1786557514000,
+    "numViews": 135600,
+    "owner": "Sade",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/zEv9BLFdYq38maPG/arcgis/rest/services/OMAFRA_Soil_CLI_DataView/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

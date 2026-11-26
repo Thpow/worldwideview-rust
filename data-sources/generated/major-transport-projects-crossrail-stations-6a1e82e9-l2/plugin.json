@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/uZqSSlRPLgqdItQE/arcgis/rest/services/Major_Transport_Projects/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CrossRail - Stations' from 'Major_Transport_Projects'.",
+  "format": "declarative",
+  "id": "arcgis.6a1e82e93eb4.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Major Transport Projects \u2014 CrossRail - Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6a1e82e93eb44ba0bbf350e0d93c5542",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6a1e82e93eb44ba0bbf350e0d93c5542",
+    "layerName": "CrossRail - Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1641897546000,
+    "numViews": 29329,
+    "owner": "BC_GIS_Admin_Team",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/uZqSSlRPLgqdItQE/arcgis/rest/services/Major_Transport_Projects/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

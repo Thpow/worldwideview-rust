@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ImL8oyfZuCxsvjaT/arcgis/rest/services/UA_Historical_Boundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Historical_Boundary' from 'UA_Historical_Boundary'. City of UA Historical Data",
+  "format": "declarative",
+  "id": "arcgis.ab36d72e9644.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "UA Historical Boundary",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ab36d72e96444b9e9db55c7153d7628e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ab36d72e96444b9e9db55c7153d7628e",
+    "layerName": "Historical_Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1742395729000,
+    "numViews": 83936,
+    "owner": "UpperArlingtonOhio",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ImL8oyfZuCxsvjaT/arcgis/rest/services/UA_Historical_Boundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

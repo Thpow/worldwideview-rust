@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/qQaNyq8h4wNEdlUV/arcgis/rest/services/drought_monitor_county_join/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'outputLayer' from 'drought_monitor_county_join'. Output generated from Join Features",
+  "format": "declarative",
+  "id": "arcgis.8cf9594f942f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "drought monitor county join \u2014 outputLayer",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8cf9594f942f47be9c74bdc8c2dcb916",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8cf9594f942f47be9c74bdc8c2dcb916",
+    "layerName": "outputLayer",
+    "license": "see upstream item/service terms",
+    "modified": 1780684972000,
+    "numViews": 68587,
+    "owner": "jestanley",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/qQaNyq8h4wNEdlUV/arcgis/rest/services/drought_monitor_county_join/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

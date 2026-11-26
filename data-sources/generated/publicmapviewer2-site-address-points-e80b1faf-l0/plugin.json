@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/JVhcJQfCdTgGR2OL/arcgis/rest/services/PublicMapViewer2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Site Address Points' from 'PublicMapViewer2'. An online map viewer for basic parcel, utility, easement and address information.",
+  "format": "declarative",
+  "id": "arcgis.e80b1fafe925.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Public Map Viewer2 \u2014 Site Address Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e80b1fafe92545c5be912e5d7487d65f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e80b1fafe92545c5be912e5d7487d65f",
+    "layerName": "Site Address Points",
+    "license": "see upstream item/service terms",
+    "modified": 1606148542000,
+    "numViews": 204291,
+    "owner": "Aleesha",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/JVhcJQfCdTgGR2OL/arcgis/rest/services/PublicMapViewer2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

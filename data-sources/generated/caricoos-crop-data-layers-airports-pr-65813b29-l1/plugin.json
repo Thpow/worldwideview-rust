@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/TQ9qkk0dURXSP7LQ/arcgis/rest/services/CARICOOS_CROP/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airports PR' from 'CARICOOS CROP Data Layers'. CARICOOS has published the original layers from the Caribbean Regional Ocean Partnership (CROP) into a web mapping application. These layers were originally developed from a project from DRNA and TNC.",
+  "format": "declarative",
+  "id": "arcgis.65813b292a4a.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Caricoos CROP Data Layers \u2014 Airports PR",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "65813b292a4a41cab9623436a95c5878",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=65813b292a4a41cab9623436a95c5878",
+    "layerName": "Airports PR",
+    "license": "see upstream item/service terms",
+    "modified": 1605880415000,
+    "numViews": 93840,
+    "owner": "william.hernandez_UPRM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/TQ9qkk0dURXSP7LQ/arcgis/rest/services/CARICOOS_CROP/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

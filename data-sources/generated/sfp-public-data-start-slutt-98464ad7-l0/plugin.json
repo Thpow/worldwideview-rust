@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/svnWw1yovvhlm3ej/arcgis/rest/services/SFP_Public_data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Start/Slutt' from 'SFP_Public_data'. Construction Phases - Areas for survey, Route and Tunnel for Public Map",
+  "format": "declarative",
+  "id": "arcgis.98464ad78a85.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "SFP Public data \u2014 Start/Slutt",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "98464ad78a854cd289b28f1e8318413d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=98464ad78a854cd289b28f1e8318413d",
+    "layerName": "Start/Slutt",
+    "license": "see upstream item/service terms",
+    "modified": 1730298711000,
+    "numViews": 54911,
+    "owner": "MEVA@equinor.com_equinoreurope",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/svnWw1yovvhlm3ej/arcgis/rest/services/SFP_Public_data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

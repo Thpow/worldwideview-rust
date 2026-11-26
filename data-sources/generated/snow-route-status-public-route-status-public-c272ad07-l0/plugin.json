@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/6Y56Ohy0RCFlntCT/arcgis/rest/services/Snow_Route_Status_(public)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Route_Status_Public' from 'Snow Route Status (public)'. Public road centerlines with the last serviced timestamp for use in the Active WInter Weather Event Dashboard map.",
+  "format": "declarative",
+  "id": "arcgis.c272ad07bdeb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Snow Route Status (public)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c272ad07bdeb4cf2ac26f927da80f0ae",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c272ad07bdeb4cf2ac26f927da80f0ae",
+    "layerName": "Route_Status_Public",
+    "license": "see upstream item/service terms",
+    "modified": 1707195298000,
+    "numViews": 119369,
+    "owner": "SnowOps1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/6Y56Ohy0RCFlntCT/arcgis/rest/services/Snow_Route_Status_(public)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

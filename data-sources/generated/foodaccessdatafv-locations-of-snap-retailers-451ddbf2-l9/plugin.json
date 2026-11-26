@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ucrb8GDv0lwrxXmp/arcgis/rest/services/FoodAccessDataFV/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Locations of SNAP Retailers' from 'FoodAccessDataFV'. Data for Food Access Map",
+  "format": "declarative",
+  "id": "arcgis.451ddbf20d8e.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Food Access Data FV \u2014 Locations of SNAP Retailers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "451ddbf20d8e4ab4b39b01c74cb7e862",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=451ddbf20d8e4ab4b39b01c74cb7e862",
+    "layerName": "Locations of SNAP Retailers",
+    "license": "see upstream item/service terms",
+    "modified": 1520578963000,
+    "numViews": 190180,
+    "owner": "moenvironment",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ucrb8GDv0lwrxXmp/arcgis/rest/services/FoodAccessDataFV/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

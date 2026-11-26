@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/qDIoVrQGSaQYXp0A/arcgis/rest/services/Transmission_Line/FeatureServer/100/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Transmission_Line' from 'Transmission_Line'. The California Energy Commission (CEC) Electric Transmission Line geospatial data layer has been created to display the electric transmission grid in California. When used in association with the CEC Power Plant and CEC Electric Substation geospatial data layers, viewers can analyze the geographic relationships with the electric transmision grids a",
+  "format": "declarative",
+  "id": "arcgis.aaa6321660eb.l100",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Transmission Line",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aaa6321660eb40bbb55755d5cfb64107",
+    "arcgisLayerId": 100,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aaa6321660eb40bbb55755d5cfb64107",
+    "layerName": "Transmission_Line",
+    "license": "see upstream item/service terms",
+    "modified": 1649262929000,
+    "numViews": 31985,
+    "owner": "Lauren.Connor",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/qDIoVrQGSaQYXp0A/arcgis/rest/services/Transmission_Line/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

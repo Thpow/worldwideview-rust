@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/yyrYh21IhoN6nZ8C/arcgis/rest/services/AFDB_GNS/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NZAFD_Oct_2020' from 'GNS Science Active Faults Database 2020'. Metadata was sourced from GNS Science. GNS Science. (2016). New Zealand Active Faults Database 1:250,000 scale [Data set]. GNS Science.",
+  "format": "declarative",
+  "id": "arcgis.5426215256fe.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "GNS Science Active Faults Database 2020 \u2014 NZAFD Oct 2020",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5426215256fe463fae619407b35ece93",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5426215256fe463fae619407b35ece93",
+    "layerName": "NZAFD_Oct_2020",
+    "license": "see upstream item/service terms",
+    "modified": 1782794799000,
+    "numViews": 155980,
+    "owner": "AF8_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/yyrYh21IhoN6nZ8C/arcgis/rest/services/AFDB_GNS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

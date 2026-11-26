@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/gzZUHSYdnFXkNy6M/arcgis/rest/services/LAFB_CUS_Extract_2023_03_21_gdb/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CenterLine_Runway_L' from 'LAFB_CUS_Extract_2023_03_21_gdb'.",
+  "format": "declarative",
+  "id": "arcgis.3e79c7868aac.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "CenterLine Runway L",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3e79c7868aac4677b2db7a12ed3db08c",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3e79c7868aac4677b2db7a12ed3db08c",
+    "layerName": "CenterLine_Runway_L",
+    "license": "see upstream item/service terms",
+    "modified": 1679492658000,
+    "numViews": 63390,
+    "owner": "KaylaHdz",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/gzZUHSYdnFXkNy6M/arcgis/rest/services/LAFB_CUS_Extract_2023_03_21_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/iA7fZQOnjY9D67Zx/arcgis/rest/services/OSM_AU_Buildings/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'OSM_AU_Buildings' from 'OpenStreetMap Buildings for Australia and Oceania'. This feature layer provides access to OpenStreetMap buildings data for Australia and Oceania, which is updated frequently. Zoom in to large scales (e.g. 1:10k) to see the building features display. Click on feature for popup.",
+  "format": "declarative",
+  "id": "arcgis.651512cac36c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Open Street Map Buildings for Australia and Oceania \u2014 OSM AU Buildings",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "651512cac36c48ba95c88c380ff8fac5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=651512cac36c48ba95c88c380ff8fac5",
+    "layerName": "OSM_AU_Buildings",
+    "license": "see upstream item/service terms",
+    "modified": 1719610265000,
+    "numViews": 122079,
+    "owner": "smoore3_osm",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/iA7fZQOnjY9D67Zx/arcgis/rest/services/OSM_AU_Buildings/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

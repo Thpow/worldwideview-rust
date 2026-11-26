@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/5Gtv38l8677OspKm/arcgis/rest/services/east_cooper_land_trust_gis_data/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Access Point' from 'east_cooper_land_trust_gis_data'. The purpose of the East Cooper Connected Land Conservation Plan is to zoom out and take a regional look at our development and natural resources in the land between the Cooper and Santee Rivers.",
+  "format": "declarative",
+  "id": "arcgis.57efae9b0a4e.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "east cooper land trust gis data \u2014 Water Access Point",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "57efae9b0a4e422aa7e8ddc974dd5841",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=57efae9b0a4e422aa7e8ddc974dd5841",
+    "layerName": "Water Access Point",
+    "license": "see upstream item/service terms",
+    "modified": 1492475481000,
+    "numViews": 59800,
+    "owner": "smithah",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/5Gtv38l8677OspKm/arcgis/rest/services/east_cooper_land_trust_gis_data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

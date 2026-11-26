@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ImL8oyfZuCxsvjaT/arcgis/rest/services/UA_Water_Streams/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'UA_Stream' from 'UA_Water_Streams'. City of Upper Arlington, Ohio Stream Data",
+  "format": "declarative",
+  "id": "arcgis.b71c0c3d90f2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "UA Water Streams \u2014 UA Stream",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b71c0c3d90f24624ae4eef0b215c5fd4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b71c0c3d90f24624ae4eef0b215c5fd4",
+    "layerName": "UA_Stream",
+    "license": "see upstream item/service terms",
+    "modified": 1691089994000,
+    "numViews": 85434,
+    "owner": "UpperArlingtonOhio",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ImL8oyfZuCxsvjaT/arcgis/rest/services/UA_Water_Streams/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

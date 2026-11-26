@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/HurricaneIanFL_RainfallAnalysis_20220925_1200_20220930_1200_Points/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HurricaneIanFL_RainfallAnalysis_20220925_1200_20220930_1200_Points_0' from 'Total Rainfall Observations in Florida from Hurricane Ian: September 25th - 30th, 2022'. Rainfall observations from Hurricane Ian in the state of Florida, from September 25th at 1200 UTC until September 30th at 1200 UTC.",
+  "format": "declarative",
+  "id": "arcgis.462167752b78.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Total Rainfall Observations in Florida from Hurricane Ian \u2014 Hurricane Ian FL Rainfall Analysis",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "462167752b7846a29d1c9f1b515b9f06",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=462167752b7846a29d1c9f1b515b9f06",
+    "layerName": "HurricaneIanFL_RainfallAnalysis_20220925_1200_20220930_1200_Points_0",
+    "license": "see upstream item/service terms",
+    "modified": 1745608605000,
+    "numViews": 31477,
+    "owner": "NWS.GISMutualAid_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/HurricaneIanFL_RainfallAnalysis_20220925_1200_20220930_1200_Points/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

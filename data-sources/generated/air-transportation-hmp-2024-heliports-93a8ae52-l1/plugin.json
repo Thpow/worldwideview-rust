@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/8cuieNI8NbqQZQVJ/arcgis/rest/services/Air_Water_Transportation_HMP_2024/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Heliports' from 'Air Transportation - HMP 2024'. This is a view of NYCEM's Air and Water Transportation feature service. The view shows the most relevant attributes for Airports and Heliports.",
+  "format": "declarative",
+  "id": "arcgis.93a8ae52473d.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Air Transportation - HMP 2024 \u2014 Heliports",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "93a8ae52473d45baa89987cc41d417db",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=93a8ae52473d45baa89987cc41d417db",
+    "layerName": "Heliports",
+    "license": "see upstream item/service terms",
+    "modified": 1704927634000,
+    "numViews": 30819,
+    "owner": "nycem_adminpub",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/8cuieNI8NbqQZQVJ/arcgis/rest/services/Air_Water_Transportation_HMP_2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

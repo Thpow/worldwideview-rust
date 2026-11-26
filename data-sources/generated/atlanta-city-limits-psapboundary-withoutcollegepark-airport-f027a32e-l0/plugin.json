@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/Et5Qfajgiyosiw4d/arcgis/rest/services/Atlanta_City_Limits/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PSAPBoundary_withoutCollegePark_Airport' from 'Atlanta City Limits'.",
+  "format": "declarative",
+  "id": "arcgis.f027a32ee913.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Atlanta City Limits \u2014 PSAP Boundary without College Park Airport",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f027a32ee9134c609f716b8dd20eee28",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f027a32ee9134c609f716b8dd20eee28",
+    "layerName": "PSAPBoundary_withoutCollegePark_Airport",
+    "license": "see upstream item/service terms",
+    "modified": 1748461729000,
+    "numViews": 223367,
+    "owner": "claudiahenriquez_atlantapd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/Et5Qfajgiyosiw4d/arcgis/rest/services/Atlanta_City_Limits/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

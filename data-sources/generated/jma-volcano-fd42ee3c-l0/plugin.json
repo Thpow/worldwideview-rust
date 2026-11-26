@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/TcQTzc010Cdx1gPF/arcgis/rest/services/jma_volcano/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'jma_volcano' from '\u65e5\u672c\u306e\u706b\u5c71'. \u65e5\u672c\u306e\u706b\u5c71\u306e\u30dd\u30a4\u30f3\u30c8",
+  "format": "declarative",
+  "id": "arcgis.fd42ee3cdc7f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "\u65e5\u672c\u306e\u706b\u5c71 \u2014 jma volcano",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fd42ee3cdc7f4439a6d960a2df2a75d4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fd42ee3cdc7f4439a6d960a2df2a75d4",
+    "layerName": "jma_volcano",
+    "license": "see upstream item/service terms",
+    "modified": 1736315359000,
+    "numViews": 35924,
+    "owner": "ejgovdata",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/TcQTzc010Cdx1gPF/arcgis/rest/services/jma_volcano/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

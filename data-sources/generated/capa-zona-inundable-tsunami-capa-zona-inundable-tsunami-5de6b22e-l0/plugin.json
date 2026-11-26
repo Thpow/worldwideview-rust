@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/ckVM1LQ46q7XcVq1/arcgis/rest/services/Capa_zona_inundable_Tsunami/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Capa_zona_inundable_Tsunami' from 'Capa zona inundable Tsunami'.",
+  "format": "declarative",
+  "id": "arcgis.5de6b22ed0c7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Capa zona inundable Tsunami",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5de6b22ed0c74833974c6d18d5bc96f7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5de6b22ed0c74833974c6d18d5bc96f7",
+    "layerName": "Capa_zona_inundable_Tsunami",
+    "license": "see upstream item/service terms",
+    "modified": 1646913562000,
+    "numViews": 39281,
+    "owner": "admin_grea",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/ckVM1LQ46q7XcVq1/arcgis/rest/services/Capa_zona_inundable_Tsunami/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

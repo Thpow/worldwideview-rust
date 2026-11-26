@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/vPD5PVLI6sfkZ5E4/arcgis/rest/services/Iowa_Broadband_v5_Ineligible/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ineligible BBv5 Locations' from 'Iowa_Broadband_v5_Ineligible'. Broadband v5 locations, ITQ eligibility and providers, Ineligible locations due to down/upload speeds greater than or equal to 100/20 mbps and/or State of Iowa or Federal Broadband Incentives. Data valid for Community ITQ-Geographic Area of Concern Application Process.",
+  "format": "declarative",
+  "id": "arcgis.c536f361b586.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Iowa Broadband Ineligible \u2014 Ineligible BBv5 Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c536f361b58647a09cec0a87af98188c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c536f361b58647a09cec0a87af98188c",
+    "layerName": "Ineligible BBv5 Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1736891041000,
+    "numViews": 41832,
+    "owner": "pwilkebrown_iowa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/vPD5PVLI6sfkZ5E4/arcgis/rest/services/Iowa_Broadband_v5_Ineligible/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

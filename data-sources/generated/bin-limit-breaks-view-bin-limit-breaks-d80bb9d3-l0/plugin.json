@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/wmZOI9vyUBq1zTZx/arcgis/rest/services/BIN_Limit_Breaks_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BIN_Limit_Breaks' from 'BIN_Limit_Breaks_View'. BIN_Limit_Breaks",
+  "format": "declarative",
+  "id": "arcgis.d80bb9d34029.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "BIN Limit Breaks View \u2014 BIN Limit Breaks",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d80bb9d340294ed6aacda748acf21695",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d80bb9d340294ed6aacda748acf21695",
+    "layerName": "BIN_Limit_Breaks",
+    "license": "see upstream item/service terms",
+    "modified": 1750442545000,
+    "numViews": 208877,
+    "owner": "pdrew2_NYCDOT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/wmZOI9vyUBq1zTZx/arcgis/rest/services/BIN_Limit_Breaks_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

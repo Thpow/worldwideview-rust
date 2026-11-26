@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/Oceanfront_Setback_Factors_(1997)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Oceanfront_Setback_Factors_(1997)' from 'DCM North Carolina Oceanfront Setback Factors (1997)'. North Carolina's 1997 oceanfront construction erosion rate setback factors. These data are used in part for siting new development setbacks, and Ocean Erodible Area (OEA) measured from the first line of stable and natural vegetation.",
+  "format": "declarative",
+  "id": "arcgis.ca67e9572bb6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "DCM North Carolina Oceanfront Setback Factors (1997)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ca67e9572bb64e478c6938062dcc7fa1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ca67e9572bb64e478c6938062dcc7fa1",
+    "layerName": "Oceanfront_Setback_Factors_(1997)",
+    "license": "see upstream item/service terms",
+    "modified": 1585935988000,
+    "numViews": 142146,
+    "owner": "krrichardson_ncdenr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/Oceanfront_Setback_Factors_(1997)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

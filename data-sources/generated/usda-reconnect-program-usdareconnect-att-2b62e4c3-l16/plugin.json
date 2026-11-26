@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/PjFRbPV3Hm80T9nj/arcgis/rest/services/USDA_ReConnect_Program/FeatureServer/16/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USDAReConnect_att' from 'USDA ReConnect Program'. USDA ReConnect Program",
+  "format": "declarative",
+  "id": "arcgis.2b62e4c38e54.l16",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "USDA ReConnect Program \u2014 USDA Re Connect att",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2b62e4c38e5444fd919851bfc3b0fe2c",
+    "arcgisLayerId": 16,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2b62e4c38e5444fd919851bfc3b0fe2c",
+    "layerName": "USDAReConnect_att",
+    "license": "see upstream item/service terms",
+    "modified": 1723835741000,
+    "numViews": 40277,
+    "owner": "brennon.harper_LA_DOA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/PjFRbPV3Hm80T9nj/arcgis/rest/services/USDA_ReConnect_Program/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/Washington_SBO_Digital_Divide_Index/FeatureServer/12/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Digital Divide Index' from 'Digital Divide Index'. This data is used for a broadband mapping initiative conducted by the Washington State Broadband Office.",
+  "format": "declarative",
+  "id": "arcgis.347654b51942.l12",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Digital Divide Index",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "347654b5194246a0bd1b698dab400d49",
+    "arcgisLayerId": 12,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=347654b5194246a0bd1b698dab400d49",
+    "layerName": "Digital Divide Index",
+    "license": "see upstream item/service terms",
+    "modified": 1708119282000,
+    "numViews": 25348,
+    "owner": "Timmons@WACOM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/Washington_SBO_Digital_Divide_Index/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/RTK5Unh1Z71JKIiR/arcgis/rest/services/Mapa_Interactivo_de_Biodiversidad/FeatureServer/19/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Refugios_FVSA_WGS84' from 'Mapa_Interactivo_de_Biodiversidad'. Herramienta interactiva de soporte para la toma de desiciones sobre manejo responsable de los recursos naturales, con base ambiental y de biodiversidad.",
+  "format": "declarative",
+  "id": "arcgis.7ba439d53309.l19",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Mapa Interactivo de Biodiversidad \u2014 Refugios FVSA WGS84",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7ba439d5330945edb7d53bebc2aa4bf0",
+    "arcgisLayerId": 19,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7ba439d5330945edb7d53bebc2aa4bf0",
+    "layerName": "Refugios_FVSA_WGS84",
+    "license": "see upstream item/service terms",
+    "modified": 1518103886000,
+    "numViews": 33336,
+    "owner": "ana.eljall@vidasilvestre.org.ar_panda",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/RTK5Unh1Z71JKIiR/arcgis/rest/services/Mapa_Interactivo_de_Biodiversidad/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

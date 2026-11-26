@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/9WwUuY7dz0Ulzqa5/arcgis/rest/services/Field_Maps_ENC/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'OffshoreInstallationsP' from 'Puget Sound ENC Feature Layer'. NOAA S-57 ENC datasets published from the ArcGIS Maritime geodatabase as a feature layer. This is set for public use in order to support various demonstrations.",
+  "format": "declarative",
+  "id": "arcgis.2275db76e6e7.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Puget Sound ENC \u2014 Offshore Installations P",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2275db76e6e747f287eb9063cb48e0ab",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2275db76e6e747f287eb9063cb48e0ab",
+    "layerName": "OffshoreInstallationsP",
+    "license": "see upstream item/service terms",
+    "modified": 1689706736000,
+    "numViews": 56424,
+    "owner": "EsriMaritime",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/9WwUuY7dz0Ulzqa5/arcgis/rest/services/Field_Maps_ENC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

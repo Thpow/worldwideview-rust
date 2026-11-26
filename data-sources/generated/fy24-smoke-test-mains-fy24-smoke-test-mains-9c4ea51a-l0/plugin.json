@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/sdPY5hi6k7a8Q48c/arcgis/rest/services/FY24_Smoke_Test_Mains/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FY24_Smoke_Test_Mains' from 'FY24_Smoke_Test_Mains'.",
+  "format": "declarative",
+  "id": "arcgis.9c4ea51a9760.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "FY24 Smoke Test Mains",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9c4ea51a976042de8b5bf06631b7b409",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9c4ea51a976042de8b5bf06631b7b409",
+    "layerName": "FY24_Smoke_Test_Mains",
+    "license": "see upstream item/service terms",
+    "modified": 1723839983000,
+    "numViews": 46838,
+    "owner": "cmarlowe.vis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/sdPY5hi6k7a8Q48c/arcgis/rest/services/FY24_Smoke_Test_Mains/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

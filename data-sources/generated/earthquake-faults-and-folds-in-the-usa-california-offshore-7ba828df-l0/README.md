@@ -1,4 +1,4 @@
-# Earthquake Faults and Folds in the USA — California Offshore
+# Earthquake Faults and Folds in the USA — California Offshore (Federal User Community)
 
 WorldWideView Rust data-source package for `arcgis.7ba828df9777.l0`.
 

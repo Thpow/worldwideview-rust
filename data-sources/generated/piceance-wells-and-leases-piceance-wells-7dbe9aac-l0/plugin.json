@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/aY6P1IjnU1hzETf0/arcgis/rest/services/Piceance_Wells_Leases/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Piceance Wells' from 'Piceance Wells and Leases'. Map of the Piceance basin in northwest Colorado, containing a subset of wells and leases in the area.",
+  "format": "declarative",
+  "id": "arcgis.7dbe9aacd00d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Piceance Wells and Leases \u2014 Piceance Wells",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7dbe9aacd00d49b49fcdbcf2b8d996b2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7dbe9aacd00d49b49fcdbcf2b8d996b2",
+    "layerName": "Piceance Wells",
+    "license": "see upstream item/service terms",
+    "modified": 1774284703000,
+    "numViews": 28235,
+    "owner": "tmgadmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/aY6P1IjnU1hzETf0/arcgis/rest/services/Piceance_Wells_Leases/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

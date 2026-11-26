@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/Approximate_Fire_Location_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Point layer' from 'Approximate Fire Location_Public'. This point layer is for identifying the approximate location of an active fire. It is used before a fire perimeter polygon is published as a way to plot the location as early as possible. Scanner communications and Flight Radar 24 are the source.",
+  "format": "declarative",
+  "id": "arcgis.bc7bf1d4224c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Approximate Fire Location Public \u2014 Point layer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bc7bf1d4224c45cd86bde675ea4600ce",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bc7bf1d4224c45cd86bde675ea4600ce",
+    "layerName": "Point layer",
+    "license": "see upstream item/service terms",
+    "modified": 1743026897000,
+    "numViews": 66210,
+    "owner": "bogren_MariposaCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/Approximate_Fire_Location_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

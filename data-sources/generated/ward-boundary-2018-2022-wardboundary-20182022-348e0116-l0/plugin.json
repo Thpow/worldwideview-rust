@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ONZht79c8QWuX759/arcgis/rest/services/Ward_Boundary_2018_2022/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WardBoundary_20182022' from 'Ward Boundary 2018_2022'. (ARCHIVED) Delineates the current municipal wards in the Region, each of which serves as a geopolitical boundary. The boundaries include information on Councillors, Mayors, and the Regional Chair.",
+  "format": "declarative",
+  "id": "arcgis.348e01164857.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Ward Boundary 2018 2022",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "348e011648574f16851459a08a65f8b3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=348e011648574f16851459a08a65f8b3",
+    "layerName": "WardBoundary_20182022",
+    "license": "see upstream item/service terms",
+    "modified": 1705160109000,
+    "numViews": 218517,
+    "owner": "shahir.alam@peelregion.ca_RegionofPeel",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ONZht79c8QWuX759/arcgis/rest/services/Ward_Boundary_2018_2022/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

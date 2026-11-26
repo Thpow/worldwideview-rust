@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/4z1c8UDtmlbV0cw9/arcgis/rest/services/Severe_Weather_Flood_Cyclone_Area_Public_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SevereWeather_Flood_Cyclone_Warning_Area' from 'Severe Weather Flood Cyclone Area Public View'. SevereWeather_Flood_Cyclone_Warning_Area",
+  "format": "declarative",
+  "id": "arcgis.a858cd92be2d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Severe Weather Flood Cyclone Area Public View \u2014 Severe Weather Flood Cyclone Warning Area",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a858cd92be2d48479ae5a30d8cfce10c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a858cd92be2d48479ae5a30d8cfce10c",
+    "layerName": "SevereWeather_Flood_Cyclone_Warning_Area",
+    "license": "see upstream item/service terms",
+    "modified": 1756421613000,
+    "numViews": 138715,
+    "owner": "QPSAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/4z1c8UDtmlbV0cw9/arcgis/rest/services/Severe_Weather_Flood_Cyclone_Area_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/FKrJWv8CWiYT6Rsn/arcgis/rest/services/PublicWorksDistricts_public_c725f58001f64263b254072b192caf07/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Street Sweeping' from 'PublicWorksDistricts_public'. A public feature layer view used to share administrative, maintenance and service districts (curbside trash, street cleaning, snow removal, recycling, yard waste pickup, and maintenance) maintained by public works agencies.",
+  "format": "declarative",
+  "id": "arcgis.52b86dc5ec50.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Public Works Districts public \u2014 Street Sweeping (lcold Salisbury NCGIS)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "52b86dc5ec504c5ca5b87dee611c9aaa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=52b86dc5ec504c5ca5b87dee611c9aaa",
+    "layerName": "Street Sweeping",
+    "license": "see upstream item/service terms",
+    "modified": 1597249916000,
+    "numViews": 68910,
+    "owner": "lcold_SalisburyNCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/FKrJWv8CWiYT6Rsn/arcgis/rest/services/PublicWorksDistricts_public_c725f58001f64263b254072b192caf07/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

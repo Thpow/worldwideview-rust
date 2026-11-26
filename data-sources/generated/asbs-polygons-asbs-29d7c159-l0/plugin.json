@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/uYrPnJ33AoJIVlaW/arcgis/rest/services/ASBS_Polygons/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ASBS' from 'ASBS Polygons'. Areas of Special Biological Significance are 34 ocean areas monitored and maintained for water quality by the State Water Resources Control Board. Discharge points are the sites listed in Caltrans' NPDES Stormwater Discharge Permit.",
+  "format": "declarative",
+  "id": "arcgis.29d7c159efe2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "ASBS Polygons \u2014 ASBS",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "29d7c159efe2498fa59fd6f124e05e37",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=29d7c159efe2498fa59fd6f124e05e37",
+    "layerName": "ASBS",
+    "license": "see upstream item/service terms",
+    "modified": 1638555788000,
+    "numViews": 143865,
+    "owner": "ScottMeyer_OWP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/uYrPnJ33AoJIVlaW/arcgis/rest/services/ASBS_Polygons/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/WLhB60Nqwp4NnHz3/arcgis/rest/services/Idaho_Thermal_Springs/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ID_ThermalSprings_WGS84' from 'Idaho Thermal Springs'. A list of thermal spring locations, temperatures and reference sources compiled by the Idaho Dept. of Water Resources",
+  "format": "declarative",
+  "id": "arcgis.d87cee595a7e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Idaho Thermal Springs \u2014 ID Thermal Springs WGS84",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d87cee595a7e46a0908ded2275543ee3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d87cee595a7e46a0908ded2275543ee3",
+    "layerName": "ID_ThermalSprings_WGS84",
+    "license": "see upstream item/service terms",
+    "modified": 1657829358000,
+    "numViews": 71109,
+    "owner": "idgeosurvey_ui_uidaho",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/WLhB60Nqwp4NnHz3/arcgis/rest/services/Idaho_Thermal_Springs/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

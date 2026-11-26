@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0ZRg6WRC7mxSLyKX/arcgis/rest/services/20030316_72hr_Snowfall_Forcast_Simulated/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Total_Snow_20030316_sm' from 'EXERCISE ONLY (0.1) - National Weather Service Snowfall Forecast'. EXERCISE ONLY - Snowfall forecast for the next 72 hours across the Continental United States. ",
+  "format": "declarative",
+  "id": "arcgis.3cee6adf2b23.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Exercise ONLY (0.1) - National Weather Service Snowfall Forecast",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3cee6adf2b23486b98e0df5c4a7516e0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3cee6adf2b23486b98e0df5c4a7516e0",
+    "layerName": "Total_Snow_20030316_sm",
+    "license": "see upstream item/service terms",
+    "modified": 1559184582000,
+    "numViews": 114678,
+    "owner": "jdoke_napsg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0ZRg6WRC7mxSLyKX/arcgis/rest/services/20030316_72hr_Snowfall_Forcast_Simulated/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

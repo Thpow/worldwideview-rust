@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/uFAr0LUPy14bDaLg/arcgis/rest/services/CoralGablesFireResponsePlans030926/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FireResponsePl_JSONToFeature' from 'CoralGablesFireResponsePlans030926'.",
+  "format": "declarative",
+  "id": "arcgis.4cbbeae618ab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Coral Gables Fire Response Plans030926 \u2014 Fire Response Pl JSON To Feature",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4cbbeae618ab4e7a9b59613a4edf11ea",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4cbbeae618ab4e7a9b59613a4edf11ea",
+    "layerName": "FireResponsePl_JSONToFeature",
+    "license": "see upstream item/service terms",
+    "modified": 1773079622000,
+    "numViews": 35397,
+    "owner": "antoniakeddell",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/uFAr0LUPy14bDaLg/arcgis/rest/services/CoralGablesFireResponsePlans030926/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

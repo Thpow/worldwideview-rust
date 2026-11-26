@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/dEKgZETqwmDAh1rP/arcgis/rest/services/Coastal_hazard_overlay_coastal_erosion/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Erosion prone area - coastal erosion' from 'City Plan 2014 \u2014 Coastal hazard overlay \u2014 Coastal erosion'. This feature class is associated with the Coastal hazard overlay from Brisbane City Plan 2014.",
+  "format": "declarative",
+  "id": "arcgis.4d820f2a32e8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "City Plan 2014 \u2014 Coastal hazard overlay \u2014 Coastal erosion \u2014 Erosion prone area - coastal erosion",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4d820f2a32e8444a8fe1283cbc35e696",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4d820f2a32e8444a8fe1283cbc35e696",
+    "layerName": "Erosion prone area - coastal erosion",
+    "license": "see upstream item/service terms",
+    "modified": 1762865392000,
+    "numViews": 33438,
+    "owner": "brisbaneopendata",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/dEKgZETqwmDAh1rP/arcgis/rest/services/Coastal_hazard_overlay_coastal_erosion/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

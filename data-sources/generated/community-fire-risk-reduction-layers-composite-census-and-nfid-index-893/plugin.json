@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/bRi0AN5rG57dCDE4/arcgis/rest/services/Community_Fire_Risk_Reduction_Layers/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Composite Census and NFID Index' from 'Community Fire Risk Reduction Layers'. A collection of layers displaying fire risk information and factors consisting of publicly available Census, NFID, and CIMD data.",
+  "format": "declarative",
+  "id": "arcgis.8931350483b9.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Community Fire Risk Reduction Layers \u2014 Composite Census and NFID Index",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8931350483b94c2396d922e4943242d8",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8931350483b94c2396d922e4943242d8",
+    "layerName": "Composite Census and NFID Index",
+    "license": "see upstream item/service terms",
+    "modified": 1750863178000,
+    "numViews": 137028,
+    "owner": "fishisa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/bRi0AN5rG57dCDE4/arcgis/rest/services/Community_Fire_Risk_Reduction_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

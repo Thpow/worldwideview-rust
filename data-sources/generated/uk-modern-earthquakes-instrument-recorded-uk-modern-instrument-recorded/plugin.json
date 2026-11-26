@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/7bJVHfju2RXdGZa4/arcgis/rest/services/UK_Modern_Earthquakes_(Instrument_recorded)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'UK Modern instrument recorded earthquakes' from 'UK Modern Earthquakes (Instrument recorded)'. Location of earthquakes within the UK Modern instrument recorded (1956 to present day)",
+  "format": "declarative",
+  "id": "arcgis.ac12e7a665ce.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "UK Modern Earthquakes (Instrument recorded) \u2014 UK Modern instrument recorded earthquakes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ac12e7a665ce4427bcfdc86aad421dc3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ac12e7a665ce4427bcfdc86aad421dc3",
+    "layerName": "UK Modern instrument recorded earthquakes",
+    "license": "see upstream item/service terms",
+    "modified": 1614849597000,
+    "numViews": 50238,
+    "owner": "BritishGeologicalSurvey",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/7bJVHfju2RXdGZa4/arcgis/rest/services/UK_Modern_Earthquakes_(Instrument_recorded)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

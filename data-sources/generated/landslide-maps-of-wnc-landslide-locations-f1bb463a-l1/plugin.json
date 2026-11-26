@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/P3BBcmThdI9Up0u3/arcgis/rest/services/Landslide_Maps_of_WNC/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Landslide Locations' from 'Landslide_Maps_of_WNC'. This map shows the landslide maps produced by Appalachian Landslide Consultants, PLLC as well as the current status of landslide mapping in WNC.",
+  "format": "declarative",
+  "id": "arcgis.f1bb463ad9ac.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Landslide Maps of WNC \u2014 Landslide Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f1bb463ad9ac4d5abed657590421a890",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f1bb463ad9ac4d5abed657590421a890",
+    "layerName": "Landslide Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1460859783000,
+    "numViews": 98577,
+    "owner": "stephen@alc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/P3BBcmThdI9Up0u3/arcgis/rest/services/Landslide_Maps_of_WNC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/FreeBmoreWifi_Locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FreeBmoreWifi' from 'FreeBmoreWifi Locations'. This dataset represents the locations of FreeBmoreWiFi network Wi-Fi locations, including BCHD senior centers, BCRP recreation centers, and other types of facilities.",
+  "format": "declarative",
+  "id": "arcgis.ac79a6765e2f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Free Bmore Wifi Locations \u2014 Free Bmore Wifi",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ac79a6765e2f473e9d9de2a8cc852395",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ac79a6765e2f473e9d9de2a8cc852395",
+    "layerName": "FreeBmoreWifi",
+    "license": "see upstream item/service terms",
+    "modified": 1786407138000,
+    "numViews": 72274,
+    "owner": "baltimore_city",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/FreeBmoreWifi_Locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

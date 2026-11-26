@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/wdQEqhSQSuYA89VW/arcgis/rest/services/SSEP_Interactive_Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'VA_Public_Water_Supply' from 'SSEP Interactive Map_WFL1'. This map has public water source, public schools, and parcels of land that will be effected by the proposed Natural Gas Pipeline: Southeast Supply Enhancement Project (SSEP) . The pipeline routes are digitized by FracTracker Alliance, 12 March 2024, updated July 2024 from FERC documents.",
+  "format": "declarative",
+  "id": "arcgis.e462ee345e37.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "SSEP Interactive Map \u2014 VA Public Water Supply",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e462ee345e37450d9bc93674e8574f2b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e462ee345e37450d9bc93674e8574f2b",
+    "layerName": "VA_Public_Water_Supply",
+    "license": "see upstream item/service terms",
+    "modified": 1754679150000,
+    "numViews": 85487,
+    "owner": "pearsonwf",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/wdQEqhSQSuYA89VW/arcgis/rest/services/SSEP_Interactive_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

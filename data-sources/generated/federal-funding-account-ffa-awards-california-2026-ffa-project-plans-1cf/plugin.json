@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/VofPZYDe2pLxSP5G/arcgis/rest/services/FFA_Projects_Awarded_(CPUC)_/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FFA Project Plans' from 'Federal Funding Account (FFA)  Awards \u2013 California (2026)'. This dataset represents Last Mile broadband infrastructure projects that have been Awarded or Recommended for Approval under the Federal Funding Account. It supports the implementation of Senate Bill 156 (Broadband for All) and reflects the current funding status as of January 2026.",
+  "format": "declarative",
+  "id": "arcgis.1cfb78b069a4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Federal Funding Account (FFA) Awards \u2013 California (2026) \u2014 FFA Project Plans",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1cfb78b069a44f37bf613571c9c9a6e4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1cfb78b069a44f37bf613571c9c9a6e4",
+    "layerName": "FFA Project Plans",
+    "license": "see upstream item/service terms",
+    "modified": 1778091732000,
+    "numViews": 32498,
+    "owner": "Broadband_CaPUC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/VofPZYDe2pLxSP5G/arcgis/rest/services/FFA_Projects_Awarded_(CPUC)_/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

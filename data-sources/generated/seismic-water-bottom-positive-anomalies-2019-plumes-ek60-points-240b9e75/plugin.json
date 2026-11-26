@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/BOEM_Seafloor_Anomalies_June_2019/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'plumes_EK60_points' from 'Seismic Water-Bottom Positive Anomalies 2019'. Water-bottom (seafloor) seismic positive amplitude anomalies in the northern Gulf. Positive anomalies are reflections from calcium carbonate substrate produced by chemosynthetic bacteria, as of June 2019. ",
+  "format": "declarative",
+  "id": "arcgis.240b9e752b3e.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Seismic Water-Bottom Positive Anomalies 2019 \u2014 plumes EK60 points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "240b9e752b3e4e2083db4470f26ff359",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=240b9e752b3e4e2083db4470f26ff359",
+    "layerName": "plumes_EK60_points",
+    "license": "see upstream item/service terms",
+    "modified": 1753723328000,
+    "numViews": 25662,
+    "owner": "ncei_cds_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/BOEM_Seafloor_Anomalies_June_2019/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/pWmBUdSlVpXStHU6/arcgis/rest/services/Vector_Web_WFL1/FeatureServer/56/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Vector_Cases_GIS' from 'Vector Web_WFL1'. A web map displaying monthly treatments conducted by vector control agencies in Riverside County aggregated by census tracts as well as case counts of reported human cases of specific mosquito borne infectious diseases.",
+  "format": "declarative",
+  "id": "arcgis.62b4bf8e9082.l56",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Vector Web \u2014 Vector Cases GIS",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "62b4bf8e90824539a2e95d9ecda535b4",
+    "arcgisLayerId": 56,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=62b4bf8e90824539a2e95d9ecda535b4",
+    "layerName": "Vector_Cases_GIS",
+    "license": "see upstream item/service terms",
+    "modified": 1754679177000,
+    "numViews": 41437,
+    "owner": "KMeconis@ruhealth.org_CountyofRiverside",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/pWmBUdSlVpXStHU6/arcgis/rest/services/Vector_Web_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

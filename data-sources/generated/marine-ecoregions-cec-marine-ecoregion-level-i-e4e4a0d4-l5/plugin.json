@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/U7I2hMhPtOeGx0fs/arcgis/rest/services/Marine_Eco_Regions_Levels_123_CEC/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Marine Ecoregion Level I' from 'Marine Ecoregions (CEC)'.  The North American Atlas data are intended for geographic display and analysis at the national and continental level. These data should be displayed and analyzed at scales appropriate for 1:10,000,000-scale data. No responsibility is assumed by the Commission for Environmental Cooperation in the use of these data. The Marine Ecoregions of North Am",
+  "format": "declarative",
+  "id": "arcgis.e4e4a0d4e983.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Marine Ecoregions (CEC) \u2014 Marine Ecoregion Level I",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e4e4a0d4e9834b9dbf970d8033b9db0e",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e4e4a0d4e9834b9dbf970d8033b9db0e",
+    "layerName": "Marine Ecoregion Level I",
+    "license": "see upstream item/service terms",
+    "modified": 1739487290000,
+    "numViews": 150931,
+    "owner": "atlas_data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/U7I2hMhPtOeGx0fs/arcgis/rest/services/Marine_Eco_Regions_Levels_123_CEC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

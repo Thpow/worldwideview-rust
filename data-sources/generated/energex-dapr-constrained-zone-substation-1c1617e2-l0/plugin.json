@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/energex_dapr/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Constrained Zone Substation' from 'energex_dapr'. dapr",
+  "format": "declarative",
+  "id": "arcgis.1c1617e28213.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-multipoint"
+  ],
+  "name": "energex dapr \u2014 Constrained Zone Substation",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1c1617e2821343d88a59c5888e0123a4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1c1617e2821343d88a59c5888e0123a4",
+    "layerName": "Constrained Zone Substation",
+    "license": "see upstream item/service terms",
+    "modified": 1506393033000,
+    "numViews": 90354,
+    "owner": "AGOL_ENERGEX_ADMIN",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/bfVzktoY0OhzQCDj/arcgis/rest/services/energex_dapr/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

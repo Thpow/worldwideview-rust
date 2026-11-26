@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ptvDyBs1KkcwzQNJ/arcgis/rest/services/IDA_Points_Idalia_Public_View/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IDA_Points_Idalia_2023' from 'IDA_Points_Idalia_Public_View'. A publicly shared feature layer view of initial damage assessment points for Tropical Depression Ten (Idalia), August 2023. This view only displays features that have been designated as Affected, Minor, Major, or Destroyed.",
+  "format": "declarative",
+  "id": "arcgis.8db5d2b2ae28.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "IDA Points Idalia Public View \u2014 IDA Points Idalia 2023",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8db5d2b2ae28464e8c1f3664db2e5ed2",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8db5d2b2ae28464e8c1f3664db2e5ed2",
+    "layerName": "IDA_Points_Idalia_2023",
+    "license": "see upstream item/service terms",
+    "modified": 1718646799000,
+    "numViews": 93015,
+    "owner": "admin_emgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ptvDyBs1KkcwzQNJ/arcgis/rest/services/IDA_Points_Idalia_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

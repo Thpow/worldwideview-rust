@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/CetMap_BIA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ALL_BIA_WebMerc_Sort' from 'Biologically Important Areas (BIAs) for Cetaceans in US Waters'. BIAs were created to aid NOAA, other federal agencies, and the public in the analyses and planning that are required under multiple US statutes to characterize and minimize the impacts of anthropogenic activities on cetaceans and to achieve conservation and protection goals. In addition, the BIAs and associated information may be used to identify i",
+  "format": "declarative",
+  "id": "arcgis.63f2274bb0b7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Biologically Important Areas (BIAs) for Cetaceans in US Waters \u2014 ALL BIA WebMerc Sort",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "63f2274bb0b7461f97c8a9113a518366",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=63f2274bb0b7461f97c8a9113a518366",
+    "layerName": "ALL_BIA_WebMerc_Sort",
+    "license": "see upstream item/service terms",
+    "modified": 1680633420000,
+    "numViews": 37055,
+    "owner": "Tim.Haverland_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/CetMap_BIA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

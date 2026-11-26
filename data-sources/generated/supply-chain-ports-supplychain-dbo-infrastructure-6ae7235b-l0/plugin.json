@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://maps.sdmi.lsu.edu/server/rest/services/Hosted/Supply_Chain_Ports/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SupplyChain_DBO_Infrastructure' from 'Supply_Chain_Ports'.",
+  "format": "declarative",
+  "id": "arcgis.6ae7235b9991.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Supply Chain Ports \u2014 SupplyChain Infrastructure",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6ae7235b99914fe293dd56a83b19c2fa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6ae7235b99914fe293dd56a83b19c2fa",
+    "layerName": "SupplyChain_DBO_Infrastructure",
+    "license": "see upstream item/service terms",
+    "modified": 1775593932000,
+    "numViews": 130484,
+    "owner": "Andrew.Gray_GOHSEP",
+    "packageVersion": 1,
+    "serviceUrl": "https://maps.sdmi.lsu.edu/server/rest/services/Hosted/Supply_Chain_Ports/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

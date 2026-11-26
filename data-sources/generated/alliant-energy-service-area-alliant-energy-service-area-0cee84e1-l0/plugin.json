@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/sqVn1QnQEPnGQy9r/arcgis/rest/services/Alliant_Energy_Service_Area/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Alliant_Energy_Service_Area' from 'Alliant Energy Service Area'.",
+  "format": "declarative",
+  "id": "arcgis.0cee84e19e08.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Alliant Energy Service Area",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0cee84e19e0841bfae1a40a336b8d82e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0cee84e19e0841bfae1a40a336b8d82e",
+    "layerName": "Alliant_Energy_Service_Area",
+    "license": "see upstream item/service terms",
+    "modified": 1484580666000,
+    "numViews": 129712,
+    "owner": "AEGISIT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/sqVn1QnQEPnGQy9r/arcgis/rest/services/Alliant_Energy_Service_Area/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

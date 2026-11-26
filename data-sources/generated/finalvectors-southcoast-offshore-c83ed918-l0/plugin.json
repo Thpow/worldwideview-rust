@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/KUeKSLlMUcWvuPRM/arcgis/rest/services/FinalVectors/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SouthCoast_Offshore' from 'FinalVectors'. Suitability model for oyster farming in South Coast, MA. Includes bathymetry, eelgrass buffer of 25ft, hard substrate, Shellfish Management Areas, and vessel traffic. ",
+  "format": "declarative",
+  "id": "arcgis.c83ed9187479.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Final Vectors \u2014 SouthCoast Offshore",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c83ed91874794d8185937d986170e6b4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c83ed91874794d8185937d986170e6b4",
+    "layerName": "SouthCoast_Offshore",
+    "license": "see upstream item/service terms",
+    "modified": 1639698502000,
+    "numViews": 25870,
+    "owner": "watermulder.s_MSP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/KUeKSLlMUcWvuPRM/arcgis/rest/services/FinalVectors/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

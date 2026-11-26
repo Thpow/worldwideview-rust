@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/6czaFAhUmpKiwuMe/arcgis/rest/services/CapabilityLines_Upload/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CapabilityLines_Upload' from 'CapabilityLines_Upload'. Polyline layer showing transmission capability for T-tap connections on transmission lines in the South and Central East regions of Alberta.",
+  "format": "declarative",
+  "id": "arcgis.7a291e088cc5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Capability Lines Upload",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7a291e088cc54fdbbfb8012bc85d6f21",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7a291e088cc54fdbbfb8012bc85d6f21",
+    "layerName": "CapabilityLines_Upload",
+    "license": "see upstream item/service terms",
+    "modified": 1711637201000,
+    "numViews": 36874,
+    "owner": "cthomas.aeso",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/6czaFAhUmpKiwuMe/arcgis/rest/services/CapabilityLines_Upload/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

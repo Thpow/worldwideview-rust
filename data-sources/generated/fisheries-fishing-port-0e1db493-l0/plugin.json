@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/jD89j6JX786MpRBU/arcgis/rest/services/Fisheries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fishing Port' from 'Fisheries'. Data provided by the Marine Institute, and may also incorporate data from other agencies and bodies. National Marine Planning Framework, web service for Chapter 16, Fisheries Layers (vector only; the other 8 x fishing effort raster tile layers are separate)",
+  "format": "declarative",
+  "id": "arcgis.0e1db4935030.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Fisheries \u2014 Fishing Port",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0e1db49350304b1ca681e5f8db520c06",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0e1db49350304b1ca681e5f8db520c06",
+    "layerName": "Fishing Port",
+    "license": "see upstream item/service terms",
+    "modified": 1728899638000,
+    "numViews": 173363,
+    "owner": "marineplanningadmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/jD89j6JX786MpRBU/arcgis/rest/services/Fisheries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

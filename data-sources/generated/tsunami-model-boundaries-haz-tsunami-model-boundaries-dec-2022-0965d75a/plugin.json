@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/HAZ_TSUNAMI_MODEL_BOUNDARIES/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HAZ_TSUNAMI_MODEL_BOUNDARIES_DEC_2022' from 'Tsunami Model Boundaries'. Model boundaries for Maximum Credible Event tsunami modelling for Coromandel Peninsula, Firth of Thames, Kawhia Harbour, Marokopa and Awakino-Mokau and preliminary modelling for other populated locations along the West Coast of the Waikato Region.",
+  "format": "declarative",
+  "id": "arcgis.0965d75a5f06.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tsunami Model Boundaries \u2014 HAZ Tsunami MODEL Boundaries DEC 2022",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0965d75a5f064cdabcd1543d2b8762f5",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0965d75a5f064cdabcd1543d2b8762f5",
+    "layerName": "HAZ_TSUNAMI_MODEL_BOUNDARIES_DEC_2022",
+    "license": "see upstream item/service terms",
+    "modified": 1794796984000,
+    "numViews": 133485,
+    "owner": "WaikatoRegionalCouncil",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/HAZ_TSUNAMI_MODEL_BOUNDARIES/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

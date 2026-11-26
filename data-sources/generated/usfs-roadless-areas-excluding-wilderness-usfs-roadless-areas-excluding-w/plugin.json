@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/F4iYwOOvXLYhkPXF/arcgis/rest/services/USFS_Roadless_Areas_excluding_Wilderness/FeatureServer/21/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USFS Roadless Areas (excluding Wilderness Areas)' from 'USFS Roadless Areas excluding Wilderness'. This dataset is the official data for the 2001 Roadless Area Conservation Rule (36 CFR 294, Subpart B). It contains the Inventoried Roadless Areas (IRAs) designated by the 2001 Roadless Area Conservation Rule and used in the associated Final Environmental Impact Statement. The EIS analysis team used this spatial data to assess the impacts of roadle",
+  "format": "declarative",
+  "id": "arcgis.b76984b02001.l21",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "USFS Roadless Areas excluding Wilderness \u2014 USFS Roadless Areas (excluding Wilderness Areas)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b76984b020014fb9a8f1c9346e79f9ca",
+    "arcgisLayerId": 21,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b76984b020014fb9a8f1c9346e79f9ca",
+    "layerName": "USFS Roadless Areas (excluding Wilderness Areas)",
+    "license": "see upstream item/service terms",
+    "modified": 1776724695000,
+    "numViews": 57782,
+    "owner": "OA_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/F4iYwOOvXLYhkPXF/arcgis/rest/services/USFS_Roadless_Areas_excluding_Wilderness/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

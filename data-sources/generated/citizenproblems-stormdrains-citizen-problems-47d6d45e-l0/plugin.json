@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/VuwCBhloG26S6mpc/arcgis/rest/services/CitizenProblems_StormDrains/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Citizen Problems' from 'CitizenProblems_StormDrains'. A public view of storm drain problems reported by the public through focused citizen engagement apps.",
+  "format": "declarative",
+  "id": "arcgis.47d6d45e6fbc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Citizen Problems StormDrains \u2014 Citizen Problems",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "47d6d45e6fbc487a9a1755ee2603ab26",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=47d6d45e6fbc487a9a1755ee2603ab26",
+    "layerName": "Citizen Problems",
+    "license": "see upstream item/service terms",
+    "modified": 1718300803000,
+    "numViews": 130617,
+    "owner": "gisagoladmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/VuwCBhloG26S6mpc/arcgis/rest/services/CitizenProblems_StormDrains/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

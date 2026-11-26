@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/3R3y1KXaPJ9BFnsU/arcgis/rest/services/KSA_Boundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'KSA Boundary' from 'Kingston & St. Andrew Boundary'. Boundary kingston & St. Andrew.",
+  "format": "declarative",
+  "id": "arcgis.11200d5aa6e1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Kingston & St. Andrew Boundary \u2014 KSA Boundary",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "11200d5aa6e14c93afcd84c2ed1f5a78",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=11200d5aa6e14c93afcd84c2ed1f5a78",
+    "layerName": "KSA Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1712765864000,
+    "numViews": 62562,
+    "owner": "adisa.bedward_GOJ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/3R3y1KXaPJ9BFnsU/arcgis/rest/services/KSA_Boundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

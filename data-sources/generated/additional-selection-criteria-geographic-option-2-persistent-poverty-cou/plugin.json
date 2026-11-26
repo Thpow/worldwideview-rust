@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/eJGTyRrpIbVmu8UX/arcgis/rest/services/Archive_3/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Archive_3' from 'Additional Selection Criteria_Geographic Option 2_Persistent Poverty County_20241207 on'. This layer reflects currently available data on the 'Persistent Poverty County' geographic eligibility for the Clean Electricity Low-Income Communities Bonus Credit Amount Program.",
+  "format": "declarative",
+  "id": "arcgis.022ce272294a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Archive 3",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "022ce272294a4ced98056637f640d831",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=022ce272294a4ced98056637f640d831",
+    "layerName": "Archive_3",
+    "license": "see upstream item/service terms",
+    "modified": 1772579507000,
+    "numViews": 63389,
+    "owner": "iferrall",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/eJGTyRrpIbVmu8UX/arcgis/rest/services/Archive_3/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

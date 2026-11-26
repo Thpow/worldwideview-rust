@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/yuDfGMaoVTcDkkTj/arcgis/rest/services/Counties_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Counties_Map' from 'New Mexico Counties (Polygons)'. A feature layer showing all New Mexico counties in New Mexico with additional data for NMDHSEM to utilize.",
+  "format": "declarative",
+  "id": "arcgis.6b5f8f0c345b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "New Mexico Counties (Polygons) \u2014 Counties Map",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6b5f8f0c345b4dc384937313cec00d3f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6b5f8f0c345b4dc384937313cec00d3f",
+    "layerName": "Counties_Map",
+    "license": "see upstream item/service terms",
+    "modified": 1790348242000,
+    "numViews": 121226,
+    "owner": "admin_nmdhsem",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/yuDfGMaoVTcDkkTj/arcgis/rest/services/Counties_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

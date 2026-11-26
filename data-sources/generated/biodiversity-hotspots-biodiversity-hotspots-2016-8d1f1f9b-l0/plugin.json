@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/bL1WyMoaiBW4etad/arcgis/rest/services/Biodiversity_Hotspots_2016/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Biodiversity_Hotspots_2016' from 'Biodiversity Hotspots'. The 36 global biodiversity hotspots (highly threatened biogeographic regions with high-biodiversity endemism), as defined by Mittermeier et al. (2011) and updated by Conservation International and partners in 2016. ",
+  "format": "declarative",
+  "id": "arcgis.8d1f1f9b864e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Biodiversity Hotspots \u2014 Biodiversity Hotspots 2016",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8d1f1f9b864e487b82fa9afe62cf63e9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8d1f1f9b864e487b82fa9afe62cf63e9",
+    "layerName": "Biodiversity_Hotspots_2016",
+    "license": "see upstream item/service terms",
+    "modified": 1779999931000,
+    "numViews": 56909,
+    "owner": "CI_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/bL1WyMoaiBW4etad/arcgis/rest/services/Biodiversity_Hotspots_2016/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

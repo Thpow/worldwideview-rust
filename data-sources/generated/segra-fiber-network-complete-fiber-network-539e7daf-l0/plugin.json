@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/idZndEogp4LoOmcv/arcgis/rest/services/Segra_Fiber_Network_Complete/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fiber Network' from 'Segra_Fiber_Network_Complete'.",
+  "format": "declarative",
+  "id": "arcgis.539e7daf0918.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Segra Fiber Network Complete \u2014 Fiber Network",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "539e7daf09184fefb0a674cfa329922e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=539e7daf09184fefb0a674cfa329922e",
+    "layerName": "Fiber Network",
+    "license": "see upstream item/service terms",
+    "modified": 1793279325000,
+    "numViews": 95792,
+    "owner": "spacekj_segramaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/idZndEogp4LoOmcv/arcgis/rest/services/Segra_Fiber_Network_Complete/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

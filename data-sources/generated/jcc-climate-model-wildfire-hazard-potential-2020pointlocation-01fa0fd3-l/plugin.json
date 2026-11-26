@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/wXYNaciObHUosEnt/arcgis/rest/services/JCC_Climate_Model_Repository/FeatureServer/102/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wildfire Hazard Potential 2020pointlocation' from 'JCC Climate Model'. The data layers use to conduct a climate modeling assessment of JCC facilities ",
+  "format": "declarative",
+  "id": "arcgis.01fa0fd3a337.l102",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "JCC Climate Model \u2014 Wildfire Hazard Potential 2020pointlocation",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "01fa0fd3a3374a6b80a9f094f13a5abf",
+    "arcgisLayerId": 102,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=01fa0fd3a3374a6b80a9f094f13a5abf",
+    "layerName": "Wildfire Hazard Potential 2020pointlocation",
+    "license": "see upstream item/service terms",
+    "modified": 1699414287000,
+    "numViews": 27155,
+    "owner": "Andrew_Saah",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/wXYNaciObHUosEnt/arcgis/rest/services/JCC_Climate_Model_Repository/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

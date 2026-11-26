@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/FoodAccessiblity/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Grocery Stores Accepting WIC' from 'FoodAccessiblity'. Food Accessiblity Map",
+  "format": "declarative",
+  "id": "arcgis.e6faac53b05f.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Food Accessiblity \u2014 Grocery Stores Accepting WIC",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e6faac53b05f4074a86610eff6caf8f9",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e6faac53b05f4074a86610eff6caf8f9",
+    "layerName": "Grocery Stores Accepting WIC",
+    "license": "see upstream item/service terms",
+    "modified": 1473879036000,
+    "numViews": 28606,
+    "owner": "eddie.luthy_OP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/FoodAccessiblity/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

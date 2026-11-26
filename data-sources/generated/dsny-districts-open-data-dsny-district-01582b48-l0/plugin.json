@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/uKN48PkxmWiqJM9q/arcgis/rest/services/DSNY_Districts_OFFICIAL/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DSNY district' from 'DSNY Districts (open data)'. The boundary dataset of DSNY's districts for collection (refuse, recycling, and organics), cleaning, and snow operations.",
+  "format": "declarative",
+  "id": "arcgis.01582b48646f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "DSNY Districts (open data) \u2014 DSNY district",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "01582b48646f415e993fbb39882bc0f3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=01582b48646f415e993fbb39882bc0f3",
+    "layerName": "DSNY district",
+    "license": "see upstream item/service terms",
+    "modified": 1789570022000,
+    "numViews": 91949,
+    "owner": "DSNY_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/uKN48PkxmWiqJM9q/arcgis/rest/services/DSNY_Districts_OFFICIAL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

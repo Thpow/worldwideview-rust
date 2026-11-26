@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/oSLtX9S9JaQNBI24/arcgis/rest/services/Amherst_Communications_Fiber_Service_Area_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Current Fiber Service Area' from 'Amherst Communications Fiber Service Area view'.",
+  "format": "declarative",
+  "id": "arcgis.40df507beb6d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Amherst Communications Fiber Service Area view \u2014 Current Fiber Service Area",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "40df507beb6d4dff927e9723c1a72019",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=40df507beb6d4dff927e9723c1a72019",
+    "layerName": "Current Fiber Service Area",
+    "license": "see upstream item/service terms",
+    "modified": 1782935555000,
+    "numViews": 40733,
+    "owner": "amherstcomm_rtetzloff",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/oSLtX9S9JaQNBI24/arcgis/rest/services/Amherst_Communications_Fiber_Service_Area_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

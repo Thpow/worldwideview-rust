@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/f2aRfVsQG7TInso2/arcgis/rest/services/CR_ESRD/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IDOH Consumer Reports' from 'CR ESRD'. This is a public view version of a geospatial dataset containing information for End-Stage Renal Disease (Dialysis) facilities regulated and licensed by the Indiana Department of Health Consumer Regulation division.",
+  "format": "declarative",
+  "id": "arcgis.34b2d8a4f471.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "CR ESRD \u2014 IDOH Consumer Reports",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "34b2d8a4f47149e4abbbe12f0837fc3e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=34b2d8a4f47149e4abbbe12f0837fc3e",
+    "layerName": "IDOH Consumer Reports",
+    "license": "see upstream item/service terms",
+    "modified": 1794336058000,
+    "numViews": 31135,
+    "owner": "GIS_IDOH",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/f2aRfVsQG7TInso2/arcgis/rest/services/CR_ESRD/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

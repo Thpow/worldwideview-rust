@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/hRUr1F8lE8Jq2uJo/arcgis/rest/services/Yaogan_Series_Satellites_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Satellite Position' from 'Yaogan_Series_Satellites_View'. Yaogan_Series_Satellites above USA",
+  "format": "declarative",
+  "id": "arcgis.eea66d75a1a1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Yaogan Series Satellites View \u2014 Satellite Position",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eea66d75a1a1461d805458a9cbe2fc37",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eea66d75a1a1461d805458a9cbe2fc37",
+    "layerName": "Satellite Position",
+    "license": "see upstream item/service terms",
+    "modified": 1615570518000,
+    "numViews": 42382,
+    "owner": "johnfry10",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/hRUr1F8lE8Jq2uJo/arcgis/rest/services/Yaogan_Series_Satellites_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/t6lYS2Pmd8iVx1fy/arcgis/rest/services/rains_24_event_out/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'rains_24_event_out_polygons' from 'rains_24_event_out'. This layer displays accumulated rainfall forecasts for the next 24 hours across the Dominican Republic, derived from the NOAA GFS model. It provides pixel-based estimates of precipitation in millimeters, allowing for the identification of areas at risk of heavy rainfall. This data supports impact analysis by highlighting municipalities where projec",
+  "format": "declarative",
+  "id": "arcgis.cf500e64498e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "rains 24 event out \u2014 rains 24 event out polygons",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cf500e64498e44b9b276fe85cf0966c6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cf500e64498e44b9b276fe85cf0966c6",
+    "layerName": "rains_24_event_out_polygons",
+    "license": "see upstream item/service terms",
+    "modified": 1795695926000,
+    "numViews": 31489,
+    "owner": "eilhard.molina_unwfp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/t6lYS2Pmd8iVx1fy/arcgis/rest/services/rains_24_event_out/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

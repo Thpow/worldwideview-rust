@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/pwNwIGBE7M7VOXjQ/arcgis/rest/services/FinalServices_to_AGOL/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USTs' from 'FinalServices_to_AGOL'. BCRC",
+  "format": "declarative",
+  "id": "arcgis.fc3db110cdd6.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Final Services to AGOL \u2014 USTs",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fc3db110cdd64050bef5a38dc0af7d82",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fc3db110cdd64050bef5a38dc0af7d82",
+    "layerName": "USTs",
+    "license": "see upstream item/service terms",
+    "modified": 1762355956000,
+    "numViews": 136368,
+    "owner": "agoadmin_stone_env",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/pwNwIGBE7M7VOXjQ/arcgis/rest/services/FinalServices_to_AGOL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

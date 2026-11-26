@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/d58Gi2R04GUWPT7L/arcgis/rest/services/Great_North_Road_Public_Consultation/FeatureServer/12/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Road Labels' from 'Great North Road Public Consultation'. A 3D web layer showing Scoping Design for Public Consultation.",
+  "format": "declarative",
+  "id": "arcgis.b0b8ce367393.l12",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Great North Road Public Consultation \u2014 Road Labels",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b0b8ce3673934fd1b500364c976ac216",
+    "arcgisLayerId": 12,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b0b8ce3673934fd1b500364c976ac216",
+    "layerName": "Road Labels",
+    "license": "see upstream item/service terms",
+    "modified": 1706289915000,
+    "numViews": 66772,
+    "owner": "stuart.clay",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/d58Gi2R04GUWPT7L/arcgis/rest/services/Great_North_Road_Public_Consultation/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

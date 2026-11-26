@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/FPJlJZYRsD8OhCWA/arcgis/rest/services/Sea_Level_Rise_1_to_10/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Guam_low_0ft' from 'Sea Level Rise 1 to 10'. Sea Level Rise Scenarios",
+  "format": "declarative",
+  "id": "arcgis.d187a9a28fa4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Sea Level Rise 1 to 10 \u2014 Guam low 0ft",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d187a9a28fa442b3afe54e2df82e13e1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d187a9a28fa442b3afe54e2df82e13e1",
+    "layerName": "Guam_low_0ft",
+    "license": "see upstream item/service terms",
+    "modified": 1682402272000,
+    "numViews": 184858,
+    "owner": "matthew.santos_GovGuamGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/FPJlJZYRsD8OhCWA/arcgis/rest/services/Sea_Level_Rise_1_to_10/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

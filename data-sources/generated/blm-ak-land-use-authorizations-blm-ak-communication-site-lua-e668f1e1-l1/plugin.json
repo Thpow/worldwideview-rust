@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.blm.gov/akarcgis/rest/services/lands/BLM_AK_Land_Use_Authorizations/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BLM AK Communication Site LUA' from 'BLM AK Land Use Authorizations'. This dataset depicts authorizations of land use on public lands.",
+  "format": "declarative",
+  "id": "arcgis.e668f1e1ea19.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "BLM AK Land Use Authorizations \u2014 BLM AK Communication Site LUA",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e668f1e1ea19409caf5b5ee29521ce6b",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e668f1e1ea19409caf5b5ee29521ce6b",
+    "layerName": "BLM AK Communication Site LUA",
+    "license": "see upstream item/service terms",
+    "modified": 1791999622000,
+    "numViews": 55690,
+    "owner": "blm_arcgis_hub_ak",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.blm.gov/akarcgis/rest/services/lands/BLM_AK_Land_Use_Authorizations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

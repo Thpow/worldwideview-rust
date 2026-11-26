@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/hE9igMm8RoNeQRbh/arcgis/rest/services/OpenGovREST/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MAT' from 'OpenGovREST'. OpenGov REST service",
+  "format": "declarative",
+  "id": "arcgis.09e6b36adb4c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "OpenGovREST \u2014 MAT",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "09e6b36adb4c41e08e5c2629f2d3b213",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=09e6b36adb4c41e08e5c2629f2d3b213",
+    "layerName": "MAT",
+    "license": "see upstream item/service terms",
+    "modified": 1782391556000,
+    "numViews": 125428,
+    "owner": "Smyrna_GA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/hE9igMm8RoNeQRbh/arcgis/rest/services/OpenGovREST/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

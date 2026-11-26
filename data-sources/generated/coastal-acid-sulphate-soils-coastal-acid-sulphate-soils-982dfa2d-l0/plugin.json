@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xceBU1EBOYJuoBKl/arcgis/rest/services/Coastal_Acid_Sulphate_Soils/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'coastal_acid_sulphate_soils' from 'Coastal_Acid_Sulphate_Soils'. Coastal Acid Sulphate soils",
+  "format": "declarative",
+  "id": "arcgis.982dfa2d96ed.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Coastal Acid Sulphate Soils",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "982dfa2d96ed4fb0895892b65474e681",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=982dfa2d96ed4fb0895892b65474e681",
+    "layerName": "coastal_acid_sulphate_soils",
+    "license": "see upstream item/service terms",
+    "modified": 1600733508000,
+    "numViews": 154075,
+    "owner": "scott.emmett",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xceBU1EBOYJuoBKl/arcgis/rest/services/Coastal_Acid_Sulphate_Soils/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

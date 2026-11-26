@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/FOpKVa3lodpsr4bR/arcgis/rest/services/Cyclone_Idai/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Idao_pointlabels' from 'Cyclone Idai'.",
+  "format": "declarative",
+  "id": "arcgis.96956e5cce58.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Cyclone Idai \u2014 Idao pointlabels",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "96956e5cce584b80805e12f9247cdd56",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=96956e5cce584b80805e12f9247cdd56",
+    "layerName": "Idao_pointlabels",
+    "license": "see upstream item/service terms",
+    "modified": 1649082475000,
+    "numViews": 26061,
+    "owner": "RCRC_Climate_Centre",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/FOpKVa3lodpsr4bR/arcgis/rest/services/Cyclone_Idai/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

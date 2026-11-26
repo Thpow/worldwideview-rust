@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/3wFbqsFPLeKqOlIK/ArcGIS/rest/services/SERTEmergencySites_ViewOnly/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SERTEmergencySites2020_Details' from 'Disaster Debris Management Sites - OPEN'. This feature layer displays Leon County Disaster Debris Managements Sites or DDMS. This layer includes all locations regardless that are set as status = \"Open\". This layer is a subset of content from FLDEM's Emergency Sites board in Web EOC.",
+  "format": "declarative",
+  "id": "arcgis.c830b8fc36cb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Disaster Debris Management Sites - OPEN \u2014 SERT Emergency Sites2020 Details",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c830b8fc36cb43698ff4d56408782594",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c830b8fc36cb43698ff4d56408782594",
+    "layerName": "SERTEmergencySites2020_Details",
+    "license": "see upstream item/service terms",
+    "modified": 1711560773000,
+    "numViews": 64063,
+    "owner": "cakee",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/3wFbqsFPLeKqOlIK/ArcGIS/rest/services/SERTEmergencySites_ViewOnly/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

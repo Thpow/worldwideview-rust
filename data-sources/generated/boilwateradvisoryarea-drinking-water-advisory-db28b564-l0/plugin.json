@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/EPXb1p5YttfWtj8l/arcgis/rest/services/BoilWaterAdvisoryArea/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Drinking Water Advisory' from 'BoilWaterAdvisoryArea'. Enables water utilities to communicate with the public about drinking water alerts and advisories.",
+  "format": "declarative",
+  "id": "arcgis.db28b5641f6a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Boil Water Advisory Area \u2014 Drinking Water Advisory",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "db28b5641f6a41b096db1aeda451d289",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=db28b5641f6a41b096db1aeda451d289",
+    "layerName": "Drinking Water Advisory",
+    "license": "see upstream item/service terms",
+    "modified": 1792677574000,
+    "numViews": 58802,
+    "owner": "jonesm1961",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/EPXb1p5YttfWtj8l/arcgis/rest/services/BoilWaterAdvisoryArea/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/U0vgiXgwLpyQDfbW/arcgis/rest/services/CAP_Aircraft_Status_and_Locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CAP_Aircraft_Status_and_Locations' from 'Civil Air Patrol Aircraft Status & Locations'. This is an Authoritative hosted feature layer of Civil Air Patrol aircraft last reported locations and status.",
+  "format": "declarative",
+  "id": "arcgis.e05f1fdd4aab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Civil Air Patrol Aircraft Status & Locations \u2014 CAP Aircraft Status and Locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e05f1fdd4aab40d1b2e650d1d85c1eb2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e05f1fdd4aab40d1b2e650d1d85c1eb2",
+    "layerName": "CAP_Aircraft_Status_and_Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1795655741000,
+    "numViews": 84882,
+    "owner": "mhammack",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/U0vgiXgwLpyQDfbW/arcgis/rest/services/CAP_Aircraft_Status_and_Locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

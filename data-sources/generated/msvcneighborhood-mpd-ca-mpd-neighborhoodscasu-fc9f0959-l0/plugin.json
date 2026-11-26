@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/msvcNeighborhood_MPD_CA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MPD_NeighborhoodsCASU' from 'msvcNeighborhood_MPD_CA'. Neighborhood service to be used for the MPD Crime Alert email sign up lists.",
+  "format": "declarative",
+  "id": "arcgis.fc9f09591fbd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "msvc Neighborhood MPD CA \u2014 MPD Neighborhoods CASU",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fc9f09591fbd422d9ccfe95eca58ff86",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fc9f09591fbd422d9ccfe95eca58ff86",
+    "layerName": "MPD_NeighborhoodsCASU",
+    "license": "see upstream item/service terms",
+    "modified": 1573588541000,
+    "numViews": 116439,
+    "owner": "Mark.Benishek@minneapolismn.gov_cityoflakes",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/msvcNeighborhood_MPD_CA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/m7XfTm3SBjnY2g9T/arcgis/rest/services/MPCA_Impaired_Waters_2024/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MPCA_impaired_streams_2024' from 'MPCA Impaired Waters 2024'. MPCA impaired waters, including streams, lakes, wetlands, and a mile buffer from 2024",
+  "format": "declarative",
+  "id": "arcgis.2e42ccc38f5f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "MPCA Impaired Waters 2024 \u2014 MPCA impaired streams 2024",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2e42ccc38f5f447ca9d2a605b717a51f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2e42ccc38f5f447ca9d2a605b717a51f",
+    "layerName": "MPCA_impaired_streams_2024",
+    "license": "see upstream item/service terms",
+    "modified": 1752172350000,
+    "numViews": 188471,
+    "owner": "mkocian",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/m7XfTm3SBjnY2g9T/arcgis/rest/services/MPCA_Impaired_Waters_2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

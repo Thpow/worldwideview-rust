@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/CWv1abTnC3urn4bV/arcgis/rest/services/Fiber_Moratoriums_View_Only/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FiberMoratoriums' from 'Fiber Moratoriums View Only'.",
+  "format": "declarative",
+  "id": "arcgis.bf42622731f9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Fiber Moratoriums View Only \u2014 Fiber Moratoriums",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bf42622731f94bc589e89a65d57def28",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bf42622731f94bc589e89a65d57def28",
+    "layerName": "FiberMoratoriums",
+    "license": "see upstream item/service terms",
+    "modified": 1748640793000,
+    "numViews": 44521,
+    "owner": "jfoty_CABQ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/CWv1abTnC3urn4bV/arcgis/rest/services/Fiber_Moratoriums_View_Only/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

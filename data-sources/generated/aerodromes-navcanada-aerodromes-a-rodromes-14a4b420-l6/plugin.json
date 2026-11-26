@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/txWDfZ2LIgzmw5Ts/arcgis/rest/services/Aerodromes/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Aerodromes / A\u00e9rodromes' from 'Aerodromes (NavCanada)'. National Canadian Aerodromes",
+  "format": "declarative",
+  "id": "arcgis.14a4b420f524.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Aerodromes (NavCanada) \u2014 Aerodromes / A\u00e9rodromes",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "14a4b420f52447fcb1e0cf2cf0c16210",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=14a4b420f52447fcb1e0cf2cf0c16210",
+    "layerName": "Aerodromes / A\u00e9rodromes",
+    "license": "see upstream item/service terms",
+    "modified": 1729163007000,
+    "numViews": 143199,
+    "owner": "cbouchar",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/txWDfZ2LIgzmw5Ts/arcgis/rest/services/Aerodromes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

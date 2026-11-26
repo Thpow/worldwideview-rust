@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/US_West_Coast_CONUS_NMFS_At_Sea_Scientific_Surveys/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'U.S. West Coast Groundfish Bottom Trawl Survey (trawl sample)' from 'NOAA Fisheries West Coast Offshore Scientific Surveys'. Source data for the ArcGIS StoryMap entitled \"NOAA Fisheries West Coast Offshore Scientific Surveys: Monitoring the California Current Large Marine Ecosystem to inform sustainable management of NOAA Fisheries trust resources\"",
+  "format": "declarative",
+  "id": "arcgis.7620dc85cc7b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "NOAA Fisheries West Coast Offshore Scientific Surveys \u2014 U.S. West Coast Groundfish Bottom Trawl",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7620dc85cc7b4586a4debf823c4e2568",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7620dc85cc7b4586a4debf823c4e2568",
+    "layerName": "U.S. West Coast Groundfish Bottom Trawl Survey (trawl sample)",
+    "license": "see upstream item/service terms",
+    "modified": 1757154990000,
+    "numViews": 106821,
+    "owner": "melissa.widas_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/US_West_Coast_CONUS_NMFS_At_Sea_Scientific_Surveys/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

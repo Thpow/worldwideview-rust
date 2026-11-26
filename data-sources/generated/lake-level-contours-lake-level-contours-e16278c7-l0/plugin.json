@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/AzdpqVmJ5GjGWCoI/arcgis/rest/services/Lake_Level_Contours/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lake_Level_Contours' from 'Lake Level Contours'.",
+  "format": "declarative",
+  "id": "arcgis.e16278c71ce5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Lake Level Contours",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e16278c71ce544dc80635626b354337f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e16278c71ce544dc80635626b354337f",
+    "layerName": "Lake_Level_Contours",
+    "license": "see upstream item/service terms",
+    "modified": 1572638389000,
+    "numViews": 88566,
+    "owner": "FC.GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/AzdpqVmJ5GjGWCoI/arcgis/rest/services/Lake_Level_Contours/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

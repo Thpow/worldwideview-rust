@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/M1GdIfrBNFtdTD7r/arcgis/rest/services/Atlantic_Storms_2017_Advisory_Tracks/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Maria2017 Advisory Points' from 'Atlantic_Storms_2017_Advisory_Tracks'. Harvey, Irma, Maria storms 2017 from NHC Advisory posts, created by srichardson6",
+  "format": "declarative",
+  "id": "arcgis.bd5f02e45e90.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Atlantic Storms 2017 Advisory Tracks \u2014 Maria2017 Advisory Points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bd5f02e45e904a66934a2f4529511381",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bd5f02e45e904a66934a2f4529511381",
+    "layerName": "Maria2017 Advisory Points",
+    "license": "see upstream item/service terms",
+    "modified": 1755106187000,
+    "numViews": 118776,
+    "owner": "CUAHSI",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/M1GdIfrBNFtdTD7r/arcgis/rest/services/Atlantic_Storms_2017_Advisory_Tracks/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

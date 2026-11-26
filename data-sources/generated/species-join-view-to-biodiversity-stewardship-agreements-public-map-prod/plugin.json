@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/jct1MFjs6fwz4KwR/arcgis/rest/services/Species_Join_View_to_Biodiversity_Stewardship_Agreements_Public_Map_Production/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Species_Join_View_to_Biodiversity_Stewardship_Agreements_Public_Map_Production' from 'Species Join View to Biodiversity Stewardship Agreements Public Map Production'. This view provides a join between the BSA Area polygon and Species table from the Biodiversity Stewardship Agreements Public Map dataset. It is used in the Biodiversity Stewardship Agreement Public Map application to display information relating to species credits for each BSA.",
+  "format": "declarative",
+  "id": "arcgis.2a8ba3f14215.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Species Join View to Biodiversity Stewardship Agreements Public Map Production \u2014 Species Join",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2a8ba3f1421540508ea9c549aa21b2e6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2a8ba3f1421540508ea9c549aa21b2e6",
+    "layerName": "Species_Join_View_to_Biodiversity_Stewardship_Agreements_Public_Map_Production",
+    "license": "see upstream item/service terms",
+    "modified": 1741232908000,
+    "numViews": 40785,
+    "owner": "Creditshub_Production",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/jct1MFjs6fwz4KwR/arcgis/rest/services/Species_Join_View_to_Biodiversity_Stewardship_Agreements_Public_Map_Production/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

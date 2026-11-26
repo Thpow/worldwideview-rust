@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/V0JDguEsaeBdf94U/arcgis/rest/services/COS_Background_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Creek' from 'COS_Background_gdb'. This gdb contains background files to help fill in visual data for use in the Colorado Springs Bike to Work Day map.",
+  "format": "declarative",
+  "id": "arcgis.b2aa3e41c3bc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polyline"
+  ],
+  "name": "COS Background \u2014 Creek",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b2aa3e41c3bc4c9d8fced54b54062d33",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b2aa3e41c3bc4c9d8fced54b54062d33",
+    "layerName": "Creek",
+    "license": "see upstream item/service terms",
+    "modified": 1787150733000,
+    "numViews": 55348,
+    "owner": "Theresa.Randall@coloradosprings.gov_coloradosprings",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/V0JDguEsaeBdf94U/arcgis/rest/services/COS_Background_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

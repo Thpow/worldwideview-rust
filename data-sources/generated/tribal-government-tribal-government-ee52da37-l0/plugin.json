@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/RQG3sksSXcoDoIfj/arcgis/rest/services/tribal_government/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'tribal_government' from 'tribal_government'. This layer was created to represent the general boundaries of the 12 Tribal lands in the State of Minnesota for cartographic mapping and planning-level spatial analysis. This layer is derived from legal descriptions, but should not be used for survey-grade applications.",
+  "format": "declarative",
+  "id": "arcgis.ee52da373094.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "tribal government",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ee52da3730944295a0462e2862fd1f65",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ee52da3730944295a0462e2862fd1f65",
+    "layerName": "tribal_government",
+    "license": "see upstream item/service terms",
+    "modified": 1672416999000,
+    "numViews": 29518,
+    "owner": "U_of_M_guest3_MDH",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/RQG3sksSXcoDoIfj/arcgis/rest/services/tribal_government/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

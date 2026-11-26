@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/Recreation_Centers_and_Public_Libraries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'New Public Libraries' from 'Recreation Centers and Public Libraries for Period Access Dallas Program'. This service was created to support the Period Access Dallas (Previously called the Period Poverty) program. It contains libraries and rec centers chosen to distribute supplies. These locations were originally chosen as distribution sites that intersected with the HUD qualifying census tracts in 2021. ",
+  "format": "declarative",
+  "id": "arcgis.4714cefe4bce.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Recreation Centers and Public Libraries for Period Access Dallas Program \u2014 New Public Libraries",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4714cefe4bce43b5aaf542188db90b39",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4714cefe4bce43b5aaf542188db90b39",
+    "layerName": "New Public Libraries",
+    "license": "see upstream item/service terms",
+    "modified": 1746134952000,
+    "numViews": 66150,
+    "owner": "david.denham@dallascityhall.com_DallasGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/Recreation_Centers_and_Public_Libraries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

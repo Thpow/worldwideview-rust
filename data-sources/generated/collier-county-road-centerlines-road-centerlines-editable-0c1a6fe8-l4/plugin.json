@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/SlIq32SqARUHIhSx/arcgis/rest/services/Road_Centerlines_A/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Road Centerlines (Editable)' from 'Collier County Road Centerlines'. Master dataset of road centerlines for Collier County, Florida, supporting addressing, navigation, and planning needs.",
+  "format": "declarative",
+  "id": "arcgis.0c1a6fe829e4.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Collier County Road Centerlines \u2014 Road Centerlines (Editable)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0c1a6fe829e445d8a6905a92039db5e7",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0c1a6fe829e445d8a6905a92039db5e7",
+    "layerName": "Road Centerlines (Editable)",
+    "license": "see upstream item/service terms",
+    "modified": 1795103075000,
+    "numViews": 137735,
+    "owner": "CollierCountyAGOL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/SlIq32SqARUHIhSx/arcgis/rest/services/Road_Centerlines_A/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

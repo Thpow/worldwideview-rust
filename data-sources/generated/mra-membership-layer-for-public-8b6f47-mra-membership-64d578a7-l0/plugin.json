@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/4VBZFeVR0gsH4uni/arcgis/rest/services/MRA_Membership_for_Editing/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MRA_Membership' from 'MRA Membership Layer for Public - 8b6f47'. This is a Public view of the Mountain Rescue Association Membership Layer.",
+  "format": "declarative",
+  "id": "arcgis.64d578a78da6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "MRA Membership Layer for Public - 8b6f47 \u2014 MRA Membership",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "64d578a78da649878112ef9ecb8b6f47",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=64d578a78da649878112ef9ecb8b6f47",
+    "layerName": "MRA_Membership",
+    "license": "see upstream item/service terms",
+    "modified": 1645564547000,
+    "numViews": 115230,
+    "owner": "MRA_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/4VBZFeVR0gsH4uni/arcgis/rest/services/MRA_Membership_for_Editing/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

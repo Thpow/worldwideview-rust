@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/nevghp4ANXYEmvD4/arcgis/rest/services/Aftershocks_Magoula_Earthquake/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Aftershocks_Magoula_Earthquake' from 'Aftershocks Magoula Earthquake (NOA)'.",
+  "format": "declarative",
+  "id": "arcgis.0ebfa4061b3c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Aftershocks Magoula Earthquake (NOA) \u2014 Aftershocks Magoula Earthquake",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0ebfa4061b3c4d3a9f3a6a64ee0787c2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0ebfa4061b3c4d3a9f3a6a64ee0787c2",
+    "layerName": "Aftershocks_Magoula_Earthquake",
+    "license": "see upstream item/service terms",
+    "modified": 1566487423000,
+    "numViews": 26492,
+    "owner": "aganas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/nevghp4ANXYEmvD4/arcgis/rest/services/Aftershocks_Magoula_Earthquake/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

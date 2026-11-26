@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/aJ16ENn1AaqdFlqx/arcgis/rest/services/Climate_Risk/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Climate Risk Residential Landslide' from 'Climate Resilience and Risk Data 2018'. NEMAC Climate Risk Data 2018",
+  "format": "declarative",
+  "id": "arcgis.208b5523b6f3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Climate Resilience and Risk Data 2018 \u2014 Climate Risk Residential Landslide",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "208b5523b6f34ccc8c6b95dcf275db2e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=208b5523b6f34ccc8c6b95dcf275db2e",
+    "layerName": "Climate Risk Residential Landslide",
+    "license": "see upstream item/service terms",
+    "modified": 1772816150000,
+    "numViews": 167290,
+    "owner": "AVLGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/aJ16ENn1AaqdFlqx/arcgis/rest/services/Climate_Risk/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

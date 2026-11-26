@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/s7sf6tjwacbC63i1/arcgis/rest/services/Hazard_Mitigation_and_Resilience_Plan_WFL1/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Culturally Important Places' from 'Hazard Mitigation and Resilience Plan_WFL1'. This is a map of the various natural and man-made hazards that impact various critical assets in the U. S. Virgin Islands. This serves as an accompaniment of the print Hazard Mitigation and Resilience Plan (HMRP).",
+  "format": "declarative",
+  "id": "arcgis.6ce2029e12c2.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Hazard Mitigation and Resilience Plan \u2014 Culturally Important Places",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6ce2029e12c24a82b508d19b500501be",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6ce2029e12c24a82b508d19b500501be",
+    "layerName": "Culturally Important Places",
+    "license": "see upstream item/service terms",
+    "modified": 1709059650000,
+    "numViews": 174825,
+    "owner": "nikita.beck_uvigeocas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/s7sf6tjwacbC63i1/arcgis/rest/services/Hazard_Mitigation_and_Resilience_Plan_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

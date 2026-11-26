@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/djh8oO0rYU7YdX5J/arcgis/rest/services/mi_cnty_MERCregions_v1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'mi_cnty_MERCregions_v1' from 'MERC Regions'. Michigan Economic Council Recovery Regions (MERC)",
+  "format": "declarative",
+  "id": "arcgis.ad6f93b540d6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "mi cnty MERCregions",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ad6f93b540d643b99310540955f97a3a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ad6f93b540d643b99310540955f97a3a",
+    "layerName": "mi_cnty_MERCregions_v1",
+    "license": "see upstream item/service terms",
+    "modified": 1598987169000,
+    "numViews": 196645,
+    "owner": "SWMPC_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/djh8oO0rYU7YdX5J/arcgis/rest/services/mi_cnty_MERCregions_v1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/8PAo5HGmvRMlF2eU/arcgis/rest/services/DOGAMI_Tsunami_Evacuation_Zones_2013/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DOGAMI_Tsunami_Evacuation_Zones_2013' from 'Tsunami Evacuation Zones'. The intent of this digital data release is to provide seamless, statewide tsunami evacuation zones as shown on Oregon Department of Geology and Mineral Industries (DOGAMI) tsunami evacuation brochures.",
+  "format": "declarative",
+  "id": "arcgis.e546d6ab232a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tsunami Evacuation Zones \u2014 Dogami Tsunami Evacuation Zones 2013",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e546d6ab232a4e39b06d64813f4d8689",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e546d6ab232a4e39b06d64813f4d8689",
+    "layerName": "DOGAMI_Tsunami_Evacuation_Zones_2013",
+    "license": "see upstream item/service terms",
+    "modified": 1727388321000,
+    "numViews": 25642,
+    "owner": "OR_FRAMEWORK",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/8PAo5HGmvRMlF2eU/arcgis/rest/services/DOGAMI_Tsunami_Evacuation_Zones_2013/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

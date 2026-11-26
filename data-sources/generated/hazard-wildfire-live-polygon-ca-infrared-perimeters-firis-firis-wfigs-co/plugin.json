@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/CA_Perimeters_NIFC_FIRIS_public_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FIRIS WFIGS ComboLayer' from 'Hazard - Wildfire - Live - Polygon - CA / Infrared Perimeters (FIRIS)'.  This layer combines two features layers into one service for CAL FIRE's public incident map. Data sources are FIRIS wildfire perimeters, NIFC's WFIGS 2024 Interagency Fire Perimeters to Date, and CAL FIRE's Intel Division Flight Data.",
+  "format": "declarative",
+  "id": "arcgis.ef9b61d7ae39.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Hazard - Wildfire - Live - Polygon - CA / Infrared Perimeters (FIRIS) \u2014 FIRIS WFIGS ComboLayer",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ef9b61d7ae39417eb4d375f7c62efcbf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ef9b61d7ae39417eb4d375f7c62efcbf",
+    "layerName": "FIRIS WFIGS ComboLayer",
+    "license": "see upstream item/service terms",
+    "modified": 1722355178000,
+    "numViews": 51492,
+    "owner": "FEMA_Region9_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/CA_Perimeters_NIFC_FIRIS_public_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

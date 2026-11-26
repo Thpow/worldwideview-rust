@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/2C1NQ7u6M6SXoa8p/arcgis/rest/services/WS_NRMP_Daily_Status_Shared2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Grid_Lines' from 'WS NRMP Daily Status View Feature Layer'. USDA APHIS Wildlife Services (WS) National Rabies Management Program (NRMP) Oral Rabies Vaccine (ORV) activities status documenting current ORV efforts in the Eastern United States.",
+  "format": "declarative",
+  "id": "arcgis.4ea1ec221ecc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "WS NRMP Daily Status View \u2014 Grid Lines",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4ea1ec221ecc41728f8c64b840283470",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4ea1ec221ecc41728f8c64b840283470",
+    "layerName": "Grid_Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1756500450000,
+    "numViews": 53132,
+    "owner": "28200406300030077298_usda_mrp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/2C1NQ7u6M6SXoa8p/arcgis/rest/services/WS_NRMP_Daily_Status_Shared2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

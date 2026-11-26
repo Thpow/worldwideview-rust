@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/txWDfZ2LIgzmw5Ts/arcgis/rest/services/2020_perimeters/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '2020_perimeters' from '2020 Fire Perimeters / P\u00e9rim\u00e8tres de feu 2020 (CWFIS)'.",
+  "format": "declarative",
+  "id": "arcgis.a0207311d441.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "2020 perimeters",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a0207311d4414c0e9ae381a4d531158d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a0207311d4414c0e9ae381a4d531158d",
+    "layerName": "2020_perimeters",
+    "license": "see upstream item/service terms",
+    "modified": 1753468091000,
+    "numViews": 49376,
+    "owner": "naomi.geo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/txWDfZ2LIgzmw5Ts/arcgis/rest/services/2020_perimeters/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

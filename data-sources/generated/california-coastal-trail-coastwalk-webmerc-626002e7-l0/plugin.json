@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/WaN16ZOYGbXuJtAe/arcgis/rest/services/CCT_2008_SVS_Data_CCT082714_WebMerc/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CoastWalk_WebMerc' from 'California Coastal Trail'. OK TO USE IN WEB MAPS! Data reflects the 2008 Coastwalk California Survey of current and potential routes for the California Coastal Trail. Data projected to Web Mercator. Updated 2014 with boots on the ground.",
+  "format": "declarative",
+  "id": "arcgis.626002e77769.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "California Coastal Trail \u2014 CoastWalk WebMerc",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "626002e777694b7bad74868ba535d0f5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=626002e777694b7bad74868ba535d0f5",
+    "layerName": "CoastWalk_WebMerc",
+    "license": "see upstream item/service terms",
+    "modified": 1792533577000,
+    "numViews": 155641,
+    "owner": "ben_CCTA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/WaN16ZOYGbXuJtAe/arcgis/rest/services/CCT_2008_SVS_Data_CCT082714_WebMerc/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

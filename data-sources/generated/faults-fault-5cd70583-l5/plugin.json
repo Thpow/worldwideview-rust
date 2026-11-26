@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/tW5Ks9zkOdiKmkKA/arcgis/rest/services/Faults/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fault' from 'Faults'. Chelan County GeoHazards- Faults",
+  "format": "declarative",
+  "id": "arcgis.5cd70583afe5.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Faults \u2014 Fault",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5cd70583afe54ee8ba280a73cd609e42",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5cd70583afe54ee8ba280a73cd609e42",
+    "layerName": "Fault",
+    "license": "see upstream item/service terms",
+    "modified": 1559937496000,
+    "numViews": 30211,
+    "owner": "FLO_leavenworth",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/tW5Ks9zkOdiKmkKA/arcgis/rest/services/Faults/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/aMyh0Mk3gSqWvR3h/arcgis/rest/services/ENVIRONMENTALLY_CRITICAL_AREAS_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'R7_Faultline' from 'ENVIRONMENTALLY CRITICAL AREAS_WFL1'. This map contains layers of different aspects of our environment that are considered to be environmentally critical area. These areas that are delineated as environmentally sensitive such that environmental impact are expected if certain type of proposed projects or programs are located, developed or implemented in it.",
+  "format": "declarative",
+  "id": "arcgis.08273833b911.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Environmentally Critical AREAS \u2014 R7 Faultline",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "08273833b9114e598e82add5b365a255",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=08273833b9114e598e82add5b365a255",
+    "layerName": "R7_Faultline",
+    "license": "see upstream item/service terms",
+    "modified": 1679036022000,
+    "numViews": 58456,
+    "owner": "vepascobello",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/aMyh0Mk3gSqWvR3h/arcgis/rest/services/ENVIRONMENTALLY_CRITICAL_AREAS_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

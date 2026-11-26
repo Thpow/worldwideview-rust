@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/0PUGqRSJ5qYd4bLX/arcgis/rest/services/Vaccination_Sites_Main_public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'VaccinationSites' from 'Vaccination Sites Main_public'. Vaccination Sites Main",
+  "format": "declarative",
+  "id": "arcgis.7c2d5cf49f72.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Vaccination Sites Main public \u2014 Vaccination Sites",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7c2d5cf49f724c9fa419c8700aaf5049",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7c2d5cf49f724c9fa419c8700aaf5049",
+    "layerName": "VaccinationSites",
+    "license": "see upstream item/service terms",
+    "modified": 1790734040000,
+    "numViews": 178049,
+    "owner": "Makati.UDDGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/0PUGqRSJ5qYd4bLX/arcgis/rest/services/Vaccination_Sites_Main_public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

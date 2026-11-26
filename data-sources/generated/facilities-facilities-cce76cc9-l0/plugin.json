@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Facilities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Facilities' from 'Facilities'. The facilities layer represents various types of facilities throughout Santa Cruz County. This layer is managed by the Information Services Department and is primarily utilized for disaster preparedness mapping and surveys.",
+  "format": "declarative",
+  "id": "arcgis.cce76cc9fc86.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Facilities (Santa Cruz County GIS)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cce76cc9fc8642a2824491eaa002ce7f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cce76cc9fc8642a2824491eaa002ce7f",
+    "layerName": "Facilities",
+    "license": "see upstream item/service terms",
+    "modified": 1775670702000,
+    "numViews": 126921,
+    "owner": "SantaCruzCountyGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Facilities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

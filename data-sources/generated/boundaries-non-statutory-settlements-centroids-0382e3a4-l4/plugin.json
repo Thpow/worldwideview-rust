@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/fq3IIWzrdf1xBoPI/arcgis/rest/services/BOUNDARIES_NON_STATUTORY/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Settlements Centroids' from 'BOUNDARIES NON STATUTORY'. Non statutory boundaries",
+  "format": "declarative",
+  "id": "arcgis.0382e3a4a2e9.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Boundaries NON Statutory \u2014 Settlements Centroids",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0382e3a4a2e944858426ddde271211f0",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0382e3a4a2e944858426ddde271211f0",
+    "layerName": "Settlements Centroids",
+    "license": "see upstream item/service terms",
+    "modified": 1790690882000,
+    "numViews": 78943,
+    "owner": "corporate_ren",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/fq3IIWzrdf1xBoPI/arcgis/rest/services/BOUNDARIES_NON_STATUTORY/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

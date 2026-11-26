@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/eGSDp8lpKe5izqVc/arcgis/rest/services/Cyprus_Trade_Routes_v4_WFL1/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cyprus Trade Routes' from 'Late Bronze Age Trading StoryMap'. This map illustrates trade routes from Cyprus in the Eastern Mediterranean along with Late Bronze Age Empires.",
+  "format": "declarative",
+  "id": "arcgis.76d61c726224.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "Late Bronze Age Trading StoryMap \u2014 Cyprus Trade Routes",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "76d61c7262244087b73a8ec693aacada",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=76d61c7262244087b73a8ec693aacada",
+    "layerName": "Cyprus Trade Routes",
+    "license": "see upstream item/service terms",
+    "modified": 1571256862000,
+    "numViews": 49837,
+    "owner": "mdhowlan_UCSDOnline",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/eGSDp8lpKe5izqVc/arcgis/rest/services/Cyprus_Trade_Routes_v4_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

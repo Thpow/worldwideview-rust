@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qHLhLQrcvEnxjtPr/arcgis/rest/services/EconActivity_2011/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Economic Activity Euro Region' from 'UK Economic Activity'. Data from the UK Census 2011 showing Economic activity. The data is symbolized based on the percentage of full-time workers living in an area. Re-uploaded 16th July 2020. ",
+  "format": "declarative",
+  "id": "arcgis.678b61217cc7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "UK Economic Activity \u2014 Economic Activity Euro Region",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "678b61217cc7483b8f5d28eb1204d168",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=678b61217cc7483b8f5d28eb1204d168",
+    "layerName": "Economic Activity Euro Region",
+    "license": "see upstream item/service terms",
+    "modified": 1772202862000,
+    "numViews": 212303,
+    "owner": "EsriUKContent",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qHLhLQrcvEnxjtPr/arcgis/rest/services/EconActivity_2011/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/nlLTq2Zj0Jwv1qft/arcgis/rest/services/SSMCityParking/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RD_ParkingMeters' from 'SSMCityParking'. Parking features for Downtown business map",
+  "format": "declarative",
+  "id": "arcgis.943617e6b566.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "SSM City Parking \u2014 RD Parking Meters",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "943617e6b56646ce9f455910637f4813",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=943617e6b56646ce9f455910637f4813",
+    "layerName": "RD_ParkingMeters",
+    "license": "see upstream item/service terms",
+    "modified": 1663869832000,
+    "numViews": 146336,
+    "owner": "mariealexander8888",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/nlLTq2Zj0Jwv1qft/arcgis/rest/services/SSMCityParking/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

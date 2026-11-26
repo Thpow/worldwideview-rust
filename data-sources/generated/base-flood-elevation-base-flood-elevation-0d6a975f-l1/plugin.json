@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/h1LBEEg2MI7tkz4N/arcgis/rest/services/Base_Flood_Elevation/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Base Flood Elevation' from 'Base Flood Elevation'. The FIRM is the basis for floodplain management, mitigation, and insurance activities for the National Flood Insurance Program (NFIP). Insurance applications include enforcement of the mandatory purchase requirement of the Flood Disaster Protection Act, which \"... requires the purchase of flood insurance by property owners who are being assisted by",
+  "format": "declarative",
+  "id": "arcgis.0d6a975f05fd.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Base Flood Elevation",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0d6a975f05fd4227a7112f85f335fa86",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0d6a975f05fd4227a7112f85f335fa86",
+    "layerName": "Base Flood Elevation",
+    "license": "see upstream item/service terms",
+    "modified": 1629746392000,
+    "numViews": 43081,
+    "owner": "chadwhaley311",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/h1LBEEg2MI7tkz4N/arcgis/rest/services/Base_Flood_Elevation/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

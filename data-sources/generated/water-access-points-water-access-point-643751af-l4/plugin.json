@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/wjH30HL7rqC55zVw/arcgis/rest/services/Water_Access_Points/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Access Point' from 'Water Access Points'. Location of various types of water access points in the CSRD.",
+  "format": "declarative",
+  "id": "arcgis.643751af512b.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Water Access Points \u2014 Water Access Point",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "643751af512b4614acc98f59a9851c32",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=643751af512b4614acc98f59a9851c32",
+    "layerName": "Water Access Point",
+    "license": "see upstream item/service terms",
+    "modified": 1756919156000,
+    "numViews": 67037,
+    "owner": "ColumbiaShuswap_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/wjH30HL7rqC55zVw/arcgis/rest/services/Water_Access_Points/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

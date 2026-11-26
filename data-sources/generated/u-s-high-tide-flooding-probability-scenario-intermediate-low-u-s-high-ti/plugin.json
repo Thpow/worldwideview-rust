@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/bDAhvQYMG4WL8O5o/arcgis/rest/services/US_High_Tide_Flooding_IntLow/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'U.S. High Tide Flooding - Probability Scenario: Intermediate-Low' from 'U.S. High Tide Flooding -  Probability Scenario: Intermediate-Low'. Number of days flooded per year - Intermediate-Low Scenario (0.5 m by 2100) for years 2000 through 2100.",
+  "format": "declarative",
+  "id": "arcgis.21294a954c8f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "U.S. High Tide Flooding - Probability Scenario \u2014 Inter (kvangraafeiland oceans)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "21294a954c8f428b8baee8d68744d8d7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=21294a954c8f428b8baee8d68744d8d7",
+    "layerName": "U.S. High Tide Flooding - Probability Scenario: Intermediate-Low",
+    "license": "see upstream item/service terms",
+    "modified": 1614972150000,
+    "numViews": 41081,
+    "owner": "kvangraafeiland_oceans",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/bDAhvQYMG4WL8O5o/arcgis/rest/services/US_High_Tide_Flooding_IntLow/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

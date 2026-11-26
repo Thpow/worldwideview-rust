@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ZYK688A64hFRZ5yX/arcgis/rest/services/Tennessee_Drought_Summary_2021_WFL1/FeatureServer/72/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'State_Outlines' from 'Tennessee Drought Summary 2021_WFL1'. The following web map shows how drought severity and coverage has changed each week in 2021 within the state of Tennessee. ",
+  "format": "declarative",
+  "id": "arcgis.f0682c6e2c6d.l72",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tennessee Drought Summary 2021 \u2014 State Outlines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f0682c6e2c6d4b318aea992bff028d78",
+    "arcgisLayerId": 72,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f0682c6e2c6d4b318aea992bff028d78",
+    "layerName": "State_Outlines",
+    "license": "see upstream item/service terms",
+    "modified": 1632270976000,
+    "numViews": 25188,
+    "owner": "Holmestb",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ZYK688A64hFRZ5yX/arcgis/rest/services/Tennessee_Drought_Summary_2021_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

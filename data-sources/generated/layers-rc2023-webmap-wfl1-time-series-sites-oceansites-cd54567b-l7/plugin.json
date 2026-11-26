@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/FevLrmOrAdvv8Zp6/arcgis/rest/services/Layers_RC2023_WebMap_WFL1/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Time series sites - OceanSITES' from 'Layers_RC2023_WebMap_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.cd54567bc465.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Layers RC2023 WebMap \u2014 Time series sites - OceanSITES",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cd54567bc46549288ac52990dd2e9bf4",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cd54567bc46549288ac52990dd2e9bf4",
+    "layerName": "Time series sites - OceanSITES",
+    "license": "see upstream item/service terms",
+    "modified": 1697121616000,
+    "numViews": 77990,
+    "owner": "OceanOPS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/FevLrmOrAdvv8Zp6/arcgis/rest/services/Layers_RC2023_WebMap_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

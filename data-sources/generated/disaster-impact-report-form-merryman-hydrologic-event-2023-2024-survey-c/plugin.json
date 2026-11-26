@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/survey123_2f9130e5dd26407c8302feace55fad20/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'Disaster Impact Report Form - Merryman Hydrologic Event 2023-2024'.",
+  "format": "declarative",
+  "id": "arcgis.cb0e0959bd54.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "survey",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cb0e0959bd544ca795aa0c69ab4a861a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cb0e0959bd544ca795aa0c69ab4a861a",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1714500862000,
+    "numViews": 50038,
+    "owner": "rescatel_KCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/survey123_2f9130e5dd26407c8302feace55fad20/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

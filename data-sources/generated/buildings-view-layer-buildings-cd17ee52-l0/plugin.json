@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/tcccq4EGumprUH2E/arcgis/rest/services/Buildings_(view_layer)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Buildings' from 'Buildings (view layer)'.",
+  "format": "declarative",
+  "id": "arcgis.cd17ee524501.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Buildings (view layer) \u2014 Buildings",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cd17ee52450146d4a00e190e9f7f5462",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cd17ee52450146d4a00e190e9f7f5462",
+    "layerName": "Buildings",
+    "license": "see upstream item/service terms",
+    "modified": 1620390234000,
+    "numViews": 48533,
+    "owner": "ldw222",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/tcccq4EGumprUH2E/arcgis/rest/services/Buildings_(view_layer)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

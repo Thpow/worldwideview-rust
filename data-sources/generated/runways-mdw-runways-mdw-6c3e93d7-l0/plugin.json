@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/R03h3Eye4i9N1jwC/arcgis/rest/services/Runways_MDW/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Runways_MDW' from 'Runways_MDW'. Runways at Midway",
+  "format": "declarative",
+  "id": "arcgis.6c3e93d73da6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Runways MDW",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6c3e93d73da648c4bce810adb98ca04f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6c3e93d73da648c4bce810adb98ca04f",
+    "layerName": "Runways_MDW",
+    "license": "see upstream item/service terms",
+    "modified": 1628712619000,
+    "numViews": 42143,
+    "owner": "Joseph.McHugh",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/R03h3Eye4i9N1jwC/arcgis/rest/services/Runways_MDW/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

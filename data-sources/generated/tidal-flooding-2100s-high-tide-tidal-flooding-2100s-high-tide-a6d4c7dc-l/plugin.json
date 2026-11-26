@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/yG5s3afENB5iO9fj/arcgis/rest/services/TidalFlooding_90thPercentile_2100s_Clipped/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tidal Flooding: 2100s High Tide' from 'Tidal Flooding: 2100s High Tide'. This layer shows areas affected by tidal flooding with 2100 projected sea levels, using the National Oceanic and Atmospheric Administration\u2019s (NOAA) Mean Higher High Water (MHHW) datum and the New York City Panel on Climate Change\u2019s (NPCC) 2015 90th percentile sea level rise projections for 2100. ",
+  "format": "declarative",
+  "id": "arcgis.a6d4c7dc5e71.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Tidal Flooding \u2014 2100s High Tide",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a6d4c7dc5e71468eb6ee186efcdc51cf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a6d4c7dc5e71468eb6ee186efcdc51cf",
+    "layerName": "Tidal Flooding: 2100s High Tide",
+    "license": "see upstream item/service terms",
+    "modified": 1711474148000,
+    "numViews": 66922,
+    "owner": "mocej.nyc.data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/yG5s3afENB5iO9fj/arcgis/rest/services/TidalFlooding_90thPercentile_2100s_Clipped/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -2,12 +2,14 @@
 //! upstream Prisma/better-auth backend contracts.
 
 pub mod auth;
+pub mod cloud;
 pub mod models;
 pub mod schema;
 
 use sqlx::PgPool;
 
 pub use auth::*;
+pub use cloud::*;
 pub use models::*;
 pub use schema::SCHEMA_SQL;
 

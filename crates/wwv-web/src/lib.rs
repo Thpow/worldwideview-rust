@@ -593,7 +593,13 @@ fn render_timeline(state: &FrontendState) {
     }
     if let Some(track) = document().get_element_by_id("timelineHighlightTrack") {
         track.set_inner_html("");
-        if playback {
+        if playback
+            && state
+                .store
+                .data_config
+                .experimental_features
+                .show_timeline_highlight
+        {
             let start_ms = state.store.time_range.start.timestamp_millis() as f64;
             let total_ms = (state.store.time_range.end.timestamp_millis()
                 - state.store.time_range.start.timestamp_millis())
@@ -4939,6 +4945,8 @@ fn wire_data_config_panel(state: &Rc<RefCell<FrontendState>>) {
                 }
                 _ => {}
             }
+            drop(borrowed);
+            render_timeline(&input_state.borrow());
         });
         input.set_onchange(Some(onchange.as_ref().unchecked_ref()));
         onchange.forget();
@@ -4960,6 +4968,13 @@ fn wire_data_config_panel(state: &Rc<RefCell<FrontendState>>) {
                 .borrow_mut()
                 .store
                 .set_polling_interval(&plugin_id, interval);
+            if input_state
+                .borrow()
+                .dynamic_plugins
+                .contains_key(&plugin_id)
+            {
+                schedule_dynamic_plugin_fetch(input_state.clone(), plugin_id, interval as u32);
+            }
         });
         if let Some(element) = container.dyn_ref::<web_sys::HtmlElement>() {
             element.set_oninput(Some(oninput.as_ref().unchecked_ref()));

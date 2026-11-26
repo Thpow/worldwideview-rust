@@ -56,6 +56,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Favorites are now translated end-to-end with PostgreSQL-backed persistence, sidebar accessible/inaccessible grouping, selection, deletion, and entity-detail star toggling.
 - Upstream-style layer/imagery sidebar tabs, view modes, imagery-provider fallback semantics, graphics settings, OSM-buildings lifecycle, weather overlay plumbing, cookie/localStorage persistence, and unified Rust-owned map configuration are implemented; runtime activation can start inactive source packages without a server restart.
 
+- Data-configuration behavior is tightened to upstream semantics: timeline data-highlight segments honor their experimental-feature toggle immediately, and editing an enabled dynamic layer polling interval reschedules subsequent plugin fetches.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

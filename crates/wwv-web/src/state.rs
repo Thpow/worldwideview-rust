@@ -9,7 +9,7 @@ use serde_json::{Map, Value};
 use std::collections::BTreeMap;
 use wwv_core::GeoEntity;
 
-use crate::filters::FilterValue;
+use wwv_core::filters::FilterValue;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TimeWindow {

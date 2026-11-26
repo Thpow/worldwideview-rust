@@ -5,6 +5,7 @@ use axum::response::Json;
 use axum::routing::post;
 use axum::Router;
 use serde_json::{json, Value};
+use wwv_core::filters::{match_filter_value, FilterValue};
 use wwv_core::BoundingBox;
 
 fn rpc_error(id: Value, code: i64, message: &str) -> Json<Value> {
@@ -56,6 +57,74 @@ fn enqueue_session_command(
     };
     state.enqueue_globe_command(user_id, &session_id, command);
     Ok(session_id)
+}
+
+fn parse_inline_filters(args: &Value) -> Result<Vec<(String, FilterValue)>, String> {
+    let Some(filters) = args.get("filters") else {
+        return Ok(Vec::new());
+    };
+    let Some(object) = filters.as_object() else {
+        return Err("filters must be an object".into());
+    };
+    let mut parsed = Vec::new();
+    for (key, value) in object {
+        let filter_type = value
+            .get("type")
+            .and_then(Value::as_str)
+            .unwrap_or_default();
+        let filter =
+            match filter_type {
+                "text" => value
+                    .get("value")
+                    .and_then(Value::as_str)
+                    .map(|text| FilterValue::Text { value: text.into() }),
+                "select" => value.get("values").and_then(Value::as_array).map(|values| {
+                    FilterValue::Select {
+                        values: values
+                            .iter()
+                            .filter_map(Value::as_str)
+                            .map(str::to_owned)
+                            .collect(),
+                    }
+                }),
+                "range" => match (
+                    value.get("min").and_then(Value::as_f64),
+                    value.get("max").and_then(Value::as_f64),
+                ) {
+                    (Some(min), Some(max)) => Some(FilterValue::Range { min, max }),
+                    _ => None,
+                },
+                "boolean" => value
+                    .get("value")
+                    .and_then(Value::as_bool)
+                    .map(|boolean| FilterValue::Boolean { value: boolean }),
+                _ => None,
+            };
+        let Some(filter) = filter else {
+            return Err(format!("invalid filter value for {key}"));
+        };
+        parsed.push((key.clone(), filter));
+    }
+    Ok(parsed)
+}
+
+fn entity_matches_inline_filters(
+    entity: &wwv_core::GeoEntity,
+    filters: &[(String, FilterValue)],
+) -> bool {
+    filters
+        .iter()
+        .all(|(key, filter)| match_filter_value(entity.properties.get(key), filter))
+}
+
+fn search_result(entity: &wwv_core::GeoEntity) -> Value {
+    json!({
+        "id": entity.id,
+        "pluginId": entity.plugin_id,
+        "name": entity.label.clone().unwrap_or_else(|| entity.id.clone()),
+        "latitude": entity.latitude,
+        "longitude": entity.longitude,
+    })
 }
 
 fn active_catalog(state: &AppState, user_id: &str) -> Option<(String, Value)> {
@@ -184,14 +253,44 @@ async fn mcp_post(
                         .get("query")
                         .or_else(|| args.get("q"))
                         .and_then(Value::as_str)
-                        .unwrap_or_default();
+                        .unwrap_or_default()
+                        .trim();
+                    if query.is_empty() {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":true,"entities":[],"count":0,"emptyReason":"no_data_matches"}),
+                        ));
+                    }
                     let plugin = args.get("pluginId").and_then(Value::as_str);
+                    if plugin.is_some_and(|plugin| !state.store.has_layer(plugin)) {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":true,"entities":[],"count":0,"emptyReason":"plugin_not_streaming"}),
+                        ));
+                    }
+                    let inline_filters = match parse_inline_filters(&args) {
+                        Ok(filters) => filters,
+                        Err(error) => return Ok(text_result(id, json!({"error":error}))),
+                    };
                     let limit = args
                         .get("limit")
                         .and_then(Value::as_u64)
                         .unwrap_or(20)
-                        .min(100) as usize;
-                    let entities=state.store.search(query,plugin).iter().take(limit).map(|e|json!({"id":e.id,"pluginId":e.plugin_id,"name":e.label.clone().unwrap_or_else(||e.id.clone()),"latitude":e.latitude,"longitude":e.longitude})).collect::<Vec<_>>();
+                        .clamp(1, 20) as usize;
+                    let entities = state
+                        .store
+                        .search(query, plugin)
+                        .iter()
+                        .filter(|entity| entity_matches_inline_filters(entity, &inline_filters))
+                        .take(limit)
+                        .map(search_result)
+                        .collect::<Vec<_>>();
+                    if entities.is_empty() {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":true,"entities":[],"count":0,"emptyReason":"no_data_matches"}),
+                        ));
+                    }
                     Ok(text_result(
                         id,
                         json!({"success":true,"entities":entities,"count":entities.len()}),
@@ -209,11 +308,17 @@ async fn mcp_post(
                         ));
                     };
                     let plugin = args.get("pluginId").and_then(Value::as_str);
+                    if plugin.is_some_and(|plugin| !state.store.has_layer(plugin)) {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":true,"entities":[],"count":0,"emptyReason":"plugin_not_streaming"}),
+                        ));
+                    }
                     let limit = args
                         .get("limit")
                         .and_then(Value::as_u64)
                         .unwrap_or(100)
-                        .min(1000) as usize;
+                        .clamp(1, 100) as usize;
                     let bbox = BoundingBox {
                         min_latitude: south,
                         min_longitude: west,
@@ -222,10 +327,65 @@ async fn mcp_post(
                     };
                     let all = state.store.region(bbox, plugin);
                     let total = all.len();
-                    let entities=all.iter().take(limit).map(|e|json!({"id":e.id,"pluginId":e.plugin_id,"name":e.label.clone().unwrap_or_else(||e.id.clone()),"latitude":e.latitude,"longitude":e.longitude})).collect::<Vec<_>>();
+                    let entities = all
+                        .iter()
+                        .take(limit)
+                        .map(search_result)
+                        .collect::<Vec<_>>();
+                    if entities.is_empty() {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":true,"entities":[],"count":0,"emptyReason":"no_data_matches"}),
+                        ));
+                    }
+                    let truncated = total > entities.len();
                     Ok(text_result(
                         id,
-                        json!({"success":true,"entities":entities,"count":entities.len(),"truncated":total>limit,"totalMatched":total}),
+                        json!({"success":true,"entities":entities,"count":entities.len(),"truncated":truncated,"totalMatched":total}),
+                    ))
+                }
+                "get_entity_details" => {
+                    let Some(plugin_id) = args.get("pluginId").and_then(Value::as_str) else {
+                        return Ok(text_result(id, json!({"error":"pluginId is required"})));
+                    };
+                    let Some(entity_id) = args.get("entityId").and_then(Value::as_str) else {
+                        return Ok(text_result(id, json!({"error":"entityId is required"})));
+                    };
+                    if !state.store.has_layer(plugin_id) {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":true,"data":null,"emptyReason":"plugin_not_streaming"}),
+                        ));
+                    }
+                    let entity = state
+                        .store
+                        .layer_entities(plugin_id)
+                        .into_iter()
+                        .find(|entity| entity.id == entity_id);
+                    let Some(entity) = entity else {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":true,"data":null,"emptyReason":"no_data_matches"}),
+                        ));
+                    };
+                    Ok(text_result(id, json!({"success":true,"entity":entity})))
+                }
+                "get_plugin_data" => {
+                    let Some(plugin_id) = args.get("pluginId").and_then(Value::as_str) else {
+                        return Ok(text_result(id, json!({"error":"pluginId is required"})));
+                    };
+                    if !state.store.has_layer(plugin_id) {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":true,"data":null,"emptyReason":"plugin_not_streaming"}),
+                        ));
+                    }
+                    let all = state.store.layer_entities(plugin_id);
+                    let count = all.len();
+                    let entities = all.into_iter().take(200).collect::<Vec<_>>();
+                    Ok(text_result(
+                        id,
+                        json!({"success":true,"data":{"pluginId":plugin_id,"entities":entities,"count":entities.len(),"truncated":count>200}}),
                     ))
                 }
                 "focus_entity" => {

@@ -15,7 +15,6 @@ use wasm_bindgen_futures::spawn_local;
 use wwv_core::{GeoEntity, RenderingConfig};
 
 pub mod budget;
-pub mod filters;
 pub mod globe_command;
 pub mod globe_snapshot;
 pub mod playback;

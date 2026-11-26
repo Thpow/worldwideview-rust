@@ -1,6 +1,7 @@
 #[cfg(not(target_arch = "wasm32"))]
 pub mod bus;
 pub mod entity;
+pub mod filters;
 pub mod manifest;
 pub mod spatial;
 pub mod store;

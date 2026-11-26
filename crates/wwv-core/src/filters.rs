@@ -1,8 +1,8 @@
 //! Direct Rust translation of the upstream client filter engine.
 
+use crate::GeoEntity;
 use serde_json::Value;
 use std::collections::BTreeMap;
-use wwv_core::GeoEntity;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct FilterSelectOption {

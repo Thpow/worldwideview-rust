@@ -1746,12 +1746,30 @@ fn render_camera_stats(state: &FrontendState) {
         .class_list()
         .toggle_with_force("camera-stats--collapsed", state.camera_stats_collapsed);
     let values = [
-        ("cameraLat", format!("{:.6}", state.store.camera_lat)),
-        ("cameraLon", format!("{:.6}", state.store.camera_lon)),
+        (
+            "cameraLat",
+            format!(
+                "{:.precision$}",
+                state.store.camera_lat,
+                precision = if is_mobile_viewport() { 4 } else { 6 }
+            ),
+        ),
+        (
+            "cameraLon",
+            format!(
+                "{:.precision$}",
+                state.store.camera_lon,
+                precision = if is_mobile_viewport() { 4 } else { 6 }
+            ),
+        ),
         (
             "cameraAlt",
             if state.store.camera_alt > 10_000.0 {
-                format!("{:.2} km", state.store.camera_alt / 1000.0)
+                if is_mobile_viewport() {
+                    format!("{:.1}km", state.store.camera_alt / 1000.0)
+                } else {
+                    format!("{:.2} km", state.store.camera_alt / 1000.0)
+                }
             } else {
                 format!("{:.0} m", state.store.camera_alt)
             },
@@ -7732,6 +7750,9 @@ pub fn agent_action(action: JsValue) {
 pub fn start() {
     init_globe();
     let state = Rc::new(RefCell::new(FrontendState::default()));
+    if is_mobile_viewport() {
+        state.borrow_mut().camera_stats_collapsed = true;
+    }
     load_persisted_map_config(&mut state.borrow_mut());
     APP_STATE.with(|slot| *slot.borrow_mut() = Some(state.clone()));
     wire_imagery_panel(&state);

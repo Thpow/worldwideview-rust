@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.norfolk.gov/resource/mrv3-rcpc.json?$limit=5000"
+  },
+  "description": "This dataset provides an extract from Norfolk's STORM application.  STORM, an acronym for System to Track, Organize, Record and Map, captures data collected by residents and city staff during and after inclement weather events.  The app captures incidents such as flooded streets, damaged trees, disabled vehicles, downed cable lines, etc. This dataset provides a record of reported events entered into STORM beginning in 2010; the dataset is updated during and after weather events.",
+  "format": "declarative",
+  "id": "socrata.mrv3rcpc.70dccbec",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "STORM | System to Track, Organize, Record, and Map",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "flood",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.norfolk.gov/d/mrv3-rcpc",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "mrv3-rcpc",
+    "sourceDomain": "data.norfolk.gov",
+    "updateStrategy": "poll"
+  }
+}

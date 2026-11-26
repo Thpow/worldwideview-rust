@@ -278,6 +278,13 @@ def main():
             continue
         seen.add(key)
         entries.append(write_package(row))
+    current = {str(Path(entry["path"]).name) for entry in entries}
+    for child in OUT.iterdir() if OUT.exists() else []:
+        if child.is_dir() and child.name not in current:
+            for file in child.iterdir():
+                file.unlink()
+            child.rmdir()
+
     index = {
         "schema": "wwv-source-index/v1",
         "profile": "generated-socrata",

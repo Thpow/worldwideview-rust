@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.brla.gov/resource/sfeg-d9ip.json?$limit=5000"
+  },
+  "description": "***On August 30, 2022, the Baton Rouge Police Department switched to a new crash reporting system. This dataset contains data from 1/1/2021 to 8/29/2022.  To view traffic incident data prior to January 1, 2021 please use the Legacy Baton Rouge Traffic Incidents (2010-2020) dataset at https://data.brla.gov/Transportation-and-Infrastructure/Legacy-Baton-Rouge-Traffic-Incidents/2tu5-7kif  Original records for all vehicular crashes that occurred within the City of Baton Rouge which were not processed by the Center for Analytics & Research in Transportation Safety (CARTS) at LSU.",
+  "format": "declarative",
+  "id": "socrata.sfegd9ip.9bc20c73",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Legacy Baton Rouge Traffic Incidents (2021 - 2022)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "road condition",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.brla.gov/d/sfeg-d9ip",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "sfeg-d9ip",
+    "sourceDomain": "data.brla.gov",
+    "updateStrategy": "poll"
+  }
+}

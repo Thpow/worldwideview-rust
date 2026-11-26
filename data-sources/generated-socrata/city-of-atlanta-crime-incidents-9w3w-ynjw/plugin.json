@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://sharefulton.fultoncountyga.gov/resource/9w3w-ynjw.json?$limit=5000"
+  },
+  "description": "This dataset contains a listing of crime incidents reported by the Atlanta Police Department (APD) since 2009. It is based on incident-level data compiled from files released publicly by the ATP at https://www.atlantapd.org/i-want-to/crime-data-downloads. The data include the date the incident was reported and the date the incident occurred, the type of crime (based on the Uniform Crime Reporting classification), the nearest address and the latitude and longitude of the incident.",
+  "format": "declarative",
+  "id": "socrata.9w3wynjw.10480e65",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "City of Atlanta Crime Incidents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "crime incidents",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://sharefulton.fultoncountyga.gov/d/9w3w-ynjw",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "9w3w-ynjw",
+    "sourceDomain": "sharefulton.fultoncountyga.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.ny.gov/resource/miub-n5th.json?$limit=5000"
+  },
+  "description": "This dataset includes details for each wildland fire recorded after 2007 under the jurisdiction of the DEC NYS Forest Rangers. Earlier wildfires (1975-2007) under the jurisdiction of NYS DEC Forest Rangers can be found in the historical wildfire dataset. That dataset was formatted for use with FireFamily Plus. Each wildfire controlled or prescribed fire conducted by NYS DEC Forest Rangers is documented as a single incident in this database.",
+  "format": "declarative",
+  "id": "socrata.miubn5th.ddb88ece",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "New York State Forest Ranger Wildland Fire Reporting Database: Beginning 2008",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "wildfire",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.ny.gov/d/miub-n5th",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "miub-n5th",
+    "sourceDomain": "data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

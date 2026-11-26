@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cambridgema.gov/resource/ijm6-q7em.json?$limit=5000"
+  },
+  "description": "This bicycle count data is collected as part of the City of Cambridge\u2019s regular citywide bicycle counts. These counts are typically done on weekdays (Tuesday-Thursday) in September, annually between 2002-2006 and every other year since 2008, with an additional count in 2019 due to poor weather in 2018. See also <a href=\"https://cityofcambridge.shinyapps.io/CitywideBicycleCounts/\" target=\"_blank\">this web app with data visualization tools</a> and more background information on using and interpreting the data.",
+  "format": "declarative",
+  "id": "socrata.ijm6q7em.1f3b229f",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Citywide Bicycle Counts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "street light",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/ijm6-q7em",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ijm6-q7em",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cambridgema.gov/resource/eey2-rv59.json?$limit=5000"
+  },
+  "description": "Extract of Cambridge Assessing Department on-line property database file for FY2016-FY2027. Contains residential, condo, commercial and exempt data. Please see attached Cambridge Property Data Metadata for field descriptions. Please refer to Cambridge's property database website for official assessment data: https://www.cambridgema.gov/propertydatabase",
+  "format": "declarative",
+  "id": "socrata.eey2rv59.09912ffe",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Cambridge Property Database FY2016-FY2027",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "property",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/eey2-rv59",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "eey2-rv59",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

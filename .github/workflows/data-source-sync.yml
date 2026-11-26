@@ -10,7 +10,7 @@ on:
       socrata_target:
         description: Generated Socrata package target
         required: true
-        default: "250"
+        default: "500"
   schedule:
     # Weekly refresh; upstream generated metadata is not expected to need daily churn.
     - cron: "17 4 * * 1"
@@ -30,7 +30,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Synchronize source packages
-        run: python3 tools/sync_data_sources.py --target ${{ github.event.inputs.target || '1000' }} --socrata-target ${{ github.event.inputs.socrata_target || '250' }}
+        run: python3 tools/sync_data_sources.py --target ${{ github.event.inputs.target || '1000' }} --socrata-target ${{ github.event.inputs.socrata_target || '500' }}
       - name: Validate ingestion adapters and manifests
         run: cargo test -p wwv-ingest
       - name: Create update branch and PR

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://performance.fultoncountyga.gov/resource/jgdb-bp9a.json?$limit=5000"
+  },
+  "description": "The dataset consists of reported crime incidents in the City of Atlanta for the years 2016 and 2017.  The data are made publically available by the City of Atlanta Police Department.  Some data fields in the original data have been removed because they were more applicable to internal use than public use.  The fields Crime Category and Crime Class were added.  The values in those two fields represent two levels of grouping of the Crime Type.",
+  "format": "declarative",
+  "id": "socrata.jgdbbp9a.935a4f31",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "City of Atlanta Crime Incidents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "crime incidents",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://performance.fultoncountyga.gov/d/jgdb-bp9a",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "jgdb-bp9a",
+    "sourceDomain": "performance.fultoncountyga.gov",
+    "updateStrategy": "poll"
+  }
+}

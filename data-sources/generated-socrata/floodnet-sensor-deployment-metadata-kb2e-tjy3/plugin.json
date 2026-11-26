@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/kb2e-tjy3.json?$limit=5000"
+  },
+  "description": "For the  FloodNet data collection page, please follow <a href=\"https://data.cityofnewyork.us/browse?Data-Collection_Data-Collection=FloodNet+NYC\">this link</a>.  This data consists of metadata for each FloodNet sensor including its location. This data can be used to associate FloodNet sensor metadata with Flood Events in the \"\"FloodNet: Street Flooding Events Measured by FloodNet Sensors\"\" dataset. The \"\"Sensor ID\"\" column in each dataset should be used to make the association.  See attached data description document for more details on data collection, analysis & the publication to cite if using the data or including it in any publication or public presentation.  More information on the FloodNet project can be found here: https://www.floodnet.nyc   Visualization of the data in an online d",
+  "format": "declarative",
+  "id": "socrata.kb2etjy3.2203ca10",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "FloodNet: Sensor Deployment Metadata",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "flood",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/kb2e-tjy3",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "kb2e-tjy3",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

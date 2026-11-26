@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.novascotia.ca/resource/cjfb-f4d4.json?$limit=5000"
+  },
+  "description": "Locations of sampling stations for sensor strings deployed as part of the Centre for Marine Applied Research's (CMAR) Coastal Monitoring Program. Sensor strings record high-resolution temperature, dissolved oxygen, and intermittent salinity data at various depths, typically for several months.   The dataset for each county is available at https://data.novascotia.ca/browse?Detailed-Metadata_Department=Fisheries+and+Aquaculture&tags=coastal+monitoring+program  For more information on CMAR and the Coastal Monitoring Program go to: https://cmar.ca/reports/",
+  "format": "declarative",
+  "id": "socrata.cjfbf4d4.dd08f079",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Nova Scotia Water Quality Data: Station Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.novascotia.ca/d/cjfb-f4d4",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "cjfb-f4d4",
+    "sourceDomain": "data.novascotia.ca",
+    "updateStrategy": "poll"
+  }
+}

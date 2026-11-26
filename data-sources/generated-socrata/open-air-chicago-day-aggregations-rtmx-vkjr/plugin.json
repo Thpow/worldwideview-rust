@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/rtmx-vkjr.json?$limit=5000"
+  },
+  "description": "Sensors deployed throughout the City by Open Air Chicago measuring fine particulate matter 2.5 (PM2.5) and nitrogen dioxide (NO2). All sensors collect data on PM2.5 and NO2. Six sensors also collect data on black carbon (BC) and current weather conditions.  24-hour mean measurements are calculated by averaging all measurements collected over a complete UTC day. For example, the 24-hour mean for 2026-01-01 aggregates all measurements from 00:00 UTC to 23:59:59 UTC on 2026-01-01.  There are related datasets linked below that show the individual measurements and aggregations by hour.  <b>Special Note: As of the launch date of this dataset, the black carbon modules are currently offline. All related metrics are unavailable until further notice and will appear as blank in the dataset.</b>  Some",
+  "format": "declarative",
+  "id": "socrata.rtmxvkjr.ce89da9f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Open Air Chicago Day Aggregations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "air quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/rtmx-vkjr",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "rtmx-vkjr",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

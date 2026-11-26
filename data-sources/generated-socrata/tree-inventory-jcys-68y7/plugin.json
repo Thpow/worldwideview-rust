@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://citydata.mesaaz.gov/resource/jcys-68y7.json?$limit=5000"
+  },
+  "description": "Information about trees owned and maintained by the City of Mesa and includes trees maintained by Parks, Recreation and Community Facilities (PRCF), Transportation and Transit departments. PRCF data is updated semi-annually (first week January & July); Transportation and Transit data updated on-going as changes are made. This dataset also includes other vegetation in city owned parks, open basins, and rights of way including cacti, bushes, etc. City owned/maintained trees are managed by 3rd parties such as West Coast Arborists (WCA). See also <b><a href=\"https://www.mesalistens.com/trees-are-cool\" target=\"_blank\" rel=\"noopener noreferrer\">Mesa Trees Are Cool</a></b>.",
+  "format": "declarative",
+  "id": "socrata.jcys68y7.0ce09b5e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Tree Inventory",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "tree inventory",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://citydata.mesaaz.gov/d/jcys-68y7",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "jcys-68y7",
+    "sourceDomain": "citydata.mesaaz.gov",
+    "updateStrategy": "poll"
+  }
+}

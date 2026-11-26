@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cambridgema.gov/resource/6nxj-uqfe.json?$limit=5000"
+  },
+  "description": "This dataset includes residential building permits issued from 1996 to the present (within the last six months).   The year permitted reflects the year during which the building permit was issued for the project, not the date the project was completed. This list only includes projects that removed an existing building, constructed a new building, or added units to or removed units from an existing structure.  Rehabilitation projects that did not change the number of units are not included here. All data is subject to revision. Less information is available/included for permits prior to 2019.  Data sources include the Cambridge Assessing Department, the Cambridge Development Log, and the Cambridge Inspection Services Department.",
+  "format": "declarative",
+  "id": "socrata.6nxjuqfe.2c07fa8e",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Housing Permits 1996 - Present",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "construction permit",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/6nxj-uqfe",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "6nxj-uqfe",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

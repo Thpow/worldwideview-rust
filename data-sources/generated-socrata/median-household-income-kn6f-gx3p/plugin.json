@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.marincounty.gov/resource/kn6f-gx3p.json?$limit=5000"
+  },
+  "description": "Detailed information regarding median household income by age and race, in Marin County. Data is sourced from American Community Survey 5-Year Estimates, which is updated annually. This dataset is automatically updated by Socrata; please contact support@socrata.com if you encounter any questions or issues.",
+  "format": "declarative",
+  "id": "socrata.kn6fgx3p.766c13d2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "Median Household Income",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "marine",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.marincounty.gov/d/kn6f-gx3p",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "kn6f-gx3p",
+    "sourceDomain": "data.marincounty.gov",
+    "updateStrategy": "poll"
+  }
+}

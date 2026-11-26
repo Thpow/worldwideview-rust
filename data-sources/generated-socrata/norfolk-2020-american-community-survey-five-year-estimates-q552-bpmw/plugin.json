@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.norfolk.gov/resource/q552-bpmw.json?$limit=5000"
+  },
+  "description": "This dataset contains the American Community Survey (ACS) five-year estimates for Norfolk, Virginia. According to the United States Census Bureau, the ACS is the premier source for detailed population and housing information about communities and the nation. Every year, the Census Bureau conducts a survey and creates estimates for demographic categories such as income, employment, poverty, race, ethnicity, housing, age, gender, internet access, vehicle access, and other topics. For census tracts, 5-year estimates are generated and released to the public.  This dataset includes five-year estimates released in 2020 for census tracts in Norfolk, VA and will be updated annually with each new release of five-year estimates.",
+  "format": "declarative",
+  "id": "socrata.q552bpmw.3a611e9a",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "socrata-open-data"
+  ],
+  "name": "Norfolk 2020 American Community Survey Five-Year Estimates",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a855f7",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "satellite",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.norfolk.gov/d/q552-bpmw",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "q552-bpmw",
+    "sourceDomain": "data.norfolk.gov",
+    "updateStrategy": "poll"
+  }
+}

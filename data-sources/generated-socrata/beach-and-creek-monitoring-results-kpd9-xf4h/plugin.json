@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datahub.smcgov.org/resource/kpd9-xf4h.json?$limit=5000"
+  },
+  "description": "Water samples from natural recreational waters in San Mateo County are sampled each week for concentrations of indicator bacteria including E. Coli, Enterococcus, and Coliform bacteria. If concentrations of indicator bacteria exceed State or County standards, the area is posted to warn users that they may become ill if they engage in water contact activities in the posted area.  More information about results and testing can be found on the San Mateo County Health System site: http://smchealth.org/environ/beaches  This dataset contains readings from January, 2012 to the present and is updated weekly.",
+  "format": "declarative",
+  "id": "socrata.kpd9xf4h.a539d9e4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Beach and Creek Monitoring Results",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.smcgov.org/d/kpd9-xf4h",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "kpd9-xf4h",
+    "sourceDomain": "datahub.smcgov.org",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cincinnati-oh.gov/resource/w3jp-dfxy.json?$limit=5000"
+  },
+  "description": "Data Description: This data set contains properties registered in the City of Cincinnati's vacant and foreclose property program. This program is designed to identify properties that are vacant and/or in foreclosure to ensure that they continue to comply with code despite being unoccupied.  Data Creation: This data is created every time a new property is registered as vacant or foreclosed.   Data Created By: This data set is stored and maintained by Cincinnati Area Geographic Information Systems (CAGIS). The content is input and updated by the Department of Buildings & Inspections.  Refresh Frequency: Daily  Data Dictionary: A data dictionary providing definitions of columns and attributes is available as an attachment to this dataset.  Processing: The City of Cincinnati is committed to pr",
+  "format": "declarative",
+  "id": "socrata.w3jpdfxy.73cb6fb2",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Vacant & Foreclosed Property Registration",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "property",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cincinnati-oh.gov/d/w3jp-dfxy",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "w3jp-dfxy",
+    "sourceDomain": "data.cincinnati-oh.gov",
+    "updateStrategy": "poll"
+  }
+}

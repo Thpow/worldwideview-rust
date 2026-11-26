@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/dj78-t8ab.json?$limit=5000"
+  },
+  "description": "Seasonal and year-round water bottle filling stations that Edmontonians and visitors can access.  This dataset does not indicate the operational status of the listed locations, and filling stations are not guaranteed to be in service, even during the hours posted. To report an out-of-service filling station location, contact 311.  Edmontonians needing potable drinking water can go to one of the water bottle filling stations that attach to fire hydrants. These fire hydrant bottle filling stations give 24/7 access to potable water throughout the summer months. For updates on the City of Edmonton's Extreme Weather Response, visit https://www.edmonton.ca/extremeweather",
+  "format": "declarative",
+  "id": "socrata.dj78t8ab.7426818d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Public Water Filling Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "weather station",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/dj78-t8ab",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "dj78-t8ab",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

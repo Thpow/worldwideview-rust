@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cambridgema.gov/resource/vj95-me7d.json?$limit=5000"
+  },
+  "description": "This dataset shows issued tree removal permits in Cambridge.   For any Significant Tree removal, a permit is required from the City Arborist and subject to rules and regulations under City of Cambridge\u2019s Tree Protection Ordinance, Title 8, Chapter 8.66, of the City\u2019s Municipal Code.  A Significant Tree is defined as any tree that has a diameter equal to or greater than six inches (6\u201d) measured at breast height (4.5 feet above the ground). A Mitigation Payment will be required for all Significant Trees removed where an insufficient quantity of Replacement Trees is provided.  For more information, please visit https://www.cambridgema.gov/iwantto/applyforatreeremovalpermit",
+  "format": "declarative",
+  "id": "socrata.vj95me7d.7944f711",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Tree Removal Permits",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "climate",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/vj95-me7d",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "vj95-me7d",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

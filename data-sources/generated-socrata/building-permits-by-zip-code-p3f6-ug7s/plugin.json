@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://performance.fultoncountyga.gov/resource/p3f6-ug7s.json?$limit=5000"
+  },
+  "description": "Counts and total value of building permits issued in Fulton County by quarter aggegated by zip code.",
+  "format": "declarative",
+  "id": "socrata.p3f6ug7s.36325937",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Building Permits By Zip Code",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "building permits",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://performance.fultoncountyga.gov/d/p3f6-ug7s",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "p3f6-ug7s",
+    "sourceDomain": "performance.fultoncountyga.gov",
+    "updateStrategy": "poll"
+  }
+}

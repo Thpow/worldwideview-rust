@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.brla.gov/resource/phg8-g77c.json?$limit=5000"
+  },
+  "description": "This dataset displays all facilities, properties and amenities operated by the East Baton Rouge Parish Recreation and Park Commission (BREC).  This includes all public parks, golf courses, community centers, and special purpose recreational facilities (such as the Baton Rouge Zoo).  The amenity columns (BMX, Fishing Access, Tennis Courts, etc) indicate with a Yes or No whether that amenity exists at each park.",
+  "format": "declarative",
+  "id": "socrata.phg8g77c.395b7e50",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "BREC Park Amenities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "park",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.brla.gov/d/phg8-g77c",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "phg8-g77c",
+    "sourceDomain": "data.brla.gov",
+    "updateStrategy": "poll"
+  }
+}

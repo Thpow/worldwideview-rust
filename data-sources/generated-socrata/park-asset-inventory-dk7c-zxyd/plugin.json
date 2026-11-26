@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.winnipeg.ca/resource/dk7c-zxyd.json?$limit=5000"
+  },
+  "description": "A comprehensive database of assets managed by the Parks and Open Space division. The asset inventory includes everything from Parks down to fixtures in the park (such as benches and play structures). Includes asset ID, asset class, asset type, gps location, asset size, and whether it's the primary asset in that location. For example, in the case of athletic fields, asset size indicates whether the field is full or a reduced size. The Primary Field indicates whether that asset is the primary entity for that location. For a spatial representation please see /Map-of-Park-Asset-Inventory/amrp-d8f9",
+  "format": "declarative",
+  "id": "socrata.dk7czxyd.e426c1ef",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Park Asset Inventory",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "park",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.winnipeg.ca/d/dk7c-zxyd",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "dk7c-zxyd",
+    "sourceDomain": "data.winnipeg.ca",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.kingcounty.gov/resource/ww4k-7bef.json?$limit=5000"
+  },
+  "description": "This dataset contains WQI scores (parameter-specific, monthly, and annual scores) for water quality monitoirng data collected through the County\u2019s ambient stream water quality monitoring program.",
+  "format": "declarative",
+  "id": "socrata.ww4k7bef.45ce2912",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "King County Streams Water Quality Index",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.kingcounty.gov/d/ww4k-7bef",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ww4k-7bef",
+    "sourceDomain": "data.kingcounty.gov",
+    "updateStrategy": "poll"
+  }
+}

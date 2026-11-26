@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.ny.gov/d/qq4h-8p86
 - Portal domain: `data.ny.gov`
 - Resource ID: `qq4h-8p86`
-- Discovery term: `farmers market`
+- Discovery term: `agriculture`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/rxke-mcvd.json?$limit=5000"
+  },
+  "description": "This data set identifies the specific locations of street lights, and the type of bulb and wattage of each light.   Light-emitting diode (LED) light bulbs are more energy efficient than other types of light bulbs, and are designed to have a longer lifespan, lower maintenance costs, and to save energy.   Conversion of Edmonton's street and alley lights from conventional bulbs to LED technology is reducing Edmonton's overall power consumption, contributing to the City's goal to reduce energy use by 25% relative to 2005 by 2035.",
+  "format": "declarative",
+  "id": "socrata.rxkemcvd.86637f3d",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "LED Streetlight Conversion",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "street light",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/rxke-mcvd",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "rxke-mcvd",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

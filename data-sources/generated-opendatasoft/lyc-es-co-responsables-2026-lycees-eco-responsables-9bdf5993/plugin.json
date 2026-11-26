@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/lycees-eco-responsables/exports/json?limit=5000"
+  },
+  "description": " Localisation des lyc\u00e9es b\u00e9n\u00e9ficiant du label \u00e9co-responsable de la R\u00e9gion \u00cele-de-France pour l'ann\u00e9e scolaire 2026-2027. Afin de sensibiliser les lyc\u00e9ens aux enjeux environnementaux, la R\u00e9gion \u00cele-de-France propose, depuis 2011, aux 470 lyc\u00e9es publics de son territoire de s\u2019inscrire dans une d\u00e9marche \u00e9cologique, participative et citoyenne \u00e0 travers son dispositif \u00ab Lyc\u00e9es \u00e9co-responsables \u00bb. Les 6 th\u00e9matiques \u00c9ph\u00e9m\u00e8res ou p\u00e9rennes (quand il s'agit de la mise en place de bacs de compost, de r\u00e9cup\u00e9rateurs d'eau de pluie, de potagers, de ruches...), les projets des lyc\u00e9ens s'articulent autour de l\u2019une de ces 6 th\u00e9matiques : Biodiversit\u00e9 (pr\u00e8s de 850 projets de potagers, d\u2019am\u00e9nagements paysagers, d\u2019\u00e9co-p\u00e2turages et de ruches). Pr\u00e9vention et gestion des d\u00e9chets (pr\u00e8s de 240 projets de lutte co",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_etablissement",
+    "latitude": "position.lat",
+    "longitude": "position.lon",
+    "properties": {
+      "adresse_1": "adresse_1",
+      "adresse_2": "adresse_2",
+      "code_commune": "code_commune",
+      "code_postal": "code_postal",
+      "nom_commune": "nom_commune",
+      "nom_etablissement": "nom_etablissement",
+      "patronyme": "patronyme",
+      "uai": "uai"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lyceesecoresponsables.9bdf5993",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Lyc\u00e9es \u00e9co-responsables - 2026",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lycees-eco-responsables",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/lycees-eco-responsables/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

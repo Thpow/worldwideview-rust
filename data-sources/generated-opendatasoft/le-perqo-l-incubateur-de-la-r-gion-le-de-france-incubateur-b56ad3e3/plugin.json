@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/incubateur-region-perqo/exports/json?limit=5000"
+  },
+  "description": " Initi\u00e9 par la R\u00e9gion \u00cele-de-France et install\u00e9 au c\u0153ur de ses locaux \u00e0 Saint-Ouen (93), Le Perqo est un incubateur destin\u00e9 aux porteurs de projet \u00e0 impact social et environnemental visant \u00e0 am\u00e9liorer le quotidien des Franciliens. Le pr\u00e9sent jeu de donn\u00e9es propose la liste des projets de la quatri\u00e8me promotion. \u00ab Le Perqo \u00bb pourquoi ? Ce nom a \u00e9t\u00e9 choisi car l'endroit se veut bouillonnant comme un percolateur : bouillonnant d'id\u00e9es, de partage, d'\u00e9changes... \u00c9galement parce que le caf\u00e9 a toutes les chances d'y \u00eatre roi, pour offrir des moments chaleureux ou redonner de l'\u00e9nergie et de la cr\u00e9ativit\u00e9. Un incubateur \u00e0 impact Le Perqo accompagne les entrepreneurs franciliens autour de 3 th\u00e9matiques \u00e0 impact au c\u0153ur des enjeux de d\u00e9veloppement durable et social de la R\u00e9gion \u00cele-de-France : Hand",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "prenom_nom",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "commune": "commune",
+      "cp": "cp",
+      "description": "description",
+      "formule": "formule",
+      "lieu": "lieu",
+      "prenom_nom": "prenom_nom",
+      "projet": "projet",
+      "thematique": "thematique"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.incubateurregionperqo.b56ad3e3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Le Perqo \u2014 l'incubateur de la R\u00e9gion \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "incubateur-region-perqo",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/incubateur-region-perqo/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/pmi_centres_cd93_l93/exports/json?limit=5000"
+  },
+  "description": " Lieu d'accueil du public o\u00f9 sont organis\u00e9es les consultations m\u00e9dicales de protection infantile et/ou de protection maternelle et/ou de planification familiale, les permanences des pu\u00e9ricultrices etc. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "abrev": "abrev",
+      "code_bat": "code_bat",
+      "gestion": "gestion",
+      "id_unique": "id_unique",
+      "shon": "shon",
+      "sous_type": "sous_type",
+      "statut_occupation": "statut_occupation",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pmicentrescd93l93.b2c7246e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Protection maternelle et infantile (PMI) en Seine-Saint-Denis",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pmi_centres_cd93_l93",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/pmi_centres_cd93_l93/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

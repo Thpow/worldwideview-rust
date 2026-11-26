@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/patrimoine-fluvial-remarquable-des-bords-de-seine-et-de-marne/exports/json?limit=5000"
+  },
+  "description": "Patrimoine fluvial remarquable des bords de seine et de Marne. Qu'ils soient ferroviaires, routiers, pi\u00e9tons ou mixtes, cette base offre un aper\u00e7u de l'histoire des ponts et quais ainsi que des informations techniques et patrimoniales. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "objectid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_carto": "code_carto",
+      "commune": "commune",
+      "elem_patri": "elem_patri",
+      "elem_princ": "elem_princ",
+      "ensem2": "ensem2",
+      "histo1": "histo1",
+      "identifian": "identifian",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.patrimoinefluvialremarquabledesbords.6baaebe9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Patrimoine fluvial remarquable des bords de seine et de Marne",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "patrimoine-fluvial-remarquable-des-bords-de-seine-et-de-marne",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/patrimoine-fluvial-remarquable-des-bords-de-seine-et-de-marne/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

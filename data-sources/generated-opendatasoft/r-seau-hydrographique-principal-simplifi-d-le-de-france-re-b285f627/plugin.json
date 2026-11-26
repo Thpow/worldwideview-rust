@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/reseau-hydrographique-principal-simplifie-dile-de-france1/exports/json?limit=5000"
+  },
+  "description": "[Situation 1999] Ce jeu de donn\u00e9es repr\u00e9sente le r\u00e9seau hydrologique principal de la R\u00e9gion \u00cele-de-France, simplifi\u00e9 par g\u00e9n\u00e9ralisation du trac\u00e9. L'AESN (Agence de l'Eau Seine Normandie), en partenariat avec l'IAU \u00eedF a fait num\u00e9riser l'hydrographie de surface de la R\u00e9gion Ile de France. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "objectid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code": "code",
+      "code_carte": "code_carte",
+      "objectid": "objectid",
+      "st_length_shape": "st_length_shape",
+      "st_lengthshape": "st_lengthshape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.reseauhydrographiqueprincipalsimplif.b285f627",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9seau hydrographique principal simplifi\u00e9 d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "reseau-hydrographique-principal-simplifie-dile-de-france1",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/reseau-hydrographique-principal-simplifie-dile-de-france1/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

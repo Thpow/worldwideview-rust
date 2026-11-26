@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/internats_finances_region_ile_de_france/exports/json?limit=5000"
+  },
+  "description": " Localisation des internats avec financement de la R\u00e9gion \u00cele-de-France. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denominati",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "etat_etabl": "etat_etabl",
+      "internat": "internat",
+      "nature_u_1": "nature_u_1",
+      "nature_uai": "nature_uai",
+      "numero_uai": "numero_uai",
+      "places": "places",
+      "type_uai": "type_uai",
+      "type_uai_l": "type_uai_l"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.internatsfinancesregioniledefrance.fc5bb88c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Internats financ\u00e9s R\u00e9gion \u00cele-de-France 2018",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "internats_finances_region_ile_de_france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/internats_finances_region_ile_de_france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

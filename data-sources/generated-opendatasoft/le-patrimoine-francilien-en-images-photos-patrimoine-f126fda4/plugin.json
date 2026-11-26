@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/photos-patrimoine/exports/json?limit=5000"
+  },
+  "description": " D\u00e9couvrez le fonds photographique de la R\u00e9gion \u00cele-de-France. Cr\u00e9\u00e9 en 1982 par le service de l\u2019Inventaire qui a pour vocation de recenser, d\u2019\u00e9tudier et de promouvoir le patrimoine, ce fonds est accessible sur un site d\u00e9di\u00e9 \u00e0 la phototh\u00e8que . Il peut \u00eatre explor\u00e9 \u00e0 travers des galeries th\u00e9matiques et divers modes de recherche, qu\u2019ils soient simples, avanc\u00e9s ou cartographiques. Les photographies sont disponibles en t\u00e9l\u00e9chargement en d\u00e9finition standard pour une utilisation non-commerciale, \u00e0 condition de cr\u00e9diter l\u2019auteur (cf. champ \"Copyright\"). Pour obtenir les versions haute d\u00e9finition ou pour tout usage commercial, il est n\u00e9cessaire de formuler une demande aupr\u00e8s de la R\u00e9gion \u00cele-de-France via le formulaire disponible dans la section \u00ab Mon panier \u00bb du site de la phototh\u00e8que . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_fichier",
+    "latitude": "gps_flds_gps_fr.lat",
+    "longitude": "gps_flds_gps_fr.lon",
+    "properties": {
+      "denomination": "denomination",
+      "illustration_significative": "illustration_significative",
+      "immatriculation": "immatriculation",
+      "nom_du_fichier": "nom_du_fichier",
+      "reference_dossier": "reference_dossier",
+      "sujet": "sujet",
+      "titre_courant_de_l_oeuvre": "titre_courant_de_l_oeuvre",
+      "type_support": "type_support"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.photospatrimoine.f126fda4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Le patrimoine francilien en images",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "photos-patrimoine",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "gps_flds_gps_fr",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/photos-patrimoine/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

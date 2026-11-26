@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/plan_piscines_regional/exports/json?limit=5000"
+  },
+  "description": " Toutes les subventions d\u2019investissement attribu\u00e9es dans le cadre du dispositif-cadre de soutien au d\u00e9veloppement des piscines en Ile-de-France adopt\u00e9 par la d\u00e9lib\u00e9ration CR 69-07 du 28 septembre 2007. Les projets subventionn\u00e9s concernent les \u00e9tudes pr\u00e9alables, la cr\u00e9ation, la r\u00e9habilitation ou la r\u00e9habilitation avec extension d\u2019au moins 125 m\u00b2 de plan d\u2019eau d\u2019\u00e9quipements aquatiques. Des bonifications sont accord\u00e9es au titre de la carence territoriale en \u00e9quipements aquatiques et au titre du potentiel financier des collectivit\u00e9s et des projets port\u00e9s par une intercommunalit\u00e9. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "exercice",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "beneficiaire": "beneficiaire",
+      "beneficiaire_code": "beneficiaire_code",
+      "dept": "dept",
+      "dossier": "dossier",
+      "dossier_code": "dossier_code",
+      "exercice": "exercice",
+      "objet_du_dossier": "objet_du_dossier",
+      "procedure_du_dossier": "procedure_du_dossier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.planpiscinesregional.92c53f26",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Plan piscines r\u00e9gional",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plan_piscines_regional",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/plan_piscines_regional/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

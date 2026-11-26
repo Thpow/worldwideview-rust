@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/signalisation-tricolore/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9es du patrimoine de la Signalisation Lumineuse Tricolore de la Ville de Paris - Signalisation Lumineuse Tricolore - Signalisation Compl\u00e9mentaire Donn\u00e9es extraites de la base de l'outil de GMAO Syst\u00e8me de coordonn\u00e9es de ce jeu de donn\u00e9es : RGF93 Lambert 93, WKID 2154 Syst\u00e8me de coordonn\u00e9es d'origine: NTF Lambert Nord France, WKID 27561 Ce jeu de donn\u00e9es peut \u00eatre li\u00e9 au jeu de donn\u00e9es Modules sonores passages pi\u00e9tons . La cl\u00e9 commune entre les deux jeux de donn\u00e9es est le CODE_OUVRAGE ou COD_OUVRAG Nom du champ Type de donn\u00e9es Alias COD_OUVRAG VARCHAR(254) Identifiant de l'ouvrage FOYER VARCHAR(254) Identifiant unique de la lampe LIB_DOMAIN VARCHAR(254) Libell\u00e9 du domaine d'ouvrage LIB_OUVRAG VARCHAR(254) Cat\u00e9gorie de l'ouvrage OBSERVATIO VARCHAR(254) Observation POSX_OUVRA DOUBLE Coor",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "cod_ouvrag",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cod_ouvrag": "cod_ouvrag",
+      "foyer": "foyer",
+      "lib_domain": "lib_domain",
+      "lib_ouvrag": "lib_ouvrag",
+      "lib_regime": "lib_regime",
+      "observatio": "observatio",
+      "posx_ouvra": "posx_ouvra",
+      "posy_ouvra": "posy_ouvra"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.signalisationtricolore.9b062638",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Signalisation lumineuse tricolore",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "signalisation-tricolore",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/signalisation-tricolore/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/repertoire-du-choeur-vittoria-2004-2015/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es pr\u00e9sente l'ensemble du r\u00e9pertoire du Ch\u0153ur r\u00e9gional Vittoria d'\u00cele-de-France de 2004 \u00e0 2015. Ce r\u00e9pertoire comprend le nom des compositeurs, des \u0153uvres, les dates et lieux de concerts, les solistes et chefs, la fr\u00e9quentation, les orchestres et ch\u0153urs partenaires. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "compositeur_prenom",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "annee_1": "annee_1",
+      "compositeur_nom": "compositeur_nom",
+      "compositeur_prenom": "compositeur_prenom",
+      "date_format_jour_mois_annee": "date_format_jour_mois_annee",
+      "direction": "direction",
+      "heure": "heure",
+      "oeuvre": "oeuvre",
+      "saison": "saison"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.repertoireduchoeurvittoria20042015.1307350b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9pertoire du choeur Vittoria 2004-2015",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "repertoire-du-choeur-vittoria-2004-2015",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/repertoire-du-choeur-vittoria-2004-2015/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

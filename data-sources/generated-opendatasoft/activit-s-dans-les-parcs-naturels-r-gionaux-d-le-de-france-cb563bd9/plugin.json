@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/parcs-naturels-regionaux/exports/json?limit=5000"
+  },
+  "description": " Informations sur les activit\u00e9s disponibles dans les 4 Parcs Naturels R\u00e9gionaux (PNR) d'\u00cele-de-France : G\u00e2tinais fran\u00e7ais, Haute Vall\u00e9e de Chevreuse, Oise - Pays de France, et Vexin fran\u00e7ais. Les activit\u00e9s sont class\u00e9es en 6 cat\u00e9gories : artisanat, balades, h\u00e9bergement et restauration, loisirs, patrimoine, et produits. Ces donn\u00e9es sont issues du travail r\u00e9alis\u00e9 pour la production de l'application \"Parcs Naturels \u00cele-de-France\" (disponible gratuitement sur Google Play et Apple Store), impliquant les services de la R\u00e9gion ainsi que les \u00e9quipes des 4 PNR. N.B. : certains \u00e9l\u00e9ments ont \u00e9t\u00e9 g\u00e9ocod\u00e9s \u00e0 la mairie de leur commune de rattachement, en attendant des informations plus pr\u00e9cises. Pour d\u00e9couvrir les Parcs Naturels d'\u00cele-de-France, n'h\u00e9sitez pas \u00e0 vous rendre sur les sites suivants : Porta",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "categorie": "categorie",
+      "code_postal": "code_postal",
+      "departement": "departement",
+      "parc": "parc",
+      "theme": "theme",
+      "titre": "titre",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parcsnaturelsregionaux.cb563bd9",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Activit\u00e9s dans les parcs naturels r\u00e9gionaux d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "parcs-naturels-regionaux",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/parcs-naturels-regionaux/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

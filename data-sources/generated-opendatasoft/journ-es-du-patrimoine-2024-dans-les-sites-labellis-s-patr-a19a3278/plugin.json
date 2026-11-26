@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/jep-2024-patrimoine-interet-regional/exports/json?limit=5000"
+  },
+  "description": " \u00c0 l\u2019occasion des Journ\u00e9es europ\u00e9ennes du patrimoine, de nombreuses animations sont propos\u00e9es dans les sites labellis\u00e9s Patrimoine d\u2019int\u00e9r\u00eat r\u00e9gional . Le jeu de donn\u00e9es en fournit les principales informations parmi lesquelles : Nom de l'\u00e9v\u00e9nement Description Type Horaires Conditions Moyen d'inscription si n\u00e9cessaire Lieu Adresse Lien vers plus d'information Cr\u00e9\u00e9 en 2017 par la R\u00e9gion \u00cele-de-France, le label Patrimoine d\u2019int\u00e9r\u00eat r\u00e9gional est d\u00e9cern\u00e9 aux b\u00e2timents ou ensembles non prot\u00e9g\u00e9s au titre des Monuments Historiques pr\u00e9sentant un int\u00e9r\u00eat patrimonial av\u00e9r\u00e9 et repr\u00e9sentatif pour la r\u00e9gion. Patrimoine rural, industriel, architecture du XXe si\u00e8cle, cit\u00e9-jardin, maison d\u2019artiste, vill\u00e9giature \u2026 Le label compte aujourd\u2019hui plus de 216 sites labellis\u00e9s sur l\u2019ensemble du territoire francili",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "location_name",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "conditions_fr": "conditions_fr",
+      "horaires_detailles": "horaires_detailles",
+      "lieu_protections_appellation_et_labels": "lieu_protections_appellation_et_labels",
+      "longdescription_fr": "longdescription_fr",
+      "outils_d_inscription": "outils_d_inscription",
+      "title_fr": "title_fr",
+      "types_d_evenement": "types_d_evenement",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.jep2024patrimoineinteretregional.a19a3278",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Journ\u00e9es du patrimoine 2024 dans les sites labellis\u00e9s Patrimoine d'int\u00e9r\u00eat r\u00e9gional",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "jep-2024-patrimoine-interet-regional",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/jep-2024-patrimoine-interet-regional/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

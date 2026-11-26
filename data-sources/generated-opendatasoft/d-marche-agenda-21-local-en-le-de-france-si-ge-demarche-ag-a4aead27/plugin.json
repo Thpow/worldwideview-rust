@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/demarche-agenda-21-local-en-ile-de-france-siege0/exports/json?limit=5000"
+  },
+  "description": "[Situation 2014] Un Agenda 21 local est une d\u00e9marche participative \u00e0 l'\u00e9chelle d'un territoire qui vise \u00e0 \u00e9laborer et faire vivre un programme d'actions en faveur du d\u00e9veloppement durable, et c'est le programme d'actions, lui-m\u00eame p\u00e9riodiquement mis \u00e0 jour. La couche de point repr\u00e9sente le si\u00e8ge d'un organisme ou d'une collectivit\u00e9 qui conduit une d\u00e9marche d'Agenda 21 (R\u00e9gion, CG, bailleur social, etc.) Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee": "annee",
+      "demarche": "demarche",
+      "dep": "dep",
+      "etape": "etape",
+      "geo": "geo",
+      "id_geo": "id_geo",
+      "nom": "nom",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.demarcheagenda21localeniledefrancesi.a4aead27",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9marche Agenda 21 local en \u00cele-de-France (si\u00e8ge)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "demarche-agenda-21-local-en-ile-de-france-siege0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/demarche-agenda-21-local-en-ile-de-france-siege0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

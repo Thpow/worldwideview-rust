@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/emploi-au-quart-de-1968-a-2016-dile-de-france/exports/json?limit=5000"
+  },
+  "description": "[Situation 2020] Emploi communal au quart depuis 1962. Au recensement, les personnes actives ayant un emploi peuvent \u00eatre compt\u00e9es \u00e0 leur lieu de r\u00e9sidence ou \u00e0 leur lieu de travail. Au lieu de travail, on parle d'emploi au lieu de travail ou plus bri\u00e8vement d'emploi. Par opposition a lieu de r\u00e9sidence, on parle de population active ayant un emploi. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "insee",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "emp2006": "emp2006",
+      "emp_f2006": "emp_f2006",
+      "emp_h2006": "emp_h2006",
+      "insee": "insee",
+      "objectid": "objectid",
+      "tcam9099": "tcam9099",
+      "tx_emp1990": "tx_emp1990",
+      "tx_emp1999": "tx_emp1999"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.emploiauquartde1968a2016diledefrance.f50b6ccf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Emploi au quart des communes d'\u00cele-de-France (donn\u00e9es Insee)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "emploi-au-quart-de-1968-a-2016-dile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/emploi-au-quart-de-1968-a-2016-dile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/constructions-et-rehabilitations-des-residences-pour-etudiants-depuis-2004/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es reprend toutes les cr\u00e9ations et op\u00e9rations de r\u00e9habilitation des r\u00e9sidences \u00e9tudiantes depuis 2004, soit environ 16.000 logements. Ann\u00e9e CP : date du vote PLUS : pr\u00eat locatif \u00e0 usage social PLAI : pr\u00eat locatif aid\u00e9 d'int\u00e9gration PLS : pr\u00eat locatif social ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "beneficiaire": "beneficiaire",
+      "convention": "convention",
+      "departement": "departement",
+      "gestionnaire": "gestionnaire",
+      "logements": "logements",
+      "operation": "operation",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.constructionsetrehabilitationsdesres.5106cd43",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Constructions et r\u00e9habilitations des r\u00e9sidences pour \u00e9tudiants depuis 2004",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "constructions-et-rehabilitations-des-residences-pour-etudiants-depuis-2004",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/constructions-et-rehabilitations-des-residences-pour-etudiants-depuis-2004/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

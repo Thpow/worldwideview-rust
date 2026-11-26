@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/archives-de-la-planete/exports/json?limit=5000"
+  },
+  "description": " Le mus\u00e9e d\u00e9partemental Albert-Kahn conserve les Archives de la Plan\u00e8te, un ensemble d'images fixes et anim\u00e9es, r\u00e9alis\u00e9 au d\u00e9but du XXe si\u00e8cle, consacr\u00e9 \u00e0 la diversit\u00e9 des peuples et des cultures. Des images au service de la recherche de la paix et du dialogue entre les cultures. \u00ab La photographie st\u00e9r\u00e9oscopique, les projections, le cin\u00e9matographe surtout, voil\u00e0 ce que je voudrais faire fonctionner en grand afin de fixer une fois pour toutes des aspects, des pratiques et des modes de l\u2019activit\u00e9 humaine dont la disparition fatale n\u2019est plus qu\u2019une question de temps \u00bb . Albert Kahn, janvier 1912 Albert Kahn est anim\u00e9 par un id\u00e9al de paix universelle. Sa conviction : La connaissance des cultures \u00e9trang\u00e8res encourage le respect et les relations pacifiques entre les peuples. Il per\u00e7oit \u00e9galemen",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "identifiant_fakir",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "date_de_prise_de_vue": "date_de_prise_de_vue",
+      "identifiant_fakir": "identifiant_fakir",
+      "legende_originale_titre": "legende_originale_titre",
+      "legende_revisee": "legende_revisee",
+      "lieu": "lieu",
+      "mission_serie": "mission_serie",
+      "numero_d_inventaire": "numero_d_inventaire",
+      "operateur": "operateur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.archivesdelaplanete.3dc34d0d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Archives de la Plan\u00e8te",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "archives-de-la-planete",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/archives-de-la-planete/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

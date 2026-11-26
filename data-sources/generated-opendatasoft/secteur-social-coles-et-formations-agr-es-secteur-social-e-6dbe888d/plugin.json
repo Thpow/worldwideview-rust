@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/secteur_social_-_ecoles_et_formations_agreees/exports/json?limit=5000"
+  },
+  "description": "La liste des \u00e9coles et des formations agr\u00e9\u00e9es pour le secteur social. Des conventions ont \u00e9t\u00e9 sign\u00e9es avec la R\u00e9gion pour le financement des formations concern\u00e9es. Les formations financ\u00e9es par la R\u00e9gion sont \u00e9ligibles aux bourses et au FRAS (fond r\u00e9gional d\u2019aide sociale).",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_etablissement",
+    "latitude": "geometry_x_y.lat",
+    "longitude": "geometry_x_y.lon",
+    "properties": {
+      "adresse1": "adresse1",
+      "code_postal": "code_postal",
+      "departement": "departement",
+      "formation_1": "formation_1",
+      "nom_etablissement": "nom_etablissement",
+      "secteur": "secteur",
+      "ville": "ville",
+      "ville_etablissement": "ville_etablissement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.secteursocialecolesetformationsagree.6dbe888d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Secteur social \u2013 \u00e9coles et formations agr\u00e9\u00e9es",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "secteur_social_-_ecoles_et_formations_agreees",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geometry_x_y",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/secteur_social_-_ecoles_et_formations_agreees/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

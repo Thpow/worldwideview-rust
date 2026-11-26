@@ -1,4 +1,4 @@
-# CSJ Web Map Base — Council Districts Outline
+# CSJ Base — Council Districts Outline
 
 WorldWideView Rust data-source package for `arcgis.f10305c1dd82.l0`.
 

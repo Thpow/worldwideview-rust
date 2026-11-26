@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/bornes-dappel-taxi/exports/json?limit=5000"
+  },
+  "description": " Stations de taxi La donn\u00e9e contient la liste des stations de taxis parisiennes : stations principales (dont une soixantaine avec bornes d\u2019appel) environ 300 stations de taxi secondaires une dizaine de stations situ\u00e9es dans les gares TGV. Il s\u2019agit d\u2019une donn\u00e9e ponctuelle, les points correspondant \u00e0 la t\u00eate des stations. Elle est compatible avec le sch\u00e9ma national des stations de taxi , mis en place par l\u2019\u00e9quipe Le.Taxi pour am\u00e9liorer l\u2019information dont disposent les voyageurs. Les stations temporairement neutralis\u00e9es ne sont pas affich\u00e9es. Plus d\u2019informations sur les taxis \u00e0 Paris Cartographie des stations de taxi avec borne d\u2019appel ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "emplacements": "emplacements",
+      "id": "id",
+      "info": "info",
+      "insee": "insee",
+      "no_appel": "no_appel",
+      "nom": "nom",
+      "statut": "statut"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bornesdappeltaxi.57e3ede2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stations de taxi",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bornes-dappel-taxi",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/bornes-dappel-taxi/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

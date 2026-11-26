@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/formations-sanitaires-sociales/exports/json?limit=5000"
+  },
+  "description": " Infirmier, masseur-kin\u00e9sith\u00e9rapeute, auxiliaire de pu\u00e9riculture, aide-soignant, \u00e9ducateur sp\u00e9cialis\u00e9, assistant de service social, \u00e9ducateur de jeunes enfants... Le secteur sanitaire et social repr\u00e9sente 11% de l'emploi r\u00e9gional et ses formations m\u00e8nent \u00e0 29 dipl\u00f4mes d'\u00c9tat. Mais o\u00f9 se former dans la r\u00e9gion ? Le jeu de donn\u00e9es liste les formations et les organismes qui les dispensent : Domaine (sanitaire ou social) Acad\u00e9mie (Paris, Cr\u00e9teil, Versailles) Nom de l\u2019organisme gestionnaire et/ou organisme de formation Num\u00e9ro Finess (Fichier national des \u00e9tablissements sanitaires et sociaux) Adresse Formation (intitul\u00e9 + sigle dipl\u00f4me) Niveau de formation Dur\u00e9e de la formation Nombre de places disponibles ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_l_organisme_gestionnaire",
+    "latitude": "geolocalisation.lat",
+    "longitude": "geolocalisation.lon",
+    "properties": {
+      "academie": "academie",
+      "adresse_site_de_formation": "adresse_site_de_formation",
+      "code_uai_de_l_etablissement": "code_uai_de_l_etablissement",
+      "domaine": "domaine",
+      "ndeg_finess_de_l_etablissement_de_formation": "ndeg_finess_de_l_etablissement_de_formation",
+      "nom_de_l_etablissement_de_formation": "nom_de_l_etablissement_de_formation",
+      "nom_de_l_organisme_gestionnaire": "nom_de_l_organisme_gestionnaire",
+      "nom_du_site_de_formation": "nom_du_site_de_formation"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.formationssanitairessociales.48e2eefe",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Formations sanitaires et sociales",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "formations-sanitaires-sociales",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/formations-sanitaires-sociales/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/laureats-de-lappel-a-projets-nouveaux-quartiers-urbains/exports/json?limit=5000"
+  },
+  "description": " Liste des 24 laur\u00e9ats de l\u2019appel \u00e0 projets \u00ab Nouveaux quartiers urbains \u00bb depuis 2009. N.B. : de par leur implantation territoriale, ces projets peuvent concerner plusieurs villes \u00e0 la fois. N\u00e9anmoins, nous n\u2019en avons retenu qu\u2019une seule \u00e0 chaque fois pour les g\u00e9olocaliser. Lorsqu'il existe, un lien internet est disponible pour consulter des informations compl\u00e9mentaires pour chacun des projets. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_quartier",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "annee_de_l_appel_a_projets": "annee_de_l_appel_a_projets",
+      "laureat_de_l_appel_a_projets_nouveaux_quartiers_urbains": "laureat_de_l_appel_a_projets_nouveaux_quartiers_urbains",
+      "localisation": "localisation",
+      "nom_du_quartier": "nom_du_quartier",
+      "pour_en_savoir_plus_site_internet": "pour_en_savoir_plus_site_internet"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.laureatsdelappelaprojetsnouveauxquar.9197c7d1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Laur\u00e9ats de l'appel \u00e0 projets \"Nouveaux quartiers urbains\"",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "laureats-de-lappel-a-projets-nouveaux-quartiers-urbains",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/laureats-de-lappel-a-projets-nouveaux-quartiers-urbains/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

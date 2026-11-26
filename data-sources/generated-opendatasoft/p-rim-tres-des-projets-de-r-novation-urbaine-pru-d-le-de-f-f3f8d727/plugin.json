@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/perimetres-des-projets-de-renovation-urbaine-pru-dile-de-france1/exports/json?limit=5000"
+  },
+  "description": "Situation2013 Projets de renouvellement urbain de l\u2019Agence Nationale pour le Renouvellement Urbain. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_pru",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune1": "commune1",
+      "commune2": "commune2",
+      "dep": "dep",
+      "insee1": "insee1",
+      "insee2": "insee2",
+      "nom_pru": "nom_pru",
+      "pru": "pru",
+      "q_prio": "q_prio"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.perimetresdesprojetsderenovationurba.f3f8d727",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tres des projets de r\u00e9novation urbaine (PRU) d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "perimetres-des-projets-de-renovation-urbaine-pru-dile-de-france1",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/perimetres-des-projets-de-renovation-urbaine-pru-dile-de-france1/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

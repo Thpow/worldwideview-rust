@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/fontaines-a-eau-dans-le-reseau-ratp/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es contient la liste des fontaines \u00e0 eau potable mises \u00e0 disposition au public depuis le r\u00e9seau RATP, l'adresse, la localisation en zone de contr\u00f4l\u00e9e ou pas. La localisation des fontaines \u00e0 eau est approximative. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_l_acces_a_la_station_le_plus_proche",
+    "latitude": "point_geographique.lat",
+    "longitude": "point_geographique.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "latitude": "latitude",
+      "ligne": "ligne",
+      "longitude": "longitude",
+      "numero_de_l_acces_a_la_station_le_plus_proche": "numero_de_l_acces_a_la_station_le_plus_proche",
+      "station_ou_gare": "station_ou_gare"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fontainesaeaudanslereseauratp.ef12eec9",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Fontaines \u00e0 eau dans le r\u00e9seau RATP",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fontaines-a-eau-dans-le-reseau-ratp",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geographique",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/fontaines-a-eau-dans-le-reseau-ratp/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

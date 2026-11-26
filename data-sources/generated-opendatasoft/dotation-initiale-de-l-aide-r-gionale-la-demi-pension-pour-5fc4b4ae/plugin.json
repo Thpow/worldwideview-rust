@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/dotation-initiale-de-laide-regionale-a-la-demi-pension-pour-les-formations-pre-b/exports/json?limit=5000"
+  },
+  "description": " L\u2019objectif de l\u2019aide est de pallier les difficult\u00e9s financi\u00e8res que rencontrent les familles de lyc\u00e9ens pour le paiement de la restauration scolaire. Les b\u00e9n\u00e9ficiaires sont les lyc\u00e9ens des \u00e9tablissements publics. Les modalit\u00e9s d\u2019attribution individuelle de l\u2019aide sont d\u00e9finies par le conseil d\u2019administration du lyc\u00e9e mais d\u00e9termin\u00e9 en fonction d\u2019un bar\u00e8me r\u00e9gional de quotient familial. La R\u00e9gion verse une/des dotations annuelles aux \u00e9tablissements qui en assurent la gestion en faveur des \u00e9l\u00e8ves : une dotation initiale calcul\u00e9e \u00e0 partir du nombre de boursiers et des parts de bourses qui leur ont \u00e9t\u00e9 attribu\u00e9es par l\u2019\u00e9tat et vot\u00e9e avant le d\u00e9but de l\u2019ann\u00e9e scolaire. Les ajustements sont effectu\u00e9s en cours d\u2019ann\u00e9e pour tenir compte des variations d\u2019effectifs. Description des champs : Dotatio",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_departement": "code_departement",
+      "commune": "commune",
+      "cp": "cp",
+      "dotation_brute": "dotation_brute",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dotationinitialedelaideregionalealad.5fc4b4ae",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Dotation initiale de l\u2019aide r\u00e9gionale \u00e0 la demi-pension pour les formations pr\u00e9-bac en 2013-2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dotation-initiale-de-laide-regionale-a-la-demi-pension-pour-les-formations-pre-b",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/dotation-initiale-de-laide-regionale-a-la-demi-pension-pour-les-formations-pre-b/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

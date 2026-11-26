@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/cartolycees-la-carte-des-filieres-scolaires-et-dapprentissage/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es reprend toutes les informations pr\u00e9sentes sur l'application cartolycees.iledefrance.fr : Statut Apprentissage / Scolaire Nom de l'\u00e9tablissement G\u00e9olocalisation Adresse Internat oui / non Acad\u00e9mie Niveau Pr\u00e9-Bac / Post-Bac Fili\u00e8re BTP, chimie... Sous-fili\u00e8re Gros-\u0153uvre, second \u0153uvre... Effectifs Gare En pi\u00e8ce jointe, le CSV compl\u00e8te les informations par \u00e9tablissement ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_nature_uai": "code_nature_uai",
+      "latitude": "latitude",
+      "libelle_code_nature_uai": "libelle_code_nature_uai",
+      "longitude": "longitude",
+      "nom": "nom",
+      "statut": "statut",
+      "uai": "uai"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cartolyceeslacartedesfilieresscolair.d531ccfd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cartolyc\u00e9es - la carte des fili\u00e8res scolaires et d'apprentissage",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cartolycees-la-carte-des-filieres-scolaires-et-dapprentissage",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/cartolycees-la-carte-des-filieres-scolaires-et-dapprentissage/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

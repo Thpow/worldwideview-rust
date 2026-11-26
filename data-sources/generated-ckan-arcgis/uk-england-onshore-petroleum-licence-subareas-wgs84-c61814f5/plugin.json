@@ -1,0 +1,50 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UK_England_onshore_petroleum_licence_subareas_(WGS84)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "{{description}}",
+  "format": "declarative",
+  "id": "ckan-arcgis.ukgov.c61814f5ae",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "UK England onshore petroleum licence subareas (WGS84) \u2014 Petroleum Licence Subareas WGS84 PROD B",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "uk-england-onshore-petroleum-licence-subareas-wgs84",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://open-data-ukcs-transition.hub.arcgis.com/datasets/37f9460e590c4aa6bf8c357bdbfd29a2_0",
+    "layerName": "PETROLEUM_LICENCE_SUBAREAS_WGS84_PROD_B",
+    "license": "see upstream terms",
+    "packageVersion": 1,
+    "portal": "uk-gov",
+    "serviceUrl": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UK_England_onshore_petroleum_licence_subareas_(WGS84)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

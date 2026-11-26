@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/lycees-donnees-generales/exports/json?limit=5000"
+  },
+  "description": " Liste des lyc\u00e9es publics et priv\u00e9s en \u00cele-de-France : identifiants (code UAI - Unit\u00e9 administrative immatricul\u00e9e, code SIRET) acad\u00e9mie nature de l'\u00e9tablissement (lyc\u00e9e d'enseignement g\u00e9n\u00e9ral, lyc\u00e9e polyvalent, lyc\u00e9e professionnel, ...) statut public ou priv\u00e9 minist\u00e8re de tutelle (\u00e9ducation nationale, agriculture) adresse postale t\u00e9l\u00e9phone et fax site internet pr\u00e9sence d'un internat ann\u00e9e de construction g\u00e9olocalisation Ces donn\u00e9es sont mises \u00e0 jour mensuellement. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_etablissement",
+    "latitude": "position.lat",
+    "longitude": "position.lon",
+    "properties": {
+      "academie": "academie",
+      "code_academie": "code_academie",
+      "code_uai": "code_uai",
+      "dep": "dep",
+      "nature_uai": "nature_uai",
+      "num_siret": "num_siret",
+      "patronyme": "patronyme",
+      "sigle_uai": "sigle_uai"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lyceesdonneesgenerales.1afc394f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Lyc\u00e9es \u2013 donn\u00e9es g\u00e9n\u00e9rales",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lycees-donnees-generales",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/lycees-donnees-generales/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

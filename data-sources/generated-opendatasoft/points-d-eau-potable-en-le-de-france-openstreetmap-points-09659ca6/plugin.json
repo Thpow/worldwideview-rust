@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/points-d-eau-potable-en-ile-de-france-openstreetmap/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense les points d'eau potable accessibles en \u00cele-de-France : fontaines \u00e0 boire, fontaines Wallace, bornes de remplissage de gourdes, robinets d'eau potable, puits \u00e9quip\u00e9s de pompes, sources potables, bornes de distribution gros volume (camping-cars, navigation fluviale) et \u00e9quipements publics d\u00e9livrant de l'eau potable, notamment les fontaines adoss\u00e9es aux sanisettes publiques. Les donn\u00e9es sont issues de la base collaborative OpenStreetMap (OSM) et extraites automatiquement chaque semaine via l'API Overpass. Sont retenus : les objets cartographi\u00e9s comme point d'eau potable ou point de remplissage ( amenity=drinking_water ou water_point ) ; tout \u00e9quipement explicitement marqu\u00e9 comme d\u00e9livrant une eau potable ( drinking_water=yes ou treated ) ; les points d'eau destin\u00e9s",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "amenity": "amenity",
+      "fountain": "fountain",
+      "man_made": "man_made",
+      "name": "name",
+      "natural": "natural",
+      "osm_id": "osm_id",
+      "type_point": "type_point",
+      "waterway": "waterway"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointsdeaupotableeniledefranceopenst.09659ca6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Points d'eau potable en \u00cele-de-France (Open Street Map)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "points-d-eau-potable-en-ile-de-france-openstreetmap",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/points-d-eau-potable-en-ile-de-france-openstreetmap/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

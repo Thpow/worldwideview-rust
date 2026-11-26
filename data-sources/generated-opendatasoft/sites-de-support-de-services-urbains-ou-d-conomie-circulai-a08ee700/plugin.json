@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/sites-support-services-urbains-ou-economie-circulaire-sdrif-e/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9e ponctuelle du poste de l\u00e9gende \"Maintenir le site de support de services urbains ou d'\u00e9conomie circulaire\" . Voir la carte D\u00e9velopper l'ind\u00e9pendance productive r\u00e9gionale Processus de cr\u00e9ation de la donn\u00e9e Donn\u00e9e r\u00e9alis\u00e9e \u00e0 partir d'une m\u00e9thodologie de l'Institut Paris Region consistant \u00e0 s\u00e9lectionner des \"cluster\" de sites de support de services urbains et d'\u00e9conomie circulaire. Limite(s) d'utilisation Les donn\u00e9es des cartes r\u00e9glementaires du SDRIF-E sont pr\u00e9vues pour \u00eatre exploit\u00e9es au 1:150000 Le SDRIF-E : \u00cele-de-France objectif 2040 Le Sch\u00e9ma directeur de la R\u00e9gion \u00cele-de-France d\u00e9termine l\u2019am\u00e9nagement du territoire d\u2019ici \u00e0 2040 pour les 12 millions de Franciliens. Apr\u00e8s une concertation sans pr\u00e9c\u00e9dent avec l\u2019ensemble des acteurs du territoire, il a \u00e9t\u00e9 adopt\u00e9 par la R\u00e9gion le 1",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "objectid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sitessupportservicesurbainsoueconomi.a08ee700",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Sites de support de services urbains ou d'\u00e9conomie circulaire - SDRIF-E",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sites-support-services-urbains-ou-economie-circulaire-sdrif-e",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/sites-support-services-urbains-ou-economie-circulaire-sdrif-e/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/schemas-de-coherence-territoriale-en-ile-de-france1/exports/json?limit=5000"
+  },
+  "description": "[Situation2015] Sch\u00e9mas de coh\u00e9rence territoriale. Depuis 2002, le Sch\u00e9ma de Coh\u00e9rence Territorial (SCOT) remplace le sch\u00e9ma directeur comme document de planification strat\u00e9gique. Il doit contribuer \u00e0 assurer les \u00e9quilibres entre le d\u00e9veloppement urbain, la pr\u00e9servation des espaces agricoles et forestiers, la protection des espaces naturels et des paysages la mixit\u00e9 urbaine et la mixit\u00e9 sociale dans l\u2019habitat une utilisation \u00e9conome de l\u2019espace, la ma\u00eetrise de la demande de d\u00e9placement, la limitation de la circulation automobile, la pr\u00e9servation de la qualit\u00e9 de l\u2019air, de l\u2019eau, des milieux et des sites. Le sch\u00e9ma de coh\u00e9rence territorial a un objet plus large que le sch\u00e9ma directeur. Il prend en compte notamment les politiques du logement, de transport et d\u2019\u00e9quipement commercial. Il fixe ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_scot": "code_scot",
+      "date_app": "date_app",
+      "date_encou": "date_encou",
+      "nom": "nom",
+      "numdep": "numdep",
+      "objectid": "objectid",
+      "objectid_1": "objectid_1",
+      "procedures": "procedures"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.schemasdecoherenceterritorialeeniled.653b0907",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Sch\u00e9mas de coh\u00e9rence territoriale en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "schemas-de-coherence-territoriale-en-ile-de-france1",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/schemas-de-coherence-territoriale-en-ile-de-france1/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

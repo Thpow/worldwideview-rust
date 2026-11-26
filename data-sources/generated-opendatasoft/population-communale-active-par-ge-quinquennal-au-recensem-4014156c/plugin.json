@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/population-communale-active-par-age-quinquennal-au-recensement-exhaustif-dile-d0/exports/json?limit=5000"
+  },
+  "description": "[Situation 2017] Population communale active par tranche d'\u00e2ge (5 ans - 10 ans) au recensement de 2016 (exhaustif). Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "insee",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "act15_19": "act15_19",
+      "act20_24": "act20_24",
+      "act25_29": "act25_29",
+      "act30_34": "act30_34",
+      "act35_39": "act35_39",
+      "act40_44": "act40_44",
+      "act45_49": "act45_49",
+      "insee": "insee"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.populationcommunaleactiveparagequinq.4014156c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Population communale active par \u00e2ge quinquennal au recensement (exhaustif) d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "population-communale-active-par-age-quinquennal-au-recensement-exhaustif-dile-d0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/population-communale-active-par-age-quinquennal-au-recensement-exhaustif-dile-d0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

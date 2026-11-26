@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/gares-du-reseau-ferre-dile-de-france0/exports/json?limit=5000"
+  },
+  "description": "[Situation 2016] Ce jeu de donn\u00e9es repr\u00e9sente l\u2019ensemble des gares voyageurs et/ou frets (SNCF et RATP) d'\u00cele-de-France. Les gares ferm\u00e9es au service mais dont le b\u00e2timent est toujours pr\u00e9sent sont \u00e9galement dans la couche. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomgar",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "autre": "autre",
+      "ident_gare": "ident_gare",
+      "nomgar": "nomgar",
+      "objectid": "objectid",
+      "rer": "rer",
+      "ter_gl": "ter_gl",
+      "tgv": "tgv",
+      "trans": "trans"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.garesdureseauferrediledefrance0.2e480ff9",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Gares du r\u00e9seau ferr\u00e9 d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "gares-du-reseau-ferre-dile-de-france0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/gares-du-reseau-ferre-dile-de-france0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/sectorisation-embellir-votre-quartier/exports/json?limit=5000"
+  },
+  "description": " Secteurs des quartiers de la d\u00e9marche \"Embellir votre quartier\" \u00ab Embellir votre quartier \u00bb est une d\u00e9marche initi\u00e9e par la Ville de Paris en 2021, permettant de regrouper l\u2019ensemble des interventions chantiers d\u2019un m\u00eame quartier sur une p\u00e9riode resserr\u00e9e, pour en limiter la g\u00eane occasionn\u00e9e. Pour y arriver, Paris a \u00e9t\u00e9 initialement divis\u00e9 en 84 \u00ab quartiers \u00bb. Des modifications de cette g\u00e9ographie ont depuis \u00e9t\u00e9 r\u00e9alis\u00e9es \u00e0 l'issue de d\u00e9cisions des mairies d'arrondissement. Pour en savoir plus sur cette d\u00e9marche sur Paris.fr ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_evq",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "d_debut_cons": "d_debut_cons",
+      "d_fin_cons": "d_fin_cons",
+      "id_evq": "id_evq",
+      "nom_evq": "nom_evq",
+      "phase_evq": "phase_evq",
+      "secteur_adm": "secteur_adm",
+      "t_debut_cons": "t_debut_cons",
+      "t_restitution": "t_restitution"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sectorisationembellirvotrequartier.c6ecaba8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Sectorisation - Embellir votre quartier",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sectorisation-embellir-votre-quartier",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/sectorisation-embellir-votre-quartier/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

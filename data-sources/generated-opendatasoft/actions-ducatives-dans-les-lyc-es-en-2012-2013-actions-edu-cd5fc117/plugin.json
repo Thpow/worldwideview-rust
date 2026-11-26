@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/actions-educatives-lycees-2012-2013/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es pr\u00e9sente la liste des lyc\u00e9es participant aux actions \u00e9ducatives durant l'ann\u00e9e scolaire 2012-2013. Dans le cadre de sa politique en faveur de la r\u00e9ussite de tous les \u00e9l\u00e8ves et dans une vis\u00e9e d\u2019acc\u00e8s \u00e0 la citoyennet\u00e9 pour tous, la R\u00e9gion a la responsabilit\u00e9, aux c\u00f4t\u00e9s de l\u2019Etat, de cr\u00e9er les conditions de la r\u00e9ussite au lyc\u00e9e. Ainsi, dans la mesure o\u00f9 elle consid\u00e8re que le lyc\u00e9e est un espace et un temps de vie sociale intense, elle a d\u00e9cid\u00e9 d\u2019agir tant sur le b\u00e2ti et le fonctionnement que dans le soutien \u00e0 des projets \u00e9ducatifs, autour de trois domaines principaux : r\u00e9ussite des \u00e9l\u00e8ves, orientation, ouverture culturelle, citoyennet\u00e9, \u00e9galit\u00e9 femme-homme et m\u00e9moire. Le soutien aux projets \u00e9ducatifs prend la forme d\u2019appels \u00e0 projets en direction des lyc\u00e9es et des \u00e9l\u00e8ves, e",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "academie": "academie",
+      "dpt": "dpt",
+      "libel_nature_uai": "libel_nature_uai",
+      "lycee": "lycee",
+      "municipal": "municipal",
+      "prive": "prive",
+      "public": "public",
+      "rne": "rne"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.actionseducativeslycees20122013.cd5fc117",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Actions \u00e9ducatives dans les lyc\u00e9es en 2012-2013",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "actions-educatives-lycees-2012-2013",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/actions-educatives-lycees-2012-2013/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

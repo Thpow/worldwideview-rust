@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/aide_a_l_equipement_des_lyceens_2012-2013/exports/json?limit=5000"
+  },
+  "description": " L\u2019objectif est d\u2019aider les familles \u00e0 acheter les \u00e9quipements personnels n\u00e9cessaires aux formations professionnelles. Les b\u00e9n\u00e9ficiaires sont tous les \u00e9l\u00e8ves des fili\u00e8res \u00ab production \u00bb et de certaines sp\u00e9cialit\u00e9s des fili\u00e8res de service ainsi que les \u00e9l\u00e8ves de BTS de ces m\u00eames fili\u00e8res, sous condition de ressources. Les modalit\u00e9s d\u2019attribution de l\u2019aide et la nature des \u00e9quipements financ\u00e9s sont d\u00e9finis par l\u2019\u00e9tablissement sur la base du montant annuel \u00e0 l\u2019\u00e9l\u00e8ve fix\u00e9 par la R\u00e9gion qui autorise la modulation en fonction du co\u00fbt des \u00e9quipements par fili\u00e8re. La R\u00e9gion verse une dotation initiale aux \u00e9tablissements avant le d\u00e9but de l\u2019ann\u00e9e scolaire. Les ajustements sont effectu\u00e9s en cours d\u2019ann\u00e9e pour tenir compte de l\u2019\u00e9volution des effectifs. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune": "commune",
+      "cp": "cp",
+      "dotation_brute": "dotation_brute",
+      "dpt": "dpt",
+      "nb_ets": "nb_ets",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aidealequipementdeslyceens20122013.b735c473",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Aide \u00e0 l'\u00e9quipement des lyc\u00e9ens 2012-2013",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aide_a_l_equipement_des_lyceens_2012-2013",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/aide_a_l_equipement_des_lyceens_2012-2013/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/carte-des-pharmacies-de-seine-saint-denis/exports/json?limit=5000"
+  },
+  "description": " Liste des pharmacies s\u00e9quano-dionysiennes, leurs coordonn\u00e9es, adresse et g\u00e9olocalisation. (Source : FINESS ; septembre 2013) Structure des donn\u00e9es nofinesset Num\u00e9ro FINESS \u00e9tablissement nofinessej Num\u00e9ro FINESS entit\u00e9 juridique rs Raison sociale rslongue Raison sociale longue compldistrib Compl\u00e9ment de distribution numvoie Num\u00e9ro de voie typvoie Type de voie voie Libell\u00e9 de voie compvoie Compl\u00e9ment de voie lieuditbp Lieu-dit / BP departement D\u00e9partement libdepartement Libell\u00e9 d\u00e9partement cp CodePostal commune Libell\u00e9 commune telephone T\u00e9l\u00e9phone telecopie T\u00e9l\u00e9copie dateouv Date d\u2019ouverture dateautor Date d\u2019autorisation datemaj Date de mise \u00e0 jour sur la structure wgs84 latitude,longitute (WGS84) lat latitude lng longitute ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "rs",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "compldistrib": "compldistrib",
+      "complrs": "complrs",
+      "nofinessej": "nofinessej",
+      "nofinesset": "nofinesset",
+      "numvoie": "numvoie",
+      "rs": "rs",
+      "rslongue": "rslongue",
+      "typvoie": "typvoie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cartedespharmaciesdeseinesaintdenis.aa8258bb",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Carte des pharmacies de Seine-Saint-Denis",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "carte-des-pharmacies-de-seine-saint-denis",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/carte-des-pharmacies-de-seine-saint-denis/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

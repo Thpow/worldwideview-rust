@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/statuts-doccupation-des-residences-principales-des-communes-donnee-insee/exports/json?limit=5000"
+  },
+  "description": " [Situation 2022] Le statut d'occupation d\u00e9finit les situations juridiques des m\u00e9nages concernant l'occupation de leur r\u00e9sidence principale. On distingue quatre statuts principaux : le statut de propri\u00e9taire s'applique aux m\u00e9nages propri\u00e9taires, copropri\u00e9taires et acc\u00e9dant \u00e0 la propri\u00e9t\u00e9 ; le statut de locataire, sous-locataire s'applique aux m\u00e9nages acquittant un loyer quel que soit le type de logement qu'ils occupent ; le statut de log\u00e9 gratuitement s'applique aux m\u00e9nages qui ne sont pas propri\u00e9taires de leur logement et qui ne paient pas de loyer ; le statut de fermier-m\u00e9tayer s'applique aux agriculteurs dont le logement fait partie du bail \u00e0 ferme ou du contrat de m\u00e9tayage. Depuis 2004, les m\u00e9nages usufruitiers de leur r\u00e9sidence principale (suite \u00e0 une donation-partage ou une vente en ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "com_arm_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "com_arm_name": "com_arm_name",
+      "insee": "insee",
+      "loc_hlm": "loc_hlm",
+      "loc_prive": "loc_prive",
+      "loge_grat": "loge_grat",
+      "objectid": "objectid",
+      "propri": "propri"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.statutsdoccupationdesresidencesprinc.0712b1cc",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Statuts d'occupation des r\u00e9sidences principales des communes (donn\u00e9es Insee)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "statuts-doccupation-des-residences-principales-des-communes-donnee-insee",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/statuts-doccupation-des-residences-principales-des-communes-donnee-insee/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

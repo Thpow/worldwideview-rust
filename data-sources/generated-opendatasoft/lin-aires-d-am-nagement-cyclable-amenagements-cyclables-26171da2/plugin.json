@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/amenagements-cyclables/exports/json?limit=5000"
+  },
+  "description": " Les donn\u00e9es sont issues d\u2019OSM selon le sch\u00e9ma d\u00e9crit dans la notice (Notice_amenagements_cyclables.pdf). La donn\u00e9e contient l\u2019ensemble des \u00e9l\u00e9ments obligatoires attendus dans le sch\u00e9ma national des am\u00e9nagements cyclables . N\u00e9anmoins pour obtenir les donn\u00e9es am\u00e9nagement cyclable au format du sch\u00e9ma national, il est possible d\u2019utiliser https://transport.data.gouv.fr/datasets/amenagements-cyclables-france-metropolitaine/ ou https://geodatamine.fr/ La donn\u00e9e Itin\u00e9raires cyclables est issue de la base de donn\u00e9es libre et ouverte OpenStreetMap (OSM) \u00a9Les contributeurs d'OSM . Pour les donn\u00e9es les plus r\u00e9centes, un contr\u00f4le qualit\u00e9 et une validation pr\u00e9alable est effectu\u00e9e par la Mission V\u00e9lo de la Ville de Paris via l\u2019outil de contr\u00f4le qualit\u00e9 \u00ab LeBonTag \u00bb. Contenu du jeu de donn\u00e9e Le choix de ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "amenagement": "amenagement",
+      "arrondissement": "arrondissement",
+      "bois": "bois",
+      "cote_amenagement": "cote_amenagement",
+      "nom": "nom",
+      "osm_id": "osm_id",
+      "sens": "sens",
+      "surface": "surface"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.amenagementscyclables.26171da2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Lin\u00e9aires d'am\u00e9nagement cyclable",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "amenagements-cyclables",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/amenagements-cyclables/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

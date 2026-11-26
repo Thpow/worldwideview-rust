@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/les-service-de-sante-par-commune-ou-par-arrondissement-base-permanente-des-equip/exports/json?limit=5000"
+  },
+  "description": " La base permanente des \u00e9quipements (BPE), produite par l'INSEE, est destin\u00e9e \u00e0 fournir le niveau d'\u00e9quipement et de services rendus par un territoire \u00e0 la population. Ce jeu de donn\u00e9es d\u00e9nombre les service de sant\u00e9 au niveau communal (arrondissement de Paris et commune). Liste des variables : \u00c9tablissement et services de sant\u00e9 \u00c9tablissement sant\u00e9 court s\u00e9jour ; \u00c9tablissement sant\u00e9 moyen s\u00e9jour ; \u00c9tablissement sant\u00e9 long s\u00e9jour ; \u00c9tablissement psychiatrique ; Centre lutte cancer ; Urgences ; Maternit\u00e9 ; Centre de sant\u00e9 ; Structures psychiatriques en ambulatoire ; Centre m\u00e9decine pr\u00e9ventive ; Dialyse ; Hospitalisation \u00e0 domicile ; Autres \u00e9tablissements et services \u00e0 caract\u00e8re sanitaire Pharmacie ; Laboratoire d'analyses m\u00e9dicales ; Ambulance ; Transfusion sanguine ; \u00c9tablissement thermal ; ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle_de_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arrondissement": "arrondissement",
+      "canton_ville": "canton_ville",
+      "departement": "departement",
+      "departement_commune": "departement_commune",
+      "libelle_de_commune": "libelle_de_commune",
+      "population_2010": "population_2010",
+      "unite_urbaine": "unite_urbaine",
+      "zone_d_emploi": "zone_d_emploi"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lesservicedesanteparcommuneoupararro.1076ce72",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les services de sant\u00e9 par commune ou par arrondissement (base permanente des \u00e9quipements)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "les-service-de-sante-par-commune-ou-par-arrondissement-base-permanente-des-equip",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/les-service-de-sante-par-commune-ou-par-arrondissement-base-permanente-des-equip/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

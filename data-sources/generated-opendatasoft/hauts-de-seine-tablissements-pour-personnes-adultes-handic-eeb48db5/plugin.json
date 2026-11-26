@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/etablissements-adultes-handicap/exports/json?limit=5000"
+  },
+  "description": " Liste des \u00e9tablissements pour personnes adultes handicap\u00e9es des Hauts-de-Seine Ce jeu de donn\u00e9es pr\u00e9sente la liste des diff\u00e9rents \u00e9tablissements destin\u00e9s \u00e0 l'accueil des personnes adultes handicap\u00e9es dans les Hauts-de-Seine. Cette liste permet de conna\u00eetre l'implantation et les caract\u00e9ristiques de ces \u00e9tablissements sur le territoire d\u00e9partemental. Elle montre \u00e9galement la dynamique de la politique d\u00e9partementale de cr\u00e9ation de places pour un accueil ou un h\u00e9bergement adapt\u00e9 aux besoins des personnes adultes handicap\u00e9es. Lexique Foyer d'h\u00e9bergement Les foyers d'h\u00e9bergement assurent un accueil de nuit et de week-end pour les adultes handicap\u00e9s qui travaillent principalement en ESAT sans \u00eatre suffisamment autonomes pour vivre seuls, ou qui fr\u00e9quentent un CITL en journ\u00e9e. CITL (accueil de jo",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "capacite": "capacite",
+      "code_insee": "code_insee",
+      "commune": "commune",
+      "cp": "cp",
+      "nom": "nom",
+      "tel": "tel",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etablissementsadulteshandicap.eeb48db5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Hauts-de-Seine - \u00c9tablissements pour personnes adultes handicap\u00e9es",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etablissements-adultes-handicap",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/etablissements-adultes-handicap/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/residences-universitaires-crous-en-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Logements propos\u00e9s aux \u00e9tudiants par le r\u00e9seau des CROUS. Les services associ\u00e9s renseign\u00e9s : description accessibilit\u00e9 des personnes \u00e0 mobilit\u00e9 r\u00e9duite moyens d'acc\u00e8s localisation GPS loyers des logements par type laverie, gardien et gardien restaurant et caf\u00e9t\u00e9ria \u00e0 proximit\u00e9 coordonn\u00e9es de contact ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "filename",
+    "latitude": "coord_gps.lat",
+    "longitude": "coord_gps.lon",
+    "properties": {
+      "filename": "filename",
+      "id": "id",
+      "infos": "infos",
+      "lat": "lat",
+      "lon": "lon",
+      "short_desc": "short_desc",
+      "title": "title",
+      "zone": "zone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.residencesuniversitairescrousenilede.7d61315e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9sidences universitaires des CROUS en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "residences-universitaires-crous-en-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coord_gps",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/residences-universitaires-crous-en-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

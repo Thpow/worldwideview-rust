@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/coordonnees-ssp-et-casvp/exports/json?limit=5000"
+  },
+  "description": " Liste des Maisons des Solidarit\u00e9s (MdS) Coordonn\u00e9es des MdS d'arrondissement Pour en savoir plus, rendez-vous dans la Maison des Solidarit\u00e9s (MdS) de votre arrondissement ou sur Paris.fr Maisons des Solidarit\u00e9s (ex Casvp) - Ville de Paris ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_l_etablissement",
+    "latitude": "xy.lat",
+    "longitude": "xy.lon",
+    "properties": {
+      "adresse_mail_generique": "adresse_mail_generique",
+      "code_postal": "code_postal",
+      "horaires": "horaires",
+      "ligne_de_bus_tramway_arret": "ligne_de_bus_tramway_arret",
+      "ndeg_rue": "ndeg_rue",
+      "nom_de_l_etablissement": "nom_de_l_etablissement",
+      "station_de_metro_rer_la_plus_proche": "station_de_metro_rer_la_plus_proche",
+      "telephone": "telephone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.coordonneessspetcasvp.4990db47",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Liste des Maisons des Solidarit\u00e9s (MdS)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "coordonnees-ssp-et-casvp",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "xy",
+    "homepage": "https://opendata.paris.fr/explore/dataset/coordonnees-ssp-et-casvp/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

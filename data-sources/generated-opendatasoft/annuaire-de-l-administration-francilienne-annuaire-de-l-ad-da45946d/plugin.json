@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/annuaire_de_l_administration_francilienne/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es est issu de la Base de donn\u00e9es locales g\u00e9r\u00e9e par la&nbsp;Direction de l\u2019information l\u00e9gale et administrative. L'annuaire r\u00e9f\u00e9rence environ 4000 guichets publics en \u00cele-de-France : conseils r\u00e9gional et g\u00e9n\u00e9raux, pr\u00e9fectures, mairies, caisses d'assurance maladie, tribunaux, commissariats,.... Il fournit leurs coordonn\u00e9es (adresse, site internet, horaires d'ouverture, g\u00e9olocalisation...). La liste des types d'organismes r\u00e9f\u00e9renc\u00e9s dans la base est consultable \u00e0 cette adresse : http://www.service-public.fr/info/docs/liste-type... et la version en format CSV http://www.ideeslibres.org/opendata/spbdlv2/liste_... Le sch\u00e9ma et sa documentation sont disponibles \u00e0 l'adresse : http://www.ideeslibres.org/service-public-fr-annua... ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "lat_lng.lat",
+    "longitude": "lat_lng.lon",
+    "properties": {
+      "audience": "audience",
+      "codeinsee": "codeinsee",
+      "dept": "dept",
+      "editeur": "editeur",
+      "editeurmail": "editeurmail",
+      "nom": "nom",
+      "orgaid": "orgaid",
+      "type_orga": "type_orga"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.annuairedeladministrationfrancilienn.da45946d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Annuaire de l\u2019administration francilienne",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "annuaire_de_l_administration_francilienne",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "lat_lng",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/annuaire_de_l_administration_francilienne/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

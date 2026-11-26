@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/projets-de-gares-sdrif-e/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9e ponctuelle des projets de gares du poste de l\u00e9gende \"Compl\u00e9ter le r\u00e9seau de transport existant\" . Processus de cr\u00e9ation de la donn\u00e9e Localisation des projets de gares inscrits au SDRIF-E r\u00e9alis\u00e9 par L'Institut Paris R\u00e9gion, IDFM et la R\u00e9gion \u00cele-de-France Voir la carte Ma\u00eetriser le d\u00e9veloppement urbain Voir la carte D\u00e9velopper l'ind\u00e9pendance productive r\u00e9gionale Limite(s) d'utilisation Les donn\u00e9es des cartes r\u00e9glementaires du SDRIF-E sont pr\u00e9vues pour \u00eatre exploit\u00e9es au 1:150000 Le SDRIF-E : \u00cele-de-France objectif 2040 Le Sch\u00e9ma directeur de la R\u00e9gion \u00cele-de-France d\u00e9termine l\u2019am\u00e9nagement du territoire d\u2019ici \u00e0 2040 pour les 12 millions de Franciliens. Apr\u00e8s une concertation sans pr\u00e9c\u00e9dent avec l\u2019ensemble des acteurs du territoire, il a \u00e9t\u00e9 adopt\u00e9 par la R\u00e9gion le 11 septembre 2024 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "libelle": "libelle",
+      "ligne": "ligne",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.projetsdegaressdrife.7b567369",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Projets de gares - SDRIF-E",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "projets-de-gares-sdrif-e",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/projets-de-gares-sdrif-e/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

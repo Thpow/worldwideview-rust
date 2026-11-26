@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/perimetres-regionaux-dintervention-fonciere-dile-de-france0/exports/json?limit=5000"
+  },
+  "description": "Situation2016 Le p\u00e9rim\u00e8tre r\u00e9gional d\u2019intervention fonci\u00e8re (PRIF) est l\u2019expression d\u2019une d\u00e9cision politique concert\u00e9e permettant \u00e0 la R\u00e9gion d\u2019Ile-de-France, agissant par l\u2019Agence des espaces verts (AEV) de mettre en \u0153uvre une d\u00e9marche et des actions de pr\u00e9servation et de mise en valeur des espaces ouverts. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_n_cour",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "an_crea": "an_crea",
+      "nom_n_cour": "nom_n_cour",
+      "nom_n_long": "nom_n_long",
+      "nom_n_terr": "nom_n_terr",
+      "num_aev": "num_aev",
+      "num_n_terr": "num_n_terr",
+      "objectid": "objectid",
+      "sum_sup_nh": "sum_sup_nh"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.perimetresregionauxdinterventionfonc.e2c3dd38",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tres r\u00e9gionaux d'intervention fonci\u00e8re d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "perimetres-regionaux-dintervention-fonciere-dile-de-france0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/perimetres-regionaux-dintervention-fonciere-dile-de-france0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/cinemas-dile-de-france/exports/json?limit=5000"
+  },
+  "description": "[Situation 2015] Ensemble des cin\u00e9mas implant\u00e9s en \u00cele-de-France. Pour chaque \u00e9tablissement, sont indiqu\u00e9s le nombre d'\u00e9crans, le nombre de fauteuils, l'\u00e9ventuel classement art et essai et le d\u00e9tail de ce classement (RD=recherche et d\u00e9couverte JP=jeune public PR=patrimoine, r\u00e9pertoire). Les \u00e9tablissements de 8 \u00e9crans ou plus sont indiqu\u00e9s comme des multiplexes. La pr\u00e9sence du cin\u00e9ma dans un th\u00e9\u00e2tre est \u00e9galement pr\u00e9cis\u00e9e. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "dep": "dep",
+      "identifian": "identifian",
+      "insee": "insee",
+      "multiplex": "multiplex",
+      "nom": "nom",
+      "nomcom": "nomcom",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cinemasdiledefrance.2a8b2a32",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cin\u00e9mas d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cinemas-dile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/cinemas-dile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

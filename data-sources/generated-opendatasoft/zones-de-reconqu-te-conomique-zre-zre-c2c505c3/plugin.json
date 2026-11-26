@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/zre/exports/json?limit=5000"
+  },
+  "description": " En \u00cele-de-France, la crise sanitaire a fragilis\u00e9 davantage certains territoires, notamment sur le plan \u00e9conomique. Pour y r\u00e9duire les in\u00e9galit\u00e9s et assurer un rebond, la R\u00e9gion a identifi\u00e9 une premi\u00e8re liste de 23 zones de reconqu\u00eate \u00e9conomique o\u00f9 elle m\u00e8nera des actions cibl\u00e9es. Qu'est-ce qu'une zone de reconqu\u00eate \u00e9conomique ? Un regroupement de plusieurs communes , Avec des indicateurs \u00e9conomiques, sociaux et territoriaux d\u00e9grad\u00e9s par rapport \u00e0 la moyenne r\u00e9gionale, qui ont pour certaines subi les effets de la crise sanitaire ou des fermetures d\u2019usines, O\u00f9 la R\u00e9gion et ses partenaires ciblent leurs actions pour contribuer \u00e0 son d\u00e9veloppement \u00e9conomique. Pour les 23 zones identifi\u00e9es, la R\u00e9gion va cibler ses actions pour contribuer \u00e0 un d\u00e9veloppement \u00e9conomique renforc\u00e9, en fonction de s",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "zre_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "dep": "dep",
+      "epci": "epci",
+      "epci_nom": "epci_nom",
+      "insee": "insee",
+      "nomcom": "nomcom",
+      "zre": "zre",
+      "zre_nom": "zre_nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zre.c2c505c3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Zones de reconqu\u00eate \u00e9conomique (ZRE)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zre",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/zre/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

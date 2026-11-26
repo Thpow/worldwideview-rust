@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/bdinventaire_hydro_lin_aev_wgs84/exports/json?limit=5000"
+  },
+  "description": " \u00c9l\u00e9ments hydrographiques lin\u00e9aires inventori\u00e9s par les agents du Service de l\u2019Am\u00e9nagement et de la Gestion de l\u2019AEV par relev\u00e9 GPS. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_ehl",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date": "date",
+      "ident": "ident",
+      "largeur_m": "largeur_m",
+      "natur_ehl": "natur_ehl",
+      "nom_ehl": "nom_ehl",
+      "num_prif": "num_prif",
+      "pres_eau": "pres_eau",
+      "prof_m": "prof_m"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bdinventairehydrolinaevwgs84.83bb393c",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Hydrographie lin\u00e9aire \u00cele-de-France 2018",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bdinventaire_hydro_lin_aev_wgs84",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/bdinventaire_hydro_lin_aev_wgs84/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

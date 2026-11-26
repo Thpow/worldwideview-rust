@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/bassins-de-riviere-dile-de-france/exports/json?limit=5000"
+  },
+  "description": "L'AESN (Agence de l'Eau Seine Normandie), en partenariat avec l'IAU \u00eedF, a fait num\u00e9riser l'hydrographie de surface de la R\u00e9gion Ile de France \u00e0 partir des cartes IGN au 1/25.000. Les bassins de rivi\u00e8res sont des regroupements des bassins versants (\u00e9l\u00e9mentaires).Ce sont les bassins des 58 principaux cours d'eau de la R\u00e9gion.Le jeu de donn\u00e9es des bassins versants couvre la totalit\u00e9 du territoire de l'\u00cele-de-France.Elle a \u00e9t\u00e9 r\u00e9alis\u00e9e \u00e0 partir des informations d'hydrographie pr\u00e9par\u00e9es par l'Agence de l'Eau Seine Normandie et du mod\u00e8le num\u00e9rique de terrain au pas de 50 m\u00e8tres.Version : 1 Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_riv",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "iaudbgeographiebassins_rivieresarea": "iaudbgeographiebassins_rivieresarea",
+      "nom_riv": "nom_riv",
+      "num_riv": "num_riv",
+      "objectid": "objectid",
+      "objectid_1": "objectid_1",
+      "st_areashape": "st_areashape",
+      "st_lengthshape": "st_lengthshape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bassinsderivierediledefrance.cec12a33",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Bassins de rivi\u00e8re d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bassins-de-riviere-dile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/bassins-de-riviere-dile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

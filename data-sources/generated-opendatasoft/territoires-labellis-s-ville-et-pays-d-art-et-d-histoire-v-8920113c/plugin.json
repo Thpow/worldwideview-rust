@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/vpah_idf/exports/json?limit=5000"
+  },
+  "description": " Le label \u00ab Ville et Pays d\u2019art et d\u2019histoire \u00bb qualifie des territoires qui, conscients des enjeux que repr\u00e9sente l\u2019appropriation de leur architecture et de leur patrimoine par les habitants, s\u2019engagent dans une d\u00e9marche active de connaissance, de conservation, de m\u00e9diation et de soutien \u00e0 la qualit\u00e9 architecturale et du cadre de vie. Le label est d\u00e9cern\u00e9 par le Minist\u00e8re de la culture sur avis du Conseil national des Villes et Pays d\u2019art et d\u2019histoire. Quatre crit\u00e8res principaux pr\u00e9valent \u00e0 l\u2019attribution du label : un r\u00e9el engagement politique des collectivit\u00e9s candidates \u00e0 faire de la culture, de l\u2019architecture et du patrimoine un projet local de d\u00e9veloppement ; un p\u00e9rim\u00e8tre pertinent d\u00e9fini \u00e0 partir de crit\u00e8res de coh\u00e9rence historique, g\u00e9ographique, d\u00e9mographique et culturelle ; les mo",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "wikidata",
+    "latitude": "gps.lat",
+    "longitude": "gps.lon",
+    "properties": {
+      "dep": "dep",
+      "facebook": "facebook",
+      "geom": "geom",
+      "siren": "siren",
+      "territoire": "territoire",
+      "type": "type",
+      "web": "web",
+      "wikidata": "wikidata"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.vpahidf.8920113c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Territoires labellis\u00e9s \u00ab Ville et Pays d'art et d'histoire \u00bb",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "vpah_idf",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "gps",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/vpah_idf/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

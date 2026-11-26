@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/migration-alternante-des-actifs-des-communes-dile-de-france-donnee-insee0/exports/json?limit=5000"
+  },
+  "description": " Migration alternante des actifs entre 1982 et 2017. Les donn\u00e9es sont exhaustives jusqu'\u00e0 1999 et au quart ensuite. La migration alternante , ou migration pendulaire , repr\u00e9sente les allers-retours quotidiens des gens entre leur travail et leur domicile, \u00e0 des heures r\u00e9guli\u00e8res. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "insee",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "autrereg06": "autrereg06",
+      "dometr06": "dometr06",
+      "insee": "insee",
+      "memecom06": "memecom06",
+      "memecom07": "memecom07",
+      "memedep06": "memedep06",
+      "memedep07": "memedep07",
+      "memereg06": "memereg06"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.migrationalternantedesactifsdescommu.24fbde40",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Migration alternante des actifs des communes d'\u00cele-de-France (donn\u00e9es Insee)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "migration-alternante-des-actifs-des-communes-dile-de-france-donnee-insee0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/migration-alternante-des-actifs-des-communes-dile-de-france-donnee-insee0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

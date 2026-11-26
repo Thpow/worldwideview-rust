@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/cantons-2015-metropole-json-simplifies/exports/json?limit=5000"
+  },
+  "description": " Contours g\u00e9ographiques des nouveaux cantons \u00e9lectoraux d\u00e9partementaux issu des limites communales d'OpenStreetMap et du d\u00e9coupage publi\u00e9 au Journal Officiel. Ces donn\u00e9es sont issues du crowdsourcing effectu\u00e9 par les contributeurs au projet OpenStreetMap et sont donc sous licence ODbL qui impose un partage \u00e0 l'identique et la mention obligatoire d'attribution doit \u00eatre \" \u00a9 les contributeurs d'OpenStreetMap sous licence ODbL \" conform\u00e9ment \u00e0 http://osm.org/copyright Descriptif du contenu des fichiers \"cantons 2015\" Origine des donn\u00e9es Les donn\u00e9es proviennent du d\u00e9coupage communal issu de la base de donn\u00e9es cartographiques OpenStreetMap (constitu\u00e9es \u00e0 partir du cadastre mis \u00e0 disposition par la DGFiP sur cadastre.gouv.fr ) et de la lecture du Journal Officiel. Les informations sur la populat",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_insee",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_dep": "code_dep",
+      "nom": "nom",
+      "nom_insee": "nom_insee",
+      "num_canton": "num_canton",
+      "pop_legale": "pop_legale",
+      "ref": "ref",
+      "wikipedia": "wikipedia"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cantons2015metropolejsonsimplifies.e7963349",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Contours OSM des cantons \u00e9lectoraux d\u00e9partementaux 2015",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cantons-2015-metropole-json-simplifies",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/cantons-2015-metropole-json-simplifies/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

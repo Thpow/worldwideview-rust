@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/pamir-entites-reseau/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es consigne des informations sur les entit\u00e9s qui font partie du partenariat des projets financ\u00e9s par le Domaine de recherche et d'innovation majeur (DIM) Patrimoines mat\u00e9riels, exp\u00e9rimentation et r\u00e9silience (PAMIR), sur la p\u00e9riode allant du 1er janvier 2022 au 31 d\u00e9cembre 2025. Le DIM PAMIR constitue \u00e0 l\u2019\u00e9chelle de la R\u00e9gion \u00cele-de-France un r\u00e9seau de recherche qui \u00e9tudie les mat\u00e9riaux anciens (arch\u00e9ologie, pal\u00e9ontologie, histoire de l\u2019art, pal\u00e9o-environnements). Son originalit\u00e9 repose sur la collaboration \u00e9troite entre sciences humaines, sciences physico-chimiques, sciences de l\u2019environnement et sciences des donn\u00e9es, tout en int\u00e9grant les acteurs \u00e9conomiques et sociaux du monde du patrimoine et de sa valorisation. Jeux de donn\u00e9es du DIM PAMIR Projets d\u00e9pos\u00e9s Projets financ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "entite_nom",
+    "latitude": "entite_coordonnees_geographiques.lat",
+    "longitude": "entite_coordonnees_geographiques.lon",
+    "properties": {
+      "entite_acronyme": "entite_acronyme",
+      "entite_id_aurehal": "entite_id_aurehal",
+      "entite_labo_inst_effectif_dim": "entite_labo_inst_effectif_dim",
+      "entite_nom": "entite_nom",
+      "entite_rnsr": "entite_rnsr",
+      "entite_ror": "entite_ror",
+      "entite_site": "entite_site",
+      "entite_type": "entite_type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pamirentitesreseau.217e34c2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "PAMIR - Soutien \u00e0 la recherche - Entit\u00e9s du r\u00e9seau du DIM PAMIR (laboratoires/institutions,",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pamir-entites-reseau",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "entite_coordonnees_geographiques",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/pamir-entites-reseau/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

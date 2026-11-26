@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/perimetre-de-2km-autour-des-secteurs-de-developpement-a-proximite-des-gares-sdrif-e/exports/json?limit=5000"
+  },
+  "description": " Mat\u00e9rialisation des secteurs de d\u00e9veloppement \u00e0 proximit\u00e9 des gares. Orientation r\u00e9glementaire 92bis Il s\u2019agit de valoriser les secteurs les mieux desservis par les transports collectifs, ou devant l\u2019\u00eatre \u00e0 terme. Sont concern\u00e9s les secteurs situ\u00e9s dans un rayon de l\u2019ordre de 2 kilom\u00e8tres autour d\u2019une gare existante repr\u00e9sent\u00e9e de fa\u00e7on indicative sur les cartes \u00ab Ma\u00eetriser le d\u00e9veloppement urbain \u00bb et \u00ab D\u00e9velopper l\u2019ind\u00e9pendance productive r\u00e9gionale \u00bb par le figur\u00e9 \u00ab Secteur de d\u00e9veloppement \u00e0 proximit\u00e9 de la gare \u00bb. Voir la carte Ma\u00eetriser le d\u00e9veloppement urbain Voir la carte D\u00e9velopper l'ind\u00e9pendance productive r\u00e9gionale Processus de cr\u00e9ation de la donn\u00e9e Donn\u00e9e saisie \u00e0 partir du mode d'occupation des sols de la r\u00e9gion \u00cele-deFrance et de la BDTOPO de l'IGN. Limite(s) d'utilisation Le",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "objectid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "objectid": "objectid",
+      "st_areasha": "st_areasha",
+      "st_lengths": "st_lengths"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.perimetrede2kmautourdessecteursdedev.3564561e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tre de 2km autour des secteurs de d\u00e9veloppement \u00e0 proximit\u00e9 des gares - SDRIF-E",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "perimetre-de-2km-autour-des-secteurs-de-developpement-a-proximite-des-gares-sdrif-e",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/perimetre-de-2km-autour-des-secteurs-de-developpement-a-proximite-des-gares-sdrif-e/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/beneficiaires-de-lappel-a-projets-pmup-2008-2014/exports/json?limit=5000"
+  },
+  "description": " Liste des PME , PMI et structures de l' ESS franciliennes soutenues depuis 2008 dans le cadre de l'appel \u00e0 projets PM'up. Cet appel \u00e0 projets a pour objectifs de s\u00e9lectionner les PME, PMI et structures de l'ESS les plus \u00e0 m\u00eame de r\u00e9pondre aux priorit\u00e9s du d\u00e9veloppement \u00e9conomique r\u00e9gional, et de les accompagner pendant trois ans. Pour en savoir plus sur cet appel \u00e0 projets, voir la pr\u00e9sentation compl\u00e8te du dispositif sur le site de la R\u00e9gion \u00cele-de-France : http://www.iledefrance.fr/aides-regionales-appels-... N.B. : les donn\u00e9es \u00e9voluent au rythme de d\u00e9signation des b\u00e9n\u00e9ficiaires soutenus et des votes de leurs montants attribu\u00e9s. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_entreprise",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "activite": "activite",
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "departement": "departement",
+      "filiere_srdeii": "filiere_srdeii",
+      "nom_entreprise": "nom_entreprise",
+      "site_internet": "site_internet",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.beneficiairesdelappelaprojetspmup200.0f66e751",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "B\u00e9n\u00e9ficiaires de l'appel \u00e0 projets PM'up 2008 - 2017",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "beneficiaires-de-lappel-a-projets-pmup-2008-2014",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/beneficiaires-de-lappel-a-projets-pmup-2008-2014/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

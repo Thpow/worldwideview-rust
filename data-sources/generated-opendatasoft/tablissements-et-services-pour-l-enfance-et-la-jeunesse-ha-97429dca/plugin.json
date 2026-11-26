@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/etablissements_et_services_pour_l_enfance_et_la_jeunesse_handicapee/exports/json?limit=5000"
+  },
+  "description": " Liste des \u00e9tablissements et services pour l'enfance et la jeunesse handicap\u00e9e situ\u00e9s en \u00cele-de-France (source FINESS /15-05-2013) et g\u00e9olocalisation : \u00e9tablissements pour d\u00e9ficients mentaux et handicap\u00e9s \u00e9tablissements pour enfants ayant des troubles de conduite et de comportement \u00e9tablissements pour handicap\u00e9s moteurs \u00e9tablissements pour d\u00e9ficients sensoriels \u00e9tablissements et services d'h\u00e9bergement pour enfants handicap\u00e9s services \u00e0 domicile ou ambulatoires pour handicap\u00e9s \u00e9tablissements exp\u00e9rimentaux en faveur de l'enfance handicap\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_administrative_1",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse_administrative_1": "adresse_administrative_1",
+      "adresse_administrative_2": "adresse_administrative_2",
+      "adresse_complete": "adresse_complete",
+      "complement_adresse": "complement_adresse",
+      "finess_ej": "finess_ej",
+      "finess_et": "finess_et",
+      "raison_sociale": "raison_sociale",
+      "raison_sociale_entite_juridique": "raison_sociale_entite_juridique"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etablissementsetservicespourlenfance.97429dca",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9tablissements et services pour l'enfance et la jeunesse handicap\u00e9e",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etablissements_et_services_pour_l_enfance_et_la_jeunesse_handicapee",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/etablissements_et_services_pour_l_enfance_et_la_jeunesse_handicapee/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

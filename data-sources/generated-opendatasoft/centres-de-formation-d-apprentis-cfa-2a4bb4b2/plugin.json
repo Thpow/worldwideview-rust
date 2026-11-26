@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/cfa/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es r\u00e9pertorie les CFA (centres de formation d'apprentis) franciliens proposant un enseignement secondaire ou sup\u00e9rieur r\u00e9f\u00e9renc\u00e9s par l'Onisep dans les structures d'enseignement secondaire et les structures d'enseignement sup\u00e9rieur . Champs de ce jeu Code UAI (unit\u00e9 administrative immatricul\u00e9e) n\u00b0 SIRET nom de l'\u00e9tablissement sigle statut (public, priv\u00e9...) tutelle (minist\u00e8res, chambres consulaires...) universit\u00e9 de rattachement (libell\u00e9 et lien direct vers la fiche onisep.fr avec identifiant unique Onisep) \u00e9tablissements li\u00e9s (libell\u00e9s et liens d'acc\u00e8s direct vers la fiche Onisep.fr avec identifiants uniques Onisep) coordonn\u00e9es g\u00e9ographiques (bo\u00eete postale, adresse postale, code postal, commune, identifiant commune, mention cedex, n\u00b0 de t\u00e9l\u00e9phone, arrondissement, d\u00e9parteme",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "position.lat",
+    "longitude": "position.lon",
+    "properties": {
+      "code_uai": "code_uai",
+      "n_siret": "n_siret",
+      "nom": "nom",
+      "sigle": "sigle",
+      "statut": "statut",
+      "tutelle": "tutelle",
+      "type_detablissement": "type_detablissement",
+      "universite_de_rattachement_libelle_et_uai": "universite_de_rattachement_libelle_et_uai"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cfa.2a4bb4b2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Centres de formation d'apprentis",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cfa",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/cfa/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

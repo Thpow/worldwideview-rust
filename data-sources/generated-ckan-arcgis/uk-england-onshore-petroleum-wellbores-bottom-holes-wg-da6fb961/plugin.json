@@ -1,0 +1,50 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UK_England_onshore_petroleum_wells_bottom_holes_(WGS84)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " A wellbore is a path of drilled footage from the Well Origin to a terminating point. The location of each wellbore is the wellbore's well origin. A well origin is the location on the surface of the earth or sea bed where the drill bit penetrates the earth to establish or rework a well. Definitions for wellbore and well origin taken from PPDM \u2018what is a well:&nbsp; https://whatisawell.ppdm.org/ \u2019. Data collection starts once a well has been spudded when the operator submits a spud notification on WONS. The NSTA will issue an official well number via WONS, which is to be used for all data and records resulting from the well's drilling. All well data requirements are set out in the documents Petroleum Operations Notices (PON) 9 (offshore) and PON 9b (onshore). Onshore operators have a statut",
+  "format": "declarative",
+  "id": "ckan-arcgis.ukgov.da6fb96180",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point",
+    "ckan"
+  ],
+  "name": "UK England onshore petroleum wellbores bottom holes (WGS84) \u2014 WELLS Bottom HOLES WGS84 PROD B",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "uk-england-onshore-petroleum-wellbores-bottom-holes-wgs84",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://open-data-ukcs-transition.hub.arcgis.com/datasets/f40039b1bf5d4fd7ae18d10bd8ab7de8_0",
+    "layerName": "WELLS_BOTTOM_HOLES_WGS84_PROD_B",
+    "license": "see upstream terms",
+    "packageVersion": 1,
+    "portal": "uk-gov",
+    "serviceUrl": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UK_England_onshore_petroleum_wells_bottom_holes_(WGS84)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

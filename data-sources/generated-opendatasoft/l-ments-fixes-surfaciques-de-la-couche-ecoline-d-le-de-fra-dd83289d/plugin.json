@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/elements-fixes-surfaciques-de-la-couche-ecoline-dile-de-france1/exports/json?limit=5000"
+  },
+  "description": "[Situation 2008] Inventaire cartographique des \u00e9l\u00e9ments lin\u00e9aires des espaces ruraux d'\u00cele-de-France (haies, bandes enherb\u00e9es, arbres isol\u00e9s, mares\u2026) Cette donn\u00e9e repr\u00e9sente sous forme de 3 couches d'information g\u00e9ographique : arcs, points, polygones, la localisation d'\u00e9l\u00e9ments singuliers du paysage rural. Consulter la m\u00e9tadonn\u00e9e Guide de lecture Ecoline (fichier ZIP, 67,2 Mo )",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_zae",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "communes": "communes",
+      "insee": "insee",
+      "nom_zae": "nom_zae",
+      "objectid": "objectid",
+      "st_areashape": "st_areashape",
+      "st_lengthshape": "st_lengthshape",
+      "surfha": "surfha"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.elementsfixessurfaciquesdelacoucheec.dd83289d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9l\u00e9ments fixes surfaciques de la couche Ecoline d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "elements-fixes-surfaciques-de-la-couche-ecoline-dile-de-france1",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/elements-fixes-surfaciques-de-la-couche-ecoline-dile-de-france1/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

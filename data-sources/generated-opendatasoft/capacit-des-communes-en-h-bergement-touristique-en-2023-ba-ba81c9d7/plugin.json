@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/base-cc-tourisme-2017/exports/json?limit=5000"
+  },
+  "description": " Le champ porte sur les h\u00f4tels de tourisme, class\u00e9s ou pas, de plus de 5 chambres et sur les campings de plus de 10 emplacements, class\u00e9s ou pas, y compris les campings r\u00e9sidentiels. Il porte \u00e9galement sur les autres h\u00e9bergements collectifs touristiques. Les statistiques sur l'offre d'h\u00e9bergements sont \u00e9tablies en relation avec les comit\u00e9s r\u00e9gionaux de tourisme (CRT) et la direction g\u00e9n\u00e9rale des entreprises (DGE). Elles sont propos\u00e9es au niveau communal pour la France (hors Mayotte). Les statistiques concernant l'h\u00f4tellerie de plein air portent sur les campings offrant des emplacements \u00e0 la client\u00e8le de passage destin\u00e9s aux touristes n'y \u00e9lisant pas domicile ainsi que sur les campings proposant des emplacements lou\u00e9s \u00e0 l'ann\u00e9e, c'est \u00e0-dire \u00e0 un seul client pour l'ensemble de la p\u00e9riode d'",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libgeo",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "codgeo": "codgeo",
+      "dep": "dep",
+      "ht023": "ht023",
+      "ht123": "ht123",
+      "ht223": "ht223",
+      "ht23": "ht23",
+      "libgeo": "libgeo",
+      "reg": "reg"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.basecctourisme2017.ba81c9d7",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Capacit\u00e9 des communes en h\u00e9bergement touristique en 2023",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "base-cc-tourisme-2017",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/base-cc-tourisme-2017/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

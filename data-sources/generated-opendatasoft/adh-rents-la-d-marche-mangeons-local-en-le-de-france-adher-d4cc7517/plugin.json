@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/adherents_mangeons_local_en_idf/exports/json?limit=5000"
+  },
+  "description": " Liste des adh\u00e9rents \u00e0 la d\u00e9marche \"Mangeons Local en \u00cele-de-France\" port\u00e9e par le CERVIA (Centre de Valorisation et d\u2019Innovation Agricole et Alimentaire de Paris \u00cele-de-France), et qui valorise les professionnels et les productions de la R\u00e9gion orient\u00e9s vers le bien-manger. Plus d'informations sur le site : http://www.mangeonslocal-en-idf.com/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commercial",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse_1": "adresse_1",
+      "adresse_2": "adresse_2",
+      "categorie": "categorie",
+      "cp": "cp",
+      "departement": "departement",
+      "nom_commercial": "nom_commercial",
+      "organisme": "organisme",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.adherentsmangeonslocalenidf.d4cc7517",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Adh\u00e9rents \u00e0 la d\u00e9marche \"Mangeons Local en \u00cele-de-France\"",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "adherents_mangeons_local_en_idf",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/adherents_mangeons_local_en_idf/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

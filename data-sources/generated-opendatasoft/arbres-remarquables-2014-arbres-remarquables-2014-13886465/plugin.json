@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/arbres-remarquables-2014/exports/json?limit=5000"
+  },
+  "description": " Cette couche de points permet de r\u00e9f\u00e9rencer les arbres remarquables dans le paysage. Cette donn\u00e9e relev\u00e9e par les techniciens \u00e0 l'aide de GPS permet de faire un inventaire en vue d\u2019une bonne connaissance de l\u2019environnement et de la constitution de parcours pour le public. L\u00e9gendes des colonnes : Nom Alias Type Description OBJECTID Identifiant SDE Identifiant d\u2019objet Identifiant SDE ID Identifiant r\u00e9f\u00e9rence Entier long Identifiant r\u00e9f\u00e9rence N_PRIF Num\u00e9ro de PRIF Court Num\u00e9ro de PRIF OPERATEUR Op\u00e9rateur Texte Op\u00e9rateur ayant ajout\u00e9 la donn\u00e9e DATE_SAIS Date de saisie Date Date de saisie NOM Nom arbre Texte Nom arbre VALIDE valid\u00e9 Texte Validation du responsable PUBLIQUE Diffusion publique Texte Diffusion publique SHAPE SHAPE Point G\u00e9om\u00e9trie NOM_PRIF NOM_PRIF Texte Nom du PRIF ESSENCE ESSENCE",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_sais": "date_sais",
+      "essence": "essence",
+      "id": "id",
+      "n_prif": "n_prif",
+      "nom": "nom",
+      "nom_prif": "nom_prif",
+      "objectid": "objectid",
+      "qte": "qte"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arbresremarquables2014.13886465",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Arbres remarquables - 2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arbres-remarquables-2014",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/arbres-remarquables-2014/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/dechets-menagers-points-dapport-volontaire-conteneur-textile/exports/json?limit=5000"
+  },
+  "description": " Localisation des points de collecte en apport volontaire destin\u00e9s au textile. Ne jetez pas vos v\u00eatements, foulards, gants et bonnets, draps et serviettes, nappes et mouchoirs, chaussures de ville et de sport, tongs et sandales\u2026, m\u00eame us\u00e9s, ils peuvent servir et \u00eatre valoris\u00e9s ! Trois op\u00e9rateurs de la collecte des textiles, Le Relais 75, Le Relais Val-de-Seine et Ecotextile, mettent \u00e0 votre disposition plus de 300 conteneurs sur le territoire parisien. Les textiles, linges et chaussures d\u00e9pos\u00e9s sont ensuite tri\u00e9s, et soit revendus pour \u00eatre r\u00e9employ\u00e9s, soit recycl\u00e9s. Plus d'informations sur Paris.fr ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "operateur": "operateur",
+      "type_emplacement": "type_emplacement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dechetsmenagerspointsdapportvolontai.6f465513",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9chets m\u00e9nagers - Points d'apport volontaire - Conteneur textile",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dechets-menagers-points-dapport-volontaire-conteneur-textile",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/dechets-menagers-points-dapport-volontaire-conteneur-textile/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

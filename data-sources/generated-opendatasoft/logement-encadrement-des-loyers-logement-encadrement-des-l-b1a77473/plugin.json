@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/logement-encadrement-des-loyers/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es pr\u00e9sente les loyers de r\u00e9f\u00e9rence par quartier, depuis la mise en place de l'encadrement des loyers en 2019. Il est mis \u00e0 jour chaque ann\u00e9e le 1er juillet et l'historique des ann\u00e9es pr\u00e9c\u00e9dentes est conserv\u00e9 . Cartographie des quartiers de localisation des immeubles, class\u00e9s par secteurs g\u00e9ographiques et typologie de logement (Nombre de pi\u00e8ces, \u00e9poque de construction, type de location (meubl\u00e9es, non meubl\u00e9es)), pr\u00e9cisant les loyers de r\u00e9f\u00e9rence, les loyers de r\u00e9f\u00e9rence major\u00e9s et les loyers de r\u00e9f\u00e9rence minor\u00e9s, exprim\u00e9s en euros par m\u00e8tre carr\u00e9 de surface habitable, sur l\u2019int\u00e9gralit\u00e9 du territoire de la Ville de Paris. L\u2019encadrement des loyers : comment \u00e7a marche? Sur Paris.fr Ce jeu de donn\u00e9es correspond au contenu de l'outil mis \u00e0 disposition sur Paris.fr : Encadrement ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_quartier",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee": "annee",
+      "epoque": "epoque",
+      "id_quartier": "id_quartier",
+      "id_zone": "id_zone",
+      "meuble_txt": "meuble_txt",
+      "nom_quartier": "nom_quartier",
+      "piece": "piece",
+      "ref": "ref"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.logementencadrementdesloyers.b1a77473",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Logement - Encadrement des loyers",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "logement-encadrement-des-loyers",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/logement-encadrement-des-loyers/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

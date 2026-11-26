@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/adresse_paris/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9es g\u00e9ographiques ponctuelles. L'adresse est constitu\u00e9e d\u2019un num\u00e9ro de voirie et du nom d\u2019une rue dans une commune. Elle permet ainsi de localiser g\u00e9ographiquement un lieu. Etendue g\u00e9ographique : Paris Fichier joint contient la description des donn\u00e9es ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "c_suf1",
+    "latitude": "geom_x_y.lat",
+    "longitude": "geom_x_y.lon",
+    "properties": {
+      "a_nvoie": "a_nvoie",
+      "b_angle": "b_angle",
+      "c_ar": "c_ar",
+      "c_suf1": "c_suf1",
+      "c_suf2": "c_suf2",
+      "c_suf3": "c_suf3",
+      "n_sq_ad": "n_sq_ad",
+      "n_voie": "n_voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.adresseparis.f8363b6f",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Adresses",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "adresse_paris",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom_x_y",
+    "homepage": "https://opendata.paris.fr/explore/dataset/adresse_paris/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

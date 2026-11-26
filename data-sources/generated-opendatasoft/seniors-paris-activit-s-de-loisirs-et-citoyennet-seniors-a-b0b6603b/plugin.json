@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/seniors-a-paris-loisirs-et-citoyennete/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es g\u00e9o-localis\u00e9es recensant l\u2019offre d\u2019activit\u00e9s \u00e0 destination des seniors parisiens. Pour favoriser l\u2019autonomie des seniors parisiens, la Ville de Paris soutient les initiatives locales contribuant au bien vieillir. Avec le concours de la Conf\u00e9rence des Financeurs de la pr\u00e9vention de la perte d\u2019autonomie de Paris, la Ville d\u00e9ploie sur le territoire parisien une offre vari\u00e9e d\u2019ateliers destin\u00e9s au plus de 60 ans. Ce jeu de donn\u00e9es permet de trouver les activit\u00e9s par th\u00e9matiques, modalit\u00e9s d\u2019accueil, types de structures et localisations. Pr\u00e9caution d\u2019usages : Les activit\u00e9s sont positionn\u00e9es \u00e0 l'adresse du lieu de leur r\u00e9alisation et sont class\u00e9es par th\u00e9matique. Certaines activit\u00e9s n'ont pas d'adresse exacte car elles se d\u00e9roulent \u00e0 distance, dans l'espace public ou dans plusieu",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_structure",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "adresse_corrigee": "adresse_corrigee",
+      "adresse_remarque": "adresse_remarque",
+      "code_postal": "code_postal",
+      "mail": "mail",
+      "nom_structure": "nom_structure",
+      "site_internet": "site_internet",
+      "telephone": "telephone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.seniorsaparisloisirsetcitoyennete.b0b6603b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Seniors \u00e0 Paris - Activit\u00e9s de loisirs et citoyennet\u00e9",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "seniors-a-paris-loisirs-et-citoyennete",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/seniors-a-paris-loisirs-et-citoyennete/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/trophee-des-etudiants-ambassadeurs/exports/json?limit=5000"
+  },
+  "description": " La R\u00e9gion r\u00e9compense les \u00e9tudiants qui, dans le cadre de leur mobilit\u00e9 \u00e0 l\u2019\u00e9tranger, participent au rayonnement \u00e0 l\u2019international de la R\u00e9gion \u00cele-de-France et de l\u2019\u00e9cosyst\u00e8me d\u2019enseignement sup\u00e9rieur-Recherche-Innovation (ESRI) francilien \u00e0 travers les actions suivantes : Faire conna\u00eetre les campus et l\u2019\u00e9cosyst\u00e8me ESRI d\u2019\u00cele-de-France aupr\u00e8s des \u00e9tudiants \u00e9trangers pour les encourager \u00e0 poursuivre leurs \u00e9tudes sup\u00e9rieures et/ou travaux de recherche en \u00cele-de-France, Faire conna\u00eetre la r\u00e9gion \u00cele-de-France et son territoire , en promouvant ses richesses, son potentiel dans des domaines vari\u00e9s de leur choix, en fonction de leurs \u00e9tudes et de leurs projets personnels (\u00e9conomie, culture, sport, patrimoine, tourisme\u2026). Le concours s\u2019adresse aux \u00e9tudiants : domicili\u00e9s en \u00cele-de-France, inscrit",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "prenom",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "annee_de_depart": "annee_de_depart",
+      "etablissement_en_idf": "etablissement_en_idf",
+      "mois_de_depart": "mois_de_depart",
+      "mois_de_retour": "mois_de_retour",
+      "niveau_de_formation": "niveau_de_formation",
+      "prenom": "prenom",
+      "projet": "projet",
+      "promotion": "promotion"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tropheedesetudiantsambassadeurs.817a2086",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Troph\u00e9e des \u00e9tudiants ambassadeurs",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "trophee-des-etudiants-ambassadeurs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/trophee-des-etudiants-ambassadeurs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

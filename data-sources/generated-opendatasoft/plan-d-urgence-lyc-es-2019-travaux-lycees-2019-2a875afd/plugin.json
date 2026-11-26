@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/travaux-lycees-2019/exports/json?limit=5000"
+  },
+  "description": " Avec 593 M\u20ac engag\u00e9s en 2019, la R\u00e9gion augmente significativement son investissement en faveur de la r\u00e9novation du patrimoine des lyc\u00e9es. Elle accompagne les \u00e9volutions territoriales et les \u00e9volutions de formation pour les jeunes. 17 op\u00e9rations livr\u00e9es en 2019 18 chantiers en cours en 2019 6 op\u00e9rations en 2019 (2 op\u00e9rations dans le lyc\u00e9e de Cachan) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geom.lat",
+    "longitude": "geom.lon",
+    "properties": {
+      "autres": "autres",
+      "cites_m": "cites_m",
+      "commune": "commune",
+      "metier": "metier",
+      "num": "num",
+      "patronyme": "patronyme",
+      "type": "type",
+      "uai": "uai"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.travauxlycees2019.2a875afd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Plan d'urgence lyc\u00e9es 2019",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "travaux-lycees-2019",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/travaux-lycees-2019/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

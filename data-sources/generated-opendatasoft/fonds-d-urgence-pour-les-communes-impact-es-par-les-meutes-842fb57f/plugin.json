@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/fonds-d-urgence-pour-les-communes-impactees-par-les-emeutes-de-l-ete-2023/exports/json?limit=5000"
+  },
+  "description": " \u00c0 la suite des \u00e9meutes qui ont eu lieu au d\u00e9but de l\u2019\u00e9t\u00e9 2023 et qui ont provoqu\u00e9 d\u2019importantes d\u00e9gradations de b\u00e2timents publics franciliens, la R\u00e9gion avait rapidement mis en place un fonds d\u2019urgence de plus de 20 millions d\u2019euros pour venir en aide aux communes touch\u00e9es et reconstruire, partout en \u00cele-de-France. Avec 18 millions d\u2019euros allou\u00e9es aux communes et 2 millions d\u2019euros aux commer\u00e7ants et aux artisans franciliens, le fonds d\u2019urgence prend la forme d\u2019avances remboursables allant jusqu\u2019\u00e0 70% de prise en charge. Apr\u00e8s \u00e9tudes des dossiers, 41 communes r\u00e9parties dans tous les d\u00e9partements de petites et grandes couronnes recevront des avances remboursables pour pallier les d\u00e9g\u00e2ts caus\u00e9s lors des \u00e9meutes pour un montant total de 11,3 M\u20ac. Le jeu de donn\u00e9es dresse la liste des 41 comm",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "beneficiaire",
+    "latitude": "centroid.lat",
+    "longitude": "centroid.lon",
+    "properties": {
+      "beneficiaire": "beneficiaire",
+      "c_insee": "c_insee",
+      "departement": "departement",
+      "dpt": "dpt",
+      "montant_de_l_avance": "montant_de_l_avance",
+      "num": "num",
+      "operations": "operations"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fondsdurgencepourlescommunesimpactee.842fb57f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Fonds d\u2019urgence pour les communes impact\u00e9es par les \u00e9meutes de l'\u00e9t\u00e9 2023",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fonds-d-urgence-pour-les-communes-impactees-par-les-emeutes-de-l-ete-2023",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "centroid",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/fonds-d-urgence-pour-les-communes-impactees-par-les-emeutes-de-l-ete-2023/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/nuits-des-musees-2017/exports/json?limit=5000"
+  },
+  "description": " Programme de la 13\u00e8me \u00e9dition de la Nuit des mus\u00e9es du samedi 20 mai 2017. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "contributeur_nom",
+    "latitude": "lat_lon.lat",
+    "longitude": "lat_lon.lon",
+    "properties": {
+      "description_de": "description_de",
+      "identifiant": "identifiant",
+      "titre_de": "titre_de",
+      "titre_en": "titre_en",
+      "titre_es": "titre_es",
+      "titre_fr": "titre_fr",
+      "titre_it": "titre_it",
+      "titre_pl": "titre_pl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.nuitsdesmusees2017.d0d217e6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Nuit des mus\u00e9es 2017",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "nuits-des-musees-2017",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "lat_lon",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/nuits-des-musees-2017/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/services-disponibles-bureaux-de-poste-agences-postales-relais-poste/exports/json?limit=5000"
+  },
+  "description": " Liste des points de contact du r\u00e9seau postal fran\u00e7ais (bureaux de poste, agences postales et relais poste), incluant leur caract\u00e9ristique, l'adresse, les coordonn\u00e9es de g\u00e9olocalisation, les principaux services associ\u00e9s (distributeur de billets, affranchissement libre-service, etc) et les \u00e9quipements d'accessibilit\u00e9. D\u00e9finition des \u00e9quipements d\u2019accessibilit\u00e9. \u00c9quipement D\u00e9finition Boucle magn\u00e9tique en \u00e9tat de fonctionnement Dispositif d\u2019amplification de la voix au niveau d\u2019un guichet pour les personnes malentendantes. Entr\u00e9e autonome en fauteuil roulant possible Entr\u00e9e de largeur suffisante, sans marche, avec une porte l\u00e9g\u00e8re. Absence de ressaut de plus de 2 cm de haut Au seuil de la porte, il est tol\u00e9r\u00e9 une petite marche ou ressaut d'une hauteur maximale de 2 cm. Au-del\u00e0, l'acc\u00e8s est non",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "accessibilite_entree_autonome_en_fauteuil_roulant_possible",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "caracteristique_du_site": "caracteristique_du_site",
+      "complement_d_adresse": "complement_d_adresse",
+      "identifiant_a": "identifiant_a",
+      "identifiant_r": "identifiant_r",
+      "libelle_du_site": "libelle_du_site",
+      "lieu_dit": "lieu_dit",
+      "site_acores_de_rattachement": "site_acores_de_rattachement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.servicesdisponiblesbureauxdeposteage.80e93aaf",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Services disponibles en bureaux de poste, agences postales et relais poste",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "services-disponibles-bureaux-de-poste-agences-postales-relais-poste",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/services-disponibles-bureaux-de-poste-agences-postales-relais-poste/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/budget-participatif-handicap/exports/json?limit=5000"
+  },
+  "description": " Afin de permettre \u00e0 tous les Franciliens de devenir acteurs de sa politique solidaire, la R\u00e9gion \u00cele-de-France a lanc\u00e9, en mars 2024, son 1er Budget participatif handicap, ouvert aux projets des collectivit\u00e9s et associations franciliennes. Du 6 juillet au 8 septembre 2024, le public a vot\u00e9 parmi les 321 projets propos\u00e9s et 130 d'entre eux ont \u00e9t\u00e9 retenus. Pour chacun des projets retenus, le jeu de donn\u00e9es propose : Type et nom de la structure porteuse du projet la th\u00e9matique parmi citoyennet\u00e9 culture enseignement et la p\u00e9dagogie formation et l\u2019emploi sant\u00e9, le bien-\u00eatre, la lutte contre l\u2019isolement s\u00e9curit\u00e9 des personnes sport Nom du projet et sa description Adresse du projet Nombre de votes Lien vers la description compl\u00e8te du projet Lien \u00e9ventuel vers un visuel ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_projet",
+    "latitude": "coordonnees_geographiques.lat",
+    "longitude": "coordonnees_geographiques.lon",
+    "properties": {
+      "adresse_siege_social": "adresse_siege_social",
+      "edition": "edition",
+      "id": "id",
+      "nom_du_projet": "nom_du_projet",
+      "porteur": "porteur",
+      "ref_mesdemarches": "ref_mesdemarches",
+      "structure": "structure",
+      "thematique": "thematique"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.budgetparticipatifhandicap.7fe74e68",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Projets laur\u00e9ats du budget participatif handicap",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "budget-participatif-handicap",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geographiques",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/budget-participatif-handicap/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

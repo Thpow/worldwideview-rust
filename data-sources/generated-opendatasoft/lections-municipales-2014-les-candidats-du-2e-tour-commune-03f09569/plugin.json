@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/elections-municipales-2014-les-candidats-du-2e-tour-communes-de-moins-de-1000-ha/exports/json?limit=5000"
+  },
+  "description": " \u00c9lections municipales 2014, 2\u00e8me tour : liste des candidats dans les communes franciliennes de moins de 1000 habitants. Ces listes sont publi\u00e9es sous r\u00e9serve d\u2019erreurs de saisies \u00e9ventuelles. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "code_commune": "code_commune",
+      "code_du_departement": "code_du_departement",
+      "code_insee": "code_insee",
+      "date_de_l_export": "date_de_l_export",
+      "libelle_commune": "libelle_commune",
+      "libelle_du_departement": "libelle_du_departement",
+      "ndeg_de_depot_du_candidat": "ndeg_de_depot_du_candidat",
+      "sexe": "sexe"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.electionsmunicipales2014lescandidats.03f09569",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9lections municipales 2014 - Les candidats du 2e tour (communes de moins de 1000 hab.)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "elections-municipales-2014-les-candidats-du-2e-tour-communes-de-moins-de-1000-ha",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/elections-municipales-2014-les-candidats-du-2e-tour-communes-de-moins-de-1000-ha/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

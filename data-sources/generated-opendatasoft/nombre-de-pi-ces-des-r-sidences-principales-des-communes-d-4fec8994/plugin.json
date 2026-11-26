@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/nombre-pieces-residences-principales-communes-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Il s'agit des r\u00e9sidences principales selon le nombre de pi\u00e8ces du logement.Une pi\u00e8ce est d\u00e9finie comme une pi\u00e8ce \u00e0 usage d'habitation (y compris la cuisine si sa surface exc\u00e8de 12 m\u00b2) ainsi que les pi\u00e8ces annexes non c\u00e9d\u00e9es \u00e0 des tiers (chambres de service...). Ne sont pas compt\u00e9es les pi\u00e8ces \u00e0 usage exclusivement professionnel ainsi que les entr\u00e9es, couloirs, salles de bain, ... ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "objectid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "insee": "insee",
+      "nb_rp_1p": "nb_rp_1p",
+      "nb_rp_2p": "nb_rp_2p",
+      "nb_rp_3p": "nb_rp_3p",
+      "nb_rp_4p": "nb_rp_4p",
+      "nb_rp_5p": "nb_rp_5p",
+      "objectid": "objectid",
+      "txrp1p": "txrp1p"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.nombrepiecesresidencesprincipalescom.4fec8994",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Nombre de pi\u00e8ces des r\u00e9sidences principales des communes d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "nombre-pieces-residences-principales-communes-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/nombre-pieces-residences-principales-communes-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

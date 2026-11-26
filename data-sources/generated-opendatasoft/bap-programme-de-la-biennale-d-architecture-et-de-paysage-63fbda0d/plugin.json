@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/bap-programme-de-la-biennale-d-architecture-et-de-paysage/exports/json?limit=5000"
+  },
+  "description": " Le grand \u00e9v\u00e9nement de la R\u00e9gion consacr\u00e9 \u00e0 l'urbanisme, au paysagisme et \u00e0 l'architecture est de retour. Du 7 mai au 13 juillet 2025 \u00e0 Versailles, la 3e \u00e9dition de la Bap! invite \u00e0 des conf\u00e9rences, d\u00e9bats, ateliers participatifs et expos sur le th\u00e8me de \u00ab la ville vivante \u00bb, qui s'adapte aux changements climatiques tout en pr\u00e9servant le vivant. La Biennale est un \u00e9v\u00e9nement organis\u00e9 par la R\u00e9gion : Gratuit, Ouvert aux professionnels de l'urbanisme comme au grand public, Qui s'appuie sur l'expertise de nombreux partenaires : collectivit\u00e9s locales, organismes associ\u00e9s de la R\u00e9gion (Institut Paris Region et \u00cele-de-France Nature), \u00e9coles nationales sup\u00e9rieures d\u2019architecture et du paysage, \u00e9tablissements culturels nationaux et \u00e9tablissements d\u2019am\u00e9nagement. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "location_name",
+    "latitude": "location_coordinates.lat",
+    "longitude": "location_coordinates.lon",
+    "properties": {
+      "canonicalurl": "canonicalurl",
+      "conditions_fr": "conditions_fr",
+      "description_fr": "description_fr",
+      "longdescription_fr": "longdescription_fr",
+      "slug": "slug",
+      "title_fr": "title_fr",
+      "type_devenement": "type_devenement",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bapprogrammedelabiennaledarchitectur.63fbda0d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Bap ! Programme de la Biennale d'architecture et de paysage",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bap-programme-de-la-biennale-d-architecture-et-de-paysage",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location_coordinates",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/bap-programme-de-la-biennale-d-architecture-et-de-paysage/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

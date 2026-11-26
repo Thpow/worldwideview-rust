@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/polarites-sdrif-e/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9e surfacique du poste de l\u00e9gende \"Polarit\u00e9 constitu\u00e9e d'une ou plusieurs communes\" . Voir la carte Ma\u00eetriser le d\u00e9veloppement urbain Voir la carte D\u00e9velopper l'ind\u00e9pendance productive r\u00e9gionale Les polarit\u00e9s sont des communes ou ensembles de communes structurant les bassins de vie franciliens par leur r\u00f4le dans l'accueil d'\u00e9quipements, commerces et services, d'emplois, ainsi que par l'organisation de bassins locaux de d\u00e9placements. Le SDRIF-E identifie un r\u00e9seau de polarit\u00e9s existantes ou en devenir \u00e0 partir de trois crit\u00e8res : pr\u00e9sence d'une centralit\u00e9 ; concentration d'emplois ; qualit\u00e9 de la desserte en transports. L'exigence associ\u00e9e \u00e0 chacun de ces crit\u00e8res pour constituer une polarit\u00e9 varie selon les territoires r\u00e9gionaux et tient compte du potentiel foncier (projets urbains en",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_polarite",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "importance": "importance",
+      "liste_com": "liste_com",
+      "nom_polarite": "nom_polarite",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.polaritessdrife.ead7825a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Polarit\u00e9s constitu\u00e9es d'une ou plusieurs communes - SDRIF-E",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "polarites-sdrif-e",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/polarites-sdrif-e/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

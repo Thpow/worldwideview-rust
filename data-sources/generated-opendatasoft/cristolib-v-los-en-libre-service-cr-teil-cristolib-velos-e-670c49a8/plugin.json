@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/cristolib_-_velos_en_libre-service_a_creteil/exports/json?limit=5000"
+  },
+  "description": " V\u00e9los en libre-service \u00e0 Cr\u00e9teil. Champs : num\u00e9ro, adresse de la station, latitude et longitud ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "address": "address",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "name": "name",
+      "number": "number"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cristolibvelosenlibreserviceacreteil.670c49a8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cristolib - v\u00e9los en libre-service \u00e0 Cr\u00e9teil",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cristolib_-_velos_en_libre-service_a_creteil",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/cristolib_-_velos_en_libre-service_a_creteil/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

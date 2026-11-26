@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/volumesbatisparis/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9e vecteur qui d\u00e9crit les b\u00e2timents de mani\u00e8re d\u00e9taill\u00e9e en diff\u00e9renciant les b\u00e2tis en fonction de leur hauteur et des parties en saillie ou en retrait, d\u00e9finissant ainsi des volumes. Vous trouverez en pi\u00e8ce jointe une notice d\u00e9crivant les valeurs attributaires et la mod\u00e9lisation g\u00e9om\u00e9trique des b\u00e2timents. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "c_nat_b",
+    "latitude": "geom_x_y.lat",
+    "longitude": "geom_x_y.lon",
+    "properties": {
+      "b_rdc": "b_rdc",
+      "c_nat_b": "c_nat_b",
+      "c_src": "c_src",
+      "l_nat_b": "l_nat_b",
+      "l_src": "l_src",
+      "m2": "m2",
+      "m2_pl_tot": "m2_pl_tot",
+      "nb_pl": "nb_pl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.volumesbatisparis.2522e363",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Volumes b\u00e2tis",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "volumesbatisparis",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom_x_y",
+    "homepage": "https://opendata.paris.fr/explore/dataset/volumesbatisparis/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

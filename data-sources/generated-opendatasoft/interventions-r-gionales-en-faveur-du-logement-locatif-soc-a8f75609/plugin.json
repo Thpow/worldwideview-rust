@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/interventions-regionales-logement-locatif-social-jeunes-2004-2009/exports/json?limit=5000"
+  },
+  "description": " Affectations d'autorisations de programme vot\u00e9es en commission permanente en faveur du logement locatif social (subvention d'investissement \u00e0 l'op\u00e9ration). Ce jeu concerne la cr\u00e9ation / r\u00e9habilitation de r\u00e9sidences pour jeunes. Attention : la g\u00e9olocalisation est parfois impr\u00e9cise. Pr\u00e9cisions : Les noms de certains b\u00e9n\u00e9ficiaires ont \u00e9volu\u00e9s dans le temps et les saisies ne sont pas toujours identiques m\u00eame si, in fine, il s\u2019agit du m\u00eame op\u00e9rateur. Les donn\u00e9es portent sur des affectations d\u2019AP (Autorisations de Programme) et ne pr\u00e9supposent pas du versement des CP (Cr\u00e9dits de Paiement) qui rel\u00e8vent de l\u2019application du RBF (R\u00e8glement Budg\u00e9taire et Financier) et des donn\u00e9es transmises par chaque b\u00e9n\u00e9ficiaire. Certaines appellations sont propres \u00e0 la R\u00e9gion (PLUS mixit\u00e9, renouvellement, accrois",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "annee": "annee",
+      "beneficiaire": "beneficiaire",
+      "commune": "commune",
+      "departement": "departement",
+      "gestionnaire": "gestionnaire",
+      "logements": "logements",
+      "places": "places"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.interventionsregionaleslogementlocat.a8f75609",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Interventions r\u00e9gionales en faveur du logement locatif social (cr\u00e9ation et r\u00e9habilitation (data.iledefrance.fr)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "interventions-regionales-logement-locatif-social-jeunes-2004-2009",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/interventions-regionales-logement-locatif-social-jeunes-2004-2009/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

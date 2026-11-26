@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/velo_deviation_montage_jop2024/exports/json?limit=5000"
+  },
+  "description": " Dans le cadre de l\u2019organisation des jeux olympiques et paralympiques Paris 2024, - Des itin\u00e9raires cyclables sont rendus inaccessibles afin de permettre l\u2019organisation de l\u2019\u00e9v\u00e9nement. - Des itin\u00e9raires cyclables de contournement sont propos\u00e9s en substitution des itin\u00e9raires inaccessibles. Ces itin\u00e9raires utilisent des infrastructures pr\u00e9existantes ou sp\u00e9cifiquement mises en place pour le contournement. https://www.paris.fr/pages/des-circulations-velo-modifiees-pour-l-organisation-des-jeux-26937 Nom du champ Traduction/explication activation_hours Plage d\u2019activation de la mesure. Syntaxe au format OSM https://wiki.openstreetmap.org/wiki/Key:opening_hours Outil de lecture disponible https://projets.pavie.info/yohours/ category - restricted_area Cat\u00e9gorie - zones ferm\u00e9es aux cyclistes commen",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "category": "category",
+      "end_date": "end_date",
+      "last_edited_date": "last_edited_date",
+      "name": "name",
+      "oneway_bicycle": "oneway_bicycle",
+      "opening_hours": "opening_hours",
+      "st_length_shape": "st_length_shape",
+      "start_date": "start_date"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.velodeviationmontagejop2024.e0db9fda",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Paris 2024 \u2013 v\u00e9lo \u2013 d\u00e9viations et restrictions d\u2019itin\u00e9raires cyclables en lien avec",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "velo_deviation_montage_jop2024",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/velo_deviation_montage_jop2024/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

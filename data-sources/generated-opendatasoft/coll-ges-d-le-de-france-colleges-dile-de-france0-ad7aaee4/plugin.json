@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/colleges-dile-de-france0/exports/json?limit=5000"
+  },
+  "description": "[Situation 2015] Ce jeu de donn\u00e9es repr\u00e9sente les coll\u00e8ges d'\u00cele-de-France avec les effectifs \u00e0 la rentr\u00e9e 2015. Les coll\u00e8ges sont localis\u00e9s en priorit\u00e9 \u00e0 l'adresse puis au centre de la voie lorsque le num\u00e9ro n'a pas \u00e9t\u00e9 trouv\u00e9 voire au centre de la commune quand la voie est inconnue. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomcom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "dep": "dep",
+      "insee": "insee",
+      "niv_nom2": "niv_nom2",
+      "niv_nom3": "niv_nom3",
+      "nom": "nom",
+      "nomcom": "nomcom",
+      "numthem": "numthem"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.collegesdiledefrance0.ad7aaee4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Coll\u00e8ges d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "colleges-dile-de-france0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/colleges-dile-de-france0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

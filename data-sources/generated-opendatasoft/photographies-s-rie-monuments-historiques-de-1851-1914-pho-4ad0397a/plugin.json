@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/photographies-serie-monuments-historiques-1851-a-1914/exports/json?limit=5000"
+  },
+  "description": " Ce jeu est issu du jeu \"Photographies s\u00e9rie \u00ab Monuments historiques \u00bb de 1851 \u00e0 1914\" publi\u00e9 sur Data.gouv.fr qui recense les 38 144 premi\u00e8res photographies du fonds Monument Historique de la M\u00e9diath\u00e8que de l\u2019Architecture et du Patrimoine, inventori\u00e9es dans les sept premiers registres d\u2019inventaire ; depuis la mission h\u00e9liographique (1851) jusqu'en 1914. Notices textes et images issues de la base M\u00e9moire. Le fonds MH comprend plus de 300 000 images et est en cours de num\u00e9risation. Les images en ligne sont des n\u00e9gatifs qui ont \u00e9t\u00e9 positiv\u00e9s. N.B.: Le jeu original a \u00e9t\u00e9 r\u00e9gionalis\u00e9 (seules les photographies des monuments historiques situ\u00e9s dans la R\u00e9gion \u00cele-de-France ont \u00e9t\u00e9 conserv\u00e9es) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "com": "com",
+      "dpt": "dpt",
+      "edif": "edif",
+      "insee": "insee",
+      "nump": "nump",
+      "ref": "ref",
+      "reg": "reg"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.photographiesseriemonumentshistoriqu.4ad0397a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Photographies s\u00e9rie \u00ab Monuments historiques \u00bb de 1851 \u00e0 1914",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "photographies-serie-monuments-historiques-1851-a-1914",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/photographies-serie-monuments-historiques-1851-a-1914/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/bassins-demploi-dile-de-france/exports/json?limit=5000"
+  },
+  "description": "[Situation 2019] Les Bassins d\u2019Emploi traduisent la volont\u00e9 conjointe de l\u2019\u00c9tat et de la R\u00e9gion de proposer une carte partag\u00e9e pour la croissance et l\u2019emploi en Ile-de-France. Ils ont pour objectif la rationalisation de l\u2019intervention publique, le renforcement de la coh\u00e9rence et de l\u2019efficacit\u00e9 des politiques publiques. Ces p\u00e9rim\u00e8tres g\u00e9ographiques en Bassins constituent notamment l\u2019\u00e9chelle de r\u00e9f\u00e9rence pertinente pour identifier les besoins en comp\u00e9tences au regard des enjeux \u00e9conomiques des territoires (et plus particuli\u00e8rement les m\u00e9tiers en tension), afin de d\u00e9finir une offre de formation professionnelle, \u00e0 la fois initiale (en particulier l\u2019apprentissage) et continue, et d\u2019orientation tout au long de la vie adapt\u00e9e aux r\u00e9alit\u00e9s du tissu \u00e9conomique et aux besoins des populations. Consu",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "beef_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "beef_id": "beef_id",
+      "beef_nbcom": "beef_nbcom",
+      "beef_nom": "beef_nom",
+      "date": "date",
+      "nom_region": "nom_region",
+      "objectid": "objectid",
+      "objectid_1": "objectid_1",
+      "source": "source"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bassinsdemploidiledefrance.2dd48822",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Bassins d'emploi d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bassins-demploi-dile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/bassins-demploi-dile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

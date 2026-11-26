@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/subventions-equipements-et-plateformes-scientifiques-et-technologiques-sesame/exports/json?limit=5000"
+  },
+  "description": " Le dispositif \u00ab \u00e9quipements et plateformes scientifiques et technologiques (SESAME) \u00bb vise \u00e0 cofinancer des \u00e9quipements scientifiques n\u00e9cessaires au fonctionnement des laboratoires de recherche publics franciliens pour mener des projets d\u2019envergure ou pour la r\u00e9alisation d\u2019un dispositif exp\u00e9rimental original de recherche. Avec SESAME, la R\u00e9gion soutient les projets dont le co\u00fbt total est compris entre 0,2 M\u20ac et 5 M\u20ac HT et dont la th\u00e9matique ne s'inscrit pas dans celle de Genopole ou dans l'un des 13 Domaines d'int\u00e9r\u00eat majeur (DIM). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle_du_laboratoire_d_execution",
+    "latitude": "pointgeographique.lat",
+    "longitude": "pointgeographique.lon",
+    "properties": {
+      "annee": "annee",
+      "discipline": "discipline",
+      "dispositif": "dispositif",
+      "projet": "projet",
+      "rapport": "rapport",
+      "type_de_depenses": "type_de_depenses",
+      "type_de_projets": "type_de_projets",
+      "types_d_equipements": "types_d_equipements"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.subventionsequipementsetplateformess.29987ece",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Subventions \u00c9quipements et plateformes scientifiques et technologiques (Sesame)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "subventions-equipements-et-plateformes-scientifiques-et-technologiques-sesame",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "pointgeographique",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/subventions-equipements-et-plateformes-scientifiques-et-technologiques-sesame/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

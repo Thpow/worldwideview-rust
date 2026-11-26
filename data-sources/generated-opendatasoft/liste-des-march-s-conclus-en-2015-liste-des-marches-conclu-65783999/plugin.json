@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/liste-des-marches-conclus-en-2015/exports/json?limit=5000"
+  },
+  "description": " Liste des march\u00e9s publics (travaux, services et fournitures) conclus par la R\u00e9gion \u00cele-de-France en 2015. Informations disponibles : objet du march\u00e9, nature, date de notification, attributaires et leur code postal, seuils des march\u00e9s et montant HT. NB. Les donn\u00e9es sont g\u00e9ocod\u00e9es au centre des villes et non \u00e0 l'adresse de l'attributaire. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "objet_du_marche",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "attributaire": "attributaire",
+      "code_postal": "code_postal",
+      "date_de_notification": "date_de_notification",
+      "montanteurht": "montanteurht",
+      "nature": "nature",
+      "objet_du_marche": "objet_du_marche",
+      "tranche": "tranche",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedesmarchesconclusen2015.65783999",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Liste des march\u00e9s conclus en 2015",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-marches-conclus-en-2015",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/liste-des-marches-conclus-en-2015/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

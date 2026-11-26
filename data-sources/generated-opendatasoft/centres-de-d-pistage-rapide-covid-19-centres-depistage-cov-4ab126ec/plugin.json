@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/centres-depistage-covid-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Centres de d\u00e9pistage antig\u00e9nique CoVid : localisation et temps d'attente des r\u00e9sultats des tests. D\u00e9pistage gratuit et sans rendez-vous. Test rapide antig\u00e9nique par pr\u00e9l\u00e8vement nasopharyng\u00e9. Pour plus d'information : Covid-19, maintenant des centres de d\u00e9pistage rapide pr\u00e8s des gares ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_centre_de_depistage",
+    "latitude": "geolocalisation.lat",
+    "longitude": "geolocalisation.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune": "commune",
+      "complement": "complement",
+      "fid": "fid",
+      "gare": "gare",
+      "nom_du_centre_de_depistage": "nom_du_centre_de_depistage",
+      "objectid": "objectid",
+      "ouvert_ferme": "ouvert_ferme"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.centresdepistagecovidiledefrance.4ab126ec",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Centres de d\u00e9pistage rapide CoVid-19",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "centres-depistage-covid-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/centres-depistage-covid-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/nombre-de-fonctions-medicales-et-paramedicales-par-commune-ou-arrondissement-bas/exports/json?limit=5000"
+  },
+  "description": " La base permanente des \u00e9quipements (BPE), produite par l'INSEE, est destin\u00e9e \u00e0 fournir le niveau d'\u00e9quipement et de services rendus par un territoire \u00e0 la population. Ce jeu de donn\u00e9es d\u00e9nombre les fonctions m\u00e9dicales et param\u00e9dicales au niveau communal (arrondissement de Paris et commune). Liste des variables : M\u00e9decin omnipraticien ; Sp\u00e9cialiste en cardiologie ; Sp\u00e9cialiste en dermatologie v\u00e9n\u00e9r\u00e9ologie ; Sp\u00e9cialiste en gyn\u00e9cologie m\u00e9dicale ; Sp\u00e9cialiste en gyn\u00e9cologie obst\u00e9trique ; Sp\u00e9cialiste en gastro-ent\u00e9rologie h\u00e9patologie ; Sp\u00e9cialiste en psychiatrie ; Sp\u00e9cialiste en ophtalmologie ; Sp\u00e9cialiste en oto-rhino-laryngologie ; Sp\u00e9cialiste en p\u00e9diatrie ; Sp\u00e9cialiste en pneumologie ; Sp\u00e9cialiste en radiodiagnostic et imagerie m\u00e9dicale ; Sp\u00e9cialiste en stomatologie ; Chirurgien dentiste ; ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle_de_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arrondissement": "arrondissement",
+      "canton_ville": "canton_ville",
+      "departement": "departement",
+      "departement_commune": "departement_commune",
+      "libelle_de_commune": "libelle_de_commune",
+      "population_2010": "population_2010",
+      "unite_urbaine": "unite_urbaine",
+      "zone_d_emploi": "zone_d_emploi"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.nombredefonctionsmedicalesetparamedi.665a3ab5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Nombre de fonctions m\u00e9dicales et param\u00e9dicales par commune ou arrondissement (base permanente",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "nombre-de-fonctions-medicales-et-paramedicales-par-commune-ou-arrondissement-bas",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/nombre-de-fonctions-medicales-et-paramedicales-par-commune-ou-arrondissement-bas/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

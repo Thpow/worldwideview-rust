@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/les-enseignants-non-permanents-des-etablissements-publics-de-l-enseignement-supe/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es pr\u00e9sente les effectifs par \u00e9tablissement d' enseignants non permanents en activit\u00e9, affect\u00e9s dans les \u00e9tablissements publics sous tutelle du minist\u00e8re en charge de l\u2019Enseignement sup\u00e9rieur et de la Recherche de 2012-2013 \u00e0 2023-2024. Les donn\u00e9es proviennent d\u2019une enqu\u00eate annuelle r\u00e9alis\u00e9e aupr\u00e8s des \u00e9tablissements et portent sur les enseignants non permanents : doctorants contractuels, ATER, enseignants invit\u00e9s et associ\u00e9s, lecteurs de langues \u00e9trang\u00e8res, ma\u00eetres de langue et r\u00e9p\u00e9titeurs de l\u2019INALCO, contractuels sur emploi du second degr\u00e9 ou LRU, hors sant\u00e9, en fonction au cours d\u2019une ann\u00e9e universitaire. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "rentree",
+    "latitude": "etablissement_coordonnees.lat",
+    "longitude": "etablissement_coordonnees.lon",
+    "properties": {
+      "categorie_personnels": "categorie_personnels",
+      "code_groupe_cnu": "code_groupe_cnu",
+      "etablissement_lib": "etablissement_lib",
+      "etablissement_type": "etablissement_type",
+      "grande_discipline": "grande_discipline",
+      "groupe_cnu": "groupe_cnu",
+      "rentree": "rentree",
+      "sexe": "sexe"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lesenseignantsnonpermanentsdesetabli.bc9dc849",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les enseignants non permanents des \u00e9tablissements publics de l'enseignement sup\u00e9rieur",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "les-enseignants-non-permanents-des-etablissements-publics-de-l-enseignement-supe",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "etablissement_coordonnees",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/les-enseignants-non-permanents-des-etablissements-publics-de-l-enseignement-supe/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

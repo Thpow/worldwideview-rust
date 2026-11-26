@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/taille-des-menages-des-communes-dile-de-france-donnee-insee0/exports/json?limit=5000"
+  },
+  "description": " [Situation 2022] Un m\u00e9nage, au sens du recensement de la population, d\u00e9signe l'ensemble des personnes qui partagent la m\u00eame r\u00e9sidence principale, sans que ces personnes soient n\u00e9cessairement unies par des liens de parent\u00e9. Un m\u00e9nage peut \u00eatre constitu\u00e9 d'une seule personne. Il y a \u00e9galit\u00e9 entre le nombre de m\u00e9nages et le nombre de r\u00e9sidences principales. Remarque : les personnes vivant dans des habitations mobiles, les mariniers, les sans-abris, et les personnes vivant en communaut\u00e9 (foyers de travailleurs, maisons de retraite, r\u00e9sidences universitaires, maisons de d\u00e9tention\u2026) sont consid\u00e9r\u00e9es comme vivant hors m\u00e9nage. Consulter la m\u00e9tadonn\u00e9e ( PDF ) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "com_arm_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "com_arm_name": "com_arm_name",
+      "insee": "insee",
+      "objectid": "objectid",
+      "txmen1pers": "txmen1pers",
+      "txmen2pers": "txmen2pers",
+      "txmen3pers": "txmen3pers",
+      "txmen4pers": "txmen4pers",
+      "txmen5pers": "txmen5pers"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tailledesmenagesdescommunesdiledefra.1bc90edf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Taille des m\u00e9nages des communes d'\u00cele-de-France (donn\u00e9es Insee)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "taille-des-menages-des-communes-dile-de-france-donnee-insee0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/taille-des-menages-des-communes-dile-de-france-donnee-insee0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

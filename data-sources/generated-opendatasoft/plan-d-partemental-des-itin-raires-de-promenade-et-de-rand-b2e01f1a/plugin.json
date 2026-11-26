@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/plan-departemental-des-itineraires-de-promenade-et-de-randonnee/exports/json?limit=5000"
+  },
+  "description": " Localisation des tron\u00e7ons de promenades (PR) et de randonn\u00e9es (GR) Le PDIPR recense les itin\u00e9raires ouverts \u00e0 la randonn\u00e9e p\u00e9destre et \u00e9questre dans tous les d\u00e9partements fran\u00e7ais. Soumis \u00e0 l\u2019accord des Conseils municipaux des 36 communes du d\u00e9partement, il a \u00e9t\u00e9 adopt\u00e9 par le Conseil d\u00e9partemental des Hauts-de-Seine le 29 avril 2011.Par d\u00e9lib\u00e9ration du 15 avril 2019, l\u2019Assembl\u00e9e d\u00e9partementale des Hauts-de-Seine a vot\u00e9 favorablement la mise \u00e0 jour du plan d\u00e9partemental des itin\u00e9raires de promenade et de randonn\u00e9e (PDIPR), conform\u00e9ment \u00e0 la proc\u00e9dure pr\u00e9vue par la loi. Aujourd'hui, le PDIPR repr\u00e9sente 480 kilom\u00e8tres de randonn\u00e9es p\u00e9destres, \u00e9questres ou cyclistes sillonnant le d\u00e9partement. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "departement",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "departement": "departement",
+      "pdipr_cavalier": "pdipr_cavalier",
+      "pdipr_cyclable": "pdipr_cyclable",
+      "pdipr_pieton": "pdipr_pieton",
+      "pr1": "pr1",
+      "pr2": "pr2",
+      "pr3": "pr3",
+      "pr4": "pr4"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.plandepartementaldesitinerairesdepro.b2e01f1a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Plan D\u00e9partemental des Itin\u00e9raires de Promenade et de Randonn\u00e9e (PDIPR) - Hauts-de-Seine",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plan-departemental-des-itineraires-de-promenade-et-de-randonnee",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/plan-departemental-des-itineraires-de-promenade-et-de-randonnee/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

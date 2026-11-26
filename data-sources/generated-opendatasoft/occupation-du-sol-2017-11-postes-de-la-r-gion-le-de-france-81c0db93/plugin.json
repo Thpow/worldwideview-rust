@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/mode-doccupation-du-sol-mos-en-11-postes-en-2017/exports/json?limit=5000"
+  },
+  "description": "[Situation 2017] Mode d'occupation du sol en \u00cele-de-France en 2017 en 11 postes de l\u00e9gende. Cette couche remplace les versions pr\u00e9c\u00e9dentes. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "insee": "insee",
+      "mos2017_11": "mos2017_11",
+      "objectid": "objectid",
+      "st_areasha": "st_areasha",
+      "st_lengths": "st_lengths"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.modedoccupationdusolmosen11postesen2.81c0db93",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Occupation du sol 2017 \u00e0 11 Postes de la r\u00e9gion \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mode-doccupation-du-sol-mos-en-11-postes-en-2017",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/mode-doccupation-du-sol-mos-en-11-postes-en-2017/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

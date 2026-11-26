@@ -1,4 +1,4 @@
-# Prix des carburants - Flux Quotidien
+# Prix des carburants - Flux Quotidien (public.opendatasoft.com)
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

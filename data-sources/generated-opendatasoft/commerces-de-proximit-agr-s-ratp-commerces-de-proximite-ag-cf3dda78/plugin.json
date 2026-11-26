@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/commerces-de-proximite-agrees-ratp/exports/json?limit=5000"
+  },
+  "description": " Les commerces de proximit\u00e9 (librairies, points presse, d\u00e9bitants de tabac...) sont \u00e0 la disposition des voyageurs pour l'achat de carnets de Tickets t+ et les rechargements Navigo Mois et Semaine ainsi que des passes Navigo D\u00e9couverte. Le g\u00e9ocodage des adresses se fait \u00e0 partir de la Base Adresse Nationale. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "dea_nom_commerce",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "dea_code": "dea_code",
+      "dea_commune_livraison": "dea_commune_livraison",
+      "dea_cp_livraison": "dea_cp_livraison",
+      "dea_nom_commerce": "dea_nom_commerce",
+      "dea_rue_livraison": "dea_rue_livraison",
+      "geocodage_ban": "geocodage_ban",
+      "tco_libelle": "tco_libelle"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.commercesdeproximiteagreesratp.cf3dda78",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Commerces de proximit\u00e9 agr\u00e9\u00e9s RATP",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "commerces-de-proximite-agrees-ratp",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/commerces-de-proximite-agrees-ratp/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

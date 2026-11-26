@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/parcs-relais-en-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Couche g\u00e9ographique d\u00e9crivant les Parkings Relais d'\u00cele-de-France. D\u00e9finition Un parking relais est un parking de stationnement am\u00e9nag\u00e9 \u00e0 proximit\u00e9 imm\u00e9diate d\u2019une gare ou d\u2019une station de m\u00e9tro, dont la vocation est de faciliter l\u2019acc\u00e8s des voyageurs au r\u00e9seau ferr\u00e9. En \u00cele-de France, cet \u00e9quipement concerne essentiellement les gares les plus \u00e9loign\u00e9es de Paris et situ\u00e9es dans des environnements urbains peu denses, o\u00f9 les r\u00e9seaux de bus ne peuvent r\u00e9pondre \u00e0 tous les besoins de rabattement des voyageurs vers les gares. Pour en savoir plus sur les Parkings Relais : https://www.iledefrance-mobilites.fr/aide-et-contacts/parcs-relais G\u00e9n\u00e9alogie Saisie \u00e0 partir de la photo a\u00e9rienne et des bases Ile-de-France Mobilit\u00e9s. Qualit\u00e9 Un parking relais est mod\u00e9lis\u00e9 par un point, localis\u00e9 \u00e0 l'entr\u00e9e v",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_pr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresses": "adresses",
+      "geo_shape": "geo_shape",
+      "id_gares_g": "id_gares_g",
+      "id_pr": "id_pr",
+      "id_ref_zdc": "id_ref_zdc",
+      "nom_gare": "nom_gare",
+      "nom_pr": "nom_pr",
+      "nom_zdc": "nom_zdc"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parcsrelaiseniledefrance.6fa59ec4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Parking relais en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "parcs-relais-en-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/parcs-relais-en-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

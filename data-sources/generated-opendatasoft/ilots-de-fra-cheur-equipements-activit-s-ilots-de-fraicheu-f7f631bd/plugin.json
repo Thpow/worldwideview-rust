@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/ilots-de-fraicheur-equipements-activites/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense les \u00e9quipements et activit\u00e9s \u00ab frais \u00bb sur le territoire parisien. Les \u00e9quipements frais peuvent \u00eatre de diff\u00e9rentes cat\u00e9gories : Piscines Baignades ext\u00e9rieures Bains-douches Lieux de cultes naturellement frais (mat\u00e9riaux, ventilation, etc.) Mus\u00e9es climatis\u00e9s ou naturellement frais Biblioth\u00e8ques climatis\u00e9es ou naturellement fra\u00eeches Mairies d\u2019arrondissement Salles rafra\u00eechies du plan canicule Terrains de boules ombrag\u00e9s Leur recensement a \u00e9t\u00e9 r\u00e9alis\u00e9 par l\u2019APUR (Atelier parisien d\u2019urbanisme) et la Ville de Paris. La Ville de Paris poursuit le recensement des \u00e9quipements frais pour compl\u00e9ter en continue cette base de donn\u00e9es. Les \u00eelots de fra\u00eecheur : Les \u00eelots de fra\u00eecheur \u00e0 Paris sont des lieux d\u2019accueil, de halte et/ou de repos, accessibles au grand public et re",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "arrondissement": "arrondissement",
+      "id_dicom": "id_dicom",
+      "identifiant": "identifiant",
+      "nom": "nom",
+      "payant": "payant",
+      "statut_ouverture": "statut_ouverture",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ilotsdefraicheurequipementsactivites.f7f631bd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Ilots de fra\u00eecheur - Equipements / Activit\u00e9s",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ilots-de-fraicheur-equipements-activites",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/ilots-de-fraicheur-equipements-activites/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

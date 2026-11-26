@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/amenagements-cyclables/exports/json?limit=5000"
+  },
+  "description": " Trac\u00e9s des am\u00e9nagements cyclables r\u00e9alis\u00e9s (ou en cours de r\u00e9alisation) par le D\u00e9partement des Hauts-de-Seine Au travers de son Plan de d\u00e9veloppement des circulations douces, le D\u00e9partement des Hauts-de-Seine soutient l\u2019utilisation du v\u00e9lo en tant que mode de d\u00e9placement alternatif \u00e0 la voiture avec comme enjeu le d\u00e9veloppement durable. Les actions men\u00e9es ciblent prioritairement les besoins de d\u00e9placements utilitaires quotidiens. Cependant, elles profitent \u00e9galement aux usagers cyclistes et cyclotouristes qui pratiquent le v\u00e9lo dans le cadre de leurs loisirs. Ce jeu de donn\u00e9es pr\u00e9sente les am\u00e9nagements cyclables (existants ou en cours d'am\u00e9nagement) r\u00e9alis\u00e9s sous maitrise d'ouvrage d\u00e9partementale. Ces am\u00e9nagements concernent aussi bien la voirie d\u00e9partementale, que les berges de Seine ou ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "an_ouvert": "an_ouvert",
+      "avancement": "avancement",
+      "code_insee": "code_insee",
+      "commune": "commune",
+      "gestion_voie": "gestion_voie",
+      "nom_voie": "nom_voie",
+      "numero": "numero",
+      "statut": "statut"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.amenagementscyclables.c55343ef",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Hauts-de-Seine - am\u00e9nagements cyclables",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "amenagements-cyclables",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/amenagements-cyclables/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

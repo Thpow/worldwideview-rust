@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/decoupage-morphologique-dile-de-france/exports/json?limit=5000"
+  },
+  "description": " [Situation 2025] Production propre \u00e0 L'Institut Paris Region, le d\u00e9coupage morphologique est le fruit d'une m\u00e9thodologie qui permet de rendre compte de la diversit\u00e9 des profils urbains des communes au sein des espaces agglom\u00e9r\u00e9s franciliens d\u00e9finis par l' INSEE . Chaque commune appartient \u00e0 un secteur morphologique aux dates de 1982, 1990, 1999, 2008, 2017, 2021 et 2025. Le d\u00e9coupage est constitu\u00e9 de 6 secteurs morphologiques : Les communes tr\u00e8s fortement urbanis\u00e9es et tr\u00e8s denses Les communes fortement urbanis\u00e9es et denses Les communes majoritairement urbanis\u00e9es et moyennement denses Les communes urbaines moyennement denses Les autres communes urbaines Les communes rurales R\u00e9capitulatif Les crit\u00e8res de d\u00e9finition du d\u00e9coupage morphologique : Le taux d'espaces urbanis\u00e9s ( TU ) : ce ratio ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "st_area_shape",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "decoup": "decoup",
+      "objectid": "objectid",
+      "st_area_shape": "st_area_shape",
+      "st_length_shape": "st_length_shape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.decoupagemorphologiquediledefrance.58ea0db7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9coupage morphologique d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "decoupage-morphologique-dile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/decoupage-morphologique-dile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

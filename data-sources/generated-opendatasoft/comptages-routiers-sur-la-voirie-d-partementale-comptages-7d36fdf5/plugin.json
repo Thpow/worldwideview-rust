@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/comptages-routiers-lineaires-dans-les-hauts-de-seine/exports/json?limit=5000"
+  },
+  "description": " Comptages routiers sur la voirie d\u00e9partementale Ce jeu de donn\u00e9es pr\u00e9sente les comptages routiers effectu\u00e9s sur la voirie d\u00e9partementale \u00e0 partir de boucles \u00e9lectromagn\u00e9tiques permanentes implant\u00e9es dans la chauss\u00e9e ou de compteurs routiers utilisant des tubes pneumatiques install\u00e9s temporairement sur le r\u00e9seau. Ces comptages ont une forte valeur ajout\u00e9e pour la compr\u00e9hension des flux routiers. Lexique TMJA Trafic Moyen Journalier Annuel TMJO Trafic Moyen Journalier Ouvrable Observations particuli\u00e8res Ce jeu de donn\u00e9es contient des informations sur la fr\u00e9quence des comptages r\u00e9alis\u00e9s sur l'axe concern\u00e9. En effet, les plus grands axes disposent d'un comptage tout au long de l'ann\u00e9e tandis que la fr\u00e9quence de comptage pour les autres sections est de trois ans (dur\u00e9e de comptage : un trimest",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse_compteur": "adresse_compteur",
+      "commune": "commune",
+      "fr_insee_code": "fr_insee_code",
+      "infrastructure_type": "infrastructure_type",
+      "nom_voie": "nom_voie",
+      "type_comptage": "type_comptage",
+      "type_compteur": "type_compteur",
+      "vitesse_limite": "vitesse_limite"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.comptagesroutierslineairesdansleshau.7d36fdf5",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Comptages routiers sur la voirie d\u00e9partementale",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "comptages-routiers-lineaires-dans-les-hauts-de-seine",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/comptages-routiers-lineaires-dans-les-hauts-de-seine/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

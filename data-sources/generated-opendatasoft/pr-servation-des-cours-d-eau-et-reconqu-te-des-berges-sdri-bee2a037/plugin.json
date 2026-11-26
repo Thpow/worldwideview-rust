@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/preservation-des-cours-d-eau-et-reconquete-des-berges-sdrif-e/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9e surfacique du poste de l\u00e9gende \"Pr\u00e9server le cours d'eau et reconqu\u00e9rir les berges\" . Orientation r\u00e9glementaire 21 L\u2019urbanisation doit respecter l\u2019\u00e9coulement naturel des cours d\u2019eau et pr\u00e9server les berges non imperm\u00e9abilis\u00e9es. \u00c0 cette fin, les documents d\u2019urbanisme d\u00e9finissent une marge de recul adapt\u00e9e, dans laquelle sont exclues les constructions et installations imperm\u00e9abilisantes. Si la construction ou l\u2019imperm\u00e9abilisation des berges ne peut \u00eatre \u00e9vit\u00e9e, pour assurer les fonctions en lien avec la voie d\u2019eau (port, zone de logistique multimodale, etc.), les continuit\u00e9s \u00e9cologiques doivent \u00eatre restaur\u00e9es \u00e0 proximit\u00e9. Par ailleurs, le r\u00e9tablissement des berges non imperm\u00e9abilis\u00e9es des cours d\u2019eau doit \u00eatre favoris\u00e9 \u00e0 l\u2019occasion des op\u00e9rations d\u2019am\u00e9nagement et de renouvellement u",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "objectid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "objectid": "objectid",
+      "st_lengthshape": "st_lengthshape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.preservationdescoursdeauetreconquete.bee2a037",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Pr\u00e9servation des cours d'eau et reconqu\u00eate des berges - SDRIF-E",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "preservation-des-cours-d-eau-et-reconquete-des-berges-sdrif-e",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/preservation-des-cours-d-eau-et-reconquete-des-berges-sdrif-e/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

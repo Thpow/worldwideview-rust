@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/population-active-occupee-des-communes-dile-de-france-donnee-insee0/exports/json?limit=5000"
+  },
+  "description": " [Situation 2017] Actif occup\u00e9s de 1982 \u00e0 2017. Ventilation pour certaines tranches d'\u00e2ge des hommes et des femmes. La population active occup\u00e9e au sens du recensement de la population comprend les personnes qui ont un emploi, qui d\u00e9clarent donc : exercer une profession (salari\u00e9e ou non) m\u00eame \u00e0 temps partiel aider un membre de la famille dans son travail (m\u00eame sans r\u00e9mun\u00e9ration) \u00eatre apprenti, stagiaire r\u00e9mun\u00e9r\u00e9 \u00eatre \u00e9tudiant ou retrait\u00e9 mais occupant un emploi militaires du contingent (tant que cette situation existait). Sont donc exclus les ch\u00f4meurs \u00e0 la recherche d'un emploi Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "insee",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "actocc2006": "actocc2006",
+      "actocc2007": "actocc2007",
+      "actocc2008": "actocc2008",
+      "actocc2009": "actocc2009",
+      "actocc2010": "actocc2010",
+      "insee": "insee",
+      "txf15_4599": "txf15_4599",
+      "txf20_4099": "txf20_4099"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.populationactiveoccupeedescommunesdi.0ba2bca1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Population active occup\u00e9e des communes d'\u00cele-de-France (donn\u00e9es Insee)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "population-active-occupee-des-communes-dile-de-france-donnee-insee0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/population-active-occupee-des-communes-dile-de-france-donnee-insee0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

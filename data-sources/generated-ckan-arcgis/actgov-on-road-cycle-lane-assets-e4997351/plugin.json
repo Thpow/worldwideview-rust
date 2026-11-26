@@ -1,0 +1,50 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_On_Road_Cycle_Lane_Assets/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " This polyline dataset shows the locations of On Road Cycle Lanes in the Australian Capital Territory. These assets are either owned or managed by City Services, City and Environment Directorate (CED). Assets managed and / or owned privately, by other ACT Government Directorates or by the Federal Government may not be included. Attributes include location description, suburb, ownership, maintained by, asset sub type (Standard Pavement Surface, Green Pavement Paint), surface type (e.g. Asphaltic Concrete, Chip Seal), length and average width, route hierarchy (Principal, Main, Local, Access), route number, route name, travel direction, and travel restrictions. These assets are captured and maintained in the asset database through the works as executed (WAE) handover process or field audits. ",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.e49973512f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline",
+    "ckan"
+  ],
+  "name": "ACTGOV On Road Cycle Lane Assets",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 1,
+    "ckanPackage": "actgov-on-road-cycle-lane-assets1",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_On_Road_Cycle_Lane_Assets/FeatureServer/1",
+    "layerName": "ACTGOV On Road Cycle Lane Assets",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_On_Road_Cycle_Lane_Assets/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

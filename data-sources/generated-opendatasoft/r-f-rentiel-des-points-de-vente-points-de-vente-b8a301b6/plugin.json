@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/points-de-vente/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es liste les lieux de vente et lieux des services apr\u00e8s vente des titres de transports en Ile-de-France Autres jeux de donn\u00e9es du r\u00e9f\u00e9rentiel des points de vente R\u00e9f\u00e9rentiel des types des points de vente ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "pdvname",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "pdvaddressline1": "pdvaddressline1",
+      "pdvhousenumber": "pdvhousenumber",
+      "pdvid": "pdvid",
+      "pdvname": "pdvname",
+      "pdvopeninghours": "pdvopeninghours",
+      "pdvpostcode": "pdvpostcode",
+      "pdvstreet": "pdvstreet",
+      "pdvtypeid": "pdvtypeid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointsdevente.b8a301b6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9f\u00e9rentiel des points de vente",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "points-de-vente",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/points-de-vente/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

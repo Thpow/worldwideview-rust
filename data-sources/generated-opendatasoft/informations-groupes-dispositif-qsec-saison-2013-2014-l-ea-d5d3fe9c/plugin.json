@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/informations-groupes-dispositif-qsec/exports/json?limit=5000"
+  },
+  "description": " \u00ab Questions de sciences, enjeux Citoyens \u00bb (QSEC) est un dispositif sciences-soci\u00e9t\u00e9 qui se traduit par la mise en place de parcours de r\u00e9flexions, de d\u00e9bats et de rencontres entre des citoyens et des chercheurs pendant une ann\u00e9e autour d\u2019une th\u00e9matique scientifique \u00e0 fort impact soci\u00e9tal. L'objectif est de donner au Franciliens les moyens de comprendre et de s'approprier les enjeux du th\u00e8me pour aboutir \u00e0 la formulation d'analyses et de points de vue nouveaux, contradictoires et partageables. Le dispositif mobilise chaque saison plus d'une centaine de chercheurs et plus d'un millier de citoyens de tout \u00e2ge et d'origines sociales, g\u00e9ographiques, culturelles tr\u00e8s diff\u00e9rentes. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_groupe",
+    "latitude": "wgs.lat",
+    "longitude": "wgs.lon",
+    "properties": {
+      "adresse": "adresse",
+      "coordination": "coordination",
+      "femmes": "femmes",
+      "hommes": "hommes",
+      "nom_du_groupe": "nom_du_groupe",
+      "nombre_de_participants": "nombre_de_participants",
+      "problematique_abordee_par_le_groupe": "problematique_abordee_par_le_groupe",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.informationsgroupesdispositifqsec.d5d3fe9c",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "L'eau)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "informations-groupes-dispositif-qsec",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/informations-groupes-dispositif-qsec/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

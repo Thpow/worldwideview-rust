@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/formations-aux-metiers-de-la-sante-et-du-lien-social-les-rencontres-de-l-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Vous souhaitez vous former \u00e0 des m\u00e9tiers qui recrutent et qui ont du sens ? Du 5 janvier au 30 avril 2026, la R\u00e9gion vous fait d\u00e9couvrir les formations sanitaires et sociales et leurs m\u00e9tiers, \u00e0 travers portes ouvertes, immersions, conf\u00e9rences, job-datings et rencontres organis\u00e9s dans les centres de formation d\u2019\u00cele-de-France et aupr\u00e8s d\u2019employeurs. Ce jeu de donn\u00e9es recense tous les \u00e9v\u00e9nements organis\u00e9s pendant les trois \u00e9ditions 2024, 2025 et 2026. Le champ \"past\" permet de n'afficher que les \u00e9v\u00e9nements \u00e0 venir (passed = false). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "location_name",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "description": "description",
+      "diplomes_vises_label": "diplomes_vises_label",
+      "longdescription": "longdescription",
+      "nature_de_levenement_label": "nature_de_levenement_label",
+      "slug": "slug",
+      "thematique_label": "thematique_label",
+      "title": "title",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.formationsauxmetiersdelasanteetdulie.d79507cd",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Formations aux m\u00e9tiers de la sant\u00e9 et du lien social \u2014 les Rencontres de l\u2019\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "formations-aux-metiers-de-la-sante-et-du-lien-social-les-rencontres-de-l-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/formations-aux-metiers-de-la-sante-et-du-lien-social-les-rencontres-de-l-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

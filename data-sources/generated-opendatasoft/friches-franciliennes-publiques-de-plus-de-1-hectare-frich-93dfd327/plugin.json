@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/friches-franciliennes-publiques-plus-de-1ha/exports/json?limit=5000"
+  },
+  "description": " Depuis 2020, L'Institut Paris Region recense chaque ann\u00e9e en \u00cele-de-France, les \u00ab sites qui pourraient \u00eatre consid\u00e9r\u00e9s comme des friches par au moins un acteur du territoire \u00bb (pouvoirs publics, propri\u00e9taire actuel, acheteur potentiel, occupant, op\u00e9rateur foncier, presse, organisme d\u2019\u00e9tudes, etc.). Les friches pr\u00e9sentes dans cette base peuvent \u00eatre des objets tr\u00e8s h\u00e9t\u00e9rog\u00e8nes, que ce soit par leur taille, leur localisation, leur fonction, les milieux qu\u2019elles abritent. Il peut ainsi s\u2019agir de terrains non b\u00e2tis d\u00e9laiss\u00e9s, de b\u00e2timents d\u2019habitat abandonn\u00e9s, d\u00e9grad\u00e9s ou en p\u00e9ril, de sites industriels ferm\u00e9s ou encore de secteurs de projets urbains en friche suite \u00e0 l\u2019accumulation de blocages depuis de nombreuses ann\u00e9es. La pr\u00e9sente base en open data ne contient que les sites de plus d'un he",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomepci",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "classsurf": "classsurf",
+      "comprinc": "comprinc",
+      "depprinc": "depprinc",
+      "id_unique": "id_unique",
+      "inseeprinc": "inseeprinc",
+      "objectid": "objectid",
+      "surface": "surface",
+      "surfha": "surfha"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.frichesfranciliennespubliquesplusde1.93dfd327",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Friches franciliennes publiques de plus de 1 hectare",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "friches-franciliennes-publiques-plus-de-1ha",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/friches-franciliennes-publiques-plus-de-1ha/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

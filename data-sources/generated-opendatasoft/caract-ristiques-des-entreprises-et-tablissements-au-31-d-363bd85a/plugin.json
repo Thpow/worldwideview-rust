@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/caracteristiques-des-etablissements-au-31-decembre-2015/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es fournit la r\u00e9partition des \u00e9tablissements actifs et des postes salari\u00e9s selon le secteur d\u2019activit\u00e9 agr\u00e9g\u00e9 et selon la taille de l\u2019\u00e9tablissement. Les indicateurs propos\u00e9s dans ce jeu de donn\u00e9es sont issus du dispositif \u00ab Connaissance de l\u2019appareil productif \u00bb (Clap). Dans le dispositif Clap (Connaissance locale de l'appareil productif), les donn\u00e9es relatives \u00e0 une ann\u00e9e concernent les \u00e9tablissements ayant eu au moins un jour d'activit\u00e9 \u00e9conomique dans l'ann\u00e9e consid\u00e9r\u00e9e, qu'ils soient employeurs ou non. Les donn\u00e9es mises \u00e0 disposition dans ce fichier concernent les \u00e9tablissements actifs au 31 d\u00e9cembre et les postes salari\u00e9s correspondants, ce qui exclut les \u00e9tablissements qui ont cess\u00e9 leur activit\u00e9 en cours d\u2019ann\u00e9e. L'effectif salari\u00e9 au 31 d\u00e9cembre correspond au nombre",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_dept",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codgeo": "codgeo",
+      "dep": "dep",
+      "etaz15": "etaz15",
+      "etbe15": "etbe15",
+      "ettot15": "ettot15",
+      "libgeo": "libgeo",
+      "nom_dept": "nom_dept",
+      "reg": "reg"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.caracteristiquesdesetablissementsau3.363bd85a",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Caract\u00e9ristiques des entreprises et \u00e9tablissements au 31 d\u00e9cembre 2015",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "caracteristiques-des-etablissements-au-31-decembre-2015",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/caracteristiques-des-etablissements-au-31-decembre-2015/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

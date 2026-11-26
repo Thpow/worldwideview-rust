@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/scores-multiexposition-environnementale-communes/exports/json?limit=5000"
+  },
+  "description": "Les expositions environnementales ne sont pas uniform\u00e9ment r\u00e9parties sur le territoire francilien et ne touchent pas de mani\u00e8re homog\u00e8ne toutes les cat\u00e9gories de population. Cette couche de donn\u00e9es permet de r\u00e9v\u00e9ler les situations de cumuls d\u2019expositions d\u2019un point de vue g\u00e9ographique, r\u00e9sultat d\u2019un croisement de diff\u00e9rentes donn\u00e9es environnementales au travers d\u2019un score d\u2019environnement qui s'\u00e9chelonne entre 0 et 100. Plus ce score est \u00e9lev\u00e9, plus la probabilit\u00e9 de survenue d\u2019effets sanitaires li\u00e9s \u00e0 l\u2019environnement est \u00e9lev\u00e9e. Afin de tenir compte de la plus grande fragilit\u00e9 et de la moins bonne capacit\u00e9 \u00e0 faire face de certains groupes de population (les plus jeunes, les plus \u00e2g\u00e9s, les malades chroniques, les moins favoris\u00e9s), le score a \u00e9t\u00e9 combin\u00e9 \u00e0 deux scores consid\u00e9rants les caract",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomcom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cl1env_pc": "cl1env_pc",
+      "insee": "insee",
+      "nb_maille": "nb_maille",
+      "nomcom": "nomcom",
+      "objectid": "objectid",
+      "objectid_1": "objectid_1",
+      "p_mailles_hab": "p_mailles_hab",
+      "pop_2016": "pop_2016"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.scoresmultiexpositionenvironnemental.5fbe5442",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Scores de multiexposition environnementale (indicateurs rapport\u00e9s aux communes)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "scores-multiexposition-environnementale-communes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/scores-multiexposition-environnementale-communes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

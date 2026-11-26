@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/base-adresse-78/exports/json?limit=5000"
+  },
+  "description": " La Base Adresse Nationale est l\u2019une des neuf bases de donn\u00e9es du service public des donn\u00e9es de r\u00e9f\u00e9rence. Elle est la seule base de donn\u00e9es d\u2019adresses officiellement reconnue par l\u2019administration. Service num\u00e9rique d\u2019usage partag\u00e9 et infrastructure socle sur laquelle sont adoss\u00e9es de nombreuses politiques publiques, elle fait partie du syst\u00e8me d\u2019information et de communication de l\u2019\u00c9tat et est \u00e0 ce titre plac\u00e9e sous la responsabilit\u00e9 du Premier ministre. Son pilotage est assur\u00e9 par la Direction Interminist\u00e9rielle du Num\u00e9rique (DINUM), qui est charg\u00e9e d\u2019en d\u00e9finir les modalit\u00e9s de gouvernance et de fonctionnement (\u00e0 la suite d\u2019une d\u00e9cision du Premier ministre). Sa construction est assur\u00e9e gr\u00e2ce \u00e0 de nombreux partenaires, et en premier lieu par les communes, seules autorit\u00e9s comp\u00e9tentes en ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "code_postal": "code_postal",
+      "id": "id",
+      "id_fantoir": "id_fantoir",
+      "nom_commune": "nom_commune",
+      "nom_voie": "nom_voie",
+      "numero": "numero",
+      "rep": "rep"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.baseadresse78.0287ecbf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Base Adresse Nationale - Yvelines",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "base-adresse-78",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/base-adresse-78/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/espaces_verts/exports/json?limit=5000"
+  },
+  "description": " Cette couche surfacique localise g\u00e9ographiquement l'emprise des espaces verts publics (parcs, squares, promenades etc...) g\u00e9r\u00e9s par la Ville de Paris. Code Type espace vert Descriptif 1 Promenades ouvertes Espaces verts (parcs, jardins ou squares) situ\u00e9s sur le domaine affect\u00e9 \u00e0 la DEVE ou avec convention avec la Ville sur tout autre domaine. 2 Jardinets d\u00e9coratifs Espaces verts (parcs, jardins ou squares) situ\u00e9s sur le domaine affect\u00e9 \u00e0 la DEVE ou avec convention avec la Ville sur tout autre domaine, ayant un caract\u00e8re exclusivement d\u00e9coratifs. 3 V\u00e9g\u00e9talisation d'espace public Regroupe l'ensemble des d\u00e9corations de pleine terre et des jardini\u00e8res fixes ou mobiles situ\u00e9es sur le domaine de la voie publique (voirie ou pi\u00e9tonnier) affect\u00e9 \u00e0 la Direction de la voirie. 4 Jardins privatifs Esp",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_ev",
+    "latitude": "geom_x_y.lat",
+    "longitude": "geom_x_y.lon",
+    "properties": {
+      "adresse_complement": "adresse_complement",
+      "adresse_libellevoie": "adresse_libellevoie",
+      "adresse_numero": "adresse_numero",
+      "adresse_typevoie": "adresse_typevoie",
+      "categorie": "categorie",
+      "nom_ev": "nom_ev",
+      "nsq_espace_vert": "nsq_espace_vert",
+      "type_ev": "type_ev"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.espacesverts.6e64b461",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Espaces verts et assimil\u00e9s",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "espaces_verts",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom_x_y",
+    "homepage": "https://opendata.paris.fr/explore/dataset/espaces_verts/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

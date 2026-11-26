@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/arbresremarquablesparis/exports/json?limit=5000"
+  },
+  "description": " G\u00e9o-localisation des arbres remarquables d'alignement, des jardins, des cimeti\u00e8res parisiens, des \u00e9coles, des \u00e9tablissements de la petite enfance, Cr\u00e9ation de la donn\u00e9e : 2006 Pour plus de renseignements, consultez la notice en pi\u00e8ce jointe OU le dossier sp\u00e9cial Arbres remarquables \u00e0 Paris ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "com_nom_usuel",
+    "latitude": "geom_x_y.lat",
+    "longitude": "geom_x_y.lon",
+    "properties": {
+      "arbres_adresse": "arbres_adresse",
+      "arbres_arrondissement": "arbres_arrondissement",
+      "arbres_circonferenceencm": "arbres_circonferenceencm",
+      "arbres_complementadresse": "arbres_complementadresse",
+      "arbres_domanialite": "arbres_domanialite",
+      "arbres_hauteurenm": "arbres_hauteurenm",
+      "arbres_idbase": "arbres_idbase",
+      "arbres_numero": "arbres_numero"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arbresremarquablesparis.741f2803",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les arbres remarquables",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arbresremarquablesparis",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom_x_y",
+    "homepage": "https://opendata.paris.fr/explore/dataset/arbresremarquablesparis/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

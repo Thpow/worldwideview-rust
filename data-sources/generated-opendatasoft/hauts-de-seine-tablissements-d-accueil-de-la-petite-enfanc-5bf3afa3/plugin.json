@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/hauts-de-seine-etablissements-accueil-petite-enfance/exports/json?limit=5000"
+  },
+  "description": " Liste des \u00e9tablissements d'accueil des enfants de moins de 6 ans des Hauts-de-Seine Ce jeu de donn\u00e9es pr\u00e9sente l'implantation, les capacit\u00e9s d'accueil et les caract\u00e9ristiques des \u00e9tablissements d'accueil du jeune enfant (EAJE) sur le territoire d\u00e9partemental. Les EAJE sont des structures accueillant r\u00e9guli\u00e8rement, occasionnellement, voire en situation d\u2019urgence des enfants \u00e2g\u00e9s de moins de 6 ans. Le Conseil d\u00e9partemental participe au financement des EAJE publics et priv\u00e9s. Dans le cadre de ses missions de protection maternelle et infantile, il d\u00e9livre les agr\u00e9ments et contr\u00f4le ces \u00e9tablissements Lexique Cr\u00e8che Les cr\u00e8ches accueillent pendant la journ\u00e9e les enfants de moins de quatre ans dont les parents travaillent ou sont dans un processus d'insertion. Il existe 3 grands types de cr\u00e8ches",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_insee": "code_insee",
+      "commune": "commune",
+      "cp": "cp",
+      "gestion": "gestion",
+      "nom": "nom",
+      "tel": "tel",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.hautsdeseineetablissementsaccueilpet.5bf3afa3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Hauts-de-Seine - \u00c9tablissements d'accueil de la petite enfance",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "hauts-de-seine-etablissements-accueil-petite-enfance",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/hauts-de-seine-etablissements-accueil-petite-enfance/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

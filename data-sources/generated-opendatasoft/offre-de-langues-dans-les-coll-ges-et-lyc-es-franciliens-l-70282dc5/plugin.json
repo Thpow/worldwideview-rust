@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/langues-dans-colleges-lycees/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense les diff\u00e9rentes langues enseign\u00e9es \u00e0 la rentr\u00e9e 2023 dans les coll\u00e8ges et lyc\u00e9es g\u00e9n\u00e9raux et technologiques d'\u00cele-de-France. Sur la base des donn\u00e9es de l'ONISEP : opendata.onisep.fr Une carte est disponible \u00e0 l'adresse https://data.education.gouv.fr/pages/offre_formation_langues/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "position.lat",
+    "longitude": "position.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_departement": "code_departement",
+      "code_region": "code_region",
+      "departement": "departement",
+      "enseignements": "enseignements",
+      "langues": "langues",
+      "libelle": "libelle",
+      "uai": "uai"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.languesdanscollegeslycees.70282dc5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Offre de langues dans les coll\u00e8ges et lyc\u00e9es franciliens",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "langues-dans-colleges-lycees",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/langues-dans-colleges-lycees/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

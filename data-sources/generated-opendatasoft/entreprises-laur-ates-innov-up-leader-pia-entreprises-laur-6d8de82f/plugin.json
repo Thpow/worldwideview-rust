@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/entreprises-laureates-innovup-leader-pia/exports/json?limit=5000"
+  },
+  "description": " Innov'up Leader PIA est une d\u00e9clinaison territoriale du Programme d'investissement d'avenir (PIA) Les projets sont cofinanc\u00e9s \u00e0 parit\u00e9 par l\u2019\u00c9tat et la R\u00e9gion \u00cele-de-France. Le montant de financement accord\u00e9 \u00e0 une entreprise peut aller de 100.000 \u00e0 500.000 euros. L\u2019aide repr\u00e9sente 50 % maximum des d\u00e9penses \u00e9ligibles. Elle est vers\u00e9e pour les 2/3 sous la forme de subvention et pour 1/3 sous la forme d\u2019avance r\u00e9cup\u00e9rable. Le dispositif finance les projets innovants, technologiques ou non technologiques, de produits ou de services, qui offrent une vision march\u00e9 claire et dont le porteur de projet montre une capacit\u00e9 \u00e0 devenir un acteur majeur du secteur. Les projets doivent s'inscrire dans les fili\u00e8res et th\u00e9matiques du Sch\u00e9ma r\u00e9gional de d\u00e9veloppement \u00e9conomique, d\u2019innovation et d\u2019internati",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_du_projet",
+    "latitude": "latlon.lat",
+    "longitude": "latlon.lon",
+    "properties": {
+      "commune": "commune",
+      "departement": "departement",
+      "effectif": "effectif",
+      "effectifs": "effectifs",
+      "raison_sociale": "raison_sociale",
+      "secteur": "secteur",
+      "siren": "siren",
+      "siret": "siret"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.entrepriseslaureatesinnovupleaderpia.6d8de82f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Entreprises laur\u00e9ates Innov\u2019up Leader PIA",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "entreprises-laureates-innovup-leader-pia",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "latlon",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/entreprises-laureates-innovup-leader-pia/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

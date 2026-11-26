@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/base-des-bassins-de-vie-contours/exports/json?limit=5000"
+  },
+  "description": " [Situation au 1er janvier 2026] Le bassin de vie est le plus petit territoire sur lequel les habitants ont acc\u00e8s aux \u00e9quipements et services les plus courants. Les services et \u00e9quipements de la vie courante servant \u00e0 d\u00e9finir les bassins de vie sont class\u00e9s en 6 grands domaines : services aux particuliers commerce enseignement sant\u00e9 sports, loisirs et culture transports On d\u00e9limite le contour d'un bassin de vie en plusieurs \u00e9tapes. On d\u00e9finit tout d\u2019abord un p\u00f4le de services comme une commune disposant d\u2019au moins 18 \u00e9quipements sur les 35 de la gamme interm\u00e9diaire, avec au moins un \u00e9quipement par sous-domaine. La pr\u00e9sence d\u2019\u00e9quipements de cette gamme a \u00e9t\u00e9 retenue car, moins fr\u00e9quents sur le territoire, ils sont plus susceptibles de t\u00e9moigner de la pr\u00e9sence, dans ces communes, de services ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "bv2022",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "bv2022": "bv2022",
+      "libbv2022": "libbv2022",
+      "libtype_bv2022": "libtype_bv2022",
+      "nb_com": "nb_com",
+      "type_bv2022": "type_bv2022"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.basedesbassinsdeviecontours.693ec000",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Base des bassins de vie (contours)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "base-des-bassins-de-vie-contours",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/base-des-bassins-de-vie-contours/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

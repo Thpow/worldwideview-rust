@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/grille-analyse-enjeux-renaturation/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9e permettant d'analyser les enjeux \u00e0 la renaturation sur les territoires \u00e0 l'aide de 3 enjeux traduits sous forme de score. Plus le score associ\u00e9 \u00e0 un enjeu est bas, plus l'int\u00e9r\u00eat \u00e0 renaturer la zone pour y r\u00e9pondre est fort. Il est ainsi possible de d\u00e9finir des zones de renaturation prioritaire sur les territoires. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "idf": "idf",
+      "insee": "insee",
+      "nudep": "nudep",
+      "num_125": "num_125",
+      "num_250": "num_250",
+      "num_500": "num_500",
+      "objectid": "objectid",
+      "siren": "siren"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.grilleanalyseenjeuxrenaturation.3575d7a4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Grille d'analyse des enjeux \u00e0 la renaturation sur les territoires urbains d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "grille-analyse-enjeux-renaturation",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/grille-analyse-enjeux-renaturation/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/bassins-de-retention-des-hauts-de-seine/exports/json?limit=5000"
+  },
+  "description": " Localisation des bassins de r\u00e9tention du r\u00e9seau d\u00e9partemental d'assainissement. Ce jeu de donn\u00e9es localise les bassins de r\u00e9tention, \u00e0 ciel ouvert ou enterr\u00e9s, du r\u00e9seau d\u00e9partemental d'assainissement dont le ma\u00eetre d'ouvrage est le D\u00e9partement des Hauts-de-Seine. Lexique EP R\u00e9seau s\u00e9paratif eaux pluviales UN R\u00e9seau unitaire ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomexplo",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codinsee": "codinsee",
+      "nomexplo": "nomexplo",
+      "nommo": "nommo",
+      "numero": "numero",
+      "reseau": "reseau"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bassinsderetentiondeshautsdeseine.5477b4f0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Bassins de r\u00e9tention - Hauts-de-Seine",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bassins-de-retention-des-hauts-de-seine",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/bassins-de-retention-des-hauts-de-seine/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

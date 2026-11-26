@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/iles_de_loisirs_batiments/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es localisant les b\u00e2timents principaux des diff\u00e9rentes \u00eeles de loisirs r\u00e9gionales. Processus de cr\u00e9ation de la donn\u00e9e Vectorisation r\u00e9alis\u00e9e par les administrateurs du SIG r\u00e9gional sur la base de la photographie a\u00e9rienne, de la BD TOPO de l\u2019IGN et des remont\u00e9es d\u2019informations du service Loisirs, ainsi que des \u00eeles de loisirs. Les remont\u00e9es du terrain sont en cours et certaines donn\u00e9es pourraient \u00eatre corrig\u00e9es ou modifi\u00e9es. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee_cons": "annee_cons",
+      "classe": "classe",
+      "hauteur": "hauteur",
+      "idl": "idl",
+      "nom": "nom",
+      "surface": "surface",
+      "type_erp": "type_erp",
+      "typo": "typo"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ilesdeloisirsbatiments.b0e5a545",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "B\u00e2timents principaux des \u00eeles de loisirs d\u2019\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "iles_de_loisirs_batiments",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/iles_de_loisirs_batiments/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

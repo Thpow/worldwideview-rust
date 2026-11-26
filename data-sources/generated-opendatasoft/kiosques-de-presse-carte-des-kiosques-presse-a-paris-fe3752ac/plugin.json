@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/carte-des-kiosques-presse-a-paris/exports/json?limit=5000"
+  },
+  "description": " Inventaire des kiosques de presse pr\u00e9sents sur le domaine public (mobilier mont\u00e9, mobilier pour lesquels un d\u00e9montage a \u00e9t\u00e9 demand\u00e9 ou un d\u00e9montage planifi\u00e9). Un kiosque de presse d\u00e9signe une petite boutique install\u00e9e sur un trottoir o\u00f9 l'on vend essentiellement des journaux et des magazines. L\u2019implantation des kiosques de presse \u00e0 Paris et leur gestion sont assur\u00e9es par la soci\u00e9t\u00e9 MediaKiosk. Cette soci\u00e9t\u00e9 est li\u00e9e par une convention pluriannuelle d\u2019occupation du domaine public. Fichier export\u00e9 depuis le portail cartographique M\u00e9diaKiosk pour la Ville de Paris Constitution : La localisation du kiosque est issue de la r\u00e9cup\u00e9ration des coordonn\u00e9es g\u00e9ographiques et d\u2019un g\u00e9ocodage de l\u2019adresse quand la latitude et la longitude sont manquantes dans le fichier source. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_mobilier": "code_mobilier",
+      "code_postal": "code_postal",
+      "type_activite": "type_activite"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cartedeskiosquespresseaparis.fe3752ac",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Kiosques de presse",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "carte-des-kiosques-presse-a-paris",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/carte-des-kiosques-presse-a-paris/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

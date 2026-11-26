@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/entites-constituant-les-domaines-dinteret-majeur-labellises/exports/json?limit=5000"
+  },
+  "description": " Les Domaines d\u2019Int\u00e9r\u00eat Majeur (DIM) \u00e9tant des r\u00e9seaux scientifiques pluridisciplinaires, ils f\u00e9d\u00e8rent un grand nombre de structures de recherche. Chaque ann\u00e9e, les DIM \u00e9tablissent leurs programmes en fonctionnement et en investissement en s\u00e9lectionnant par appel \u00e0 projets les projets de recherche. Ce jeu de donn\u00e9es constitue l\u2019ensemble des entit\u00e9s pouvant recevoir des financements. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_laboratoire",
+    "latitude": "point_geographique.lat",
+    "longitude": "point_geographique.lon",
+    "properties": {
+      "adresse_postale_du_laboratoire": "adresse_postale_du_laboratoire",
+      "dim": "dim",
+      "nom_du_laboratoire": "nom_du_laboratoire",
+      "numero_national_de_structure_rnsr": "numero_national_de_structure_rnsr",
+      "periode": "periode",
+      "siret": "siret",
+      "uai": "uai",
+      "unite": "unite"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.entitesconstituantlesdomainesdintere.0cda3c5c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Soutien \u00e0 la recherche - entit\u00e9s constituant les Domaines d\u2019Int\u00e9r\u00eat Majeur labellis\u00e9s",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "entites-constituant-les-domaines-dinteret-majeur-labellises",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geographique",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/entites-constituant-les-domaines-dinteret-majeur-labellises/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

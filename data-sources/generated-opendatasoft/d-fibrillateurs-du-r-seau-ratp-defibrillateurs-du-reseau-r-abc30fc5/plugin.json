@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/defibrillateurs-du-reseau-ratp/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es pr\u00e9sente les D\u00e9fibrillateurs Automatis\u00e9s Externes (DAE) des espaces de la RATP (gare et stations) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "com_nom",
+    "latitude": "point_geographique.lat",
+    "longitude": "point_geographique.lon",
+    "properties": {
+      "acc": "acc",
+      "acc_complt": "acc_complt",
+      "acc_lib": "acc_lib",
+      "adr_voie": "adr_voie",
+      "com_cp": "com_cp",
+      "com_nom": "com_nom",
+      "lat_coor1": "lat_coor1",
+      "long_coor1": "long_coor1"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.defibrillateursdureseauratp.abc30fc5",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9fibrillateurs du r\u00e9seau RATP",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "defibrillateurs-du-reseau-ratp",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geographique",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/defibrillateurs-du-reseau-ratp/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

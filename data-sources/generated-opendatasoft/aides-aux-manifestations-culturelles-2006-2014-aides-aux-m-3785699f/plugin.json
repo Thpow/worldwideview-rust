@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/aides-aux-manifestations-culturelles-2006-2013/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es concerne les aides aux manifestations culturelles de 2006 \u00e0 2014. Depuis 2005, la R\u00e9gion soutient des festivals et des manifestations artistiques d\u2019envergure r\u00e9gionale par leur rayonnement g\u00e9ographique ou par le caract\u00e8re innovant ou in\u00e9dit du contenu. Ces manifestations s\u2019accompagnent d\u2019actions culturelles aupr\u00e8s des publics. En 2013, la R\u00e9gion a soutenu 67 manifestations. B\u00e9n\u00e9ficiaires Toute structure professionnelle de cr\u00e9ation ou de diffusion, publique ou priv\u00e9e. Conditions d\u2019\u00e9ligibilit\u00e9 - Avoir un rayonnement d\u2019ampleur r\u00e9gionale. - Contribuer \u00e0 la diversification de l\u2019offre artistique et culturelle sur un territoire donn\u00e9. - B\u00e9n\u00e9ficier de partenaires publics ou priv\u00e9s av\u00e9r\u00e9s. - Mener des actions artistiques et culturelles avec les publics. Nature et modalit\u00e9s de l\u2019a",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_administrative_du_tiers_beneficiaire",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "beneficiaire": "beneficiaire",
+      "commission": "commission",
+      "dossier": "dossier",
+      "exercice_de_la_premiere_decision": "exercice_de_la_premiere_decision",
+      "famille_de_procedure_du_dossier": "famille_de_procedure_du_dossier",
+      "montant_vote": "montant_vote",
+      "objet_du_dossier": "objet_du_dossier",
+      "type_de_tiers": "type_de_tiers"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aidesauxmanifestationsculturelles200.3785699f",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Aides aux manifestations culturelles 2006-2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aides-aux-manifestations-culturelles-2006-2013",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/aides-aux-manifestations-culturelles-2006-2013/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

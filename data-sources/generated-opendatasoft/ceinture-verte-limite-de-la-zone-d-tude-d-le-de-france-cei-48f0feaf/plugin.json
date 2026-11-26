@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/ceinture-verte-limite-de-la-zone-detude-dile-de-france/exports/json?limit=5000"
+  },
+  "description": "[Situation 2013] Cette donn\u00e9e pr\u00e9sente l'appartenance des communes dans le d\u00e9coupage Ceinture verte utilis\u00e9 dans le projet Sdrif de 2013 (notamment dans l'EE). Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "zonelib",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "numzone": "numzone",
+      "objectid": "objectid",
+      "st_areasha": "st_areasha",
+      "st_lengths": "st_lengths",
+      "zonelib": "zonelib"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ceinturevertelimitedelazonedetudedil.48f0feaf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Ceinture verte \u2014 limite de la zone d'\u00e9tude d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ceinture-verte-limite-de-la-zone-detude-dile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/ceinture-verte-limite-de-la-zone-detude-dile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/territoires-des-projets-agro-environnementaux-et-climatiques-paec-2020-2022/exports/json?limit=5000"
+  },
+  "description": " Le PAEC est un projet territorial port\u00e9 par un op\u00e9rateur local et qui permet aux exploitations agricoles du territoire de souscrire \u00e0 des mesures agro-environnementales et climatique (MAEC) : la mise en \u0153uvre de pratiques agricoles plus durables donne droit \u00e0 des subventions publiques. Ce programme est inscrit au second pilier de la Politique agricole commune (PAC). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "axe": "axe",
+      "nom": "nom",
+      "shape_area": "shape_area",
+      "shape_len": "shape_len"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.territoiresdesprojetsagroenvironneme.20e0973a",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Territoires des projets agro-environnementaux et climatiques (PAEC) 2020-2022 en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "territoires-des-projets-agro-environnementaux-et-climatiques-paec-2020-2022",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/territoires-des-projets-agro-environnementaux-et-climatiques-paec-2020-2022/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

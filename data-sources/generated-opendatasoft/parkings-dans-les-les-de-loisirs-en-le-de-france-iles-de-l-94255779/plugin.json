@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/iles_de_loisirs_parking/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es localisant les aires de stationnement dans les \u00eeles de loisirs r\u00e9gionales. Processus de cr\u00e9ation de la donn\u00e9e Les administrateurs du SIG r\u00e9gional ont vectoris\u00e9 les aires de stationnement dans les \u00eeles de loisirs sur la base de la photographie a\u00e9rienne, des plans de communication des \u00eeles de loisirs et des remont\u00e9es d\u2019informations du service Loisirs. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "idl",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "idl": "idl",
+      "surface": "surface"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ilesdeloisirsparking.94255779",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Parkings dans les \u00eeles de loisirs en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "iles_de_loisirs_parking",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/iles_de_loisirs_parking/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

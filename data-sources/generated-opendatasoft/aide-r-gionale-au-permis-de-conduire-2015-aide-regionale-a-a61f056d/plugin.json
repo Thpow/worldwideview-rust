@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/aide-regionale-au-permis-de-conduire/exports/json?limit=5000"
+  },
+  "description": " D\u00e9tail sur l'aide r\u00e9gionale aux missions locales pour le permis de conduire. L'objectif de ce dispositif est de favoriser l'acc\u00e8s \u00e0 l'emploi des jeunes de 16 \u00e0 25 ans en d\u00e9marche d'insertion professionnelle, en leur permettant d'acqu\u00e9rir le permis B lorsque la r\u00e9ussite de leur projet professionnel le n\u00e9cessite. Cette aide s'\u00e9l\u00e8ve \u00e0 480 000 euros pour l'ann\u00e9e 2015. Pr\u00e9cisions suppl\u00e9mentaires : Public vis\u00e9 : jeunes \u00e2g\u00e9s de 16 \u00e0 25 ans, r\u00e9sidant en \u00cele-de-France, suivis par une mission locale francilienne et ayant un projet professionnel n\u00e9cessitant le permis , valid\u00e9 par leur conseiller. Montant : l'aide apport\u00e9e par la R\u00e9gion \u00cele-de-France est plafonn\u00e9e \u00e0 600 euros par permis de conduire. N.B. : certaines places sont attribu\u00e9es \u00e0 une mission locale disposant de plusieurs antennes. La r\u00e9par",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_mission_locale",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "departement": "departement",
+      "nom_mission_locale": "nom_mission_locale",
+      "nombre_de_places_accordees": "nombre_de_places_accordees",
+      "subvention_allouee": "subvention_allouee",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aideregionaleaupermisdeconduire.a61f056d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Aide r\u00e9gionale au permis de conduire - 2015",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aide-regionale-au-permis-de-conduire",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/aide-regionale-au-permis-de-conduire/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

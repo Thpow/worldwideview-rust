@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/referentiel-geographique-pour-les-donnees-trafic-issues-des-capteurs-permanents/exports/json?limit=5000"
+  },
+  "description": " R\u00e9f\u00e9rentiel g\u00e9ographique (arcs du r\u00e9seau) pour les donn\u00e9es trafic issues des capteurs permanents. Ce jeu de donn\u00e9es contient le r\u00e9f\u00e9rentiel de la disposition des arcs du r\u00e9seau renseign\u00e9, support des donn\u00e9es des capteurs permanents du trafic routier, projection en EPSG:2154. La jointure avec les donn\u00e9es de trafic doit se faire par l'attribut i u_ac . En lien avec le jeu de donn\u00e9es suivant : Comptage routier - Donn\u00e9es trafic issues des capteurs permanents ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_debut": "date_debut",
+      "date_fin": "date_fin",
+      "iu_ac": "iu_ac",
+      "iu_nd_amont": "iu_nd_amont",
+      "iu_nd_aval": "iu_nd_aval",
+      "libelle": "libelle",
+      "libelle_nd_amont": "libelle_nd_amont",
+      "libelle_nd_aval": "libelle_nd_aval"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.referentielgeographiquepourlesdonnee.b64df03a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Paris - R\u00e9f\u00e9rentiel g\u00e9ographique pour les donn\u00e9es trafic issues des capteurs permanents",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "referentiel-geographique-pour-les-donnees-trafic-issues-des-capteurs-permanents",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/referentiel-geographique-pour-les-donnees-trafic-issues-des-capteurs-permanents/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

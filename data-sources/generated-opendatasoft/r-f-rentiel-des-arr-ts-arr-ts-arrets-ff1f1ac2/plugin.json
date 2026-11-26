@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/arrets/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es propose les arr\u00eats de r\u00e9f\u00e9rence du r\u00e9f\u00e9rentiel des arr\u00eats d'\u00cele-de-France. Ces arr\u00eats correspondent aux endroits, tels que des plateformes, zones ou quais/voies, o\u00f9 le voyageur attend, monte ou descend du v\u00e9hicule. Documentation Une documentation relative aux r\u00e9f\u00e9rentiels de transport d\u2019\u00cele-de-France Mobilit\u00e9s est disponible. Consulter la documentation sur les r\u00e9f\u00e9rentiels Autres jeux de donn\u00e9es du r\u00e9f\u00e9rentiel des arr\u00eats Arr\u00eats Arr\u00eats Transporteurs Acc\u00e8s Zone d'arr\u00eats Zones de correspondance P\u00f4les d'\u00e9change Relations Relations acc\u00e8s Fichiers SIG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "arrname",
+    "latitude": "arrgeopoint.lat",
+    "longitude": "arrgeopoint.lon",
+    "properties": {
+      "arrchanged": "arrchanged",
+      "arrcreated": "arrcreated",
+      "arrid": "arrid",
+      "arrname": "arrname",
+      "arrtype": "arrtype",
+      "arrversion": "arrversion",
+      "arrxepsg2154": "arrxepsg2154",
+      "arryepsg2154": "arryepsg2154"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arrets.ff1f1ac2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9f\u00e9rentiel des arr\u00eats",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arrets",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "arrgeopoint",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/arrets/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

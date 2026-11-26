@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/demarche-agenda-21-local-en-ile-de-france/exports/json?limit=5000"
+  },
+  "description": "[Situation 2014] Un Agenda 21 local est une d\u00e9marche participative \u00e0 l'\u00e9chelle d'un territoire qui vise \u00e0 \u00e9laborer et faire vivre un programme d'actions en faveur du d\u00e9veloppement durable, et c'est le programme d'actions, lui-m\u00eame p\u00e9riodiquement mis \u00e0 jour. Le territoire peut \u00eatre celui d'une commune, d'une communaut\u00e9 d'agglom\u00e9ration (CA), d'une communaut\u00e9 de communes (CC). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "demarche": "demarche",
+      "dep": "dep",
+      "geo": "geo",
+      "id": "id",
+      "id_geo": "id_geo",
+      "nom": "nom",
+      "objectid": "objectid",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.demarcheagenda21localeniledefrance.46467a8f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9marche Agenda 21 local en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "demarche-agenda-21-local-en-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/demarche-agenda-21-local-en-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

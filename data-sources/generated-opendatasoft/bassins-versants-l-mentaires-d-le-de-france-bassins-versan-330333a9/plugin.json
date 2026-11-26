@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/bassins-versants-elementaires-dile-de-france0/exports/json?limit=5000"
+  },
+  "description": "[Situation 2002] L'AESN (Agence de l'Eau Seine Normandie), en partenariat avec l'Institut Paris Region, a fait num\u00e9riser l'hydrographie de surface de la R\u00e9gion \u00cele-de-France \u00e0 partir des cartes IGN au 1/25.000. Le jeu de donn\u00e9es des bassins versants couvre la totalit\u00e9 du territoire de l'\u00cele-de-France. Elle a \u00e9t\u00e9 r\u00e9alis\u00e9e \u00e0 partir des informations d'hydrographie pr\u00e9par\u00e9es par l'Agence de l'Eau Seine Normandie et du mod\u00e8le num\u00e9rique de terrain au pas de 50 m\u00e8tres. Version : 1 Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_riv",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "affluence": "affluence",
+      "code_aesn": "code_aesn",
+      "iaudbgeographiebassins_versantsarea": "iaudbgeographiebassins_versantsarea",
+      "nom_riv": "nom_riv",
+      "num_elem": "num_elem",
+      "num_riv": "num_riv",
+      "objectid": "objectid",
+      "objectid_1": "objectid_1"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bassinsversantselementairesdiledefra.330333a9",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Bassins versants \u00e9l\u00e9mentaires d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bassins-versants-elementaires-dile-de-france0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/bassins-versants-elementaires-dile-de-france0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

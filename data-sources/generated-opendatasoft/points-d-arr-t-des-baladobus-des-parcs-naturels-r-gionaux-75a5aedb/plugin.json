@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/points-darret-des-baladobus-des-parcs-naturels-regionaux-dile-de-france0/exports/json?limit=5000"
+  },
+  "description": "[Situation 2015] Points d'arr\u00eat des Baladobus desservant chaque dimanche en saison quelques-uns des principaux sites touristiques des PNR de la haute vall\u00e9e de Chevreuse (desserte le dimanche du 5 avril au 26 octobre 2015) et du Vexin fran\u00e7ais (desserte le dimanche du 17 mai au 27 septembre 2015, et exceptionnellement le 12 avril). Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_arret",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "insee": "insee",
+      "nom_arret": "nom_arret",
+      "nomcom": "nomcom",
+      "num_arret": "num_arret",
+      "objectid": "objectid",
+      "pnr": "pnr",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointsdarretdesbaladobusdesparcsnatu.75a5aedb",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Points d'arr\u00eat des Baladobus des Parcs naturels r\u00e9gionaux d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "points-darret-des-baladobus-des-parcs-naturels-regionaux-dile-de-france0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/points-darret-des-baladobus-des-parcs-naturels-regionaux-dile-de-france0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

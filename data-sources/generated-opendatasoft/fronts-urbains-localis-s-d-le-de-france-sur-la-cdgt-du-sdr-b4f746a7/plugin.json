@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/fronts-urbains-localises-dile-de-france-sur-la-cdgt-du-sdrif/exports/json?limit=5000"
+  },
+  "description": " [Situation 2013] Limite symbolique entre les espaces b\u00e2tis et les espaces ouverts soumis \u00e0 forte pression, qui repr\u00e9sente \u00e0 la fois une ligne de contact et une \u00e9paisseur. Cette donn\u00e9e a notamment pour but de r\u00e9pondre \u00e0 l'objectif de produire une information d'un niveau de pr\u00e9cision adapt\u00e9 \u00e0 une carte au 1/150000 qui doit \u00e9galement respecter le niveau de subsidiarit\u00e9 du document R\u00e9gional qu'est le Sdrif (se r\u00e9f\u00e9rer au fascicule Orientations r\u00e8glementaires et carte de destination g\u00e9n\u00e9rale des diff\u00e9rentes parties du territoire 27 d\u00e9cembre 2013). Des diff\u00e9rences peuvent appara\u00eetre entre ces donn\u00e9es et la carte officielle du Sdrif approuv\u00e9 par d\u00e9cret le 27 d\u00e9cembre 2013. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "objectid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code": "code",
+      "num": "num",
+      "objectid": "objectid",
+      "st_length_shape": "st_length_shape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.frontsurbainslocalisesdiledefrancesu.b4f746a7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Fronts urbains localis\u00e9s d'\u00cele-de-France sur la CDGT du Sdrif approuv\u00e9 par d\u00e9cret le 27",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fronts-urbains-localises-dile-de-france-sur-la-cdgt-du-sdrif",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/fronts-urbains-localises-dile-de-france-sur-la-cdgt-du-sdrif/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

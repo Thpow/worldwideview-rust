@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/stations-hydrobiologiques/exports/json?limit=5000"
+  },
+  "description": " Localisation des stations d'analyse de la qualit\u00e9 hydrobiologique de la Seine Le D\u00e9partement participe au suivi de l'\u00e9tat hydrobiologique de la Seine dans le cadre du \"Sch\u00e9ma d'am\u00e9nagement et de gestion durables de la Seine et de ses berges\" adopt\u00e9 par l'Assembl\u00e9e d\u00e9partementale le 24 f\u00e9vrier 2006. La Seine peut en effet \u00eatre impact\u00e9e localement par les am\u00e9nagements de berges r\u00e9alis\u00e9s par le D\u00e9partement, et certains am\u00e9nagements peuvent \u00e9galement \u00eatre efficaces et am\u00e9liorer la qualit\u00e9 du milieu aquatique local comme par exemple la r\u00e9alisation de fray\u00e8res le long du fleuve. En 2009, un programme pluriannuel de mesures a \u00e9t\u00e9 conjointement \u00e9tabli avec les services de l'Etat (DRIEAT, OFB, AESN) et le SIAAP. Il reposait sur 7 stations de pr\u00e9l\u00e8vements r\u00e9parties sur les 39 km de lin\u00e9aire de Sein",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "station",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "commune": "commune",
+      "id": "id",
+      "station": "station"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationshydrobiologiques.7735c962",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stations hydrobiologiques des Hauts-de-Seine",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stations-hydrobiologiques",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/stations-hydrobiologiques/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

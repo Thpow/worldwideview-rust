@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/polarites-de-la-region-ile-de-france-localisees-sur-la-cdgt-du-sdrif-approuve-p0/exports/json?limit=5000"
+  },
+  "description": " [Situation2013] S\u00e9lection de p\u00f4les hors agglom\u00e9ration de la R\u00e9gion \u00cele-de-France. Cette donn\u00e9e a notamment pour but de r\u00e9pondre \u00e0 l'objectif de produire une information d'un niveau de pr\u00e9cision adapt\u00e9 \u00e0 une carte au 1/150000 qui doit \u00e9galement respecter le niveau de subsidiarit\u00e9 du document R\u00e9gional qu'est le SDRIF (se r\u00e9f\u00e9rer au fascicule Orientations r\u00e8glementaires et carte de destination g\u00e9n\u00e9rale des diff\u00e9rentes parties du territoire 27 d\u00e9cembre 2013). Des diff\u00e9rences peuvent appara\u00eetre entre ces donn\u00e9es et la carte officielle du Sdrif approuv\u00e9 par d\u00e9cret le 27 d\u00e9cembre 2013. version 2 Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomcom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "buff_dist": "buff_dist",
+      "cod_leg": "cod_leg",
+      "insee": "insee",
+      "legende": "legende",
+      "nomcom": "nomcom",
+      "objectid": "objectid",
+      "objectid_1": "objectid_1",
+      "orig_fid": "orig_fid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.polaritesdelaregioniledefrancelocali.4cb1119e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Polarit\u00e9s de la R\u00e9gion \u00cele-de-France localis\u00e9es sur la CDGT du Sdrif approuv\u00e9 par d\u00e9cret le 27",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "polarites-de-la-region-ile-de-france-localisees-sur-la-cdgt-du-sdrif-approuve-p0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/polarites-de-la-region-ile-de-france-localisees-sur-la-cdgt-du-sdrif-approuve-p0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

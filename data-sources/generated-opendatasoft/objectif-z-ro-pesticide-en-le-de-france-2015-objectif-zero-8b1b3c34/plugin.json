@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/objectif-zero-pesticide-en-ile-de-france-2015/exports/json?limit=5000"
+  },
+  "description": " Les pesticides (biocide, d\u00e9sherbants, insecticides, fongicides\u2026) figurent parmi les principales causes de perte de la biodiversit\u00e9 en \u00cele-de-France. Si la responsabilit\u00e9 incombe en grande partie \u00e0 l\u2019agriculture intensive et la gestion des infrastructures de transports, les collectivit\u00e9s, les entreprises et les particuliers utilisent \u00e9galement ces produits en zone non agricole, ce qui a un impact certain sur l\u2019environnement et sur la sant\u00e9 humaine. Or, lorsque ces substances sont employ\u00e9es en milieu urbain, fortement imperm\u00e9abilis\u00e9, elles sont massivement entra\u00een\u00e9es par la pluie vers les rivi\u00e8res et alt\u00e8rent la ressource en eau potable. Elles provoquent in\u00e9vitablement de profondes modifications de l\u2019environnement. En arr\u00eatant l\u2019usage des pesticides sur les espaces dont elles ont la charge,",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_usage",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cat_usage": "cat_usage",
+      "code_insee": "code_insee",
+      "dep": "dep",
+      "espaces_verts": "espaces_verts",
+      "fleurissement": "fleurissement",
+      "lb_commune": "lb_commune",
+      "nom_usage": "nom_usage",
+      "voirie": "voirie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.objectifzeropesticideeniledefrance20.8b1b3c34",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Objectif z\u00e9ro pesticide en \u00cele-de-France 2015",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "objectif-zero-pesticide-en-ile-de-france-2015",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/objectif-zero-pesticide-en-ile-de-france-2015/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/elections-europeennes-2014-resultats-par-communes/exports/json?limit=5000"
+  },
+  "description": " R\u00e9sultats des \u00e9lections europ\u00e9ennes 2014 par communes, proclam\u00e9s par la commission nationale de recensement des votes. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_tete_de_liste",
+    "latitude": "geom_x_y.lat",
+    "longitude": "geom_x_y.lon",
+    "properties": {
+      "abstentions": "abstentions",
+      "code_de_la_commune": "code_de_la_commune",
+      "code_du_departement": "code_du_departement",
+      "code_insee": "code_insee",
+      "date_de_l_export": "date_de_l_export",
+      "inscrits": "inscrits",
+      "libelle_de_la_commune": "libelle_de_la_commune",
+      "libelle_du_departement": "libelle_du_departement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.electionseuropeennes2014resultatspar.2640c6ac",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9lections europ\u00e9ennes 2014 - R\u00e9sultats par communes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "elections-europeennes-2014-resultats-par-communes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom_x_y",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/elections-europeennes-2014-resultats-par-communes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

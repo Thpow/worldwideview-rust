@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/photoscc/exports/json?limit=5000"
+  },
+  "description": " Vous cherchez des photos d\u2019un lyc\u00e9e, d\u2019un tramway ou d\u2019un ch\u00e2teau pour illustrer un site web ou un expos\u00e9 ? La m\u00e9diath\u00e8que du portail iledefrance.fr s\u2019enrichit r\u00e9guli\u00e8rement de nouvelles images sur les grandes th\u00e9matiques port\u00e9es par la R\u00e9gion. Ces images (d\u2019une r\u00e9solution de 72 dpi) sont ccessibles et utilisables par tous, sous la licence Creative Commons BY-NC-ND 3.0 FR. Cette licence autorise \u00e0 t\u00e9l\u00e9charger et partager ces photos, tant que le cr\u00e9dit photo est indiqu\u00e9, mais interdit de les modifier et de les utiliser \u00e0 des fins commerciales. BY : Attribution (indication du cr\u00e9dit photo) NC : pas d\u2019utilisation commerciale ND : Pas de modification ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "theme",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "agence": "agence",
+      "credits": "credits",
+      "date": "date",
+      "description": "description",
+      "photographe": "photographe",
+      "theme": "theme",
+      "titre": "titre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.photoscc.4274be60",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Photos de l'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "photoscc",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/photoscc/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

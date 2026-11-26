@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/annuaire-accessibilite-cabinets-medicaux-paramedicaux/exports/json?limit=5000"
+  },
+  "description": " Sant\u00e9.fr et APF France Handicap portent depuis 2022 un projet d\u2019annuaire de l\u2019accessibilit\u00e9 des cabinets m\u00e9dicaux et param\u00e9dicaux, visant \u00e0 am\u00e9liorer l\u2019acc\u00e8s \u00e0 l\u2019information et aux soins des personnes en situation de handicap et \u00e0 besoins sp\u00e9cifiques. Les professionnels de sant\u00e9 sont invit\u00e9s \u00e0 d\u00e9crire sur http://www.sante.fr/professionnel/connexion l\u2019ensemble du parcours de leurs patients : modalit\u00e9s de prise de rendez-vous, mat\u00e9riel, cadre b\u00e2ti, exp\u00e9riences, actes de soin\u2026 La description de l\u2019offre est enrichie pour permettre \u00e0 chaque usager d\u2019acc\u00e9der aux informations utiles sur les professionnels de sant\u00e9 proches de chez lui, quel que soit son profil : situation de handicap moteur, sensoriel, intellectuel, psychique, troubles du spectre autistique, situation d\u2019ob\u00e9sit\u00e9 ou non-francophone",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "cp": "cp",
+      "maj": "maj",
+      "nom": "nom",
+      "prenom": "prenom",
+      "profession": "profession",
+      "rpps": "rpps",
+      "rppsa": "rppsa"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.annuaireaccessibilitecabinetsmedicau.58608427",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Annuaire de l\u2019accessibilit\u00e9 des cabinets m\u00e9dicaux et param\u00e9dicaux",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "annuaire-accessibilite-cabinets-medicaux-paramedicaux",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/annuaire-accessibilite-cabinets-medicaux-paramedicaux/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

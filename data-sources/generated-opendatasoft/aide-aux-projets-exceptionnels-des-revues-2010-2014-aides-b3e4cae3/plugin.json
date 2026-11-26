@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/aides-aux-projets-exceptionnels-des-revues/exports/json?limit=5000"
+  },
+  "description": " Cette aide vise \u00e0 accompagner les projets exceptionnels des revues du champ artistique, culturel et des sciences humaines (cr\u00e9ation, publication exceptionnelle, actions culturelles). Sont concern\u00e9es les revues en langue fran\u00e7aise, diffus\u00e9es \u00e0 titre payant \u00e0 au moins 250 exemplaires (ne sont pas concern\u00e9es les journaux, annuaires, magazines, bulletins et autres publications gratuites, \u00e0 caract\u00e8re pratique, professionnelles ou li\u00e9es \u00e0 l\u2019actualit\u00e9, apolog\u00e9tiques, faisant oeuvre de pros\u00e9lytisme, faisant largement appel \u00e0 la publicit\u00e9). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_administrative_du_tiers_beneficiaire",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse_administrative_code_postal_du_tiers_beneficiaire": "adresse_administrative_code_postal_du_tiers_beneficiaire",
+      "adresse_administrative_du_tiers_beneficiaire": "adresse_administrative_du_tiers_beneficiaire",
+      "beneficiaire": "beneficiaire",
+      "exercice_de_la_premiere_decision": "exercice_de_la_premiere_decision",
+      "localisation_projet": "localisation_projet",
+      "montant_vote": "montant_vote",
+      "objet_du_dossier": "objet_du_dossier",
+      "type_de_tiers": "type_de_tiers"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aidesauxprojetsexceptionnelsdesrevue.b3e4cae3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Aide aux projets exceptionnels des revues 2010 - 2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aides-aux-projets-exceptionnels-des-revues",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/aides-aux-projets-exceptionnels-des-revues/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

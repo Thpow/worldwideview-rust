@@ -1,4 +1,4 @@
-# Steubenville Web Map Public Update — Sewer Manhole
+# Steubenville Public Update — Sewer Manhole
 
 WorldWideView Rust data-source package for `arcgis.010554c41a05.l7`.
 

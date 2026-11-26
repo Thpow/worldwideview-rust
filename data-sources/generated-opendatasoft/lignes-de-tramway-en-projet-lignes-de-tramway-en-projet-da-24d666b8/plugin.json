@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/lignes-de-tramway-en-projet-dans-les-hauts-de-seine/exports/json?limit=5000"
+  },
+  "description": " Trac\u00e9 des projets de tramway Ce jeu de donn\u00e9es pr\u00e9sente les trac\u00e9s des lignes de tramway en projet ainsi que leur ann\u00e9e de mise en service. Observations particuli\u00e8res La mise \u00e0 jour de ce jeu de donn\u00e9es est fonction de l'\u00e9volution des projets d'infrastructures de transports. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_ligne",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee_mes": "annee_mes",
+      "nom_ligne": "nom_ligne",
+      "segment": "segment",
+      "st_length_shape": "st_length_shape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lignesdetramwayenprojetdansleshautsd.24d666b8",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Lignes de tramway en projet",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lignes-de-tramway-en-projet-dans-les-hauts-de-seine",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/lignes-de-tramway-en-projet-dans-les-hauts-de-seine/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

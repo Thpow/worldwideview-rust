@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/horodateurs-mobiliers/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es g\u00e9ographique et descriptif relatif aux horodateurs de la Ville de Paris. Ces fichiers sont extraits du logiciel de Syst\u00e8me de Gestion Centralis\u00e9 des Horodateurs SGCH Cartographie des horodateurs Au bas de cette notice, la d\u00e9finition du sch\u00e9ma de donn\u00e9es. Fr\u00e9quence de mise-\u00e0-jour : annuel, semestriel ou trimestriel suivant les modifications terrain. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "acces_pmr": "acces_pmr",
+      "adresse": "adresse",
+      "arrondt": "arrondt",
+      "numhoro": "numhoro",
+      "paiement": "paiement",
+      "regime": "regime",
+      "tarif": "tarif",
+      "zoneres": "zoneres"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.horodateursmobiliers.d79c9b6b",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Horodateurs - Mobiliers",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "horodateurs-mobiliers",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/horodateurs-mobiliers/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

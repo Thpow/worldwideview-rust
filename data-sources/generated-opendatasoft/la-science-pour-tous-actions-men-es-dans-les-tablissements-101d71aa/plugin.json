@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/csti-actions-etablissements-scolaires/exports/json?limit=5000"
+  },
+  "description": " La R\u00e9gion soutient chaque ann\u00e9e, dans le cadre d\u2019un appel \u00e0 projets intitul\u00e9 \u00ab La science pour tous \u00bb, de nombreuses actions sur l\u2019ensemble du territoire, toutes destin\u00e9es \u00e0 promouvoir les sciences, partager la d\u00e9marche scientifique, encourager l\u2019esprit critique, faire rayonner la recherche francilienne et encourager le dialogue sciences-soci\u00e9t\u00e9. Le pr\u00e9sent jeu de donn\u00e9es propose une d\u00e9clinaison des r\u00e9sultats de l'enqu\u00eate men\u00e9e aupr\u00e8s des structures b\u00e9n\u00e9ficiaires depuis 2019 : Ann\u00e9e, Nom, th\u00e9matique et porteur du projet, Acad\u00e9mie, identifiant (UAI) nom, type, statut et adresse de l'\u00e9tablissement scolaire ayant accueilli le projet Voir \u00e9galement La science pour tous - actions men\u00e9es dans les communes ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_projet",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "annee_du_projet": "annee_du_projet",
+      "etablissement": "etablissement",
+      "id": "id",
+      "nom_du_porteur": "nom_du_porteur",
+      "nom_du_projet": "nom_du_projet",
+      "nom_etablissement": "nom_etablissement",
+      "quelle_est_la_thematique_principale_de_l_action_menee": "quelle_est_la_thematique_principale_de_l_action_menee",
+      "rappel_du_ndeg_siret_de_la_structure_porteuse_du_projet": "rappel_du_ndeg_siret_de_la_structure_porteuse_du_projet"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cstiactionsetablissementsscolaires.101d71aa",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "La science pour tous - actions men\u00e9es dans les \u00e9tablissements scolaires",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "csti-actions-etablissements-scolaires",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/csti-actions-etablissements-scolaires/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

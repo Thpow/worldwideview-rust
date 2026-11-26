@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/patrimoine-architectural-de-courdimanche/exports/json?limit=5000"
+  },
+  "description": " Liste des \u00e9l\u00e9ments du patrimoine architectural de la ville de Courdimanche et de leurs caract\u00e9ristiques : th\u00e9matique, datation, emplacement, etc. * MH correspond \u00e0 \"Monument Historique\". ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "edifice",
+    "latitude": "wsg84.lat",
+    "longitude": "wsg84.lon",
+    "properties": {
+      "caracteristiques": "caracteristiques",
+      "date": "date",
+      "edifice": "edifice",
+      "etat": "etat",
+      "localisation": "localisation",
+      "sente_henri_legendre": "sente_henri_legendre",
+      "siecle": "siecle",
+      "thematique": "thematique"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.patrimoinearchitecturaldecourdimanch.2c9f9eed",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Patrimoine architectural de Courdimanche",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "patrimoine-architectural-de-courdimanche",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wsg84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/patrimoine-architectural-de-courdimanche/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

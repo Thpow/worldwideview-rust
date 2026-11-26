@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/zones-de-preemption-des-espaces-naturels-sensibles-des-hauts-de-seine/exports/json?limit=5000"
+  },
+  "description": " Localisation des zones de pr\u00e9emption au profit du D\u00e9partement au titre des ENS. Les espaces naturels sensibles d\u00e9signent des sites naturels pr\u00e9sentant une richesse \u00e9cologique potentiellement menac\u00e9e par la pression urbaine ou les activit\u00e9s humaines. Ce jeu de donn\u00e9es pr\u00e9sente les zones de pr\u00e9emption au titre des espaces naturels sensibles, c'est-\u00e0-dire les zones pour lesquelles le Conseil d\u00e9partemental est prioritaire pour l'acquisition des terrains en cas de vente. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_preemp",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "date_delib": "date_delib",
+      "nom_comm": "nom_comm",
+      "nom_preemp": "nom_preemp",
+      "st_area_shape": "st_area_shape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonesdepreemptiondesespacesnaturelss.d8158a06",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Zones de pr\u00e9emption des espaces naturels sensibles (ENS) - Hauts-de-Seine",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zones-de-preemption-des-espaces-naturels-sensibles-des-hauts-de-seine",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/zones-de-preemption-des-espaces-naturels-sensibles-des-hauts-de-seine/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/antennes-relais/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es localise les antennes relais des op\u00e9rateurs de t\u00e9l\u00e9phonie mobile sur le territoire parisien. A partir des donn\u00e9es fournies par les 4 op\u00e9rateurs et de son Syst\u00e8me d\u2019Informations G\u00e9ographiques (SIG), la Ville de Paris a r\u00e9alis\u00e9 une synth\u00e8se cartographique des sites macro cellulaires existants. La charte pr\u00e9voit la mise \u00e0 jour des cartes chaque ann\u00e9e. Cartographie sur Paris.fr En savoir plus sur Paris.fr Distribution des antennes relais dans Paris en fonction des op\u00e9rateurs (Bouygues Telecom, Free Mobile, Orange, SFR). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "ardt": "ardt",
+      "code_site": "code_site",
+      "mise_en_serv": "mise_en_serv",
+      "mise_en_serv_4g": "mise_en_serv_4g",
+      "mise_en_serv_5g_3500": "mise_en_serv_5g_3500",
+      "operateur": "operateur",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.antennesrelais.01964171",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "T\u00e9l\u00e9phonie mobile - Implantation des antennes op\u00e9rateurs",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "antennes-relais",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/antennes-relais/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

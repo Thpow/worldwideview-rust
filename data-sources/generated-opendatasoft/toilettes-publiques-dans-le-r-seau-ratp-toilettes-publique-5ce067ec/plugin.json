@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/toilettes-publiques-dans-le-reseau-ratp/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es contient la liste des toilettes accessibles au public depuis le r\u00e9seau RATP, en pr\u00e9cisant les conditions d'acc\u00e8s (gratuit / payant), la localisation en zone de contr\u00f4l\u00e9e ou pas, et l'accessibilit\u00e9 aux personnes \u00e0 mobilit\u00e9 r\u00e9duite (PMR). La localisation des sanitaires est approximative. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "station",
+    "latitude": "geolocalisation.lat",
+    "longitude": "geolocalisation.lon",
+    "properties": {
+      "acces_bouton_poussoir": "acces_bouton_poussoir",
+      "acces_passe_navigo_ou_ticket_t": "acces_passe_navigo_ou_ticket_t",
+      "accessible_au_public": "accessible_au_public",
+      "en_zone_controlee": "en_zone_controlee",
+      "hors_zone_controlee_station": "hors_zone_controlee_station",
+      "ligne": "ligne",
+      "station": "station",
+      "tarif_gratuit_payant": "tarif_gratuit_payant"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.toilettespubliquesdanslereseauratp.5ce067ec",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Toilettes publiques dans le r\u00e9seau RATP",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "toilettes-publiques-dans-le-reseau-ratp",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/toilettes-publiques-dans-le-reseau-ratp/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

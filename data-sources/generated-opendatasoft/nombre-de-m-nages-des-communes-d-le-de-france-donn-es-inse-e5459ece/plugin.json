@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/nombre-de-menages-des-communes-dile-de-france-donnee-insee/exports/json?limit=5000"
+  },
+  "description": " Nombre de m\u00e9nages depuis 1968 (d\u00e9nombrement pour les recensements de 1968 \u00e0 1982, exploitation exhaustive pour les recensements depuis 1990). [Situation 2019] Donn\u00e9es communales sur la population des m\u00e9nages (exhaustif) depuis 1962. La population des m\u00e9nages recouvre l'ensemble de personnes qui partagent la m\u00eame r\u00e9sidence principale sans que ces personnes soient n\u00e9cessairement unies par des liens de parent\u00e9. Elle ne comprend pas les personnes vivant dans des habitations mobiles, les mariniers et les sans-abris, ni les personnes vivant en communaut\u00e9 (foyers de travailleurs, maisons de retraite, r\u00e9sidences universitaires, maisons de d\u00e9tention, \u2026) Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "insee": "insee",
+      "men2014": "men2014",
+      "men2015": "men2015",
+      "men2016": "men2016",
+      "men2017": "men2017",
+      "men2018": "men2018",
+      "men2020": "men2020",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.nombredemenagesdescommunesdiledefran.e5459ece",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Nombre de m\u00e9nages des communes d'\u00cele-de-France (donn\u00e9es Insee)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "nombre-de-menages-des-communes-dile-de-france-donnee-insee",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/nombre-de-menages-des-communes-dile-de-france-donnee-insee/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

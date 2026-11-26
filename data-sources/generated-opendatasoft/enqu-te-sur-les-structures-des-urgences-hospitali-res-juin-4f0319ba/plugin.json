@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/enquete-sur-les-structures-des-urgences-hospitalieres/exports/json?limit=5000"
+  },
+  "description": " Cette enqu\u00eate est destin\u00e9e \u00e0 d\u00e9crire la gen\u00e8se du recours des patients aux urgences hospitali\u00e8res, les difficult\u00e9s \u00e9ventuelles rencontr\u00e9es lors de leur prise en charge, la diversit\u00e9 des organisations. Source et pr\u00e9sentation de l'enqu\u00eate : http://www.drees.sante.gouv.fr/enquete-nationale-sur-les-structures-des-urgences,11113.html Donn\u00e9es de l'enqu\u00eate : https://www.data.gouv.fr/fr/datasets/enquete-natio... ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_l_etablissement",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "acces_direct_dans_des_services": "acces_direct_dans_des_services",
+      "acces_direct_en_cardiologie": "acces_direct_en_cardiologie",
+      "circuit_court_ambulatoire": "circuit_court_ambulatoire",
+      "dep": "dep",
+      "finess_geographique": "finess_geographique",
+      "id_point_d_accueil": "id_point_d_accueil",
+      "nom_de_l_etablissement": "nom_de_l_etablissement",
+      "type_d_accueil": "type_d_accueil"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.enquetesurlesstructuresdesurgencesho.4f0319ba",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Enqu\u00eate sur les structures des urgences hospitali\u00e8res (juin 2013)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "enquete-sur-les-structures-des-urgences-hospitalieres",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/enquete-sur-les-structures-des-urgences-hospitalieres/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/trouver-un-conseiller-pro-mobilite/exports/json?limit=5000"
+  },
+  "description": " Annuaire des conseillers en mobilit\u00e9 membres du r\u00e9seau Pro'mobilit\u00e9. Ce r\u00e9seau, co-anim\u00e9 par la R\u00e9gion et \u00cele-de-France Mobilit\u00e9s, regroupe des conseillers en mobilit\u00e9 aupr\u00e8s des employeurs, pour promouvoir une mobilit\u00e9 li\u00e9e au travail plus durable. Ce r\u00e9pertoire doit permettre aux employeurs de localiser facilement le ou les conseillers exer\u00e7ant dans sa commune, afin de pouvoir faire appel \u00e0 leurs services. Les contacts ont \u00e9t\u00e9 donn\u00e9s par les conseillers eux-m\u00eames. Ils comprennent nom, pr\u00e9nom, adresse email et num\u00e9ro de t\u00e9l\u00e9phone. En savoir plus sur Pro'mobilit\u00e9 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "centroid.lat",
+    "longitude": "centroid.lon",
+    "properties": {
+      "conseiller_1": "conseiller_1",
+      "dep_com": "dep_com",
+      "email_conseiller1": "email_conseiller1",
+      "genre_conseiller1": "genre_conseiller1",
+      "insee": "insee",
+      "nom_commune": "nom_commune",
+      "raison_sociale": "raison_sociale",
+      "territoire": "territoire"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.trouverunconseillerpromobilite.1caedd93",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Annuaire des conseillers en mobilit\u00e9 membres du r\u00e9seau Pro'mobilit\u00e9",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "trouver-un-conseiller-pro-mobilite",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "centroid",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/trouver-un-conseiller-pro-mobilite/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

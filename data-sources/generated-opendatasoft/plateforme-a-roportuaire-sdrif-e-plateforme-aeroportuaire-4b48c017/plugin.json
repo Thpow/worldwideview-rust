@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/plateforme-aeroportuaire-sdrif-e/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9e ponctuelle du poste de l\u00e9gende \"Pr\u00e9server la fonctionnalit\u00e9 de la plateforme a\u00e9roportuaire\" . Voir la carte D\u00e9velopper l'ind\u00e9pendance productive r\u00e9gionale Processus de cr\u00e9ation de la donn\u00e9e S\u00e9lection des a\u00e9roports depuis la BDTOPO de l'IGN Limite(s) d'utilisation Les donn\u00e9es des cartes r\u00e9glementaires du SDRIF-E sont pr\u00e9vues pour \u00eatre exploit\u00e9es au 1:150000 Le SDRIF-E : \u00cele-de-France objectif 2040 Le Sch\u00e9ma directeur de la R\u00e9gion \u00cele-de-France d\u00e9termine l\u2019am\u00e9nagement du territoire d\u2019ici \u00e0 2040 pour les 12 millions de Franciliens. Apr\u00e8s une concertation sans pr\u00e9c\u00e9dent avec l\u2019ensemble des acteurs du territoire, il a \u00e9t\u00e9 adopt\u00e9 par la R\u00e9gion le 11 septembre 2024 et approuv\u00e9 par d\u00e9cret en Conseil d\u2019\u00c9tat le 10 juin 2025. En savoir plus sur le SDRIF-E ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "nom": "nom",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.plateformeaeroportuairesdrife.4b48c017",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Plateforme a\u00e9roportuaire - SDRIF-E",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plateforme-aeroportuaire-sdrif-e",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/plateforme-aeroportuaire-sdrif-e/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

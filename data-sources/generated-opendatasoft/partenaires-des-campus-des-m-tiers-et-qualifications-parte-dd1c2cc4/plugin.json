@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/partenaires-des-campus-des-metiers-et-qualifications/exports/json?limit=5000"
+  },
+  "description": " Les Campus des m\u00e9tiers et des qualifications proposent des parcours de formation du CAP au doctorat. L\u2019\u00e9cosyst\u00e8me de chaque campus rassemble des : \u00c9tablissements scolaires (lyc\u00e9es g\u00e9n\u00e9raux, technologiques et professionnels), \u00c9tablissements d\u2019enseignement sup\u00e9rieur (universit\u00e9s, \u00e9coles, etc.), Centres de formation d\u2019apprentis (CFA), Organismes de formation initiale ou continue (Greta, etc.), Laboratoires de recherche, Entreprises, Associations. Point de vigilance L'annuaire des partenaires, que constitue ce jeu de donn\u00e9es, est en cours de finalisation. Les donn\u00e9es, leur compl\u00e9tude, leur qualit\u00e9, voire leur structure, pourront \u00e9voluer dans les prochaines semaines. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_complet_campus",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "campus": "campus",
+      "categories": "categories",
+      "code_postal": "code_postal",
+      "nom_complet_campus": "nom_complet_campus",
+      "nom_de_l_etablissement_ou_de_l_organisme": "nom_de_l_etablissement_ou_de_l_organisme",
+      "type": "type",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.partenairesdescampusdesmetiersetqual.dd1c2cc4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Partenaires des campus des m\u00e9tiers et qualifications",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "partenaires-des-campus-des-metiers-et-qualifications",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/partenaires-des-campus-des-metiers-et-qualifications/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

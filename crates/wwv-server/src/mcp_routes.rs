@@ -994,8 +994,52 @@ async fn mcp_post(
                     }
                 }
                 "list_available_plugins" => {
-                    let plugins=state.manifests.iter().map(|m|json!({"id":m.id,"name":m.name,"streaming":state.store.has_layer(&m.id)})).collect::<Vec<_>>();
-                    Ok(text_result(id, json!({"plugins":plugins})))
+                    let entities = state.store.all_entities();
+                    let catalog = active_catalog(&state, &user_id).map(|(_, catalog)| catalog);
+                    let mut plugins = Vec::new();
+                    for manifest in state.manifests.iter() {
+                        let plugin_entities = entities
+                            .iter()
+                            .filter(|entity| entity.plugin_id == manifest.id)
+                            .collect::<Vec<_>>();
+                        if plugin_entities.is_empty() {
+                            continue;
+                        }
+                        let mut entity_types = catalog
+                            .as_ref()
+                            .and_then(|catalog| catalog.get("filterDefinitions"))
+                            .and_then(Value::as_object)
+                            .and_then(|definitions| definitions.get(&manifest.id))
+                            .and_then(Value::as_array)
+                            .map(|definitions| {
+                                definitions
+                                    .iter()
+                                    .filter_map(|definition| {
+                                        definition
+                                            .get("id")
+                                            .and_then(Value::as_str)
+                                            .map(str::to_owned)
+                                    })
+                                    .collect::<Vec<_>>()
+                            })
+                            .unwrap_or_default();
+                        if entity_types.is_empty() {
+                            let mut keys = std::collections::BTreeSet::new();
+                            for entity in plugin_entities.iter().take(50) {
+                                keys.extend(entity.properties.keys().cloned());
+                            }
+                            entity_types = keys.into_iter().collect();
+                        }
+                        plugins.push(json!({"pluginId":manifest.id,"pluginName":manifest.id,"entityCount":plugin_entities.len(),"entityTypes":entity_types,"source":"engine"}));
+                    }
+                    if plugins.is_empty() {
+                        Ok(text_result(
+                            id,
+                            json!({"plugins":[],"reason":"no_active_plugins"}),
+                        ))
+                    } else {
+                        Ok(text_result(id, json!({"plugins":plugins})))
+                    }
                 }
                 _ => {
                     let Some((session_id, catalog)) = active_catalog(&state, &user_id) else {

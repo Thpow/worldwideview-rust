@@ -169,6 +169,8 @@ struct FrontendState {
     search_sections: Vec<SearchSectionState>,
     search_history: Vec<SearchResultItem>,
     search_generation: u64,
+    camera_stats_collapsed: bool,
+    boot_started: bool,
 }
 
 impl FrontendState {
@@ -1476,6 +1478,97 @@ fn wire_search(state: &Rc<RefCell<FrontendState>>) {
     let _ =
         document().add_event_listener_with_callback("mousedown", outside.as_ref().unchecked_ref());
     outside.forget();
+}
+
+fn render_camera_stats(state: &FrontendState) {
+    let Some(panel) = document().get_element_by_id("cameraStats") else {
+        return;
+    };
+    let _ = panel
+        .class_list()
+        .toggle_with_force("camera-stats--collapsed", state.camera_stats_collapsed);
+    let values = [
+        ("cameraLat", format!("{:.6}", state.store.camera_lat)),
+        ("cameraLon", format!("{:.6}", state.store.camera_lon)),
+        (
+            "cameraAlt",
+            if state.store.camera_alt > 10_000.0 {
+                format!("{:.2} km", state.store.camera_alt / 1000.0)
+            } else {
+                format!("{:.0} m", state.store.camera_alt)
+            },
+        ),
+        (
+            "cameraHeading",
+            format!("{:.1}°", state.store.camera_heading),
+        ),
+        ("cameraPitch", format!("{:.1}°", state.store.camera_pitch)),
+        ("cameraRoll", format!("{:.1}°", state.store.camera_roll)),
+        ("cameraFps", format!("{:.0}", state.store.fps)),
+    ];
+    for (id, value) in values {
+        if let Some(element) = document().get_element_by_id(id) {
+            element.set_text_content(Some(&value));
+        }
+    }
+}
+
+fn wire_camera_stats(state: &Rc<RefCell<FrontendState>>) {
+    if let Some(panel) = document().get_element_by_id("cameraStats") {
+        let click_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            let mut borrowed = click_state.borrow_mut();
+            borrowed.camera_stats_collapsed = !borrowed.camera_stats_collapsed;
+            render_camera_stats(&borrowed);
+        });
+        if let Some(element) = panel.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
+}
+
+fn schedule_timeout<F>(milliseconds: i32, callback: F)
+where
+    F: FnMut() + 'static,
+{
+    let closure = Closure::<dyn FnMut()>::once(callback);
+    let _ = web_sys::window()
+        .expect("window")
+        .set_timeout_with_callback_and_timeout_and_arguments_0(
+            closure.as_ref().unchecked_ref(),
+            milliseconds,
+        );
+    closure.forget();
+}
+
+fn add_body_class(class_name: &str) {
+    if let Some(body) = document().body() {
+        let _ = body.class_list().add_1(class_name);
+    }
+}
+
+#[wasm_bindgen(js_name = globeReady)]
+pub fn globe_ready() {
+    APP_STATE.with(|slot| {
+        let Some(state) = slot.borrow().as_ref().cloned() else {
+            return;
+        };
+        if state.borrow().boot_started {
+            return;
+        }
+        state.borrow_mut().boot_started = true;
+    });
+    fly_to(20.0, 0.0, 20_000_000.0, 0.0, -85.0, 3.0);
+    schedule_timeout(500, || {
+        if let Some(overlay) = document().get_element_by_id("bootOverlay") {
+            let _ = overlay.class_list().add_1("boot-overlay--hidden");
+        }
+    });
+    schedule_timeout(1_200, || add_body_class("boot-header"));
+    schedule_timeout(1_800, || add_body_class("boot-sidebar"));
+    schedule_timeout(2_400, || add_body_class("boot-timeline"));
+    schedule_timeout(2_700, || add_body_class("boot-controls"));
 }
 
 fn render_details(state: &FrontendState) {
@@ -3809,10 +3902,13 @@ fn schedule_globe_state_sync(state: Rc<RefCell<FrontendState>>, session_id: Stri
 pub fn update_camera(lat: f64, lon: f64, altitude: f64, heading: f64, pitch: f64, roll: f64) {
     APP_STATE.with(|slot| {
         if let Some(state) = slot.borrow().as_ref() {
-            state
-                .borrow_mut()
-                .store
-                .set_camera_position(lat, lon, altitude, heading, pitch, roll);
+            {
+                let mut borrowed = state.borrow_mut();
+                borrowed
+                    .store
+                    .set_camera_position(lat, lon, altitude, heading, pitch, roll);
+                render_camera_stats(&borrowed);
+            }
         }
     });
 }
@@ -3860,6 +3956,17 @@ pub fn set_layer_fetched_at(plugin_id: &str, fetched_at: &str) {
                 .borrow_mut()
                 .store
                 .set_layer_fetched_at(plugin_id, value);
+        }
+    });
+}
+
+#[wasm_bindgen(js_name = updateFps)]
+pub fn update_fps(fps: u32) {
+    APP_STATE.with(|slot| {
+        if let Some(state) = slot.borrow().as_ref() {
+            let mut borrowed = state.borrow_mut();
+            borrowed.store.set_fps(fps);
+            render_camera_stats(&borrowed);
         }
     });
 }
@@ -4050,6 +4157,8 @@ pub fn start() {
     wire_region_presets();
     wire_theme(&state);
     wire_search(&state);
+    wire_camera_stats(&state);
+    render_camera_stats(&state.borrow());
     wire_timeline(&state);
     render_timeline(&state.borrow());
     schedule_timeline_tick(state.clone());

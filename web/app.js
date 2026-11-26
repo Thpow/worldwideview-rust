@@ -318,10 +318,15 @@ window.WwvPluginRuntime = {
 import init, {
   selectEntity,
   updateCamera,
+  updateFps,
+  updateSeederHealth,
+  setLayerFetchedAt,
+  layerEntitiesJson,
   pluginDataUpdate,
   pluginError,
   isPlaybackMode,
   currentTimeMillis,
+  globeReady,
 } from "/wasm/wwv-web.js";
 
 init()
@@ -329,10 +334,15 @@ init()
     window.WwvWasmBridge = {
         selectEntity,
         updateCamera,
+        updateFps,
+        updateSeederHealth,
+        setLayerFetchedAt,
+        layerEntitiesJson,
         pluginDataUpdate,
         pluginError,
         isPlaybackMode,
         currentTimeMillis,
+        globeReady,
       };
   })
   .catch((error) => {

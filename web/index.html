@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <div id="bootOverlay" class="boot-overlay"><div class="boot-overlay__rings"><div class="boot-overlay__ring boot-overlay__ring--1"></div><div class="boot-overlay__ring boot-overlay__ring--2"></div><div class="boot-overlay__ring boot-overlay__ring--3"></div><div class="boot-overlay__core"></div></div><div class="boot-overlay__title">WorldWideView</div><div class="boot-overlay__status">Initializing Systems...</div></div>
     <main id="app">
       <div id="cesiumContainer" aria-label="Interactive 3D globe"></div>
       <header class="hud topbar">
@@ -89,12 +90,13 @@
         <pre id="detailsContent"></pre>
       </aside>
       <div id="alertToastStack" class="alert-toast-stack" aria-live="polite"></div>
+      <div id="cameraStats" class="camera-stats" title="Click to hide HUD"><div class="camera-stats__group"><span class="camera-stats__label">LAT</span><span id="cameraLat" class="camera-stats__value">0.000000</span></div><div class="camera-stats__group"><span class="camera-stats__label">LON</span><span id="cameraLon" class="camera-stats__value">0.000000</span></div><div class="camera-stats__group"><span class="camera-stats__label">ALT</span><span id="cameraAlt" class="camera-stats__value">0 m</span></div><div class="camera-stats__divider"></div><div class="camera-stats__group"><span class="camera-stats__label">HDG</span><span id="cameraHeading" class="camera-stats__value">0.0°</span></div><div class="camera-stats__group"><span class="camera-stats__label">PTC</span><span id="cameraPitch" class="camera-stats__value">0.0°</span></div><div class="camera-stats__group"><span class="camera-stats__label">ROL</span><span id="cameraRoll" class="camera-stats__value">0.0°</span></div><div class="camera-stats__divider"></div><div class="camera-stats__group"><span class="camera-stats__label">FPS</span><span id="cameraFps" class="camera-stats__value">0</span></div><div class="camera-stats__collapsed-label">HUD</div></div>
       <footer class="hud attribution">
         Rust/WASM app · Rust API · CesiumJS interop · Natural Earth II imagery
       </footer>
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
-    <script src="/cesium-bridge.js"></script>
-    <script type="module" src="/app.js?v=0.60.1"></script>
+    <script src="/cesium-bridge.js?v=0.61.0"></script>
+    <script type="module" src="/app.js?v=0.61.0-2"></script>
   </body>
 </html>

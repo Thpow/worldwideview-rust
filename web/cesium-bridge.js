@@ -801,7 +801,36 @@ window.WwvCesiumBridge = {
     points = viewer.scene.primitives.add(new Cesium.PointPrimitiveCollection());
     billboards = viewer.scene.primitives.add(new Cesium.BillboardCollection({ scene: viewer.scene }));
     labels = viewer.scene.primitives.add(new Cesium.LabelCollection({ scene: viewer.scene }));
-    viewer.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(0, 20, 20_000_000), orientation: { heading: 0, pitch: Cesium.Math.toRadians(-85), roll: 0 }, duration: 0 });
+    viewer.camera.setView({ destination: Cesium.Cartesian3.fromDegrees(0, 20, 10_000_000), orientation: { heading: 0, pitch: Cesium.Math.toRadians(-85), roll: 0 } });
+    viewer.camera.percentageChanged = 0.005;
+    viewer.camera.changed.addEventListener(reportCamera);
+    let globeReadyFired = false;
+    const fireGlobeReady = () => {
+      if (globeReadyFired) return;
+      globeReadyFired = true;
+      if (!viewer.isDestroyed()) {
+        viewer.camera.setView({ destination: Cesium.Cartesian3.fromDegrees(0, 20, 60_000_000), orientation: { heading: 0, pitch: Cesium.Math.toRadians(-85), roll: 0 } });
+      }
+      window.WwvWasmBridge?.globeReady?.();
+    };
+    const readyPoll = setInterval(() => {
+      if (viewer.isDestroyed() || viewer.scene.globe.tilesLoaded) {
+        clearInterval(readyPoll);
+        fireGlobeReady();
+      }
+    }, 250);
+    setTimeout(() => { clearInterval(readyPoll); fireGlobeReady(); }, 15000);
+    let fpsFrames = 0;
+    let fpsLastTime = performance.now();
+    viewer.scene.postRender.addEventListener(() => {
+      fpsFrames++;
+      const now = performance.now();
+      if (now - fpsLastTime >= 1000) {
+        window.WwvWasmBridge?.updateFps?.(Math.round((fpsFrames * 1000) / (now - fpsLastTime)));
+        fpsFrames = 0;
+        fpsLastTime = now;
+      }
+    });
     viewer.scene.preRender.addEventListener(() => { updateEntityAnimation(); updateHorizonCulling(); if (tickStackAnimation()) viewer.scene.requestRender(); });
     viewer.camera.moveEnd.addEventListener(() => { rebuildStacks(false); reportCamera(); });
     setTimeout(reportCamera, 1000);

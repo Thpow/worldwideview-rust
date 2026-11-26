@@ -391,6 +391,10 @@ impl Default for AppStore {
 }
 
 impl AppStore {
+    pub fn set_fps(&mut self, fps: u32) {
+        self.fps = f64::from(fps);
+    }
+
     pub fn set_camera_position(
         &mut self,
         lat: f64,

@@ -67,11 +67,6 @@ struct ManifestSummary {
     mcp_capabilities: Vec<String>,
 }
 
-#[derive(Debug, Clone, Default)]
-struct DynamicPluginMeta {
-    polling_interval_ms: u32,
-}
-
 #[derive(Default)]
 struct FrontendState {
     store: AppStore,
@@ -79,7 +74,7 @@ struct FrontendState {
     layer_renderings: BTreeMap<String, RenderingConfig>,
     filter_definitions: BTreeMap<String, Vec<FilterDefinition>>,
     catalog_manifests: BTreeMap<String, ManifestSummary>,
-    dynamic_plugins: BTreeMap<String, DynamicPluginMeta>,
+    dynamic_plugins: BTreeMap<String, u32>,
 }
 
 impl FrontendState {
@@ -883,12 +878,9 @@ async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
         .unwrap_or_default();
         {
             let mut borrowed = state.borrow_mut();
-            borrowed.dynamic_plugins.insert(
-                plugin_id.clone(),
-                DynamicPluginMeta {
-                    polling_interval_ms: interval_ms,
-                },
-            );
+            borrowed
+                .dynamic_plugins
+                .insert(plugin_id.clone(), interval_ms);
             borrowed.store.init_layer(&plugin_id, false);
             borrowed
                 .layer_names

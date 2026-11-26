@@ -408,8 +408,15 @@ fn valid_globe_command(command: &Value) -> bool {
 
 async fn submit_command(
     State(state): State<AppState>,
+    headers: HeaderMap,
     Json(command): Json<Value>,
 ) -> (StatusCode, Json<Value>) {
+    if authenticate_request(&state, &headers).await.is_none() {
+        return (
+            StatusCode::UNAUTHORIZED,
+            Json(json!({"error": "Unauthorized"})),
+        );
+    }
     if !valid_globe_command(&command) {
         return (
             StatusCode::UNPROCESSABLE_ENTITY,

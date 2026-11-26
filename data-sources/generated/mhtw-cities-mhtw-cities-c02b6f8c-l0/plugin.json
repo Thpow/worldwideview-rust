@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YfqBAUM5nWR3yhGP/arcgis/rest/services/MHTW_Cities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=100"
+  },
+  "description": "ArcGIS FeatureServer layer 'MHTW_Cities' from 'MHTW_Cities'. Western North Carolina cities providing public access to trout streams that run through them as part of the Mountain Heritage Trout Waters program to encourage trout fishing as a heritage tourism activity.",
+  "format": "declarative",
+  "id": "arcgis.c02b6f8c7511.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "MHTW_Cities: MHTW_Cities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c02b6f8c751149ed81c7c931ea3fa434",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c02b6f8c751149ed81c7c931ea3fa434",
+    "layerName": "MHTW_Cities",
+    "license": "see upstream item/service terms",
+    "modified": 1761243757000,
+    "numViews": 1600554,
+    "owner": "ncwildlife.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YfqBAUM5nWR3yhGP/arcgis/rest/services/MHTW_Cities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/buildingref-france-dpe-logements-neufs/exports/json?limit=5000"
+  },
+  "description": " Le diagnostic de performance \u00e9nerg\u00e9tique (DPE) renseigne sur la performance \u00e9nerg\u00e9tique d'un logement ou d'un b\u00e2timent, en \u00e9valuant sa consommation d'\u00e9nergie et son impact en termes d'\u00e9missions de gaz \u00e0 effet de serre. Ce jeu de donn\u00e9es contient l'ensemble des DPE transmis \u00e0 l'ADEME depuis juillet 2021 pour les logements neufs (construction neuve soumise \u00e0 la RT2012 ou la RE2020). Les donn\u00e9es incluent les caract\u00e9ristiques du logement, les \u00e9tiquettes \u00e9nergie et GES, les consommations d\u00e9taill\u00e9es par usage, les \u00e9quipements techniques, les d\u00e9perditions thermiques, ainsi que la localisation g\u00e9ocod\u00e9e du bien. La lecture du DPE est facilit\u00e9e par deux \u00e9tiquettes \u00e0 7 classes de A \u00e0 G (A correspondant \u00e0 la meilleure performance, G \u00e0 la plus mauvaise) : l'\u00e9tiquette \u00e9nergie pour la consommation d'\u00e9ne",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune_ban",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "date_derniere_modification_dpe": "date_derniere_modification_dpe",
+      "date_etablissement_dpe": "date_etablissement_dpe",
+      "date_fin_validite_dpe": "date_fin_validite_dpe",
+      "date_reception_dpe": "date_reception_dpe",
+      "date_visite_diagnostiqueur": "date_visite_diagnostiqueur",
+      "modele_dpe": "modele_dpe",
+      "numero_dpe": "numero_dpe",
+      "version_dpe": "version_dpe"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.buildingreffrancedpelogementsneufs.0b1346cf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Diagnostics de performance \u00e9nerg\u00e9tique - Logements neufs - Mill\u00e9sim\u00e9 - France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "buildingref-france-dpe-logements-neufs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/buildingref-france-dpe-logements-neufs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

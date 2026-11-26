@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ue9rwulIoeLEI9bj/arcgis/rest/services/Sierra_Nevada_snow_and_ice_climbs/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Peaks' from 'Sierra Nevada Snow and Ice Climbs'. Peaks and Alpine ice climbing routes in the Sierra Nevada of California.",
+  "format": "declarative",
+  "id": "arcgis.f17763b9bcf9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Sierra Nevada Snow and Ice Climbs: Peaks",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f17763b9bcf94e9fad2e3940fc6f7bd0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f17763b9bcf94e9fad2e3940fc6f7bd0",
+    "layerName": "Peaks",
+    "license": "see upstream item/service terms",
+    "modified": 1690576872000,
+    "numViews": 1299789,
+    "owner": "EsriTrainingSvc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ue9rwulIoeLEI9bj/arcgis/rest/services/Sierra_Nevada_snow_and_ice_climbs/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

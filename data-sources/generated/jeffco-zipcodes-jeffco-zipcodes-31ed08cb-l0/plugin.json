@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/Bd4MACzvEukoZ9mR/arcgis/rest/services/Jeffco_ZipCodes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Jeffco_ZipCodes' from 'Jeffco_ZipCodes'. Boundary file for Zipcode Tabulation Area. A ZIP code tabulation area (ZCTA) is a statistical geographic entity that approximates the delivery area for a US Post Service 5 digit or 3 digit zip code. ZCTAs area aggregations of census blocks that have the same predominant zip code associated with the addresses in the US Census Bureau's Master Address",
+  "format": "declarative",
+  "id": "arcgis.31ed08cb837d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Jeffco_ZipCodes: Jeffco_ZipCodes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "31ed08cb837d45d0965bb713f4152c75",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=31ed08cb837d45d0965bb713f4152c75",
+    "layerName": "Jeffco_ZipCodes",
+    "license": "see upstream item/service terms",
+    "modified": 1632329347000,
+    "numViews": 1710885,
+    "owner": "JeffersonLPHA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/Bd4MACzvEukoZ9mR/arcgis/rest/services/Jeffco_ZipCodes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

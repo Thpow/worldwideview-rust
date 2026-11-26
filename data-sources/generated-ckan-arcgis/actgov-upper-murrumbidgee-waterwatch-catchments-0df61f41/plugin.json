@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_WATERWATCH_CATCHMENTS/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " Upper Murrumbidgee Waterwatch engages the community in the environment through monitoring and caring for our catchments. We educate and raise awareness in schools and the community on issues concerning catchment health and we use data collected by volunteers to inform policy and on ground catchment management. This dataset shows the boundaries of the major water sub-catchments of the Upper Murrumbidgee River catchment, where Upper Murrumbidgee Waterwatch volunteers collect data on water quality, waterbug diversity and abundance, and riparian vegetation condition, in order to monitor the health of our waterways. The data are best viewed using the Waterwatch interactive map and data dashboard. ",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.0df61f41b3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV Upper Murrumbidgee Waterwatch Catchments: Waterwatch Catchments",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "actgov-upper-murrumbidgee-waterwatch-catchments",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_WATERWATCH_CATCHMENTS/FeatureServer/0",
+    "layerName": "Waterwatch Catchments",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_WATERWATCH_CATCHMENTS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

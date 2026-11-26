@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/osm-new-zealand-healthcare/exports/json?limit=5000"
+  },
+  "description": " This dataset geolocates facilities providing healthcare in New Zealand, such as hospitals, clinics, pharmacies, nursing homes, etc. It is based on OpenStreetMap data, which is then compiled and processed by Opendatasoft. It is updated monthly to retrieve the most recent OpenStreetMap elements. Fields prefixed with 'meta_' are additional information produced by ODS. These include data about the history of elements as well as their administrative divisions. Other fields are based on the Geodatamine implementation. Tags The OSM tags used to extract this data are: amenity with values 'hospital', 'clinic', 'dentist', 'doctors', 'nursing_home', 'pharmacy' or facilities with the social_facility tag capacity and beds to retrieve the number of beds emergency to know if the facility offers emergenc",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "meta_geo_point.lat",
+    "longitude": "meta_geo_point.lon",
+    "properties": {
+      "capacity": "capacity",
+      "emergency": "emergency",
+      "for_public": "for_public",
+      "name": "name",
+      "opening_hours": "opening_hours",
+      "operator": "operator",
+      "type": "type",
+      "wheelchair": "wheelchair"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.osmnewzealandhealthcare.080b6215",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Healthcare Facilities - New Zealand - OSM data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "osm-new-zealand-healthcare",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "meta_geo_point",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/osm-new-zealand-healthcare/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

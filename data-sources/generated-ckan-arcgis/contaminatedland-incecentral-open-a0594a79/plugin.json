@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://maps.wigan.gov.uk/arcgis/rest/services/OpenData/Contaminated_Land_Ince_Central/MapServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "Environmental Health data - contaminated land",
+  "format": "declarative",
+  "id": "ckan-arcgis.ukgov.a0594a7941",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ContaminatedLand_InceCentral_Open: Contaminated  Land Ince Central",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "contaminatedland_incecentral_open",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://opendata.wigan.gov.uk/maps/2aec738fcf324ad2abda508bb11796be",
+    "layerName": "Contaminated  Land Ince Central",
+    "license": "see upstream terms",
+    "packageVersion": 1,
+    "portal": "uk-gov",
+    "serviceUrl": "https://maps.wigan.gov.uk/arcgis/rest/services/OpenData/Contaminated_Land_Ince_Central/MapServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

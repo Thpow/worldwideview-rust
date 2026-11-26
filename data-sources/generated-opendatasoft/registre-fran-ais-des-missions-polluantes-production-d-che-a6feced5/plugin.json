@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/registre-francais-des-emission-polluantes-production-dechets/exports/json?limit=5000"
+  },
+  "description": " Ce registre des rejets et des transferts de polluants (RRTP) est un inventaire national : Des substances chimiques et/ou des polluants potentiellement dangereux rejet\u00e9s dans l'air, l'eau et le sol De la production et du traitement des d\u00e9chets dangereux et non dangereux Les \u00e9l\u00e9ments de base le constituant sont les suivants : Une liste des substances chimiques, familles de substances chimiques ou autres polluants et d\u00e9chets pertinents qui sont rejet\u00e9s dans l'environnement ou transf\u00e9r\u00e9s / trait\u00e9s hors site La production de rapports annuels sur les rejets et les transferts multi-milieux int\u00e9gr\u00e9s (dans l'air, l'eau et le sol) La production de rapports par source, couvrant les sources ponctuelles et diffuses, si appropri\u00e9 C'est une ressource cl\u00e9 pour: R\u00e9pondre aux exigences du Protocole interna",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_etablissement",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "annee": "annee",
+      "code_dechet": "code_dechet",
+      "code_departement": "code_departement",
+      "code_operation_eliminatio_valorisation": "code_operation_eliminatio_valorisation",
+      "dechet": "dechet",
+      "identifiant": "identifiant",
+      "libelle_operation_eliminatio_valorisation": "libelle_operation_eliminatio_valorisation",
+      "nom_etablissement": "nom_etablissement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.registrefrancaisdesemissionpolluante.a6feced5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Registre fran\u00e7ais des \u00e9missions polluantes - Production D\u00e9chets",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "registre-francais-des-emission-polluantes-production-dechets",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/registre-francais-des-emission-polluantes-production-dechets/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

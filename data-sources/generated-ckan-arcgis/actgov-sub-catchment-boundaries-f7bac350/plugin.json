@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACT_Subcatchment_Boundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "The Canberra region is located in the upper reaches of the Murrumbidgee River catchment; the Murrumbidgee is the main source of the region's water supply. This dataset shows boundaries of the sub-catchments within the Upper Murrumbidgee Catchment. Accuracy: While all attempts are made to ensure the accuracy of this data, the boundaries shown are somewhat generalised for use in planning and thus may lack fine scale detail. The catchment boundaries in this map reflect topographical sub-catchments, but in some cases stormwater infrastructure will divert water from the edge of one catchment to a neighbouring catchment. This dataset is slightly different to the ACT Water Management Areas. Coordinate system: GDA2020 MGA z55",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.f7bac3500f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV Sub-catchment Boundaries: ACT_SUBCATCHMENT_BOUNDARY",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "actgov-sub-catchment-boundaries",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACT_Subcatchment_Boundaries/FeatureServer/0",
+    "layerName": "ACT_SUBCATCHMENT_BOUNDARY",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACT_Subcatchment_Boundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

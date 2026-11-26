@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/Evacuation_Zones_Mandatory_Warning/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Evac_Areas_All_Including_Potential_20191028_1250_withPopulation' from 'Evacuation_Zones_Mandatory_Warning'. A View of Evacuation Zones as of October 28, 2019 at 1400 Hrs. View definition set to features of Type \"Mandatory\" or \"Warning.\"",
+  "format": "declarative",
+  "id": "arcgis.a3daec66ff42.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Evacuation_Zones_Mandatory_Warning: Evac_Areas_All_Including_Potential_20191028_1250_withPopulation",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a3daec66ff424b9dab767609f1b18be3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a3daec66ff424b9dab767609f1b18be3",
+    "layerName": "Evac_Areas_All_Including_Potential_20191028_1250_withPopulation",
+    "license": "see upstream item/service terms",
+    "modified": 1658337926000,
+    "numViews": 1792910,
+    "owner": "eocgisfc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/Evacuation_Zones_Mandatory_Warning/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

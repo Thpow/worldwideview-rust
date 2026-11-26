@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://maps.wigan.gov.uk/arcgis/rest/services/OpenData/Air_Quality_Management_Areas/MapServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "Under the Environmental Protection Act 1995 local authorities are required to review air quality in their areas. When pollutants exceed their air quality objectives, local authorities must designate an air quality management area (AQMA).Upon accessing licenced data, you will be deemed to have accepted the terms of the Public Sector End User Licence - INSPIRE ",
+  "format": "declarative",
+  "id": "ckan-arcgis.ukgov.7aa5103fcb",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "Air Quality Management Areas: Air Quality Management Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "air-quality-management-areas77",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://opendata.wigan.gov.uk/maps/bcc7dfa3031c45b593ca00332c66b7f6",
+    "layerName": "Air Quality Management Areas",
+    "license": "see upstream terms",
+    "packageVersion": 1,
+    "portal": "uk-gov",
+    "serviceUrl": "https://maps.wigan.gov.uk/arcgis/rest/services/OpenData/Air_Quality_Management_Areas/MapServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/accidents-corporels-de-la-circulation-millesime/exports/json?limit=5000"
+  },
+  "description": " Pour chaque accident corporel (soit un accident survenu sur une voie ouverte \u00e0 la circulation publique, impliquant au moins un v\u00e9hicule et ayant fait au moins une victime ayant n\u00e9cessit\u00e9 des soins), des saisies d\u2019information d\u00e9crivant l\u2019accident sont effectu\u00e9es par l\u2019unit\u00e9 des forces de l\u2019ordre (police, gendarmerie, etc.) qui est intervenue sur le lieu de l\u2019accident. Ces saisies sont rassembl\u00e9es dans une fiche intitul\u00e9e bulletin d\u2019analyse des accidents corporels. L\u2019ensemble de ces fiches constitue le fichier national des accidents corporels de la circulation dit \" Fichier BAAC \" administr\u00e9 par l\u2019Observatoire national interminist\u00e9riel de la s\u00e9curit\u00e9 routi\u00e8re \"ONISR\". Les bases de donn\u00e9es, extraites du fichier BAAC, r\u00e9pertorient l'int\u00e9gralit\u00e9 des accidents corporels de la circulation interv",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "an": "an",
+      "datetime": "datetime",
+      "hrmn": "hrmn",
+      "jour": "jour",
+      "lum": "lum",
+      "mois": "mois",
+      "nom_com": "nom_com",
+      "num_acc": "num_acc"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.accidentscorporelsdelacirculationmil.264e842d",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "opendatasoft"
+  ],
+  "name": "Accidents corporels de la circulation mill\u00e9sim\u00e9",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "accidents-corporels-de-la-circulation-millesime",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/accidents-corporels-de-la-circulation-millesime/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

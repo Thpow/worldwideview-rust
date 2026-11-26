@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YfqBAUM5nWR3yhGP/arcgis/rest/services/CoastJointWatersNC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=500"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Type' from 'CoastJointWatersNC'. Descriptive boundaries for NC Coastal and Joint Waters. This includes the June 1, 2013 updates to the rule.",
+  "format": "declarative",
+  "id": "arcgis.7ea340abffce.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "CoastJointWatersNC: Water Type",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7ea340abffce47979ea795a14341b50e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7ea340abffce47979ea795a14341b50e",
+    "layerName": "Water Type",
+    "license": "see upstream item/service terms",
+    "modified": 1432842948000,
+    "numViews": 1936492,
+    "owner": "astefano",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YfqBAUM5nWR3yhGP/arcgis/rest/services/CoastJointWatersNC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

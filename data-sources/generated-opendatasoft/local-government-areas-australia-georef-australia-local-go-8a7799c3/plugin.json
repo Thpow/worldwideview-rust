@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-australia-local-government-area/exports/json?limit=5000"
+  },
+  "description": " Official boundaries of Australia's Local Government Areas (LGAs), the areas administered by local councils such as cities, shires and municipalities, about 550 in total, each linked to its state or territory. LGAs are the ABS approximation of the gazetted local government boundaries defined by each state and territory. Areas not administered by a local council (mainly the north of South Australia, the Australian Capital Territory and the Other Territories) are identified as \"Unincorporated\". The official name is provided without its status suffix; the Long Official Name keeps it: Cities (C), Areas (A), Rural Cities (RC), Boroughs (B), Shires (S), Towns (T), Regional Councils (R), Municipalities/Municipal Councils (M), District Councils (DC), Regional Councils (RegC), Aboriginal Councils (",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ste_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "lga_area_code": "lga_area_code",
+      "lga_code": "lga_code",
+      "lga_name": "lga_name",
+      "lga_name_long": "lga_name_long",
+      "lga_type": "lga_type",
+      "ste_code": "ste_code",
+      "ste_name": "ste_name",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefaustralialocalgovernmentarea.8a7799c3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Local Government Areas - Australia",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-australia-local-government-area",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-australia-local-government-area/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

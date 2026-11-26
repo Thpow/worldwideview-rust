@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_SURVEY_CONTROL_MARK_STROMLO_ACT_GRID/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "This feature layer contains physical markers that are used as a stable basis for survey measurement (in Stromlo ACT Grid coordinate). The survey control mark layer is also available inGDA2020 MGA Zone 55. Point geometries from this dataset are stored in GDA2020 for mapping purposes. Attribution is ACT Grid coordinates",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.8106645aa3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point",
+    "ckan"
+  ],
+  "name": "ACTGOV SURVEY CONTROL MARK STROMLO ACT GRID: ACTGOV SURVEY CONTROL MARK STROMLO ACT GRID",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 5,
+    "ckanPackage": "actgov-survey-control-mark-stromlo-act-grid",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_SURVEY_CONTROL_MARK_STROMLO_ACT_GRID/FeatureServer/5",
+    "layerName": "ACTGOV SURVEY CONTROL MARK STROMLO ACT GRID",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_SURVEY_CONTROL_MARK_STROMLO_ACT_GRID/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

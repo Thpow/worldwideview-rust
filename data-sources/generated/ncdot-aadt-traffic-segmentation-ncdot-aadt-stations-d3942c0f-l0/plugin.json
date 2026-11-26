@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AADT_Traffic_Segmentation/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NCDOT_AADT_Stations' from 'NCDOT AADT Traffic Segmentation'. The NCDOT AADT Traffic Segmentation feature layer service provides a representation of traffic segments associated with the collection of traffic volume and/or vehicle classification data that has been collected or generated from a station point and associated with a segment of estimated length.",
+  "format": "declarative",
+  "id": "arcgis.d3942c0f41d0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "NCDOT AADT Traffic Segmentation: NCDOT_AADT_Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d3942c0f41d0412aa063016fe7542f4d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d3942c0f41d0412aa063016fe7542f4d",
+    "layerName": "NCDOT_AADT_Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1787605473000,
+    "numViews": 1607420,
+    "owner": "TrafficSurvey.NCDOT.GOV",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_AADT_Traffic_Segmentation/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

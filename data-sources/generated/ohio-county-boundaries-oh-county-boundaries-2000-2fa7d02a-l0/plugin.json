@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/Tk0IbKIKhaoYn5sa/arcgis/rest/services/OhioCountyBoundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'oh_county_boundaries_2000' from 'Ohio County Boundaries'. County boundaries of Ohio",
+  "format": "declarative",
+  "id": "arcgis.2fa7d02a92cd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Ohio County Boundaries: oh_county_boundaries_2000",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2fa7d02a92cd42d59f2d543f1a316ab6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2fa7d02a92cd42d59f2d543f1a316ab6",
+    "layerName": "oh_county_boundaries_2000",
+    "license": "see upstream item/service terms",
+    "modified": 1788199834000,
+    "numViews": 1937172,
+    "owner": "glc_esri",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/Tk0IbKIKhaoYn5sa/arcgis/rest/services/OhioCountyBoundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

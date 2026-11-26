@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/GOLEtC5IsWKPPb0t/arcgis/rest/services/PUBLIC_CTSST_2020_gdb/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PUBLIC_Trailheads_2020' from 'PUBLIC_CTSST_2020_gdb'.",
+  "format": "declarative",
+  "id": "arcgis.eadf76924f96.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "PUBLIC_CTSST_2020_gdb: PUBLIC_Trailheads_2020",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eadf76924f964b3b8012d94ca3fd8291",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eadf76924f964b3b8012d94ca3fd8291",
+    "layerName": "PUBLIC_Trailheads_2020",
+    "license": "see upstream item/service terms",
+    "modified": 1791377368000,
+    "numViews": 1437198,
+    "owner": "jmbrannon55",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/GOLEtC5IsWKPPb0t/arcgis/rest/services/PUBLIC_CTSST_2020_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

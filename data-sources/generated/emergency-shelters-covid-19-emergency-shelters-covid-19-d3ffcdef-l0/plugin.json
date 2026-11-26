@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/ztLwtMXzJMy86yJE/arcgis/rest/services/Emergency_shelters_COVID_19/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Emergency_shelters_COVID_19' from 'Emergency_shelters_COVID_19'. Emergency shelter locations for COVID-19",
+  "format": "declarative",
+  "id": "arcgis.d3ffcdef8273.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Emergency_shelters_COVID_19: Emergency_shelters_COVID_19",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d3ffcdef82734665b477fec42a64b162",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d3ffcdef82734665b477fec42a64b162",
+    "layerName": "Emergency_shelters_COVID_19",
+    "license": "see upstream item/service terms",
+    "modified": 1585680840000,
+    "numViews": 1881855,
+    "owner": "eoc_em_sbcoem",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/ztLwtMXzJMy86yJE/arcgis/rest/services/Emergency_shelters_COVID_19/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

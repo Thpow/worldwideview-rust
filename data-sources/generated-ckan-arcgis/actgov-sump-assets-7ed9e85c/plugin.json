@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Sump_Assets/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " This point dataset shows the locations of Stormwater Sumps in the Australian Capital Territory. These assets are either owned or managed by City Services, City and Environment Directorate (CED). Assets managed and / or owned privately, by other ACT Government Directorates or by the Federal Government may not be included. Attributes include location description, suburb, ownership, maintained by, asset sub type (Concealed Sump, Drop Inlet Structure, Grated Sump, Inspection Pit, Kerb Inlet Sump, Lintel Sump, Median Gully Pit, Pd Sump, Plantation Sump, Ps Sump, Qd Sump, Qs Sump, R Sump, Special Inlet Structure, Surcharge Sump, Table Drain Gully Pit), pit type, lid material, type and size, cover type, surface and invert levels and depth. These assets are captured and maintained in the asset da",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.7ed9e85c9d",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point",
+    "ckan"
+  ],
+  "name": "ACTGOV Sump Assets: ACTGOV Sump Assets",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 2,
+    "ckanPackage": "actgov-sump-assets1",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Sump_Assets/FeatureServer/2",
+    "layerName": "ACTGOV Sump Assets",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Sump_Assets/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

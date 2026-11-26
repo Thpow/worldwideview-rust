@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/ODOT_Traffic_Incidents/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TripCheck_Incidents_Data_Upload' from 'ODOT Traffic Incidents'. Oregon Department of Transportation reported traffic incidents across the state of Oregon. Data is updated via script every 5 minutes.",
+  "format": "declarative",
+  "id": "arcgis.c1fa1a093d0a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "ODOT Traffic Incidents: TripCheck_Incidents_Data_Upload",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c1fa1a093d0a4bee9196cedd78e9e997",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c1fa1a093d0a4bee9196cedd78e9e997",
+    "layerName": "TripCheck_Incidents_Data_Upload",
+    "license": "see upstream item/service terms",
+    "modified": 1793728191000,
+    "numViews": 1789868,
+    "owner": "Oregon_OEM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/ODOT_Traffic_Incidents/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

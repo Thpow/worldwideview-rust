@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/JtnQeuyCu9jAVmWl/arcgis/rest/services/Strategic_Housing_Land_Availability_Assessment_2026/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " The SHLAA identifies sites across the borough that may have potential for future housing development. It forms part of the evidence base for the Local Plan and helps assess whether the council can meet identified housing needs. This dataset includes the spatial extent and key attributes for each assessed site, such as: The SHLAA does not allocate land for development. Instead, it provides an objective assessment of potential sites and their capacity to contribute to future housing supply. All sites included in the assessment are subject to further detailed appraisal as part of the statutory planning process. The dataset is maintained by Wigan Council\u2019s Planning and Housing teams and is updated periodically to reflect new submissions, completed developments, and changes to planning status.",
+  "format": "declarative",
+  "id": "ckan-arcgis.ukgov.40df9ccc2c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "Strategic Housing Land Availability Assessment 2026: Strategic Housing Land Availability Assessment 2026",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "strategic-housing-land-availability-assessment-2026",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://opendata.wigan.gov.uk/datasets/10db4a371d834f16a1f4630c255e354a_0",
+    "layerName": "Strategic Housing Land Availability Assessment 2026",
+    "license": "see upstream terms",
+    "packageVersion": 1,
+    "portal": "uk-gov",
+    "serviceUrl": "https://services3.arcgis.com/JtnQeuyCu9jAVmWl/arcgis/rest/services/Strategic_Housing_Land_Availability_Assessment_2026/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

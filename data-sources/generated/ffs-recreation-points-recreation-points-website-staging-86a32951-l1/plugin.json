@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/XYg2eF8UuxZVuVmF/arcgis/rest/services/FFS_Recreation_Points/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Recreation_Points_Website_Staging' from 'FFS Recreation Points'. Points showing general recreation opportunities in Florida State Forest. Used on the FDACS / FFS web pages, web maps, and web apps. This dataset is not intended to show every campsite, kiosk, parking lot, etc. Just to generally show visitors what recreation opportunities are available on state forests. For more detailed recreation maps, see the PDF",
+  "format": "declarative",
+  "id": "arcgis.86a32951efe1.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "FFS Recreation Points: Recreation_Points_Website_Staging",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "86a32951efe142d09dd6d749d2b5c936",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=86a32951efe142d09dd6d749d2b5c936",
+    "layerName": "Recreation_Points_Website_Staging",
+    "license": "see upstream item/service terms",
+    "modified": 1746457320000,
+    "numViews": 1791721,
+    "owner": "OATS.GIS_FFSFM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/XYg2eF8UuxZVuVmF/arcgis/rest/services/FFS_Recreation_Points/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

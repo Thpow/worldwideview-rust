@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/quartiers-prioritaires-de-la-politique-de-la-ville-qpv/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es d\u00e9taille les p\u00e9rim\u00e8tres des quartiers prioritaires de la politique de la ville (QPV). Les p\u00e9rim\u00e8tres des quartiers prioritaires de la politique de la ville sont fix\u00e9s par le d\u00e9cret n\u00b0 2014-1750 du 30 d\u00e9cembre 2014 pour la m\u00e9tropole et par le d\u00e9cret n\u00b0 2014-1751 du 30 d\u00e9cembre 2014 pour les d\u00e9partements d'outre-mer, \u00e0 Saint-Martin et en Polyn\u00e9sie fran\u00e7aise. La loi de programmation pour la Ville et la coh\u00e9sion urbaine du 21 f\u00e9vrier 2014 pr\u00e9voit, dans son article 5, les modalit\u00e9s de r\u00e9forme de la g\u00e9ographie prioritaire de la politique de la ville. Celles-ci sont d\u00e9taill\u00e9es, pour la m\u00e9tropole, dans le d\u00e9cret n\u00b0 2014-767 du 3 juillet 2014 relatif \u00e0 la liste nationale des quartiers prioritaires de la politique de la ville et \u00e0 ses modalit\u00e9s particuli\u00e8res de d\u00e9termination dans ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_qp",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "code_qp": "code_qp",
+      "commune_qp": "commune_qp",
+      "nom_dep": "nom_dep",
+      "nom_epci": "nom_epci",
+      "nom_qp": "nom_qp",
+      "nom_reg": "nom_reg",
+      "siren_epci": "siren_epci"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.quartiersprioritairesdelapolitiquede.09d1f573",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Quartiers prioritaires de la politique de la ville (QPV)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "quartiers-prioritaires-de-la-politique-de-la-ville-qpv",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/quartiers-prioritaires-de-la-politique-de-la-ville-qpv/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

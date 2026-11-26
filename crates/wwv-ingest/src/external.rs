@@ -370,8 +370,8 @@ mod tests {
             );
         }
         assert!(
-            loaded.len() >= 1_000,
-            "expected generated ArcGIS catalog to remain at 1000+ packages, got {}",
+            loaded.len() >= 1_500,
+            "expected generated ArcGIS catalog to remain at 1500+ packages, got {}",
             loaded.len()
         );
     }
@@ -426,5 +426,63 @@ mod tests {
             );
         }
         assert_eq!(loaded.len(), 168);
+    }
+
+    #[test]
+    fn generated_opendatasoft_packages_have_unique_valid_manifests() {
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../data-sources/generated-opendatasoft");
+        if !root.exists() {
+            return;
+        }
+        let loaded = load_external_sources(&root);
+        let mut ids = std::collections::HashSet::new();
+        for source in &loaded {
+            assert!(ids.insert(source.source.manifest().id.clone()));
+            assert_eq!(
+                source
+                    .source
+                    .manifest()
+                    .data_source
+                    .as_ref()
+                    .unwrap()
+                    .format,
+                "json-mapped"
+            );
+        }
+        assert!(
+            loaded.len() >= 250,
+            "expected generated OpenDataSoft catalog to remain at 250+ packages, got {}",
+            loaded.len()
+        );
+    }
+
+    #[test]
+    fn generated_ckan_arcgis_packages_have_unique_valid_manifests() {
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../data-sources/generated-ckan-arcgis");
+        if !root.exists() {
+            return;
+        }
+        let loaded = load_external_sources(&root);
+        let mut ids = std::collections::HashSet::new();
+        for source in &loaded {
+            assert!(ids.insert(source.source.manifest().id.clone()));
+            assert_eq!(
+                source
+                    .source
+                    .manifest()
+                    .data_source
+                    .as_ref()
+                    .unwrap()
+                    .format,
+                "arcgis-json"
+            );
+        }
+        assert!(
+            loaded.len() >= 250,
+            "expected generated CKAN ArcGIS catalog to remain at 250+ packages, got {}",
+            loaded.len()
+        );
     }
 }

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/indicateur-suivi-covid19-departement-france/exports/json?limit=5000"
+  },
+  "description": " Certains indicateurs de ce jeu de donn\u00e9es sont manquants depuis mi-mai 2022, les donn\u00e9es correspondantes se trouvent dans ces fichiers : Donn\u00e9es de laboratoires pour le d\u00e9pistage - SI-DEP . Pr\u00e9sentation des indicateurs de suivi Le 28 mai 2020, le gouvernement a pr\u00e9sent\u00e9 dans le cadre de la deuxi\u00e8me \u00e9tape du plan de d\u00e9confinement, la carte de synth\u00e8se des d\u00e9partements qui sert de r\u00e9f\u00e9rence pour les mesures diff\u00e9renci\u00e9es appliqu\u00e9es depuis le 2 juin. Cette carte est construite sur la base de 4 indicateurs et est compl\u00e9t\u00e9e par une analyse de risques. Les indicateurs sont les suivants : 1. Activit\u00e9 \u00e9pid\u00e9mique (taux d'incidence) Le taux d'incidence correspond au nombre de personnes test\u00e9es positives (RT-PCR et test antig\u00e9nique) pour la premi\u00e8re fois depuis plus de 60 jours rapport\u00e9 \u00e0 la taille ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "dep_code": "dep_code",
+      "dep_name": "dep_name",
+      "extract_date": "extract_date",
+      "incidence_rate": "incidence_rate",
+      "r0": "r0",
+      "reg_code": "reg_code",
+      "reg_name": "reg_name",
+      "sae_rate": "sae_rate"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.indicateursuivicovid19departementfra.fa88f1d7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Indicateurs de suivi de l\u2019\u00e9pid\u00e9mie de COVID-19 en France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "indicateur-suivi-covid19-departement-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/indicateur-suivi-covid19-departement-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

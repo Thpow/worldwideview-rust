@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/HRY6x8qt5qjGnAA9/arcgis/rest/services/Instalaciones_de_Salud/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Instalaciones Salud' from 'Panama Health Institutions'. This layer features the locations of the main public and private health institutions in Panama. It includes health centers, clinics, pharmacies and hospitals.",
+  "format": "declarative",
+  "id": "arcgis.2756b65e65cc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Panama Health Institutions: Instalaciones Salud",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2756b65e65cc4fdc85470832a6c3e48f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2756b65e65cc4fdc85470832a6c3e48f",
+    "layerName": "Instalaciones Salud",
+    "license": "see upstream item/service terms",
+    "modified": 1783632133000,
+    "numViews": 1386850,
+    "owner": "stridataportal",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/HRY6x8qt5qjGnAA9/arcgis/rest/services/Instalaciones_de_Salud/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

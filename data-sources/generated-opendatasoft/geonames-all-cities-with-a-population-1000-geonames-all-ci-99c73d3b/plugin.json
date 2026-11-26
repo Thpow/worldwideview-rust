@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/geonames-all-cities-with-a-population-1000/exports/json?limit=5000"
+  },
+  "description": " All cities with a population &gt; 1000 or seats of adm div (ca 80.000) Sources and Contributions Sources : GeoNames is aggregating over hundred different data sources . Ambassadors : GeoNames Ambassadors help in many countries. Wiki : A wiki allows to view the data and quickly fix error and add missing places. Donations and Sponsoring : Costs for running GeoNames are covered by donations and sponsoring . Enrichment: add country name ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "geoname_id",
+    "latitude": "coordinates.lat",
+    "longitude": "coordinates.lon",
+    "properties": {
+      "alternate_names": "alternate_names",
+      "ascii_name": "ascii_name",
+      "cou_name_en": "cou_name_en",
+      "country_code": "country_code",
+      "feature_class": "feature_class",
+      "feature_code": "feature_code",
+      "geoname_id": "geoname_id",
+      "name": "name"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.geonamesallcitieswithapopulation1000.99c73d3b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Geonames - All Cities with a population > 1000",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "geonames-all-cities-with-a-population-1000",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordinates",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/geonames-all-cities-with-a-population-1000/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

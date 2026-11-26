@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Neighborhood_Associations/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Neighborhood_Associations' from 'Neighborhood Associations'. This dataset shows all the boundaries for neighborhood and homeowner associations registered with the City of San Antonio. ",
+  "format": "declarative",
+  "id": "arcgis.f2b4965f14ab.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Neighborhood Associations: Neighborhood_Associations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f2b4965f14ab4821a6ebb8bd441b5cea",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f2b4965f14ab4821a6ebb8bd441b5cea",
+    "layerName": "Neighborhood_Associations",
+    "license": "see upstream item/service terms",
+    "modified": 1694789526000,
+    "numViews": 1530668,
+    "owner": "CoSAGIS_Opendata",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Neighborhood_Associations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

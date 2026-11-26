@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/1G5GNkGw8myTQWWG/arcgis/rest/services/Base_Map_WFL1/FeatureServer/79/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Elementary Schools' from 'Base Map_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.13e1003d1b88.l79",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Base Map_WFL1: Elementary Schools",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "13e1003d1b8845e8a98be56ad16066c4",
+    "arcgisLayerId": 79,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=13e1003d1b8845e8a98be56ad16066c4",
+    "layerName": "Elementary Schools",
+    "license": "see upstream item/service terms",
+    "modified": 1681291597000,
+    "numViews": 1266644,
+    "owner": "jacksonmorsey",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/1G5GNkGw8myTQWWG/arcgis/rest/services/Base_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

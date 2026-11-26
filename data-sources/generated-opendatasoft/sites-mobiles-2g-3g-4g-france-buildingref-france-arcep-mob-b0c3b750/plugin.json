@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/buildingref-france-arcep-mobile-site-2g3g4g/exports/json?limit=5000"
+  },
+  "description": " Localisation et disponibilit\u00e9 des technologies mobiles 2G, 3G et 4G sur l'ensemble du territoire fran\u00e7ais : ce jeu de donn\u00e9es recense la derni\u00e8re version des antennes mobiles des quatre op\u00e9rateurs en France M\u00e9tropolitaine et Outre-Mer. Attention, des erreurs ont \u00e9t\u00e9 d\u00e9tect\u00e9es sur les identifiants des sites (id sous forme E+XX). Enrichissement ajout des hi\u00e9rarchies administratives. rattachement des sites Outre-mer \u00e0 la hi\u00e9rarchie administrative. ajout du nom de l'op\u00e9rateur pour les sites d'Outre-mer. Source : data.gouv.fr ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "op_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "op_code": "op_code",
+      "op_name": "op_name",
+      "op_site_id": "op_site_id",
+      "release_last_quarter_4g": "release_last_quarter_4g",
+      "site_dcc": "site_dcc",
+      "site_import": "site_import",
+      "site_zb": "site_zb",
+      "technology": "technology"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.buildingreffrancearcepmobilesite2g3g.b0c3b750",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Sites mobiles 2G, 3G, 4G - France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "buildingref-france-arcep-mobile-site-2g3g4g",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/buildingref-france-arcep-mobile-site-2g3g4g/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

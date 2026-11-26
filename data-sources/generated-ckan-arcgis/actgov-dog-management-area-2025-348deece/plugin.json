@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Dog_Management_Area_2025/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " This polygon dataset shows the locations of dog exercise areas (also known as 'off-leash areas'), conditional, prohibited and on-leash areas for dogs in the Australian Capital Territory that are legislated by the ACT Government under the Domestic Animals Act 2000. This is a non-asset dataset for information only. The polygons are managed by City Services, City and Environment Directorate (CED) and Parks and Conservation Service, City and Environment Directorate (CED). Attributes include dog management area (conditional, off-leash, on-leash, prohibited area, prohibited place) and conditions. For additional information, please see relevant information below - Recreation with my dog web page ( https://www.cityservices.act.gov.au/pets-and-wildlife/domestic-animals/dogs/recreation-with-my-dog ",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.348deece96",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV Dog Management Area 2025: ACTGOV Dog Management Area 2025",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "actgov-dog-management-area-2025",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Dog_Management_Area_2025/FeatureServer/0",
+    "layerName": "ACTGOV Dog Management Area 2025",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Dog_Management_Area_2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

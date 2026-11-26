@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/educationref-france-repertoire-etablissements-scolaires/exports/json?limit=5000"
+  },
+  "description": " \u00c9coles, coll\u00e8ges, lyc\u00e9es, CIO et services de l'\u00c9ducation nationale ouverts en France, avec leur code UAI, leur adresse, leur position GPS, leurs contacts et leur offre de formation : sections, voies, restauration, internat, \u00e9ducation prioritaire. Le jeu de donn\u00e9es recense environ 68 500 \u00e9tablissements publics et priv\u00e9s du premier et du second degr\u00e9, ainsi que les \u00e9tablissements m\u00e9dico-sociaux, les centres d'information et d'orientation et les services administratifs, en m\u00e9tropole, dans les d\u00e9partements et r\u00e9gions d'outre-mer et dans les collectivit\u00e9s d'outre-mer. Il est mis \u00e0 jour chaque semaine \u00e0 partir de l'annuaire publi\u00e9 quotidiennement par le minist\u00e8re. L'identifiant UAI (unit\u00e9 administrative immatricul\u00e9e) permet de croiser ce r\u00e9f\u00e9rentiel avec les autres donn\u00e9es de l'\u00c9ducation nation",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_etablissement",
+    "latitude": "position.lat",
+    "longitude": "position.lon",
+    "properties": {
+      "code_nature": "code_nature",
+      "libelle_nature": "libelle_nature",
+      "ministere_tutelle": "ministere_tutelle",
+      "nom_etablissement": "nom_etablissement",
+      "statut_public_prive": "statut_public_prive",
+      "type_contrat_prive": "type_contrat_prive",
+      "type_etablissement": "type_etablissement",
+      "uai": "uai"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.educationreffrancerepertoireetabliss.4863d989",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9pertoire des \u00e9tablissements scolaires - France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "educationref-france-repertoire-etablissements-scolaires",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/educationref-france-repertoire-etablissements-scolaires/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

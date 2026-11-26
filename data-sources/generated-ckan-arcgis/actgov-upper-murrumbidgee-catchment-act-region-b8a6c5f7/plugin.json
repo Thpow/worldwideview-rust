@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Upper_Murrumbidgee_Catchment_Boundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "The boundary of the Upper Murrumbidgee Catchment for Waterwatch (ACT Region). This feature layer maps the approximate boundary of the Upper Murrumbidgee Catchment based on a 30sec DEM hydrology model - ACT & Region (GDA2020). Some local differences in watershed direction and flow are expected around boundary areas and further assessment may be required. Coordinate System:Geocentric Datum of Australia 2020 Map Grid Australia Zone 55",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.b8a6c5f7ab",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV Upper Murrumbidgee Catchment ACT Region: UpperMurrumbidgeeCatchmentBoundary_GDA2020",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "actgov-upper-murrumbidgee-catchment-act-region",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Upper_Murrumbidgee_Catchment_Boundary/FeatureServer/0",
+    "layerName": "UpperMurrumbidgeeCatchmentBoundary_GDA2020",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Upper_Murrumbidgee_Catchment_Boundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

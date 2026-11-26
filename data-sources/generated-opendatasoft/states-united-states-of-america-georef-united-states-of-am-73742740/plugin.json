@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-united-states-of-america-state/exports/json?limit=5000"
+  },
+  "description": " This dataset is part of the Geographical repository maintained by Opendatasoft. This dataset contains data for states and equivalent entities in United States of America. Processors and tools are using this data. States and equivalent entities are the primary governmental divisions of the United States. In addition to the fifty States, the Census Bureau treats the District of Columbia, Puerto Rico, and each of the Island Areas (American Samoa, the Commonwealth of the Northern Mariana Islands, Guam, and the U.S. Virgin Islands) as the statistical equivalents of States for the purpose of data presentation. Enhancements Add ISO 3166-3 codes. Simplify geometries to provide better performance across the services. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ste_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "ste_area_code": "ste_area_code",
+      "ste_code": "ste_code",
+      "ste_fp_code": "ste_fp_code",
+      "ste_gnis_code": "ste_gnis_code",
+      "ste_name": "ste_name",
+      "ste_name_long": "ste_name_long",
+      "ste_type": "ste_type",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefunitedstatesofamericastate.73742740",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "States - United States of America",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-united-states-of-america-state",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-united-states-of-america-state/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

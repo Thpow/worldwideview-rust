@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/NBAM_Omnibus_v4b_Living_Atlas_gdb_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'States' from 'FCC Form 477 Fixed Broadband Deployment Summary by Census Block with Provider Data, June 2021'. This layer shows broadband availability for every neighborhood in the U.S. and outlying areas. It summarizes the Federal Communications Commission (FCC) Form 477 June 2021, data by transmission technology used and speeds offered at Census Block and larger areas. In addition to broadband coverage information, it supplies detailed demographics at fiv",
+  "format": "declarative",
+  "id": "arcgis.e2a5949e3ca1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "FCC Form 477 Fixed Broadband Deployment Summary by Census Block with Provider Data, June 2021: States",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e2a5949e3ca14368b365506cc8f914a1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e2a5949e3ca14368b365506cc8f914a1",
+    "layerName": "States",
+    "license": "see upstream item/service terms",
+    "modified": 1794444552000,
+    "numViews": 1881260,
+    "owner": "jim_content",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/NBAM_Omnibus_v4b_Living_Atlas_gdb_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

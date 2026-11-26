@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/stn_last_freeze_toocold_toohot/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'stn_last_freeze_toocold_toohot' from 'Last Spring Freeze Station Extremes'. These features are derived from data based on NOAA NCEI U.S. Climate Normals. They are intended for a supporting layer popup in the map and application titled: Average date of last spring freeze (1991-2020).",
+  "format": "declarative",
+  "id": "arcgis.79b0b96dae81.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Last Spring Freeze Station Extremes: stn_last_freeze_toocold_toohot",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "79b0b96dae814ab6bc334fb94af87da7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=79b0b96dae814ab6bc334fb94af87da7",
+    "layerName": "stn_last_freeze_toocold_toohot",
+    "license": "see upstream item/service terms",
+    "modified": 1647893327000,
+    "numViews": 1572842,
+    "owner": "oar.cee_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/stn_last_freeze_toocold_toohot/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

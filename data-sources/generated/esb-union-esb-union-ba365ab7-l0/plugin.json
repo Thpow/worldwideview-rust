@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/7XhimSpf8B7lHIMy/arcgis/rest/services/ESB_Union/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ESB_Union' from 'ESB_Union'. This feature is for the purpose of NG9-1-1 emergency service mapping and routing within the County of Morris, Kansas. This feature is part of the Feature dataset associated with the Morris County GeoDatabase and is compliant with the specifications for NENA 02-014 and the NG9-1-1 specifications adopted by the State of Kansas.",
+  "format": "declarative",
+  "id": "arcgis.ba365ab7b909.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "ESB_Union: ESB_Union",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ba365ab7b909424aba2bcefb126c5b4d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ba365ab7b909424aba2bcefb126c5b4d",
+    "layerName": "ESB_Union",
+    "license": "see upstream item/service terms",
+    "modified": 1795454462000,
+    "numViews": 1493969,
+    "owner": "KSNG911",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/7XhimSpf8B7lHIMy/arcgis/rest/services/ESB_Union/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

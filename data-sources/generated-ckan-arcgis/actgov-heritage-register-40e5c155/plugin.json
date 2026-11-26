@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Heritage_Register/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " ACT Heritage would like to acknowledge the Ngunnawal People as Traditional Custodians of the ACT and recognise any other people or families with connection to the lands of the ACT and region. All Aboriginal Places and Objects in the ACT, excluding those under Commonwealth control, are protected under the Heritage Act 2004. Information on most Aboriginal Places and Objects has been declared by the ACT Heritage Council to be restricted, in consultation with the Representative Aboriginal Organisations. Aboriginal, Historic and Natural places or objects included here have the following registration status: 1 - Nominated to the Heritage Register 2 - Provisionally Registered 3 - Registered Places or Objects 4 - Aboriginal Places or Objects (not registered but protected under the Heritage Act 20",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.40e5c1551c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV Heritage Register: ACTGOV Heritage Register",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 1,
+    "ckanPackage": "actgov-heritage-register",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Heritage_Register/FeatureServer/1",
+    "layerName": "ACTGOV Heritage Register",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Heritage_Register/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

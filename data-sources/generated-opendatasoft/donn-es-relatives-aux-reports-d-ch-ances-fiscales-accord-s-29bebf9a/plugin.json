@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/donnees-dep-reports-echeances-fiscales-covid19-france/exports/json?limit=5000"
+  },
+  "description": " Les reports d'\u00e9ch\u00e9ances fiscales durant la crise du COVID-19 Le Gouvernement a annonc\u00e9 le report des principales \u00e9ch\u00e9ances fiscales des professionnels afin de tenir compte de leurs difficult\u00e9s li\u00e9es \u00e0 la crise sanitaire du coronavirus. Le report d'\u00e9ch\u00e9ance fiscale concerne : Les entreprises ou les experts-comptables qui interviennent pour des clients, pour qui il est possible de demander au service des imp\u00f4ts des entreprises le report sans p\u00e9nalit\u00e9 du r\u00e8glement de leurs prochaines \u00e9ch\u00e9ances d'imp\u00f4ts directs (acompte d'imp\u00f4t sur les soci\u00e9t\u00e9s, taxe sur les salaires). Les travailleurs ind\u00e9pendants qui peuvent moduler \u00e0 tout moment le taux et les acomptes de pr\u00e9l\u00e8vement \u00e0 la source. Il est aussi possible de reporter le paiement des acomptes de pr\u00e9l\u00e8vement \u00e0 la source sur les revenus professio",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "region_name",
+    "latitude": "centroid.lat",
+    "longitude": "centroid.lon",
+    "properties": {
+      "deferment_num": "deferment_num",
+      "dep_code": "dep_code",
+      "dep_name": "dep_name",
+      "dispositif": "dispositif",
+      "naf_section_code": "naf_section_code",
+      "reg_code": "reg_code",
+      "region_name": "region_name",
+      "total": "total"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.donneesdepreportsecheancesfiscalesco.29bebf9a",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Donn\u00e9es relatives aux reports d'\u00e9ch\u00e9ances fiscales accord\u00e9s dans le cadre de l\u2019\u00e9pid\u00e9mie de COVID-19 en France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "donnees-dep-reports-echeances-fiscales-covid19-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "centroid",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/donnees-dep-reports-echeances-fiscales-covid19-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

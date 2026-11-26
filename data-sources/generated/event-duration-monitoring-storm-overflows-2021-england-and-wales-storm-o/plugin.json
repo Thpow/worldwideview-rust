@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/Bb8lfThdhugyc4G3/arcgis/rest/services/Storm_Overflow_EDM_Annual_Returns_2021/FeatureServer/11/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Storm Overflow EDM Annual Returns 2021' from 'Event Duration Monitoring - Storm Overflows - 2021 (England and Wales)'. The data shows how often and for how long monitored storm overflows discharged during 2021 for 10 water companies operating in England and Wales.",
+  "format": "declarative",
+  "id": "arcgis.2cf731d1782f.l11",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Event Duration Monitoring - Storm Overflows - 2021 (England and Wales): Storm Overflow EDM Annual Returns 2021",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2cf731d1782f4a899c317be83f221226",
+    "arcgisLayerId": 11,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2cf731d1782f4a899c317be83f221226",
+    "layerName": "Storm Overflow EDM Annual Returns 2021",
+    "license": "see upstream item/service terms",
+    "modified": 1716904529000,
+    "numViews": 1562407,
+    "owner": "RTanneka",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/Bb8lfThdhugyc4G3/arcgis/rest/services/Storm_Overflow_EDM_Annual_Returns_2021/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/InterAgencyFirePerimeterHistory_All_Years_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'InteragencyFirePerimeterHistory' from 'InterAgencyFirePerimeterHistory_AllYears_View'. Interagency Wildland Fire Perimeter History (IFPH) includes perimeters thru 2019. Data maintained by the Wildland Fire Management Research, Development, & Application program data team: wfmrda.datasupport@firenet.gov ",
+  "format": "declarative",
+  "id": "arcgis.e02b85c0ea78.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "InterAgencyFirePerimeterHistory_AllYears_View: InteragencyFirePerimeterHistory",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e02b85c0ea784ce7bd8add7ae3d293d0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e02b85c0ea784ce7bd8add7ae3d293d0",
+    "layerName": "InteragencyFirePerimeterHistory",
+    "license": "see upstream item/service terms",
+    "modified": 1784757691000,
+    "numViews": 1541724,
+    "owner": "WFMRDA_Authoritative",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/InterAgencyFirePerimeterHistory_All_Years_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

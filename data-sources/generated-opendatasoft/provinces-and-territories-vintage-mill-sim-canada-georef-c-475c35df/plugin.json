@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-canada-province-millesime/exports/json?limit=5000"
+  },
+  "description": " This dataset is part of the Geographical repository maintained by Opendatasoft. 'Province' and 'territory' refer to the major political units of Canada. From a statistical point of view, province and territory are basic areas for which data are tabulated. Canada is divided into 10 provinces and 3 territories. Statistics Canada uses standard codes and abbreviations to represent provinces and territories. The two-digit code that uniquely identifies each province/territory is based on the Standard Geographical Classification (SGC). The code is assigned from east to west. The first digit represents the geographical region of Canada in which the province/territory is located and the second digit denotes one of the 10 provinces and 3 territories. Processors and tools are using this data. Enhanc",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "prov_name_en",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "prov_area_code": "prov_area_code",
+      "prov_code": "prov_code",
+      "prov_name_en": "prov_name_en",
+      "prov_name_fr": "prov_name_fr",
+      "prov_type": "prov_type",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefcanadaprovincemillesime.475c35df",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Provinces and territories - Vintage/Mill\u00e9sim\u00e9 - Canada",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-canada-province-millesime",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-canada-province-millesime/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

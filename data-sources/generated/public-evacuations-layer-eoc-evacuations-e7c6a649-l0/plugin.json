@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/U7kxTIxKEKeXs30y/arcgis/rest/services/EOC_Evacuations_VIEWLAYER/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EOC Evacuations' from 'Public Evacuations Layer'. All Evacuation Orders/Alerts during an active Emergency Operations Centre",
+  "format": "declarative",
+  "id": "arcgis.e7c6a6491e86.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Public Evacuations Layer: EOC Evacuations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e7c6a6491e864829834d0e63f705ab98",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e7c6a6491e864829834d0e63f705ab98",
+    "layerName": "EOC Evacuations",
+    "license": "see upstream item/service terms",
+    "modified": 1788279915000,
+    "numViews": 1480460,
+    "owner": "RDOS_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/U7kxTIxKEKeXs30y/arcgis/rest/services/EOC_Evacuations_VIEWLAYER/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

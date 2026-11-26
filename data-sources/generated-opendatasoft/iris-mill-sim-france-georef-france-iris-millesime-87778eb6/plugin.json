@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-france-iris-millesime/exports/json?limit=5000"
+  },
+  "description": " Contours des IRIS de France m\u00e9tropolitaine et des DROM (environ 49 400), mill\u00e9sim\u00e9s depuis 2015. Les IRIS sont les quartiers statistiques de l'INSEE : les communes de plus de 10 000 habitants, et la plupart de celles de plus de 5 000, sont d\u00e9coup\u00e9es en IRIS, dont la population se situe en g\u00e9n\u00e9ral entre 1 800 et 5 000 habitants pour les IRIS d'habitat ; les autres communes forment un IRIS unique. Ce jeu de donn\u00e9es fait partie du r\u00e9f\u00e9rentiel g\u00e9ographique Huwise (Georef) , utilis\u00e9 par les processeurs et outils de la plateforme pour les jointures spatiales, le g\u00e9ocodage et la cartographie. Enrichissements Type d'IRIS (habitat, activit\u00e9, divers, commune non d\u00e9coup\u00e9e) Grand quartier de rattachement (code et libell\u00e9) Codes et libell\u00e9s de tous les niveaux sup\u00e9rieurs, jusqu'\u00e0 la commune et l'arron",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arrdep_code": "arrdep_code",
+      "arrdep_name": "arrdep_name",
+      "dep_code": "dep_code",
+      "dep_name": "dep_name",
+      "reg_code": "reg_code",
+      "reg_name": "reg_name",
+      "year": "year",
+      "ze2020_code": "ze2020_code"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georeffranceirismillesime.87778eb6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Iris - Mill\u00e9sim\u00e9 - France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-france-iris-millesime",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-france-iris-millesime/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

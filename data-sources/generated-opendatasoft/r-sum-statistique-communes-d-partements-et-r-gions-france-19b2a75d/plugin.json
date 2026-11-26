@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/resume-statistique-communes-departements-et-regions-france-2012-2013-2014/exports/json?limit=5000"
+  },
+  "description": " Ensemble de donn\u00e9es synth\u00e9tiques pour les th\u00e8mes suivants : - population, logement, revenus, emploi-ch\u00f4mage et \u00e9tablissements. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle_commune_ou_arm",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "codgeo": "codgeo",
+      "departement": "departement",
+      "libelle_commune_ou_arm": "libelle_commune_ou_arm",
+      "naissances_entre_2007_et_2012": "naissances_entre_2007_et_2012",
+      "population_en_2007": "population_en_2007",
+      "population_en_2012": "population_en_2012",
+      "region": "region",
+      "superficie": "superficie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.resumestatistiquecommunesdepartement.19b2a75d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9sum\u00e9 statistique communes, d\u00e9partements et r\u00e9gions France - 2012, 2013, 2014",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "resume-statistique-communes-departements-et-regions-france-2012-2013-2014",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/resume-statistique-communes-departements-et-regions-france-2012-2013-2014/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

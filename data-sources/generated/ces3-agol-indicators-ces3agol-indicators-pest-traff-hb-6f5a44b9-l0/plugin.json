@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/PCHfdHz4GlDNAhBb/arcgis/rest/services/CES3_AGOL_indicators/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CES3AGOL_indicators_pest_traff_HB' from 'CES3_AGOL_indicators'. CalEnviroScreen version 3.0 indicator maps data. Updated 4/13/17 with pesticides and traffic data. ",
+  "format": "declarative",
+  "id": "arcgis.6f5a44b98e59.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "CES3_AGOL_indicators: CES3AGOL_indicators_pest_traff_HB",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6f5a44b98e594bf38cc51b2f6fe25a0d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6f5a44b98e594bf38cc51b2f6fe25a0d",
+    "layerName": "CES3AGOL_indicators_pest_traff_HB",
+    "license": "see upstream item/service terms",
+    "modified": 1492463422000,
+    "numViews": 1307338,
+    "owner": "oehha_arcgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/PCHfdHz4GlDNAhBb/arcgis/rest/services/CES3_AGOL_indicators/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

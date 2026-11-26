@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/arcgis/rest/services/School_Districts_Current/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'School Districts - Current' from 'School District Boundaries - Current'. This composite file contains unified, elementary, secondary, and administrative school district boundaries from the 2024-2025 academic year collected for the National Center for Education Statistics by the U.S. Census Bureau and reported in TIGER/Line 2025.",
+  "format": "declarative",
+  "id": "arcgis.95738ddb2b78.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "School District Boundaries - Current: School Districts - Current",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "95738ddb2b784336a60aff23312ff480",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=95738ddb2b784336a60aff23312ff480",
+    "layerName": "School Districts - Current",
+    "license": "see upstream item/service terms",
+    "modified": 1780420484000,
+    "numViews": 1885901,
+    "owner": "OpenDataMgr_NCES",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/arcgis/rest/services/School_Districts_Current/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

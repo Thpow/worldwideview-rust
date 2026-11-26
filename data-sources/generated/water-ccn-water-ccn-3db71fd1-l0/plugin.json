@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/RmXXW3PwBZGOxlSe/arcgis/rest/services/Water_CCN/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water_CCN' from 'Water CCN'. This feature represents the water CCNs in Smith County.",
+  "format": "declarative",
+  "id": "arcgis.3db71fd11cb6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Water CCN: Water_CCN",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3db71fd11cb64836b00fe6abf990fb43",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3db71fd11cb64836b00fe6abf990fb43",
+    "layerName": "Water_CCN",
+    "license": "see upstream item/service terms",
+    "modified": 1793556336000,
+    "numViews": 1359888,
+    "owner": "gisAGOL_CityofTylerTexas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/RmXXW3PwBZGOxlSe/arcgis/rest/services/Water_CCN/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

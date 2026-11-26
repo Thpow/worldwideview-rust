@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-france-bassin-vie-2012-millesime/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es fait partie du \"r\u00e9f\u00e9rentiel g\u00e9ographique\" Opendatasoft. Ces donn\u00e9es sont utilis\u00e9es dans nos processeurs et outils de la plateforme. Il rassemble les informations depuis 2018. Ces donn\u00e9es ont \u00e9t\u00e9 cr\u00e9\u00e9es \u00e0 partir de plusieurs sources de donn\u00e9es diff\u00e9rentes. Ce jeu rassemble les bassins de vie 2012 bas\u00e9e sur les donn\u00e9es communales de chaque ann\u00e9e pour la France M\u00e9tropolitaine et DROM. D\u00e9finition INSEE Le bassin de vie constitue le plus petit territoire sur lequel les habitants ont acc\u00e8s aux \u00e9quipements et services les plus courants. On d\u00e9limite ses contours en plusieurs \u00e9tapes. On d\u00e9finit tout d\u2019abord un p\u00f4le de services comme une commune ou unit\u00e9 urbaine disposant d\u2019au moins 16 des 31 \u00e9quipements interm\u00e9diaires. Les zones d\u2019influence de chaque p\u00f4le de services sont ensuite",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "bv2012_code": "bv2012_code",
+      "bv2012_current_code": "bv2012_current_code",
+      "bv2012_name": "bv2012_name",
+      "dep_code": "dep_code",
+      "dep_name": "dep_name",
+      "reg_code": "reg_code",
+      "reg_name": "reg_name",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georeffrancebassinvie2012millesime.f8fe5f2a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Bassins de vie 2012 - Mill\u00e9sim\u00e9 - France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-france-bassin-vie-2012-millesime",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-france-bassin-vie-2012-millesime/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

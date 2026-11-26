@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/mobilityref-france-base-nationale-des-lieux-de-stationnement/exports/json?limit=5000"
+  },
+  "description": " Contexte Dans le cadre des travaux de l\u2019\u00e9quipe du Point d\u2019acc\u00e8s national et de la mise en oeuvre de l\u2019ouverture des donn\u00e9es pour am\u00e9liorer l\u2019information dont disposent les voyageurs, l\u2019\u00e9quipe de transport.data.gouv.fr propose une solution simple et structur\u00e9e pour l\u2019ouverture des donn\u00e9es de parcs de stationnement en France : la Base Nationale des Lieux de Stationnement (BNLS). Il s\u2019adresse \u00e0 toute nouvelle agglom\u00e9ration qui souhaiterait se lancer dans l\u2019ouverture d\u2019une base d\u00e9crivant les stationnements hors-voirie de son ressort territorial. Finalit\u00e9 La base des stationnements permet de regrouper en un unique fichier consolid\u00e9 l\u2019ensemble de l\u2019offre de stationnement en France, dans un format standard et unifi\u00e9. Cette standardisation des donn\u00e9es facilite grandement le travail d\u2019int\u00e9gration ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address": "address",
+      "id": "id",
+      "insee_code": "insee_code",
+      "is_free": "is_free",
+      "name": "name",
+      "space_count": "space_count",
+      "url": "url",
+      "user_type": "user_type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.mobilityreffrancebasenationaledeslie.f5e62665",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Base nationale des lieux de stationnement en France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mobilityref-france-base-nationale-des-lieux-de-stationnement",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/mobilityref-france-base-nationale-des-lieux-de-stationnement/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

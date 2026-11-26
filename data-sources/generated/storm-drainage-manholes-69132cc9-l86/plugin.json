@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/s787ID5Rs3GKchXK/arcgis/rest/services/Storm/FeatureServer/86/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Drainage Manholes' from 'Storm'. Storm",
+  "format": "declarative",
+  "id": "arcgis.69132cc9557a.l86",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Storm: Drainage Manholes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "69132cc9557a48efb4bfd2a0c0ce9936",
+    "arcgisLayerId": 86,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=69132cc9557a48efb4bfd2a0c0ce9936",
+    "layerName": "Drainage Manholes",
+    "license": "see upstream item/service terms",
+    "modified": 1661875186000,
+    "numViews": 1249599,
+    "owner": "dlcgis2",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/s787ID5Rs3GKchXK/arcgis/rest/services/Storm/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

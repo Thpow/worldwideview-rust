@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/XYg2eF8UuxZVuVmF/arcgis/rest/services/Recreation_Trails/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Recreation Trails' from 'Recreation Trails'. Recreation trails on Florida State Forests for use on FDACS / FFS recreation web pages.",
+  "format": "declarative",
+  "id": "arcgis.66a48bd24eee.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Recreation Trails: Recreation Trails",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "66a48bd24eee444ea811d4312b7c2fec",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=66a48bd24eee444ea811d4312b7c2fec",
+    "layerName": "Recreation Trails",
+    "license": "see upstream item/service terms",
+    "modified": 1751481382000,
+    "numViews": 1669118,
+    "owner": "OATS.GIS_FFSFM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/XYg2eF8UuxZVuVmF/arcgis/rest/services/Recreation_Trails/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

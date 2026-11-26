@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/2fd71P03WS9cosrs/arcgis/rest/services/Trunk_Road/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Trunk Road' from 'Trunk Road'. A feature layer showing trunk roads managed by Transport Scotland",
+  "format": "declarative",
+  "id": "arcgis.fdcf71ff4876.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Trunk Road: Trunk Road",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fdcf71ff487649c38f71baf08f9af0b2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fdcf71ff487649c38f71baf08f9af0b2",
+    "layerName": "Trunk Road",
+    "license": "see upstream item/service terms",
+    "modified": 1732188873000,
+    "numViews": 1592515,
+    "owner": "ibougouffa_transportscot",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/2fd71P03WS9cosrs/arcgis/rest/services/Trunk_Road/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

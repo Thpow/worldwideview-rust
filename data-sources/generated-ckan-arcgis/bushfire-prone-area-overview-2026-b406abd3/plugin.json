@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Bushfire_Prone_Area_Overview_2026/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "BPA is a part of the ACT Strategic Bushfire Management Plan. It defines areas of the ACT that have been assessed as being at high risk to life and property due to bushfires. Canberra\u2019s built-up areas that are adjacent to forest and grassland are defined as BPAs, as is the ACT\u2019s entire rural area. Bushfire Prone Area Overview: The BPA map is a single risk-based map that defines the area of the ACT that has been assessed as being at high risk to life and property due to bushfires. Canberra\u2019s urban areas that are adjacent to forest and grassland are defined as BPAs, as is the ACT\u2019s entire rural area. To see the detailed Bushfire Prone Area, click here. Identifying the at-risk areas on the BPA map provides the means by which people in the community can assess their personal level of risk, assi",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.b406abd309",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "Bushfire Prone Area Overview 2026: Bushfire Prone Area Overview 2026",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "bushfire-prone-area-overview-2026",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Bushfire_Prone_Area_Overview_2026/FeatureServer/0",
+    "layerName": "Bushfire Prone Area Overview 2026",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Bushfire_Prone_Area_Overview_2026/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

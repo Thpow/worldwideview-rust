@@ -6,11 +6,19 @@ on:
       target:
         description: Generated ArcGIS package target
         required: true
-        default: "1000"
+        default: "1500"
       socrata_target:
         description: Generated Socrata package target
         required: true
         default: "500"
+      opendatasoft_target:
+        description: Generated OpenDataSoft package target
+        required: true
+        default: "250"
+      ckan_arcgis_target:
+        description: Generated CKAN ArcGIS package target
+        required: true
+        default: "250"
   schedule:
     # Weekly refresh; upstream generated metadata is not expected to need daily churn.
     - cron: "17 4 * * 1"
@@ -30,7 +38,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Synchronize source packages
-        run: python3 tools/sync_data_sources.py --target ${{ github.event.inputs.target || '1000' }} --socrata-target ${{ github.event.inputs.socrata_target || '500' }}
+        run: python3 tools/sync_data_sources.py --target ${{ github.event.inputs.target || '1500' }} --socrata-target ${{ github.event.inputs.socrata_target || '500' }} --opendatasoft-target ${{ github.event.inputs.opendatasoft_target || '250' }} --ckan-arcgis-target ${{ github.event.inputs.ckan_arcgis_target || '250' }}
       - name: Validate ingestion adapters and manifests
         run: cargo test -p wwv-ingest
       - name: Create update branch and PR

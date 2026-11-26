@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/laposte_boiterue/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es fournit la liste des bo\u00eetes aux lettres de rue (BAL), bo\u00eetes aux lettres et bo\u00eetes aux lettres modulables, pr\u00e9sentes en France m\u00e9tropolitaine et dans les DOM, incluant pour chaque BAL l\u2019adresse et les coordonn\u00e9es de g\u00e9olocalisation de la BAL. Un fichier explicatif sur les donn\u00e9es est fourni en pi\u00e8ce jointe (voir rubrique ci-apr\u00e8s Pi\u00e8ces jointes ). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "co_mup",
+    "latitude": "latlong.lat",
+    "longitude": "latlong.lon",
+    "properties": {
+      "co_insee_com": "co_insee_com",
+      "co_mup": "co_mup",
+      "co_postal": "co_postal",
+      "lb_com": "lb_com",
+      "lb_extension": "lb_extension",
+      "lb_voie_ext": "lb_voie_ext",
+      "va_coord_adr_x": "va_coord_adr_x",
+      "va_no_voie": "va_no_voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.laposteboiterue.4eadc304",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Liste des bo\u00eetes aux lettres de rue France m\u00e9tropolitaine et DOM avec heure limite de d\u00e9p\u00f4t",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "laposte_boiterue",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "latlong",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/laposte_boiterue/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

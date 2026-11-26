@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/liste-des-etablissement-pour-aines-en-wallonie/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es localise les \u00e9tablissements pour a\u00een\u00e9s (\u00e0 partir de 60 ans) sur le territoire wallon, \u00e0 l'exception de la Communaut\u00e9 germanophone. Les \u00e9tablissements sont caract\u00e9ris\u00e9s par leur type et de leur num\u00e9ro de titre de fonctionnement. On distingue ainsi la maison de repos, la r\u00e9sidence-services et le centre d'accueil de jour. - La maison de repos est l'\u00e9tablissement, quelle qu'en soit la d\u00e9nomination, destin\u00e9 \u00e0 l'h\u00e9bergement de personnes \u00e2g\u00e9es qui y ont leur r\u00e9sidence habituelle et y b\u00e9n\u00e9ficient, en fonction de leur d\u00e9pendance, de services collectifs familiaux, m\u00e9nagers, d'aide \u00e0 la vie journali\u00e8re et de soins infirmiers ou param\u00e9dicaux. - La r\u00e9sidence-services est constitu\u00e9e d'un ou plusieurs b\u00e2timents, quelle qu'en soit la d\u00e9nomination, constituant un ensemble fonctionnel, g\u00e9",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_et",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "adresse": "adresse",
+      "cpostal": "cpostal",
+      "impl": "impl",
+      "localite": "localite",
+      "nom_et": "nom_et",
+      "spw_id": "spw_id",
+      "tel": "tel",
+      "type_et": "type_et"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedesetablissementpourainesenwall.9c26b8db",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Liste des \u00e9tablissement pour ain\u00e9s en Wallonie",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-etablissement-pour-aines-en-wallonie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/liste-des-etablissement-pour-aines-en-wallonie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

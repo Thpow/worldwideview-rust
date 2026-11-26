@@ -687,27 +687,130 @@ async fn mcp_post(
                         json!(format!("Camera panning to lat={lat}, lon={lon}, alt={alt}")),
                     ))
                 }
-                "fly_to" => {
-                    let mut rewritten = args.clone();
-                    rewritten["panAlias"] = json!(true);
-                    let lat = rewritten.get("lat").and_then(Value::as_f64);
-                    let lon = rewritten.get("lon").and_then(Value::as_f64);
-                    let alt = rewritten.get("alt").and_then(Value::as_f64);
-                    let (Some(lat), Some(lon), Some(alt)) = (lat, lon, alt) else {
+                "geocode_location" => {
+                    let Some(query) = args
+                        .get("query")
+                        .and_then(Value::as_str)
+                        .map(str::trim)
+                        .filter(|v| !v.is_empty())
+                    else {
+                        return Ok(text_result(id, json!("query is required")));
+                    };
+                    let limit = args
+                        .get("limit")
+                        .and_then(Value::as_u64)
+                        .unwrap_or(5)
+                        .clamp(1, 20);
+                    let cache_key = format!("geocode:{}:{limit}", query.to_ascii_lowercase());
+                    let now = chrono::Utc::now().timestamp_millis();
+                    if let Some((cached, stored_at)) = state
+                        .geocode_cache
+                        .read()
+                        .ok()
+                        .and_then(|cache| cache.get(&cache_key).cloned())
+                    {
+                        if now - stored_at < 86_400_000 {
+                            let value = serde_json::from_str::<Value>(&cached)
+                                .unwrap_or_else(|_| json!([]));
+                            return Ok(text_result(id, value));
+                        }
+                    }
+                    if state
+                        .geocode_user_rate
+                        .read()
+                        .ok()
+                        .and_then(|rate| rate.get(&user_id).copied())
+                        .as_ref()
+                        .is_some_and(|last| now - *last < 1_000)
+                    {
                         return Ok(text_result(
                             id,
-                            json!({"success":false,"error":"lat, lon, and alt are required"}),
+                            json!({"error":"rate_limited","retryAfterMs":1000}),
+                        ));
+                    }
+                    if let Ok(mut rate) = state.geocode_user_rate.write() {
+                        rate.insert(user_id.clone(), now);
+                    }
+                    let mut gate = state.nominatim_gate.lock().await;
+                    let elapsed = now - *gate;
+                    if elapsed < 1_000 {
+                        tokio::time::sleep(std::time::Duration::from_millis(
+                            (1_000 - elapsed) as u64,
+                        ))
+                        .await;
+                    }
+                    *gate = chrono::Utc::now().timestamp_millis();
+                    drop(gate);
+                    let response = state
+                        .http_client
+                        .get("https://nominatim.openstreetmap.org/search")
+                        .query(&[
+                            ("q", query),
+                            ("format", "json"),
+                            ("limit", &limit.to_string()),
+                            ("addressdetails", "1"),
+                            ("namedetails", "1"),
+                        ])
+                        .header(
+                            reqwest::header::USER_AGENT,
+                            "WorldWideView-MCP/1.3 (contact@worldwideview.app)",
+                        )
+                        .timeout(std::time::Duration::from_secs(8))
+                        .send()
+                        .await;
+                    let Ok(response) = response else {
+                        return Ok(text_result(id, json!("geocode_location command failed")));
+                    };
+                    let Ok(raw) = response.json::<Vec<Value>>().await else {
+                        return Ok(text_result(id, json!("geocode_location command failed")));
+                    };
+                    if raw.is_empty() {
+                        return Ok(text_result(id, json!("no results found")));
+                    }
+                    let results = raw.iter().map(|item| {
+                        let empty = Vec::new(); let bbox = item.get("boundingbox").and_then(Value::as_array).unwrap_or(&empty);
+                        let num = |value: Option<&Value>| value.and_then(Value::as_str).and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.0);
+                        json!({"lat":item.get("lat").and_then(Value::as_str).and_then(|v|v.parse::<f64>().ok()).unwrap_or(0.0),"lng":item.get("lon").and_then(Value::as_str).and_then(|v|v.parse::<f64>().ok()).unwrap_or(0.0),"name":item.get("name").and_then(Value::as_str).unwrap_or_default(),"name_en":item.pointer("/namedetails/name:en").and_then(Value::as_str).or_else(||item.get("name").and_then(Value::as_str)).unwrap_or_default(),"type":item.get("type").and_then(Value::as_str).unwrap_or_default(),"addresstype":item.get("addresstype").and_then(Value::as_str).unwrap_or_default(),"country":item.pointer("/address/country").and_then(Value::as_str).unwrap_or_default(),"display_name":item.get("display_name").and_then(Value::as_str).unwrap_or_default(),"bbox":[num(bbox.get(2)),num(bbox.first()),num(bbox.get(3)),num(bbox.get(1))],"importance":item.get("importance").and_then(Value::as_f64).unwrap_or(0.0)})
+                    }).collect::<Vec<_>>();
+                    let serialized =
+                        serde_json::to_string(&results).unwrap_or_else(|_| "[]".into());
+                    if let Ok(mut cache) = state.geocode_cache.write() {
+                        cache.insert(cache_key, (serialized.clone(), now));
+                    }
+                    return Ok(text_result(id, json!(results)));
+                }
+                "fly_to" => {
+                    let (Some(lat), Some(lng)) = (
+                        args.get("lat").and_then(Value::as_f64),
+                        args.get("lng").and_then(Value::as_f64),
+                    ) else {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"lat and lng are required"}),
                         ));
                     };
-                    match enqueue_session_command(
-                        &state,
-                        &user_id,
-                        &rewritten,
-                        json!({"type":"pan","lat":lat,"lon":lon,"alt":alt}),
-                    ) {
+                    if !(-90.0..=90.0).contains(&lat) || !(-180.0..=180.0).contains(&lng) {
+                        return Ok(text_result(id, json!("coordinates out of range")));
+                    }
+                    let alt = args
+                        .get("altitude")
+                        .and_then(Value::as_f64)
+                        .unwrap_or(15_000.0);
+                    if alt <= 0.0 {
+                        return Ok(text_result(id, json!("altitude must be positive")));
+                    }
+                    let mut command = json!({"type":"flyTo","lat":lat,"lng":lng,"alt":alt});
+                    if let Some(bbox) = args.get("bbox").and_then(Value::as_array) {
+                        if bbox.len() == 4 {
+                            command["bbox"] = json!(bbox);
+                        }
+                    }
+                    match enqueue_session_command(&state, &user_id, &args, command) {
                         Ok(_) => Ok(text_result(
                             id,
-                            json!(format!("Flying to lat={lat}, lon={lon}, alt={alt}")),
+                            json!(format!(
+                                "fly_to command enqueued (lat={lat}, lng={lng}, alt={alt})"
+                            )),
                         )),
                         Err(error) => Ok(text_result(id, json!(error))),
                     }

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/PWXNAH2YKmZY7lBq/arcgis/rest/services/RiversReservoirs/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'rivers_arc' from 'RiversReservoirs'. Major rivers and reservoirs of Tennessee.",
+  "format": "declarative",
+  "id": "arcgis.d030211abccb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "RiversReservoirs: rivers_arc",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d030211abccb4ceeb03636eb9958fb46",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d030211abccb4ceeb03636eb9958fb46",
+    "layerName": "rivers_arc",
+    "license": "see upstream item/service terms",
+    "modified": 1777580366000,
+    "numViews": 3650194,
+    "owner": "lynnbarrett",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/PWXNAH2YKmZY7lBq/arcgis/rest/services/RiversReservoirs/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

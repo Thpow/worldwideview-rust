@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/xp25-gxux.json?$limit=5000"
+  },
+  "description": "LinkNYC is the City\u2019s program to provide free high-speed Wi-Fi, nationwide calling, a dedicated 911 button, charging ports for mobile devices, and access to social services. The City has recently begun to roll out a new and improved design of the original LinkNYC kiosk: Link5G. This new design will provide all of the amenities of LinkNYC kiosks, with the added benefit of 4G and 5G connectivity to enhance mobile telecommunications networks. This dataset lists proposed new locations for LinkNYC kiosks that are currently open for public comment.",
+  "format": "declarative",
+  "id": "socrata.xp25gxux.07293e58",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "LinkNYC New Site Permit Applications",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "public wifi",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/xp25-gxux",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "xp25-gxux",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

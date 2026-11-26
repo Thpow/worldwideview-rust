@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/rYz782eMbySr2srL/arcgis/rest/services/WardProfiles2016/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ward15Map' from 'WardProfiles2016'. Ward Profile Maps",
+  "format": "declarative",
+  "id": "arcgis.1e148957383c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "WardProfiles2016: Ward15Map",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1e148957383c4703b0649b5ab20ae888",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1e148957383c4703b0649b5ab20ae888",
+    "layerName": "Ward15Map",
+    "license": "see upstream item/service terms",
+    "modified": 1543863822000,
+    "numViews": 2126885,
+    "owner": "SSS_Coordinator",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/rYz782eMbySr2srL/arcgis/rest/services/WardProfiles2016/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

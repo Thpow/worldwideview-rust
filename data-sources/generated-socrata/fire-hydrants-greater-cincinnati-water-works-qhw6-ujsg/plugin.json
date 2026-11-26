@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cincinnati-oh.gov/resource/qhw6-ujsg.json?$limit=5000"
+  },
+  "description": "Data Description: This data set contains all fire hydrants owned, maintained, and operated by Greater Cincinnati Water Works (GCWW). This data set includes neighborhood; nearest address and intersection; service area; and static pressure. This data is geocoded for easy mapping and spatial analysis.   Data Creation: This data is stored and maintained by Cincinnati Area Geographic Information Systems (CAGIS): Greater Cincinnati Water Works (GCWW) is responsible for this data entry/input, as well as operational maintenance of fire hydrants.  Data Created By: The source of this data is Greater Cincinnati Water Works.  Refresh Frequency: This data is updated daily.  Data Dictionary: A data dictionary providing definitions of columns and attributes is available as an attachment to this dataset. ",
+  "format": "declarative",
+  "id": "socrata.qhw6ujsg.0a6cdbe5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Fire Hydrants (Greater Cincinnati Water Works)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "hydrant",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cincinnati-oh.gov/d/qhw6-ujsg",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "qhw6-ujsg",
+    "sourceDomain": "data.cincinnati-oh.gov",
+    "updateStrategy": "poll"
+  }
+}

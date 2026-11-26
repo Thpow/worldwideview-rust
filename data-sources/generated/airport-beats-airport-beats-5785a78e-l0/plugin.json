@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/Et5Qfajgiyosiw4d/arcgis/rest/services/Airport_Beats/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airport Beats' from 'Airport_Beats'. Airport Beats - Updated Jan 2018",
+  "format": "declarative",
+  "id": "arcgis.5785a78e33f7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Airport_Beats: Airport Beats",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5785a78e33f74d76958e82ab9ba8703a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5785a78e33f74d76958e82ab9ba8703a",
+    "layerName": "Airport Beats",
+    "license": "see upstream item/service terms",
+    "modified": 1516125016000,
+    "numViews": 5346872,
+    "owner": "jmoses3650",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/Et5Qfajgiyosiw4d/arcgis/rest/services/Airport_Beats/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

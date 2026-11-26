@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/GE4Idg9FL97XBa3P/arcgis/rest/services/COVID19_Cases_by_Zip_Code_Total_Population/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COVID19_Cases_by_Zip_Code_Total_Population2' from 'COVID19_Cases_by_Zip_Code_Total_Population'. These are the number of COVID-19 cases by zip code in Oakland County.",
+  "format": "declarative",
+  "id": "arcgis.bcce77da2be7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "COVID19_Cases_by_Zip_Code_Total_Population: COVID19_Cases_by_Zip_Code_Total_Population2",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bcce77da2be746c7a5b8d7d0eaabad7a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bcce77da2be746c7a5b8d7d0eaabad7a",
+    "layerName": "COVID19_Cases_by_Zip_Code_Total_Population2",
+    "license": "see upstream item/service terms",
+    "modified": 1696351788000,
+    "numViews": 6382310,
+    "owner": "heilmanh@oakgov.com_oakgov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/GE4Idg9FL97XBa3P/arcgis/rest/services/COVID19_Cases_by_Zip_Code_Total_Population/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

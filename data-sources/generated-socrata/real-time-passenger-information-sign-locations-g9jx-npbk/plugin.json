@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/g9jx-npbk.json?$limit=5000"
+  },
+  "description": "The Department of Transportation (DOT) replaces standard bus sign poles with Real Time Passenger Information (RTPI) bus signs at numerous locations throughout New York City. The project's initiative is to update the visual look of the current bus stop pole flag design by adding small LED screens next to each bus route that denote the number of minutes until the arrival of the next bus. Additionally, each sign includes a push-button activated audio announcement of the real-time bus arrival information.",
+  "format": "declarative",
+  "id": "socrata.g9jxnpbk.ab1b1424",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Real Time Passenger Information Sign Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "hurricane",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/g9jx-npbk",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "g9jx-npbk",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

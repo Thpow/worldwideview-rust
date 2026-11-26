@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.colorado.gov/resource/cx7q-izrb.json?$limit=5000"
+  },
+  "description": "Restaurant Inspection data for food service facilities within Adams, Arapahoe, and Douglas counties in Colorado provided by Tri-County Health Department (TCHD) in 2018.",
+  "format": "declarative",
+  "id": "socrata.cx7qizrb.45f830b0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Restaurant Inspections in Tri-County Colorado 2018",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "food inspection",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.colorado.gov/d/cx7q-izrb",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "cx7q-izrb",
+    "sourceDomain": "data.colorado.gov",
+    "updateStrategy": "poll"
+  }
+}

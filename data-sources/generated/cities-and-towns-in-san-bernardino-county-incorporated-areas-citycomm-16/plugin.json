@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/aA3snZwJfFkVyDuP/arcgis/rest/services/Cities_and_Towns_in_San_Bernardino_County/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CityComm' from 'Cities and Towns in San Bernardino County (Incorporated Areas)'. This dataset contains the boundaries of incorporated areas (cities and towns) in San Bernardino County.",
+  "format": "declarative",
+  "id": "arcgis.163c5ea6187f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Cities and Towns in San Bernardino County (Incorporated Areas): CityComm",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "163c5ea6187f4c6fbd6943fa3eff3753",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=163c5ea6187f4c6fbd6943fa3eff3753",
+    "layerName": "CityComm",
+    "license": "see upstream item/service terms",
+    "modified": 1789493853000,
+    "numViews": 4966878,
+    "owner": "County_Of_San_Bernardino",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/aA3snZwJfFkVyDuP/arcgis/rest/services/Cities_and_Towns_in_San_Bernardino_County/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

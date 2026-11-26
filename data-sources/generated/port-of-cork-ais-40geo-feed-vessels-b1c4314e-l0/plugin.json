@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://utility.arcgis.com/usrsvcs/servers/b1c4314e543a44f999d298234d32583d/rest/services/geoiot/port-of-cork/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'vessels' from 'Port of Cork AIS 40GEO Feed'. Real time AIS feed of best available data",
+  "format": "declarative",
+  "id": "arcgis.b1c4314e543a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Port of Cork AIS 40GEO Feed: vessels",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b1c4314e543a44f999d298234d32583d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b1c4314e543a44f999d298234d32583d",
+    "layerName": "vessels",
+    "license": "see upstream item/service terms",
+    "modified": 1778059849000,
+    "numViews": 2225910,
+    "owner": "aoriordan@portofcork.ie_portofcork",
+    "packageVersion": 1,
+    "serviceUrl": "https://utility.arcgis.com/usrsvcs/servers/b1c4314e543a44f999d298234d32583d/rest/services/geoiot/port-of-cork/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

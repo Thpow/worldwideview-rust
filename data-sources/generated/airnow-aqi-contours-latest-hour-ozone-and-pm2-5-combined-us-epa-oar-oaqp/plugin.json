@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/AirNowLatestContoursCombined/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AirNowLatest_Combined' from 'AirNow \u2013 AQI Contours (Latest hour, Ozone and PM2.5 combined), US EPA, OAR, OAQPS'. This feature layer is updated hourly and reflects the latest AirNow AQI contours for the most recent hour available. The interpolated surfaces are for Ozone (O3) and Particulate Matter 2.5 (PM2.5) combined, and currently for the US only.",
+  "format": "declarative",
+  "id": "arcgis.ad7046a2b385.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "AirNow \u2013 AQI Contours (Latest hour, Ozone and PM2.5 combined), US EPA, OAR, OAQPS: AirNowLatest_Combined",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ad7046a2b3854c25aea8945b3baac0a7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ad7046a2b3854c25aea8945b3baac0a7",
+    "layerName": "AirNowLatest_Combined",
+    "license": "see upstream item/service terms",
+    "modified": 1785799490000,
+    "numViews": 3607397,
+    "owner": "OAR_OSAP_EPA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/AirNowLatestContoursCombined/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

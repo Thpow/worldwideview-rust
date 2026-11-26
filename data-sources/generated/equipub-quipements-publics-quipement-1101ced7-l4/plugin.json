@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/YDMPvjgKQZcAUkPG/arcgis/rest/services/Equipub/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '\u00c9quipements Publics\u00a0: \u00c9quipement' from 'Equipub'. Localisation des diff\u00e9rents types d'\u00e9quipub sur le territoire de Nantes M\u00e9tropole",
+  "format": "declarative",
+  "id": "arcgis.1101ced7d406.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Equipub: \u00c9quipements Publics\u00a0: \u00c9quipement",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1101ced7d40640188ecbd6db45dfe6b6",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1101ced7d40640188ecbd6db45dfe6b6",
+    "layerName": "\u00c9quipements Publics\u00a0: \u00c9quipement",
+    "license": "see upstream item/service terms",
+    "modified": 1795667615000,
+    "numViews": 3370258,
+    "owner": "Admin_DGO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/YDMPvjgKQZcAUkPG/arcgis/rest/services/Equipub/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

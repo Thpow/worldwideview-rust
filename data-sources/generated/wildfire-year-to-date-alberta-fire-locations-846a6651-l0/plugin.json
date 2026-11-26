@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Eb8P5h4CJk8utIBz/arcgis/rest/services/Wildfire_year_to_date/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Alberta Fire Locations' from 'Wildfire Year-to-Date'. Wildfire Year-to-Date service represents all the active and extinguished wildfire locations that started within the Forest Protection Area (FPA) and fires outside of the FPA where Alberta Wildfire provided assistance.",
+  "format": "declarative",
+  "id": "arcgis.846a6651dfaf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Wildfire Year-to-Date: Alberta Fire Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "846a6651dfaf4e83a44b9e607b9ed8eb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=846a6651dfaf4e83a44b9e607b9ed8eb",
+    "layerName": "Alberta Fire Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1773676224000,
+    "numViews": 7399801,
+    "owner": "WMBappServices",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Eb8P5h4CJk8utIBz/arcgis/rest/services/Wildfire_year_to_date/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

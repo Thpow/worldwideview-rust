@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/USA_Wildfires_v1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Current_Incidents' from 'USA Current Wildfires - California'. This layer shows wildfires that have been updated within the past 7 days in the United States from IRWIN and NIFC information. USA Wildfires fed from IRWIN, perimeters from NIFC, registered copy of their public layer that shows only fires with a fire origin inside California, and are less than 100% contained.",
+  "format": "declarative",
+  "id": "arcgis.5adf4fafcfdd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "USA Current Wildfires - California: Current_Incidents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5adf4fafcfdd4cb28a0510f6d9fab122",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5adf4fafcfdd4cb28a0510f6d9fab122",
+    "layerName": "Current_Incidents",
+    "license": "see upstream item/service terms",
+    "modified": 1692292257000,
+    "numViews": 2324210,
+    "owner": "CA_Office_of_Emergency_Services_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/USA_Wildfires_v1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

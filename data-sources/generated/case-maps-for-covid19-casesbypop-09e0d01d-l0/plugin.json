@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/CY1LXxl9zlJeBuRZ/arcgis/rest/services/Case_Maps_for_COVID19/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Casesbypop' from 'Case Maps for COVID19'. Case maps for Cases from yesterday, for the past 7 days and for the past 14 days. These data are county-level. Population data are from the U.S. Census American Community Survey (ACS) 5 YR estimates 2014-2018 accessed on 7/23/2020.",
+  "format": "declarative",
+  "id": "arcgis.09e0d01d8e8e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Case Maps for COVID19: Casesbypop",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "09e0d01d8e8e46b6ae678c256d918178",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=09e0d01d8e8e46b6ae678c256d918178",
+    "layerName": "Casesbypop",
+    "license": "see upstream item/service terms",
+    "modified": 1599568022000,
+    "numViews": 36013701,
+    "owner": "Epidemiology.GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/CY1LXxl9zlJeBuRZ/arcgis/rest/services/Case_Maps_for_COVID19/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

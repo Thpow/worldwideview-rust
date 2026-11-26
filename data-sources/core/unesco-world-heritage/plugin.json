@@ -1,0 +1,38 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "unesco-xml",
+    "method": "GET",
+    "pollInterval": 604800000,
+    "url": "https://whc.unesco.org/en/list/xml"
+  },
+  "description": "World Heritage properties with representative coordinates from UNESCO.",
+  "format": "declarative",
+  "id": "earth.unesco-world-heritage",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence"
+  ],
+  "name": "UNESCO World Heritage Sites",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://whc.unesco.org/en/list/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

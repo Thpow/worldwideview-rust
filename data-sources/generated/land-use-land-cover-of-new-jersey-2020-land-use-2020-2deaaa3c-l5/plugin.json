@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/arcgis/rest/services/Land_Use_2020/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Land Use 2020' from 'Land Use/Land Cover of New Jersey 2020'.  The data set will provide information for regulators, planners, and others interested in LU/LC changes, and allow them to quantify those changes over time using GIS. The use of the 2020 LU/LC update in land use analyses will provide a means of monitoring \"the health of the citizens and ecosystems of New Jersey\" through the use of diverse applicati",
+  "format": "declarative",
+  "id": "arcgis.2deaaa3cadd9.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Land Use/Land Cover of New Jersey 2020: Land Use 2020",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2deaaa3cadd94166bdbff92a44ade284",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2deaaa3cadd94166bdbff92a44ade284",
+    "layerName": "Land Use 2020",
+    "license": "see upstream item/service terms",
+    "modified": 1734547807000,
+    "numViews": 2029132,
+    "owner": "NJDEPBGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/arcgis/rest/services/Land_Use_2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

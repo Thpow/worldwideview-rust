@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.norfolk.gov/resource/w6gf-9gws.json?$limit=5000"
+  },
+  "description": "This dataset contains all reportable traffic crashes contained within the physical jurisdiction of the City of Norfolk. The data is owned by the Virginia Department of Motor Vehicles (DMV) and provided through a public portal by the Virginia Department of Transportation (VDOT): https://www.virginiaroads.org/maps/1a96a2f31b4f4d77991471b6cabb38ba/about. The dataset includes information about the severity of the crash, injuries and fatalities, if alcohol or drugs were involved, driver actions, if pedestrians or bikes were involved, if the driver was speeding, and other important information. This dataset will be updated quarterly.",
+  "format": "declarative",
+  "id": "socrata.w6gf9gws.c5f54629",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Traffic Crashes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "severe weather",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.norfolk.gov/d/w6gf-9gws",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "w6gf-9gws",
+    "sourceDomain": "data.norfolk.gov",
+    "updateStrategy": "poll"
+  }
+}

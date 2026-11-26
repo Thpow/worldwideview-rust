@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.delaware.gov/resource/827n-m6xc.json?$limit=5000"
+  },
+  "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P STYLE=\"text-align:Justify;margin:0 0 0 0;\"><SPAN><SPAN>The Delaware Department of Safety and Homeland Security (DSHS) is the official custodian of Delaware crash reports and is responsible for statewide crash data collection and dissemination.  A crash report is a summary of information collected about a collision and is filled out by a Delaware law enforcement officer who is investigating the crash.  The data contained on FirstMap and the Open Data Portal represents the best available information at DSHS and is not an official record of what transpired in a particular crash or for a particular crash type and does not contain personal information.  This data is generated from crash reports and allows any member of the public to engage in interacti",
+  "format": "declarative",
+  "id": "socrata.827nm6xc.30fa1ede",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Public Crash Data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "severe weather",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.delaware.gov/d/827n-m6xc",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "827n-m6xc",
+    "sourceDomain": "data.delaware.gov",
+    "updateStrategy": "poll"
+  }
+}

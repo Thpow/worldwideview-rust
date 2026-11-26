@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.lacity.org/resource/gwh9-jnip.json?$limit=5000"
+  },
+  "description": "The Department of Building and Safety issues permits for the construction, remodeling, and repair of buildings and structures in the City of Los Angeles. Permits are categorized into building permits, electrical permits, and mechanical permits (which include plumbing, HVAC systems, fire sprinklers, elevators, and pressure vessels). Depending on the complexity of a project, a permit may be issued the same day with Express Permit or e-Permit (\"No Plan Check\" category), or a permit may require that the plans be reviewed (\"Plan Check\" category) by a Building and Safety Plan Check personnel.",
+  "format": "declarative",
+  "id": "socrata.gwh9jnip.4b7ca9aa",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Building and Safety - Building Permits Submitted from 2020 to Present (N)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "construction permit",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.lacity.org/d/gwh9-jnip",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "gwh9-jnip",
+    "sourceDomain": "data.lacity.org",
+    "updateStrategy": "poll"
+  }
+}

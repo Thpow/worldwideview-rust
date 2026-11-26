@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/Public_Evacuations_(Live_Feed)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Evacuations' from 'Mariposa County Evacuation Zones and Alerts'. This service provides real-time and historical evacuation zone information and emergency alerts for Mariposa County, California to support public safety and emergency response.",
+  "format": "declarative",
+  "id": "arcgis.cce3b78a50a4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Mariposa County Evacuation Zones and Alerts: Evacuations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cce3b78a50a4448599f0dee9b8fd0ef6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cce3b78a50a4448599f0dee9b8fd0ef6",
+    "layerName": "Evacuations",
+    "license": "see upstream item/service terms",
+    "modified": 1788301402000,
+    "numViews": 2465766,
+    "owner": "bogren_MariposaCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/Public_Evacuations_(Live_Feed)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

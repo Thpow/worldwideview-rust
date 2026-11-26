@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.norfolk.gov/resource/jf3j-u4s7.json?$limit=5000"
+  },
+  "description": "This dataset provides information about the fire inspections conducted by Norfolk\u2019s Department of Fire-Rescue.  This data is downloaded from Firehouse, a system of record used by Fire-Rescue.  This dataset includes seven years of data and is updated daily on weekdays.",
+  "format": "declarative",
+  "id": "socrata.jf3ju4s7.d3c7caa1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Fire-Rescue Inspections",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "fire incidents",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.norfolk.gov/d/jf3j-u4s7",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "jf3j-u4s7",
+    "sourceDomain": "data.norfolk.gov",
+    "updateStrategy": "poll"
+  }
+}

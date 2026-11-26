@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ags3.scgov.net/server/rest/services/Hosted/CityVeniceZoning/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CityVeniceZoning' from 'CityVeniceZoning'. The City Venice Zoning layer contains zoning designation polys for the City of Venice.",
+  "format": "declarative",
+  "id": "arcgis.bd63715a0596.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CityVeniceZoning: CityVeniceZoning",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bd63715a059642eabc035515d2e66fa7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bd63715a059642eabc035515d2e66fa7",
+    "layerName": "CityVeniceZoning",
+    "license": "see upstream item/service terms",
+    "modified": 1766309498000,
+    "numViews": 2548534,
+    "owner": "dcoley_sarco",
+    "packageVersion": 1,
+    "serviceUrl": "https://ags3.scgov.net/server/rest/services/Hosted/CityVeniceZoning/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/icrWMv7eBkctFu1f/arcgis/rest/services/WaterDistributionDeviceCollection/FeatureServer/501001/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FlowValve' from 'WaterDistributionDeviceCollection'. This feature layer collection includes the core water distribution water device layers complete with symbology designed to visualize and identify complex water system components.",
+  "format": "declarative",
+  "id": "arcgis.b5bf30c6b82c.l501001",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "WaterDistributionDeviceCollection: FlowValve",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b5bf30c6b82c4fb5b76122c21e2549c6",
+    "arcgisLayerId": 501001,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b5bf30c6b82c4fb5b76122c21e2549c6",
+    "layerName": "FlowValve",
+    "license": "see upstream item/service terms",
+    "modified": 1795295355000,
+    "numViews": 2321474,
+    "owner": "dcoley_sarco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/icrWMv7eBkctFu1f/arcgis/rest/services/WaterDistributionDeviceCollection/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

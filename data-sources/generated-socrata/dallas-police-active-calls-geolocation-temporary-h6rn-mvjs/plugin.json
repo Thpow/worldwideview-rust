@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://www.dallasopendata.com/resource/h6rn-mvjs.json?$limit=5000"
+  },
+  "description": "Dallas Police Active Calls - Geolocation",
+  "format": "declarative",
+  "id": "socrata.h6rnmvjs.786b472a",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Dallas Police Active Calls Geolocation Temporary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "police calls",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.dallasopendata.com/d/h6rn-mvjs",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "h6rn-mvjs",
+    "sourceDomain": "www.dallasopendata.com",
+    "updateStrategy": "poll"
+  }
+}

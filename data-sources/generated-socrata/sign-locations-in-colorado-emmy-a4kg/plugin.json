@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.colorado.gov/resource/emmy-a4kg.json?$limit=5000"
+  },
+  "description": "Sign location and direction information from the Colorado Department of Transportation (CDOT) (links to Sign Posts and Sign Panels).",
+  "format": "declarative",
+  "id": "socrata.emmya4kg.c7809d9e",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Sign Locations in Colorado",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "tourism",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.colorado.gov/d/emmy-a4kg",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "emmy-a4kg",
+    "sourceDomain": "data.colorado.gov",
+    "updateStrategy": "poll"
+  }
+}

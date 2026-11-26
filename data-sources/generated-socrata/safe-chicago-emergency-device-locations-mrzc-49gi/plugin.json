@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.cityofchicago.org/resource/mrzc-49gi.json?$limit=5000"
+  },
+  "description": "NOTE, 2/28/2024: This dataset now contains locations of automated external defibrillators (AEDs), in addition to bleeding control kits.\r \r Locations of kits designed to assist City of Chicago employees and members of the public control severe bleeding or attempt to reverse cardiac arrest in emergency situations while waiting for first responders with more advanced equipment and training to arrive. <b>Always call 911 before locating and using either type of device.</b>\r \r The devices are placed in occupied buildings owned or leased by the City of Chicago, as part of the Safe Chicago project led by the Office of Emergency Management & Communications.\r \r For more information on the Safe Chicago program, please see https://www.chicago.gov/city/en/depts/oem/supp_info/safe-chicago.html.",
+  "format": "declarative",
+  "id": "socrata.mrzc49gi.f92c5702",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Safe Chicago Emergency Device Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "emergency calls",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/mrzc-49gi",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "mrzc-49gi",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

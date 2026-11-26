@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/nzS0F0zdNLvs7nc8/arcgis/rest/services/Katrina/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Katrina points' from 'Katrina'. Hurricane Katrina is ranked as the 2nd most damaging storms when normalized.",
+  "format": "declarative",
+  "id": "arcgis.8427127f0978.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Katrina: Katrina points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8427127f0978464c9a7525a3c9611d31",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8427127f0978464c9a7525a3c9611d31",
+    "layerName": "Katrina points",
+    "license": "see upstream item/service terms",
+    "modified": 1475783248000,
+    "numViews": 2413038,
+    "owner": "StoryMaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/nzS0F0zdNLvs7nc8/arcgis/rest/services/Katrina/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

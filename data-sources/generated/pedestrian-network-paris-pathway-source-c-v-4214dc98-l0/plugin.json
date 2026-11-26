@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/AVP60cs0Q9PEA8rH/arcgis/rest/services/Pedestrian_Network/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PARIS_PATHWAY_SOURCE_C_V' from 'Pedestrian Network'. Provides detailed information about the surfaces that form the overall pedestrian network within The City of Calgary.",
+  "format": "declarative",
+  "id": "arcgis.4214dc986573.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Pedestrian Network: PARIS_PATHWAY_SOURCE_C_V",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4214dc9865734973a713924292d22767",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4214dc9865734973a713924292d22767",
+    "layerName": "PARIS_PATHWAY_SOURCE_C_V",
+    "license": "see upstream item/service terms",
+    "modified": 1663681666000,
+    "numViews": 3069197,
+    "owner": "calgary.ca",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/AVP60cs0Q9PEA8rH/arcgis/rest/services/Pedestrian_Network/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

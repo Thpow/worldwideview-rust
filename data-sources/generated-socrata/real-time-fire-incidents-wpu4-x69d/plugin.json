@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://datahub.austintexas.gov/resource/wpu4-x69d.json?$limit=5000"
+  },
+  "description": "This dataset contains information on active and historical Fire, Rescue, & Hazmat Fire incidents in Austin and Travis County through a data feed from the Combined Transportation, Emergency, and Communications Center (CTECC).  No medical calls will be displayed as to comply with HIPAA laws.  The dataset is updated every 5 minutes with the latest snapshot of active fire incidents.",
+  "format": "declarative",
+  "id": "socrata.wpu4x69d.22f3d0f1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Real-Time Fire Incidents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "fire incidents",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.austintexas.gov/d/wpu4-x69d",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "wpu4-x69d",
+    "sourceDomain": "datahub.austintexas.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/4dx7-axux.json?$limit=5000"
+  },
+  "description": "<b>This is historical dataset</b> program, is no longer accepting applications. Visit the  permanent Dining Out website for information: <a href=\"https://www.diningoutnyc.info/\" target=\"_blank\" >https://www.diningoutnyc.info/</a>  This historical Open Restaurant Inspection dataset contains the results of site setup inspections conducted as part of the temporary program established to promote open space, and to enhance social distancing. The inspections evaluated compliance of sidewalk and roadway setup requirements for food establishment locations throughout New York City.",
+  "format": "declarative",
+  "id": "socrata.4dx7axux.98195fc3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Open Restaurants Inspections (Historical)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "food inspection",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/4dx7-axux",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "4dx7-axux",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

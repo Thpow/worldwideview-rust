@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.lacity.org/resource/j6u4-c4yh.json?$limit=5000"
+  },
+  "description": "Export of Concession information found in LAX content management system with generic information of available concessions at LAX.",
+  "format": "declarative",
+  "id": "socrata.j6u4c4yh.c37978eb",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "socrata-open-data"
+  ],
+  "name": "Los Angeles International Airport - Terminal Concession Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#60a5fa",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "airport",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.lacity.org/d/j6u4-c4yh",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "j6u4-c4yh",
+    "sourceDomain": "data.lacity.org",
+    "updateStrategy": "poll"
+  }
+}

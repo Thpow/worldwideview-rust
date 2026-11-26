@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.kingcounty.gov/resource/s9uc-py3h.json?$limit=5000"
+  },
+  "description": "Prior to downloading data, please download the <b> <a href=\"https://data.kingcounty.gov/api/views/s9uc-py3h/files/65fdab25-bf08-46c1-9e92-9323310429d2?download=true&filename=DataReadMeFile_Sed.docx\">README </a></b>file.  This dataset contains chemistry results from marine sediment sample collected from offshore (subtidal) and beaches (intertidal) from Puget Sound. It can be filtered by \"Site Type\".  See the <b><a href=\"https://kingcounty.gov/en/dept/dnrp/nature-recreation/environment-ecology-conservation/science-services/puget-sound-marine-monitoring/sediments-topic-page\">Sediment Monitoring Program Website</a></b> for more information about the program and the <b><a href=\"https://green2.kingcounty.gov/ScienceLibrary/?&TopicID=3&CategoryID=2\"> Science Section Documents Database</a></b> to ",
+  "format": "declarative",
+  "id": "socrata.s9ucpy3h.d796183c",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "Routine Marine Sediment Chemistry",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "marine",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.kingcounty.gov/d/s9uc-py3h",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "s9uc-py3h",
+    "sourceDomain": "data.kingcounty.gov",
+    "updateStrategy": "poll"
+  }
+}

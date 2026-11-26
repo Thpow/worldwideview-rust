@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/buITjRsK0rZsAXbQ/arcgis/rest/services/TrafficSignalStatusEOC_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TrafficSignalStatusEOC' from 'Traffic Signal Status EOC view'. Status of traffic signals for use in Winter Weather and Weather maps during EOC events.",
+  "format": "declarative",
+  "id": "arcgis.3de3303cde21.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Traffic Signal Status EOC view: TrafficSignalStatusEOC",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3de3303cde21414c8a2d1f7a9bf901bb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3de3303cde21414c8a2d1f7a9bf901bb",
+    "layerName": "TrafficSignalStatusEOC",
+    "license": "see upstream item/service terms",
+    "modified": 1769197321000,
+    "numViews": 2912180,
+    "owner": "Tyler.Lents@sandyspringsga.gov_COSS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/buITjRsK0rZsAXbQ/arcgis/rest/services/TrafficSignalStatusEOC_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

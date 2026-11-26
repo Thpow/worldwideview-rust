@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/dkk9-cj3x.json?$limit=5000"
+  },
+  "description": "The information is collected for property assessment interpretation purposes only.  The City of Edmonton does not warrant or guarantee the completeness and accuracy of the information presented.  The City of Edmonton does not assume responsibility nor accept any liability arising from any use of the information other than for property assessment interpretation.  This dataset is information of properties within the City of Edmonton. It is effective from 2025-01-01 to 2025-12-31. See also https://data.edmonton.ca/d/q7d6-ambg.",
+  "format": "declarative",
+  "id": "socrata.dkk9cj3x.95d10a3f",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Property Information (Current Calendar Year)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "property",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/dkk9-cj3x",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "dkk9-cj3x",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

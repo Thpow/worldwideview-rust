@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/6kSayNlqm3HvsYZ8/arcgis/rest/services/CSJWebMapBase/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Council Districts Outline' from 'CSJWebMapBase'. Zoom dependent city council district buffers and city limit boundary mask",
+  "format": "declarative",
+  "id": "arcgis.f10305c1dd82.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CSJWebMapBase: Council Districts Outline",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f10305c1dd8248aab78e4a2e1510f8d2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f10305c1dd8248aab78e4a2e1510f8d2",
+    "layerName": "Council Districts Outline",
+    "license": "see upstream item/service terms",
+    "modified": 1755041401000,
+    "numViews": 3772159,
+    "owner": "sanjose",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/6kSayNlqm3HvsYZ8/arcgis/rest/services/CSJWebMapBase/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

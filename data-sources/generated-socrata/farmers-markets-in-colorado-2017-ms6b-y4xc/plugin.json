@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.colorado.gov/resource/ms6b-y4xc.json?$limit=5000"
+  },
+  "description": "Farmers\u2019 Markets name, location, and dates of operation for 2014 in Colorado provided and maintained by the Colorado Department of Agriculture.",
+  "format": "declarative",
+  "id": "socrata.ms6by4xc.295058e6",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Farmers Markets in Colorado 2017",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "agriculture",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.colorado.gov/d/ms6b-y4xc",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ms6b-y4xc",
+    "sourceDomain": "data.colorado.gov",
+    "updateStrategy": "poll"
+  }
+}

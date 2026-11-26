@@ -1,0 +1,38 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 30000,
+    "url": "https://api.adsb.lol/v2/ladd"
+  },
+  "description": "Limited Aircraft Data Display aircraft visible through the public ADSB.lol aggregator.",
+  "format": "declarative",
+  "id": "earth.adsb-ladd-aircraft",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation"
+  ],
+  "name": "ADS-B LADD Aircraft",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#818cf8",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://adsb.lol/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/zC7pGkrIoR451W0i/arcgis/rest/services/Public_Outages_Production_V2/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Production Load Points' from 'Public Outages Production V2'. RPU Public Outage Layers for Electrical Outages",
+  "format": "declarative",
+  "id": "arcgis.ea868dc8908a.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Public Outages Production V2: Production Load Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ea868dc8908a48dc8c2b9c1bdb139192",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ea868dc8908a48dc8c2b9c1bdb139192",
+    "layerName": "Production Load Points",
+    "license": "see upstream item/service terms",
+    "modified": 1795674462000,
+    "numViews": 2149224,
+    "owner": "rochmnGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/zC7pGkrIoR451W0i/arcgis/rest/services/Public_Outages_Production_V2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

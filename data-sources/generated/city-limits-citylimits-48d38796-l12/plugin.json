@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/buITjRsK0rZsAXbQ/arcgis/rest/services/CityLimits/FeatureServer/12/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CityLimits' from 'City Limits'. The purpose of this dataset is to represent the City's boundaries.",
+  "format": "declarative",
+  "id": "arcgis.48d387963914.l12",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "City Limits: CityLimits",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "48d387963914411184c04ab414fca394",
+    "arcgisLayerId": 12,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=48d387963914411184c04ab414fca394",
+    "layerName": "CityLimits",
+    "license": "see upstream item/service terms",
+    "modified": 1786105659000,
+    "numViews": 2720834,
+    "owner": "GISPublisher_COSS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/buITjRsK0rZsAXbQ/arcgis/rest/services/CityLimits/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

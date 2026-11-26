@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/dEKgZETqwmDAh1rP/arcgis/rest/services/BDMS_evac_view_public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BDMS_evac_Details' from 'BDMS_evac_public_view'. This is the live evacuation centre status layer updated through the Brisbane Disaster Management System. This is the PRODUCTION version.",
+  "format": "declarative",
+  "id": "arcgis.cdd317cc210c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "BDMS_evac_public_view: BDMS_evac_Details",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cdd317cc210c421392646ff7e4956994",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cdd317cc210c421392646ff7e4956994",
+    "layerName": "BDMS_evac_Details",
+    "license": "see upstream item/service terms",
+    "modified": 1711402617000,
+    "numViews": 2491164,
+    "owner": "BrisbaneCityCouncil",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/dEKgZETqwmDAh1rP/arcgis/rest/services/BDMS_evac_view_public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

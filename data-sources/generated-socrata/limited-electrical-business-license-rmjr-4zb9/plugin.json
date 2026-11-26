@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.montgomerycountymd.gov/resource/rmjr-4zb9.json?$limit=5000"
+  },
+  "description": "This dataset contains a list of Limited Electrical Business License information. An Electrical Contractor's Business License is required for any person, firm, company, corporation or partnership in the business of installing, repairing, or maintaining any electrical wiring or device designed for conducting, consuming or converting electrical current.  A Limited Electrical Contractor's Business License is:\r \u2022 Restricted to a specific type of electrical work (e.g., signs, telephones, heating/air conditioning)\r \u2022 Restricted to electrical work performed in a specific location (e.g., on-site maintenance for apartment buildings)\r Update Frequency : Daily",
+  "format": "declarative",
+  "id": "socrata.rmjr4zb9.daefc59d",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Limited Electrical Business License",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "business license",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.montgomerycountymd.gov/d/rmjr-4zb9",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "rmjr-4zb9",
+    "sourceDomain": "data.montgomerycountymd.gov",
+    "updateStrategy": "poll"
+  }
+}

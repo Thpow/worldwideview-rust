@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/8s5k-n45n.json?$limit=5000"
+  },
+  "description": "This dataset provides a historical listing of LinkNYC Kiosks, their location, and the status of the Link\u2019s wifi, tablet, and phone.  To view the current days status on it own, visit the LinkNYC Kiosk Status dataset at the following link (https://data.cityofnewyork.us/City-Government/LinkNYC-Kiosk-Status/n6c5-95xh) .   LinkNYC is a first-of-its-kind communications network that will bring the fastest available free public Wi-Fi to millions of New Yorkers, small businesses, and visitors. Built at no cost to taxpayers, the five-borough LinkNYC network will, through advertising proceeds, generate more than $500 million in revenue for the City over the initiative\u2019s first 12 years. Granted a franchise by the City in 2014, CityBridge will administer construction of the LinkNYC network. By replacin",
+  "format": "declarative",
+  "id": "socrata.8s5kn45n.3406949e",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "LinkNYC Kiosk Status (Archived)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "public wifi",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/8s5k-n45n",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "8s5k-n45n",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

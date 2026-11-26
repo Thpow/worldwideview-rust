@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datahub.transportation.gov/resource/bvag-c3cn.json?$limit=5000"
+  },
+  "description": "FRA develop a spatial point layer of the rail bridges over road and water. The bridges are a snapshot and is not an offical or complete inventory of all bridges. Railroads change ownership, railroads are abandoned, bridges are replaced, etc. therefore it cannot be relied upon as being accurate.",
+  "format": "declarative",
+  "id": "socrata.bvagc3cn.e2489ac9",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Railroad Bridges",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "bridge",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.transportation.gov/d/bvag-c3cn",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "bvag-c3cn",
+    "sourceDomain": "datahub.transportation.gov",
+    "updateStrategy": "poll"
+  }
+}

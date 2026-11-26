@@ -11,6 +11,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - PostgreSQL DDL mirroring the upstream Prisma tables, Better-Auth-compatible credential/session foundations, HMAC API-key generation/authentication, favorites/settings/installed-plugin/alert persistence helpers.
 - Better-Auth-compatible sign-up/sign-in/session endpoints, API-key management, user favorites, alert rules/events, marketplace install/load/status/enable/disable/uninstall foundations.
 - Earthquake and ISS public proxies, Google Places proxy, OpenWeather layer/tile proxy, OSM search proxy, unpacked-plugin development route, build/service health routes.
+- Repo-ready external data-source package loading with GeoJSON, JSON, CSV, ArcGIS FeatureServer, GDACS RSS, NDBC XML, and UNESCO XML normalization; curated core source packages plus generated ArcGIS/Socrata catalogs (1699 total packages) are discoverable as plugin manifests and optionally polled.
 - Camera adapter registry with caching plus Caltrans, GDOT, TfL, 511NY, WSDOT, NCDOT, and OSM surveillance adapters.
 - Stateless JSON-RPC MCP foundation with initialize/ping/tools-list/resources and server-side entity query tools.
 - Initial maximum-Rust browser shell: entity state, websocket reconciliation, layer counts/status UI, rendering decisions, and Cesium entity update orchestration now run in Rust/WASM; JavaScript is limited to Cesium viewer construction and primitive interop.
@@ -29,7 +30,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Marketplace JWT grant/callback/PKCE/credential encryption, verified-registry trust stamping, sideload/update checks, and complete CORS behavior remain incomplete.
 - Cloud tenant provisioning, workspace/instance/tier synchronization, cross-service nonce validation, setup-token completion, JWT/JWKS ticket issuance, organization/admin Better Auth plugin surfaces, and rate limiting remain incomplete.
 - Alert event read endpoints, auth revoke/keys verify/setup status, feedback, GlitchTip tunnel, agent publish/stream, camera extract/proxy/iframe/stream/test, and several system endpoints are absent or partial.
-- The scaffold still uses invented `earthquakes`/`iss` channel identifiers for live local ingestion; upstream production data channels are primarily external data-engine plugins.
+- The scaffold still uses invented `earthquakes`/`iss` channel identifiers for live local ingestion; upstream production data channels are primarily external data-engine plugins. The new external package runtime is an additive ingestion bridge for source repositories, not a completed upstream marketplace/data-engine parity implementation.
 - PostgreSQL-backed integration tests, frontend parity tests, load tests, security tests, and end-to-end browser validation are not yet complete.
 
 Do not make this repository public until these gaps are closed or explicitly accepted and the full parity validation passes.

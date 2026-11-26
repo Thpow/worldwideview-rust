@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofgainesville.org/resource/hk2b-em59.json?$limit=5000"
+  },
+  "description": "Businesses licensed to operate in the City of Gainesville.",
+  "format": "declarative",
+  "id": "socrata.hk2bem59.d48765d4",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Active and Inactive Businesses",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "business license",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofgainesville.org/d/hk2b-em59",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "hk2b-em59",
+    "sourceDomain": "data.cityofgainesville.org",
+    "updateStrategy": "poll"
+  }
+}

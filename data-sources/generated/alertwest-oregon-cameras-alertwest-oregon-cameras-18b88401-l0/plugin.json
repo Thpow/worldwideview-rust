@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/AlertWest_Oregon/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AlertWest_Oregon_Cameras' from 'AlertWest Oregon Cameras'. AlertWest Wildfire Detection Cameras located within Oregon. This features live images from wildfire detection cameras and the camera direction. Information is updated every 15 minutes via script.",
+  "format": "declarative",
+  "id": "arcgis.18b884017d1b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "AlertWest Oregon Cameras: AlertWest_Oregon_Cameras",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "18b884017d1b4931b93d7bbb16b4326c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=18b884017d1b4931b93d7bbb16b4326c",
+    "layerName": "AlertWest_Oregon_Cameras",
+    "license": "see upstream item/service terms",
+    "modified": 1793727736000,
+    "numViews": 3629094,
+    "owner": "Oregon_OEM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/AlertWest_Oregon/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

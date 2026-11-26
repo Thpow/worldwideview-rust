@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datahub.transportation.gov/resource/9ivb-8ae9.json?$limit=5000"
+  },
+  "description": "This is a list of all Major Safety and Security Events from January of 2014 to the most recently published data within the Federal Transit Administration's major event time series: https://www.transit.dot.gov/ntd/data-product/safety-security-major-only-time-series-data  Monthly Safety and Security data are released to this dataset within three months of being submitted to the NTD. Generally, there will be at least 90-day lag between when the event occurs and when it is included in this data set.  Following the 2023 reporting change, where transit agencies were required to provide additional detail when a transit worker was injured in an assault, we began capturing a transit worker assault flag in our database and publishing the flag in the Major Events file at data.transportation.gov. This",
+  "format": "declarative",
+  "id": "socrata.9ivb8ae9.4be109d6",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Major Safety and Security Events",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "evacuation",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.transportation.gov/d/9ivb-8ae9",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "9ivb-8ae9",
+    "sourceDomain": "datahub.transportation.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/AVP60cs0Q9PEA8rH/arcgis/rest/services/CALGARY_DEVELOPED_DEVELOPING/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CITYWIDE_DEVELOPED' from 'Calgary Developed and Developing Areas'. Data is intended to provide location and graphic representation of the Developed/Developing areas within the City of Calgary Limits for Public consumption.",
+  "format": "declarative",
+  "id": "arcgis.c115e0771432.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Calgary Developed and Developing Areas: CITYWIDE_DEVELOPED",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c115e077143242d48cb0fba44fda6e3b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c115e077143242d48cb0fba44fda6e3b",
+    "layerName": "CITYWIDE_DEVELOPED",
+    "license": "see upstream item/service terms",
+    "modified": 1540418433000,
+    "numViews": 2425946,
+    "owner": "calgary.ca",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/AVP60cs0Q9PEA8rH/arcgis/rest/services/CALGARY_DEVELOPED_DEVELOPING/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

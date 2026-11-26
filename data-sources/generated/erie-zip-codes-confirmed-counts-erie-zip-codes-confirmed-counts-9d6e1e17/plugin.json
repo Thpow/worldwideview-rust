@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/CgOSc11uky3egK6O/arcgis/rest/services/erie_zip_codes_confirmed_counts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'erie_zip_codes_confirmed_counts' from 'erie_zip_codes_confirmed_counts'. U.S. ZIP Code Areas (Five-Digit) provides ZIP Code, postal district name, population, and area for the ZIP Code areas in the United States.",
+  "format": "declarative",
+  "id": "arcgis.9d6e1e1747f3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "erie_zip_codes_confirmed_counts: erie_zip_codes_confirmed_counts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9d6e1e1747f34684a636659828c5147f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9d6e1e1747f34684a636659828c5147f",
+    "layerName": "erie_zip_codes_confirmed_counts",
+    "license": "see upstream item/service terms",
+    "modified": 1672345738000,
+    "numViews": 5045301,
+    "owner": "matthiel",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/CgOSc11uky3egK6O/arcgis/rest/services/erie_zip_codes_confirmed_counts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

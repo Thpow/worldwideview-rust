@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/RdbQZfEkeO8qG89L/arcgis/rest/services/CDTFA_Jurisdictions_options_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CDTFA_SalesandUseTaxRates' from 'CDTFA_Jurisdictions_options_gdb'. California Department of Tax and Fee Administration sales and use tax rates by jurisdiction effective April 1 2021 With new city annexations effective April 1, 2021 This data is used by the Find Your tax rate application to determine the tax rate of an address. https://maps.cdtfa.ca.gov/ Periodic boundary updates are made for annexations Data updat",
+  "format": "declarative",
+  "id": "arcgis.04c8c7d4b677.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CDTFA_Jurisdictions_options_gdb: CDTFA_SalesandUseTaxRates",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "04c8c7d4b6774e10b256ba4b67b72101",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=04c8c7d4b6774e10b256ba4b67b72101",
+    "layerName": "CDTFA_SalesandUseTaxRates",
+    "license": "see upstream item/service terms",
+    "modified": 1649438348000,
+    "numViews": 6609535,
+    "owner": "HorneAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/RdbQZfEkeO8qG89L/arcgis/rest/services/CDTFA_Jurisdictions_options_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

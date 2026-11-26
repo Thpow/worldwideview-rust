@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/xzhy-xe8z.json?$limit=5000"
+  },
+  "description": "<p>A list of publicly available charging stations within the City of Edmonton, as reported by the National Laboratory of the Rockies (\"NLR\"). \"EVSE\" stands for \"Electric Vehicle Supply Equipment.\"</p><br><br><h2>NLR Developer Network Terms and Conditions</h2> <p>These data and software code (\"Data\") are provided by the National Laboratory of the Rockies (\"NLR\"), which is operated by the Alliance for Energy Innovation, LLC (\"Alliance\"), for the U.S. Department of Energy (\"DOE\"), and may be used for any purpose whatsoever.</p> <p>The names DOE/NLR/Alliance shall not be used in any representation, advertising, publicity or other manner whatsoever to endorse or promote any entity that adopts or uses the Data. DOE/NLR/Alliance shall not provide any support, consulting, training or assistance of",
+  "format": "declarative",
+  "id": "socrata.xzhyxe8z.8f21d495",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Public Charging Stations for Electric Vehicles",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "electric vehicle charging",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/xzhy-xe8z",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "xzhy-xe8z",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

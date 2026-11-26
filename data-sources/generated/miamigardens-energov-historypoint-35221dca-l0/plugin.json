@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/nvgO38kfurKbA7B9/arcgis/rest/services/MiamiGardens_Energov/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HistoryPoint' from 'MiamiGardens_Energov'. Miami Gardens GIS Layers for implementation of Energov.",
+  "format": "declarative",
+  "id": "arcgis.35221dca2a59.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "MiamiGardens_Energov: HistoryPoint",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "35221dca2a5944b2aa8bcdda8aebfcee",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=35221dca2a5944b2aa8bcdda8aebfcee",
+    "layerName": "HistoryPoint",
+    "license": "see upstream item/service terms",
+    "modified": 1774568206000,
+    "numViews": 14818027,
+    "owner": "tlattibeaudiere",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/nvgO38kfurKbA7B9/arcgis/rest/services/MiamiGardens_Energov/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

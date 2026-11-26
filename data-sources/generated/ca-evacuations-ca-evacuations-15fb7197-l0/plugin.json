@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/uknczv4rpevve42E/arcgis/rest/services/CA_EVACUATIONS_PROD/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CA_EVACUATIONS' from 'CA_EVACUATIONS'. This feature service is an aggregation of multiple California County Evacuation Zone services, and Genasys. The schema used mirrors the Genasys schema. To find out any information about any County, please contact that County directly. This data is provided as is and is referential only.",
+  "format": "declarative",
+  "id": "arcgis.15fb71971c72.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CA_EVACUATIONS: CA_EVACUATIONS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "15fb71971c7246338440d39b9f158bd7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=15fb71971c7246338440d39b9f158bd7",
+    "layerName": "CA_EVACUATIONS",
+    "license": "see upstream item/service terms",
+    "modified": 1787078534000,
+    "numViews": 2601755,
+    "owner": "CDT_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/uknczv4rpevve42E/arcgis/rest/services/CA_EVACUATIONS_PROD/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

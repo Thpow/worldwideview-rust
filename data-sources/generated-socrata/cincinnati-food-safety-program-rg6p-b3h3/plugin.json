@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cincinnati-oh.gov/resource/rg6p-b3h3.json?$limit=5000"
+  },
+  "description": "Data Description: This dataset contains all food facility inspections conducted by the Cincinnati Health Department from 2012 to present. This dataset contains license information, inspections and violations of the Ohio Uniform Food Safety Code.  For more information, visit: https://www.cincinnati-oh.gov/health/cincinnati-health-department-divisions1/food-safety-program/  Data Creation: Data is created when the Cincinnati Health Department records a license, inspection, or food safety violation  Data Created By: Cincinnati Health Department   Refresh Frequency: Daily  CincyInsights: The City of Cincinnati maintains an interactive dashboard portal, CincyInsights in addition to our Open Data in an effort to increase access and usage of city data. This data set has an associated dashboard ava",
+  "format": "declarative",
+  "id": "socrata.rg6pb3h3.d83b95cf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Cincinnati Food Safety Program",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "food inspection",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cincinnati-oh.gov/d/rg6p-b3h3",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "rg6p-b3h3",
+    "sourceDomain": "data.cincinnati-oh.gov",
+    "updateStrategy": "poll"
+  }
+}

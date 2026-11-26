@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://mapservices.weather.noaa.gov/static/rest/services/nws_reference_maps/nws_reference_map/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NWS States Borders' from 'NWS Reference Maps - FeatureService (CloudGIS) '. The Advanced Weather Interactive Processing System (AWIPS) uses shapefiles for base maps in the system. These shapefiles contain boundaries of areas used by NWS for forecasts and warnings as well as map backgrounds.",
+  "format": "declarative",
+  "id": "arcgis.5937fcfb550a.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "NWS Reference Maps - FeatureService (CloudGIS) : NWS States Borders",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5937fcfb550a4374b41a474522285ecc",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5937fcfb550a4374b41a474522285ecc",
+    "layerName": "NWS States Borders",
+    "license": "see upstream item/service terms",
+    "modified": 1697545251000,
+    "numViews": 9850139,
+    "owner": "NWS.IDP.GIS_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://mapservices.weather.noaa.gov/static/rest/services/nws_reference_maps/nws_reference_map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

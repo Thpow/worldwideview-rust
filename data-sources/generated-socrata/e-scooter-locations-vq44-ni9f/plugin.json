@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/vq44-ni9f.json?$limit=5000"
+  },
+  "description": "This dataset is an extraction from the following publicly accessible feeds: Lime: https://data.lime.bike/api/partners/v2/gbfs/edmonton/free_bike_status.json  Bird: https://mds.bird.co/gbfs/v2/public/edmonton/free_bike_status.json  Neuron: https://mds.neuron-mobility.com/yeg/gbfs/2/en/free_bike_status  For more information on Bike and Electric Scooter Sharing, goto: https://www.edmonton.ca/transportation/cycling_walking/bike-electric-scooter-sharing",
+  "format": "declarative",
+  "id": "socrata.vq44ni9f.950033bf",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "E-Scooter Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "electric vehicle charging",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/vq44-ni9f",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "vq44-ni9f",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

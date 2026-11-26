@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/umYUw8wmJxSAcUEU/arcgis/rest/services/Pro_Map_for_Energov/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ADDRESS' from 'Pro Map for Energov'. Pro Map for Energov",
+  "format": "declarative",
+  "id": "arcgis.14e7fee627f0.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Pro Map for Energov: ADDRESS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "14e7fee627f049bca04aac8030363d69",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=14e7fee627f049bca04aac8030363d69",
+    "layerName": "ADDRESS",
+    "license": "see upstream item/service terms",
+    "modified": 1794860696000,
+    "numViews": 25587354,
+    "owner": "lrussell1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/umYUw8wmJxSAcUEU/arcgis/rest/services/Pro_Map_for_Energov/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.providenceri.gov/resource/ui7z-kv69.json?$limit=5000"
+  },
+  "description": "ATTENTION: This dataset is no longer being updated.  List of active business licenses in the City of Providence as issued by the Board of Licenses.  This dataset lists the primary license issued as well as all other licenses held under the primary.  Entertainment licenses are listed separately.",
+  "format": "declarative",
+  "id": "socrata.ui7zkv69.30cb9df5",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Active Business Licenses in Providence",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "business license",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.providenceri.gov/d/ui7z-kv69",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ui7z-kv69",
+    "sourceDomain": "data.providenceri.gov",
+    "updateStrategy": "poll"
+  }
+}

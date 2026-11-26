@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.brla.gov/resource/a4h4-zi7e.json?$limit=5000"
+  },
+  "description": "In the event that your taxes are not paid by a certain date, the Sheriff's Office will advertise your property for sale to the general public to collect the unpaid taxes.  On the advertised date, the property will be subjected to a tax sale.  If no one buys the property at the tax sale, the property will then be adjudicated to the Parish of East Baton Rouge in compliance with the laws of the State of Louisiana.  The records in this dataset reflect the most current adjudicated property listing.",
+  "format": "declarative",
+  "id": "socrata.a4h4zi7e.9bb23922",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Adjudicated Property",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "property",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.brla.gov/d/a4h4-zi7e",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "a4h4-zi7e",
+    "sourceDomain": "data.brla.gov",
+    "updateStrategy": "poll"
+  }
+}

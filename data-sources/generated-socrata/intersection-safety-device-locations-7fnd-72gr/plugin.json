@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/7fnd-72gr.json?$limit=5000"
+  },
+  "description": "This dataset represents the approximate drive lane(s) and the direction of enforcement, of intersections where Intersection Safety Devices are operational. Intersection Safety Devices enforce red light infractions.  Note: To avoid some confusion of location, efforts were made to shift the geo-location to one side or the other side of a roadway to more clearly indicate the lane(s) of travel and direction of travel and set back from the actual intersection.  Safe Mobility publishes an annual Automated Traffic Enforcement report, available from the Automated Enforcement web page.    For more information please see https://www.edmonton.ca/transportation/traffic_safety/automated-enforcement.\"",
+  "format": "declarative",
+  "id": "socrata.7fnd72gr.6a8eee36",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Intersection Safety Device Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "street light",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/7fnd-72gr",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "7fnd-72gr",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,12 +1,20 @@
+pub mod external;
 pub mod iss;
 pub mod scheduler;
+pub mod support;
 pub mod usgs;
+pub mod xml_feeds;
 
 use async_trait::async_trait;
 use wwv_core::{GeoEntity, PluginManifest};
 
+pub use external::{
+    external_source_roots, load_external_sources, load_source_package, register_external_sources,
+    ExternalRegistrationReport, ExternalSource,
+};
 pub use iss::IssPositionSource;
 pub use scheduler::{IngestScheduler, SourceRegistration};
+pub use support::HttpSource;
 pub use usgs::UsgsEarthquakeSource;
 
 #[derive(Debug, thiserror::Error)]

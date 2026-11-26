@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/UQRxibT91qYLnH5x/arcgis/rest/services/Road_Closures_(View)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Road Closures' from 'Road Closures (View)'. EOC Road Closures during an Event. This is dynamic data and will be constantly changing during an event. ",
+  "format": "declarative",
+  "id": "arcgis.f3582e9ba39b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Road Closures (View): Road Closures",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f3582e9ba39b40d29298dee455122f31",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f3582e9ba39b40d29298dee455122f31",
+    "layerName": "Road Closures",
+    "license": "see upstream item/service terms",
+    "modified": 1765390190000,
+    "numViews": 13557180,
+    "owner": "RDCO_EOC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/UQRxibT91qYLnH5x/arcgis/rest/services/Road_Closures_(View)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

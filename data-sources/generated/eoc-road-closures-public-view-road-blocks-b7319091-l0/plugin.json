@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/0jWpHMuhmHsukKE3/arcgis/rest/services/EOC_Road_Closures_Public_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Road Blocks' from 'EOC Road Closures - Public VIEW'.",
+  "format": "declarative",
+  "id": "arcgis.b7319091ba77.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "EOC Road Closures - Public VIEW: Road Blocks",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b7319091ba774047b4cac57202efd244",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b7319091ba774047b4cac57202efd244",
+    "layerName": "Road Blocks",
+    "license": "see upstream item/service terms",
+    "modified": 1684185686000,
+    "numViews": 15276440,
+    "owner": "mmullane_bouldercounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/0jWpHMuhmHsukKE3/arcgis/rest/services/EOC_Road_Closures_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

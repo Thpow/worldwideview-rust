@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis-public.sandiegocounty.gov/arcgis/rest/services/Hosted/RoadClosures_PublicPopUp/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DPW_RoadClosures' from 'Traffic - DPW Road Closures (Public)'. Live public feed from County DPW of current and planned road closures. Source data is hosted in the County GIS Portal.",
+  "format": "declarative",
+  "id": "arcgis.0512caf445ed.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Traffic - DPW Road Closures (Public): DPW_RoadClosures",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0512caf445ed462b859862ce58d0dfdc",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0512caf445ed462b859862ce58d0dfdc",
+    "layerName": "DPW_RoadClosures",
+    "license": "see upstream item/service terms",
+    "modified": 1741969851000,
+    "numViews": 2880925,
+    "owner": "oes_services",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis-public.sandiegocounty.gov/arcgis/rest/services/Hosted/RoadClosures_PublicPopUp/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

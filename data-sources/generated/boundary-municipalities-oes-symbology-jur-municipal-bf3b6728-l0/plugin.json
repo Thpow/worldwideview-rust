@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis-public.sandiegocounty.gov/arcgis/rest/services/sdep_warehouse/JUR_MUNICIPAL/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'JUR_MUNICIPAL' from 'Boundary - Municipalities (OES Symbology)'. Available via the County Portal. This layer is used as an overlay to locate and identify municipal jurisdictions for parcels, roads, addresses, and other data layers.",
+  "format": "declarative",
+  "id": "arcgis.bf3b672858b1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Boundary - Municipalities (OES Symbology): JUR_MUNICIPAL",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bf3b672858b14360b0b15f4daf81fd2d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bf3b672858b14360b0b15f4daf81fd2d",
+    "layerName": "JUR_MUNICIPAL",
+    "license": "see upstream item/service terms",
+    "modified": 1729014051000,
+    "numViews": 2869807,
+    "owner": "oes_services",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis-public.sandiegocounty.gov/arcgis/rest/services/sdep_warehouse/JUR_MUNICIPAL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/ocUCNI2h4moKOpKX/arcgis/rest/services/Water_sql/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Control Valve' from 'Water'. UU Water Network - SQL",
+  "format": "declarative",
+  "id": "arcgis.d2ae5eb85517.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Water: Water Control Valve",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d2ae5eb855174d97909ba4bf370bcbe8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d2ae5eb855174d97909ba4bf370bcbe8",
+    "layerName": "Water Control Valve",
+    "license": "see upstream item/service terms",
+    "modified": 1694659162000,
+    "numViews": 6814069,
+    "owner": "QUU_GIS_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/ocUCNI2h4moKOpKX/arcgis/rest/services/Water_sql/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

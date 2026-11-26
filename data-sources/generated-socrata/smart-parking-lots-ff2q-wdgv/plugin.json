@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.data.act.gov.au/resource/ff2q-wdgv.json?$limit=5000"
+  },
+  "description": "SmartParking is a trial designed to help ease traffic congestion and lower travel times by using real-time bay sensor data and the ParkCBR app to show drivers where they are more likely to find available car parking in the Manuka shopping precinct. Android users can download the ParkCBR from GooglePlay Store and iOS users from the AppStore. \r The Lots dataset shows the locations and describes each lot.",
+  "format": "declarative",
+  "id": "socrata.ff2qwdgv.332db6f2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Smart Parking Lots",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "park",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.data.act.gov.au/d/ff2q-wdgv",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ff2q-wdgv",
+    "sourceDomain": "www.data.act.gov.au",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 1800000,
+    "url": "https://firms.modaps.eosdis.nasa.gov/api/area/csv/${WWV_NASA_FIRMS_KEY}/VIIRS_SNPP_NRT/world/1"
+  },
+  "description": "Near-real-time VIIRS active fire detections. Requires a free NASA FIRMS map key.",
+  "format": "declarative",
+  "id": "earth.nasa-firms-fires",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster"
+  ],
+  "name": "NASA FIRMS Active Fires",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ff4500",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "requires": {
+    "envVars": [
+      "WWV_NASA_FIRMS_KEY"
+    ]
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://firms.modaps.eosdis.nasa.gov/api/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

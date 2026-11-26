@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/HE8B1AbmVMa7XVqO/arcgis/rest/services/ARUP_Data_Freeze_Combined_with_Public_Data/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Assessment Listed Buildings (Historic England)' from 'ARUP Data Freeze Combined with Public Data'. ARUP Data Freeze Combined with Public Data NSC",
+  "format": "declarative",
+  "id": "arcgis.93c0bba6d3d4.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "ARUP Data Freeze Combined with Public Data: Assessment Listed Buildings (Historic England)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "93c0bba6d3d446ecb175851b04b6d6c0",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=93c0bba6d3d446ecb175851b04b6d6c0",
+    "layerName": "Assessment Listed Buildings (Historic England)",
+    "license": "see upstream item/service terms",
+    "modified": 1617108781000,
+    "numViews": 3320078,
+    "owner": "katharina.lorenz_ewrco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/HE8B1AbmVMa7XVqO/arcgis/rest/services/ARUP_Data_Freeze_Combined_with_Public_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

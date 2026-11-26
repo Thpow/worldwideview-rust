@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/ITcE9rJLj52vEvej/arcgis/rest/services/City_of_Homestead_EPL_Integration_GIS_Feature_Layer/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'City of Homestead Site Address Points' from 'City of Homestead EPL Integration GIS Feature Layer'. This feature service contains the GIS layers that will be integrated into the City's Enterprise Permitting & Licensing software.",
+  "format": "declarative",
+  "id": "arcgis.27bbaf7418fd.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "City of Homestead EPL Integration GIS Feature Layer: City of Homestead Site Address Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "27bbaf7418fd4466b0dda505fd508aa2",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=27bbaf7418fd4466b0dda505fd508aa2",
+    "layerName": "City of Homestead Site Address Points",
+    "license": "see upstream item/service terms",
+    "modified": 1795530192000,
+    "numViews": 2875514,
+    "owner": "kmeyers.coh",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/ITcE9rJLj52vEvej/arcgis/rest/services/City_of_Homestead_EPL_Integration_GIS_Feature_Layer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

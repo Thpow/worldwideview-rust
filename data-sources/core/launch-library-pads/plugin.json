@@ -1,0 +1,46 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "arrayPath": "results",
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ll.thespacedevs.com/2.2.0/pad/?limit=300"
+  },
+  "description": "Worldwide orbital and suborbital launch pads from Launch Library 2.",
+  "fieldMapping": {
+    "id": "id",
+    "label": "name",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "properties": {}
+  },
+  "format": "declarative",
+  "id": "earth.launch-library-pads",
+  "mcpCapabilities": [
+    "point-layer",
+    "space"
+  ],
+  "name": "Rocket Launch Pads",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a855f7",
+    "entityType": "point",
+    "maxEntities": 300
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://thespacedevs.com/llapi",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

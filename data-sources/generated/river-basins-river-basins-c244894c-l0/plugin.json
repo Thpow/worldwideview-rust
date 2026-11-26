@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/J7ZFXmR8rSmQ3FGf/arcgis/rest/services/river_basins/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'river_basins' from 'river_basins'.",
+  "format": "declarative",
+  "id": "arcgis.c244894ca3f6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "river_basins: river_basins",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c244894ca3f64fac9170ad8ac5d7850f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c244894ca3f64fac9170ad8ac5d7850f",
+    "layerName": "river_basins",
+    "license": "see upstream item/service terms",
+    "modified": 1757044174000,
+    "numViews": 5517891,
+    "owner": "irrigationgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/J7ZFXmR8rSmQ3FGf/arcgis/rest/services/river_basins/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.ocgis.com/survey/rest/services/WebApps/CDPH_Covid19_Cases_063020/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'California Department of Public Health Covid-19 Cases' from 'CDPH_Covid19_Cases_063020 - California Department of Public Health Covid-19 Cases_v1'. Most recent one -day numbers of California counties' COVID-19 cases and deaths with case rate included",
+  "format": "declarative",
+  "id": "arcgis.9133d5b5149c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CDPH_Covid19_Cases_063020 - California Department of Public Health Covid-19 Cases_v1: California Department of Public He",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9133d5b5149c4f9abb8ea93b439dfdac",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9133d5b5149c4f9abb8ea93b439dfdac",
+    "layerName": "California Department of Public Health Covid-19 Cases",
+    "license": "see upstream item/service terms",
+    "modified": 1593641577000,
+    "numViews": 2518650,
+    "owner": "TiffanyK_HCA",
+    "packageVersion": 1,
+    "serviceUrl": "https://www.ocgis.com/survey/rest/services/WebApps/CDPH_Covid19_Cases_063020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/nOGTdfb4kF4dZljH/arcgis/rest/services/Road_Closures_public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Road_Closure' from 'Road_Closures_public'. Locations of roads within unincorporated Monterey County, CA that are closed, according to Monterey County RMA-Public Works.",
+  "format": "declarative",
+  "id": "arcgis.02c65e507b44.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Road_Closures_public: Road_Closure",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "02c65e507b444818b675a881ad78f54c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=02c65e507b444818b675a881ad78f54c",
+    "layerName": "Road_Closure",
+    "license": "see upstream item/service terms",
+    "modified": 1707088638000,
+    "numViews": 2254030,
+    "owner": "JackieEstrada6",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/nOGTdfb4kF4dZljH/arcgis/rest/services/Road_Closures_public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

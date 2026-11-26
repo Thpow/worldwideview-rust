@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/z3I4HxFCWafiHSiG/arcgis/rest/services/ENERGOV_PRODUCTION_FEATURE_MAP/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ADDRESS POINTS' from 'ENERGOV_PRODUCTION_FEATURE_MAP'. Data for ENERGOV production environment.",
+  "format": "declarative",
+  "id": "arcgis.665ae22757ca.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "ENERGOV_PRODUCTION_FEATURE_MAP: ADDRESS POINTS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "665ae22757ca4cf59d45e3113b21d34d",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=665ae22757ca4cf59d45e3113b21d34d",
+    "layerName": "ADDRESS POINTS",
+    "license": "see upstream item/service terms",
+    "modified": 1705959966000,
+    "numViews": 4608289,
+    "owner": "CityofEdinburg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/z3I4HxFCWafiHSiG/arcgis/rest/services/ENERGOV_PRODUCTION_FEATURE_MAP/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

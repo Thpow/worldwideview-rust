@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/Community_Response_Locations_Public_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Community Response Locations' from 'EMCR - Community Response Locations - Cooling Centres - Current'. The purpose of this dataset is to provide a geographical referenced layer of the permanent and temporary sites that may be utilized as extreme temperature relief resources during extreme heat and cold events.",
+  "format": "declarative",
+  "id": "arcgis.a2ab4c6ef1a3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "EMCR - Community Response Locations - Cooling Centres - Current: Community Response Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a2ab4c6ef1a34bbea35273c48834b019",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a2ab4c6ef1a34bbea35273c48834b019",
+    "layerName": "Community Response Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1784320281000,
+    "numViews": 2051138,
+    "owner": "GeoBC.Mobile",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/Community_Response_Locations_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

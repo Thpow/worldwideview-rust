@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/InterAgencyFirePerimeterHistory_All_Years_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'InteragencyFirePerimeterHistory' from 'Wildfire History by Age'. Uploaded new master fire perimeter history that includes 2021 fires, update complete 6/15/2022. This is a copy of the layer hosted by NIFC with symbology and labels modified. Note - the URL for this service was changed in 2022 due to unforeseen circumstances. Apologies for any inconvenience. ",
+  "format": "declarative",
+  "id": "arcgis.99599b05214b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Wildfire History by Age: InteragencyFirePerimeterHistory",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "99599b05214b452fa152fa28b0098a13",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=99599b05214b452fa152fa28b0098a13",
+    "layerName": "InteragencyFirePerimeterHistory",
+    "license": "see upstream item/service terms",
+    "modified": 1657228160000,
+    "numViews": 2802075,
+    "owner": "pdoherty_napsg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/InterAgencyFirePerimeterHistory_All_Years_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

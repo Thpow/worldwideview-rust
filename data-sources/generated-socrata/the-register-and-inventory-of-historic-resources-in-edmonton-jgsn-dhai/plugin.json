@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/jgsn-dhai.json?$limit=5000"
+  },
+  "description": "The Inventory of Historic Resources in Edmonton is an inventory of structures/resources in Edmonton that merit conservation and may be eligible for designation as Municipal Historic Resources. Resources are placed on the Inventory because they have architecture or social significance to the development of Edmonton or its neighbourhoods.  Urban Planning & Economy, in conjunction with the Edmonton Historical Board, has a mechanism to review nominations/amendments to add or delete properties to or from the Inventory. The Inventory also identifies buildings at Fort Edmonton, some landscapes and trees, cemeteries and monuments, street furnishings, and architectural fragments in the Appendix. The existing zoning, development rights and regulations continue to apply to properties on the Inventory",
+  "format": "declarative",
+  "id": "socrata.jgsndhai.cb12ae71",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "The Register and Inventory of Historic Resources in Edmonton",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "tree inventory",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/jgsn-dhai",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "jgsn-dhai",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

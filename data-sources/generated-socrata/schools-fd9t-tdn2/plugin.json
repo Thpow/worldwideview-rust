@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.calgary.ca/resource/fd9t-tdn2.json?$limit=5000"
+  },
+  "description": "Location and information of schools and post-secondary institutions including school name, address, phone number and grade level. Standard City symbology has been applied. This layer doesn't include private ECS (Early Childhood Services) operators.   <a href=\"https://www.cbe.ab.ca/find-a-school\">Calgary Board of Education</a> <a href=\"https://calcath.maps.arcgis.com/apps/webappviewer/index.html?id=548db3ddf7c245cea0ff833e07be5ddc\">Catholic Schools</a>",
+  "format": "declarative",
+  "id": "socrata.fd9ttdn2.12f6724a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Schools",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "school",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.calgary.ca/d/fd9t-tdn2",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "fd9t-tdn2",
+    "sourceDomain": "data.calgary.ca",
+    "updateStrategy": "poll"
+  }
+}

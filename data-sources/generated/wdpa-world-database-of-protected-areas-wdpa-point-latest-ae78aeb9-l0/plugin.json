@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Mj0hjvkNtV7NRhA7/arcgis/rest/services/WDPA_v0/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WDPA_point_Latest' from 'WDPA - World Database of Protected Areas'. The World Database on Protected and Conserved Areas (WDPCA) is a joint product of UNEP and IUCN, managed by UNEP-WCMC, working with governments and other data providers. The database stores information on the global distribution of terrestrial, inland water and marine protected areas and other effective area-based conservation measures (OECMs). Thi",
+  "format": "declarative",
+  "id": "arcgis.ae78aeb913a3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-multipoint"
+  ],
+  "name": "WDPA - World Database of Protected Areas: WDPA_point_Latest",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ae78aeb913a343d69e950b53e29076f7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ae78aeb913a343d69e950b53e29076f7",
+    "layerName": "WDPA_point_Latest",
+    "license": "see upstream item/service terms",
+    "modified": 1794011651000,
+    "numViews": 3444002,
+    "owner": "UNEP-WCMC-Publisher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Mj0hjvkNtV7NRhA7/arcgis/rest/services/WDPA_v0/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/arcgis/rest/services/FEMA_DATA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flood Zones Categories' from 'FEMA DATA'. FEMA Data",
+  "format": "declarative",
+  "id": "arcgis.a277e2f209e2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "FEMA DATA: Flood Zones Categories",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a277e2f209e243478e051d056d5b6cdb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a277e2f209e243478e051d056d5b6cdb",
+    "layerName": "Flood Zones Categories",
+    "license": "see upstream item/service terms",
+    "modified": 1427214134000,
+    "numViews": 2612212,
+    "owner": "swhaley",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/arcgis/rest/services/FEMA_DATA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

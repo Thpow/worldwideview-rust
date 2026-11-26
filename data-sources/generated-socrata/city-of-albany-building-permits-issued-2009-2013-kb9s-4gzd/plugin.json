@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.ny.gov/resource/kb9s-4gzd.json?$limit=5000"
+  },
+  "description": "This data summarizes the Building Permits issued between 2009-2013 in the City of Albany.  This process is governed by the Division of Buildings and Regulatory Compliance.",
+  "format": "declarative",
+  "id": "socrata.kb9s4gzd.ac7b8fee",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "City of Albany Building Permits Issued:  2009-2013",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "building permits",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.ny.gov/d/kb9s-4gzd",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "kb9s-4gzd",
+    "sourceDomain": "data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

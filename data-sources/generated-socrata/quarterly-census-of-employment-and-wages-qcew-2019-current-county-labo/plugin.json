@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.pa.gov/resource/bm6e-y9xf.json?$limit=5000"
+  },
+  "description": "Prior Dataset for 2016 - 2018 Annual available - <a href=\u201chttps://data.pa.gov/Workforce-Development/Quarterly-Census-of-Employment-and-Wages-QCEW-2016/342b-rkgt\"> Quarterly Census of Employment and Wages (QCEW) 2016 - 2018 County Labor and Industry</a> The Quarterly Census of Employment and Wages (QCEW) dataset provides information about the number of establishments within a geographic area by industry as well as the average number of employees and average weekly wages paid.  QCEW is the universe of employment covered under Pennsylvania\u2019s unemployment insurance laws.  QCEW employment is based on the location of the position not where the person resides.",
+  "format": "declarative",
+  "id": "socrata.bm6ey9xf.6af4aad7",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Quarterly Census of Employment and Wages (QCEW) 2019 - Current County Labor and Industry",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "mining",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.pa.gov/d/bm6e-y9xf",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "bm6e-y9xf",
+    "sourceDomain": "data.pa.gov",
+    "updateStrategy": "poll"
+  }
+}

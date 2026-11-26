@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofgainesville.org/resource/yhzg-qu7y.json?$limit=5000"
+  },
+  "description": "Electric, water, and gas utility consumption for the City of Gainesville owned facilities and properties for fiscal years 2012-present.",
+  "format": "declarative",
+  "id": "socrata.yhzgqu7y.3ddb8525",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Utility Consumption - City Facilities & Properties",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water utility",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofgainesville.org/d/yhzg-qu7y",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "yhzg-qu7y",
+    "sourceDomain": "data.cityofgainesville.org",
+    "updateStrategy": "poll"
+  }
+}

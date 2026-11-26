@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.oregon.gov/resource/jbj4-6dub.json?$limit=5000"
+  },
+  "description": "This dataset includes active registrations for: * Non-commercial dock, boat house or dock with boat house of 2,500 sq. ft. or less * Floating recreational cabin of 1,500 sq. ft. or less * Boat ramp, mooring buoy, piling(s) * Revetment, attenuator, retaining wall, rip rap, tide gate, etc. * Structures maintained by a Drainage District (ORS 547) * Voluntary habitat restoration projects * Wharfs  Do you have a question about a specific registration? Please reach out to Jennifer Miller via email at registrations.dsl@dsl.oregon.gov and include physical address or TRS (Township, Range, Section) & Tax Lot.  https://www.oregon.gov/dsl/WW/Documents/WaterwayRegistrationFactSheet.pdf",
+  "format": "declarative",
+  "id": "socrata.jbj46dub.e6e6dbff",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "State Lands Dock Registrations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "buoy",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.oregon.gov/d/jbj4-6dub",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "jbj4-6dub",
+    "sourceDomain": "data.oregon.gov",
+    "updateStrategy": "poll"
+  }
+}

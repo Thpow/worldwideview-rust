@@ -26,3 +26,7 @@ jobs:
           test -s web/wasm/wwv-web_bg.wasm
       - name: Test
         run: cargo test --workspace
+      - name: Core source packages are generator-current
+        run: |
+          python3 tools/generate_core_sources.py
+          git diff --exit-code -- data-sources/core tools/generate_core_sources.py

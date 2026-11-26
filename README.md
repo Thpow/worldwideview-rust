@@ -10,7 +10,7 @@ This repository is a derivative work of [`silvertakana/worldwideview`](https://g
 
 - typed geospatial entity model and spatial queries (`wwv-core`)
 - plugin manifest/capability contract (`wwv-plugin-sdk`)
-- polling ingestion connectors for open data sources (`wwv-ingest`)
+- polling ingestion connectors and repo-ready declarative packages for open data sources (`wwv-ingest`)
 - Axum HTTP/WebSocket realtime API (`wwv-server`)
 - browser globe shell backed by the Rust API
 - CLI utilities (`wwv-cli`)
@@ -30,6 +30,11 @@ Open `http://localhost:8080`. Optional environment variables:
 - `WWV_USGS_URL` — override the USGS earthquake feed
 - `WWV_ISS_URL` — override the ISS position endpoint
 - `RUST_LOG` — tracing filter, default `info`
+- `WWV_DATA_SOURCE_DIRS` — colon-separated source-package roots, default `data-sources`
+- `WWV_DATA_SOURCE_PROFILE` — active package profile, default `core`; use `all`, `generated`, or comma-separated profiles
+- `WWV_ENABLED_SOURCES` / `WWV_DISABLED_SOURCES` — comma-separated plugin-id overrides
+
+The extensible 1000+ source-package architecture is documented in [`docs/data-source-ecosystem.md`](docs/data-source-ecosystem.md).
 
 ## Validation
 

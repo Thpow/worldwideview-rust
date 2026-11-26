@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.lacity.org/resource/63kx-necw.json?$limit=5000"
+  },
+  "description": "Road closures around lax. Data changes over time based on the frequency of closures to lower or upper levels",
+  "format": "declarative",
+  "id": "socrata.63kxnecw.5abea092",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "socrata-open-data"
+  ],
+  "name": "Los Angeles International Airport (LAX) - Closures",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#60a5fa",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "airport",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.lacity.org/d/63kx-necw",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "63kx-necw",
+    "sourceDomain": "data.lacity.org",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.montgomerycountymd.gov/resource/bw2r-araf.json?$limit=5000"
+  },
+  "description": "Montgomery County DHCA classifies properties as Troubled, At-Risk, and Compliant through scheduled property code inspections. In general, a \u201cTroubled Property\u201d is a multifamily rental property with numerous and or severe \u201chealth and safety\u201d housing code violations. The full Fiscal Year Troubled Property report for properties inspected between July 1 of the current year and June 30 of the following year is available at https://www.montgomerycountymd.gov/dhca/director/TroubledProperties.html.  This report provides the results and classifications of the properties inspected and identifies the properties to be inspected in the following Fiscal Year.  Executive Regulation 05-17 provides a methodology for designating certain multifamily rental housing units as \"Troubled Properties.\" These \"Troub",
+  "format": "declarative",
+  "id": "socrata.bw2raraf.a32066a5",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Troubled Properties Analysis",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "property",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.montgomerycountymd.gov/d/bw2r-araf",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "bw2r-araf",
+    "sourceDomain": "data.montgomerycountymd.gov",
+    "updateStrategy": "poll"
+  }
+}

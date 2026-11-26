@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/f5HgUpxURgEzTccH/arcgis/rest/services/KYZ_EvacuationZones_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Evacuation_Zone' from 'KYZ_EvacuationZones_view'. This layer is the hosted view of the evacuation zones directly in the Know Your Zone Production Web Map.",
+  "format": "declarative",
+  "id": "arcgis.db64151834cb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "KYZ_EvacuationZones_view: Evacuation_Zone",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "db64151834cb403ea5ce39ea600dedba",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=db64151834cb403ea5ce39ea600dedba",
+    "layerName": "Evacuation_Zone",
+    "license": "see upstream item/service terms",
+    "modified": 1782330129000,
+    "numViews": 2125439,
+    "owner": "bts103145@bts.pinellas.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/f5HgUpxURgEzTccH/arcgis/rest/services/KYZ_EvacuationZones_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

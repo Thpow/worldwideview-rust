@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YuVBSS7Y1of2Qud1/arcgis/rest/services/TN_COVID_19_Assessment_Sites/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TN_COVID_19_Assessment_Sites' from 'TN_COVID_19_Assessment_Sites'. Monitoring the TN COVID-19 Assessment Sites. This data is being populated from TN Dept of Health. The data is updated daily. Links are provided to access directions and phone.",
+  "format": "declarative",
+  "id": "arcgis.0000e236dfae.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "TN_COVID_19_Assessment_Sites: TN_COVID_19_Assessment_Sites",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0000e236dfae4ba188a4fd85bc65d628",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0000e236dfae4ba188a4fd85bc65d628",
+    "layerName": "TN_COVID_19_Assessment_Sites",
+    "license": "see upstream item/service terms",
+    "modified": 1587612656000,
+    "numViews": 4402726,
+    "owner": "tnmap_oir",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YuVBSS7Y1of2Qud1/arcgis/rest/services/TN_COVID_19_Assessment_Sites/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

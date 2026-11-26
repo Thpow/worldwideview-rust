@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/dcfjRs7Bq0KG7jYq/arcgis/rest/services/FPS_20_Smoke_Alarm_Installs/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FPS_20_Smoke_Alarm_Installs' from 'FPS_20_Smoke_Alarm_Installs'. 2022 smoke alarm install data",
+  "format": "declarative",
+  "id": "arcgis.5648ae79b4f6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "FPS_20_Smoke_Alarm_Installs: FPS_20_Smoke_Alarm_Installs",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5648ae79b4f641f1a92a6a698a9d252c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5648ae79b4f641f1a92a6a698a9d252c",
+    "layerName": "FPS_20_Smoke_Alarm_Installs",
+    "license": "see upstream item/service terms",
+    "modified": 1772460380000,
+    "numViews": 5024029,
+    "owner": "manderson_TCESD2",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/dcfjRs7Bq0KG7jYq/arcgis/rest/services/FPS_20_Smoke_Alarm_Installs/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/N1ybEAKiuuUIL8Mz/arcgis/rest/services/Land_Divisions/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Twp & Range' from 'Land Divisions'. Sections, Subdivisons, Mil Lots, T&R",
+  "format": "declarative",
+  "id": "arcgis.bc706ebbc6f6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Land Divisions: Twp & Range",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bc706ebbc6f641fbafe81ef4c0bfbdff",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bc706ebbc6f641fbafe81ef4c0bfbdff",
+    "layerName": "Twp & Range",
+    "license": "see upstream item/service terms",
+    "modified": 1794328807000,
+    "numViews": 5576688,
+    "owner": "armills_muskcogis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/N1ybEAKiuuUIL8Mz/arcgis/rest/services/Land_Divisions/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

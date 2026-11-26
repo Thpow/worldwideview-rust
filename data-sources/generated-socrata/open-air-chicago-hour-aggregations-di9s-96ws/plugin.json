@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/di9s-96ws.json?$limit=5000"
+  },
+  "description": "Sensors deployed throughout the City by Open Air Chicago measuring fine particulate matter 2.5 (PM2.5) and nitrogen dioxide (NO2). All sensors collect data on PM2.5 and NO2. Six sensors also collect data on black carbon (BC) and current weather conditions.  1-hour mean measurements are calculated by averaging all individual measurements collected during a specific UTC hour. For instance, the 04:00 UTC 1-hour mean aggregates all measurements taken between 04:00:00 UTC and 04:59:59 UTC.  Additional aggregations, such as the NowCast and 24-hour rolling mean, use different time windows to calculate averages and are reported hourly. These aggregations provide specialized insights into air quality trends. NowCast aggregates measurements over a 12-hour window according to US EPA NowCast calculati",
+  "format": "declarative",
+  "id": "socrata.di9s96ws.892a5bfe",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Open Air Chicago Hour Aggregations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "air quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/di9s-96ws",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "di9s-96ws",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

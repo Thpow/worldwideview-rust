@@ -1,0 +1,38 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "cyber",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://atlas.ripe.net/api/v2/probes/?status=1&page_size=1000"
+  },
+  "description": "Active RIPE Atlas network measurement probes with coordinates.",
+  "format": "declarative",
+  "id": "earth.ripe-atlas-probes",
+  "mcpCapabilities": [
+    "point-layer",
+    "cyber"
+  ],
+  "name": "RIPE Atlas Probes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#10b981",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://atlas.ripe.net/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

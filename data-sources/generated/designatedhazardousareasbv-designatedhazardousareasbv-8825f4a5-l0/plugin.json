@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/vGm0HIi6EkFEEDDl/arcgis/rest/services/DesignatedHazardousAreasBV/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DesignatedHazardousAreasBV' from 'DesignatedHazardousAreasBV'. Designated Hazardous Area Port Phillip Heads",
+  "format": "declarative",
+  "id": "arcgis.8825f4a565c1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "DesignatedHazardousAreasBV: DesignatedHazardousAreasBV",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8825f4a565c143fb82b10285e89291ea",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8825f4a565c143fb82b10285e89291ea",
+    "layerName": "DesignatedHazardousAreasBV",
+    "license": "see upstream item/service terms",
+    "modified": 1603747699000,
+    "numViews": 2979233,
+    "owner": "tsv.itsupport@transportsafety.vic.gov.au",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/vGm0HIi6EkFEEDDl/arcgis/rest/services/DesignatedHazardousAreasBV/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

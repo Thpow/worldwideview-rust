@@ -1,0 +1,38 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 600000,
+    "url": "https://aviationweather.gov/api/data/pirep?format=json&hours=2&bbox=-180%2C-90%2C180%2C90"
+  },
+  "description": "Recent pilot weather reports including turbulence, icing, clouds, and visibility from NOAA Aviation Weather Center.",
+  "format": "declarative",
+  "id": "earth.aviationweather-pireps",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation"
+  ],
+  "name": "Aviation Weather PIREPs",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#818cf8",
+    "entityType": "point",
+    "maxEntities": 500
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://aviationweather.gov/data/api/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

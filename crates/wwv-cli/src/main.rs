@@ -1,5 +1,9 @@
 use clap::{Parser, Subcommand};
-use wwv_ingest::{EntitySource, IssPositionSource, UsgsEarthquakeSource};
+use std::path::PathBuf;
+use wwv_ingest::{
+    load_external_sources, load_source_package, EntitySource, IssPositionSource,
+    UsgsEarthquakeSource,
+};
 
 #[derive(Parser)]
 #[command(name = "wwv", about = "WorldWideView Rust operations CLI")]
@@ -14,6 +18,10 @@ enum Commands {
     ValidateManifest { path: String },
     /// Fetch one snapshot from a built-in public source.
     Fetch { source: BuiltinSource },
+    /// Validate and count loadable source packages under a root directory.
+    ValidateSourceCatalog { root: PathBuf },
+    /// Fetch one snapshot from a repo-style source package manifest.
+    FetchPackage { path: PathBuf },
 }
 
 #[derive(Clone, clap::ValueEnum)]
@@ -31,6 +39,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             let manifest: wwv_core::PluginManifest = serde_json::from_str(&raw)?;
             manifest.validate()?;
             println!("valid");
+        }
+        Commands::ValidateSourceCatalog { root } => {
+            let loaded = load_external_sources(&root);
+            println!("{}", serde_json::json!({"loadableSources": loaded.len()}));
+        }
+        Commands::FetchPackage { path } => {
+            let package = load_source_package(&path).map_err(std::io::Error::other)?;
+            let entities = package.source.fetch_entities().await?;
+            println!("{}", serde_json::to_string_pretty(&entities)?);
         }
         Commands::Fetch { source } => {
             let entities = match source {

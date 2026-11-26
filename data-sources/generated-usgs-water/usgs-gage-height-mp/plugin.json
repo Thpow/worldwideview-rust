@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "arrayPath": "value.timeSeries",
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&stateCd=mp&siteStatus=active&parameterCd=00065"
+  },
+  "description": "Active USGS instantaneous gage height monitoring sites in Northern Mariana Islands, normalized from WaterML JSON.",
+  "fieldMapping": {
+    "id": "sourceInfo.siteCode[0].value",
+    "label": "sourceInfo.siteName",
+    "latitude": "sourceInfo.geoLocation.geogLocation.latitude",
+    "longitude": "sourceInfo.geoLocation.geogLocation.longitude",
+    "properties": {
+      "agency": "sourceInfo.siteCode[0].agencyCode",
+      "parameterCode": "variable.variableCode[0].value",
+      "parameterName": "variable.variableName",
+      "qualifiers": "values[0].value[0].qualifiers",
+      "siteCode": "sourceInfo.siteCode[0].value",
+      "siteName": "sourceInfo.siteName",
+      "unit": "variable.unit.unitCode",
+      "value": "values[0].value[0].value"
+    },
+    "timestamp": "values[0].value[0].dateTime"
+  },
+  "format": "declarative",
+  "id": "usgs.gage-height.mp",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime"
+  ],
+  "name": "USGS Gage Height \u2014 Northern Mariana Islands",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_usgs_water_sources.py",
+    "homepage": "https://waterdata.usgs.gov/nwis",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "parameterCode": "00065",
+    "stateCode": "mp",
+    "updateStrategy": "poll"
+  }
+}

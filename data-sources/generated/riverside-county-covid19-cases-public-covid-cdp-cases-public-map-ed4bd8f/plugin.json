@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/pWmBUdSlVpXStHU6/arcgis/rest/services/Riverside_County_COVID19_Cases_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COVID_CDP_CASES_PUBLIC_MAP' from 'Riverside County COVID19 Cases_Public'. Confirmed COVID19 cases and deaths by U.S. Census Designated Places (CDP) and Zip Codes in Riverside County",
+  "format": "declarative",
+  "id": "arcgis.ed4bd8f1954a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Riverside County COVID19 Cases_Public: COVID_CDP_CASES_PUBLIC_MAP",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ed4bd8f1954a4844b3d96d6e35bd80c5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ed4bd8f1954a4844b3d96d6e35bd80c5",
+    "layerName": "COVID_CDP_CASES_PUBLIC_MAP",
+    "license": "see upstream item/service terms",
+    "modified": 1617664637000,
+    "numViews": 36337461,
+    "owner": "Rivco.PublicHealth",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/pWmBUdSlVpXStHU6/arcgis/rest/services/Riverside_County_COVID19_Cases_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/PRoAPGnMSUqvTrzq/arcgis/rest/services/CountyBoundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'County Boundary' from 'USCB County Boundary'. This dataset provides boundary information for Montgomery County sourced from the US Census Bureau's TIGER/Line data. The county boundary delineates the geographic extent of Montgomery County, Texas.",
+  "format": "declarative",
+  "id": "arcgis.cb1405409e40.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "USCB County Boundary: County Boundary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cb1405409e404d2d8e48453a21ea4d38",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cb1405409e404d2d8e48453a21ea4d38",
+    "layerName": "County Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1744072770000,
+    "numViews": 2238444,
+    "owner": "GIS.Data_MOCO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/PRoAPGnMSUqvTrzq/arcgis/rest/services/CountyBoundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

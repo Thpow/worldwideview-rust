@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.ny.gov/resource/j7t6-d8a8.json?$limit=5000"
+  },
+  "description": "NYSNet is a spatial reference network of continuously operating Global Positioning System (GPS) reference stations (CORS) throughout New York State that can be used for differential GPS applications. Depending on equipment and procedures, this network can provide users the ability to achieve centimeter positioning for surveying applications or sub-meter positioning for GIS mapping applications. Position information from this reference network can be utilized by using static data in post processing or by using the real time network (RTN).  <b>NYSNet has implemented NGS\u2019s Multi-Year CORS solution 3 (MYCS3) as of September 11th at 2:00 pm.</b>",
+  "format": "declarative",
+  "id": "socrata.j7t6d8a8.e6ba372e",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Continuously Operating Reference Stations (CORS) Network",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "agriculture",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.ny.gov/d/j7t6-d8a8",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "j7t6-d8a8",
+    "sourceDomain": "data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

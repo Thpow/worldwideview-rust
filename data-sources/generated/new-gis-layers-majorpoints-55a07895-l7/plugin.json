@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/otEVSGO5ESloTE5q/arcgis/rest/services/New_GIS_Layers/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MajorPoints' from 'New_GIS_Layers'. New_GIS_Layers",
+  "format": "declarative",
+  "id": "arcgis.55a07895881a.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "New_GIS_Layers: MajorPoints",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "55a07895881a4fe18b28aecf011f22ed",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=55a07895881a4fe18b28aecf011f22ed",
+    "layerName": "MajorPoints",
+    "license": "see upstream item/service terms",
+    "modified": 1794280367000,
+    "numViews": 2553481,
+    "owner": "RsandersFLOCO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/otEVSGO5ESloTE5q/arcgis/rest/services/New_GIS_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

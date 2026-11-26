@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/Et5Qfajgiyosiw4d/arcgis/rest/services/CityCouncil2018/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CityCouncil2018' from 'CityCouncil2018'. City Council Boundaries - Update Jan 2018",
+  "format": "declarative",
+  "id": "arcgis.700d528f289f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CityCouncil2018: CityCouncil2018",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "700d528f289f49f697347f35de83a518",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=700d528f289f49f697347f35de83a518",
+    "layerName": "CityCouncil2018",
+    "license": "see upstream item/service terms",
+    "modified": 1607695944000,
+    "numViews": 5352504,
+    "owner": "jmoses3650",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/Et5Qfajgiyosiw4d/arcgis/rest/services/CityCouncil2018/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

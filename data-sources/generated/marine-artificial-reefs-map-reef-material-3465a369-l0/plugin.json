@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/acgZYxoN5Oj8pDLa/arcgis/rest/services/Marine_Artificial_Reefs_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Reef Material' from 'Marine_Artificial_Reefs_Map'. Location of Artificial Reefs Offshore of South Carolina. Reef data is provided by the Office of Fisheries Management-Marine Division of the SC Department of Natural Resources",
+  "format": "declarative",
+  "id": "arcgis.3465a3691479.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Marine_Artificial_Reefs_Map: Reef Material",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3465a369147943c098c4eed08f8dd0cb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3465a369147943c098c4eed08f8dd0cb",
+    "layerName": "Reef Material",
+    "license": "see upstream item/service terms",
+    "modified": 1793632429000,
+    "numViews": 2301451,
+    "owner": "MisuraD_scdnr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/acgZYxoN5Oj8pDLa/arcgis/rest/services/Marine_Artificial_Reefs_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

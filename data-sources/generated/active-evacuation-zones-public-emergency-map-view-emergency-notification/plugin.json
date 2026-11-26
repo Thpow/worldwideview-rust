@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/1vIhDJwtG5eNmiqX/arcgis/rest/services/Emergency_Notification_Areas_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Emergency Notification Areas' from 'Active Evacuation Zones - Public Emergency Map view'. This feature service contains real-world emergency public information. This is a live service that contains near real-time evacuation areas and other critical emergency notifications. Data is pulled directly from Genasys EVAC, a evacuation management tool with regional adoption. Data refresh from Genasys EVAC to the ArcGIS Online live feed may take",
+  "format": "declarative",
+  "id": "arcgis.bfaa20e99c99.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Active Evacuation Zones - Public Emergency Map view: Emergency Notification Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bfaa20e99c99439b899c28968efd71b3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bfaa20e99c99439b899c28968efd71b3",
+    "layerName": "Emergency Notification Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1771891074000,
+    "numViews": 3420306,
+    "owner": "OES_Dev",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/1vIhDJwtG5eNmiqX/arcgis/rest/services/Emergency_Notification_Areas_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/kE0BiyvJHb5SwQv7/arcgis/rest/services/WKO_service_public_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Installaties' from 'WKO_service_public_view'. Deze feature Layer is een samenstelling van Open bodemenergiesystemen, Gesloten bodemenergiesystemen, Grondwateronttrekking en bijbehorende Installaties ten behoeve van de WKO-bodemenergietool. Gegevens zijn gekoppeld o.b.v. het installatie_id. Deze view wordt gebruikt in de WebMap van de WKO tool die te benaderen is via https://wkotool.nl",
+  "format": "declarative",
+  "id": "arcgis.76a31d8c77fb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "WKO_service_public_view: Installaties",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "76a31d8c77fb4c77968387231d23e80a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=76a31d8c77fb4c77968387231d23e80a",
+    "layerName": "Installaties",
+    "license": "see upstream item/service terms",
+    "modified": 1781895069000,
+    "numViews": 2769955,
+    "owner": "GISCompetenceCenter_EZ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/kE0BiyvJHb5SwQv7/arcgis/rest/services/WKO_service_public_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

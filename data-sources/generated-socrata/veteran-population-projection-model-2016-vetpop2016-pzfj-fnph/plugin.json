@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.michigan.gov/resource/pzfj-fnph.json?$limit=5000"
+  },
+  "description": "2015-2045. Veteran population projections by county for US counties. From va.gov: \"The Veteran Population Projection Model 2016 (VetPop2016) provides the latest official Veteran population projection from the Department of Veterans Affairs (VA).  VetPop2016 is a deterministic actuarial projection model developed by the office of Predictive Analytics and Actuary (PAA) to estimate and project the Veteran Population from Fiscal Year (FY) 2015 to FY2045. Using the best available Veteran data at the end of FY2015 as the base population. VetPop2016 projects living and deceased Veteran counts by key demographic characteristics such as age, gender, period of service, and race/ethnicity at various geographic levels for the next 30 years.\" ***NOTE: Current upload to data.mi excludes location informa",
+  "format": "declarative",
+  "id": "socrata.pzfjfnph.4a88a9b3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Veteran Population Projection Model 2016 (VetPop2016)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "population",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.michigan.gov/d/pzfj-fnph",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "pzfj-fnph",
+    "sourceDomain": "data.michigan.gov",
+    "updateStrategy": "poll"
+  }
+}

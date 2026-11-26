@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "arrayPath": "results",
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 1800000,
+    "url": "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=100&mode=detailed"
+  },
+  "description": "Upcoming orbital and suborbital launches with pad coordinates from The Space Devs Launch Library 2.",
+  "fieldMapping": {
+    "id": "id",
+    "label": "name",
+    "latitude": "pad.latitude",
+    "longitude": "pad.longitude",
+    "properties": {},
+    "timestamp": "net"
+  },
+  "format": "declarative",
+  "id": "earth.launch-library-upcoming-launches",
+  "mcpCapabilities": [
+    "point-layer",
+    "space"
+  ],
+  "name": "Upcoming Rocket Launches",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "point",
+    "maxEntities": 200
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://thespacedevs.com/llapi",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

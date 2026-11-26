@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/LORzk2hk9xzHouw9/arcgis/rest/services/VIEWLAYER_Orange_County_Cities_COVID19_Cases_with_Child_Age_Groups/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'City_C19Cases_childagegrp_supfields' from 'VIEWLAYER Orange County Cities COVID19 Cases with Child Age Groups'. Layer of Orange County Cities and CDPs with COVID-19 Data for multiple age groups, updated 7-23-20",
+  "format": "declarative",
+  "id": "arcgis.0485b7539d43.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "VIEWLAYER Orange County Cities COVID19 Cases with Child Age Groups: City_C19Cases_childagegrp_supfields",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0485b7539d434a19914aab3dd8d4952c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0485b7539d434a19914aab3dd8d4952c",
+    "layerName": "City_C19Cases_childagegrp_supfields",
+    "license": "see upstream item/service terms",
+    "modified": 1595541943000,
+    "numViews": 30002979,
+    "owner": "TiffanyK_HCA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/LORzk2hk9xzHouw9/arcgis/rest/services/VIEWLAYER_Orange_County_Cities_COVID19_Cases_with_Child_Age_Groups/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

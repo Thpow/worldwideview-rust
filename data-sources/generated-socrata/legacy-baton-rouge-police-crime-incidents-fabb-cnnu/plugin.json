@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.brla.gov/resource/fabb-cnnu.json?$limit=5000"
+  },
+  "description": "***On January 1, 2021, the Baton Rouge Police Department switched to a new reporting system. This dataset contains data starting on 1/1/2011 through 12/31/2020. For data from 1/1/2021 onward, please visit: https://data.brla.gov/Public-Safety/Baton-Rouge-Police-Crime-Incidents/pbin-pcm7  Crimes reported in Baton Rouge and handled by the Baton Rouge Police Department. Crimes include Burglaries (Vehicle, Residential and Non-residential), Robberies (Individual and Business), Theft, Narcotics, Vice Crimes, Assault, Nuisance, Battery, Firearm, Homicides, Criminal Damage to Property, Sexual Assaults and Juvenile.   In order to protect the privacy of sexual assault victims and juvenile victims, these incidents are not geocoded and will not be mapped.   Please see the disclaimer in the Attachments ",
+  "format": "declarative",
+  "id": "socrata.fabbcnnu.7d268560",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Legacy Baton Rouge Police Crime Incidents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "crime incidents",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.brla.gov/d/fabb-cnnu",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "fabb-cnnu",
+    "sourceDomain": "data.brla.gov",
+    "updateStrategy": "poll"
+  }
+}

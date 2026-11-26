@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.marincounty.gov/resource/ahxi-5nsc.json?$limit=5000"
+  },
+  "description": "Reported crimes of the Marin County Sheriff's Department. Data is updated every four hours. Data begins as of January 1, 2013. Each reported crime includes its date/time, approximate location, crime type, and crime classification.\r \r NOTE: For the safety and security of victims of crimes, street address locations, other than reported street intersections or highway locations, are not exact.  They are adjusted to the nearest block level.\r \r There are two columns of city/town information.  The first is the reported city/town name in the crime records.  The second, which is not in the crime records, is a translation of it into the more commonly known city/town name, or into Marin County when it appears to be in an unincorporated area.  For example, Almonte and Tam Valley are reported city/tow",
+  "format": "declarative",
+  "id": "socrata.ahxi5nsc.3007b0e8",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "County Sheriff Reported Crimes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "marine",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.marincounty.gov/d/ahxi-5nsc",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ahxi-5nsc",
+    "sourceDomain": "data.marincounty.gov",
+    "updateStrategy": "poll"
+  }
+}

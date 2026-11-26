@@ -1,0 +1,38 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://services.swpc.noaa.gov/json/ovation_aurora_latest.json"
+  },
+  "description": "NOAA SWPC OVATION auroral oval probability/intensity grid sampled as point entities.",
+  "format": "declarative",
+  "id": "earth.noaa-aurora-ovation",
+  "mcpCapabilities": [
+    "point-layer",
+    "space"
+  ],
+  "name": "NOAA Aurora Ovation",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22c55e",
+    "entityType": "point",
+    "maxEntities": 2500
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.swpc.noaa.gov/products/aurora-30-minute-forecast",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

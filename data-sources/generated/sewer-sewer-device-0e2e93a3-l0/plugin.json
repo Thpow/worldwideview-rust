@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/ocUCNI2h4moKOpKX/arcgis/rest/services/Sewer_sql/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sewer Device' from 'Sewer'. UU Sewer Network - SQL",
+  "format": "declarative",
+  "id": "arcgis.0e2e93a319b1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Sewer: Sewer Device",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0e2e93a319b14d76986f1e79e8ab5d79",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0e2e93a319b14d76986f1e79e8ab5d79",
+    "layerName": "Sewer Device",
+    "license": "see upstream item/service terms",
+    "modified": 1664327726000,
+    "numViews": 7156360,
+    "owner": "QUU_GIS_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/ocUCNI2h4moKOpKX/arcgis/rest/services/Sewer_sql/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

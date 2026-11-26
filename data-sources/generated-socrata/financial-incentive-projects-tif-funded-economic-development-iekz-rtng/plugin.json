@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/iekz-rtng.json?$limit=5000"
+  },
+  "description": "This dataset includes detailed information regarding the use of TIF for all economic development projects with a City Council approved TIF redevelopment agreements (RDAs) since January, 2011. This does not include approved RDAs for affordable housing, approved intergovernmental agreements (IGAs), or TIF-funded public infrastructure.  For more information on the Tax Increment Financing program including a full list of all TIF-funded projects, please see http://cityofchicago.org/tif.",
+  "format": "declarative",
+  "id": "socrata.iekzrtng.e0129445",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Financial Incentive Projects - (TIF-Funded) Economic Development",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "economic development",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/iekz-rtng",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "iekz-rtng",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

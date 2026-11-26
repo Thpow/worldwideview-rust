@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/ukww-xkmj.json?$limit=5000"
+  },
+  "description": "<p>311 service requests on public property. With this dataset you will be able to:</p><ul><li>view the various types of service requests on public property that have been generated in a neighborhood, ward or across the city;</li><li>see the status of service requests; or</li><li>use maps or charts for analysis of neighbourhoods.</li></ul><p>This dataset contains precise locations, but only requests for service on public property.</p><p>For data on all 311 requests (including those on private property) see <a href=https://data.edmonton.ca/d/q7ua-agfg>311 Requests</a>, where location is anonymized to the level of neighbourhood to preserve individuals' privacy.</p>",
+  "format": "declarative",
+  "id": "socrata.ukwwxkmj.7a912ba6",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "311 Explorer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "severe weather",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/ukww-xkmj",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ukww-xkmj",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

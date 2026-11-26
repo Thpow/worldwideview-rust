@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.pa.gov/resource/j9yv-64vc.json?$limit=5000"
+  },
+  "description": "This is a monthly Pennsylvania Board of Probation and Parole reentrant employment status by county starting in the calendar year of January 2018 - current. Updates will be loaded monthly as they become available. Reentrant is a former inmate who is on parole.  Former referred to as a parolee.",
+  "format": "declarative",
+  "id": "socrata.j9yv64vc.b8074338",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Pennsylvania Board of Probation and Parole Reentrant Employment Status CY 2018 - Current Monthly County Corrections",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "workforce",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.pa.gov/d/j9yv-64vc",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "j9yv-64vc",
+    "sourceDomain": "data.pa.gov",
+    "updateStrategy": "poll"
+  }
+}

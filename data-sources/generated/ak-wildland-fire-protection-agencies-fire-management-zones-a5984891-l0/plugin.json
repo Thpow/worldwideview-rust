@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/AK_WildlandFire_Protection_Responsibility/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire_Management_Zones' from 'AK Wildland Fire Protection Agencies'. Supplemental data for Alaska Wildland Fire Information web applications and web maps, Alaska Wildland Fire Protection Agencies (aka Fire Management Zones).",
+  "format": "declarative",
+  "id": "arcgis.a5984891bf97.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "AK Wildland Fire Protection Agencies: Fire_Management_Zones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a5984891bf9740fb8379b52f6be84ee9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a5984891bf9740fb8379b52f6be84ee9",
+    "layerName": "Fire_Management_Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1775671875000,
+    "numViews": 4508014,
+    "owner": "jljenkins@blm.gov_BLM_EGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/AK_WildlandFire_Protection_Responsibility/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

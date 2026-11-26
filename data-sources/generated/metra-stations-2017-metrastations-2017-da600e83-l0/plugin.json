@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/6LvtIYUSMXW8Tb6o/arcgis/rest/services/MetraStations2017new/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MetraStations_2017' from 'Metra Stations 2017'. Feature class represents all Metra stations, with weekday ridership data (2016) and parking capacity and utilization (2017). Incl. Romeoville Station, opened 2/2018. Layer can and should be used for planning purposes as well as for mapping products.",
+  "format": "declarative",
+  "id": "arcgis.da600e831c3a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Metra Stations 2017: MetraStations_2017",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "da600e831c3a484fa75195fa279545f1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=da600e831c3a484fa75195fa279545f1",
+    "layerName": "MetraStations_2017",
+    "license": "see upstream item/service terms",
+    "modified": 1714413437000,
+    "numViews": 10637331,
+    "owner": "esalas_metra",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/6LvtIYUSMXW8Tb6o/arcgis/rest/services/MetraStations2017new/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://mapservices.weather.noaa.gov/eventdriven/rest/services/WWA/watch_warn_adv/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CurrentWarnings' from 'Weather Watches and Warnings and Advisory (WWA) - FeatureService (CloudGIS)'. Current watch, warnings, and advisory polygons issued by the National Weather Service (FeatureService)",
+  "format": "declarative",
+  "id": "arcgis.3c05f4fe9858.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Weather Watches and Warnings and Advisory (WWA) - FeatureService (CloudGIS): CurrentWarnings",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3c05f4fe98584db18033c208c2b60a5e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3c05f4fe98584db18033c208c2b60a5e",
+    "layerName": "CurrentWarnings",
+    "license": "see upstream item/service terms",
+    "modified": 1697545251000,
+    "numViews": 17701515,
+    "owner": "NWS.IDP.GIS_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://mapservices.weather.noaa.gov/eventdriven/rest/services/WWA/watch_warn_adv/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

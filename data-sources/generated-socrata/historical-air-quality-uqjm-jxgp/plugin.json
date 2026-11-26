@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.calgary.ca/resource/uqjm-jxgp.json?$limit=5000"
+  },
+  "description": "This dataset makes historical air quality data accessible for various parameters at Calgary monitoring stations. The data is collected by the Calgary Region Airshed Zone and submitted to Alberta Environment and Parks (AEP). The data is delivered to the airdata warehouse, a central repository for Alberta's ambient air quality data via a web service provided by AEP. In this way, AEP provides access to quality controlled historical air quality data at its air quality stations. In addition to air quality monitoring data, an Air Quality Health Index (AQHI) is calculated hourly at certain monitoring stations. The AQHI is a simple way to interpret air quality conditions: it provides a number from 1 to 10+ which indicates the relative health risk associated with local air quality. The higher the n",
+  "format": "declarative",
+  "id": "socrata.uqjmjxgp.ef2e52da",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Historical Air Quality",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "air quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.calgary.ca/d/uqjm-jxgp",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "uqjm-jxgp",
+    "sourceDomain": "data.calgary.ca",
+    "updateStrategy": "poll"
+  }
+}

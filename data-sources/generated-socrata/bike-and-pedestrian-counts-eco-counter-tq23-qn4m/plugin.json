@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/tq23-qn4m.json?$limit=5000"
+  },
+  "description": "Note:  Within this data, it is possible that a full day's worth of data may be incomplete. This could be for a number of reasons, be it technical, environmental or equipment failure. Also, this data is raw data, coming straight from the monitoring equipment. It has not undergone the rigour of a Quality Control and/or Quality Assurance process.  Please check this google sheet for contact info and data/device related issues: https://docs.google.com/spreadsheets/d/1e8HHjsiaLf7UMgXOuQ0pRDKPlEBU74Mzl3wysWvfk4w/edit?usp=sharing  This dataset contains bicycle only or bicycle and pedestrian counts that are currently being monitored at a number of locations (see https://data.edmonton.ca/Monitoring-and-Data-Collection/Bike-Counter-Locations-Eco-Counter-/py7x-4d39) along bike lanes in addition to som",
+  "format": "declarative",
+  "id": "socrata.tq23qn4m.e103a94c",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Bike and Pedestrian Counts (Eco Counter)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "bike share",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/tq23-qn4m",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "tq23-qn4m",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

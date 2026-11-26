@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.ct.gov/resource/uy2c-bbdw.json?$limit=5000"
+  },
+  "description": "The Energy Storage Solutions program is an incentive program designed to help Eversource and United Illuminating customers install battery energy storage systems for their home or business. The program helps lower the cost of buying a battery by providing upfront and performance incentives. This incentive program is overseen by the Public Utilities Regulatory Authority (PURA), is paid for by electric ratepayers, and is administered by the Connecticut Green Bank, Eversource, and UI.  This dataset is an anonymized comprehensive listing of all approved projects supported by the ESS program. It contains information on system costs, sizes, participating contractors, and other details gathered during the incentive application process. More information and an interactive dashboard of this and oth",
+  "format": "declarative",
+  "id": "socrata.uy2cbbdw.04af1654",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Energy Storage Solutions (ESS) Enrollment",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "utility outage",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.ct.gov/d/uy2c-bbdw",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "uy2c-bbdw",
+    "sourceDomain": "data.ct.gov",
+    "updateStrategy": "poll"
+  }
+}

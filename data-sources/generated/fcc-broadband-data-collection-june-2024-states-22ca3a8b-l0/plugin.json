@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/FCC_Broadband_Data_Collection_June_2022/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'States' from 'FCC Broadband Data Collection June 2024'. The Broadband Data Collection (BDC) shows fixed broadband availability for every Census Block and H3 Resolution-8 hexagonal area in the U.S. and outlying territories. This layer summarizes the June 2024 BDC data showing the number of served, underserved, and unserved Broadband Serviceable Locations (BSLs) by transmission technology in a given geogr",
+  "format": "declarative",
+  "id": "arcgis.22ca3a8bb2ff.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "FCC Broadband Data Collection June 2024: States",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "22ca3a8bb2ff46c1983fb45414157b08",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=22ca3a8bb2ff46c1983fb45414157b08",
+    "layerName": "States",
+    "license": "see upstream item/service terms",
+    "modified": 1794444547000,
+    "numViews": 9923938,
+    "owner": "jim_content",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/FCC_Broadband_Data_Collection_June_2022/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

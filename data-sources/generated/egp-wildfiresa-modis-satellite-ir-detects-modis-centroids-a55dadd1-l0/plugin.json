@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Modis_Heat_Detections/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Modis_Centroids' from 'EGP - WildFireSA - MODIS Satellite IR Detects'. Hourly updated heat detection data from MODIS (1 km). Heat detections centroids are color-coded based on the time since detection. The data covers CONUS, Hawaii, Alaska, and Canada.",
+  "format": "declarative",
+  "id": "arcgis.a55dadd1d672.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "EGP - WildFireSA - MODIS Satellite IR Detects: Modis_Centroids",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a55dadd1d67243cdb2cdfe449889012d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a55dadd1d67243cdb2cdfe449889012d",
+    "layerName": "Modis_Centroids",
+    "license": "see upstream item/service terms",
+    "modified": 1762991474000,
+    "numViews": 11795304,
+    "owner": "EGP_Authoritative",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Modis_Heat_Detections/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

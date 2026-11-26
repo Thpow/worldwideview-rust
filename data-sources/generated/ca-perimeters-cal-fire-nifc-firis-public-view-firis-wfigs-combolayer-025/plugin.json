@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/CA_Perimeters_NIFC_FIRIS_public_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FIRIS WFIGS ComboLayer' from 'CA Perimeters CAL FIRE NIFC FIRIS public view'. This layer combines three features layers into one service for CAL FIRE's public incident map. Data sources are CAL FIRE Intel Remote Sensing Data, FIRIS wildfire perimeters, and NIFC's WFIGS 2026 Interagency Fire Perimeters to Date.",
+  "format": "declarative",
+  "id": "arcgis.025fb2ea05f1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CA Perimeters CAL FIRE NIFC FIRIS public view: FIRIS WFIGS ComboLayer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "025fb2ea05f14890b2b11573341b5b18",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=025fb2ea05f14890b2b11573341b5b18",
+    "layerName": "FIRIS WFIGS ComboLayer",
+    "license": "see upstream item/service terms",
+    "modified": 1785959003000,
+    "numViews": 17171890,
+    "owner": "ITS.GIS.CALFIRE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/CA_Perimeters_NIFC_FIRIS_public_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

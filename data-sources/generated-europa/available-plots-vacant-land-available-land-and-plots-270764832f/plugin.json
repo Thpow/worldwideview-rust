@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalog.skara.se/store/1/resource/61"
+  },
+  "description": "Describes vacant land and in some cases building-ready plots for villas, residential buildings, industry and commercial activities that are available for purchase by Skara municipality. The dataset contains several distributions where the CSV distribution is the one that evaluates correctly against the CSV schema in the specification. In addition to this, Skara municipality has chosen to distribute flowing data directly from gis-system as GeoJSON, as well as a JSON generated from CSV but with the addition that it contains surface description in the form of Polygon in SWEREF99:1330.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "europa.270764832f",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Available plots, vacant land \u2014 Available land and plots",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "oppnadata",
+    "country": "se",
+    "datasetId": "https-catalog-skara-se-store-1-resource-37",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.skara.se/byggaboochmiljo/levaochboiskarakommun/",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "modified": "2026-10-20T12:32:21Z",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "2de3fdfb-6ee1-4350-9114-0b05d8600874",
+    "resourceName": "Available land and plots",
+    "resourceUrl": "https://catalog.skara.se/store/1/resource/61",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/luftverkehr?service=WFS&version=2.0.0&request=GetFeature&typeNames=luftverkehr%3Ad_luftv_gebiete_beschraenkt&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The map provides an overview of the location of special areas in Berlin's airspace. These include, among others, the flight restriction areas, the control zone Berlin as well as helicopter landing sites and so-called public interest sites (PIS).",
+  "format": "declarative",
+  "id": "europa.ce5fbcae58",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "aviation \u2014 Download Service - Aviation (WFS)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "cae6060b-46d6-4566-95f3-47dd897dc494",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/cae6060b-46d6-4566-95f3-47dd897dc494",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-04T14:58:54.282593",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "b1da7459-79cf-4692-bb9c-6c1a99bf3115",
+    "resourceName": "Download Service - Aviation (WFS)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/luftverkehr?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

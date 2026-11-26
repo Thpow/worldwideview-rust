@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://evrymap-api.pkm.gov.gr/mapserver/mapserv?map=%2Fhome%2Fevrymap%2Fdata_map%2Findustries_pkm.map&service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Awaterways&outputFormat=application%2Fjson%3B+subtype%3Dgeojson%3B+charset%3Dutf-8"
+  },
+  "description": "\u03a1\u03ad\u03bc\u03bc\u03b1\u03c4\u03b1",
+  "format": "declarative",
+  "id": "europa.90d7042b0e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "\u03a1\u03ad\u03bc\u03bc\u03b1\u03c4\u03b1 \u2014 GeoJSON download - waterways",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-gr",
+    "country": "gr",
+    "datasetId": "gis-pkm-evrymap-wms-waterways",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.gov.gr/dataset/gis-pkm-evrymap-wms-waterways",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-26T12:07:01.664012",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "2a9bf598-6d63-466a-8a20-5ba162bfa0e1",
+    "resourceName": "GeoJSON download - waterways",
+    "resourceUrl": "https://evrymap-api.pkm.gov.gr/mapserver/mapserv?map=%2Fhome%2Fevrymap%2Fdata_map%2Findustries_pkm.map&service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Awaterways&outputFormat=application%2Fjson%3B+subtype%3Dgeojson%3B+charset%3Dutf-8",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

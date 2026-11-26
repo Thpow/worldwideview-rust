@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.digitale-mrn.de/geoserver/metropolatlas/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=metropolatlas%3AOSM_amenity_library_4326_Point&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Information available at: https://wiki.openstreetmap.org/wiki/DE:Tag:amenity=library",
+  "format": "declarative",
+  "id": "europa.87828b93f4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "libraries \u2014 Libraries (GPKG)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "https-daten-digitale-mrn-de-dataset-e09cc392-3513-4868-9f19-3c8adf22cdec-dataset",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/https-daten-digitale-mrn-de-dataset-e09cc392-3513-4868-9f19-3c8adf22cdec-dataset",
+    "license": "http://dcat-ap.de/def/licenses/odbl",
+    "modified": "2025-07-02T10:10:05.315359",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "df0cf010-6120-471a-9f5d-1bb77a661fc6",
+    "resourceName": "Libraries (GPKG)",
+    "resourceUrl": "https://geoserver.digitale-mrn.de/geoserver/metropolatlas/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=metropolatlas%3AOSM_amenity_library_4326_Point&outputFormat=application%2Fx-gpkg",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

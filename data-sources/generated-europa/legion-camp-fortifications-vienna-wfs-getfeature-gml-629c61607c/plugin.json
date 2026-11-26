@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.wien.gv.at/daten/geo?service=WFS&version=2.0.0&request=GetFeature&typeNames=ogdwien%3AFORTIFIKATIONOGD&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The Roman enclosure wall with towers and trenches of the Vindobona legion camp, reconstructed on the basis of excavation findings",
+  "format": "declarative",
+  "id": "europa.629c61607c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Legion camp fortifications Vienna \u2014 WFS GetFeature (GML)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gv-at",
+    "country": "at",
+    "datasetId": "9886476f-9c2f-46c8-bf37-06870d1e7338",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/9886476f-9c2f-46c8-bf37-06870d1e7338",
+    "license": "https://creativecommons.org/licenses/by/4.0/deed.de",
+    "modified": "2025-11-20",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "3e398399-db21-4e44-a848-6660d6ab806b",
+    "resourceName": "WFS GetFeature (GML)",
+    "resourceUrl": "https://data.wien.gv.at/daten/geo?service=WFS&request=GetFeature&version=1.1.0&typeName=ogdwien:FORTIFIKATIONOGD&srsName=EPSG:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

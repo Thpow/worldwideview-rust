@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "kml",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://siena.ldpgis.it/metarepo2/api/datasets/geo_pericolosita_geologica/resources/367/KML"
+  },
+  "description": "The dataset identifies the geological hazard of the municipal territory according to 4 classes. The map of geological hazards (Table C03/01) in its complete form, is published and can be consulted at the following web address: http://mapserver3.ldpgis.it/siena/ps/C3_01/home/fr_int.cfm",
+  "format": "declarative",
+  "id": "europa.34a5189f70",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-kml"
+  ],
+  "name": "KML Distribution of Geological Hazard",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dati-gov-it",
+    "country": "it",
+    "datasetId": "c_i726-geo_pericolosita_geologica-1",
+    "formatKind": "kml",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://cloud.ldpgis.it/sienaopen/datasets/geo_pericolosita_geologica#",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-01-29T02:46:55.891038",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "a617cdee-855a-42c6-8753-82901ddf075b",
+    "resourceName": "KML Distribution of Geological Hazard",
+    "resourceUrl": "https://siena.ldpgis.it/metarepo2/api/datasets/geo_pericolosita_geologica/resources/367/KML",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

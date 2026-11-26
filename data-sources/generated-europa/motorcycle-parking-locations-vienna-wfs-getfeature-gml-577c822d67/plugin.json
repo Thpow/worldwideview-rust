@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.wien.gv.at/daten/geo?service=WFS&version=2.0.0&request=GetFeature&typeNames=ogdwien%3AMOTORRADABSTELLPLATZOGD&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Motorbike parking facilities, Locations, Vienna",
+  "format": "declarative",
+  "id": "europa.577c822d67",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Motorcycle parking locations Vienna \u2014 WFS GetFeature (GML)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gv-at",
+    "country": "at",
+    "datasetId": "455cf48c-cdee-4721-a0ed-cd38af7aff0f",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.data.gv.at/infos/geowebservices-potenzial-besser-nutzen/",
+    "license": "https://creativecommons.org/licenses/by/4.0/deed.de",
+    "modified": "2025-11-20",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "799b7573-574f-4e35-b01a-5c32b7dcc7d5",
+    "resourceName": "WFS GetFeature (GML)",
+    "resourceUrl": "https://data.wien.gv.at/daten/geo?service=WFS&request=GetFeature&version=1.1.0&typeName=ogdwien:MOTORRADABSTELLPLATZOGD&srsName=EPSG:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

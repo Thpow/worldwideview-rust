@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://download.data.public.lu/resources/cross-border-railway-lines-luxembourg-belgium-in-2026/20260730-010112/cross-border-trains-luxembourg-belgium-2026.geojson"
+  },
+  "description": "Cross-border railway lines Luxembourg-Belgium in 2026 - Data sources: SNCB, CFL. Harmonization: SIG-GR / GIS-GR 2026",
+  "format": "declarative",
+  "id": "europa.5ee5117486",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Cross-border railway lines Luxembourg-Belgium in 2026",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "la-plateforme-de-donnees-luxembourgeoise",
+    "country": "lu",
+    "datasetId": "cross-border-railway-lines-luxembourg-belgium-in-2026",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/cross-border-railway-lines-luxembourg-belgium-in-2026",
+    "license": "cc-by",
+    "modified": "2026-07-30T01:01:13+00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "05e78f0d-677e-4beb-9f93-ea2d64b679fa",
+    "resourceName": "cross-border-trains-luxembourg-belgium-2026.geojson",
+    "resourceUrl": "https://download.data.public.lu/resources/cross-border-railway-lines-luxembourg-belgium-in-2026/20260730-010112/cross-border-trains-luxembourg-belgium-2026.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

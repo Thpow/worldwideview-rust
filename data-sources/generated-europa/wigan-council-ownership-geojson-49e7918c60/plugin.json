@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.wigan.gov.uk/api/download/v1/items/cc65c4c405364186a0f28326a1db5db4/geojson?layers=0"
+  },
+  "description": " This map shows land where Wigan Council holds registered title (freehold or leasehold).&nbsp; The data is obtained from HM Land Registry and is updated daily.&nbsp;&nbsp; &nbsp; Please note there is land for which Wigan Council may have&nbsp;management responsibilities&nbsp;but no ownership (eg. common land).&nbsp; This is excluded from this map.&nbsp; Similarly, there is land where Wigan Council owns the freehold, but another party own the leasehold, or rent a property, and maintenance responsibility rests with the tenant or leaseholder, and&nbsp;not&nbsp;with Wigan Council.&nbsp; &nbsp; The question this map can best answer is: \"Is this land NOT Council land?\".&nbsp;&nbsp; If, after consulting this map, your query is more complex and goes beyond this question, please contact the Land Te",
+  "format": "declarative",
+  "id": "europa.49e7918c60",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Wigan Council Ownership \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "wigan-council-ownership",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/wigan-council-ownership",
+    "license": "see upstream terms",
+    "modified": "2026-04-16T10:45:32.000Z",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "38d4348e-07b8-4eaf-805e-48fa64dfbf67",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://opendata.wigan.gov.uk/api/download/v1/items/cc65c4c405364186a0f28326a1db5db4/geojson?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

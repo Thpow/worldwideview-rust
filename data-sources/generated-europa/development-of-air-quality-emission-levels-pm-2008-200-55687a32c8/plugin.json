@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_luftqualitaet_kfz_pm10_2009?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_luftqualitaet_kfz_pm10_2009%3Akfz_hs_pm10_2009&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Emission levels PM10 and PM2.5",
+  "format": "declarative",
+  "id": "europa.55687a32c8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Download Service - Long-term Developmen",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "fd9d5b61-c9c8-37b2-8f4e-5ab45e94fce4",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/fd9d5b61-c9c8-37b2-8f4e-5ab45e94fce4",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-18T01:27:46.711742",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "1c7618f0-8262-44b7-953d-5f57e1798d2e",
+    "resourceName": "Download Service - Long-term Development Air Quality PM10 Emissions Automotive Transport 2009 (Environmental Atlas) (WFS)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_luftqualitaet_kfz_pm10_2009?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

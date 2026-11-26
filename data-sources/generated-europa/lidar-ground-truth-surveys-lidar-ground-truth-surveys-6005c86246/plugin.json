@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/lidar-ground-truth-surveys/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-16b4d492-0c0d-410b-9732-65eebcc3d9f9%3ALIDAR_Ground_Truth_Surveys&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The Environment Agency LIDAR Ground Truth surveys dataset is an archive of elevation points and attribute information that have been independently surveyed to verify the accuracy of the EA's LIDAR timestamped surveys. Captured by various independent surveyors, a ground truth survey is a collection of a few hundred points captured on a flat, unambiguous surface such as a tarmac car park or tennis court using GPS. Each ground truth point has an accuracy of +/-3cm R.M.S.E and contains attribute information such as the date of survey, surface type, survey method and transformation and geoidal models used. A ground truth survey may potentially be used for multiple LIDAR surveys provided it is less than 5 years old, or 3 years for coastal projects. The LIDAR timestamped survey is compared agains",
+  "format": "declarative",
+  "id": "europa.6005c86246",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "LIDAR Ground Truth Surveys \u2014 LIDAR Ground Truth Surveys WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "lidar-ground-truth-surveys",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/lidar-ground-truth-surveys",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "85aefae7-5cd2-4610-a7f5-357bcafb79db",
+    "resourceName": "LIDAR Ground Truth Surveys WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/lidar-ground-truth-surveys/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

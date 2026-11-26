@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opengis.hmsp.sk/opendata/openspatialdata/hmsp/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=hmsp%3Ahydranty&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The dataset contains a point representation of hydrants in the Hydromelioration, \u0161.p. report for the territory of the Slovak Republic in the original source data model.",
+  "format": "declarative",
+  "id": "europa.3943312021",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Hydrants",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "csw-sk",
+    "country": "sk",
+    "datasetId": "https-data-gov-sk-set-data-gmd-38a795af-b57b-455e-89d2-a996ef9038e1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/https-data-gov-sk-set-data-gmd-38a795af-b57b-455e-89d2-a996ef9038e1",
+    "license": "https://creativecommons.org/licenses/by/4.0/deed.sk",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "96230204-c4d4-4ee1-9e67-6af9cab1ce61",
+    "resourceName": "Hydrants",
+    "resourceUrl": "https://opengis.hmsp.sk/opendata/openspatialdata/hmsp/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=hmsp%3Ahydranty&outputFormat=application%2Fjson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

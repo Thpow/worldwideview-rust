@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_klimaanalyse_2014?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_klimaanalyse_2014%3Atb_ua_ht_2014&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The overall climate modelling serves as a basis to be able to include the actual state of the urban climate in the state of Berlin in the planning. Necessary urban climate analyses (see climate analysis) and assessments (see planning instructions for urban climate) are provided for this purpose. In the area of climate analysis, eight climate parameters are offered for the entire city area in a grid display with a high spatial resolution of 10 m x 10 m and aggregated to about 25,000 block and block sections. Due to the high spatial resolution, the climate analysis results are suitable for supporting planning projects up to the level of land-use planning. In addition, the presented parameters include not only the most important climatic variables such as (1) ground-level wind field and cold ",
+  "format": "declarative",
+  "id": "europa.3bd4cb2423",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Climate analysis maps 2014 (environmental atlas)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "ec386697-4c00-4594-adef-9bcc6b2d69ae~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/ec386697-4c00-4594-adef-9bcc6b2d69ae~~1",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "a8ac30a5-0be3-4980-a2b9-49599d245caa",
+    "resourceName": "Climate analysis maps 2014 (environmental atlas)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_klimaanalyse_2014?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

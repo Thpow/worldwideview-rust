@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datahub.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets/pc_velo_p/exports/geojson"
+  },
+  "description": "The dataset presents the counting history (per hour) of the different counting sites (loop type and 4G type bicycle sensor). Counting data is available at D+1 and over a sliding 2-year history depth.",
+  "format": "declarative",
+  "id": "europa.8d83148986",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Unified bicycle traffic sensor - hourly history \u2014 pc velo p.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-datahub-bordeaux-metropole-fr-explore-dataset-pc_velo_p-~~1",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://datahub.bordeaux-metropole.fr/explore/dataset/pc_velo_p/",
+    "license": "https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf",
+    "modified": "2026-10-26T09:20:57",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "00ff459a-5184-4fbd-8494-2a36587fc610",
+    "resourceName": "pc_velo_p.geojson",
+    "resourceUrl": "https://datahub.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets/pc_velo_p/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

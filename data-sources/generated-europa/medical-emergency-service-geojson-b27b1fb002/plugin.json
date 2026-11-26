@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.datalk.cz/api/download/v1/items/38d9797b83044ada9c674c08b54f8548/geojson?layers=0"
+  },
+  "description": "Data set of providers of medical emergency services for children, adults and dental emergencies in the Liberec Region.",
+  "format": "declarative",
+  "id": "europa.b27b1fb002",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Medical Emergency Service \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "nkod-opendata-cz",
+    "country": "cz",
+    "datasetId": "https-open-datalk-cz-38d9797b83044ada9c674c08b54f8548-jsonld",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/https-open-datalk-cz-38d9797b83044ada9c674c08b54f8548-jsonld",
+    "license": "https://data.gov.cz/zdroj/datov\u00e9-sady/70891508/fea8b687ddcb73389e7f69043fd603b8/distribuce/2cbf9067be6797d170e0600c23085ffe/podm\u00ednky-u\u017eit\u00ed",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "1d5ee348-01e0-40bf-b62e-fca6f1a21b73",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://www.datalk.cz/api/download/v1/items/38d9797b83044ada9c674c08b54f8548/geojson?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

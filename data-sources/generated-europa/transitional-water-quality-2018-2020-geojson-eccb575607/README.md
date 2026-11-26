@@ -1,4 +1,4 @@
-# GeoJSON (europa)
+# GeoJSON (055c98)
 
 WorldWideView data-source package generated from a data.europa.eu distribution.
 

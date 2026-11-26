@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://download.data.public.lu/resources/grille-statistique-sur-le-type-de-proprietaire/20190404-141415/owner-type-grid.geojson"
+  },
+  "description": "This dataset represents the rates of owner types per square kilometre. It distinguishes: - The properties of the State - The properties of the municipalities - The properties of trade unions - The properties of the funds - The properties of the \"public domain\": These are roads and rivers that do not have a cadastral number. These properties belong either to the municipalities or to the State, but it is not possible to make this distinction in the present dataset. - Cumulative properties of all public actors - The properties of other actors. For each km2, we find the number of m2 as well as the percentage (surface) of each type of property. These data come from the geometries of the PCN (digitalized cadastral plan) and the data of the owners from the PF (land advertisement). They can be vie",
+  "format": "declarative",
+  "id": "europa.116f3e2d46",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Statistical grid on the type of owner \u2014 owner-type-grid.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "la-plateforme-de-donnees-luxembourgeoise",
+    "country": "lu",
+    "datasetId": "grille-statistique-sur-le-type-de-proprietaire",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/grille-statistique-sur-le-type-de-proprietaire",
+    "license": "cc-zero",
+    "modified": "2019-04-04T14:14:15+00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "3acde5c3-55a1-46b3-b8e2-5470ec72d952",
+    "resourceName": "owner-type-grid.geojson",
+    "resourceUrl": "https://download.data.public.lu/resources/grille-statistique-sur-le-type-de-proprietaire/20190404-141415/owner-type-grid.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

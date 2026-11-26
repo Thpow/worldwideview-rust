@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.leicester.gov.uk/api/explore/v2.1/catalog/datasets/public-wi-fi-locations/exports/csv?use_labels=true"
+  },
+  "description": " This dataset is linked to the following visualization: Visualization - Public Wi-Fi Locations This dataset shows locations of public wi-fi provided at LCC buildings and properties across the city. It provides a map of these locations and breakdown in relation to the type of building i.e. library, museum etc. ",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Lat",
+    "longitude": "Long"
+  },
+  "format": "declarative",
+  "id": "europa.d8d41d4453",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Public Wi-Fi Locations \u2014 public-wi-fi-locations.csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "public-wi-fi-locations1",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/public-wi-fi-locations1",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "1aea625b-6e87-447a-8a88-f706599eaa85",
+    "resourceName": "public-wi-fi-locations.csv",
+    "resourceUrl": "https://data.leicester.gov.uk/api/explore/v2.1/catalog/datasets/public-wi-fi-locations/exports/csv?use_labels=true",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://opendata.arcgis.com/datasets/b8dea23447fe4b9cb1fc5091f5d766b3_57.geojson"
+  },
+  "description": "This dataset contains the __ most recent__ road and pavement incidents in York - covering a 30 days period. The information presented has been recorded in City of York Council\u2019s customer relationship management (CRM) tool from November 2019 onwards. Please note the dataset excludes incidents created in the last 14 days. For all road and pavement incidents - unresolved and closed ones, please see the [__Road and Pavement - All Incidents__](https://data.yorkopendata.org/dataset/road-and-pavement-all-incidents) dataset. For further information about road and pavement and reporting road and pavement problems please see the [City of York Council\u2019s website](https://www.york.gov.uk/ReportRoadsPavements). *Please note that the data published within this dataset is a live API link to CYC's GIS serv",
+  "format": "declarative",
+  "id": "europa.1a9f849dc5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Road and Pavement - Last 30 Days Incidents",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "road-and-pavement-last-30-days-incidents",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/road-and-pavement-last-30-days-incidents",
+    "license": "OGL-UK-3.0",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "e7af1ca3-d270-4300-a189-fbbe2a97be35",
+    "resourceName": "Road and Pavement - Last 30 Days Incidents",
+    "resourceUrl": "https://opendata.arcgis.com/datasets/b8dea23447fe4b9cb1fc5091f5d766b3_57.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

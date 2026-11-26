@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_luftqualitaet_haus_nox_1989_2009?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_luftqualitaet_haus_nox_1989_2009%3Ahaus_nox_1989&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Emission values NOx, period 1989 to 2009",
+  "format": "declarative",
+  "id": "europa.2c1c2b1c53",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Download Service - Long-term Develo",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "201f77ff-1775-3e30-90f4-cabfd6eb90ae",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/201f77ff-1775-3e30-90f4-cabfd6eb90ae",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-04T11:27:38.654701",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "2c476f74-2b38-4a5d-8875-a9aa2776c278",
+    "resourceName": "Download Service - Long-term Development Air Quality NOx Emissions House Fire 1989 to 2009 (Environmental Atlas) (WFS)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_luftqualitaet_haus_nox_1989_2009?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

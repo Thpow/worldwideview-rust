@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://download.data.public.lu/resources/renewable-energies-installed-capacity-2015-2016/20250117-030222/renewable-energy-installed-capacity-2015-2016.geojson"
+  },
+  "description": "Renewable energies: installed capacity 2015/2016 (MW) - Territorial units: arrondissements (Wallonia), d\u00e9partements (Lorraine), administrative districts (Luxembourg), Kreise (Saarland, Rheinland-Pfalz) - Statistical data sources: Bundesnetzagentur 2016; DREAL 2016; Energieatlas Rheinland-Pfalz 2016; ILR 2016; LUA Saarland 2016; ROK25 SGD Nord/S\u00fcd Rheinland-Pfalz 2015-2016; SOeS 2016; SPW 2015 - Geodata sources: EuroGeographics EuroRegionalMap v9.1 - 2016. Harmonization: SIG-GR / GIS-GR 2016 Link to interactive map: https://map.gis-gr.eu/theme/main?version=3&zoom=8&X=708580&Y=6429642&lang=fr&rotation=0&layers=1752&opacities=1&bgLayer=basemap_2015_global Link to Geocatalog: https://geocatalogue.gis-gr.eu/geonetwork/srv/eng/catalog.search#/metadata/8620992c-f16b-4717-9c81-6b3c2d76b9ad This da",
+  "format": "declarative",
+  "id": "europa.e7724d7914",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Renewable energies",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "la-plateforme-de-donnees-luxembourgeoise",
+    "country": "lu",
+    "datasetId": "renewable-energies-installed-capacity-2015-2016",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/renewable-energies-installed-capacity-2015-2016",
+    "license": "cc-by",
+    "modified": "2025-01-17T03:02:23+00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "990b12ba-a1e4-4009-a9c6-ea9ea8ed96e1",
+    "resourceName": "renewable-energy-installed-capacity-2015-2016.geojson",
+    "resourceUrl": "https://download.data.public.lu/resources/renewable-energies-installed-capacity-2015-2016/20250117-030222/renewable-energy-installed-capacity-2015-2016.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

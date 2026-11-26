@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/balises-sonores-dans-les-equipements-publics/exports/geojson"
+  },
+  "description": "Emplacement des balises sonores dans les \u00e9quipements publics : mairies de quartier, centre sociaux, antennes du Conservatoire. Cela concerne les balises install\u00e9es ou en pr\u00e9vision d'installation.",
+  "format": "declarative",
+  "id": "europa.b825307dca",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Sound beacons in public facilities \u2014 tags-sonores-in-les-equipements-publics.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-toulouse-metropole-fr-explore-dataset-balises-sonores-dans-les-equipements-publics-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/balises-sonores-dans-les-equipements-publics/",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2026-10-16T23:00:54",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "fc215288-0b53-418f-bac5-096adbf0e2b8",
+    "resourceName": "tags-sonores-in-les-equipements-publics.geojson",
+    "resourceUrl": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/balises-sonores-dans-les-equipements-publics/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

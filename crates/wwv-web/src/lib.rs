@@ -19,6 +19,7 @@ pub mod filters;
 pub mod globe_command;
 pub mod playback;
 pub mod state;
+pub mod timeline_sync;
 pub mod ws_protocol;
 use budget::{apply_entity_budget, resolve_layer_budget};
 use state::AppStore;

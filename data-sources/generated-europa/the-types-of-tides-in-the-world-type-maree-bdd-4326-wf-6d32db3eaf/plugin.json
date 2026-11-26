@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.data.shom.fr/INSPIRE/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=TYPE_MAREE_BDD_4326_WFS%3Atype_maree&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This product presents the global distribution of tidal types. There are four types of tide, classified according to the number and height of the full and low seas of each day: the semi-diurnal tide: we observe every day two full and two low seas having substantially the same height. the semi-diurnal tide with diurnal inequalities: two full and two low seas are observed every day (as in the semi-diurnal case) but with significant differences between the heights of the full and low seas of the same day, daytime tide: we observe each day only one open sea and one low sea per day mixed tide: we sometimes observe a diurnal tide and sometimes a semi-diurnal or diurnal uneven tide.",
+  "format": "declarative",
+  "id": "europa.6d32db3eaf",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "The types of tides in the world \u2014 type maree",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "http-www-shom-fr-maree_courants-type_maree",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://services.data.shom.fr/geonetwork/srv/fre/catalog.search#/metadata/MAREE_COURANTS_TYPE_MAREE.xml",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "1c980dfb-46ef-4606-a474-b01c9b394801",
+    "resourceName": "TYPE_MAREE_BDD_4326_WFS:type_maree",
+    "resourceUrl": "https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

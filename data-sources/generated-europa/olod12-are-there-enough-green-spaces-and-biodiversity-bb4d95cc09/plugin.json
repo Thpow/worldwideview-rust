@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/OLOD12/JSON-stat/1.0/en"
+  },
+  "description": "Are there enough green spaces and biodiversity in urban areas",
+  "format": "declarative",
+  "id": "europa.bb4d95cc09",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-json"
+  ],
+  "name": "OLOD12 - Are there enough green spaces and biodiversity in urban areas \u2014 Are there enough green",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "dd485f1d-93ea-4f2f-a89f-06da736982d5",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/OLOD12/JSON-stat/2.0/en",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2024-05-15T08:22:26",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "2cd71ea5-f8b9-461d-98ba-b0dd190dfac7",
+    "resourceName": "Are there enough green spaces and biodiversity in urban areas",
+    "resourceUrl": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/OLOD12/JSON-stat/1.0/en",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

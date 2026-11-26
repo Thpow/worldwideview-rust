@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://drive.emodnet-geology.eu/geoserver/ispra/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ispra%3Alandslide_pol_100k&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Submarine landslides, detected on the seabed, outcropping or buried, mapped by various national and regional mapping projects and recovered in the literature. Locally polygons are extended on land to include the subaerial portions and/or origin of the landslides. Polygons represent areas larger than 10 hectares. (for smaller areas, see submarine landslides points layer) Note: blank areas do not necessarily correspond to no occurrence.",
+  "format": "declarative",
+  "id": "europa.a87dcd8ff1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Submarine Landslides Polygons (100k) \u2014 landslide pol 100k",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "geology-cz",
+    "country": "EUROPE",
+    "datasetId": "ecb22f233db3b5c3dfbe94939df786605a2cac3c",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/ecb22f233db3b5c3dfbe94939df786605a2cac3c",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2025-09-04",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "b65ac112-3665-4879-b7f4-aef902e1f552",
+    "resourceName": "ispra:landslide_pol_100k",
+    "resourceUrl": "https://drive.emodnet-geology.eu/geoserver/ispra/wfs?",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

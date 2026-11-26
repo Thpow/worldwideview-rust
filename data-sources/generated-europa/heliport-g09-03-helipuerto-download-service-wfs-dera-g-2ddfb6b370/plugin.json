@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.ideandalucia.es/services/DERA_g9_transport_com/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=DERA_g9_transport_com%3Ag09_03_Helipuerto&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Heliports in Andalusia.",
+  "format": "declarative",
+  "id": "europa.2ddfb6b370",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Heliport (g09 03 Helipuerto) \u2014 Download service (WFS) DERA. G9 Transport and communications",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "idee",
+    "country": "es",
+    "datasetId": "-91ff7a79-ceb3-45a7-9686-c992634343ce-_100352_es",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/-91ff7a79-ceb3-45a7-9686-c992634343ce-_100352_es",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2019-02-04",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "69e68d32-e8cc-42b5-9b51-c4947b4b141b",
+    "resourceName": "Download service (WFS) DERA. G9_Transport and communications",
+    "resourceUrl": "https://www.ideandalucia.es/services/DERA_g9_transport_com/wfs?REQUEST=GetCapabilities&SERVICE=WFS&VERSION=2.0.0",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

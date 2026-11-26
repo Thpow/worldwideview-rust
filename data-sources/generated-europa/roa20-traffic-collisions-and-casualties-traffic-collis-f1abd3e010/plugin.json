@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/ROA20/JSON-stat/1.0/en"
+  },
+  "description": "Traffic Collisions and Casualties",
+  "format": "declarative",
+  "id": "europa.f1abd3e010",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-json"
+  ],
+  "name": "ROA20 - Traffic Collisions and Casualties",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "54644042-51b9-4897-b3ad-3e1a7d568d99",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/ROA20/JSON-stat/2.0/en",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2021-07-09T13:28:31",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "14c0e42b-d2be-4907-a4aa-84a0c9b1da24",
+    "resourceName": "Traffic Collisions and Casualties",
+    "resourceUrl": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/ROA20/JSON-stat/1.0/en",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

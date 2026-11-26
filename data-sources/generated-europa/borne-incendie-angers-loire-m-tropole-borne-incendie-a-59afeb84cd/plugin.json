@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.angers.fr/api/explore/v2.1/catalog/datasets/borne-incendie-angers-loire-metropole/exports/geojson"
+  },
+  "description": "Localisation des bornes et poteaux incendie \u00e0 Angers Loire M\u00e9tropole. * * * ADRESSE : Adresse CODEINSEE : Code INSEE COMMUNE : Commune DEBIT : D\u00e9bit du poteau DIAMETRE : Diam\u00e8tre EQUIP_DISPO : Equipement disponible IDVOIE : Identifiant de la voie NOMVOIE : Nom de la voie NUM_POMPIER : Identifiant SDIS PRESSION : Pression statique mesur\u00e9e TYPE : Type ****",
+  "format": "declarative",
+  "id": "europa.59afeb84cd",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Borne Incendie - Angers Loire M\u00e9tropole \u2014 borne-incendie-angers-loire-metropole.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-angers-fr-explore-dataset-borne-incendie-angers-loire-metropole-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.angers.fr/explore/dataset/borne-incendie-angers-loire-metropole/",
+    "license": "http://opendatacommons.org/licenses/odbl/summary/",
+    "modified": "2026-11-25T00:23:05.006000",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "a60c82ad-0b21-4c68-a3db-14eec783060f",
+    "resourceName": "borne-incendie-angers-loire-metropole.geojson",
+    "resourceUrl": "https://data.angers.fr/api/explore/v2.1/catalog/datasets/borne-incendie-angers-loire-metropole/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

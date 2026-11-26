@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://inspire.gios.gov.pl/wss/monit-soil-Cs-137/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ef_promjon_g%3AEnvironmentalMonitoringFacility&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The spatial dataset concerns the monitoring of Cs-137 concentration in soil, which is carried out as part of the ionizing radiation monitoring subsystem of the State Environmental Monitoring. The purpose of monitoring is to provide data on the surface layer of soil in Poland in terms of distribution of cesium-137 deposition and natural radionuclide concentrations in the surface soil layer. The data obtained enable assessment of the radiological status of that element of the environment and the extent of potential exposure of the population and the environment to ionizing radiation from that source. The measurement programme under this task consists in spectrometric measurements of the soil samples collected at the sites located at Institute of Meteorology and Water Management - National Re",
+  "format": "declarative",
+  "id": "europa.9740c7f131",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "The State Environmental Monitoring - The ionizing radiation monitoring - Cs-137 concentrations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "geoportal-pl",
+    "country": "pl",
+    "datasetId": "34a39856-1628-429c-8cc7-4ea7a16577a7",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/34a39856-1628-429c-8cc7-4ea7a16577a7",
+    "license": "http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply",
+    "modified": "2024-11-25",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "7e62cfb3-46fc-4107-b31a-16ba4e36130c",
+    "resourceName": "INSPIRE download service for harmonized spatial dataset \u201cThe State Environmental Monitoring - The ionizing radiation monitoring - Cs-137 concentrations in soil\u201d (WFS)\n                      \n                      \n                        INSPIRE Harmonized Spatial Data Set Download Service \"\ufeffNational Environmental Monitoring - Ionizing Radiation Monitoring - Soil Cs-137 Concentrations\" (WFS)",
+    "resourceUrl": "https://inspire.gios.gov.pl/wss/monit-soil-Cs-137/wfs?REQUEST=GetCapabilities&SERVICE=wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

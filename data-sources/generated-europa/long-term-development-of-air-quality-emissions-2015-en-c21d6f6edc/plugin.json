@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_luftquali_emission_2015?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_luftquali_emission_2015%3Ab_nox_egesamt&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Presentation of NOx, PM10 and PM2, 5-emissions of the polluter groups industry, house fire and motor vehicle traffic, as of 2015",
+  "format": "declarative",
+  "id": "europa.c21d6f6edc",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Long-term development of air quality - emissions 2015 (environmental atlas) \u2014 Download Service",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "7d209ca5-1de1-3fdc-ae64-d47aea3cb418",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/7d209ca5-1de1-3fdc-ae64-d47aea3cb418",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-04T09:44:55.339863",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "de950058-b66f-4c0c-8795-7ea9b797cb2d",
+    "resourceName": "Download Service - Long-term development of air quality - Emissions 2015 (Environmental Atlas) (WFS)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_luftquali_emission_2015?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

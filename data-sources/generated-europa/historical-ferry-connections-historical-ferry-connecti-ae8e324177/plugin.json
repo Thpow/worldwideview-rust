@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.rce.geovoorziening.nl/landschapsatlas/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=landschapsatlas%3Aboerderijtypen&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The dataset \u2018historical ferry connections\u2019 contains the ferry connections of the Netherlands, as they were present on the Topographic and Military Map (TMK) in 1850. It also indicates whether they were still in use in 2021.",
+  "format": "declarative",
+  "id": "europa.ae8e324177",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Historical ferry connections",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dataportaal-van-de-nederlandse-overheid",
+    "country": "nl",
+    "datasetId": "83476-historische-veerverbindingen",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/83476-historische-veerverbindingen",
+    "license": "http://creativecommons.org/publicdomain/mark/1.0/deed.nl",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "4d424c78-2e8b-47d6-8136-ecbc95a70821",
+    "resourceName": "Historical ferry connections",
+    "resourceUrl": "https://services.rce.geovoorziening.nl/landschapsatlas/wfs?request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

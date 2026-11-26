@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.dov.vlaanderen.be/geoserver/pfas/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=lozingsvergunningen_huidig&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "This file contains all the current licensed discharge conditions of PFAS substances at companies known to VMM.",
+  "format": "declarative",
+  "id": "europa.429879e0e3",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "PFAS discharge permits - Current situation \u2014 lozingsvergunningen huidig",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-be",
+    "country": "be",
+    "datasetId": "e9aa7c9b-acdd-4e11-ad0d-18de3b7ede9c",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.vlaanderen.be/DataCatalogRecord/4b3b8681-7204-4ca3-9fe1-9a0e789fd374",
+    "license": "http://data.vlaanderen.be/id/licentie/modellicentie-gratis-hergebruik/v1.0",
+    "modified": "2026-10-22",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "dc4f84b7-2b1d-4d62-a5b7-6ad947a1ffa8",
+    "resourceName": "pfas:lozingsvergunningen_huidig",
+    "resourceUrl": "https://www.dov.vlaanderen.be/geoserver/pfas/wfs?SERVICE=WFS&version=2.0.0&request=GetFeature&count=1&typeName=lozingsvergunningen_huidig",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

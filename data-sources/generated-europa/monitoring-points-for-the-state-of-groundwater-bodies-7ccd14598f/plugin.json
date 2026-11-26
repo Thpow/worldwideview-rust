@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://wssig3.azores.gov.pt/geoserver/ef/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ef%3AEF.EnvironmentalMonitoringFacilities_Pontos_Monitorizacao_Massas_Agua&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "It contains information on the location/sampling points of the groundwater bodies that make up the River Basin Region of the Azores (RH9), reported to the European Commission under the obligations of the Water Framework Directive (WFD). This dataset is part of the High Value/HVD Datasets identified in accordance with Implementing Regulation (EU) 2023/138 of Directive (EU) 2019/1024 on open data and the re-use of public sector information.",
+  "format": "declarative",
+  "id": "europa.7ccd14598f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Monitoring Points for the State of Groundwater Bodies (PGRH - RH9 / WFD) - Autonomous Region of",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dados-gov-pt",
+    "country": "pt",
+    "datasetId": "653b211d602cccbcac1529d1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://dados.gov.pt/datasets/pontos-de-monitorizacao-do-estado-das-massas-de-agua-subterranea-pgrh-rh9-dqa-regiao-autonoma-dos-acores-raa",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2026-09-29T05:30:03.350",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "416c8777-97c5-45b2-9705-ad8ed0bf5dce",
+    "resourceName": "INSPIRE - WFS service on \"Environmental monitoring facilities\"",
+    "resourceUrl": "https://wssig3.azores.gov.pt/geoserver/ef/wfs?service=wfs&version=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

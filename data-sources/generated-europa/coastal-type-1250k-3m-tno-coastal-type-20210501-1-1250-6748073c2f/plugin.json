@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://drive.emodnet-geology.eu/geoserver/tno/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=tno%3Acoastal_type_20210501_1_1250k_3m&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Pan-European map of morphological and lithological coastal type at zoomable scale. The map is collated and harmonised from geological maps provided by partners of EMODnet Geology. Where no such data were available, information from the EUROSION project is provided. The main attributes denote several types of rocky coast, beach, inshore area and artificial coast. The current version was finalised in May 2021.",
+  "format": "declarative",
+  "id": "europa.6748073c2f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Coastal type (1250K-3M)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "geology-cz",
+    "country": "EUROPE",
+    "datasetId": "6ae32073d0a3f73778ed4e7336378360fb6b0ad3",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/6ae32073d0a3f73778ed4e7336378360fb6b0ad3",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modified": "2022-09-15",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "e37848e0-f07d-44e6-af90-8a33dc85ac3a",
+    "resourceName": "tno:coastal_type_20210501_1_1250k_3m",
+    "resourceUrl": "https://drive.emodnet-geology.eu/geoserver/tno/wfs?",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

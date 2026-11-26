@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.lillemetropole.fr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=mel_mobilite_et_transport%3Asdit_station_dup_trt&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Stations of the Tramway project of the P\u00f4le M\u00e9tropolitain de Roubaix - Tourcoing in its version of April 2025 for the public utility declaration (DUP) file. MEL territories: European metropolis of Lille. GEMET - INSPIRE themes, version 1.0: . Categories: Mobility, transport, travel. Mobility, Transport, Travel: Transport. Mobility, Transport, Travel: Tram. Mobility, Transport, Travel: Tram. Mobility, Transport, Travel: SDIT.",
+  "format": "declarative",
+  "id": "europa.c0237ca846",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Tram stations Roubaix-Tourcoing of the file of Declaration of Public Utility \u2014 sdit station dup",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "ee12199f-4119-44a9-8a2a-91f6d93f8d1e",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.lillemetropole.fr/catalogue/dataset/ee12199f-4119-44a9-8a2a-91f6d93f8d1e",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "4f4412a2-6cbf-4874-9499-b1afb0ac2202",
+    "resourceName": "mel_mobilite_et_transport:sdit_station_dup_trt",
+    "resourceUrl": "https://data.lillemetropole.fr/geoserver/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

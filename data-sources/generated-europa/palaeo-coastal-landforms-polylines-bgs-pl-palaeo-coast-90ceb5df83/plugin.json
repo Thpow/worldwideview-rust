@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://drive.emodnet-geology.eu/geoserver/bgs/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=bgs%3APL_Palaeo_Coastal_Landform&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "Delineation of Coastal Landforms created during periods of lower sea level. These features may or may not be submerged today (e.g. as a result of isostatic rebound). Where possible these have been subdivided into the type of Coastal Landform e.g. Beachrock, Littoral deposit, Coastal dunes, Cliff, Sand bars, beach ridges, Other. Where information is available on the genesis of the beach deposit this has been provided, e.g. foreshore sediment, aeolian sediment (e.g. dunes). Where information on sediment grain size and composition is available this has been provided. Uncemented/cemented (e.g. beach rock). Chronological information is presented as calendar age BP. Confidence is defined as follows: 1. High: Sampled feature with good age and palaeoenvironmental control. 2. Sampled feature with p",
+  "format": "declarative",
+  "id": "europa.90ceb5df83",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Palaeo Coastal Landforms - Polylines \u2014 PL Palaeo Coastal Landform",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "geology-cz",
+    "country": "EUROPE",
+    "datasetId": "6720e8ae-cf88-46a4-8904-62b30a010855",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/6720e8ae-cf88-46a4-8904-62b30a010855",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "3d46aa5a-4734-440c-bf64-5c36c871e9c1",
+    "resourceName": "bgs:PL_Palaeo_Coastal_Landform",
+    "resourceUrl": "https://drive.emodnet-geology.eu/geoserver/bgs/wfs?",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://admin.opendatani.gov.uk/dataset/18ba7216-7ace-4396-8527-d0cfa69ae1ba/resource/c858a021-4992-475f-9e8e-35d5eb8cb11a/download/translink_bridges.csv"
+  },
+  "description": "A Northern Ireland Railways Structure asset of one or more spans, greater than or equal to 1,800mm who prime purpose is to carry Railway or Road traffic or services over an obstruction or gap, but excluding culverts. These include Under bridges, Over Bridges, Footbridges, Accommodation Bridges and Viaducts.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Lat",
+    "longitude": "Long"
+  },
+  "format": "declarative",
+  "id": "europa.f13c4b8c8a",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Northern Ireland Railways NIR Bridges",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "northern-ireland-railways-nir-bridges",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/northern-ireland-railways-nir-bridges",
+    "license": "http://reference.data.gov.uk/id/open-government-licence",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "4725bc78-502c-4684-a07b-6e32848bacf1",
+    "resourceName": "Northern Ireland Railways NIR Bridges",
+    "resourceUrl": "https://admin.opendatani.gov.uk/dataset/18ba7216-7ace-4396-8527-d0cfa69ae1ba/resource/c858a021-4992-475f-9e8e-35d5eb8cb11a/download/translink_bridges.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

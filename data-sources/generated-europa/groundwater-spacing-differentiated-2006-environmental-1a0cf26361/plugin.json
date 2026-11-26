@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_flurabstand_2006?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_flurabstand_2006%3Ae_flurabstand_2006_diff&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Distance between the top of the terrain and the free groundwater surface in 12 layers and indication of tense groundwater areas, processing status May 2007.",
+  "format": "declarative",
+  "id": "europa.1a0cf26361",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Groundwater Spacing Differentiated 2006 (Environmental Atlas) \u2014 Groundwater Spacing",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "b215f5bf-f1a3-3bd8-b9e0-786fa1141559~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/b215f5bf-f1a3-3bd8-b9e0-786fa1141559~~1",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "096c5fde-39ff-473a-a9fa-ff0fad12c475",
+    "resourceName": "Groundwater Spacing Differentiated 2006 (Environmental Atlas)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_flurabstand_2006?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

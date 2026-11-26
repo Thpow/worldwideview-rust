@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "kml",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://download.data.public.lu/resources/minecraft/20240717-003027/minecraft-exports.kml"
+  },
+  "description": "This dataset was created by the Geoportal Service to gather minecraft scenes that were generated through [https://minecraft.geoportail.lu](http://minecraft.geoportail.lu) It is a platform to generate scenes for the game Minecraft (Java Edition) using geodata available on the platform geoportail.lu Each resource represents a \"square\" world with a lateral extent between 500 and 1000m. To install the scenes, you must unzip the file and copy it to the \"saves\" directory of your user. On windows, this can be found here: \u201c\u201c\u201c\u201d %appdata%\\.minecraft\\saves \u201c\u201c\u201c\u201d On Mac OS, it's: \u201c\u201c\u201c\u201d ~/Library/Application Support/minecraft/saves \u201c\u201c\u201c\u201d On [blocks.geoportail.lu](http://blocks.geoportail.lu), you can find a graphic rendering of scenes that have already been generated. ",
+  "format": "declarative",
+  "id": "europa.eec7126064",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-kml"
+  ],
+  "name": "Minecraft \u2014 minecraft-exports.kml",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "la-plateforme-de-donnees-luxembourgeoise",
+    "country": "lu",
+    "datasetId": "minecraft",
+    "formatKind": "kml",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/minecraft",
+    "license": "http://data.europa.eu/88u/.well-known/genid/b0a5ffc87ddc1ec92a37ae5c296e553b",
+    "modified": "2024-07-17T00:30:27+00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "363bce4d-800e-469b-8950-2ff52665e327",
+    "resourceName": "minecraft-exports.kml",
+    "resourceUrl": "https://download.data.public.lu/resources/minecraft/20240717-003027/minecraft-exports.kml",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

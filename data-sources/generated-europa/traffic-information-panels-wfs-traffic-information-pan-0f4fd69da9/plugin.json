@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://idezar-sig.zaragoza.es/servicios/geoserver/movilidad/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=movilidad%3AMU3_lineas_bus_2019&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "Location of the traffic information panels of the municipality of Zaragoza.",
+  "format": "declarative",
+  "id": "europa.0f4fd69da9",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "WFS - Traffic Information Panels",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "datos-gob-es",
+    "country": "es",
+    "datasetId": "https-www-zaragoza-es-web-espacio-de-datos-servicio-catalogo-5506",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/https-www-zaragoza-es-web-espacio-de-datos-servicio-catalogo-5506",
+    "license": "https://www.zaragoza.es/sede/portal/aviso-legal#condiciones",
+    "modified": "2026-07-28T02:00:00+02:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "671c4d99-6d27-4c6a-bfeb-f3a1f22031b8",
+    "resourceName": "WFS - Traffic Information Panels",
+    "resourceUrl": "https://idezar-sig.zaragoza.es/servicios/geoserver/movilidad/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

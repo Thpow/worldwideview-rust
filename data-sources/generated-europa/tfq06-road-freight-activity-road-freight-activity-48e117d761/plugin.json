@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/TFQ06/JSON-stat/1.0/en"
+  },
+  "description": "Road Freight Activity",
+  "format": "declarative",
+  "id": "europa.48e117d761",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-json"
+  ],
+  "name": "TFQ06 - Road Freight Activity",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "c4e6971d-73a0-4911-a5f1-c6c97697a525",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/TFQ06/JSON-stat/2.0/en",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2026-11-26T01:15:34",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "62d5ef9d-7887-4f96-8769-260274be8496",
+    "resourceName": "Road Freight Activity",
+    "resourceUrl": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/TFQ06/JSON-stat/1.0/en",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

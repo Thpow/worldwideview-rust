@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://dati.arpa.puglia.it/Meteo/dati_rrqa.jsp?id_station=23&year=2024"
+  },
+  "description": "For the implementation of meteorological monitoring activities, ARPA Puglia manages two networks: Dedicated network: 1. 5 automatic stations located at its provincial offices (Bari, Brindisi, Foggia, Lecce and Taranto). 2. weather network accompanying the air quality monitoring network (RRQA) consisting of 19 stations to date. This dataset shows the __Meteorological monitoring data of the Regional Air Quality Network (RRQA)__, relating to the year __2024 of Network 2 __ ###The 19 stations are: 1. Andria (id_station = 11); 2. Barletta casardi (id_station = 17); 3. Brindisi industrial area SISRI (id_station = 7); 4. Candle (ex_comes) (id_station = 22); 5. Carbonara (id_station = 16); 6. Cisternino (id_station = 14); 7. Fancavilla Fontana (id_station = 23) 8. Galatina (id_station = 13) 9. Gro",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "europa.e18c7241e5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Weather - RRQA Weather data monitoring - year 2024 \u2014 Station RRQA Weather Fancavilla Fontana",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dati-gov-it",
+    "country": "it",
+    "datasetId": "arpap-tbd_rrqa_2024",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://dati.puglia.it/ckan/dataset/dati-meteo-rrqa-2024#",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-10-21T17:33:26.060183",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "7a238ef8-2edc-4ba4-aceb-afe4c1bb4e9c",
+    "resourceName": "Station RRQA Weather Fancavilla Fontana (BR)",
+    "resourceUrl": "https://dati.arpa.puglia.it/Meteo/dati_rrqa.jsp?id_station=23&year=2024",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

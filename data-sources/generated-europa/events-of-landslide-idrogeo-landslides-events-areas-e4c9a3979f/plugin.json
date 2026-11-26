@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoservices1.civis.bz.it/geoserver/p_bz-Geology/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=p_bz-Geology%3AIdroGEO-Landslides-Events-Areas&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "IFFI Project (Inventory of Italian Free Phenomena): landslide phenomenon with a significant surface area that can be mapped to a scale of 1:10000",
+  "format": "declarative",
+  "id": "europa.e4c9a3979f",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Events of landslide \u2014 Idro GEO-Landslides-Events-Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "rndt",
+    "country": "it",
+    "datasetId": "p_bz-geology-idrogeo-landslides-events-areas~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/p_bz-geology-idrogeo-landslides-events-areas~~1",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "54115be6-f8d3-47b5-a645-688810251b98",
+    "resourceName": "IdroGEO-Landslides-Events-Areas",
+    "resourceUrl": "https://geoservices1.civis.bz.it/geoserver/p_bz-Geology/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

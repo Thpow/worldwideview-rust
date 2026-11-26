@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geobretagne.fr/geoserver/dreal_b/paot_rzp_conchyliculture_enjeux/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dreal_b%3Apaot_rzp_conchyliculture_enjeux&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Plan d'actions op\u00e9rationnel territorialis\u00e9 (PAOT) - Conchyliculture / Enjeux en Bretagne Constitution : classement sanitaire des zones de production conchylicole, r\u00e9sultats des analyses pour les bivalves fouisseurs / non fouisseurs Donn\u00e9es actualis\u00e9es accessibles via services SANDRE : https://services.sandre.eaufrance.fr/geo/sandre (sa:ZoneProdConchy_FXX)",
+  "format": "declarative",
+  "id": "europa.55e05fc5f2",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "PAOT - Shellfish farming / Issues in Brittany \u2014 paot rzp conchyliculture enjeux",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-geobretagne-fr-geonetwork-srv-fre-xml_iso19139-uuid-3c5ac53d-8f29-4686-8a92-4ff384dca9b4",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://geobretagne.fr/datahub/dataset/3c5ac53d-8f29-4686-8a92-4ff384dca9b4",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2025-11-19T00:00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "7747483a-7316-4acd-8792-c71c8444f886",
+    "resourceName": "dreal_b:paot_rzp_conchyliculture_enjeux",
+    "resourceUrl": "https://geobretagne.fr/geoserver/dreal_b/paot_rzp_conchyliculture_enjeux/wfs?SERVICE=WFS&REQUEST=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

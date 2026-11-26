@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/plan-de-voirie-rampes-de-souterrains/exports/geojson"
+  },
+  "description": "Underground type ramp \u2013 An R.T.S connects two subset of road (S.E.V) roadway from a level zero to a lower level (overhanged). High-speed rails are considered to be R.T.S if the slope of the ramp is greater than 4 %.An R.T.S can therefore connect two S.E.V roadways belonging to level zero road spaces (E.V.). **The Road Map of Paris:** **** The Paris Road Plan (PVP) is intended for the technical instruction of projects on the public highway, in accordance with the road regulations in force.Each object in the public space is represented by a symbol referenced in the topographic graphic charter. The original planimetric coordinate system of the PVP is the Lambert I-54 (City of Paris), re-projected into RGF93.CC49 and RGF93 \u2013 Lambert 93 (WKID 2154) into the City\u2019s information system and then in",
+  "format": "declarative",
+  "id": "europa.57817c01aa",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Road map \u2013 Underground ramps \u2014 plan-de-voirie-rampes-de-souterrains.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-opendata-paris-fr-explore-dataset-plan-de-voirie-rampes-de-souterrains-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://opendata.paris.fr/explore/dataset/plan-de-voirie-rampes-de-souterrains/",
+    "license": "http://opendatacommons.org/licenses/odbl/summary/",
+    "modified": "2026-11-10T08:30:03",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "218198cd-1d14-4d88-977a-5bfbb3f5a25c",
+    "resourceName": "plan-de-voirie-rampes-de-souterrains.geojson",
+    "resourceUrl": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/plan-de-voirie-rampes-de-souterrains/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

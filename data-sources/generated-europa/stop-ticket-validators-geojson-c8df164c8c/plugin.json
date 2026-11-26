@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://sbb.opendatasoft.com/api/v2/catalog/datasets/billetentwerter/exports/geojson"
+  },
+  "description": "Shows ticket validators from SBB.",
+  "format": "declarative",
+  "id": "europa.c8df164c8c",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Stop \u2014 geojson (b16b52)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "opendata-swiss",
+    "country": "ch",
+    "datasetId": "billetentwerter-schweizerische-bundesbahnen-sbb",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://sbb.opendatasoft.com/explore/dataset/billetentwerter/",
+    "license": "http://dcat-ap.ch/vocabulary/licenses/terms_by",
+    "modified": "2026-11-24T07:01:44+00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "236cf7a1-c696-4a29-ab03-c0d058e20fad",
+    "resourceName": "geojson",
+    "resourceUrl": "https://sbb.opendatasoft.com/api/v2/catalog/datasets/billetentwerter/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

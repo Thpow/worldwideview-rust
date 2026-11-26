@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets/qualite-de-lair-dans-le-reseau-de-transport-francilien/exports/csv?use_labels=true"
+  },
+  "description": "Ce jeu de donn\u00e9es d\u00e9crit les niveaux de pollution d'air dans les stations souterraines du r\u00e9seau francilien Donn\u00e9es Airparif Il a \u00e9t\u00e9 cr\u00e9e en collaboration avec Airparif : ![](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAT4AAACVCAIAAABO9gH+AAAgAElEQVR4Ae19h38bRdr/+xfcxUqcTsIldxA4Oi8c98LRDo7y/uC4N7Hc0+OEJCQB0glpEBISSAcCxCru3ZJL3OPeu2TLTbKKZRXLalZf7a5+yGuvZRXHNrKKPfnsx9mdnXmeme8zX83slGf+ywL+AQQAAn6IwH/5YZ5BlgECAAELoC6oBAABv0QAUNcvzQYyDRAA1AV1ACDglwgA6vql2UCmAQKAuqAOAAT8EgFAXb80G8g0QABQF9QBgIBfIgCo65dmA5kGCADqgjoAEPBLBAB1/dJsINMAAUBdUAcAAn6JAKCuX5oNZBogAKgL6gBAwC8RANT1S7OBTAMEAHVBHZiEAIKiMIKaYQS/YARFUHRSJPDgAwgA6vqAEbyUBRhBNXpIotD1S0Z6hMquASVLoOjky5k8OYM7cTF58k6+giVQdAkUPQPKfrFarNCN6ExmGPFSxoFaKwKAugurHkAwIlMbegdV7f3DLeyhqk5RQbOAVsNNqWQnVbCTytkZ1Rx6LTe3gY9fWXXcjOr+5PK+pPK+1Ao2raY/v0lQ2SFq7h",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "stop_lat",
+    "longitude": "stop_lon"
+  },
+  "format": "declarative",
+  "id": "europa.9ad128bc40",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Air quality in the Ile-de-France transport network",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-iledefrance-mobilites-fr-explore-dataset-qualite-de-lair-dans-le-reseau-de-transport-francilien-",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.iledefrance-mobilites.fr/explore/dataset/qualite-de-lair-dans-le-reseau-de-transport-francilien/",
+    "license": "see upstream terms",
+    "modified": "2026-09-08T13:20:16",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "c08b696c-56c3-49d2-a475-d0fa25b7c4ad",
+    "resourceName": "air-quality-in-the-transport-network-francilien.csv",
+    "resourceUrl": "https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets/qualite-de-lair-dans-le-reseau-de-transport-francilien/exports/csv?use_labels=true",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

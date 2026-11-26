@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://inspire.geoportaal.ee/geoserver/AM_vkalapyygiruut/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=AM_vkalapyygiruut%3AAM.MarineRegion&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Maa- ja Ruumiameti poolt pakutav INSPIRE allalaadimisteenus, mille kaudu tehakse k\u00e4ttesaadavaks j\u00e4rgmine andmekiht: v\u00e4ikesed p\u00fc\u00fcgiruudud.",
+  "format": "declarative",
+  "id": "europa.55f19cd205",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Inspire (AM) - Eesti rannikumere v\u00e4ikesed p\u00fc\u00fcgiruudud (WFS) \u2014 Inspire WFS teenuse get",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "avaandmete-portaal",
+    "country": "ee",
+    "datasetId": "oai-andmed-eesti-ee-34761f78-8140-431d-8ae5-d93dca10ac21",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/oai-andmed-eesti-ee-34761f78-8140-431d-8ae5-d93dca10ac21",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "4ab3fee2-ece3-48ae-b39c-e6d1b57510fd",
+    "resourceName": "INSPIRE WFS teenuse getCapabilities",
+    "resourceUrl": "https://inspire.geoportaal.ee/geoserver/AM_vkalapyygiruut/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://drive.emodnet-geology.eu/geoserver/ispra/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ispra%3Alandslide_lin_250k&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "Submarine landslides scarps, detectable on the seabed, mapped by various national and regional mapping projects and recovered in the literature. Note: blank areas do not necessarily correspond to no occurrence.",
+  "format": "declarative",
+  "id": "europa.14eb113cd0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Submarine Landslides Lines (250k) \u2014 landslide lin 250k",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "geology-cz",
+    "country": "EUROPE",
+    "datasetId": "d5802e6479e6ceb4b8b188248af6ec806d7ef708",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/d5802e6479e6ceb4b8b188248af6ec806d7ef708",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2025-09-04",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "ca60ce99-9d56-4537-96c0-2f77c83c8738",
+    "resourceName": "ispra:landslide_lin_250k",
+    "resourceUrl": "https://drive.emodnet-geology.eu/geoserver/ispra/wfs?",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

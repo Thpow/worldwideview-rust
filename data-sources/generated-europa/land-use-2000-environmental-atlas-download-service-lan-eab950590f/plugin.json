@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_flaechennutzung_2000?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_flaechennutzung_2000%3Asp06_02_01_gruen_und_freiflaechenbestand_2000_gs&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Land use based on block card 1 : 50,000 (ISU50, spatial reference environmental atlas 2001), processing status December 2000.",
+  "format": "declarative",
+  "id": "europa.eab950590f",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Land use 2000 (environmental atlas) \u2014 Download Service - Land Use 2000 (Environmental Atlas)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "2efcbe01-8fd9-401d-a208-134788f9d244",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/2efcbe01-8fd9-401d-a208-134788f9d244",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-04T04:56:51.461133",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "7ef72e7b-5938-456d-82b5-7fd2930866dd",
+    "resourceName": "Download Service - Land Use 2000 (Environmental Atlas) (WFS)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_flaechennutzung_2000?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

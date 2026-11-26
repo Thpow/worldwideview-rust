@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.geoportal-amt-beetzsee.de/isk/baumkataster?service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Agehoelzflaechen&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Data set for the tree cadastre (location, tree species, tree dimensions) in the area of the municipality of Beetzseeheide",
+  "format": "declarative",
+  "id": "europa.592a5fca6f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Baumkataster - Amt Beetsee municipality Beetzseeheide \u2014 Baumkataster - Amt Beetsee municipality",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "45a104e1-2a3e-4b90-9e24-dc97d34b3298",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/45a104e1-2a3e-4b90-9e24-dc97d34b3298",
+    "license": "http://dcat-ap.de/def/licenses/dl-by-de/2.0",
+    "modified": "2026-02-12T15:37:51",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "5cc0b71d-c4d4-4d2d-93ea-cd4cf84e94ee",
+    "resourceName": "Baumkataster - Amt Beetsee municipality Beetzseeheide (WFS)",
+    "resourceUrl": "https://www.geoportal-amt-beetzsee.de/isk/baumkataster?REQUEST=GetCapabilities&SERVICE=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_stratlaerm_2017?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_stratlaerm_2017%3Ada_autobahn_bundesstrasse2017&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "The Strategic Noise Maps 2017 provide information on noise exposure in the exposure range of major noise sources. They are a continuation of the Strategic Noise Maps 2012.",
+  "format": "declarative",
+  "id": "europa.1a2d26b50a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Strategic noise maps 2017 (environmental atlas)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "53ef42dd-4c9e-3e8b-993a-e264ece2b350~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/service/53ef42dd-4c9e-3e8b-993a-e264ece2b350~~1",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "f87472ac-a08e-4d05-9697-e4903f9cd5ac",
+    "resourceName": "Strategic noise maps 2017 (environmental atlas)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_stratlaerm_2017?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

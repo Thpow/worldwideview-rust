@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://podatki.gov.si/dataset/aaec5d24-960e-461b-9d2f-28a64e6d675e/resource/8f5b8518-a3f9-4a21-81f0-52212c416bbf/download/avtobusnapostajaliavobinisevnica.csv"
+  },
+  "description": "The database contains information on bus stops in Sevnica municipality. The following data are included: the name of the bus stop, the location of the nearest building with a house number, the location of the bus stop or coordinates, information on road signs, emergency niches, floor markings and the type of bus stop. The collection is kept for the purpose of systematic monitoring of the condition of bus stops and for the purpose of providing transparent access to the locations of bus stops via a map. ",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "LAT",
+    "longitude": "LON"
+  },
+  "format": "declarative",
+  "id": "europa.26fb42f312",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Bus stops in the municipality of Sevnica \u2014 Bus stops in the municipality of Sevnica.csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "odprti-podatki-slovenije",
+    "country": "si",
+    "datasetId": "avtobusna-postajalisca-v-obcini-sevnica",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/avtobusna-postajalisca-v-obcini-sevnica",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "2524ad5e-837f-4f38-abd3-0e0fa5f79bef",
+    "resourceName": "Bus stops in the municipality of Sevnica.csv",
+    "resourceUrl": "https://podatki.gov.si/dataset/aaec5d24-960e-461b-9d2f-28a64e6d675e/resource/8f5b8518-a3f9-4a21-81f0-52212c416bbf/download/avtobusnapostajaliavobinisevnica.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

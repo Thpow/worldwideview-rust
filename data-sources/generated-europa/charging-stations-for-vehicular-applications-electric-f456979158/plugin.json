@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://karta.skovde.se/linkdokument/OpenData/parkeringsplats_laddstation.json"
+  },
+  "description": "EV charging stations in Sk\u00f6vde Municipality with location and basic metadata (e.g., type, power and status when available). Coordinates in WGS84 (EPSG:4326).",
+  "format": "declarative",
+  "id": "europa.f456979158",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-json"
+  ],
+  "name": "Charging stations for vehicular applications/electric cars \u2014 Parking lot Charging station (europa)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "oppnadata",
+    "country": "se",
+    "datasetId": "https-skovde-entryscape-net-store-1-resource-75",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/https-skovde-entryscape-net-store-1-resource-75",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "modified": "2025-12-03",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "babcf3cc-3da8-4c36-88d6-fc2e9d98b14c",
+    "resourceName": "Parking lot Charging station",
+    "resourceUrl": "https://karta.skovde.se/linkdokument/OpenData/parkeringsplats_laddstation.json",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

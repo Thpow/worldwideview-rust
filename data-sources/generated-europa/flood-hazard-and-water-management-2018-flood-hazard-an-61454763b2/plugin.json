@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://download.data.public.lu/resources/flood-hazard-and-water-management-2018/20200325-152138/flood-hazard-and-water-management-2018-1880-project-interreg-alqua-4.geojson"
+  },
+  "description": "- Surface area of the municipality subject to flood risk (10-year return period), river contracts, flood partnerships, SAGE, A(l)qua - Sources: SIG-GR / GIS-GR 2018; REEW 2017; Office International de l'Eau, Gest'eau 2015-2016; MDDI 2018; HPI-CIP 2015; IBH RLP 2018. Harmonization: IGEAT 2018; ",
+  "format": "declarative",
+  "id": "europa.61454763b2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Flood hazard and water management 2018 (europa)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "la-plateforme-de-donnees-luxembourgeoise",
+    "country": "lu",
+    "datasetId": "flood-hazard-and-water-management-2018",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/flood-hazard-and-water-management-2018",
+    "license": "cc-by",
+    "modified": "2020-03-25T15:21:38+00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "2ae26bed-1f0b-4dae-af5f-65eedf8d1947",
+    "resourceName": "flood-hazard-and-water-management-2018-1880-project-interreg-alqua-4.geojson",
+    "resourceUrl": "https://download.data.public.lu/resources/flood-hazard-and-water-management-2018/20200325-152138/flood-hazard-and-water-management-2018-1880-project-interreg-alqua-4.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

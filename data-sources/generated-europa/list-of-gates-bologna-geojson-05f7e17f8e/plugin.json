@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.comune.bologna.it/api/v2/catalog/datasets/varchi-bologna/exports/geojson"
+  },
+  "description": "Gates in the municipality of Bologna.In this dataset are available the characteristics of each gate (identification number, location, name, etc.). From the map it is possible to connect to the data collected on each passage, related to the passages, with a frequency of 15 minutes, divided by type of vehicle. It is enough to click on the icon of the passage of interest and then click on the desired link.The meaning of the data fields linked to the map for each individual passage are as follows:Date: Date and time at which statistics were collectedVarco: pass identifierTotal passes: total of acquired transitsUnclassified: Indicates the total number of transits for which the apparatus failed to classify the type of vehicle transitedMotorcycles/Cyclomotors: Indicates the total number of motor ",
+  "format": "declarative",
+  "id": "europa.05f7e17f8e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "List of gates Bologna \u2014 geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dati-gov-it",
+    "country": "it",
+    "datasetId": "c_a944-varchi-bologna",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://opendata.comune.bologna.it/explore/dataset/varchi-bologna#",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2024-12-11T16:20:55.297Z",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "bf129b41-f681-4d4a-a4eb-d3cfe13d4794",
+    "resourceName": "geojson",
+    "resourceUrl": "https://opendata.comune.bologna.it/api/v2/catalog/datasets/varchi-bologna/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

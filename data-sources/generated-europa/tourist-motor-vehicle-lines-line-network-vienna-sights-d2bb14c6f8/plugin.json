@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.wien.gv.at/daten/geo?service=WFS&version=2.0.0&request=GetFeature&typeNames=ogdwien%3ATOURISTIKLINIEVSLOGD&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "Presentation of the licensed line network Vienna Sightseeing Line Vienna - Klosterneuburg",
+  "format": "declarative",
+  "id": "europa.d2bb14c6f8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Tourist Motor Vehicle Lines Line network Vienna Sightseeing Line Vienna \u2014 WFS GetFeature (GML)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gv-at",
+    "country": "at",
+    "datasetId": "9e0658a2-7f46-42c5-adef-211c5632ffd2",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.data.gv.at/infos/geowebservices-potenzial-besser-nutzen/",
+    "license": "https://creativecommons.org/licenses/by/4.0/deed.de",
+    "modified": "2025-11-20",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "4164c02a-8de6-4e7d-ad1b-a467ef01b5f6",
+    "resourceName": "WFS GetFeature (GML)",
+    "resourceUrl": "https://data.wien.gv.at/daten/geo?service=WFS&request=GetFeature&version=1.1.0&typeName=ogdwien:TOURISTIKLINIEVSLOGD&srsName=EPSG:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

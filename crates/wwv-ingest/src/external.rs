@@ -588,6 +588,36 @@ mod tests {
     }
 
     #[test]
+    fn generated_europa_packages_have_unique_valid_manifests() {
+        let root =
+            PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data-sources/generated-europa");
+        if !root.exists() {
+            return;
+        }
+        let loaded = load_external_sources(&root);
+        let mut ids = std::collections::HashSet::new();
+        for source in &loaded {
+            assert!(ids.insert(source.source.manifest().id.clone()));
+            let format = &source
+                .source
+                .manifest()
+                .data_source
+                .as_ref()
+                .unwrap()
+                .format;
+            assert!(matches!(
+                format.as_str(),
+                "json" | "geojson" | "csv" | "kml" | "kmz"
+            ));
+        }
+        assert!(
+            loaded.len() >= 500,
+            "expected generated data.europa.eu catalog to remain at 500+ packages, got {}",
+            loaded.len()
+        );
+    }
+
+    #[test]
     fn all_source_packages_have_proper_names_and_semantic_visualizations() {
         let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data-sources");
         if !root.exists() {
@@ -596,7 +626,7 @@ mod tests {
         let mut files = Vec::new();
         visit_manifest_files(&root, 0, &mut files);
         assert!(
-            files.len() >= 20_500,
+            files.len() >= 21_500,
             "expected the integrated catalog to remain present, got {} packages",
             files.len()
         );

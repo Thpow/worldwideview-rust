@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoservices6.civis.bz.it/geoserver/p_bz-Forestry/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=p_bz-Forestry%3AFishingWaters&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "Forstwirtschaft: Fischereilich genutzte Gew\u00e4sser S\u00fcdtirols",
+  "format": "declarative",
+  "id": "europa.6596255e3e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Forstwirtschaft \u2014 Fishing Waters",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "rndt",
+    "country": "it",
+    "datasetId": "p_bz-forestry-fishingwaters",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/p_bz-forestry-fishingwaters",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "7edb6315-36c6-4f07-891d-86eca1f8b86a",
+    "resourceName": "FishingWaters",
+    "resourceUrl": "https://geoservices6.civis.bz.it/geoserver/p_bz-Forestry/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

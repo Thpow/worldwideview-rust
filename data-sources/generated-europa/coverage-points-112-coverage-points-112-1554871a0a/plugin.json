@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://analisi.transparenciacatalunya.cat/api/v3/views/u4c3-bcwc/query.geojson?accessType=DOWNLOAD"
+  },
+  "description": "*Descarrega el Shapefile (SHP) original a l'apartat de fitxers adjunts. Senyalitzaci\u00f3 de punts on es pot trobar senyal de cobertura per al 112 i des d'on, per tant, es pot trucar a emerg\u00e8ncies des d'un tel\u00e8fon m\u00f2bil. Aquests senyals instal\u00b7lats inclouen informaci\u00f3 d'identificaci\u00f3 del Parc i del CAT112, un n\u00famero de matr\u00edcula un\u00edvoc per tal que el ciutad\u00e0 que necessiti contactar els serveis d'emerg\u00e8ncia no hagi d'indicar la seva posici\u00f3. D'aquesta manera indicant la matr\u00edcula que figura en el pal de senyalitzaci\u00f3 els cossos d'emerg\u00e8ncia ja sabran on es troben. Amb la instal\u00b7laci\u00f3 de punts de cobertura 112 es pret\u00e9n, d'una banda, conscienciar als visitants que existeixen zones sense cobertura on no es pot trucar al tel\u00e8fon d'emerg\u00e8ncies 112 i, de l'altra, donar una refer\u00e8ncia de punts amb co",
+  "format": "declarative",
+  "id": "europa.1554871a0a",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Coverage points 112",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "datos-gob-es",
+    "country": "es",
+    "datasetId": "https-analisi-transparenciacatalunya-cat-api-views-u4c3-bcwc",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/https-analisi-transparenciacatalunya-cat-api-views-u4c3-bcwc",
+    "license": "https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/",
+    "modified": "2026-09-16T00:00:00+02:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "9eaac892-4b9c-43d2-bcb1-9f998f85b447",
+    "resourceName": "Coverage points 112",
+    "resourceUrl": "https://analisi.transparenciacatalunya.cat/api/v3/views/u4c3-bcwc/query.geojson?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

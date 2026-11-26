@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/SNSA38/JSON-stat/1.0/en"
+  },
+  "description": "Recorded Crime - Clondalkin",
+  "format": "declarative",
+  "id": "europa.d266531ccf",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "europa-open-data",
+    "europa-json"
+  ],
+  "name": "SNSA38 - Recorded Crime - Clondalkin",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "5b6e3856-1904-42ab-8c87-1c0d144a9ef2~~1",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/SNSA38/JSON-stat/2.0/en",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2025-11-17T01:14:51",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "38532702-110e-425f-aa39-29e414e3b6c5",
+    "resourceName": "Recorded Crime - Clondalkin",
+    "resourceUrl": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/SNSA38/JSON-stat/1.0/en",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

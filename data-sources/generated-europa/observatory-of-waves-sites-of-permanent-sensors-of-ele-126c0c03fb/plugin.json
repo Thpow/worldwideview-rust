@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.tours-metropole.fr/api/explore/v2.1/catalog/datasets/obso-sites-des-capteurs-de-mesures-tmvl/exports/csv?use_labels=true"
+  },
+  "description": "List of 5 sites of permanent sensors of electromagnetic field measurements in the territory Tours M\u00e9tropole Val-de-Loire",
+  "fieldMapping": {
+    "id": "id",
+    "label": "name",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "europa.126c0c03fb",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Observatory of waves \u2013 Sites of permanent sensors of electromagnetic measurements (CEM) \u2013 Tours",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-tours-metropole-fr-explore-dataset-obso-sites-des-capteurs-de-mesures-tmvl-",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.tours-metropole.fr/explore/dataset/obso-sites-des-capteurs-de-mesures-tmvl/",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2025-10-24T08:07:09",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "e635a566-2428-40aa-a824-6165b2ddf3b0",
+    "resourceName": "obso-sites-of-measurement-sensors-tmvl.csv",
+    "resourceUrl": "https://data.tours-metropole.fr/api/explore/v2.1/catalog/datasets/obso-sites-des-capteurs-de-mesures-tmvl/exports/csv?use_labels=true",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoservices8.civis.bz.it/geoserver/p_bz-Inspire/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=p_bz-Inspire%3AHY.PhysicalWaters.Wetland&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "INSPIRE Directive compliant dataset: A poorly drained or flooded area where the soil is saturated with water, and vegetation is supported.",
+  "format": "declarative",
+  "id": "europa.92d7ce4ecf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Inspire - Wetlands (Wetland) \u2014 HY.Physical Waters.Wetland",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dati-gov-it",
+    "country": "it",
+    "datasetId": "p_bz-inspire-hy-physicalwaters-wetland~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.civis.bz.it/dataset/inspire-zone-umide-wetland#",
+    "license": "Creative Commons CC0 1.0 Universal",
+    "modified": "2025-04-23T14:30:24.319286",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "1dac049b-0327-47dc-8125-e047a294e875",
+    "resourceName": "HY.PhysicalWaters.Wetland",
+    "resourceUrl": "https://geoservices8.civis.bz.it/geoserver/p_bz-Inspire/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.geoportal-zehdenick.de/isk/loeschwasser?service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Aloeschteiche&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The data represent the hydrants and wells as well as the extinguishing water ponds in the city of Zehdenick and the surrounding districts. The objects have the following attributes: Street, house number, remark.",
+  "format": "declarative",
+  "id": "europa.b14f008f04",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "City of Zehdenick - Firefighting water supply \u2014 L\u00f6schwasserversorgung - Stadt Zehdenick (WFS)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "b75dccc8-4f56-4912-a266-d2bce1d28229",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/b75dccc8-4f56-4912-a266-d2bce1d28229",
+    "license": "http://dcat-ap.de/def/licenses/dl-by-de/2.0",
+    "modified": "2025-11-26T08:47:17",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "d56c2238-5906-4f42-9736-0c7c543b17ba",
+    "resourceName": "L\u00f6schwasserversorgung - Stadt Zehdenick (WFS)",
+    "resourceUrl": "https://www.geoportal-zehdenick.de/isk/loeschwasser?REQUEST=GetCapabilities&SERVICE=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

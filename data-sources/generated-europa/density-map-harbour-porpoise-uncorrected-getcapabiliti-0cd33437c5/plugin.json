@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.bsh.de/en/mapservice/Density-map-Harbour-Porpoise-uncorrected-WFS?service=WFS&version=2.0.0&request=GetFeature&typeNames=Schweinswal_Individuum_qKm%3ASchweinswal_Fruehjahr_Verbreitung_BSH_2017&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This service contains information on the population density of harbor porpoises in German Exclusive Economic Zone (EEZ) based on a 10x10 km grid (EU-GRID). Density [individuals/km\u00b2] is calculated for each 10x10 km grid cell by adding the number of individuals within the respective grid cell and dividing by the sum of the effort (area surveyed and period the area was sampled). Individual layers subdivided by season (March-May: spring; June-August: summer; September-November: fall; December-February: winter) show the distribution of harbor porpoises in the respective year. Direct comparability with the data in the BfN service \"Porpoise monitoring distribution in individual years\" is limited, since the current BSH service only used data collected using the digital flight observation technique",
+  "format": "declarative",
+  "id": "europa.0cd33437c5",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Density map Harbour Porpoise (uncorrected) \u2014 Get Capabilities request for the Density map",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "bebcaa30-1d47-4995-a975-d9c142dcc0d9~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/bebcaa30-1d47-4995-a975-d9c142dcc0d9~~1",
+    "license": "see upstream terms",
+    "modified": "2023-08-15",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "59c2cea6-938d-4f04-b789-788db668e6d3",
+    "resourceName": "GetCapabilities request for the Density map Harbour Porpoise (uncorrected) WFS service",
+    "resourceUrl": "https://gdi.bsh.de/en/mapservice/Density-map-Harbour-Porpoise-uncorrected-WFS?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

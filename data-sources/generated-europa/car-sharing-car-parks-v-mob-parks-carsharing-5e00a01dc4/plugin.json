@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://mappe.comune.genova.it/geoserver/SITGEO/V_MOB_PARKS_CARSHARING/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=SITGEO%3AV_MOB_PARKS_CARSHARING&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Parking spaces dedicated to Car Sharing, where the collection and release of vehicles dedicated to the service on the territory of the Municipality of Genoa is allowed.",
+  "format": "declarative",
+  "id": "europa.5e00a01dc4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Car sharing car parks \u2014 V MOB PARKS Carsharing",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "rndt",
+    "country": "it",
+    "datasetId": "c_d969-e5777ace-0da5-4039-b7fd-74f5e453cfdc",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/c_d969-e5777ace-0da5-4039-b7fd-74f5e453cfdc",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "1540ae55-7c21-44de-b0dc-f20f71af3692",
+    "resourceName": "V_MOB_PARKS_CARSHARING",
+    "resourceUrl": "https://mappe.comune.genova.it/geoserver/SITGEO/V_MOB_PARKS_CARSHARING/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://inspire.govconnect.de/ows/services/org.96.57771945-1df2-4de4-accf-f66d7ab89395_wfs/org.96.c351a114-a4cd-41d4-bc3b-9a33f6a877fe?service=WFS&version=2.0.0&request=GetFeature&typeNames=xplan%3ABP_Bereich&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "WFS - Observatory Road of the Municipality of Lilienthal",
+  "format": "declarative",
+  "id": "europa.f357131dc3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "WFS - Observatory Road of the Municipality of Lilienthal \u2014 download",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "e93d7845-412b-40a1-89cf-e03dd2df4098",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/e93d7845-412b-40a1-89cf-e03dd2df4098",
+    "license": "see upstream terms",
+    "modified": "2025-01-07",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "992bd378-cdc0-4949-94b9-845bd3c2f108",
+    "resourceName": "download",
+    "resourceUrl": "https://inspire.govconnect.de/ows/services/org.96.57771945-1df2-4de4-accf-f66d7ab89395_wfs/org.96.c351a114-a4cd-41d4-bc3b-9a33f6a877fe?SERVICE=WFS&Request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

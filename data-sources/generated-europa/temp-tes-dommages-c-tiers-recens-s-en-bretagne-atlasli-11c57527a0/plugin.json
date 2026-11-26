@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geobretagne.fr/geoserver/brgm/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=brgm%3Aatlaslitt_4_tempetes&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Repr\u00e9sentation num\u00e9rique des impacts de temp\u00eates littorales historiques (BRGM Bretagne - DREAL).. Les impacts recens\u00e9s (\u00e0 partir de donn\u00e9es existantes, d'archives et d'articles de presse) peuvent \u00eatre soit directs (\u00e9rosion, submersion...) soit indirects (naufrages, dommages par le vent...).",
+  "format": "declarative",
+  "id": "europa.11c57527a0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Temp\u00eates \u2014 atlaslitt 4 tempetes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-geobretagne-fr-geonetwork-srv-fre-catalog-search-metadata-27158f9b-be9b-4d7d-b6af-100534b4e21b",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://geobretagne.fr/datahub/dataset/27158f9b-be9b-4d7d-b6af-100534b4e21b",
+    "license": "see upstream terms",
+    "modified": "2021-04-14T00:00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "f5929fa7-4b11-43e7-acb5-4f456951857f",
+    "resourceName": "atlaslitt _4 _tempetes",
+    "resourceUrl": "https://geobretagne.fr/geoserver/brgm/wfs?SERVICE=WFS&REQUEST=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/CJA32/JSON-stat/1.0/en"
+  },
+  "description": "Re-offender numbers classified by time period to first re-offence",
+  "format": "declarative",
+  "id": "europa.f785f94869",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "europa-open-data",
+    "europa-json"
+  ],
+  "name": "CJA32 - Re-offender numbers classified by time period to first re-offence \u2014 Re-offender numbers",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "0415d299-5dd7-4feb-9a0f-64ec52571df9",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/CJA32/JSON-stat/2.0/en",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2025-11-17T01:20:09",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "f9d30331-a77b-4e88-afaa-4db3287bc07b",
+    "resourceName": "Re-offender numbers classified by time period to first re-offence",
+    "resourceUrl": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/CJA32/JSON-stat/1.0/en",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.geoportal-koenigs-wusterhausen.de/isk/bp102?service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Abp_plan&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Residential area Carnation Bridge, Astern Bridge, Dahlien Bridge and Rose Bridge",
+  "format": "declarative",
+  "id": "europa.5bfdda85f6",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Project and development plan \"Former Furniture Works\" (WFS) \u2014 download",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "c7539e6e-c385-48ac-a66b-1f7d8054ea5e",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/c7539e6e-c385-48ac-a66b-1f7d8054ea5e",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "941f3b18-893a-4111-b445-cf4b5094a100",
+    "resourceName": "download",
+    "resourceUrl": "https://www.geoportal-koenigs-wusterhausen.de/isk/bp102?",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_flurabstand_1995?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_flurabstand_1995%3Aa_flurabstand_1995&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Distance between the top of the terrain and the free groundwater surface in 7 layers and indication of tense groundwater areas, processing status December 1996",
+  "format": "declarative",
+  "id": "europa.bec56f5a90",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Groundwater Spacing 1995 (Environmental Atlas)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "9e668587-d8fb-3a8b-82a8-3365ffca6eb2",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/9e668587-d8fb-3a8b-82a8-3365ffca6eb2",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "d4c56f32-8cf9-40ad-89e4-9495ad008fb9",
+    "resourceName": "Groundwater Spacing 1995 (Environmental Atlas)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_flurabstand_1995?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

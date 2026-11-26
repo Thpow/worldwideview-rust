@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/explore/v2.1/catalog/datasets/sites_djb/exports/geojson"
+  },
+  "description": "This layer represents the division of the territory of the City of Rennes into intervention sites of the Department of Gardens and Biodiversity of Rennes. Each polygon brings together all the plant and furniture heritage within a management unit described by a typology according to its function and managed by a team of gardeners. This layer forms the basis for the structuring of all the other layers of management of the DJB (intervention sectors in particular). Descriptive attributes include: => typology: 'Support for public buildings' / 'Support for housing' / 'Support for rural equipment' / 'Support for socio-educational equipment' / 'Support for sports equipment' / 'Support for industrial equipment' / 'Support for religious buildings' / 'Support for commercial buildings' / 'Support for ",
+  "format": "declarative",
+  "id": "europa.f2beae35d8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Intervention sites managed by the Department of Gardens and Biodiversity (DJB) of Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-rennesmetropole-fr-explore-dataset-sites_djb-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/sites_djb/",
+    "license": "http://opendatacommons.org/licenses/odbl/summary/",
+    "modified": "2024-11-12T00:00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "2f3774ed-a5a6-43e0-97b1-a464a9c16c94",
+    "resourceName": "_djb.geojson websites",
+    "resourceUrl": "https://data.rennesmetropole.fr/api/explore/v2.1/catalog/datasets/sites_djb/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://zenodo.org/records/8358665/files/simulated_vessel_proximity_events.csv"
+  },
+  "description": "The Automatic Identification System (AIS) allows vessels to share identification, characteristics, and location data through self-reporting. This information is periodically broadcast and can be received by other vessels with AIS transceivers, as well as ground or satellite sensors. Since the International Maritime Organisation (IMO) mandated AIS for vessels above 300 gross tonnage, extensive datasets have emerged, becoming a valuable resource for maritime intelligence. Maritime collisions occur when two vessels collide or when a vessel collides with a floating or stationary object, such as an iceberg. Maritime collisions hold significant importance in the realm of marine accidents for several reasons: Injuries and fatalities of vessel crew members and passengers. Environmental effects, es",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "lat",
+    "longitude": "lon"
+  },
+  "format": "declarative",
+  "id": "europa.dba3a32d9b",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Synthetic AIS Dataset of Vessel Proximity Events (europa)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "zenodo",
+    "country": "EUROPE",
+    "datasetId": "oai-zenodo-org-8358665",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/oai-zenodo-org-8358665",
+    "license": "see upstream terms",
+    "modified": "2024-07-11",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "2da949be-d613-4bbf-81bb-f56baf5159a9",
+    "resourceName": "Synthetic AIS Dataset of Vessel Proximity Events",
+    "resourceUrl": "https://zenodo.org/records/8358665/files/simulated_vessel_proximity_events.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

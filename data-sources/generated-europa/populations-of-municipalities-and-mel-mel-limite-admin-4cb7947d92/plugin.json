@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://mel.integration.apps.gs-fr-prod.camptocamp.com//geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=mel_limite_administrative%3Amel_territoire_gouvernance&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Municipal and metropolitan population for three vintages (2006, 2015 and 2020) based on the municipal population values made available to INSEE. Production of this data as part of the development of the application Nature et Eau en M\u00e9tropole. MEL territories: European metropolis of Lille. GEMET - INSPIRE themes, version 1.0: . Categories: Administration, public action. Administration, Public action: Municipalities. Administration, Public action: Population. Administration, Public action: INSEE.",
+  "format": "declarative",
+  "id": "europa.4cb7947d92",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Populations of municipalities and MEL \u2014 commune population",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "1106c6dc-a5ec-4eb8-a4e0-9cc813a2aeda~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.lillemetropole.fr/catalogue/dataset/1106c6dc-a5ec-4eb8-a4e0-9cc813a2aeda",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "7e659ca9-0b47-4d7a-ac8a-430a1f0eb5af",
+    "resourceName": "mel_limite_administrative:commune_population",
+    "resourceUrl": "https://mel.integration.apps.gs-fr-prod.camptocamp.com//geoserver/ows",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

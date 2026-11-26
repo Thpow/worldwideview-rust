@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://data.jncc.gov.uk/data/1449992c-e112-42a6-8b6c-183397c42347-1997-MNCR-approaches-to-Ramsgate-Harbour-survey.csv"
+  },
+  "description": "This survey was undertaken in order to provide information on the marine biology of the approach to Ramsgate Harbour shipping channel. This area lies within the boundary of the Thanet SAC.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "europa.7be3a3cfa9",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Habitat point records from 1997 MNCR approaches to Ramsgate Harbour survey",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "habitat-point-records-from-1997-mncr-approaches-to-ramsgate-harbour-survey",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/habitat-point-records-from-1997-mncr-approaches-to-ramsgate-harbour-survey",
+    "license": "http://reference.data.gov.uk/id/open-government-licence",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "40464fab-056d-481a-9975-b6005f8fc4e5",
+    "resourceName": "1997-MNCR-approaches-to-Ramsgate-Harbour-survey.csv",
+    "resourceUrl": "http://data.jncc.gov.uk/data/1449992c-e112-42a6-8b6c-183397c42347-1997-MNCR-approaches-to-Ramsgate-Harbour-survey.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

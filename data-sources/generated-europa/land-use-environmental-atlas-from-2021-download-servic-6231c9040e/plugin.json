@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_flaechennutzung?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_flaechennutzung%3Ab_gruen_und_freiflaechenbestand_2021&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Land use based on block map 1 : 5,000 (ISU5, spatial reference environmental atlas update from 2021).",
+  "format": "declarative",
+  "id": "europa.6231c9040e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Land use (environmental atlas) - from 2021 \u2014 Download Service - Land Use (Environmental Atlas)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "8e2a997c-1256-4721-b036-fc41104e58a9",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/8e2a997c-1256-4721-b036-fc41104e58a9",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-04T11:37:14.567547",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "b3faaf4f-5802-4900-8aad-d27b3a220501",
+    "resourceName": "Download Service - Land Use (Environmental Atlas) - from 2021 (WFS)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_flaechennutzung?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

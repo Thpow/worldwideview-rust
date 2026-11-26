@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://download.data.public.lu/resources/fishing-sections/20240101-020524/age-fishing-sections.geojson"
+  },
+  "description": "arrangement of fishing lots in rivers URL for the map: https://map.geoportail.lu/theme/main?version=3&zoom=10&X=678662&Y=6411219&lang=fr&rotation=0&layers=626&opacities=0.75&time=&bgLayer=topo_bw_jpeg&crosshair=false Link to Geocatalog: https://geocatalogue.geoportail.lu/geonetwork/srv/fre/catalog.search#/metadata/bd6be85a-cec4-4e4d-9657-cffa242db28f WMS link: https://wms.geoportail.lu/public _map _layers/service layer id: 626",
+  "format": "declarative",
+  "id": "europa.5ecdf08c81",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Fishing Sections \u2014 age-fishing-sections.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "la-plateforme-de-donnees-luxembourgeoise",
+    "country": "lu",
+    "datasetId": "sections-de-peche",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/sections-de-peche",
+    "license": "cc-zero",
+    "modified": "2024-01-01T02:05:24+00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "2084e2d8-8760-425b-9cd4-90de70802bad",
+    "resourceName": "age-fishing-sections.geojson",
+    "resourceUrl": "https://download.data.public.lu/resources/fishing-sections/20240101-020524/age-fishing-sections.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

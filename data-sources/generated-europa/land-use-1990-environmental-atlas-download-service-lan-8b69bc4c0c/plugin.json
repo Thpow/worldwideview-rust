@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_flaechennutzung_1990?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_flaechennutzung_1990%3Asp06_02_01_gruen_und_freiflaechenbestand_1990_gs&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Land use (as of November 1994) on the basis of block card 1 : 50,000 (ISU50, spatial reference environmental atlas 1990).",
+  "format": "declarative",
+  "id": "europa.8b69bc4c0c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Land use 1990 (environmental atlas) \u2014 Download Service - Land Use 1990 (Environmental Atlas)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "d0c9a04f-15cc-34aa-a64c-a3eed67a7b13",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/d0c9a04f-15cc-34aa-a64c-a3eed67a7b13",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-04T15:27:07.601856",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "c1835913-d720-4ef1-af1e-9c417552184a",
+    "resourceName": "Download Service - Land Use 1990 (Environmental Atlas) (WFS)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_flaechennutzung_1990?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

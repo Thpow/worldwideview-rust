@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.bsh.de/de/data/Environmental-Monitoring-Facilities.json"
+  },
+  "description": "INSPIRE topic Environmental monitoring stations. The data of the Marine Environmental Monitoring Network contain information on water temperature, salinity, level and flow at different depths, air temperature, wind speed and direction, air pressure, humidity of the North Sea and Baltic Sea at the stations Dar\u00dfer Schwelle, Ems, Fehmarn Belt, Nordseeboje lll, Nordseeboje ll, Arkona Becken, Deutsche Bucht, Fino 1, Kiel, Oder Bank.",
+  "format": "declarative",
+  "id": "europa.632c6cf233",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-json"
+  ],
+  "name": "Environmental monitoring stations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "8ae758e4-df32-4fa1-9574-625b3bb07832",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/8ae758e4-df32-4fa1-9574-625b3bb07832",
+    "license": "http://dcat-ap.de/def/licenses/dl-by-de/2.0",
+    "modified": "2026-11-17T19:53:56.280745",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "cbb6fc47-5ad6-499e-aa9b-0c8d5c28c9ad",
+    "resourceName": "Environmental monitoring stations",
+    "resourceUrl": "https://gdi.bsh.de/de/data/Environmental-Monitoring-Facilities.json",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

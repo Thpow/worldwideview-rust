@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.datasud.fr/geoserver/conseil-departemental-des-alpes-de-haute-provence/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=conseil-departemental-des-alpes-de-haute-provence%3Acd04_pdipr_signaletique_2018..zip&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "To manage hiking, equestrian and mountain biking routes, the Department of the Alpes de Haute-Provence set up in 1994 a Departmental Plan of Walking and Hiking Routes (P.D.I.P.R.). This plan represents a linear line of 6 600 km of trails laid out and marked out throughout the department. These routes are marked by directional signage present at the departures and main crossroads of the hiking trails. The file CD04_PDIPR_signaletique_2018.ZIP presents the location and identifiers of the hiking signage furniture located on the network (id and name of 3 600 poles): * At the top of the poles is a green location ring that indicates the name of the place, its altitude and its GPS coordinates (on the back). These place names are reported on the IGN cards. * On the poles are fixed yellow direction",
+  "format": "declarative",
+  "id": "europa.7ceab02c52",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Signs of the Departmental Plan of Walking and Hiking Routes of the Alpes de Haute Provence",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "66fa9a0033b5afe2d5679c7d",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.datasud.fr/explorer/fr/jeux-de-donnees/plan-departemental-des-itineraires-promenade-et-randonnee-des-alpes-haute-provence-2-2",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2024-02-08T00:00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "8fb06032-0787-4b43-947a-bcf8d9f29f35",
+    "resourceName": "conseil-d\u00e9partemental-des-alpes-de-haute-provence:cd04_pdipr_signaletique_2018..zip",
+    "resourceUrl": "https://www.datasud.fr/geoserver/conseil-departemental-des-alpes-de-haute-provence/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=conseil-departemental-des-alpes-de-haute-provence:cd04_pdipr_signaletique_2018..zip&maxFeatures=50&outputFormat=application/json",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

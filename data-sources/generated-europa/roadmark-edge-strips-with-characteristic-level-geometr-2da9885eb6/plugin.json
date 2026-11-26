@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geo.rijkswaterstaat.nl/services/ogc/gdr/weggeg/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=weggeg%3Akantstroken_kenmerk&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "Side strips: Side strips outside the main runway shall mean: all lanes and strips parallel to the main runway, not physically separated and intended for traffic to and from the main runway. (e.g. Flight and rush hour)",
+  "format": "declarative",
+  "id": "europa.2da9885eb6",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Roadmark edge strips with characteristic-level geometry (RWS) \u2014 kantstroken kenmerk CSV download",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "ngr-nl",
+    "country": "nl",
+    "datasetId": "f06df23d-999a-4f3d-8025-ea524afbf1e1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://geo.rijkswaterstaat.nl/arcgis/rest/services/GDR/weggeg/FeatureServer",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.nl",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "db617a25-c6c1-4438-810e-1e118d8c461a",
+    "resourceName": "kantstroken_kenmerk CSV download",
+    "resourceUrl": "https://geo.rijkswaterstaat.nl/services/ogc/gdr/weggeg/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&OUTPUTFORMAT=csv&TYPENAMES=kantstroken_kenmerk",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

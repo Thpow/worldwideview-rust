@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.tours-metropole.fr/api/explore/v2.1/catalog/datasets/gonfleur-velo-tours-metropole-val-de-loire/exports/geojson"
+  },
+  "description": "List and geolocate bike inflation stations in the territory of Tours M\u00e9tropole Val de Loire. These stations are mostly accessible by self-service 24 hours a day and 7 days a week close to an important bike route.",
+  "format": "declarative",
+  "id": "europa.c8130ebb5b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Gonflage V\u00e9lo station \u2013 Tours M\u00e9tropole Val de Loire",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-tours-metropole-fr-explore-dataset-gonfleur-velo-tours-metropole-val-de-loire-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.tours-metropole.fr/explore/dataset/gonfleur-velo-tours-metropole-val-de-loire/",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2022-05-04T08:12:18.440",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "9f1f655e-8e28-4d92-815d-527e1ff5400d",
+    "resourceName": "inflator-velo-turns-metropole-val-de-loire.geojson",
+    "resourceUrl": "https://data.tours-metropole.fr/api/explore/v2.1/catalog/datasets/gonfleur-velo-tours-metropole-val-de-loire/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

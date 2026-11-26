@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.grandlyon.com/geoserver/metropole-de-lyon/ows?SERVICE=WFS&VERSION=2.0.0&request=GetFeature&typename=metropole-de-lyon:noi_carto_bruit.noiaerien2007pistes&outputFormat=application/json&SRSNAME=EPSG:4326"
+  },
+  "description": "Nature of the pavements (hard or grass runways) of the runways of Bron airport and Corbas airfield.",
+  "format": "declarative",
+  "id": "europa.6dee853d29",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Airborne noise runways Lyon-Bron Airport and Lyon-Corbas Aerodrome \u2014 Bruit a\u00e9rien Corbas Bron (europa)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "5977039fc751df58445c6aa6",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.data.gouv.fr/datasets/bruit-aerien-pistes-aeroport-lyon-bron-et-aerodrome-lyon-corbas",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2026-11-26T03:38:48.848993",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "65ac09ae-457c-42fc-ac0b-5b29c4106de5",
+    "resourceName": "Bruit a\u00e9rien Corbas Bron Pistes",
+    "resourceUrl": "https://data.grandlyon.com/geoserver/metropole-de-lyon/ows?SERVICE=WFS&VERSION=2.0.0&request=GetFeature&typename=metropole-de-lyon:noi_carto_bruit.noiaerien2007pistes&outputFormat=application/json&SRSNAME=EPSG:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geo.kreis-viersen.de/ows/osm-daten?service=WFS&version=1.1.0&request=GetFeature&typeName=tankstellen_nrw&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=500"
+  },
+  "description": "Locations of the farm shops in NRW based on OpenStreetMap. All objects are selected with shop=farm or shop=honey. The service is updated every night. Source of OSM data: https://download.geofabrik.de/europe/germany/nordrhein-westfalen.html",
+  "format": "declarative",
+  "id": "europa.e9567808e6",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "SHP - OSM data farm shops NRW",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "51263162-380a-4ec0-8b59-b524c10c0ebb",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/51263162-380a-4ec0-8b59-b524c10c0ebb",
+    "license": "http://dcat-ap.de/def/licenses/odbl",
+    "modified": "2026-11-09T00:04:16.999246",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "8ae0277a-074c-4148-80d8-654e755f93d2",
+    "resourceName": "SHP - OSM data farm shops NRW",
+    "resourceUrl": "https://geo.kreis-viersen.de/ows/osm-daten?SERVICE=WFS&REQUEST=GetFeature&VERSION=1.1.0&TYPENAME=%20hoflaeden_nrw&SRSNAME=EPSG:25832&outputFormat=SHP",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

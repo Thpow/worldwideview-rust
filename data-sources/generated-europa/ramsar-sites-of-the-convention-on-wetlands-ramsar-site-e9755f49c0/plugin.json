@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://si.icnf.pt/wfs/ramsar_continente?service=WFS&version=2.0.0&request=GetFeature&typeNames=BDG%3Aramsar_continente&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "International network of wetlands that are important for the conservation of global biological diversity and for sustainable human development through the maintenance of ecosystem components, processes and benefits/services. This dataset is part of the High Value/HVD Datasets identified in accordance with Implementing Regulation (EU) 2023/138 of Directive (EU) 2019/1024 on open data and the re-use of public sector information.",
+  "format": "declarative",
+  "id": "europa.e9755f49c0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Ramsar sites of the Convention on Wetlands \u2014 Ramsar sites of the Wetlands Convention",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dados-gov-pt",
+    "country": "pt",
+    "datasetId": "653be9dd3f97141d881529de",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://dados.gov.pt/datasets/sitios-ramsar-da-convencao-sobre-zonas-humidas",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2026-09-29T06:30:11.492",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "9a5d293a-c0f8-46dc-b3d0-71325dbd3505",
+    "resourceName": "RAMSAR sites of the Wetlands Convention",
+    "resourceUrl": "https://si.icnf.pt/wfs/ramsar_continente?service=wfs&version=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

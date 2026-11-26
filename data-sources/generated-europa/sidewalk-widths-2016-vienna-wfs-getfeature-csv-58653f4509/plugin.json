@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.wien.gv.at/daten/geo?service=WFS&version=2.0.0&request=GetFeature&typeNames=ogdwien%3AGSTGBREITEOGD&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "The dataset shows where sidewalks are at least 2 m wide and where they are not. This is a target of the STEP 2025 mobility concept (see p. 50 \u2018Introduction of a continuous minimum climbing width of 2.0 m\u2019).",
+  "format": "declarative",
+  "id": "europa.58653f4509",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Sidewalk widths 2016 Vienna \u2014 WFS GetFeature (CSV)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gv-at",
+    "country": "at",
+    "datasetId": "a54a93da-f04d-4a68-a2ab-7a60a48a20d3",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.data.gv.at/infos/geowebservices-potenzial-besser-nutzen/",
+    "license": "https://creativecommons.org/licenses/by/4.0/deed.de",
+    "modified": "2025-11-20",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "da938b84-5cf0-4b5a-89f1-24d48cf10b11",
+    "resourceName": "WFS GetFeature (CSV)",
+    "resourceUrl": "https://data.wien.gv.at/daten/geo?service=WFS&request=GetFeature&version=1.1.0&typeName=ogdwien:GSTGBREITEOGD&srsName=EPSG:4326&outputFormat=csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

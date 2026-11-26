@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/wfd-river-canal-and-swt-water-bodies-cycle-2-2019/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-c481c391-1008-4b05-bbfb-b0764b89ce8d%3AWFD_River_Canal_and_Surface_Water_Transfer_Water_Bodies_Cycle_2_2019&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "WFD River, Canal and Surface Water Transfer Water Bodies Cycle 2 Classification 2019 is an alternate version of \u2018WFD River, Canal and Surface Water Transfer Waterbodies Cycle 2\u2019 with the addition of 2019 classification data and additional user attribution including Catchment Partnership codes. The geometry has been simplified to improve user experience, so the \u2018WFD River, Canal and Surface Water Transfer Waterbodies Cycle 2\u2019 higher resolution data remains the legal definition of these water bodies under the WFD. These are polyline datasets identifying the river water bodies managed under the Water Framework Directive and any related programmes. This includes canals and surface water transfers which are reported to Europe as artificial rivers. These can be identified using the 'WB_CAT' fiel",
+  "format": "declarative",
+  "id": "europa.21521bc7a6",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "WFD River, Canal and Surface Water Transfer Water Bodies Cycle 2 Classification 2019 \u2014 WFD",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "wfd-river-canal-and-surface-water-transfer-water-bodies-cycle-2-classification-2019",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/wfd-river-canal-and-surface-water-transfer-water-bodies-cycle-2-classification-2019",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "7e1271c9-b0f2-4d96-b479-5862b4caa8b9",
+    "resourceName": "WFD_River,_Canal_and_Surface_Water_Transfer_Water_Bodies_Cycle_2_Classification_2019_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/wfd-river-canal-and-swt-water-bodies-cycle-2-2019/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

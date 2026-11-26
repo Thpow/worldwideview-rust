@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/england-coast-path-route/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-4006f956-f491-4ca9-ab01-d8c96e873165%3AEngland_Coast_Path_Route&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "This is a spatial line dataset that showing all approved stretches of the the King Charles III England Coast Path. The King Charles III England Coast Path Route is a new National Trail being created by Natural England under the Marine and Coastal Access Act 2009. Attribution statement: \u00a9 Natural England copyright. Contains Ordnance Survey data \u00a9 Crown copyright and database right [year].",
+  "format": "declarative",
+  "id": "europa.f2ed15f8b8",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "King Charles III England Coast Path Route \u2014 King Charles III England Coast Path Route - WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "king-charles-iii-england-coast-path-route",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/king-charles-iii-england-coast-path-route",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "b8bf03f3-27ac-48df-8770-29cb3595a6e6",
+    "resourceName": "King Charles III England Coast Path Route - WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/england-coast-path-route/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.datasud.fr/fr/dataset/datasets/1978/resource/2460/download/"
+  },
+  "description": "Sites d'implantation des points Wi-Fi publics de la Ville de Marseille avec indication de la zone couverte, adresse et g\u00e9olocalisation. Plus d'informations: http://wifi.marseille.fr/fo/index.php",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "europa.88c144c8f4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Marseille - Public Wifi \u2014 Marseille WIFI.csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "66dada993b30732f4770944f",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.datasud.fr/explorer/fr/jeux-de-donnees/marseille-wifi-public",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2019-05-09T00:00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "d5497dfd-0be7-44b5-8285-a7b2092da9ed",
+    "resourceName": "MARSEILLE_WIFI.csv",
+    "resourceUrl": "https://www.datasud.fr/fr/dataset/datasets/1978/resource/2460/download/",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

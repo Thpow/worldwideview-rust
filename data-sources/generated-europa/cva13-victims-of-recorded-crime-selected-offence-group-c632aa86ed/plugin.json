@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/CVA13/JSON-stat/1.0/en"
+  },
+  "description": "Victims of Recorded Crime (selected offence groups) by year reported, offence group, age of victim when offence occurred and nature of relationship with suspected offender",
+  "format": "declarative",
+  "id": "europa.c632aa86ed",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-json"
+  ],
+  "name": "CVA13 - Victims of Recorded Crime (selected offence groups) by year reported, offence group, (europa)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "f531d529-6f67-458c-b242-11062af7edc8~~2",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/CVA13/JSON-stat/2.0/en",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2025-11-17T01:29:50",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "f25b822f-b5d3-435f-b18a-fd8befaf678b",
+    "resourceName": "Victims of Recorded Crime (selected offence groups) by year reported, offence group, age of victim when offence occurred and nature of relationship with suspected offender",
+    "resourceUrl": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/CVA13/JSON-stat/1.0/en",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

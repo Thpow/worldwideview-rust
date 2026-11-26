@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_boden_1_2015?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_boden_1_2015%3Aboden_wfs1_2015&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Soil Societies and Soil Types of Unsealed Soils, Concept Map determined from Soil Studies and Use Types based on Block Map 1 : 5,000 (ISU5, spatial reference environmental atlas 2015), processing status December 2017.",
+  "format": "declarative",
+  "id": "europa.d7b5dbc214",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Soil Societies and Soil Species 2015 (Environmental Atlas)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "60a4761e-277a-4cd3-8263-9f2bc8376c17",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/service/60a4761e-277a-4cd3-8263-9f2bc8376c17",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "b432a1ea-4d60-43d9-854c-8f3751bfa7ac",
+    "resourceName": "Soil Societies and Soil Species 2015 (Environmental Atlas)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_boden_1_2015?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

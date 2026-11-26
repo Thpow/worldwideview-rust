@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://owsproxy.lgl-bw.de/owsproxy/wfs/WFS_LGL-BW_ATKIS_DOP_20_Bildflugkacheln_Aktualitaet?service=WFS&version=2.0.0&request=GetFeature&typeNames=verm%3Av_dop_20_bildflugkacheln&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "ATKIS DOP-RGBI 20 Update is the national flight date. The flight date refers to the individual DOP tiles of the last flight cycle. (e.g. 2013, 2014, 2015)",
+  "format": "declarative",
+  "id": "europa.69aa45aac7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "ATKIS Dop-rgbi 20 News \u2014 WFS LGL-BW ATKIS Digital Orthophotos 20cm Image Flight Tiles News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "b4ee24f1-5aa2-6dfe-b98d-f20dff50c4ba",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/b4ee24f1-5aa2-6dfe-b98d-f20dff50c4ba",
+    "license": "http://dcat-ap.de/def/licenses/dl-by-de/2.0",
+    "modified": "2026-09-18T14:55:09.521352",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "ae8a8fcb-608e-47ea-8db4-04198ef4d1eb",
+    "resourceName": "WFS LGL-BW ATKIS Digital Orthophotos 20cm Image Flight Tiles News",
+    "resourceUrl": "https://owsproxy.lgl-bw.de/owsproxy/wfs/WFS_LGL-BW_ATKIS_DOP_20_Bildflugkacheln_Aktualitaet?REQUEST=GetCapabilities&SERVICE=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

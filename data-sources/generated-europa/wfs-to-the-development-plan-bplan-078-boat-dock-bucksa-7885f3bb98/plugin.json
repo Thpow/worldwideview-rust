@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://inspire.govconnect.de/ows/services/org.78.0c77dd16-a0ec-4524-935f-692d1584490f_wfs/org.78.06dbca60-379b-4577-ab9a-0667af7cbf9a?service=WFS&version=2.0.0&request=GetFeature&typeNames=plu%3ASpatialPlan&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "WFS to the development plan BPlan 078 \u2014 Boat dock Bucksande (original)",
+  "format": "declarative",
+  "id": "europa.7885f3bb98",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "WFS to the development plan BPlan 078 \u2014 Boat dock Bucksande (original) \u2014 download",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "7d98d52a-49b6-46bd-b26c-0229eaca5031",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/7d98d52a-49b6-46bd-b26c-0229eaca5031",
+    "license": "see upstream terms",
+    "modified": "2024-11-06",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "06f59893-97e9-492b-aa19-a9c5842d3aca",
+    "resourceName": "download",
+    "resourceUrl": "https://inspire.govconnect.de/ows/services/org.78.0c77dd16-a0ec-4524-935f-692d1584490f_wfs/org.78.06dbca60-379b-4577-ab9a-0667af7cbf9a?SERVICE=WFS&Request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

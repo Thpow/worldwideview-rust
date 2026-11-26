@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geodata.skane.se/geoserver/rs_geodata/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=rs_geodata%3Assl_skaneleden&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "The data set includes trails for recreational hiking trails for which Region Sk\u00e5ne is the principal. Trails covered are Sk\u00e5neleden with partial trails. Region Sk\u00e5ne cooperates with the Sk\u00e5ne Landscape Foundation, which is responsible for the management of the trail. The municipalities are responsible for the operation and maintenance of Sk\u00e5neleden. Managers in each municipality are responsible for all practical handling along the trail. The data set is updated continuously but irregularly.",
+  "format": "declarative",
+  "id": "europa.039670deea",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Walking trails in Sk\u00e5ne - Sk\u00e5neleden \u2014 Guided download service for joints and sub-routes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "oppnadata",
+    "country": "se",
+    "datasetId": "https-oppnadata-skane-se-store-34-resource-40",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://skaneleden.se/",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "2a04d5f3-e6b1-429c-9c3a-178b7f18f375",
+    "resourceName": "Guided download service for joints and sub-routes",
+    "resourceUrl": "https://geodata.skane.se/geoserver/rs_geodata/wfs?&request=getcapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.arcgis.com/datasets/8add9b64309f409a95e4f9ed5dabda7f_37.geojson"
+  },
+  "description": "Location of real time information bus stops displays in York. *Please note that the data published within this dataset is a live API link to CYC's GIS server. Any changes made to the master copy of the data will be immediately reflected in the resources of this dataset.The date shown in the \"Last Updated\" field of each GIS resource reflects when the data was first published.",
+  "format": "declarative",
+  "id": "europa.a5ec62cdd8",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Real Time Information Bus Stops Displays Location",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "real-time-information-bus-stops-displays-location",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/real-time-information-bus-stops-displays-location",
+    "license": "OGL-UK-3.0",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "ccf7c8cf-10d4-448d-9258-025139673dcc",
+    "resourceName": "Real Time Information Bus Stops Displays Location",
+    "resourceUrl": "https://opendata.arcgis.com/datasets/8add9b64309f409a95e4f9ed5dabda7f_37.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

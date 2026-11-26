@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.london.gov.uk/download/2w9nz/b856404e-5ae2-466f-8e16-76f8b96e636e/businesses-in-london-sample-file.csv"
+  },
+  "description": " A list of businesses located in London showing a range of information including company name, address, postcode, local authority, and SIC code (industry). The Free Company Data Product is a downloadable data snapshot containing basic company data of live companies on the register. The version available from Companies House has all UK business and is available to download in a series of Zip folders. The London cut available to download here, was created using a postcode list. Therefore, if there is an error in the postcode, or some other problem caused the postcode listed not to match a London postcode, those business will not be included in the file. Furthermore, inaccuracies in postcodes may mean that no local authority is listed for a company. Each entry represents a financial accounts ",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "lat",
+    "longitude": "long"
+  },
+  "format": "declarative",
+  "id": "europa.b2141b4e57",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Directory of London Businesses \u2014 Businesses-in-London-sample-file",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "london-datastore",
+    "country": "gb",
+    "datasetId": "2w9nz",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/2w9nz",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "05eace30-6da8-482c-b799-5cdf327c0274",
+    "resourceName": "Businesses-in-London-sample-file",
+    "resourceUrl": "https://data.london.gov.uk/download/2w9nz/b856404e-5ae2-466f-8e16-76f8b96e636e/businesses-in-london-sample-file.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

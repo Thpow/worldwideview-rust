@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=OGD%3ARWA_REGPROG_GEW_STRECKEN_FISCHEREI_BED&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "Regional Programme 2016 for the Preservation of Valuable Waterways - Angularly Important Waterways on the Basis of the Austrian Comprehensive Waterways Network (GGN, Version 11)",
+  "format": "declarative",
+  "id": "europa.f88146fa19",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Regional Water Management Programme 2016 for the Preservation of Valuable Water Routes (europa)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gv-at",
+    "country": "at",
+    "datasetId": "9a96b70d-439b-4821-a9df-98a657aae73e",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/9a96b70d-439b-4821-a9df-98a657aae73e",
+    "license": "https://creativecommons.org/licenses/by/4.0/deed.de",
+    "modified": "2016-02-23T00:00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "b965edaf-9bee-4a7c-8e67-d3e1f3a72368",
+    "resourceName": "Regional Water Management Programme 2016 for the Preservation of Valuable Waterways - Angling Important Waterways of Lower Austria GML EPSG:31259",
+    "resourceUrl": "https://sdi.noe.gv.at/at.gv.noe.geoserver/OGD/wfs?request=GetFeature&version=1.1.0&typeName=OGD:RWA_REGPROG_GEW_STRECKEN_FISCHEREI_BED&srsName=EPSG:31259&outputFormat=GML2",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

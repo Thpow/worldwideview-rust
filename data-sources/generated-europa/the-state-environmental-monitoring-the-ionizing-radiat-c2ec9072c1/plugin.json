@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://inspire.gios.gov.pl/wss/monit-waters-sediments/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ef_promjon_o%3AEnvironmentalMonitoringFacility&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The spatial dataset concerns the monitoring of radioactive contamination of surface waters and bottom sediments, which is carried out as part of the State Environmental Monitoring coordinated by the Chief Inspector of Environmental Protection. The purpose of monitoring is to provide data on changes in the radiation status of river and lake waters through systematic representative of control of Cs-137 and Sr-90 concentrations in river and lake waters as well as Cs-137, Pu-238 and Pu-239, 240 in bottom sediments. The measurements are conducted in accordance with the methodology approved by the President of the National Atomic Energy Agency. Measurements of radioactive contamination are carried out in waters and bottom sediments from the rivers Wis\u0142a, Odra, Bug, Narew and Warta as well as in ",
+  "format": "declarative",
+  "id": "europa.c2ec9072c1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "The State Environmental Monitoring - The ionizing radiation monitoring - Radioactive",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "geoportal-pl",
+    "country": "pl",
+    "datasetId": "baba4b94-42d4-4cd9-a919-9d63ace74e02",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/baba4b94-42d4-4cd9-a919-9d63ace74e02",
+    "license": "http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply",
+    "modified": "2024-10-24",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "bf026b86-8958-4d8e-b6e9-042334cd350c",
+    "resourceName": "INSPIRE download service for harmonized spatial dataset \u201cThe State Environmental Monitoring - The ionizing radiation monitoring - Radioactive contamination of surface waters and sediments\u201d (WFS)\n                      \n                      \n                        INSPIRE Harmonized Spatial Data Set Download Service \"\ufeffNational Environmental Monitoring - Ionizing Radiation Monitoring - Radioactive Contamination of Surface Waters and Bottom Sediments\" (WFS)",
+    "resourceUrl": "https://inspire.gios.gov.pl/wss/monit-waters-sediments/wfs?REQUEST=GetCapabilities&SERVICE=wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

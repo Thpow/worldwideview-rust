@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://kartta.hel.fi/ws/geoserver/avoindata/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=avoindata%3AMeritayttoalueet&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The dataset contains Helsinki\u2019s reclaimed areas in a geospatial format. The location of Helsinki\u2019s natural shoreline has been mapped on the basis of historical cartographic sources (1958 natural state map, 1936 Harvia report on municipal amalgamation, 1932 orthophoto, 1907 (approx.) Russian topographical maps, the 1887 Lindeman map, the 1880 (approx.) geological map, the 1870 Senate map, the 1840 T\u00f6\u00f6l\u00f6 land parcel maps, and the 1749 parish map). The land reclamation areas have been identified by comparing the estimated natural shoreline with the current shoreline. The areas also include two ponds (T\u00f6l\u00f6 tr\u00e4sk, S\u00f6rn\u00e4s tr\u00e4sk), although their filling did not constitute actual land reclamation. This is an estimate, which may contain inaccuracies due to the imprecision of old maps. The coordinat",
+  "format": "declarative",
+  "id": "europa.e63659f26f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Helsingin merit\u00e4ytt\u00f6alueet \u2014 WFS gr\u00e4nssnitt",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "open-data-finland",
+    "country": "fi",
+    "datasetId": "34c3ff46-25f7-4adb-9a57-ccb6a76244af",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://kartta.hel.fi/paikkatietohakemisto/pth/?id=624",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "348641f2-84c3-4a39-b29d-050874387091",
+    "resourceName": "WFS gr\u00e4nssnitt",
+    "resourceUrl": "https://kartta.hel.fi/ws/geoserver/avoindata/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

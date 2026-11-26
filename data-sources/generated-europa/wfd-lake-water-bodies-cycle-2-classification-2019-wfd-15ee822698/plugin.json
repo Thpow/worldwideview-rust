@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/wfd-lake-water-bodies-cycle-2-2019/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-edee5adf-dea9-41df-98d5-874808e4d886%3AWFD_Lake_Water_Bodies_Cycle_2_2019&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "WFD Lake Water Bodies Cycle 2 Classification 2019 is an alternate version of \u2018WFD Lake Waterbodies Cycle 2\u2019 with the addition of 2019 classification data and additional user attribution including Catchment Partnership codes. These are polygon datasets containing Water Framework Directive (WFD) attributes that have been collated as defined for the implementation of the Water Framework Directive. Article 2, clause 5 of the WFD defines them as '\u2026a body of standing inland surface water'. Artificial and modified lake water bodies are included within this dataset, however, generally only lakes above > 50 hectares were assessed under the WFD except for lakes in protected areas, where a minimum of 5.0ha was used. Lakes below this threshold are not included within this dataset unless allocated as S",
+  "format": "declarative",
+  "id": "europa.15ee822698",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "WFD Lake Water Bodies Cycle 2 Classification 2019 \u2014 WFD Lake Water Bodies Cycle 2",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "wfd-lake-water-bodies-cycle-2-classification-2019",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/wfd-lake-water-bodies-cycle-2-classification-2019",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "c4d735db-931d-4c1b-8728-875c5a9002b3",
+    "resourceName": "WFD_Lake_Water_Bodies_Cycle_2_Classification_2019_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/wfd-lake-water-bodies-cycle-2-2019/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

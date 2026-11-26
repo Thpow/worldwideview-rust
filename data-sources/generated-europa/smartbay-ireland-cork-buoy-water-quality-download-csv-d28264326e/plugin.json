@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://data.marine.ie/downloads/SmartBayIreland/CorkWaterQualityData.csv"
+  },
+  "description": "This data comprises water quality data collected from the SmartBay buoy moored in Cork Harbour. The SeaBird SBE 37-SM MicroCAT sensor used to collect this data is a high-accuracy conductivity, temperature and pressure recorder.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "europa.d28264326e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "SmartBay Ireland Cork Buoy Water Quality \u2014 Download CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "61556318-c379-49d7-962a-d3d8fb206a7a",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/61556318-c379-49d7-962a-d3d8fb206a7a",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2024-02-26T01:49:31",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "6a8de37b-9330-4a0e-aa02-7ddf33a05c0c",
+    "resourceName": "Download CSV",
+    "resourceUrl": "http://data.marine.ie/downloads/SmartBayIreland/CorkWaterQualityData.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://inspire.govconnect.de/ows/services/org.68.6cd7dae6-bd83-4869-8450-a70ed9bfb590_wfs/org.68.e85cf4b1-7977-4c30-b884-40e6faaeeb1a?service=WFS&version=2.0.0&request=GetFeature&typeNames=ogr%3Akdo_planung&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Development plan 021 Egret/Sperberweg in original data format",
+  "format": "declarative",
+  "id": "europa.9a53ddfa4b",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Development plan 021 Egret/Sperberweg \u2014 Development plan 021 Herons/barrier path",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "e8e6e8e3-8cdc-4307-8f63-1a486921b071",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/e8e6e8e3-8cdc-4307-8f63-1a486921b071",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-18T00:18:06.887984",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "3ffa3b1f-3bac-4352-9c42-61f84ff9e31a",
+    "resourceName": "Development plan 021 Herons/barrier path",
+    "resourceUrl": "https://inspire.govconnect.de/ows/services/org.68.6cd7dae6-bd83-4869-8450-a70ed9bfb590_wfs/org.68.e85cf4b1-7977-4c30-b884-40e6faaeeb1a?SERVICE=WFS&Request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geodata.zuid-holland.nl/geoserver/cultuur/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=cultuur%3ACHS_BBE_3_HISTORISCHE_ORIENTATIEPUNTEN&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "This file contains the old cores of South Holland. The current town and village centres are often of medieval origin (1500 to 500 years ago). Households from different centuries are located here on top of each other. The soil archive in these cores therefore contains very important information about their origins. On the map is the size of cities and villages around 1850. This was followed by a period of large-scale changes in the industrial era.",
+  "format": "declarative",
+  "id": "europa.eb7ee12e85",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Main Cultural-Historical Structure \u2014 town and villa",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dataportaal-van-de-nederlandse-overheid",
+    "country": "nl",
+    "datasetId": "32474-cultuurhistorische-hoofdstructuur-oude-stads-en-dorpskernen",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/32474-cultuurhistorische-hoofdstructuur-oude-stads-en-dorpskernen",
+    "license": "http://creativecommons.org/publicdomain/mark/1.0/deed.nl",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "b8077668-6b44-4b64-9664-abfa3ceadb1b",
+    "resourceName": "Main Cultural-Historical Structure: Old town and village centres",
+    "resourceUrl": "https://geodata.zuid-holland.nl/geoserver/cultuur/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

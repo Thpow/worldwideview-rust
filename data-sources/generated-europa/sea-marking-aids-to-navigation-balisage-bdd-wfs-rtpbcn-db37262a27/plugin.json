@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.data.shom.fr/INSPIRE/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=BALISAGE_BDD_WFS%3Artpbcn&outputFormat=json&srsName=EPSG%3A4326&maxFeatures=500"
+  },
+  "description": "The product \u2018Maritime flagging\u2019 contains a description of the bitter and beacons, fixed or floating, identified in the French Exclusive Economic Zone (EEZ) of metropolitan France and overseas territories. Version of 17 June 2026",
+  "format": "declarative",
+  "id": "europa.db37262a27",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Sea marking (aids to navigation) \u2014 rtpbcn",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "http-www-shom-fr-bdml-balisage",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://services.data.shom.fr/geonetwork/srv/fre/catalog.search#/metadata/BDML_BALISAGE.xml",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2026-06-17T00:00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "6d3de083-70bc-4322-8849-2b1257217759",
+    "resourceName": "BALISAGE_BDD_WFS:rtpbcn",
+    "resourceUrl": "https://services.data.shom.fr/INSPIRE/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

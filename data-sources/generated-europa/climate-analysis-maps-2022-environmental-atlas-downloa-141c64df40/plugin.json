@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_klimaanalyse_2022?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_klimaanalyse_2022%3Aaa_ua_lufttemp_alkisgeb_2022&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The climate analysis maps are the result of a comprehensive climate modelling carried out in the state of Berlin. They represent the current urban climate on an average autochthonous summer day. The climate analysis maps include, in addition to various climatic parameters, consisting of (1) the near-ground wind field and cold air volume density, (2) the air and (3) surface temperature, (4) the night cooling, but also two thermal evaluation indices, consisting of (5) the PET and (6) the UTCI. The results of the climate analysis are summarised in the (7) Climate Analysis Map. The climate analysis map makes it possible to define the individual areas of the city according to their different climatic functions, i.e. their effect on other rooms. The maps of the climate analysis are partly offere",
+  "format": "declarative",
+  "id": "europa.141c64df40",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Climate analysis maps 2022 (Environmental Atlas) \u2014 Download Service - Climate Analysis Maps",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "8ea601b2-9a12-4123-bb19-b5774fe3003b",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/8ea601b2-9a12-4123-bb19-b5774fe3003b",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-04T11:40:23.324354",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "d2863c35-4686-413a-9844-35416bb148cf",
+    "resourceName": "Download Service - Climate Analysis Maps 2022 (Environmental Atlas) (WFS)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_klimaanalyse_2022?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

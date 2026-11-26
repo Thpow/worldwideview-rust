@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.cannes.fr/api/explore/v2.1/catalog/datasets/places-livraison/exports/geojson"
+  },
+  "description": "Delivery places, stop-minute and drop-off.",
+  "format": "declarative",
+  "id": "europa.271881226f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Delivery places, stop-minute and drop-off \u2014 places-delivery.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-cannes-fr-explore-dataset-places-livraison-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.cannes.fr/explore/dataset/places-livraison/",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2026-11-01T05:26:26",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "977e5d08-e54a-4ad2-bcad-7c84b07a90f2",
+    "resourceName": "places-delivery.geojson",
+    "resourceUrl": "https://data.cannes.fr/api/explore/v2.1/catalog/datasets/places-livraison/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

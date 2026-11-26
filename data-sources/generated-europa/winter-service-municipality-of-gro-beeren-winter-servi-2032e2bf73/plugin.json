@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.geoportal-grossbeeren.de/isk/grbe_winterdienst?service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Awinterdienst&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "Presentation of the winter service including responsibilities in the municipal area. In principle, residents are responsible for winter service on sidewalks and mixed traffic areas. Data base of the road network: OpenStreetMap (OSM) \u00a9 OpenStreetMap contributors, CC-BY-SA ",
+  "format": "declarative",
+  "id": "europa.2032e2bf73",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Winter service - Municipality of Gro\u00dfbeeren \u2014 Winter Service - Municipality of Gro\u00dfbeeren (WFS)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "77d0e43e-499e-4ba2-a2ef-68cf0e675242~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/77d0e43e-499e-4ba2-a2ef-68cf0e675242~~1",
+    "license": "http://dcat-ap.de/def/licenses/dl-by-de/2.0",
+    "modified": "2025-11-03T08:33:49",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "7f944b1d-2bfc-44b1-ae7c-c26a4b4c15bb",
+    "resourceName": "Winter Service - Municipality of Gro\u00dfbeeren (WFS)",
+    "resourceUrl": "https://www.geoportal-grossbeeren.de/isk/grbe_winterdienst?REQUEST=GetCapabilities&SERVICE=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

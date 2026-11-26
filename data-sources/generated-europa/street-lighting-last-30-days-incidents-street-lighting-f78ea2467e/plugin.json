@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://opendata.arcgis.com/datasets/864a93b41a2d46ab8fdee9e6fd9ccfca_54.geojson"
+  },
+  "description": "This dataset contains the __ most recent__ street lighting incidents in York - covering a 30 days period. The information presented has been recorded in City of York Council\u2019s customer relationship management (CRM) tool from March 2019 onwards. Please note the dataset excludes incidents created in the last 14 days. For all street lighting incidents - unresolved and closed ones, please see the [__Street Lighting - All Incidents__](https://data.yorkopendata.org/dataset/street-lighting-all-incidents) dataset. For further information about street lighting and reporting street lighting problems please see the [City of York Council\u2019s website](https://www.york.gov.uk/ReportStreetLighting). *Please note that the data published within this dataset is a live API link to CYC's GIS server. Any changes",
+  "format": "declarative",
+  "id": "europa.f78ea2467e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Street Lighting - Last 30 Days Incidents",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "street-lighting-last-30-days-incidents",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/street-lighting-last-30-days-incidents",
+    "license": "OGL-UK-3.0",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "4a07c7e3-7e86-42cd-846d-e3a7dd394879",
+    "resourceName": "Street Lighting - Last 30 Days Incidents",
+    "resourceUrl": "https://opendata.arcgis.com/datasets/864a93b41a2d46ab8fdee9e6fd9ccfca_54.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

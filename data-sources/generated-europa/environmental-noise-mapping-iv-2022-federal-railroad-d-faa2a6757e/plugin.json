@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open-data.dortmund.de/api/v2/catalog/datasets/umgebungslarmkatierung-iv-2022-bundesschienenwege-lden/exports/geojson"
+  },
+  "description": "Ambient noise LDEN (day-evening-night-noise index) on federal railroads of the project Ambient noise mapping of the IV level (2022) in Dortmund. The Federal Railway Office is responsible for mapping the federal railways, and the City of Dortmund as a conurbation is responsible for mapping the other sources of noise in accordance with \u00a747 BImSchG. For each type of noise, the LDEN (weighted 24-hour noise index \u2018Day-Evening-Night\u2019) and the LNight (noise index night from 22:00 to 6:00) shall be recorded in the 5 dB isophone bands in accordance with 34. For more information on the Environmental Noise Directive, see [https://www.dortmund.de/topics/environmental-sustainability-and-climate protection/laerm-and-laerm Mitigation/environmental-laerm/](https://www.dortmund.de/topics/environmental-sust",
+  "format": "declarative",
+  "id": "europa.faa2a6757e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Environmental Noise Mapping IV 2022 - Federal Railroad Day-Evening-Night Noise Index \u2014 geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "umgebungslarmkatierung-iv-2022-bundesschienenwege-lden-dortmund",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://open-data.dortmund.de/explore/dataset/umgebungslarmkatierung-iv-2022-bundesschienenwege-lden/",
+    "license": "Data licence Germany \u2013 attribution \u2013 Version 2.0",
+    "modified": "2024-08-19T10:28:25.970Z",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "8277eb60-1ed4-432b-83f7-452bfc102f18",
+    "resourceName": "geojson",
+    "resourceUrl": "https://open-data.dortmund.de/api/v2/catalog/datasets/umgebungslarmkatierung-iv-2022-bundesschienenwege-lden/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

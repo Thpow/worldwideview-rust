@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/coastal-design-sea-levels-2018-bundle/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-6e856bda-0ca9-404f-93d7-566a2378a7a8%3ACoastal_Design_Sea_Levels_Coastal_Flood_Boundary_Estuary_Intervals&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "Coastal Design/Extreme Sea Levels is a GIS dataset and supporting information providing design / extreme sea level and typical surge information around the coastline of the UK, including England, Wales, Scotland, Northern Ireland, Isle of Man and Jersey. The information is relevant under present day (year 2018) conditions and does not account for future changes due to climate change, such as sea level rise. This is a specialist dataset which informs on work commenced around the coast ranging from coastal flood modelling, scheme design, strategic planning and flood risk assessments. This 2018 update to the Coastal Design Sea Levels dataset was carried out in partnership for the UK Coastal Flood Forecasting partnership, which includes the Environment Agency (EA), Scottish Environment Protect",
+  "format": "declarative",
+  "id": "europa.5965048d9b",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Coastal Design Sea Levels (2018) bundle \u2014 Coastal Design Sea Levels2018 Bundle WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "coastal-design-sea-levels-2018-bundle1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/coastal-design-sea-levels-2018-bundle1",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "14f448b7-3e7c-4872-811e-1e656c1b3f2d",
+    "resourceName": "CoastalDesignSeaLevels2018Bundle_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/coastal-design-sea-levels-2018-bundle/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

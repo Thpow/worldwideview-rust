@@ -18,9 +18,11 @@ def main():
     parser.add_argument("--opendatasoft-target", type=int, default=2000)
     parser.add_argument("--ckan-arcgis-target", type=int, default=300)
     parser.add_argument("--ckan-open-target", type=int, default=1000)
+    parser.add_argument("--europa-target", type=int, default=1000)
     parser.add_argument("--skip-opendatasoft", action="store_true")
     parser.add_argument("--skip-ckan-arcgis", action="store_true")
     parser.add_argument("--skip-ckan-open", action="store_true")
+    parser.add_argument("--skip-europa", action="store_true")
     args = parser.parse_args()
 
     commands = [
@@ -63,6 +65,13 @@ def main():
             str(ROOT / "tools" / "harvest_ckan_open_sources.py"),
             "--target",
             str(args.ckan_open_target),
+        ])
+    if not args.skip_europa:
+        commands.append([
+            sys.executable,
+            str(ROOT / "tools" / "harvest_europa_sources.py"),
+            "--target",
+            str(args.europa_target),
         ])
     commands.append([
         sys.executable,

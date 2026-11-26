@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.geoportal-amt-beetzsee.de/isk/beet_loeschwasser?service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Aloeschwasser_brunnen_puffer&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Locations of hydrants and wells to optimize the central extinguishing water supply within the office area. In addition to the exact, spatial location, further factual information is kept.",
+  "format": "declarative",
+  "id": "europa.056d87aba2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Fire-fighting water supply - Amt Beetzsee \u2014 Fire-fighting water supply - Amt Beetzsee (WFS)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "5ede7a5c-a065-4e60-9cda-61db1b5e571b~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/5ede7a5c-a065-4e60-9cda-61db1b5e571b~~1",
+    "license": "http://dcat-ap.de/def/licenses/dl-by-de/2.0",
+    "modified": "2026-02-12T15:37:52",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "4fdf0b7b-2278-4c2b-b721-947d288ee459",
+    "resourceName": "Fire-fighting water supply - Amt Beetzsee (WFS)",
+    "resourceUrl": "https://www.geoportal-amt-beetzsee.de/isk/beet_loeschwasser?REQUEST=GetCapabilities&SERVICE=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

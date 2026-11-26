@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://opendata.arcgis.com/datasets/8d2fa56e5d394147b739bfd037d9a850_64.geojson"
+  },
+  "description": "This dataset contains the __ most recent__ vegetation incidents in York - covering a 30 days period. The information presented has been recorded in City of York Council\u2019s customer relationship management (CRM) tool from February 2021 onwards. Please note the dataset excludes incidents created in the last 14 days. For all vegetation incidents - unresolved and closed ones, please see the [__Vegetation - All Incidents__](https://data.yorkopendata.org/dataset/vegetation-all-incidents) dataset. For further information about vegetation and reporting vegetation please see the [City of York Council\u2019s website](https://www.york.gov.uk/ReportVegetation). *Please note that the data published within this dataset is a live API link to CYC's GIS server. Any changes made to the master copy of the data wil",
+  "format": "declarative",
+  "id": "europa.f51c751087",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Vegetation - Last 30 Days Incidents",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "vegetation-last-30-days-incidents",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/vegetation-last-30-days-incidents",
+    "license": "OGL-UK-3.0",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "80dc6944-79d5-4304-9bff-2b72f6944eac",
+    "resourceName": "Vegetation - Last 30 Days Incidents",
+    "resourceUrl": "https://opendata.arcgis.com/datasets/8d2fa56e5d394147b739bfd037d9a850_64.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

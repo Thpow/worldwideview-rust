@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/plu-annexes-biens-inscrits-au-patrimoine-mondial/exports/geojson"
+  },
+  "description": "**Goods inscribed on the World Heritage List by UNESCO** Information annexed to the Paris PLU Updated version (World Heritage Committee session from 21 to 31 July 2024). Full documentation: see ANX_PAT_UNESCO.PDF attached Data available for information and without regulatory value. To access the official PLU (in PDF), consult [the Paris Urban Planning Rules Portal](https://regles-urbanisme.paris.fr/plu-bioclimatique/) To access the other PLU data available on the Opendata, consult [this page](https://opendata.paris.fr/explore/?sort=modified&refine.keyword=PLU) PLU documents and data can also be downloaded from the [G\u00e9oporttail National de l'Urbanisme](https://www.geoportail-urbanisme.gouv.fr/)",
+  "format": "declarative",
+  "id": "europa.c3bf91e713",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "PLU - Appendices - World Heritage properties",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-opendata-paris-fr-explore-dataset-plu-annexes-biens-inscrits-au-patrimoine-mondial-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://opendata.paris.fr/explore/dataset/plu-annexes-biens-inscrits-au-patrimoine-mondial/",
+    "license": "http://opendatacommons.org/licenses/odbl/summary/",
+    "modified": "2025-06-11T14:30:45",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "31c2fdda-9dfa-4be7-af0c-5af1d916463b",
+    "resourceName": "plu-annexes-property-listed-to-heritage-global.geojson",
+    "resourceUrl": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/plu-annexes-biens-inscrits-au-patrimoine-mondial/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

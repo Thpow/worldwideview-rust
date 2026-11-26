@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://sbb.opendatasoft.com/api/v2/catalog/datasets/haltestelle-wartehallen/exports/geojson"
+  },
+  "description": "Detailed information about the waiting halls displayed at the operating points with management \"SBB CFF\" (quantity framework SBB).Weekly / Weekly Update. Detailed information on the shelters at the operating points is displayed with \"SBB CFF\" administration (SBB quantity structure).",
+  "format": "declarative",
+  "id": "europa.a32c11e8ae",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Stop \u2014 geojson (4d666a)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "opendata-swiss",
+    "country": "ch",
+    "datasetId": "haltestelle-wartehallen-schweizerische-bundesbahnen-sbb",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://sbb.opendatasoft.com/explore/dataset/haltestelle-wartehallen/",
+    "license": "http://dcat-ap.ch/vocabulary/licenses/terms_by",
+    "modified": "2026-11-24T07:13:12+00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "2733f7c5-6b2a-4e1a-a98e-5c0a4638595d",
+    "resourceName": "geojson",
+    "resourceUrl": "https://sbb.opendatasoft.com/api/v2/catalog/datasets/haltestelle-wartehallen/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

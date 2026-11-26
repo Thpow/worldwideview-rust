@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://sbb.opendatasoft.com/api/v2/catalog/datasets/haltestelle-uhr/exports/geojson"
+  },
+  "description": "Ausgabe Standort der Uhren an den Betriebspunkten der SBB.Edition Location of the clocks at the SBB operating points.W\u00f6chentlicher/weekly Update.Die SBB-Uhr ist ein Element der visuellen Identit\u00e4t, aber auch eine wichtige Informationsquelle f\u00fcr unsere Kunden sowie f\u00fcr die Lokf\u00fchrer und das Zugpersonal. ",
+  "format": "declarative",
+  "id": "europa.fc245ec283",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Stop \u2014 geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "opendata-swiss",
+    "country": "ch",
+    "datasetId": "haltestelle-uhr-schweizerische-bundesbahnen-sbb",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://sbb.opendatasoft.com/explore/dataset/haltestelle-uhr/",
+    "license": "http://dcat-ap.ch/vocabulary/licenses/terms_by",
+    "modified": "2026-11-24T07:11:08+00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "09764ccd-e989-460c-8f09-7fb332ba902d",
+    "resourceName": "geojson",
+    "resourceUrl": "https://sbb.opendatasoft.com/api/v2/catalog/datasets/haltestelle-uhr/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

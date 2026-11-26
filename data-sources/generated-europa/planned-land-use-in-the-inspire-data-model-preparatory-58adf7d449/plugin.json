@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/plu_vorunter?service=WFS&version=2.0.0&request=GetFeature&typeNames=plu_vorunter%3ASpatialPlan&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The future planned land use on the sublocal level is shown. The areas are described by attributes of the INSPIRE land use data model.",
+  "format": "declarative",
+  "id": "europa.58adf7d449",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Planned land use in the Inspire data model (preparatory studies) \u2014 Download Service - Planned",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "095f76fd-3425-42c5-8107-c6bf0a7c536f",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/095f76fd-3425-42c5-8107-c6bf0a7c536f",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-04T09:14:14.785586",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "a7129b23-4021-4209-9c99-4260e9a4a0c9",
+    "resourceName": "Download Service - Planned Land Use in the INSPIRE Data Model (Preparatory Investigations) (WFS)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/plu_vorunter?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

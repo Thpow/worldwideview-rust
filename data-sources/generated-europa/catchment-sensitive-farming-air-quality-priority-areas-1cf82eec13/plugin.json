@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/catchment-sensitive-farming-air-quality-priority-areas/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-9006f483-b393-46a5-b47e-d1e40d31c228%3ACatchment_Sensitive_Farming_Air_Quality_Area&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This is a spatial dataset that describes the priority areas for delivery of air quality advice from Catchment Sensitive Farming (CSF). This uses data created for the Nitrogen Futures project and data derived by JNCC summarising CEH critical load and critical levels data applied to SSSIs. The data shows those SSSIs where the critical load for nitrogen deposition and/or the critical level for ammonia are being exceeded. A 2km buffer has been applied around each site. The following sites have a 5km buffer to correspond with the area covered by the Shared Nitrogen Action Plan (SNAP) for the site: Fenn\u2019s & Whixall Moss, Breckland, Epping Forest, Sefton Coast, Braunton Burrows. Attribution statement: \u00a9 Natural England 2024, reproduced with the permission of Natural England, www.gov.uk/natural-en",
+  "format": "declarative",
+  "id": "europa.1cf82eec13",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Catchment Sensitive Farming Air Quality Priority Areas \u2014 Catchment Sensitive Farming Air",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "catchment-sensitive-farming-air-quality-priority-areas",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/catchment-sensitive-farming-air-quality-priority-areas",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "9e375d51-5e33-46c0-a49c-bca92ddaff61",
+    "resourceName": "CatchmentSensitiveFarmingAirQualityPriorityAreas_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/catchment-sensitive-farming-air-quality-priority-areas/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

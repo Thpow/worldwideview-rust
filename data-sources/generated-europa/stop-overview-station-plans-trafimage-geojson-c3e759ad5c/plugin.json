@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://sbb.opendatasoft.com/api/v2/catalog/datasets/haltestelle-karte-trafimage/exports/geojson"
+  },
+  "description": "Station plans provide information on boarding, disembarking and switching, show the services, the commercial offer and the combined mobility in and around the station. To see all stations equipped with a map, please zoom in on the map.All station plans can be downloaded in printer-friendly A4 format and as a poster in original A1 or A0 format. At the largest stations, there is a separate poster for the services, shops, restaurants and offices \"Shopping in the station\".Since 2015, the largest stations have been equipped with interactive applications for mobile use. The column \u2018Online plan\u2019 shows all applications implemented so far.Last/Last update April 2020 station: map - TrafimageRailwaystationmaps provide information to the boarding, deboarding and the transfer, shows the service feature",
+  "format": "declarative",
+  "id": "europa.c3e759ad5c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Stop \u2014 geojson (europa)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "opendata-swiss",
+    "country": "ch",
+    "datasetId": "haltestelle-karte-trafimage-schweizerische-bundesbahnen-sbb",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://sbb.opendatasoft.com/explore/dataset/haltestelle-karte-trafimage/",
+    "license": "http://dcat-ap.ch/vocabulary/licenses/terms_by",
+    "modified": "2026-07-29T07:01:55Z",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "72809b39-a9d7-4fb0-b461-3e301f3bf743",
+    "resourceName": "geojson",
+    "resourceUrl": "https://sbb.opendatasoft.com/api/v2/catalog/datasets/haltestelle-karte-trafimage/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

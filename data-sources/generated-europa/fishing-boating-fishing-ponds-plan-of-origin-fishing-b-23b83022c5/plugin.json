@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://inspire.govconnect.de/ows/services/org.102.ec25bca8-a9b5-45ec-8d49-704897bb8a23_wfs/org.102.a2eebbda-78be-4528-80ec-ca4287ce508b?service=WFS&version=2.0.0&request=GetFeature&typeNames=plu%3ASpatialPlan&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Fishing, boating, fishing ponds (plan of origin)",
+  "format": "declarative",
+  "id": "europa.23b83022c5",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Fishing, boating, fishing ponds (plan of origin)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "30fb17b9-f38f-4907-9c0a-aaf175911d7d",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/30fb17b9-f38f-4907-9c0a-aaf175911d7d",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-05T02:55:39.672647",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "6acd5a76-66db-4c34-9bb0-9a40bb18f9ab",
+    "resourceName": "Fishing, boating, fishing ponds (Plan of origin)",
+    "resourceUrl": "https://inspire.govconnect.de/ows/services/org.102.ec25bca8-a9b5-45ec-8d49-704897bb8a23_wfs/org.102.a2eebbda-78be-4528-80ec-ca4287ce508b?SERVICE=WFS&Request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

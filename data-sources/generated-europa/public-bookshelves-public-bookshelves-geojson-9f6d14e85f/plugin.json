@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.digitale-mrn.de/geoserver/metropolatlas/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=metropolatlas%3AMRN_OSM_amenity_public_bookcase_4326_Point&outputFormat=application%2Fjson"
+  },
+  "description": "Information available at: https://wiki.openstreetmap.org/wiki/DE:Tag:amenity%3Dpublic_bookcase",
+  "format": "declarative",
+  "id": "europa.9f6d14e85f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Public bookshelves \u2014 Public bookshelves (GeoJSON)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "https-daten-digitale-mrn-de-dataset-3cb37bbd-a95a-4aba-a975-7dccca946564-dataset",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/https-daten-digitale-mrn-de-dataset-3cb37bbd-a95a-4aba-a975-7dccca946564-dataset",
+    "license": "http://dcat-ap.de/def/licenses/odbl",
+    "modified": "2025-07-03T10:10:33.343300",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "de6bedac-cc36-4f45-82d8-634905e806d9",
+    "resourceName": "Public bookshelves (GeoJSON)",
+    "resourceUrl": "https://geoserver.digitale-mrn.de/geoserver/metropolatlas/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=metropolatlas%3AMRN_OSM_amenity_public_bookcase_4326_Point&outputFormat=application%2Fjson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

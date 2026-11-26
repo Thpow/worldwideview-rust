@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geo.api.vlaanderen.be/NID-SWMonitoringStations/ogc/features/collections/NiDND/items?f=application%2Fjson&limit=1"
+  },
+  "description": "NiD vulnerable zones in Flanders as defined by the European Directive 91/676/EEC with regard to the protection of water against pollution caused by nitrates from agricultural sources (the Nitrates Directive). The measuring points are used to register the nitrate concentrations of surface water in agricultural areas for the Nitrates Directive.",
+  "format": "declarative",
+  "id": "europa.892701518e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-json"
+  ],
+  "name": "Nidnd (europa)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-be",
+    "country": "be",
+    "datasetId": "8f728df6-8558-11ea-bc55-0242ac130003",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.vlaanderen.be/DataCatalogRecord/cda7514f-d004-4ac1-93a9-a787e47e998f",
+    "license": "http://data.vlaanderen.be/id/licentie/modellicentie-gratis-hergebruik/v1.0",
+    "modified": "2019-09-04",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "b0a6215a-79e7-4c48-b1ec-98a1a00777d7",
+    "resourceName": "NiDND",
+    "resourceUrl": "https://geo.api.vlaanderen.be/NID-SWMonitoringStations/ogc/features/collections/NiDND/items?f=application%2Fjson&limit=1",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

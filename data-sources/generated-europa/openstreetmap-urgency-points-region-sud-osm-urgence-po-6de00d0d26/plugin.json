@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.datasud.fr/geoserver/region-sud/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=region-sud%3Aosm-urgence-points&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "This dataset provides daily extraction of OpenStreetMap data flows relating to emergency infrastructure and services in the regions of Provence-Alpes-C\u00f4te d\u2019Azur, Occitanie, Auvergne-Rh\u00f4ne-Alpes, and the border regions in Italy: Liguria, Piedmont, Aosta Valley. The data extracted concern the map elements associated with OpenStreetMap's **emergency** key, which describes the equipment and services related to emergency management: fire stations, emergency stations, defibrillators, emergency hospitals, emergency call points, etc. The specifications followed are those described in the OpenStreetMap documentation: [\ud83d\udd17 wiki.openstreetmap.org/wiki/EN:Key:emergency](https://wiki.openstreetmap.org/wiki/EN:Key:emergency) Data is processed and extracted using the SQL script available in the DataSud Gi",
+  "format": "declarative",
+  "id": "europa.6de00d0d26",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Open Street Map \u2014 osm-urgence-points (europa)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "683f8d4255cba033dc2f1782",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.datasud.fr/explorer/fr/jeux-de-donnees/openstreetmap-urgence-points",
+    "license": "http://opendatacommons.org/licenses/odbl/summary/",
+    "modified": "2026-11-25T00:00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "3f5f1ff5-6309-45f7-a0a3-c28b9728249b",
+    "resourceName": "region-sud:osm-urgence-points",
+    "resourceUrl": "https://www.datasud.fr/geoserver/region-sud/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=region-sud:osm-urgence-points&maxFeatures=50&outputFormat=application/json",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://download.data.public.lu/resources/wetland/20180306-102228/age_wetland.geojson"
+  },
+  "description": "Wetland ",
+  "format": "declarative",
+  "id": "europa.806f17c20b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Wetland \u2014 age wetland.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "la-plateforme-de-donnees-luxembourgeoise",
+    "country": "lu",
+    "datasetId": "wetland",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/wetland",
+    "license": "cc-zero",
+    "modified": "2018-03-06T10:22:28.846000+00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "0f4e3046-9dd5-400c-8069-6194ee82c5c9",
+    "resourceName": "age_wetland.geojson",
+    "resourceUrl": "https://download.data.public.lu/resources/wetland/20180306-102228/age_wetland.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.geoportal-klosterlehnin.de/isk/lehn_loeschwasserversorgung?service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Alehn_brunnen&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Locations of hydrants and wells to optimize the central fire-fighting water supply within the community. In addition to the exact, spatial location, further factual information is kept.",
+  "format": "declarative",
+  "id": "europa.c5774ff0eb",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Fire-fighting water supply - Municipality of Kloster Lehnin",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "7dfeee5d-54ac-4a2c-8331-d0f34dc4afca",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/7dfeee5d-54ac-4a2c-8331-d0f34dc4afca",
+    "license": "http://dcat-ap.de/def/licenses/dl-by-de/2.0",
+    "modified": "2025-10-29T14:14:49",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "4c29b7e3-d8aa-4c1c-9875-a1b5871e10d0",
+    "resourceName": "Fire-fighting water supply - Municipality of Kloster Lehnin (WFS)",
+    "resourceUrl": "https://www.geoportal-klosterlehnin.de/isk/lehn_loeschwasserversorgung?REQUEST=GetCapabilities&SERVICE=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

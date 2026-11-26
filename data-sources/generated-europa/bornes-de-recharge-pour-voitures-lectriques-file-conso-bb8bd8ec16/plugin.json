@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gers.fr/api/explore/v2.1/catalog/datasets/fichier-consolide-bornes-recharge/exports/geojson"
+  },
+  "description": "Donn\u00e9es import\u00e9es depuis le site data.gouv.fr",
+  "format": "declarative",
+  "id": "europa.bb8bd8ec16",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Bornes de recharge pour voitures \u00e9lectriques \u2014 file-consolide-bornes-recharge.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-gers-fr-explore-dataset-fichier-consolide-bornes-recharge-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.gers.fr/explore/dataset/fichier-consolide-bornes-recharge/",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2025-09-10T05:55:24.840",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "eefeff0d-3f32-4d93-ab25-699cdae39b92",
+    "resourceName": "file-consolide-bornes-recharge.geojson",
+    "resourceUrl": "https://data.gers.fr/api/explore/v2.1/catalog/datasets/fichier-consolide-bornes-recharge/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

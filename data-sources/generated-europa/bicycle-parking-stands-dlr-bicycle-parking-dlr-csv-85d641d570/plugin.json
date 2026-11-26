@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.smartdublin.ie/dataset/96e08b9b-55b8-4774-9c14-e805183ca623/resource/ca19f590-9e18-4830-a642-add6c7a714f2/download/bicycleparkingstandsdlr.csv"
+  },
+  "description": "Locations of bicycle parking stands within the D\u00fan Laoghaire-Rathdown County Council administrative area as of 09/06/2021. Data provided by D\u00fan Laoghaire-Rathdown County Council. Please note this data is for information purposes only and may not be an exact representation of the infrastructure. Changes and upgrades occurring since then may not be represented. GeoJSON, csv and shapefile datasets of D\u00fan Laoghaire-Rathdown's Bicycle Parking facilities. Fields include: ITM coordinates, covered, number of racks/stands, owner and confirmed/unconfirmed status.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "lat",
+    "longitude": "long"
+  },
+  "format": "declarative",
+  "id": "europa.85d641d570",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Bicycle Parking Stands DLR \u2014 Bicycle Parking DLR - csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "96e08b9b-55b8-4774-9c14-e805183ca623",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.smartdublin.ie/dataset/bicycle-parking-stands-dlr",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2026-09-22T08:33:05",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "02f75476-ce8d-4ebc-89d9-ae6d61b59a5d",
+    "resourceName": "Bicycle Parking DLR - csv",
+    "resourceUrl": "https://data.smartdublin.ie/dataset/96e08b9b-55b8-4774-9c14-e805183ca623/resource/ca19f590-9e18-4830-a642-add6c7a714f2/download/bicycleparkingstandsdlr.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

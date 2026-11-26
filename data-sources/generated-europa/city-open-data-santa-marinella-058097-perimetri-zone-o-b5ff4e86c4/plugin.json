@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://cruscotto-italia.dati.gov.it/data/omi_full/058097.geojson"
+  },
+  "description": "Collection of open data of the municipality of Santa Marinella aggregated by Cruscotto Italia (AgID): demography, census, businesses, incomes, local finance, public works, NRRPs, schools, environment, vehicles, tourism, cultural goods, real estate market and more. Each resource indicates the owner of the source data.",
+  "format": "declarative",
+  "id": "europa.b5ff4e86c4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "City Open Data - Santa Marinella (058097) \u2014 Perimetri zone OMI (GeoJSON)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dati-gov-it",
+    "country": "it",
+    "datasetId": "agid-cruscotto-italia-058097",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://cruscotto-italia.dati.gov.it/comune.html?istat=058097#",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-10-17T11:20:36",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "e883be4c-bed3-4c41-835f-19fb6210b064",
+    "resourceName": "Perimetri zone OMI (GeoJSON)",
+    "resourceUrl": "https://cruscotto-italia.dati.gov.it/data/omi_full/058097.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

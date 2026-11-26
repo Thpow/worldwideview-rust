@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/us_poli?service=WFS&version=2.0.0&request=GetFeature&typeNames=us_poli%3AGovernmentalService&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Depicted are the Berlin police stations. They are described by attributes of the INSPIRE data model \"Supply Management and Government Services\".",
+  "format": "declarative",
+  "id": "europa.b894bda9a0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "State services in the Inspire data model (police service)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "de94f009-1bb0-41a9-a3fe-442b8a9b7a96~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/de94f009-1bb0-41a9-a3fe-442b8a9b7a96~~1",
+    "license": "see upstream terms",
+    "modified": "2020-03-01",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "ef2ac649-2729-4457-b08d-7a801470527d",
+    "resourceName": "State services in the INSPIRE data model (police service)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/us_poli?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

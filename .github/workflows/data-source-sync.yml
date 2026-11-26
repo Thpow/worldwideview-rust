@@ -23,6 +23,10 @@ on:
         description: Generated CKAN open resource package target
         required: true
         default: "1000"
+      europa_target:
+        description: Generated data.europa.eu package target
+        required: true
+        default: "1000"
   schedule:
     # Weekly refresh; upstream generated metadata is not expected to need daily churn.
     - cron: "17 4 * * 1"
@@ -42,7 +46,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Synchronize source packages
-        run: python3 tools/sync_data_sources.py --target ${{ github.event.inputs.target || '16000' }} --socrata-target ${{ github.event.inputs.socrata_target || '1500' }} --opendatasoft-target ${{ github.event.inputs.opendatasoft_target || '2000' }} --ckan-arcgis-target ${{ github.event.inputs.ckan_arcgis_target || '300' }} --ckan-open-target ${{ github.event.inputs.ckan_open_target || '1000' }}
+        run: python3 tools/sync_data_sources.py --target ${{ github.event.inputs.target || '16000' }} --socrata-target ${{ github.event.inputs.socrata_target || '1500' }} --opendatasoft-target ${{ github.event.inputs.opendatasoft_target || '2000' }} --ckan-arcgis-target ${{ github.event.inputs.ckan_arcgis_target || '300' }} --ckan-open-target ${{ github.event.inputs.ckan_open_target || '1000' }} --europa-target ${{ github.event.inputs.europa_target || '1000' }}
       - name: Validate ingestion adapters and manifests
         run: cargo test -p wwv-ingest
       - name: Create update branch and PR

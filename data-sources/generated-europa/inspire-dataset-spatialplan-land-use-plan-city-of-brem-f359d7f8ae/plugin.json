@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://metropolplaner.de/bremen/plu/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=plu%3ALU.SpatialPlan&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The dataset contains data in the INSPIRE data model on the INSPIRE theme Planned Land Use Source data: Land use plan of the city of Bremen",
+  "format": "declarative",
+  "id": "europa.f359d7f8ae",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Inspire Dataset SpatialPlan Land Use Plan City of Bremen \u2014 Service \"Inspire-WFS HB Land Use",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "063b7a00-d343-46a8-9f3e-c554b7b1de8d",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/063b7a00-d343-46a8-9f3e-c554b7b1de8d",
+    "license": "see upstream terms",
+    "modified": "2026-02-17T00:00:00+01:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "5c61c11e-6ca5-4cf7-9cfe-ae2acfd41ed1",
+    "resourceName": "Service \"INSPIRE-WFS HB Land Use Land Use Plan City of Bremen\" (GetCapabilities)",
+    "resourceUrl": "https://metropolplaner.de/bremen/plu/ows?service=wfs&request=getcapabilities&version=2.0.0",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

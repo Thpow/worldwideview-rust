@@ -25,7 +25,7 @@ Supported `dataSource.format` values:
 | `geojson` | Standard GeoJSON FeatureCollections, including points and representative points extracted from lines/polygons |
 | `json` | Automatic JSON record detection with common coordinate names and nested location/geometry objects |
 | `json-mapped` | Explicit upstream-style `fieldMapping` paths for irregular APIs |
-| `csv` | CSV with automatic coordinate-header detection or explicit field mappings |
+| `csv` | CSV/TSV/semicolon-delimited tabular data with automatic coordinate-header detection or explicit field mappings |
 | `arcgis-json` | ArcGIS FeatureServer/MapServer layer query JSON |
 | `gdacs-rss` | GDACS disaster alert RSS with namespaced geolocation |
 | `georss` | Generic RSS/Atom GeoRSS point items |
@@ -93,6 +93,7 @@ python3 tools/harvest_socrata_sources.py     # validated Socrata catalog
 python3 tools/harvest_opendatasoft_sources.py # validated OpenDataSoft catalog
 python3 tools/harvest_ckan_arcgis_sources.py  # CKAN ArcGIS supplement
 python3 tools/harvest_ckan_open_sources.py   # CKAN open files/DataStore/WFS supplement
+python3 tools/harvest_europa_sources.py      # data.europa.eu distributions
 python3 tools/sync_data_sources.py           # all generated catalogs plus name/visual enrichment
 cargo test -p wwv-ingest
 ```
@@ -108,7 +109,7 @@ When the Rust entity, manifest, validation, rendering, or streaming contract cha
 
 ## Current package families
 
-Current synchronized catalog: **21106 packages** (33 curated core + 16000 generated ArcGIS + 1347 validated Socrata + 168 generated USGS water + 2000 validated OpenDataSoft + 269 CKAN ArcGIS + 1289 validated CKAN open resources), generated from 22444 discovered candidate ArcGIS services, 4038 geospatial-looking Socrata datasets, 2896 OpenDataSoft geospatial candidates, and 20887 CKAN open-resource candidates. 21104 are loadable without optional API keys; NASA FIRMS and OpenAQ are key-gated.
+Current synchronized catalog: **21692 packages** (33 curated core + 16000 generated ArcGIS + 1347 validated Socrata + 168 generated USGS water + 2000 validated OpenDataSoft + 269 CKAN ArcGIS + 1289 validated CKAN open resources + 586 validated data.europa.eu distributions), generated from 22444 discovered candidate ArcGIS services, 4038 geospatial-looking Socrata datasets, 2896 OpenDataSoft geospatial candidates, 20887 CKAN open-resource candidates, and 2126 European resource candidates. 21690 are loadable without optional API keys; NASA FIRMS and OpenAQ are key-gated.
 
 
 - `data-sources/core`: curated high-value global/near-global feeds such as earthquakes/ISS (native built-ins), NASA EONET, NOAA alerts/buoys/tides/aurora, GDACS, OpenSky, ADS-B aggregators, Launch Library, PeeringDB, RIPE Atlas, OurAirports, WRI power plants, Natural Earth, submarine cable landing points, UNESCO, World Bank, optional NASA FIRMS, and optional OpenAQ.
@@ -116,4 +117,5 @@ Current synchronized catalog: **21106 packages** (33 curated core + 16000 genera
 - `data-sources/generated-opendatasoft`: validated point-bearing OpenDataSoft datasets, capped at 5000 exported records per poll.
 - `data-sources/generated-ckan-arcgis`: incremental CKAN-catalogued ArcGIS services deduplicated against the primary ArcGIS harvest.
 - `data-sources/generated-ckan-open`: validated direct GeoJSON/CSV/JSON/KML/KMZ resources, CKAN DataStore tabular exports, and WFS services whose feature requests are rewritten to bounded GeoJSON responses.
+- `data-sources/generated-europa`: validated data.europa.eu distributions across European national/regional catalogs, including direct files and GeoJSON-capable WFS services.
 - `data-sources/community`: reserved for independently maintained private source repositories.

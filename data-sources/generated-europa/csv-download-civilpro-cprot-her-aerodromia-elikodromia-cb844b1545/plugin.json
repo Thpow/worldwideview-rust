@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.crete.gov.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=civilpro%3Acprot_her_aerodromia_elikodromia&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "\u0391\u03b5\u03c1\u03bf\u03b4\u03c1\u03cc\u03bc\u03b9\u03b1 - \u0395\u03bb\u03b9\u03ba\u03bf\u03b4\u03c1\u03cc\u03bc\u03b9\u03b1 \u03a0.\u0395. \u0397\u03c1\u03b1\u03ba\u03bb\u03b5\u03af\u03bf\u03c5",
+  "format": "declarative",
+  "id": "europa.cb844b1545",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "\u0391\u03b5\u03c1\u03bf\u03b4\u03c1\u03cc\u03bc\u03b9\u03b1 - \u0395\u03bb\u03b9\u03ba\u03bf\u03b4\u03c1\u03cc\u03bc\u03b9\u03b1 \u03a0.\u0395. \u0397\u03c1\u03b1\u03ba\u03bb\u03b5\u03af\u03bf\u03c5 \u2014 cprot her aerodromia elikodromia",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-gr",
+    "country": "gr",
+    "datasetId": "gis-perifereia-kritis-wms-civilpro-cprot_her_aerodromia_elikodromia",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.gov.gr/dataset/gis-perifereia-kritis-wms-civilpro-cprot_her_aerodromia_elikodromia",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-26T11:50:15.255186",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "aabf050c-623f-4567-ac5e-46956a0448e7",
+    "resourceName": "CSV download - civilpro:cprot_her_aerodromia_elikodromia",
+    "resourceUrl": "https://gis.crete.gov.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=civilpro%3Acprot_her_aerodromia_elikodromia&outputFormat=csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

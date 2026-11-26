@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/priority-river-habitat-headwater-areas-england/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-f7035004-45fa-4f9e-bb62-4f6a0b5380ab%3APriority_River_Habitat_Headwater_Areas_England&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "One of the two datasets that make up the Priority River Habitat Map. Under the UK BAP definition all headwaters potentially form part of the priority habitat definition. The headwater resource can be a significant proportion of the river habitat network, accounting for the large majority of total river length. The headwater areas selected as most natural by land cover comprise a relatively large proportion of the upland headwater resource but a very small proportion of the lowland resource. The headwater analysis is the least certain component of the naturalness analysis \u2013 for example, highly natural headwater streams running through very small catchment areas, often wooded, would not be detectable by the analysis that has been undertaken. Equally, land cover is a crude measure of naturaln",
+  "format": "declarative",
+  "id": "europa.d15a626740",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Priority River Habitat - Headwater Areas \u2014 priority river habitat headwater areas england WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "priority-river-habitat-headwater-areas",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/priority-river-habitat-headwater-areas",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "3269e545-b82d-47ea-a81d-90f475654f58",
+    "resourceName": "priority_river_habitat_headwater_areas_england_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/priority-river-habitat-headwater-areas-england/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

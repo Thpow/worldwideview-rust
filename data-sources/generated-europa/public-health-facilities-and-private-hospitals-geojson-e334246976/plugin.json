@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.comune.bologna.it/api/v2/catalog/datasets/strutture-sanitarie/exports/geojson"
+  },
+  "description": "List of public and private health facilities in the municipality of Bologna",
+  "format": "declarative",
+  "id": "europa.e334246976",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Public health facilities and private hospitals \u2014 geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dati-gov-it",
+    "country": "it",
+    "datasetId": "c_a944-strutture-sanitarie",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://opendata.comune.bologna.it/explore/dataset/strutture-sanitarie#",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2025-04-10T08:31:43.935Z",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "d06af471-78ae-4266-949b-2202f80e4d2c",
+    "resourceName": "geojson",
+    "resourceUrl": "https://opendata.comune.bologna.it/api/v2/catalog/datasets/strutture-sanitarie/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

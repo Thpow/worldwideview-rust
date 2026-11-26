@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geo.rae.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=rae_status%3Av_sdi_r_hydro_poly_other_values&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "\u03a5/\u0397 \u03a3\u03c4\u03b1\u03b8\u03bc\u03bf\u03af (\u03a0\u03bf\u03bb\u03cd\u03b3\u03c9\u03bd\u03b1) - \u0391\u03c0\u03cc\u03c1\u03c1\u03b9\u03c8\u03b7/\u0391\u03bd\u03ac\u03ba\u03bb\u03b7\u03c3\u03b7/\u0391\u03c5\u03c4\u03bf\u03b4\u03af\u03ba\u03b1\u03b9\u03b7 \u03a0\u03b1\u03cd\u03c3\u03b7",
+  "format": "declarative",
+  "id": "europa.add5107bd0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "\u03a5/\u0397 \u03a3\u03c4\u03b1\u03b8\u03bc\u03bf\u03af (\u03a0\u03bf\u03bb\u03cd\u03b3\u03c9\u03bd\u03b1) - \u0391\u03c0\u03cc\u03c1\u03c1\u03b9\u03c8\u03b7/\u0391\u03bd\u03ac\u03ba\u03bb\u03b7\u03c3\u03b7/\u0391\u03c5\u03c4\u03bf\u03b4\u03af\u03ba\u03b1\u03b9\u03b7 \u03a0\u03b1\u03cd\u03c3\u03b7 \u2014 v sdi r hydro poly other values",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-gr",
+    "country": "gr",
+    "datasetId": "gis-raaey-wms-rae_status-v_sdi_r_hydro_poly_other_values",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.gov.gr/dataset/gis-raaey-wms-rae_status-v_sdi_r_hydro_poly_other_values",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-26T12:09:32.618098",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "9c666684-dd01-4658-a2de-fd0df38603b8",
+    "resourceName": "CSV download - rae_status:v_sdi_r_hydro_poly_other_values",
+    "resourceUrl": "https://geo.rae.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=rae_status%3Av_sdi_r_hydro_poly_other_values&outputFormat=csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

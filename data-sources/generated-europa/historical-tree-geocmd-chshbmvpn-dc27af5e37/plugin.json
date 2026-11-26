@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opengeodata.zeeland.nl/geoserver/chs/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=chs%3Ageocmd_chshbmvpn&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "because of its appearance depicting tree, dating back to at least before 1953 (Watersnood Disaster).",
+  "format": "declarative",
+  "id": "europa.dc27af5e37",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Historical Tree \u2014 geocmd chshbmvpn",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "ngr-nl",
+    "country": "nl",
+    "datasetId": "4d7ff391-b80b-4861-aa12-c23f6a39c114",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/4d7ff391-b80b-4861-aa12-c23f6a39c114",
+    "license": "see upstream terms",
+    "modified": "2006-05-22",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "ad415114-1ae6-4eb8-a4e8-2248eda3f967",
+    "resourceName": "geocmd_chshbmvpn",
+    "resourceUrl": "https://opengeodata.zeeland.nl/geoserver/chs/wfs?request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

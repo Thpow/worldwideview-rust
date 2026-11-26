@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://inspire.govconnect.de/ows/services/org.75.8f342ded-bea9-4091-b424-fdf2a4e94242_wfs/org.75.12c7fb08-a120-4cb7-9e61-20ec86a533bb?service=WFS&version=2.0.0&request=GetFeature&typeNames=xplan%3ABP_Bereich&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "K\u00e4seweg (Bramstedt) (Plan of origin) in data format XPlanGML Version 5.1.2",
+  "format": "declarative",
+  "id": "europa.ffc39ae994",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "K\u00e4seweg (Bramstedt) (Plan of origin) \u2014 Cheese Trail (Bramstedt) (Plan of origin)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "a2be8968-6c8a-4761-a588-6703a6642045~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/a2be8968-6c8a-4761-a588-6703a6642045~~1",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-17T21:01:29.101949",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "8856bc21-22a9-4b72-b983-537574346154",
+    "resourceName": "Cheese Trail (Bramstedt) (Plan of origin)",
+    "resourceUrl": "https://inspire.govconnect.de/ows/services/org.75.8f342ded-bea9-4091-b424-fdf2a4e94242_wfs/org.75.12c7fb08-a120-4cb7-9e61-20ec86a533bb?SERVICE=WFS&Request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_grundwassergl_2007?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_grundwassergl_2007%3Aba_hgwl_gwms_pkt&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Groundwater level map of the main aquifer and the Panketal aquifer for May 2007",
+  "format": "declarative",
+  "id": "europa.fc322ed878",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Groundwater Levels 2007 (Environmental Atlas) \u2014 Download Service - Groundwater Equilibrium 2007",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "fde64a85-934d-38ff-a4d6-3a04508f0a03",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/fde64a85-934d-38ff-a4d6-3a04508f0a03",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-18T01:28:45.910033",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "61c4ea5d-bd40-4903-8681-a5662fd89048",
+    "resourceName": "Download Service - Groundwater Equilibrium 2007 (Environmental Atlas) (WFS)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_grundwassergl_2007?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

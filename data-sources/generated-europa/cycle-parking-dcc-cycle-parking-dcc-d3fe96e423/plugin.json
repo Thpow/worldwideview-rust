@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.smartdublin.ie/dataset/923f3176-8ef3-492f-92b8-a9742aee770e/resource/ba10927d-f28a-4317-919b-4fb0e36309b6/download/cycle-parkingcycle-parking.csv"
+  },
+  "description": "The DCC Cycle Parking dataset provides detailed information on public cycle parking infrastructure installed across Dublin City. The data supports mapping, analysis, and public transparency by listing the locations and attributes of cycle parking stands managed or installed by Dublin City Council. This dataset includes key information relating to each cycle parking installation, such as: Batch Number \u2013 Identifies the installation batch or project phase under which the cycle parking asset was delivered. Location \u2013 The geographic location of the cycle parking, typically including street name and coordinates (latitude/longitude). Number of Sheffield Stands \u2013 Specifies how many of the installed units are Sheffield\u2011type stands. Number of Cargo Bike Stands \u2013 Specifies how many of the installed u",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "europa.d3fe96e423",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Cycle Parking DCC (europa)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "923f3176-8ef3-492f-92b8-a9742aee770e",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.smartdublin.ie/dataset/cycle-parking-dcc",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2026-09-22T08:18:28",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "8567dc8e-803d-4ae0-b835-e57fcdc00b91",
+    "resourceName": "cycle-parking-dcc",
+    "resourceUrl": "https://data.smartdublin.ie/dataset/923f3176-8ef3-492f-92b8-a9742aee770e/resource/ba10927d-f28a-4317-919b-4fb0e36309b6/download/cycle-parkingcycle-parking.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

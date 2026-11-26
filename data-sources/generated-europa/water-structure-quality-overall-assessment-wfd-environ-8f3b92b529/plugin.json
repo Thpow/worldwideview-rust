@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_gewaesserstrukturguete?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_gewaesserstrukturguete%3Afliessgewaesser_vorortverfahren&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "The water structure quality map under the Water Framework Directive shows the water structure classes from unchanged (1) to completely changed (7) of the rivers and banks along the lakes.",
+  "format": "declarative",
+  "id": "europa.8f3b92b529",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Water structure quality - overall assessment (WFD) (environmental atlas) \u2014 Download Service",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "eb67de5b-91eb-35c7-a07e-58af5e7cbd4d",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/eb67de5b-91eb-35c7-a07e-58af5e7cbd4d",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-18T00:25:35.281382",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "09a1039a-dc9a-44ed-91c4-8951cb9d314a",
+    "resourceName": "Download Service - Water Structure Quality - Overall Assessment (WFD) (Environmental Atlas) (WFS)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_gewaesserstrukturguete?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

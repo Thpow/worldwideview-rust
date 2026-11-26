@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://inspire.govconnect.de/ows/services/org.68.ca3b5580-1165-4861-a3af-6bfbb4f2385f_wfs/org.68.6ef0d609-de5e-4674-af6e-114f1ab8166a?service=WFS&version=2.0.0&request=GetFeature&typeNames=ogr%3Akdo_planung&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "WFS on the statutes IB007 Delimitation statute Achternmeer/Harbern I of the municipality of Wardenburg in the original data format",
+  "format": "declarative",
+  "id": "europa.5cf6b41abb",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "WFS on the statutes IB007 Delimitation statute Achternmeer/Harbern I of the municipality of",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "67acab3a-7380-4970-af4c-427daf83ebc2",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/service/67acab3a-7380-4970-af4c-427daf83ebc2",
+    "license": "see upstream terms",
+    "modified": "2024-11-13",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "2a066e20-d928-4f17-b163-86709abbc375",
+    "resourceName": "download",
+    "resourceUrl": "https://inspire.govconnect.de/ows/services/org.68.ca3b5580-1165-4861-a3af-6bfbb4f2385f_wfs/org.68.6ef0d609-de5e-4674-af6e-114f1ab8166a?SERVICE=WFS&Request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

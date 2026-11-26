@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Hydranten?service=WFS&version=1.1.0&request=GetFeature&typeName=wvz_hydranten&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=500"
+  },
+  "description": "Hydrants of the water supply city of Zurich and private hydrants, which are maintained (maintained) by the water supply city of Zurich. **Purpose**: Documentation of the stock",
+  "format": "declarative",
+  "id": "europa.91eb5e3683",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "hydrant \u2014 Web Feature Service",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "opendata-swiss",
+    "country": "ch",
+    "datasetId": "4959042b-a478-4d1d-9632-1ad47b315a53-stadt-zurich",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.stadt-zuerich.ch/dataset/geo_hydranten",
+    "license": "http://dcat-ap.ch/vocabulary/licenses/terms_open",
+    "modified": "2026-11-20T00:00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "494dab26-9eca-467f-8853-9364e561ccc7",
+    "resourceName": "Web Feature Service",
+    "resourceUrl": "https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Hydranten?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=1.1.0",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

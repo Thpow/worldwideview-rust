@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.tours-metropole.fr/api/explore/v2.1/catalog/datasets/trace-2018-marathon-tours/exports/geojson"
+  },
+  "description": "Route of the 2018 Tours Marathon",
+  "format": "declarative",
+  "id": "europa.fada3267b1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Route of the 2018 Tours Marathon \u2013 Tours \u2014 trace-2018-marathon-tours.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-tours-metropole-fr-explore-dataset-trace-2018-marathon-tours-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.tours-metropole.fr/explore/dataset/trace-2018-marathon-tours/",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2022-04-14T08:25:26.712",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "067ff5cb-ca47-49e7-90f0-5b27e7b628e5",
+    "resourceName": "trace-2018-marathon-tours.geojson",
+    "resourceUrl": "https://data.tours-metropole.fr/api/explore/v2.1/catalog/datasets/trace-2018-marathon-tours/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

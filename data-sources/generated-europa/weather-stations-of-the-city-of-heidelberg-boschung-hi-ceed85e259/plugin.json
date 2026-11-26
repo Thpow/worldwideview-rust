@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api.datenplattform.heidelberg.de/ckan/ql/environment/main/boschung/v2/entities/urn:ngsiv2:WeatherObserved:DE_Heidelberg_69117_5?fromDate=2024-04-05T09:00:00.000Z&toDate=2024-04-05T09:15:00.000Z&api-key=2bdb1712-edd1-49c9-a854-796efeb1f476"
+  },
+  "description": " Here you will find the current and past measurements of the Boschung environmental sensors in the Heidelberg city area. The measuring stations detect at three locations in the urban area, measuring parameters at the level of the ground surface, primarily for the identification of tire smoothness on road surfaces. Measurements: Temperature (degree Celsius), rel. humidity (%), Precipitation (mm), Wind speed (M/s), Wind direction (degrees), atmospheric pressure (hPa), Dew point (degree Celsius) Measurement interval: 1 min; Locations: Rodelweg 69117 _5, Borderyard Route 69123 _24, B37 69118 _23, Return point HBW 69118 _6 Data model: https://github.com/smart-data-models/dataModel.Weather/blob/master/WeatherObserved/doc/spec_DE.md",
+  "format": "declarative",
+  "id": "europa.ceed85e259",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-json"
+  ],
+  "name": "Weather stations of the city of Heidelberg (Boschung) \u2014 Historical Data API (Quantum Leap) as",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "16386644-0bfc-4ff3-927f-a915937f49fd",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://ckan.datenplattform.heidelberg.de/de/dataset/environment_main_boschung",
+    "license": "Creative Commons CC0 1.0 Universal",
+    "modified": "2025-07-28T06:26:01.022603",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "bb2755f2-ef30-4107-b1b0-9d8dfd4255c3",
+    "resourceName": "Historical Data API (Quantum Leap) as JSON",
+    "resourceUrl": "https://api.datenplattform.heidelberg.de/ckan/ql/environment/main/boschung/v2/entities/urn:ngsiv2:WeatherObserved:DE_Heidelberg_69117_5?fromDate=2024-04-05T09:00:00.000Z&toDate=2024-04-05T09:15:00.000Z&api-key=2bdb1712-edd1-49c9-a854-796efeb1f476",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

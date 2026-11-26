@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/explore/v2.1/catalog/datasets/les-ports-doccitanie-copie/exports/geojson"
+  },
+  "description": "Locations of the ports of Occitanie as well as information",
+  "format": "declarative",
+  "id": "europa.ca05cef2e0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Ports of Occitania \u2014 les-ports-doccitanie-copie.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-laregion-fr-explore-dataset-les-ports-doccitanie-copie-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.laregion.fr/explore/dataset/les-ports-doccitanie-copie/",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2026-11-01T02:55:18",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "fa57423d-cc9b-4f78-b84e-13eab7343d81",
+    "resourceName": "les-ports-doccitanie-copie.geojson",
+    "resourceUrl": "https://data.laregion.fr/api/explore/v2.1/catalog/datasets/les-ports-doccitanie-copie/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

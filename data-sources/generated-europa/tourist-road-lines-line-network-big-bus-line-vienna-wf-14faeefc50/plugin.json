@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.wien.gv.at/daten/geo?service=WFS&version=2.0.0&request=GetFeature&typeNames=ogdwien%3ATOURISTIKLINIEBIGOGD&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "Presentation of the licensed line network Big Bus Line Vienna",
+  "format": "declarative",
+  "id": "europa.14faeefc50",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Tourist road lines Line network Big Bus Line Vienna \u2014 WFS GetFeature (GML)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gv-at",
+    "country": "at",
+    "datasetId": "95a40763-93db-44cf-820d-3ce0f7a0faa7",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.data.gv.at/infos/geowebservices-potenzial-besser-nutzen/",
+    "license": "https://creativecommons.org/licenses/by/4.0/deed.de",
+    "modified": "2025-11-20",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "15431e85-7a80-4834-a4ba-6e4a9bdc0e73",
+    "resourceName": "WFS GetFeature (GML)",
+    "resourceUrl": "https://data.wien.gv.at/daten/geo?service=WFS&request=GetFeature&version=1.1.0&typeName=ogdwien:TOURISTIKLINIEBIGOGD&srsName=EPSG:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

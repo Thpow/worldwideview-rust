@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/aims-channel/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-0e7b2e11-2331-4c07-b373-f0f601e15b3b%3AAIMS_Channel&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "An asset that conveys water Asset Sub-Types include: Complex Culvert, Open Channel, Simple Culvert See the Data Requirements Library for more detail: https://environment.data.gov.uk/asset-management/drl-app/asset-types PLEASE NOTE: This data is updated daily. This is a large dataset and depending on the chosen download format, it may take 7-8 minutes to download the full national dataset. Attribution statement: \u00a9 Environment Agency copyright and/or database right 2020. All rights reserved.",
+  "format": "declarative",
+  "id": "europa.cc9c03c8a3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "AIMS Channel \u2014 AIMS Channel Web - Feature Service (WFS)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "aims-channel",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/aims-channel",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "90e40db0-7447-47dd-9818-e90614612d8a",
+    "resourceName": "AIMS_Channel_Web_-_Feature_Service_(WFS)",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/aims-channel/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

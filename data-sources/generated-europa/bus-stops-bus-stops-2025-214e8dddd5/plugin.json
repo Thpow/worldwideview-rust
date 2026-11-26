@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://plymouth.thedata.place/dataset/fefdb66b-cb4f-48ec-a97d-1f50727cf443/resource/d88c087a-edb3-4da5-af6c-4f45f55ee6ff/download/250212_bus_stops.csv"
+  },
+  "description": "Data showing geographic locations of all bus stops within the Plymouth boundary.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "europa.214e8dddd5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Bus Stops \u2014 Bus Stops - 2025",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "bus-stops4",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/bus-stops4",
+    "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "92cb9861-895d-4c00-8c5c-6a552bb31252",
+    "resourceName": "Bus Stops - 2025",
+    "resourceUrl": "https://plymouth.thedata.place/dataset/fefdb66b-cb4f-48ec-a97d-1f50727cf443/resource/d88c087a-edb3-4da5-af6c-4f45f55ee6ff/download/250212_bus_stops.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

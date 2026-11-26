@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_klimabewertung_2022?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_klimabewertung_2022%3Abj_ua_phk_biokl_siedl_2022&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The climate assessment maps or planning notes Urban Climate (PHK) form the basis for being able to take climatic concerns into account in urban planning. In addition to the representation of polluted areas, discharge chambers and guideways are also shown. The planning instructions consist of an overall assessment and a separate assessment of the day and night situation. In addition, two further maps offer particularly polluted and vulnerable areas in urban climates as well as recommendations for measures that contribute, among other things, to the reduction of thermal stress. The recommendations for measures are those of the Urban Development Plan (StEP) Climate 2.0, which have been determined conclusively on the basis of the urban structure types in the state of Berlin.",
+  "format": "declarative",
+  "id": "europa.13823617b8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "2022 Climate Assessment Cards (Environmental Atlas)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "d002e10f-d745-49e5-98b1-bde00700f4e4~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/d002e10f-d745-49e5-98b1-bde00700f4e4~~1",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "c6cc7be5-9793-4d77-99fa-c512b8f12231",
+    "resourceName": "2022 Climate Assessment Cards (Environmental Atlas)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_klimabewertung_2022?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

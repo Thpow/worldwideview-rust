@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.datasud.fr/geoserver/conseil-departemental-des-alpes-de-haute-provence/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=conseil-departemental-des-alpes-de-haute-provence%3Acd04_selection-parcours_pdipr__2018.zip&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "There are more than 600 walking and hiking routes (PR; yellow marking) in the Alpes de Haute Provence department and 10 Grande Randonn\u00e9e and GR\u00ae de Pays roads (white and red marking and yellow and red marking). This dataset presents a selection of hiking routes, hiking routes, horseback riding, mountain biking, cycling and trail among all the circuits developed in the department of Alpes de Haute Provence that are published on the website [rando-alpes-haute-provence.fr] (https://www.rando-alpes-haute-provence.fr/information/les-routes-de-randonnee/). * GR\u00ae 4: The crossing of Provence by the Gorges du Verdon * GR\u00ae 406: The Route Napol\u00e9on on foot * GR\u00ae 5: The Great Crossing of the Alps * GR\u00ae 56: The Tour de l\u2019Ubaye * GR\u00ae 6: Crossing the Alps to Provence * GR\u00ae 653 D: The Way to Santiago de Co",
+  "format": "declarative",
+  "id": "europa.21d6f5d450",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Hiking route of the Departmental Plan of Walking and Hiking Routes (europa)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "66fa9a0033b5afe2d5679c7e",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.datasud.fr/explorer/fr/jeux-de-donnees/selection-parcours-randonnee-plan-departemental-des-itineraires-promenade-et-randonnee",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2024-02-06T00:00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "8b00d4df-b336-4f67-b3c5-818936708b6a",
+    "resourceName": "conseil-d\u00e9partemental-des-alpes-de-haute-provence:cd04_selection-parcours_pdipr__2018.zip",
+    "resourceUrl": "https://www.datasud.fr/geoserver/conseil-departemental-des-alpes-de-haute-provence/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=conseil-departemental-des-alpes-de-haute-provence:cd04_selection-parcours_pdipr__2018.zip&maxFeatures=50&outputFormat=application/json",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

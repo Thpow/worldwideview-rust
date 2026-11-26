@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geodata.zuid-holland.nl/geoserver/cultuur/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=cultuur%3AWATERSNOODRAMP_1953_GO_OVERSTROOMD_GEBIED&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "In 2015 heeft de erfgoedlijn GO aan Tauw opdracht gegeven om van de relicten, herdenkingstekens, geschenkwoningen en andere objecten et cetera een GIS kaart te maken \u2018Sporen van de watersnoodramp\u2019. Deze kaart is ontsloten - en in te zien door het publiek \u2013 op de website erfgoedlijnen van Erfgoedhuis: https://www.geschiedenisvanzuidholland.nl/verhalen/sporen-van-de-watersnoodramp Op dezelfde pagina is meer info beschikbaar over de ramp op het eiland.",
+  "format": "declarative",
+  "id": "europa.019c36a4dd",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Flood disaster 1953 \u2014 Flood disaster 19",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dataportaal-van-de-nederlandse-overheid",
+    "country": "nl",
+    "datasetId": "82668-watersnoodramp-1953-sporen-van-de-watersnoodramp-diverse-herdenkings-herinnerings-en-inf",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/82668-watersnoodramp-1953-sporen-van-de-watersnoodramp-diverse-herdenkings-herinnerings-en-inf",
+    "license": "http://creativecommons.org/publicdomain/mark/1.0/deed.nl",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "0f74d05d-7d12-4c7d-a308-3cd6af12f04a",
+    "resourceName": "Flood disaster 1953: Traces of the flood disaster - various memorial, memorial and information points",
+    "resourceUrl": "https://geodata.zuid-holland.nl/geoserver/cultuur/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

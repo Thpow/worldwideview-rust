@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.centrevaldeloire.fr/api/explore/v2.1/catalog/datasets/zones-humides-corridors-diffus-srce/exports/geojson"
+  },
+  "description": "This dataset lists the various ** diffuse corridor areas** to be specified locally for the **subtrame wetland** of the SRCE in the Centre-Val de Loire region. These areas correspond to areas peripheral to the biodiversity reservoirs, in which the identification of corridor axes has not been possible at the SRCE work scale. A clarification of this information will have to be provided during the declination of the SRCE as part of the local planning of the territory (urban planning documents). Seizure scale: 1/100.000th.",
+  "format": "declarative",
+  "id": "europa.247d4793d0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Wetlands \u2013 Broadcast Corridors (SRCE) \u2014 zones-wet-corridors-diffus-srce.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-centrevaldeloire-fr-explore-dataset-zones-humides-corridors-diffus-srce-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.centrevaldeloire.fr/explore/dataset/zones-humides-corridors-diffus-srce/",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2023-07-20T15:08:44",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "0ccd671f-351d-4492-834b-c4725e818e50",
+    "resourceName": "zones-wet-corridors-diffus-srce.geojson",
+    "resourceUrl": "https://data.centrevaldeloire.fr/api/explore/v2.1/catalog/datasets/zones-humides-corridors-diffus-srce/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geo.sv.rostock.de/download/opendata/durchlaesse/durchlaesse.csv"
+  },
+  "description": "Locations of the passages in the Hanseatic and University City of Rostock",
+  "fieldMapping": {
+    "id": "uuid",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "europa.88bdbfca9b",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "culverts \u2014 Durchl\u00e4sse (europa)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "95dafa72-f305-4dbf-b64e-27ebab0978f0",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.opendata-hro.de/dataset/95dafa72-f305-4dbf-b64e-27ebab0978f0",
+    "license": "http://dcat-ap.de/def/licenses/cc-zero",
+    "modified": "2026-05-27T09:05:10",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "18999386-cae9-4a37-a3ef-a9c43624685e",
+    "resourceName": "Durchl\u00e4sse",
+    "resourceUrl": "https://geo.sv.rostock.de/download/opendata/durchlaesse/durchlaesse.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

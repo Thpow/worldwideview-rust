@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalog.skara.se/store/1/resource/94"
+  },
+  "description": "A dog park is an area dedicated and created specifically for dogs or other pets to be walked or allowed to roam free without leash, when the area is fenced. A dog park layout and configuration may vary wildly, and this specification aims to describe, besides the apparent attributes regarding location and address, these aspects.",
+  "fieldMapping": {
+    "id": "id",
+    "label": "name",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "updated"
+  },
+  "format": "declarative",
+  "id": "europa.3032d28371",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Dog parks \u2014 Dog parks (ENG)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "oppnadata",
+    "country": "se",
+    "datasetId": "https-catalog-skara-se-store-1-resource-89",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.skara.se/",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "modified": "2026-03-17T09:05:00Z",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "1090c882-c539-4f59-851a-33ff7787d816",
+    "resourceName": "Dog parks (ENG)",
+    "resourceUrl": "https://catalog.skara.se/store/1/resource/94",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

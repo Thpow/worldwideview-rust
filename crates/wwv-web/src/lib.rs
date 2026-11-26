@@ -190,6 +190,8 @@ impl FrontendState {
 thread_local! {
     static APP_STATE: RefCell<Option<Rc<RefCell<FrontendState>>>> = const { RefCell::new(None) };
     static STREAM_RECONNECT_ATTEMPTS: RefCell<u32> = const { RefCell::new(0) };
+    static GLOBE_SESSION_ID: RefCell<Option<String>> = const { RefCell::new(None) };
+    static STATE_SYNC_PENDING: RefCell<bool> = const { RefCell::new(false) };
 }
 
 fn document() -> web_sys::Document {
@@ -553,10 +555,42 @@ fn render_ui(state: &FrontendState) {
     }
 }
 
+fn schedule_debounced_globe_state_sync(state: &Rc<RefCell<FrontendState>>) {
+    let already_pending = STATE_SYNC_PENDING.with(|pending| {
+        if *pending.borrow() {
+            true
+        } else {
+            *pending.borrow_mut() = true;
+            false
+        }
+    });
+    if already_pending {
+        return;
+    }
+    let Some(session_id) = GLOBE_SESSION_ID.with(|slot| slot.borrow().clone()) else {
+        STATE_SYNC_PENDING.with(|pending| *pending.borrow_mut() = false);
+        return;
+    };
+    let tick_state = state.clone();
+    let closure = Closure::<dyn FnMut()>::once(move || {
+        STATE_SYNC_PENDING.with(|pending| *pending.borrow_mut() = false);
+        spawn_local(async move { push_globe_state(tick_state, session_id).await });
+    });
+    let _ = web_sys::window()
+        .expect("window")
+        .set_timeout_with_callback_and_timeout_and_arguments_0(
+            closure.as_ref().unchecked_ref(),
+            500,
+        );
+    closure.forget();
+}
+
 fn sync(state: &Rc<RefCell<FrontendState>>) {
     let borrowed = state.borrow();
     render_entities(&borrowed);
     render_ui(&borrowed);
+    drop(borrowed);
+    schedule_debounced_globe_state_sync(state);
 }
 
 async fn fetch_json(url: &str) -> Result<Value, String> {
@@ -1223,11 +1257,6 @@ fn apply_stream_event(state: Rc<RefCell<FrontendState>>, event: Value) {
                 sync(&state);
             }
         }
-        "globe-command" => {
-            if let Some(command) = event.get("command") {
-                apply_globe_command(state.clone(), command);
-            }
-        }
         "upsert" => {
             if let Some(row) = event.get("entity") {
                 if let Ok(entity) = serde_json::from_value::<GeoEntity>(row.clone()) {
@@ -1560,6 +1589,7 @@ pub fn start() {
         onclick.forget();
     }
     let session_id = globe_session_id();
+    GLOBE_SESSION_ID.with(|slot| *slot.borrow_mut() = Some(session_id.clone()));
     let push_state = state.clone();
     let push_session = session_id.clone();
     spawn_local(async move { push_globe_state(push_state, push_session).await });

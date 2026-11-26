@@ -374,7 +374,7 @@ async fn write_globe_state(
 }
 
 fn valid_session_id(value: &str) -> bool {
-    value.len() == 36 && value.chars().all(|ch| ch.is_ascii_hexdigit() || ch == '-')
+    uuid::Uuid::parse_str(value).is_ok()
 }
 
 async fn drain_commands(

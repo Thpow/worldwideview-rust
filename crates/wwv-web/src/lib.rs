@@ -57,6 +57,8 @@ extern "C" {
     fn invoke_plugin_tool(plugin_id: &str, raw_tool_name: &str, args: JsValue) -> js_sys::Promise;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = loadPlugin)]
     fn load_plugin(manifest: JsValue) -> js_sys::Promise;
+    #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = unregisterPlugin)]
+    fn unregister_plugin(plugin_id: &str);
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = fetchPlugin)]
     fn fetch_plugin(plugin_id: &str, time_range: JsValue) -> js_sys::Promise;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = renderEntity)]
@@ -182,6 +184,7 @@ struct FrontendState {
     geojson_error: Option<String>,
     layer_search_query: String,
     source_catalog_search_query: String,
+    marketplace_plugins: Vec<Value>,
 }
 
 impl FrontendState {
@@ -2119,6 +2122,7 @@ fn render_ui(state: &FrontendState) {
     render_details(state);
     render_favorites(state);
     render_geojson_import(state);
+    render_plugin_management(state);
     if let Some(stack) = document().get_element_by_id("alertToastStack") {
         stack.set_inner_html("");
         for toast in &state.alert_toasts {
@@ -2892,6 +2896,122 @@ fn set_hidden(id: &str, hidden: bool) {
     }
 }
 
+fn render_plugin_management(state: &FrontendState) {
+    let Some(list) = document().get_element_by_id("pluginList") else {
+        return;
+    };
+    if state.marketplace_plugins.is_empty() {
+        list.set_inner_html(r#"<div class="plugin-empty">No marketplace plugins installed.</div>"#);
+        return;
+    }
+    let html = state.marketplace_plugins.iter().filter_map(|row| {
+        let plugin_id = row.get("pluginId").and_then(Value::as_str)?;
+        let config = row.get("config").and_then(Value::as_str).and_then(|raw| serde_json::from_str::<Value>(raw).ok()).unwrap_or(Value::Null);
+        let name = config.get("name").and_then(Value::as_str).unwrap_or(plugin_id);
+        let trust = config.get("trust").and_then(Value::as_str).unwrap_or("unverified");
+        let version = row.get("version").and_then(Value::as_str).unwrap_or("unknown");
+        let enabled = row.get("enabled").and_then(Value::as_bool).unwrap_or(false);
+        Some(format!(
+            r#"<div class="plugin-item"><div class="plugin-item__head"><span class="plugin-item__name">{}</span><span class="plugin-trust{}">{}</span></div><div class="plugin-item__meta">{} · v{} · {}</div><div class="plugin-item__actions"><button data-plugin-toggle="{}" type="button">{}</button><button data-plugin-uninstall="{}" type="button">Uninstall</button></div></div>"#,
+            escape_html(name),
+            if trust == "built-in" { " plugin-trust--built-in" } else { "" },
+            escape_html(trust),
+            escape_html(plugin_id),
+            escape_html(version),
+            if enabled { "enabled" } else { "disabled" },
+            escape_html(plugin_id),
+            if enabled { "Disable" } else { "Enable" },
+            escape_html(plugin_id),
+        ))
+    }).collect::<String>();
+    list.set_inner_html(&html);
+}
+
+async fn refresh_plugin_management(state: Rc<RefCell<FrontendState>>) {
+    let Ok(value) = fetch_json("/api/marketplace/status").await else {
+        return;
+    };
+    let plugins = value
+        .get("plugins")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    state.borrow_mut().marketplace_plugins = plugins;
+    render_plugin_management(&state.borrow());
+}
+
+fn unload_dynamic_plugin(state: &Rc<RefCell<FrontendState>>, plugin_id: &str) {
+    unregister_plugin(plugin_id);
+    let mut borrowed = state.borrow_mut();
+    borrowed.dynamic_plugins.remove(plugin_id);
+    borrowed.store.remove_layer(plugin_id);
+    borrowed.store.entities_by_plugin.remove(plugin_id);
+    borrowed.layer_names.remove(plugin_id);
+    borrowed.layer_renderings.remove(plugin_id);
+}
+
+fn wire_plugin_management(state: &Rc<RefCell<FrontendState>>) {
+    let Some(list) = document().get_element_by_id("pluginList") else {
+        return;
+    };
+    let click_state = state.clone();
+    let onclick =
+        Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+            let Some(target) = event.target() else { return };
+            let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+                return;
+            };
+            if let Ok(Some(button)) = element.closest("[data-plugin-uninstall]") {
+                let Some(plugin_id) = button.get_attribute("data-plugin-uninstall") else {
+                    return;
+                };
+                unload_dynamic_plugin(&click_state, &plugin_id);
+                let refresh_state = click_state.clone();
+                spawn_local(async move {
+                    let _ = post_json("/api/marketplace/uninstall", json!({"pluginId":plugin_id}))
+                        .await;
+                    refresh_plugin_management(refresh_state.clone()).await;
+                    sync(&refresh_state);
+                });
+                return;
+            }
+            let Ok(Some(button)) = element.closest("[data-plugin-toggle]") else {
+                return;
+            };
+            let Some(plugin_id) = button.get_attribute("data-plugin-toggle") else {
+                return;
+            };
+            let enabled = click_state
+                .borrow()
+                .marketplace_plugins
+                .iter()
+                .find(|row| row.get("pluginId").and_then(Value::as_str) == Some(plugin_id.as_str()))
+                .and_then(|row| row.get("enabled"))
+                .and_then(Value::as_bool)
+                .unwrap_or(false);
+            let action = if enabled { "disable" } else { "enable" };
+            let refresh_state = click_state.clone();
+            spawn_local(async move {
+                let _ = post_json(
+                    &format!("/api/marketplace/{action}"),
+                    json!({"pluginId":plugin_id}),
+                )
+                .await;
+                if !enabled {
+                    sync_marketplace_plugins(refresh_state.clone()).await;
+                } else {
+                    unload_dynamic_plugin(&refresh_state, &plugin_id);
+                }
+                refresh_plugin_management(refresh_state.clone()).await;
+                sync(&refresh_state);
+            });
+        });
+    if let Some(element) = list.dyn_ref::<web_sys::HtmlElement>() {
+        element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+    }
+    onclick.forget();
+}
+
 fn input_value(id: &str) -> String {
     document()
         .get_element_by_id(id)
@@ -3652,6 +3772,7 @@ fn set_sidebar_tab(tab: &str) {
         ("imageryTab", "tabImagery", "imagery"),
         ("favoritesTab", "tabFavorites", "favorites"),
         ("importTab", "tabImport", "import"),
+        ("pluginsTab", "tabPlugins", "plugins"),
     ] {
         let active = tab == name;
         if let Some(element) = document().get_element_by_id(panel_id) {
@@ -3674,6 +3795,8 @@ fn wire_imagery_panel(state: &Rc<RefCell<FrontendState>>) {
         ("tabLayers", "layers"),
         ("tabImagery", "imagery"),
         ("tabFavorites", "favorites"),
+        ("tabImport", "import"),
+        ("tabPlugins", "plugins"),
     ] {
         if let Some(button) = document().get_element_by_id(id) {
             let onclick = Closure::<dyn FnMut()>::new(move || set_sidebar_tab(tab));
@@ -5083,6 +5206,9 @@ pub fn start() {
     wire_favorites(&state);
     wire_geojson_import(&state);
     wire_layer_search(&state);
+    wire_plugin_management(&state);
+    let plugins_state = state.clone();
+    spawn_local(async move { refresh_plugin_management(plugins_state).await });
     render_geojson_import(&state.borrow());
     let favorites_state = state.clone();
     spawn_local(async move { refresh_favorites(favorites_state).await });

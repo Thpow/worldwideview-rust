@@ -15,6 +15,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Camera adapter registry with caching plus Caltrans, GDOT, TfL, 511NY, WSDOT, NCDOT, and OSM surveillance adapters.
 - Stateless JSON-RPC MCP foundation with initialize/ping/tools-list/resources and server-side entity query tools.
 - Initial maximum-Rust browser shell: entity state, websocket reconciliation, layer counts/status UI, rendering decisions, and Cesium entity update orchestration now run in Rust/WASM; JavaScript is limited to Cesium viewer construction and primitive interop.
+- Marketplace plugin management now has a translated sidebar surface with installed-plugin status, trust badges, enable/disable hot lifecycle handling, and uninstall actions backed by the Rust API.
 - Layer and inactive-source catalog search are now translated, with catalog matches capped at 200 rows to keep the 6,631-source registry responsive.
 - GeoJSON import is now translated into Rust/WASM with upstream-compatible normalization for FeatureCollections, Features, bare geometries, and lat/lon object arrays; imported layers render as independent point layers and can be deleted.
 - Favorites are now translated end-to-end with PostgreSQL-backed persistence, sidebar accessible/inaccessible grouping, selection, deletion, and entity-detail star toggling.

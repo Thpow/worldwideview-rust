@@ -647,6 +647,31 @@ fn apply_theme(state: &Rc<RefCell<FrontendState>>, theme: state::Theme) {
     }
 }
 
+fn wire_region_presets() {
+    const REGIONS: [(&str, f64, f64, f64, f64); 8] = [
+        ("global", 20.0, 0.0, 20_000_000.0, -85.0),
+        ("americas", 15.0, -80.0, 12_000_000.0, -80.0),
+        ("europe", 50.0, 15.0, 6_000_000.0, -75.0),
+        ("mena", 28.0, 42.0, 6_000_000.0, -75.0),
+        ("asiaPacific", 30.0, 105.0, 10_000_000.0, -80.0),
+        ("africa", 2.0, 22.0, 8_000_000.0, -80.0),
+        ("oceania", -25.0, 140.0, 7_000_000.0, -75.0),
+        ("arctic", 80.0, 0.0, 6_000_000.0, -85.0),
+    ];
+    for (id, lat, lon, alt, pitch) in REGIONS {
+        let Some(button) = document().get_element_by_id(&format!("region-{id}")) else {
+            continue;
+        };
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            fly_to(lat, lon, alt, 0.0, pitch, 3.0);
+        });
+        if let Some(element) = button.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
+}
+
 fn wire_theme(state: &Rc<RefCell<FrontendState>>) {
     let Some(select) = document()
         .get_element_by_id("themeSelect")
@@ -3356,6 +3381,7 @@ pub fn start() {
             apply_theme(&state, state::Theme::Black);
         }
     }
+    wire_region_presets();
     wire_theme(&state);
     wire_timeline(&state);
     render_timeline(&state.borrow());

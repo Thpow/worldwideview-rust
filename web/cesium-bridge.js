@@ -659,7 +659,7 @@ window.WwvCesiumBridge = {
     points = viewer.scene.primitives.add(new Cesium.PointPrimitiveCollection());
     billboards = viewer.scene.primitives.add(new Cesium.BillboardCollection({ scene: viewer.scene }));
     labels = viewer.scene.primitives.add(new Cesium.LabelCollection({ scene: viewer.scene }));
-    viewer.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(-30, 25, 18_000_000), duration: 0 });
+    viewer.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(0, 20, 20_000_000), orientation: { heading: 0, pitch: Cesium.Math.toRadians(-85), roll: 0 }, duration: 0 });
     viewer.scene.preRender.addEventListener(() => { updateEntityAnimation(); updateHorizonCulling(); if (tickStackAnimation()) viewer.scene.requestRender(); });
     viewer.camera.moveEnd.addEventListener(() => { rebuildStacks(false); reportCamera(); });
     setTimeout(reportCamera, 1000);

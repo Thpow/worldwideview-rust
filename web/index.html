@@ -207,6 +207,14 @@
           <div class="geojson-modal__footer"><button id="geojsonCancel" class="geojson-btn" type="button">Cancel</button><button id="geojsonConfirm" class="geojson-btn geojson-btn--primary" type="button" disabled>Import Layer</button></div>
         </div>
       </div>
+      <div id="unverifiedPluginOverlay" class="unverified-overlay hidden">
+        <div class="unverified-dialog glass-panel" role="dialog" aria-modal="true" aria-labelledby="unverifiedPluginTitle">
+          <div class="unverified-header"><div class="unverified-icon">⚠</div><h3 id="unverifiedPluginTitle">Unverified Plugins</h3><p id="unverifiedSubtitle"></p></div>
+          <ul id="unverifiedPluginList" class="unverified-list"></ul>
+          <p class="unverified-risk">Unverified plugins run in your browser and could access your session data. Proceed at your own risk.</p>
+          <div class="unverified-actions"><button id="unverifiedDenyAll" class="unverified-deny" type="button">Deny All</button><button id="unverifiedApprove" class="unverified-allow" type="button">Install Selected</button></div>
+        </div>
+      </div>
       <div id="floatingStreamRoot"></div>
       <div id="entityHoverCard" class="entity-info-card hidden"></div>
       <div id="errorToast" class="error-toast hidden"><span class="error-toast__icon">⚠</span><span id="errorToastMessage"></span><button id="errorToastDismiss" type="button" aria-label="Dismiss Error">×</button></div><div id="alertToastStack" class="alert-toast-stack" aria-live="polite"></div>
@@ -217,8 +225,8 @@
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
     <script src="/vendor/hls/hls.min.js"></script>
-    <script src="/cesium-bridge.js?v=0.108.0"></script>
+    <script src="/cesium-bridge.js?v=0.109.0"></script>
     <script src="/api/public-config.js"></script>
-    <script type="module" src="/app.js?v=0.108.0"></script>
+    <script type="module" src="/app.js?v=0.109.0"></script>
   </body>
 </html>

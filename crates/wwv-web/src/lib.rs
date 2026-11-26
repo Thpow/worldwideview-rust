@@ -7,7 +7,7 @@
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::cell::{Cell, RefCell};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 use wasm_bindgen::prelude::*;
 use wasm_bindgen::JsCast;
@@ -85,6 +85,8 @@ extern "C" {
 struct ManifestSummary {
     id: String,
     name: String,
+    #[serde(default)]
+    trust: Option<String>,
     #[serde(default)]
     rendering: Option<RenderingConfig>,
     #[serde(rename = "mcpTools", default)]
@@ -185,6 +187,9 @@ struct FrontendState {
     layer_search_query: String,
     source_catalog_search_query: String,
     marketplace_plugins: Vec<Value>,
+    pending_unverified_plugins: Vec<Value>,
+    unverified_selected: BTreeSet<String>,
+    unverified_dialog_loading: bool,
     plugin_updates: BTreeMap<String, String>,
     checking_plugin_updates: bool,
     updating_plugin: Option<String>,
@@ -398,6 +403,7 @@ impl FrontendState {
 
 thread_local! {
     static MARKETPLACE_SYNC_IN_FLIGHT: RefCell<bool> = const { RefCell::new(false) };
+    static MARKETPLACE_LAST_SYNC_MS: Cell<f64> = const { Cell::new(0.0) };
     static APP_STATE: RefCell<Option<Rc<RefCell<FrontendState>>>> = const { RefCell::new(None) };
     static STREAM_RECONNECT_ATTEMPTS: RefCell<u32> = const { RefCell::new(0) };
     static GLOBE_SESSION_ID: RefCell<Option<String>> = const { RefCell::new(None) };
@@ -2513,6 +2519,158 @@ fn wire_panel_toggles(state: &Rc<RefCell<FrontendState>>) {
         onresize.forget();
     }
     render_panel_toggles(&state.borrow());
+}
+
+fn render_unverified_dialog(state: &FrontendState) {
+    let Some(overlay) = document().get_element_by_id("unverifiedPluginOverlay") else {
+        return;
+    };
+    overlay
+        .class_list()
+        .toggle_with_force("hidden", state.pending_unverified_plugins.is_empty())
+        .ok();
+    let count = state.pending_unverified_plugins.len();
+    set_text(
+        "unverifiedSubtitle",
+        &format!(
+            "{count} plugin{} not verified by WorldWideView. Select which to install.",
+            if count == 1 { "" } else { "s" }
+        ),
+    );
+    if let Some(list) = document().get_element_by_id("unverifiedPluginList") {
+        let html = state
+            .pending_unverified_plugins
+            .iter()
+            .filter_map(|manifest| {
+                let id = manifest.get("id").and_then(Value::as_str)?;
+                let name = manifest
+                    .get("name")
+                    .and_then(Value::as_str)
+                    .unwrap_or(id);
+                let checked = if state.unverified_selected.contains(id) {
+                    " checked"
+                } else {
+                    ""
+                };
+                Some(format!(
+                    r#"<li class="unverified-item" data-unverified-id="{}"><input type="checkbox" class="unverified-checkbox"{} /><span>{}</span></li>"#,
+                    escape_html(id),
+                    checked,
+                    escape_html(name)
+                ))
+            })
+            .collect::<String>();
+        list.set_inner_html(&html);
+    }
+    if let Some(button) = document()
+        .get_element_by_id("unverifiedApprove")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let selected = state.unverified_selected.len();
+        button.set_text_content(Some(&if state.unverified_dialog_loading {
+            "Installing…".to_owned()
+        } else {
+            format!("Install Selected ({selected})")
+        }));
+        if state.unverified_dialog_loading || selected == 0 {
+            button.set_attribute("disabled", "").ok();
+        } else {
+            button.remove_attribute("disabled").ok();
+        }
+    }
+}
+
+fn wire_unverified_dialog(state: &Rc<RefCell<FrontendState>>) {
+    let Some(overlay) = document()
+        .get_element_by_id("unverifiedPluginOverlay")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    else {
+        return;
+    };
+    let click_state = state.clone();
+    let onclick =
+        Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+            let Some(target) = event
+                .target()
+                .and_then(|target| target.dyn_into::<web_sys::Element>().ok())
+            else {
+                return;
+            };
+            if target
+                .closest("#unverifiedDenyAll")
+                .ok()
+                .flatten()
+                .is_some()
+            {
+                let pending = click_state.borrow().pending_unverified_plugins.clone();
+                for manifest in &pending {
+                    if let Some(id) = manifest.get("id").and_then(Value::as_str) {
+                        deny_unverified_plugin(id);
+                    }
+                }
+                {
+                    let mut borrowed = click_state.borrow_mut();
+                    borrowed.pending_unverified_plugins.clear();
+                    borrowed.unverified_selected.clear();
+                    borrowed.unverified_dialog_loading = false;
+                }
+                render_unverified_dialog(&click_state.borrow());
+                return;
+            }
+            if target
+                .closest("#unverifiedApprove")
+                .ok()
+                .flatten()
+                .is_some()
+            {
+                let (approved_ids, pending) = {
+                    let borrowed = click_state.borrow();
+                    (
+                        borrowed.unverified_selected.clone(),
+                        borrowed.pending_unverified_plugins.clone(),
+                    )
+                };
+                if approved_ids.is_empty() {
+                    return;
+                }
+                for manifest in &pending {
+                    if let Some(id) = manifest.get("id").and_then(Value::as_str) {
+                        if approved_ids.contains(id) {
+                            approve_unverified_plugin(id);
+                        }
+                    }
+                }
+                click_state.borrow_mut().unverified_dialog_loading = true;
+                render_unverified_dialog(&click_state.borrow());
+                {
+                    let mut borrowed = click_state.borrow_mut();
+                    borrowed.pending_unverified_plugins.clear();
+                    borrowed.unverified_selected.clear();
+                    borrowed.unverified_dialog_loading = false;
+                }
+                render_unverified_dialog(&click_state.borrow());
+                let next_state = click_state.clone();
+                spawn_local(async move { sync_marketplace_plugins(next_state).await });
+                return;
+            }
+            let Ok(Some(item)) = target.closest("[data-unverified-id]") else {
+                return;
+            };
+            let Some(plugin_id) = item.get_attribute("data-unverified-id") else {
+                return;
+            };
+            let mut borrowed = click_state.borrow_mut();
+            if borrowed.unverified_selected.contains(&plugin_id) {
+                borrowed.unverified_selected.remove(&plugin_id);
+            } else {
+                borrowed.unverified_selected.insert(plugin_id);
+            }
+            drop(borrowed);
+            render_unverified_dialog(&click_state.borrow());
+        });
+    overlay.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+    onclick.forget();
+    render_unverified_dialog(&state.borrow());
 }
 
 fn render_ui(state: &FrontendState) {
@@ -5245,6 +5403,48 @@ fn schedule_dynamic_plugin_fetch(
     closure.forget();
 }
 
+fn local_storage_string_set(key: &str) -> BTreeSet<String> {
+    let Some(storage) = web_sys::window().and_then(|window| window.local_storage().ok().flatten())
+    else {
+        return BTreeSet::new();
+    };
+    storage
+        .get_item(key)
+        .ok()
+        .flatten()
+        .and_then(|raw| serde_json::from_str::<Vec<String>>(&raw).ok())
+        .unwrap_or_default()
+        .into_iter()
+        .collect()
+}
+
+fn write_local_storage_string_set(key: &str, values: &BTreeSet<String>) {
+    let Some(storage) = web_sys::window().and_then(|window| window.local_storage().ok().flatten())
+    else {
+        return;
+    };
+    let values = values.iter().cloned().collect::<Vec<_>>();
+    if let Ok(raw) = serde_json::to_string(&values) {
+        storage.set_item(key, &raw).ok();
+    }
+}
+
+fn approve_unverified_plugin(plugin_id: &str) {
+    let mut approved = local_storage_string_set("wwv_approved_unverified_plugins");
+    approved.insert(plugin_id.to_owned());
+    write_local_storage_string_set("wwv_approved_unverified_plugins", &approved);
+    let mut denied = local_storage_string_set("wwv_denied_unverified_plugins");
+    if denied.remove(plugin_id) {
+        write_local_storage_string_set("wwv_denied_unverified_plugins", &denied);
+    }
+}
+
+fn deny_unverified_plugin(plugin_id: &str) {
+    let mut denied = local_storage_string_set("wwv_denied_unverified_plugins");
+    denied.insert(plugin_id.to_owned());
+    write_local_storage_string_set("wwv_denied_unverified_plugins", &denied);
+}
+
 fn dynamic_plugin_disabled(plugin_id: &str) -> bool {
     let Some(storage) = web_sys::window().and_then(|window| window.local_storage().ok().flatten())
     else {
@@ -5280,10 +5480,21 @@ async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
         .cloned()
         .unwrap_or_default();
     let mut loaded_any = false;
+    let approved_unverified = local_storage_string_set("wwv_approved_unverified_plugins");
+    let denied_unverified = local_storage_string_set("wwv_denied_unverified_plugins");
+    let mut new_pending = Vec::new();
     for manifest_value in manifests {
         let Ok(summary) = serde_json::from_value::<ManifestSummary>(manifest_value.clone()) else {
             continue;
         };
+        if summary.trust.as_deref() == Some("unverified")
+            && !approved_unverified.contains(&summary.id)
+        {
+            if !denied_unverified.contains(&summary.id) {
+                new_pending.push(manifest_value.clone());
+            }
+            continue;
+        }
         if dynamic_plugin_disabled(&summary.id)
             || state.borrow().dynamic_plugins.contains_key(&summary.id)
         {
@@ -5386,6 +5597,35 @@ async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
         schedule_dynamic_plugin_fetch(state.clone(), plugin_id, scheduled_interval_ms);
         loaded_any = true;
     }
+    if !new_pending.is_empty() {
+        let mut borrowed = state.borrow_mut();
+        let existing = borrowed
+            .pending_unverified_plugins
+            .iter()
+            .filter_map(|manifest| {
+                manifest
+                    .get("id")
+                    .and_then(Value::as_str)
+                    .map(str::to_owned)
+            })
+            .collect::<BTreeSet<_>>();
+        for manifest in new_pending {
+            let Some(id) = manifest
+                .get("id")
+                .and_then(Value::as_str)
+                .map(str::to_owned)
+            else {
+                continue;
+            };
+            if existing.contains(&id) {
+                continue;
+            }
+            borrowed.unverified_selected.insert(id);
+            borrowed.pending_unverified_plugins.push(manifest);
+        }
+        drop(borrowed);
+        render_unverified_dialog(&state.borrow());
+    }
     if loaded_any {
         publish_state_catalog(state.clone()).await;
         sync(&state);
@@ -5399,6 +5639,18 @@ fn wire_marketplace_focus_sync(state: &Rc<RefCell<FrontendState>>) {
     };
     let focus_state = state.clone();
     let onfocus = Closure::<dyn FnMut()>::new(move || {
+        let now = js_sys::Date::now();
+        let should_sync = MARKETPLACE_LAST_SYNC_MS.with(|last| {
+            if now - last.get() < 1_500.0 {
+                false
+            } else {
+                last.set(now);
+                true
+            }
+        });
+        if !should_sync {
+            return;
+        }
         let next_state = focus_state.clone();
         spawn_local(async move { sync_marketplace_plugins(next_state).await });
     });
@@ -7762,6 +8014,7 @@ pub fn start() {
     wire_plugin_management(&state);
     wire_data_config_panel(&state);
     wire_feedback(&state);
+    wire_unverified_dialog(&state);
     wire_floating_stream_refresh();
     wire_panel_toggles(&state);
     wire_service_keys(&state);

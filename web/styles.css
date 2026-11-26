@@ -10,6 +10,16 @@
   --amber: #f59e0b;
 }
 
+
+[data-theme='black']{color-scheme:dark;--bg:#09090b;--glass:rgba(9,9,11,.78);--line:rgba(255,255,255,.12);--text:#fff;--muted:#a1a1aa;--cyan:#fff;--green:#22c55e;--amber:#f59e0b}
+[data-theme='dark']{color-scheme:dark;--bg:#171717;--glass:rgba(38,38,38,.86);--line:rgba(255,255,255,.15);--text:#fff;--muted:#a3a3a3;--cyan:#fff;--green:#22c55e;--amber:#f59e0b}
+[data-theme='light']{color-scheme:light;--bg:#f4f4f5;--glass:rgba(255,255,255,.88);--line:rgba(0,0,0,.14);--text:#18181b;--muted:#71717a;--cyan:#18181b;--green:#16a34a;--amber:#d97706}
+[data-theme='legacy']{color-scheme:dark;--bg:#050914;--glass:rgba(5,9,20,.78);--line:rgba(255,255,255,.12);--text:#fff;--muted:#94a3b8;--cyan:#22d3ee;--green:#22c55e;--amber:#f59e0b}
+[data-theme='tactical']{color-scheme:dark;--bg:#0a0a0a;--glass:#111;--line:#2a2a2a;--text:#d4d4d4;--muted:#777;--cyan:#e67e22;--green:#27ae60;--amber:#e67e22}
+[data-theme='tactical'] body{font-family:'JetBrains Mono',ui-monospace,monospace}
+.theme-select{height:32px;border:1px solid var(--line);border-radius:10px;color:var(--text);background:rgba(8,20,38,.72);padding:0 7px;font-size:11px}
+[data-theme='light'] .theme-select{background:rgba(255,255,255,.8)}
+
 * { box-sizing: border-box; }
 html, body, #app, #cesiumContainer { width: 100%; height: 100%; margin: 0; }
 body { overflow: hidden; background: var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, sans-serif; }

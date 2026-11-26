@@ -80,6 +80,27 @@ pub enum Theme {
 }
 
 impl Theme {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Dark => "dark",
+            Self::Light => "light",
+            Self::Legacy => "legacy",
+            Self::Black => "black",
+            Self::Tactical => "tactical",
+        }
+    }
+
+    pub fn parse(value: &str) -> Option<Self> {
+        match value {
+            "dark" => Some(Self::Dark),
+            "light" => Some(Self::Light),
+            "legacy" => Some(Self::Legacy),
+            "black" => Some(Self::Black),
+            "tactical" => Some(Self::Tactical),
+            _ => None,
+        }
+    }
+
     pub fn next(self) -> Self {
         match self {
             Self::Dark => Self::Tactical,
@@ -526,6 +547,10 @@ impl AppStore {
 
     pub fn toggle_theme(&mut self) {
         self.theme = self.theme.next();
+    }
+
+    pub fn set_theme(&mut self, theme: Theme) {
+        self.theme = theme;
     }
 
     pub fn set_selected_entity(&mut self, entity: Option<GeoEntity>) {

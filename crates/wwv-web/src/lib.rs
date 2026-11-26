@@ -629,6 +629,45 @@ fn schedule_timeline_tick(state: Rc<RefCell<FrontendState>>) {
     closure.forget();
 }
 
+fn apply_theme(state: &Rc<RefCell<FrontendState>>, theme: state::Theme) {
+    state.borrow_mut().store.set_theme(theme);
+    if let Some(storage) =
+        web_sys::window().and_then(|window| window.local_storage().ok().flatten())
+    {
+        let _ = storage.set_item("wwv-theme", theme.as_str());
+    }
+    if let Some(root) = document().document_element() {
+        let _ = root.set_attribute("data-theme", theme.as_str());
+    }
+    if let Some(select) = document()
+        .get_element_by_id("themeSelect")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlSelectElement>().ok())
+    {
+        select.set_value(theme.as_str());
+    }
+}
+
+fn wire_theme(state: &Rc<RefCell<FrontendState>>) {
+    let Some(select) = document()
+        .get_element_by_id("themeSelect")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlSelectElement>().ok())
+    else {
+        return;
+    };
+    let control_state = state.clone();
+    let onchange = Closure::<dyn FnMut()>::new(move || {
+        let theme = document()
+            .get_element_by_id("themeSelect")
+            .and_then(|element| element.dyn_into::<web_sys::HtmlSelectElement>().ok())
+            .and_then(|select| state::Theme::parse(&select.value()));
+        if let Some(theme) = theme {
+            apply_theme(&control_state, theme);
+        }
+    });
+    select.set_onchange(Some(onchange.as_ref().unchecked_ref()));
+    onchange.forget();
+}
+
 fn wire_timeline(state: &Rc<RefCell<FrontendState>>) {
     if let Some(input) = timeline_input("playbackMode") {
         let control_state = state.clone();
@@ -3306,6 +3345,18 @@ pub fn start() {
     connect_command_stream(state.clone(), session_id.clone());
     schedule_mcp_relay(session_id.clone());
     wire_auth(&state, &session_id);
+    if let Some(storage) =
+        web_sys::window().and_then(|window| window.local_storage().ok().flatten())
+    {
+        if let Ok(Some(saved)) = storage.get_item("wwv-theme") {
+            if let Some(theme) = state::Theme::parse(&saved) {
+                apply_theme(&state, theme);
+            }
+        } else {
+            apply_theme(&state, state::Theme::Black);
+        }
+    }
+    wire_theme(&state);
     wire_timeline(&state);
     render_timeline(&state.borrow());
     schedule_timeline_tick(state.clone());

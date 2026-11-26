@@ -16,7 +16,7 @@
           <h1>Global intelligence globe</h1>
         </div>
         <div class="status">
-          <button id="alertsButton" class="alerts-button" type="button" aria-label="Alerts">Alerts<span id="alertBadge" class="alert-badge hidden">0</span></button>
+          <select id="themeSelect" class="theme-select" aria-label="Theme"><option value="dark">Dark</option><option value="black" selected>Black</option><option value="light">Light</option><option value="legacy">Legacy</option><option value="tactical">Tactical</option></select><button id="alertsButton" class="alerts-button" type="button" aria-label="Alerts">Alerts<span id="alertBadge" class="alert-badge hidden">0</span></button>
           <button id="authButton" class="auth-button" type="button">Sign in</button>
           <span id="connectionDot" class="dot offline"></span>
           <span id="connectionText">connecting</span>
@@ -88,6 +88,6 @@
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
     <script src="/cesium-bridge.js"></script>
-    <script type="module" src="/app.js?v=0.56.0"></script>
+    <script type="module" src="/app.js?v=0.57.0"></script>
   </body>
 </html>

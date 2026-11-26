@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://health.data.ny.gov/resource/335g-tik5.json?$limit=5000"
+  },
+  "description": "The Institutional Provider Network Data displays information on health facilities and ancillary service providers (for example: hospitals, labs, home care agencies) participating in health plan networks through the months of October to the end of December, 2018. Plan network data is collected from Medicaid, Commercial, and Exchange plans on a quarterly basis by the Department of Health, including managed care plans, as well as PPO/EPO plans.",
+  "format": "declarative",
+  "id": "socrata.335gtik5.eacfe086",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Institutional Provider Network Data: 2018 Quarter 4",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "health facility",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://health.data.ny.gov/d/335g-tik5",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "335g-tik5",
+    "sourceDomain": "health.data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

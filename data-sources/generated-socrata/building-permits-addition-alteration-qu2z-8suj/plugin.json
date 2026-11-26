@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cambridgema.gov/resource/qu2z-8suj.json?$limit=5000"
+  },
+  "description": "List of permits related to the construction or the alteration of existing buildings in Cambridge. These permits cover construction that changes the structure, the footprint, or the volume of the building. This includes decks, porches, and additions, as well any reconstruction, renovation or repair to an existing structure. This dataset derives from Cambridge's ViewPoint permitting system.",
+  "format": "declarative",
+  "id": "socrata.qu2z8suj.7de265d6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Building Permits: Addition/Alteration",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "food inspection",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/qu2z-8suj",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "qu2z-8suj",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

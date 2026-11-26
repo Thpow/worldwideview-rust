@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.calgary.ca/resource/g9s5-qhu5.json?$limit=5000"
+  },
+  "description": "This dataset is collected by the Calgary Region Airshed Zone (CRAZ) and submitted to Alberta Environment and Parks (AEP). AEP provides access to air quality data at its air quality stations. The near real-time data has not had quality assurance processes completed for it. Please use at your own discretion.",
+  "format": "declarative",
+  "id": "socrata.g9s5qhu5.5682fa2a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Air Quality Data (near real-time)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "air quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.calgary.ca/d/g9s5-qhu5",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "g9s5-qhu5",
+    "sourceDomain": "data.calgary.ca",
+    "updateStrategy": "poll"
+  }
+}

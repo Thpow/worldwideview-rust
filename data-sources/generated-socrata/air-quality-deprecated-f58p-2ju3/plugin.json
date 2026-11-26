@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.winnipeg.ca/resource/f58p-2ju3.json?$limit=5000"
+  },
+  "description": "Due to issues with the data source this dataset is no longer being maintained. Updates may resume in the future if a new data source is procured. The original description can be found below:  Air quality data collected every 5 minutes via a network of sensors deployed throughout the city. The devices record particulate matter (PM2.5), temperature and humidity.  Although you can develop an application using this data, we recommend you use the real time API located at: https://winnipeg-aq-sta.sensorup.com/v1.0 (Developer documentation here http://developers.sensorup.com/docs/) as this data is collected for historical purposes.",
+  "format": "declarative",
+  "id": "socrata.f58p2ju3.69ca7a3a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Air Quality (deprecated)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "air quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.winnipeg.ca/d/f58p-2ju3",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "f58p-2ju3",
+    "sourceDomain": "data.winnipeg.ca",
+    "updateStrategy": "poll"
+  }
+}

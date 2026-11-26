@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.bts.gov/resource/xnub-2sc4.json?$limit=5000"
+  },
+  "description": "Airports with scheduled service and intercity bus and intercity rail (Amtrak/Alaska rail) facilities for years 2006, 2012, 2018, and 2021. Used to find rural areas with access to one or more of these transportation modes: https://data.bts.gov/Research-and-Statistics/Access-to-Intercity-Air-Bus-and-Rail-Transportatio/m2bh-93w3 .   Airports with scheduled service and intercity bus and intercity rail (Amtrak/Alaska rail) facilities for years 2006, 2012, 2018, and 2023. Used to find rural areas with access to one or more of these transportation modes: https://data.bts.gov/Research-and-Statistics/Access-to-Intercity-Air-Bus-and-Rail-Transportatio/m2bh-93w3 . In 2021, bus stops are from the Intercity Bus Atlas (https://geodata.bts.gov/datasets/usdot::intercity-bus-atlas-stops/explore). To allow ",
+  "format": "declarative",
+  "id": "socrata.xnub2sc4.c340a215",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "socrata-open-data"
+  ],
+  "name": "Intercity Air, Bus, and Rail Transportation Facilities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#60a5fa",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "airport",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.bts.gov/d/xnub-2sc4",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "xnub-2sc4",
+    "sourceDomain": "data.bts.gov",
+    "updateStrategy": "poll"
+  }
+}

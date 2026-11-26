@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.data.act.gov.au/resource/6jn4-m8rx.json?$limit=5000"
+  },
+  "description": "<b>DATASET DISCLAIMER: Spatial location of road crashes within the ACT from 2015 to 2025 that have been reported by the Police or the Public through the AFP Crash Report Form. This dataset only represents crashes that have been reported using the AFP Crash Report Form, and any crashes which have been reported through other channels are not displayed within this dataset.  Note that this data may not represent the exact spatial location of each reported road crash, as the points of each crash are purely indicative of the intersection or midblock location as indicated by the point attributes. Crashes are reviewed on an annual basis, so the existing data may change over time as a result of this review.</b>",
+  "format": "declarative",
+  "id": "socrata.6jn4m8rx.52b8e2fe",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "ACT Road Crash Data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "severe weather",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.data.act.gov.au/d/6jn4-m8rx",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "6jn4-m8rx",
+    "sourceDomain": "www.data.act.gov.au",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.brla.gov/resource/7y8j-nrht.json?$limit=5000"
+  },
+  "description": "Crime incident reports beginning January 1, 2021. Includes records for all crimes such as burglaries (vehicle, residential and non-residential), robberies (individual and business), auto theft, homicides and other crimes against people, property and society that occurred within the Parish of East Baton Rouge and responded to by the East Baton Rouge Parish Sheriff's Office.    Please see the disclaimer attachment in the About section of the primer page.",
+  "format": "declarative",
+  "id": "socrata.7y8jnrht.5ebbb537",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "EBR Sheriff's Office Crime Incidents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "crime incidents",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.brla.gov/d/7y8j-nrht",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "7y8j-nrht",
+    "sourceDomain": "data.brla.gov",
+    "updateStrategy": "poll"
+  }
+}

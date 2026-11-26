@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datahub.transportation.gov/resource/xp92-5xme.json?$limit=5000"
+  },
+  "description": "A highway-rail crossing is a location where a public highway, road, street, or private roadway, including associated sidewalks and pathways, crosses one or more railroad tracks. All such crossings are reported by railroads and state Department of Transportations to the FRA on Form FRA F 6180.71 U.S. DOT Crossing Inventory Form. Each location has an assigned U.S. DOT Grade Crossing Identification Number, or crossing ID.  This dataset is the source dataset and contains raw data values. It replaced the legacy data download (https://safetydata.fra.dot.gov/OfficeofSafety/publicsite/DownloadCrossingInventoryData.aspx). To download data that contains data in a user-friendly human-readable format, please reference https://data.transportation.gov/Railroads/Crossing-Inventory-Data-Current/m2f8-22s6.",
+  "format": "declarative",
+  "id": "socrata.xp925xme.74ec4ec2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Crossing Inventory Source Data (Form 71) - Current",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "rail station",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.transportation.gov/d/xp92-5xme",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "xp92-5xme",
+    "sourceDomain": "datahub.transportation.gov",
+    "updateStrategy": "poll"
+  }
+}

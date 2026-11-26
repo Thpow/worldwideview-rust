@@ -42,6 +42,7 @@ WWV_DATA_SOURCE_PROFILE=core        # default; also: generated, community, all, 
 WWV_ENABLED_SOURCES=earth.nasa-eonet-events,arcgis.example.l0
 WWV_DISABLED_SOURCES=earth.opensky-aircraft
 WWV_SOURCE_HTTP_TIMEOUT_MS=30000
+WWV_INGEST_CONCURRENCY=8
 ```
 
 Default activation is `core` because `all` may mean 1000+ independent network feeds. Generated and community sources are fully integrated and discoverable in the manifest catalog, but polling is opt-in so operators control bandwidth, rate limits, memory, and entity budgets. `WWV_ENABLED_SOURCES` can activate individual generated/community sources without enabling a whole profile.
@@ -85,7 +86,7 @@ When the Rust entity, manifest, validation, rendering, or streaming contract cha
 
 ## Current package families
 
-Current synchronized catalog: **1026 packages** (26 curated core + 1000 generated ArcGIS), generated from 22445 discovered candidate ArcGIS services.
+Current synchronized catalog: **1276 packages** (26 curated core + 1000 generated ArcGIS + 250 validated Socrata), generated from 22445 discovered candidate ArcGIS services and 1834 geospatial-looking Socrata datasets.
 
 
 - `data-sources/core`: curated high-value global/near-global feeds such as earthquakes/ISS (native built-ins), NASA EONET, NOAA alerts/buoys/tides/aurora, GDACS, OpenSky, ADS-B aggregators, Launch Library, PeeringDB, RIPE Atlas, OurAirports, WRI power plants, Natural Earth, submarine cable landing points, UNESCO, World Bank, optional NASA FIRMS, and optional OpenAQ.

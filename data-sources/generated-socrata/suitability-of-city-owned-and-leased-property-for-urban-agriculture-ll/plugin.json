@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/4e2n-s75z.json?$limit=5000"
+  },
+  "description": "List of City-Owned and Operated Real Property. List fulfils requirements of Local Law 48 of 2011. Among other property information, list includes an assessment provided by the Department of Parks and Recreation regarding the potential suitability of parcels for urban agriculture.",
+  "format": "declarative",
+  "id": "socrata.4e2ns75z.19a35e6a",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Suitability of City-Owned and Leased Property for Urban Agriculture (LL 48 of 2011)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "agriculture",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/4e2n-s75z",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "4e2n-s75z",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.cityofgainesville.org/resource/iecn-3sxx.json?$limit=5000"
+  },
+  "description": "This dataset shows information about each traffic crash since 2011 on city streets within the City of Gainesville limits and under the jurisdiction of Gainesville Police Department (GPD).  Data shown are more than 60 days from when accidents occurred due to Florida Statutes 316.066.  Disclaimer: In 2021, Florida reporting of crime data began a transition from Summary Reporting System (SRS) to National Incident-Based Reporting System (NIBRS), causing an effect on crime statistics reported by Law Enforcement Agencies such as the Gainesville Police Department who made this transition on November 16, 2021.  The effect would be an increase in crime due to the elimination of the SRS Hierarchy Rule which collected only the most serious offense in an incident while NIBRS will now capture up to 10 ",
+  "format": "declarative",
+  "id": "socrata.iecn3sxx.10be5af2",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Traffic Crashes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "crime incidents",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofgainesville.org/d/iecn-3sxx",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "iecn-3sxx",
+    "sourceDomain": "data.cityofgainesville.org",
+    "updateStrategy": "poll"
+  }
+}

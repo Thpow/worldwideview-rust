@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.marincounty.gov/resource/88ua-5nh2.json?$limit=5000"
+  },
+  "description": "Contains results of weekly water samples collected at beaches in Marin County, CA.  The weekly samples are collected and analyzed for Total Coliform, E. coli, and Enterococcus bacteria. Advisories are posted at a beach when a recreational standard for these indicator organism is exceeded. \r \r Weekly results are published each year starting in April and continuing through October.  Sample results in this dataset start with the week of May 29, 2017.\r \r If a sample result is labeled \"N/A\" it means that no results are available from the beach location that week.",
+  "format": "declarative",
+  "id": "socrata.88ua5nh2.6d777e85",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Beach Water Quality",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.marincounty.gov/d/88ua-5nh2",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "88ua-5nh2",
+    "sourceDomain": "data.marincounty.gov",
+    "updateStrategy": "poll"
+  }
+}

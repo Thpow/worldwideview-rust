@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/s4ws-tdws.json?$limit=5000"
+  },
+  "description": "Environment Canada Data Licence Agreement:  http://climate.weather.gc.ca/prods_servs/attachment1_e.html  Environment Canada Terms and Conditions:  http://www.ec.gc.ca/default.asp?lang=En&xml=5830C36B-1773-4E3E-AF8C-B21F54633E0A  Environment Canada Quality of Historic Weather Data Statement:  http://climate.weather.gc.ca/climate_data/data_quality_e.html  Please direct any inquiries directly to Environment Canada:  http://climate.weather.gc.ca/contactus/contact_us_e.html",
+  "format": "declarative",
+  "id": "socrata.s4wstdws.3d090b8a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Weather Data (Daily) - Environment Canada",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "weather station",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/s4ws-tdws",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "s4ws-tdws",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

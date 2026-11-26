@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://www.data.act.gov.au/resource/n2kg-qkwj.json?$limit=5000"
+  },
+  "description": "On Road Cyclist Crashes between 2015 and 2025, which have been reported by the Police or the Public through the AFP Crash Report Form.  Please note; Although crash data is updated on regular basis it will always have a backlog of entries hence it is not a true reflection of the up to date crash locations.   Crash locations are only indicative and may not reflect an accurate position of persons involved in an incident. Casualty crashes are occasionally omitted from some maps or crash reports if they are still under investigation.",
+  "format": "declarative",
+  "id": "socrata.n2kgqkwj.727dbd3f",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Cyclist Crashes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "emergency incidents",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.data.act.gov.au/d/n2kg-qkwj",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "n2kg-qkwj",
+    "sourceDomain": "www.data.act.gov.au",
+    "updateStrategy": "poll"
+  }
+}

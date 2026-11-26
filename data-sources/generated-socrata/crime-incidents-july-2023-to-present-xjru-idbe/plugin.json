@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.princegeorgescountymd.gov/resource/xjru-idbe.json?$limit=5000"
+  },
+  "description": "The Prince George\u2019s County Police Department (PGPD) provides the displayed data as a service to our community. The included data does not represent every call for service handled by PGPD. Information is provided regarding traffic accidents, assaults, burglaries, homicides, robberies, sex offenses, stolen vehicles, thefts and vandalisms where a report has been written. Included information for any of these events has been modified to remove specific address location. In order to provide victim confidentiality, address numbers have been rounded to closest hundred block and any mapped locations will show occurrence based on the street centerline. We hope you will find this information useful.",
+  "format": "declarative",
+  "id": "socrata.xjruidbe.4b50fcf7",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Crime Incidents July 2023 to Present",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "crime incidents",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.princegeorgescountymd.gov/d/xjru-idbe",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "xjru-idbe",
+    "sourceDomain": "data.princegeorgescountymd.gov",
+    "updateStrategy": "poll"
+  }
+}

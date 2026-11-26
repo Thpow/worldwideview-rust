@@ -1,6 +1,9 @@
 use crate::EntitySource;
+use std::collections::hash_map::DefaultHasher;
+use std::hash::{Hash, Hasher};
 use std::sync::Arc;
 use std::time::Duration;
+use tokio::sync::Semaphore;
 use tokio::task::JoinHandle;
 use tracing::{error, info};
 use wwv_core::{DataBus, EntityStore, LayerEvent, SeederHealth};
@@ -51,16 +54,29 @@ impl IngestScheduler {
     }
 
     pub fn start(self, store: EntityStore, bus: DataBus) -> Vec<JoinHandle<()>> {
+        let concurrency = std::env::var("WWV_INGEST_CONCURRENCY")
+            .ok()
+            .and_then(|value| value.parse::<usize>().ok())
+            .filter(|value| *value > 0)
+            .unwrap_or(8);
+        let fetch_permits = Arc::new(Semaphore::new(concurrency));
         self.registrations
             .into_iter()
             .filter(|registration| registration.enabled)
             .map(|registration| {
                 let store = store.clone();
                 let bus = bus.clone();
+                let fetch_permits = fetch_permits.clone();
                 tokio::spawn(async move {
                     let layer_id = registration.source.layer_id().to_owned();
+                    let mut hasher = DefaultHasher::new();
+                    layer_id.hash(&mut hasher);
                     let interval_ms =
                         registration.interval.as_millis().min(u64::MAX as u128) as u64;
+                    let stagger_ms = (hasher.finish() % 30_000).min(interval_ms / 10);
+                    if stagger_ms > 0 {
+                        tokio::time::sleep(Duration::from_millis(stagger_ms)).await;
+                    }
                     let expected_max_age_ms = interval_ms.saturating_mul(2).saturating_add(1_000);
                     let mut health = SeederHealth {
                         interval_ms: Some(interval_ms),
@@ -70,7 +86,10 @@ impl IngestScheduler {
                     let mut interval = tokio::time::interval(registration.interval);
                     loop {
                         interval.tick().await;
-                        match registration.source.fetch_entities().await {
+                        let permit = fetch_permits.clone().acquire_owned().await;
+                        let result = registration.source.fetch_entities().await;
+                        drop(permit);
+                        match result {
                             Ok(entities) => {
                                 let count = entities.len();
                                 health.last_run = Some(chrono::Utc::now().timestamp_millis());

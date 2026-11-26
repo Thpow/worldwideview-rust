@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://health.data.ny.gov/resource/aruj-fgbm.json?$limit=5000"
+  },
+  "description": "The New York State Nursing Home Quality Initiative (NHQI) is an annual quality and performance evaluation project to improve the quality of care for residents in Medicaid-certified nursing facilities across New York State. The current NHQI is based on the previous calendar year\u00b4s performance. Nursing homes are awarded points for quality and performance measures in the components of Quality, Compliance, and Efficiency. Specific deficiencies cited during the health inspection survey process are also incorporated into the results. The points for all measures are then summed to create an overall score for each facility. Facilities are ranked into quintiles based on their overall scores. Quintile one represents the top-performing facilities, while quintile five represents the lowest-performing.",
+  "format": "declarative",
+  "id": "socrata.arujfgbm.42db6b4f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Nursing Home Quality Initiative: Beginning 2012",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "health facility",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://health.data.ny.gov/d/aruj-fgbm",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "aruj-fgbm",
+    "sourceDomain": "health.data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

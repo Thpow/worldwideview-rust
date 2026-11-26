@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.colorado.gov/resource/tuvj-xz3m.json?$limit=5000"
+  },
+  "description": "Restaurant Inspection data for food service facilities within Boulder County, CO provided by Boulder County. To see new, up-to-date data, go to this link: https://data.colorado.gov/Health/Restaurant-Inspections-in-Boulder-County-2025-pres/6ytb-f2cq/about_data",
+  "format": "declarative",
+  "id": "socrata.tuvjxz3m.e1f6ee50",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Restaurant Inspections in Boulder County (2013-2025)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "food inspection",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.colorado.gov/d/tuvj-xz3m",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "tuvj-xz3m",
+    "sourceDomain": "data.colorado.gov",
+    "updateStrategy": "poll"
+  }
+}

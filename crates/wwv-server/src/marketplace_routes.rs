@@ -239,6 +239,114 @@ async fn disable(
     set_enabled(s, h, b, false).await
 }
 
+async fn disabled_builtins(State(state): State<AppState>) -> Json<Value> {
+    let disabled_ids = if let Some(database) = state.database.as_ref() {
+        list_installed_plugins(database.pool(), None)
+            .await
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|plugin| plugin.version == "built-in" && !plugin.enabled)
+            .map(|plugin| plugin.plugin_id)
+            .collect::<Vec<_>>()
+    } else {
+        vec![]
+    };
+    Json(json!({"disabledIds":disabled_ids}))
+}
+
+async fn check_updates(
+    State(state): State<AppState>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    if state.demo_mode {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "Plugin management is disabled on this instance",
+        ));
+    }
+    let installed = if let Some(database) = state.database.as_ref() {
+        list_installed_plugins(database.pool(), None)
+            .await
+            .map_err(|_| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "Failed to check for updates",
+                )
+            })?
+    } else {
+        vec![]
+    };
+    let updatable = installed
+        .into_iter()
+        .filter(|plugin| plugin.version != "built-in")
+        .collect::<Vec<_>>();
+    if updatable.is_empty() {
+        return Ok(Json(json!({"updates":{}})));
+    }
+    let base = std::env::var("NEXT_PUBLIC_MARKETPLACE_URL")
+        .unwrap_or_else(|_| "https://marketplace.worldwideview.dev".into());
+    let response = state
+        .http_client
+        .get(format!("{base}/api/plugins"))
+        .send()
+        .await
+        .map_err(|_| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "Failed to check for updates",
+            )
+        })?;
+    if !response.status().is_success() {
+        return Err(error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "Failed to check for updates",
+        ));
+    }
+    let marketplace_plugins = response.json::<Vec<Value>>().await.map_err(|_| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "Failed to check for updates",
+        )
+    })?;
+    let mut updates = serde_json::Map::new();
+    for local in updatable {
+        if let Some(version) = marketplace_plugins
+            .iter()
+            .find(|plugin| {
+                plugin.get("id").and_then(Value::as_str) == Some(local.plugin_id.as_str())
+            })
+            .and_then(|plugin| plugin.get("version"))
+            .and_then(Value::as_str)
+        {
+            if version != "0.0.0" && version != local.version {
+                updates.insert(local.plugin_id, version.into());
+            }
+        }
+    }
+    Ok(Json(json!({"updates":updates})))
+}
+
+async fn sideload(
+    Json(mut manifest): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let development = cfg!(debug_assertions)
+        || std::env::var("WWV_ENABLE_SIDELOAD").is_ok_and(|v| v == "true" || v == "1");
+    if !development {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "Sideloading is only available in development mode",
+        ));
+    }
+    let validation = validate_manifest_value(&manifest);
+    if !validation.valid {
+        return Err((
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"Invalid manifest","details":validation.errors})),
+        ));
+    }
+    manifest["trust"] = "unverified".into();
+    Ok(Json(json!({"status":"sideloaded","manifest":manifest})))
+}
+
 pub fn marketplace_router() -> Router<AppState> {
     Router::new()
         .route("/api/marketplace/install", post(install))
@@ -247,4 +355,10 @@ pub fn marketplace_router() -> Router<AppState> {
         .route("/api/marketplace/status", get(status))
         .route("/api/marketplace/enable", post(enable))
         .route("/api/marketplace/disable", post(disable))
+        .route(
+            "/api/marketplace/disabled-builtins",
+            get(disabled_builtins).options(|| async { StatusCode::NO_CONTENT }),
+        )
+        .route("/api/marketplace/check-updates", get(check_updates))
+        .route("/api/marketplace/sideload", post(sideload))
 }

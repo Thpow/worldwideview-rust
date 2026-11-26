@@ -15,6 +15,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Camera adapter registry with caching plus Caltrans, GDOT, TfL, 511NY, WSDOT, NCDOT, and OSM surveillance adapters.
 - Stateless JSON-RPC MCP foundation with initialize/ping/tools-list/resources and server-side entity query tools.
 - Initial maximum-Rust browser shell: entity state, websocket reconciliation, layer counts/status UI, rendering decisions, and Cesium entity update orchestration now run in Rust/WASM; JavaScript is limited to Cesium viewer construction and primitive interop.
+- Marketplace update inspection, disabled built-in plugin discovery, and development sideload validation routes are now translated, including upstream trust stamping, built-in version exclusion, marketplace version comparison, and manifest validation.
 - Plugin websocket ticket-auth negotiation is now translated with first-message auth, welcome-gated subscriptions, three-second auth timeout, no-credential fallback, configurable ticket-auth plugin IDs, and the upstream `/api/auth/ticket` missing-credential contract.
 - Floating image/video stream windows are now translated with Rust-owned stream state, image popouts from intelligence properties, draggable headers, resizable frames, close controls, and iframe/video/image container variants.
 - Selected-entity intelligence now uses the upstream heuristic dynamic property renderer in Rust, including tagged datetime/url/image/video values, URL detection, image previews, long-text blocks, and boolean formatting.

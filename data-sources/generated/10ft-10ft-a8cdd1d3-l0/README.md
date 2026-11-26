@@ -1,4 +1,4 @@
-# Feature layer generated from Buffer
+# generated from Buffer
 
 WorldWideView Rust data-source package for `arcgis.a8cdd1d3f692.l0`.
 

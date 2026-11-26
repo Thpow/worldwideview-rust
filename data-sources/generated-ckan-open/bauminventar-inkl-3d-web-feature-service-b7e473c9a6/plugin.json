@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Bauminventar?service=WFS&version=1.1.0&request=GetFeature&typeName=bauminventar_3d&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=25"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.switzerland.b7e473c9a6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Bauminventar (inkl. 3D) \u2014 Web Feature Service",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bauminventar-inkl-3d",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.stadt-zuerich.ch/dataset/geo_bauminventar",
+    "license": "see upstream terms",
+    "modified": "2026-04-30T03:49:03.097535",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "acbc3c21-417f-4ca3-9936-26794c700af6",
+    "resourceName": "Web Feature Service",
+    "resourceUrl": "https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Bauminventar?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=1.1.0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

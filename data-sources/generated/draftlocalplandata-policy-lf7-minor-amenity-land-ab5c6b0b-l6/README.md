@@ -1,4 +1,4 @@
-# Draft Local Plan Data — Policy LF7 Minor Amenity Land
+# Local Plan Data — Policy LF7 Minor Amenity Land
 
 WorldWideView Rust data-source package for `arcgis.ab5c6b0bbf46.l6`.
 

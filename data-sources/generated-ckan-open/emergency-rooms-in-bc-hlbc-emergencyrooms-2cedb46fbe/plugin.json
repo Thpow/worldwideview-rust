@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://catalogue.data.gov.bc.ca/api/3/action/datastore_search?resource_id=4b834874-089f-4512-b001-8534e597a1b6&limit=5000"
+  },
+  "description": "Hospitals and other health care facilities in BC that provide 24-hour diagnostic and treatment services for people who have acute, life-threatening injuries or severe illnesses. Definition is protected by Copyright by Information and Referral Federal of Los Angeles County, Inc (https://211taxonomy.org/subscriptions/#agreement)",
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.2cedb46fbe",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Emergency Rooms in BC \u2014 hlbc Emergency Rooms",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "emergency-rooms-in-bc",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/88e982b2-0799-4e17-b000-9961ea05b0f0/resource/4b834874-089f-4512-b001-8534e597a1b6/download/hlbc_emergencyrooms.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2025-11-26T21:26:10.045330",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "4b834874-089f-4512-b001-8534e597a1b6",
+    "resourceName": "hlbc_EmergencyRooms",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/88e982b2-0799-4e17-b000-9961ea05b0f0/resource/4b834874-089f-4512-b001-8534e597a1b6/download/hlbc_emergencyrooms.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

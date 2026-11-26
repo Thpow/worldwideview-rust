@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/flood-warning-areas/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-87e5d78f-d465-11e4-9343-f0def148f590%3AFlood_Warning_Areas&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This record is for Approval for Access product AfA054 Flood Warning Areas. These are geographical areas where we expect flooding to occur and where we provide a Flood Warning Service. They generally contain properties that are expected to flood from rivers or the sea and in some areas, from groundwater. Specifically, Flood Warning Areas define locations within the Flood Warning Service Limit that represent a discrete community at risk of flooding. Flood Warnings are issued when flooding is expected to occur, Severe Flood Warnings are issued to similar areas when there is a danger to life or widespread disruption is expected. INFORMATION WARNING: Groundwater flood warning areas are property based, usually containing a discrete urban area, suburb, city, village, or hamlet and were created in",
+  "format": "declarative",
+  "id": "ckan-open.uk.092f69daeb",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Flood Warning Areas \u2014 Flood Warning Areas WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "flood-warning-areas3",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://environment.data.gov.uk/spatialdata/flood-warning-areas/wfs",
+    "license": "see upstream terms",
+    "modified": "2026-11-20T15:43:34.428851",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "8958dfc6-e9bf-417d-823d-763112e907f5",
+    "resourceName": "FloodWarningAreas_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/flood-warning-areas/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

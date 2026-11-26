@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.qld.gov.au/api/3/action/datastore_search?resource_id=b690d52b-dab6-4066-a818-db8e1fda9fe7&limit=5000"
+  },
+  "description": "Support services are available for women in Queensland.",
+  "format": "declarative",
+  "id": "ckan-open.queensland.4781e1cfb6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Women's support services",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "women-support-services",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.qld.gov.au/dataset/7e279bc0-776b-4538-8052-f9d740457748/resource/b690d52b-dab6-4066-a818-db8e1fda9fe7/download/ofw-find-service.csv",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T04:11:01.572315",
+    "packageVersion": 1,
+    "portal": "queensland",
+    "resourceId": "b690d52b-dab6-4066-a818-db8e1fda9fe7",
+    "resourceName": "Women's support services",
+    "resourceUrl": "https://www.data.qld.gov.au/dataset/7e279bc0-776b-4538-8052-f9d740457748/resource/b690d52b-dab6-4066-a818-db8e1fda9fe7/download/ofw-find-service.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

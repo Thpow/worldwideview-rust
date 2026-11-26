@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.qld.gov.au/api/3/action/datastore_search?resource_id=2bbef99e-9974-49b9-a316-57402b00609c&limit=5000"
+  },
+  "description": "Near real time wave and sea surface temperature data for selected sites along the Queensland coast. For more information please refer to [www.qld.gov.au/waves](https://www.qld.gov.au/waves). Field names are; **Hs** - Significant wave height, an average of the highest third of the waves in a record (26.6 minute recording period). **Hmax** - The maximum wave height in the record. **Tz** - The zero upcrossing wave period. **Tp**- The peak energy wave period. **Peak Direction**- Direction (related to true north) from which the peak period waves are coming from. **SST** - Approximation of sea surface temperature.",
+  "format": "declarative",
+  "id": "ckan-open.queensland.bd46bcca07",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Coastal Data System \u2013 Near real time wave data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "coastal-data-system-near-real-time-wave-data",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.qld.gov.au/waves/",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T22:03:02.477096",
+    "packageVersion": 1,
+    "portal": "queensland",
+    "resourceId": "2bbef99e-9974-49b9-a316-57402b00609c",
+    "resourceName": "Wave data",
+    "resourceUrl": "https://apps.des.qld.gov.au/data-sets/waves/wave-7dayopdata.csv?timestamp=2026-11-27T08:03:02+10:00",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

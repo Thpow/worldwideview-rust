@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nsw.gov.au/data/api/3/action/datastore_search?resource_id=d0c9ee25-ddd9-41b5-aeb4-1a8f50fda362&limit=5000"
+  },
+  "description": "This dataset contains data used in the Greater Sydney Urban Development Program Disclaimer: While every reasonable effort has been made to ensure that the data is correct at the time of release, the State of New South Wales, its agents and employees, disclaim any and all liability to any person in respect of anything or the consequence of anything done or omitted to be done in reliance upon the whole or any part of the data.",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.a5830a6854",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Greater Sydney Urban Development Program Data \u2014 Net Dwelling Completions",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "greater-sydney-urban-development-program-data",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.nsw.gov.au/data/dataset/37b75acc-951b-49fa-8ebe-e832aa7ef783/resource/d0c9ee25-ddd9-41b5-aeb4-1a8f50fda362/download/dpe_netcompletion_202112.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2022-04-22T06:24:08.077897",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "d0c9ee25-ddd9-41b5-aeb4-1a8f50fda362",
+    "resourceName": "Net Dwelling Completions",
+    "resourceUrl": "https://data.nsw.gov.au/data/dataset/37b75acc-951b-49fa-8ebe-e832aa7ef783/resource/d0c9ee25-ddd9-41b5-aeb4-1a8f50fda362/download/dpe_netcompletion_202112.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

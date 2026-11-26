@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata-galwaycoco.hub.arcgis.com/api/download/v1/items/06cd72969fc643cd97d8ad88805f5b52/geojson?layers=1"
+  },
+  "description": "Ballinasloe LAP Strategic Flood Risk Assessment - 2022 2028 Zone A: Where the probability of flooding from rivers and the sea is highest (greater than 1% or 1 in 100 for river flooding or 0.5% or 1 in 200 for coastal flooding)Zone B: Where the probability of flooding from rivers and the sea is moderate (between 0.1% or 1 in 1000 and 1% or 1 in 100 for river flooding and between 0.1% or 1 in 1000 year and 0.5% or 1 in 200 for coastal flooding) Galway County Council provides this information with the understanding that it is not guaranteed to be accurate, correct, or complete. Galway County Council accepts no liability for any loss or damage suffered by those using this data for any purpose ",
+  "format": "declarative",
+  "id": "ckan-open.ireland.adf01b48aa",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "ballinasloe-lap-flood-zone-a-2022-2028",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata-galwaycoco.hub.arcgis.com/datasets/06cd72969fc643cd97d8ad88805f5b52_1",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-25T11:57:39.812716",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "15f9fa5e-5c12-473d-a43c-05003033f64e",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://opendata-galwaycoco.hub.arcgis.com/api/download/v1/items/06cd72969fc643cd97d8ad88805f5b52/geojson?layers=1",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

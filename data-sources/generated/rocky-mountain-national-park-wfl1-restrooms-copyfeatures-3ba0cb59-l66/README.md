@@ -1,4 +1,4 @@
-# Rocky Mountain National Park — Restrooms Copy Features
+# Rocky Mountain National Park — Restrooms Features
 
 WorldWideView Rust data-source package for `arcgis.3ba0cb59c1d7.l66`.
 

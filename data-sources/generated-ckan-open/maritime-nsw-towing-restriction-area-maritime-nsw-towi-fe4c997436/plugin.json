@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.transport.nsw.gov.au/data/dataset/d33549ad-c567-44fa-895f-4dcc657069cb/resource/9d7d0922-c7dc-4a2f-988f-3bceb746c001/download/maritime_towing_restrictions_aug25.geojson"
+  },
+  "description": "Areas where towing of persons is prohibited as designated by signs along the NSW waterway. Maritime NSW Towing Restriction Area data is available in the following formats: - csv - geoJSON - JSON - kml - shapefile The dataset also includes an interactive map, which enables simple data querying and provides a visual representation of the locations. Data is refreshed every week. ",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.fe4c997436",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Maritime NSW Towing Restriction Area \u2014 Maritime NSW Towing Restriction Area - GeoJSON Format",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "2-maritime-no-towing-zone",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.nsw.gov.au/data/dataset/d33549ad-c567-44fa-895f-4dcc657069cb/resource/9d7d0922-c7dc-4a2f-988f-3bceb746c001/download/maritime_towing_restrictions_aug25.geojson",
+    "license": "Creative Commons Attribution",
+    "modified": "2025-08-22T04:20:27",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "02851dc8-7fc7-49aa-bc1b-c03a7fca6047",
+    "resourceName": "Maritime NSW Towing Restriction Area - GeoJSON Format",
+    "resourceUrl": "https://opendata.transport.nsw.gov.au/data/dataset/d33549ad-c567-44fa-895f-4dcc657069cb/resource/9d7d0922-c7dc-4a2f-988f-3bceb746c001/download/maritime_towing_restrictions_aug25.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

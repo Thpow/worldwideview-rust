@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/KTA02/JSON-stat/1.0/en"
+  },
+  "description": "Admitted Patients Waiting on Trolleys in Public Acute Hospital Emergency Departments at 8 am: Daily Counts and National 30\u2011Day Moving Average",
+  "format": "declarative",
+  "id": "ckan-open.ireland.5b158f8b96",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "KTA02 - Admitted Patients Waiting on Trolleys in Public Acute Hospital Emergency Departments at",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "kta02-e-hospital-emergency-departments-at-8-am-daily-counts-and-national-30day-moving-average-8d0a",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/KTA02/JSON-stat/2.0/en",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T01:11:56.669180",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "2d1ff929-ee82-4a6d-ba24-fb661eeeb0b6",
+    "resourceName": "Admitted Patients Waiting on Trolleys in Public Acute Hospital Emergency Departments at 8 am: Daily Counts and National 30\u2011Day Moving Average",
+    "resourceUrl": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/KTA02/JSON-stat/1.0/en",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

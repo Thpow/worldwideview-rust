@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/historic-flood-map/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-889885c0-d465-11e4-9507-f0def148f590%3AHistoric_Flood_Map&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The Historic Flood Map is a GIS layer showing the maximum extent of individual Recorded Flood Outlines from river, the sea and groundwater springs that meet a set criteria. It shows areas of land that have previously been subject to flooding in England. This excludes flooding from surface water, except in areas where it is impossible to determine whether the source is fluvial or surface water but the dominant source is fluvial. The majority of records began in 1946 when predecessor bodies to the Environment Agency started collecting detailed information about flooding incidents, although we hold limited details about flooding incidents prior to this date. If an area is not covered by the Historic Flood Map it does not mean that the area has never flooded, only that we do not currently have",
+  "format": "declarative",
+  "id": "ckan-open.uk.e7cb8045f4",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Historic Flood Map \u2014 Historic Flood Map WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "historic-flood-map1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://environment.data.gov.uk/spatialdata/historic-flood-map/wfs",
+    "license": "see upstream terms",
+    "modified": "2026-09-24T08:42:18.230612",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "59a4b39b-1cf0-4742-957e-7ddd7cb68ffa",
+    "resourceName": "HistoricFloodMap_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/historic-flood-map/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

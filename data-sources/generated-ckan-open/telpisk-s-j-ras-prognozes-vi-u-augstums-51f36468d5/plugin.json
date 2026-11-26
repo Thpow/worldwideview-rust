@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.lv/api/3/action/datastore_search?resource_id=2940095f-1606-4110-851d-83281116f159&limit=5000"
+  },
+  "description": "Datu kopa satur j\u016bras hidrolo\u0123isko parametru progno\u017eu v\u0113rt\u012bbas. Progno\u017eu atjauno\u0161anas bie\u017eums ir 2 reizes dien\u0101. Prognozes tiek sagatavotas 9 diennakt\u012bm (ar 1 st. soli). Apak\u0161kopas \u201cVi\u013c\u0146u augstums\u201d un \u201cKu\u0123u apledo\u0161ana\u201d tiek sagatavotas atsevi\u0161\u0137i, un to atjauno\u0161anas laiki var at\u0161\u0137irties no p\u0101r\u0113j\u0101m prognoz\u0113m, k\u0101 ar\u012b t\u0101m ir at\u0161\u0137ir\u012bgs \u0123eogr\u0101fisko koordin\u0101\u0161u re\u017e\u0123is. Progno\u017eu datu sagatavo\u0161anai LV\u0122MC speci\u0101listi izmanto \u201cCopernicus Marine Environment Monitoring Service\u201d, k\u0101 ar\u012b LV\u0122MC hidrometeorolo\u0123isko progno\u017eu datus. Tikl\u012bdz LV\u0122MC speci\u0101listi sagatavo jaunu prognozi, t\u0101 nekav\u0113joties tiek p\u0101rs\u016bt\u012bta no LV\u0122MC datub\u0101z\u0113m uz data.gov.lv port\u0101lu. Prognoz\u0113s ir nor\u0101d\u012bts UTC laiks. Koordin\u0101tes norad\u012btas gr\u0101dos WGS84 sist\u0113m\u0101. Koordin\u0101\u0161u re\u017e\u0123im tiek izmantota pol\u0101ri stereografisk\u0101 projekcija. Datu kopu da",
+  "format": "declarative",
+  "id": "ckan-open.latvia.51f36468d5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Telpisk\u0101s j\u016bras prognozes \u2014 Vi\u013c\u0146u augstums",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "telpiskas-juras-prognozes",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.lv/dati/dataset/a4839b68-c9e9-4798-aeea-4b7d333ecbef/resource/2940095f-1606-4110-851d-83281116f159/download/swh.csv",
+    "license": "CC0-1.0",
+    "modified": "2026-11-24T08:56:39.222044",
+    "packageVersion": 1,
+    "portal": "latvia",
+    "resourceId": "2940095f-1606-4110-851d-83281116f159",
+    "resourceName": "Vi\u013c\u0146u augstums",
+    "resourceUrl": "https://data.gov.lv/dati/dataset/a4839b68-c9e9-4798-aeea-4b7d333ecbef/resource/2940095f-1606-4110-851d-83281116f159/download/swh.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

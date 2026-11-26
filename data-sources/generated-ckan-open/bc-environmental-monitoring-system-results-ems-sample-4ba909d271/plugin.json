@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://pub.data.gov.bc.ca/datasets/949f2233-9612-4b06-92a9-903e817da659/ems_sample_results_current_expanded.csv"
+  },
+  "description": "**PLEASE NOTE:** The Environmental Monitoring System will be replaced by the EnMoDS system on March 5th, 2026. The EMS results objects will not contain new data after Feb 26th, 2026. For recent data please refer to EnMoDS results. Environmental test results, including physical, chemical and biological analyses of samples taken from water, air, solid waste discharges and ambient monitoring sites throughout the province. Samples are collected by either ministry staff or permittees under the Environmental Management Act and then analyzed in public or private sector laboratories. Code information Support Tables are available on the EMS [website](https://www2.gov.bc.ca/gov/content?id=90A61A67831A4D108859FF77E74C2D4A). The environmental monitoring locations are available in this [geographic data",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.4ba909d271",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "BC Environmental Monitoring System Results \u2014 ems sample results current expanded.csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bc-environmental-monitoring-system-results",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://pub.data.gov.bc.ca/datasets/949f2233-9612-4b06-92a9-903e817da659/ems_sample_results_current_expanded.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2016-07-22T13:47:47.775000",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "6aa7f376-a4d3-4fb4-a51c-b4487600d516",
+    "resourceName": "ems_sample_results_current_expanded.csv",
+    "resourceUrl": "https://pub.data.gov.bc.ca/datasets/949f2233-9612-4b06-92a9-903e817da659/ems_sample_results_current_expanded.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

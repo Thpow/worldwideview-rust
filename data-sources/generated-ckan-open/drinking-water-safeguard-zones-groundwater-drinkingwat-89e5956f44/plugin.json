@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/drinking-water-safeguards-ground-water/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-6288b7b0-d465-11e4-b13c-f0def148f590%3ADrinking_Water_Safeguard_Zones_Ground_Water&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Drinking Water Groundwater Safeguard Zones (SgZs) are established around public water supplies where additional pollution control measures are needed. The Water Framework Directive requires that Drinking Water Protected Areas are identified (WFD Article 7.1) and that they are given the necessary protection (WFD Article 7.3) with the aim of avoiding deterioration in their quality in order to reduce the level of purification treatment required in the production of drinking water. The geometry of Groundwater Safeguard Zones are based on Groundwater Source Protection Zones (SPZs)*, usually the SPZ 2, and use additional assessment to identify areas, which may or may not coincide with the SPZ, where additional measures are required to ensure that abstraction waters meet Article 7.3 of the WFD. S",
+  "format": "declarative",
+  "id": "ckan-open.uk.89e5956f44",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Drinking Water Safeguard Zones (Groundwater) \u2014 Drinking Water Safeguard Zones(Ground Water) WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "drinking-water-safeguard-zones-groundwater",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://environment.data.gov.uk/spatialdata/drinking-water-safeguards-ground-water/wfs",
+    "license": "see upstream terms",
+    "modified": "2026-09-18T14:38:52.783799",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "a0106eb0-fcb5-4d1e-9338-da4067dbbe52",
+    "resourceName": "DrinkingWaterSafeguardZones(GroundWater)_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/drinking-water-safeguards-ground-water/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

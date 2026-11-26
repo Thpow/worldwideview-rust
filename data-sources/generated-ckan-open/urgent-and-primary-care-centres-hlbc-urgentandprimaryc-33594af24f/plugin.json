@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/api/3/action/datastore_search?resource_id=5c9498df-5f51-486b-a629-312fe20a2a79&limit=5000"
+  },
+  "description": "Urgent and Primary Care Centres provide a flexible resource to meet the urgent and primary health care need, primarily in large urban centres where a higher percentage of the population is unable to find or access a regular family doctor or nurse practitioner. As a resource to support communities, Urgent and Primary Care Centres are one of the mechanisms to immediately address the urgent and ongoing care needs of all patients within a community. Urgent and Primary Care Centres are open to all patients in select communities. For example, they may become the regular clinic for patients without a family doctor or nurse practitioner until another practice or provider within the community can be identified. Urgent and Primary Care Centres also provide alternative care options for patients with ",
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.33594af24f",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "hlbc Urgent And Primary Care Centres",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "urgent-and-primary-care-centres",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/615546e0-2cff-4c6d-9ba6-097d57527f53/resource/5c9498df-5f51-486b-a629-312fe20a2a79/download/hlbc_urgentandprimarycarecentres.csv",
+    "license": "Access Only",
+    "modified": "2025-11-26T21:42:42.184178",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "5c9498df-5f51-486b-a629-312fe20a2a79",
+    "resourceName": "hlbc_UrgentAndPrimaryCareCentres",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/615546e0-2cff-4c6d-9ba6-097d57527f53/resource/5c9498df-5f51-486b-a629-312fe20a2a79/download/hlbc_urgentandprimarycarecentres.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

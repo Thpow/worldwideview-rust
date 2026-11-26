@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sa.gov.au/data/api/3/action/datastore_search?resource_id=f876f0cd-a7f3-4e60-bae0-24bdc0369fbd&limit=5000"
+  },
+  "description": "Annual enrolments in SA Government schools from 2017 by gender and year level, collected as part of the annual enrolment data collection in Term 3. Enrolments are full-time equivalents. Important note, where a year level or gender has 5 or less students the year level enrolments are suppressed for that school.",
+  "format": "declarative",
+  "id": "ckan-open.southaustralia.c53ff7076f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Enrolments by gender and year level \u2014 Enrolments by gender and year level 2022",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "enrolments-by-gender-and-year-level",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.sa.gov.au/data/dataset/eadad203-d498-43d1-a4d5-fb3a90393a39/resource/f876f0cd-a7f3-4e60-bae0-24bdc0369fbd/download/enrolments-in-sa-government-schools-by-gender-and-year-level.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2022-12-06T02:06:41.703694",
+    "packageVersion": 1,
+    "portal": "south-australia",
+    "resourceId": "f876f0cd-a7f3-4e60-bae0-24bdc0369fbd",
+    "resourceName": "Enrolments by gender and year level 2022",
+    "resourceUrl": "https://data.sa.gov.au/data/dataset/eadad203-d498-43d1-a4d5-fb3a90393a39/resource/f876f0cd-a7f3-4e60-bae0-24bdc0369fbd/download/enrolments-in-sa-government-schools-by-gender-and-year-level.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

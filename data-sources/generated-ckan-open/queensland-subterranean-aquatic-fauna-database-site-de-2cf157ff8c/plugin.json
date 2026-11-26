@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.qld.gov.au/api/3/action/datastore_search?resource_id=9db88e6e-dc13-4673-9357-4c8c1c435d8d&limit=5000"
+  },
+  "description": "The Queensland Subterranean Aquatic Fauna Database provides a catalogue of subterranean aquatic fauna sampling undertaken in Queensland including information on sample location, date, method, fauna taxonomy and abundance. Where available, information is also provided on groundwater chemistry, stratigraphy, and lithology. The Queensland Subterranean Aquatic Fauna Database compiles data from surveys undertaken by government, industry and research institutions where available. This database may not contain data from all subterranean aquatic fauna surveys undertaken in Queensland. Curated by the Queensland Herbarium.",
+  "format": "declarative",
+  "id": "ckan-open.queensland.2cf157ff8c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Queensland subterranean aquatic fauna database \u2014 Site details",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "queensland-subterranean-aquatic-fauna-database",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.des.qld.gov.au/__data/assets/file/0029/84179/site-details.csv",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2016-09-02T01:56:49.922612",
+    "packageVersion": 1,
+    "portal": "queensland",
+    "resourceId": "9db88e6e-dc13-4673-9357-4c8c1c435d8d",
+    "resourceName": "Site details",
+    "resourceUrl": "https://data.des.qld.gov.au/__data/assets/file/0029/84179/site-details.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

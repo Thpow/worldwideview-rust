@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/flood-map-for-planning-flood-zones/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-04532375-a198-476e-985e-0579a0a11b47%3AFlood_Zones_2_3_Rivers_and_Sea&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The Flood Map for Planning Service includes several layers of information. This includes the Flood Zones data which shows the extent of land at present day risk of flooding from rivers and the sea, ignoring the benefits of defences, for the following scenarios: \u2022 Flood Zone 1 \u2013 Land having a less than 0.1% (1 in 1000) annual probability of flooding. \u2022 Flood Zone 2 \u2013 Land having between 0.1% - 1% (1 in 100 to 1 in 1000) annual probability of flooding from rivers or between 0.1% - 0.5% (1 in 200 to 1 in 1000) annual probability of flooding from the sea, and accepted recorded flood outlines . \u2022 Flood Zone 3 \u2013 Areas shown to be at a 1% (1 in 100) or greater annual probability of flooding from rivers or, 0.5% (1 in 200) or greater annual probability of flooding from the sea. Flood Zone 1 is not",
+  "format": "declarative",
+  "id": "ckan-open.uk.87fbe6af0b",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Flood Map for Planning - Flood Zones \u2014 Flood Zones23 Rivers And Sea WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "flood-map-for-planning-flood-zones1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://environment.data.gov.uk/spatialdata/flood-map-for-planning-flood-zones/wfs",
+    "license": "see upstream terms",
+    "modified": "2026-10-22T14:05:28.190812",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "d1260892-0ce3-4bf2-ae12-a69efac84cdd",
+    "resourceName": "FloodZones23RiversAndSea_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/flood-map-for-planning-flood-zones/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

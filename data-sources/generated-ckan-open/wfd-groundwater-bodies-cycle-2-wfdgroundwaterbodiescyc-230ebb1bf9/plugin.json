@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/wfd-groundwater-bodies-cycle-2/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-761a2d91-d465-11e4-a4bc-f0def148f590%3AWFD_Groundwater_Bodies_Cycle_2&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The '1:50k WFD Groundwaterbodies is a polygon dataset which has been created for the implementation of the Water Framework Directive (WFD). Article 2, clause 2 of the WFD defines them as '\u2026all water which is below the surface of the ground in the saturation zone and in direct contact with the ground or subsoil'. For the purposes of reporting under the WFD a groundwater body represent a distinct body of groundwater flow with a coherent flow unit including recharge and discharge areas with little flow across the boundaries. These reflect hydrogeological characteristics containing information on flow and stage properties, recharge and vulnerability to pollution. This has been undertaken through defining aquifers into different types and broken into catchment units at Catchment Abstraction Man",
+  "format": "declarative",
+  "id": "ckan-open.uk.230ebb1bf9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "WFD Groundwater Bodies Cycle 2 \u2014 WFD Groundwater Bodies Cycle2 WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "wfd-groundwater-bodies-cycle-2",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://environment.data.gov.uk/spatialdata/wfd-groundwater-bodies-cycle-2/wfs",
+    "license": "see upstream terms",
+    "modified": "2026-09-18T14:49:02.388432",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "c4e03b31-c9b5-4378-ba99-e013fcb8f49a",
+    "resourceName": "WFDGroundwaterBodiesCycle2_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/wfd-groundwater-bodies-cycle-2/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

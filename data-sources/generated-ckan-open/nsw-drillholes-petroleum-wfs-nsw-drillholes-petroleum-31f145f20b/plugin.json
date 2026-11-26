@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public-gs.geoscience.nsw.gov.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=drilling%3Adrilling_drillholes_petroleum&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Information about and locations of wells drilled to explore for and assess geology and/or potential petroleum resources. The petroleum drillholes dataset stores information about conventional petroleum wells within NSW. The dataset has been developed to record summary data on petroleum exploration and development drilling for holes drilled in New South Wales. The dataset contains summary information about each drillhole such as location, total depth, azimuth/dip, wireline logs, core availability and library location and DIGS references. This data is part of the New South Wales Geoscientific Data Warehouse (NSW GDW) series.",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.31f145f20b",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "WFS - NSW Drillholes Petroleum",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nsw-drillholes-petroleum",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://public-gs.geoscience.nsw.gov.au/geoserver/ows?service=WFS&acceptversions=2.0.0&request=GetCapabilities",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-10-03T20:30:08.202636",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "6fef31c9-3c42-4969-8d9f-2971a70a0079",
+    "resourceName": "WFS - NSW Drillholes Petroleum",
+    "resourceUrl": "https://public-gs.geoscience.nsw.gov.au/geoserver/ows?service=WFS&acceptversions=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api.geo.bs.ch/stac/v1/download/VSBS/latest/geojson"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.switzerland.1998adcd3a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Vektorstadtplan Gr\u00fcnfl\u00e4chen \u2014 geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "vektorstadtplan-grunflachen",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.geo.bs.ch/vektorstadtplan",
+    "license": "see upstream terms",
+    "modified": "2026-08-19T01:29:04.470560",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "df37a613-43a6-4a4f-b90d-2ced240a8b06",
+    "resourceName": "geojson",
+    "resourceUrl": "https://api.geo.bs.ch/stac/v1/download/VSBS/latest/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

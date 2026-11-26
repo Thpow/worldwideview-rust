@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Ballycotton%20Harbour%22"
+  },
+  "description": " Ballycotton Harbour: A tide gauge was installed in Ballycotton Harbour in 2010, as part of the Irish National Tide Gauge Network. The Marine Institute carried out the installation and has managed and funded the gauge since then. This tide gauge is co-located with a long-term monitoring station for Sea Surface Temperature, of which detailed information and download links can be found here: https://data.marine.ie/geonetwork/srv/eng/catalog.search#/metadata/ie.marine.data:dataset.5324. For detailed site-specific metadata and broader information about the tide gauge network, please see below. Site-specific Metadata: Installation date: 2010 Latitude: 51.82813 Longitude: -8.00080 Mean Sea Level, MSL (relative to Ordnance Datum Malin Head, ODMH) = -0.153 m Lowest Astronomical Tide, LAT, relative",
+  "fieldMapping": {
+    "id": "station_id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "time"
+  },
+  "format": "declarative",
+  "id": "ckan-open.ireland.7dcf818382",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Irish National Tide Gauge Network (INTGN) 14 \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "irish-national-tide-gauge-network-intgn-14-ballycotton-tide-gauge-co-cork-ireland-2010-present",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Ballycotton%20Harbour%22",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2025-11-11T17:02:16.698254",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "250127a0-b2a0-4e27-8dc1-6eee5bc02f4a",
+    "resourceName": "CSV",
+    "resourceUrl": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Ballycotton%20Harbour%22",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

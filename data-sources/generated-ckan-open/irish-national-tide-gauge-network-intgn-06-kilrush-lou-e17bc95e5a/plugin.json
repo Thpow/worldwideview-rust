@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Kilrush%20Lough%22"
+  },
+  "description": "Kilrush Lough: A tide gauge was installed on Kilrush Lough in 2017, as part of the Irish National Tide Gauge Network. The Marine Institute carried out the installation and has managed and funded the gauge since then. This gauge is also greatly supported (boats, electricity etc,) by the local marina. For detailed site-specific metadata and broader information about the tide gauge network, please see below. Site-specific Metadata: Installation date: 2006 Latitude: 52.631927 Longitude: -9.502327 Mean Sea Level, MSL (relative to Ordnance Datum Malin Head, ODMH) = -0.059 m Lowest Astronomical Tide, LAT, relative to ODMH = -3.037 m Tide Gauge Benchmark, TGBM, relative to ODMH = 3.365 m Tidal range, between low and high mean spring tides = 4.5 m Output parameters: \u2013 Time, Latitude, Longitude, Sta",
+  "fieldMapping": {
+    "id": "station_id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "time"
+  },
+  "format": "declarative",
+  "id": "ckan-open.ireland.e17bc95e5a",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Irish National Tide Gauge Network (INTGN) 06 \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "irish-national-tide-gauge-network-intgn-06-kilrush-lough-tide-gauge-co-clare-ireland-2016-present",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Kilrush%20Lough%22",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T12:02:40.123917",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "80f39049-01fc-4d89-b836-58bf8c97441d",
+    "resourceName": "CSV",
+    "resourceUrl": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Kilrush%20Lough%22",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

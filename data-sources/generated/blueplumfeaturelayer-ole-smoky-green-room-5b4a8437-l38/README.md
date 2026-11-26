@@ -1,4 +1,4 @@
-# Blue Plum Feature Layer — Ole Smoky Green Room
+# Blue Plum — Ole Smoky Green Room
 
 WorldWideView Rust data-source package for `arcgis.5b4a84378bc4.l38`.
 

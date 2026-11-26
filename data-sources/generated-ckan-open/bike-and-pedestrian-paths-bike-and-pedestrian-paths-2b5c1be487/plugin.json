@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "kmz",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://s3.ap-southeast-2.amazonaws.com/dmzweb.adelaidecitycouncil.com/OpenData/Bike_and_Pedestrian_Paths/bikePedestrianPath.kmz"
+  },
+  "description": "Displays the bicycle and pedestrian paths located throughout the Adelaide Park Lands surrounding the city. Information provided includes the path type ie. informal, path, roadway, sealed, sealed path, shared path (bike and pedestrians) and unsealed. Co-ordinate System: Geographic Coordinate System: GCS_WGS_1984. Datum: D_WGS_1984. Prime Meridian: Greenwich. Angular Unit: Degree. ",
+  "format": "declarative",
+  "id": "ckan-open.southaustralia.2b5c1be487",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-kmz"
+  ],
+  "name": "Bike and Pedestrian Paths",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bike-and-pedestrian-paths",
+    "formatKind": "kmz",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://s3.ap-southeast-2.amazonaws.com/dmzweb.adelaidecitycouncil.com/OpenData/Bike_and_Pedestrian_Paths/bikePedestrianPath.kmz",
+    "license": "Creative Commons Attribution",
+    "modified": "2025-11-09T23:44:40",
+    "packageVersion": 1,
+    "portal": "south-australia",
+    "resourceId": "986f0b3d-978d-4c80-9794-269ec0334a84",
+    "resourceName": "Bike and Pedestrian Paths",
+    "resourceUrl": "https://s3.ap-southeast-2.amazonaws.com/dmzweb.adelaidecitycouncil.com/OpenData/Bike_and_Pedestrian_Paths/bikePedestrianPath.kmz",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

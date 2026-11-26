@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geofiles.be.ch/geoportal/pub/stac/de/SFG/collection.json?.language=de-CH"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.switzerland.47c703622d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Protection des rives et des rivi\u00e8res selon la LRLR \u2014 STAC-Collection - SFG",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "see-und-flussuferschutz-gemass-sfg",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geofiles.be.ch/geoportal/pub/stac/de/SFG/collection.json?.language=de-CH",
+    "license": "see upstream terms",
+    "modified": "2026-06-23T01:14:51.232932",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "ad940c6e-eb28-4a3e-a344-7d789b9ff6be",
+    "resourceName": "STAC-Collection - SFG",
+    "resourceUrl": "https://geofiles.be.ch/geoportal/pub/stac/de/SFG/collection.json?.language=de-CH",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

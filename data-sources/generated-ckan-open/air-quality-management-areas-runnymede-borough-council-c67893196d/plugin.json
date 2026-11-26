@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://maps.runnymede.gov.uk/geoserver/environment/air_quality_management_areas/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=environment%3Aair_quality_management_areas&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This dataset shows identified areas where air quality objectives for a particular pollutant are unlikely to be met. Since December 1997 each local authority in the UK has been carrying out a review and assessment of air quality in their area. This involves measuring air pollution and trying to predict how it will change in the next few years. The aim of the review is to make sure that the national air quality objectives (PDF) will be achieved throughout the UK by the relevant deadlines. These objectives have been put in place to protect people's health and the environment.",
+  "format": "declarative",
+  "id": "ckan-open.uk.c67893196d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Air Quality Management Areas \u2014 Runnymede Borough Council WFS Service",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "air-quality-management-areas12",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://maps.runnymede.gov.uk/geoserver/environment/air_quality_management_areas/wfs?service=WFS&request=GetCapabilities",
+    "license": "UK Open Government Licence (OGL)",
+    "modified": "2016-08-31T13:15:08.333725",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "1ade6401-28ff-4206-acd1-69569ae3efe2",
+    "resourceName": "Runnymede Borough Council WFS Service",
+    "resourceUrl": "https://maps.runnymede.gov.uk/geoserver/environment/air_quality_management_areas/wfs?service=WFS&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/wfd-groundwater-bodies-cycle-4-classification-2025/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-1808a7bd-409a-4d41-a0e6-024726c09ca0%3AWFD_Groundwater_Bodies_Cycle_4_Classification_2025&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This is a polygon dataset showing Water Framework Directive (WFD) Groundwater Bodies. It shows major groundwater bodies (aquifers). This dataset provides attribution relating to the 2025 classification results, as well as other relevant information and data about each groundwater body. Article 2, clause 2 of the WFD defines groundwater bodies as '\u2026all water which is below the surface of the ground in the saturation zone and in direct contact with the ground or subsoil'. For the purposes of reporting under the WFD, a groundwater body represents a distinct body of groundwater flow with a coherent flow unit including recharge and discharge areas with little flow across the boundaries. These reflect hydrogeological characteristics containing information on flow and stage properties, recharge a",
+  "format": "declarative",
+  "id": "ckan-open.uk.43e48973a7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "WFD Groundwater Bodies Cycle 4 Classification 2025 (Full Resolution) \u2014 WFD Groundwater Bodies",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "wfd-groundwater-bodies-cycle-4-classification-2025-full-resolution",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://environment.data.gov.uk/spatialdata/wfd-groundwater-bodies-cycle-4-classification-2025/wfs",
+    "license": "see upstream terms",
+    "modified": "2026-09-18T14:49:05.060219",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "33be5906-85e1-4901-83e8-83ca93d8a7c9",
+    "resourceName": "WFD_Groundwater_Bodies_Cycle_4_Classification_2025_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/wfd-groundwater-bodies-cycle-4-classification-2025/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

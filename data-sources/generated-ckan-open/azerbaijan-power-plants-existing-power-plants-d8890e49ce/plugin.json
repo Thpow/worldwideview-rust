@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datacatalogfiles.worldbank.org/ddh-published/0039607/DR0049237/powerplants-existing.geojson"
+  },
+  "description": "Data collected and prepared for a project of the World Bank Group Power Transmission Project in Azerbaijan. This data is based on a digitized PDF map, and so is intended as a schematic of rough locations of the power network. It is not suitable for applications requiring high accuracy. The PDF map can be viewed on the last page of report attached. To learn more, please visit http://documents.worldbank.org/curated/en/965571468219011886/Azerbaijan-... ",
+  "format": "declarative",
+  "id": "ckan-open.energydata.d8890e49ce",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Azerbaijan - Power Plants \u2014 Existing Power Plants",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "azerbaijan-power-plants-2009",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://documents.worldbank.org/curated/en/965571468219011886/pdf/ICR11400P083340C0disclosed020180150.pdf",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2018-11-14T12:34:00",
+    "packageVersion": 1,
+    "portal": "energydata",
+    "resourceId": "1692d41d-6593-4c8a-8de7-6b685f83f0ec",
+    "resourceName": "Existing Power Plants",
+    "resourceUrl": "https://datacatalogfiles.worldbank.org/ddh-published/0039607/DR0049237/powerplants-existing.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

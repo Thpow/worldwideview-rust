@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Inishmore%22"
+  },
+  "description": "Inishmore \u2013 Kilronan Pier: A tide gauge was installed on Inishmore \u2013 Kilronan Pier, in 2007, as part of the Irish National Tide Gauge Network and has been maintained and funded by the Marine Institute since then. Installed in conjunction with Galway County Council to set the levels for the pier works, the Marine Institute re-installed this gauge after construction. For detailed site-specific metadata and broader information about the tide gauge network, please see below. Site-specific Metadata: Installation date: 05/04/2007 Latitude: 53.117810 Longitude: -9.666627 Mean Sea Level, MSL (relative to Ordnance Datum Malin Head, ODMH) = 0.045 m Lowest Astronomical Tide, LAT, relative to ODMH = -2.763 m Tide Gauge Benchmark, TGBM, relative to ODMH = 3.287 m Tidal range, between low and high mean ",
+  "fieldMapping": {
+    "id": "station_id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "time"
+  },
+  "format": "declarative",
+  "id": "ckan-open.ireland.bbedaa8d23",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Irish National Tide Gauge Network (INTGN) 17 \u2014 Inishmore \u2013 Kilronan Pier Tide Gauge, Co. (ireland)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "tional-tide-gauge-network-intgn-17-inishmore-kilronan-pier-tide-gauge-co-galway-ireland-2007-present",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Inishmore%22",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T12:02:27.028910",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "cc6a98b0-6eee-492c-a9c2-8075138cff83",
+    "resourceName": "CSV",
+    "resourceUrl": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Inishmore%22",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,4 +1,4 @@
-# Park Recreation Facilities public — Boat Launches (hovigtchagaspanian@Glendale CA.gov glendalegeo)
+# Park Recreation Facilities public — Boat Launches (hovigtchagaspanian@Glendale CA.gov
 
 WorldWideView Rust data-source package for `arcgis.8e3398f4f6f5.l0`.
 

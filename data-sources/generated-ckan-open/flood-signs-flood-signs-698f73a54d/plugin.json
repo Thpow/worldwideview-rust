@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.arcgis.com/datasets/61fecf7375824da1a1ec29607a21b84a_36.geojson"
+  },
+  "description": "Flood signs in York. For further advice and information about flooding please visit [City of York Council's website](https://www.york.gov.uk/Flood). *Please note that the data published within this dataset is a live API link to CYC's GIS server. Any changes made to the master copy of the data will be immediately reflected in the resources of this dataset.The date shown in the \"Last Updated\" field of each GIS resource reflects when the data was first published.",
+  "format": "declarative",
+  "id": "ckan-open.uk.698f73a54d",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Flood Signs",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "flood-signs",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.arcgis.com/datasets/61fecf7375824da1a1ec29607a21b84a_36.geojson",
+    "license": "OGL-UK-3.0",
+    "modified": "2019-03-14T17:18:12.203154",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "4bb8ac36-bddb-4b86-88a6-e439a3809fcb",
+    "resourceName": "Flood Signs",
+    "resourceUrl": "https://opendata.arcgis.com/datasets/61fecf7375824da1a1ec29607a21b84a_36.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

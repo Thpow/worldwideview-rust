@@ -1,4 +1,4 @@
-# Accessible public shore
+# Accessible public shore (canada)
 
 WorldWideView data-source package generated from a CKAN open-data resource.
 

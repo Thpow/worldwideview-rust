@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://open.africa/api/3/action/datastore_search?resource_id=10da9972-5732-4f60-9e91-e0f3cc646450&limit=5000"
+  },
+  "description": "This data set contains PM (particulate matter), temperature, and humidity readings taken with low-cost sensors. These sensors measure the concentration of PM in the air, including particles with diameters less than or equal to 1 micrometer (PM1), 2.5 micrometers (PM2.5), and particles with diameters less than or equal to 10 micrometers (PM10). The data set includes information on the sensor type, date, time, and location of the readings, as well as the sensor\u2019s specific measurement values for Temperature (C), Humidity (%), PM1, PM2.5, and PM10. The data set is ideal for researchers and individuals interested in studying air quality and low-cost sensors in PM measurement. The dataset is stored in CSV format and can be opened using editors like Microsoft Excel, Google Sheets, LibreOffice Cal",
+  "format": "declarative",
+  "id": "ckan-open.openafrica.545bd659b7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "sensors.Africa Air Quality Archive Yaba, Lagos \u2014 September 2017 Sensor Data Archive",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "sensorsafrica-airquality-archive-yaba-lagos",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.africa/dataset/1fbaf171-1746-4813-95f7-6f53ecf73d14/resource/10da9972-5732-4f60-9e91-e0f3cc646450/download/september_2017_sensor_data_archive.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2019-09-05T18:14:01.825511",
+    "packageVersion": 1,
+    "portal": "openafrica",
+    "resourceId": "10da9972-5732-4f60-9e91-e0f3cc646450",
+    "resourceName": "September 2017 Sensor Data Archive",
+    "resourceUrl": "https://open.africa/dataset/1fbaf171-1746-4813-95f7-6f53ecf73d14/resource/10da9972-5732-4f60-9e91-e0f3cc646450/download/september_2017_sensor_data_archive.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

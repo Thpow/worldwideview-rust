@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.transport.nsw.gov.au/data/dataset/3fd475d4-ffed-479f-8fe7-99bbf78d85be/resource/c493541c-e02f-48e9-a156-03a47af4e131/download/nsw_road_network_categorisation.geojson"
+  },
+  "description": "This dataset provides spatial data of NSW roads categorised as either **State** or **Regional** Roads. ### Road Categories - **State Roads** \u2013 the responsibility of Transport, funded by the NSW Government - **Regional Roads** \u2013 the responsibility of local government, partly funded by the NSW Government ### Available Data Formats The dataset is available in a variety of geospatial and tabular formats, including: - CSV - GeoJSON - JSON - KML - Shapefile (SHP) ###Interactive Map An interactive map is provided to visualise and explore the spatial distribution of State and Regional roads across NSW.",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.f7d5b3faba",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "NSW Road Network Categorisation \u2014 NSW Road Network Categorisation- GeoJSON Format",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "2-nsw-roads-network-categorisation",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.nsw.gov.au/data/dataset/3fd475d4-ffed-479f-8fe7-99bbf78d85be/resource/c493541c-e02f-48e9-a156-03a47af4e131/download/nsw_road_network_categorisation.geojson",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-02-17T04:00:22",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "71e86d7f-1e78-4540-841c-cd3154ee4a50",
+    "resourceName": "NSW Road Network Categorisation-  GeoJSON Format",
+    "resourceUrl": "https://opendata.transport.nsw.gov.au/data/dataset/3fd475d4-ffed-479f-8fe7-99bbf78d85be/resource/c493541c-e02f-48e9-a156-03a47af4e131/download/nsw_road_network_categorisation.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

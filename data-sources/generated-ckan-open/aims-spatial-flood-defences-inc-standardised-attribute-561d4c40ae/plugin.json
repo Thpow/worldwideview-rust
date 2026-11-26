@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/spatial-flood-defences-including-standardised-attributes/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-8e5be50f-d465-11e4-ba9a-f0def148f590%3ASpatial_Flood_Defences_Including_Standardised_Attributes&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "This record is for Approval for Access product AfA345. The Environment Agency's (EA) Spatial Flood defences layer is the only comprehensive and up-to-date dataset in England that shows flood defences currently owned, managed or inspected by the EA. Flood defences can be structures, buildings or parts of buildings. Typically these are earth banks, stone and concrete walls, or sheet-piling that is used to prevent or control the extent of flooding. A defence is any asset that provides flood defence or coastal protection functions. This includes both man-made and natural defences. Natural defences may include man-made elements to make them more effective or protect them from erosion. Normally a number of assets will be used together to manage the risk in a particular area, working in combinati",
+  "format": "declarative",
+  "id": "ckan-open.uk.561d4c40ae",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "AIMS Spatial Flood Defences (inc. standardised attributes) \u2014 Spatial Flood Defences Inc",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "aims-spatial-flood-defences-inc-standardised-attributes",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://environment.data.gov.uk/spatialdata/spatial-flood-defences-including-standardised-attributes/wfs",
+    "license": "see upstream terms",
+    "modified": "2026-09-18T14:37:24.608759",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "6a1b2d61-05c4-43e4-8ab4-732fb02e7d74",
+    "resourceName": "Spatial_Flood_Defences_Inc_Standardised_Attributes_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/spatial-flood-defences-including-standardised-attributes/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.lv/api/3/action/datastore_search?resource_id=b754ac23-0675-492d-aa64-1f0d7da218c7&limit=5000"
+  },
+  "description": "Sabiedrisk\u0101 transporta re\u0123ion\u0101l\u0101s noz\u012bmes mar\u0161rutu (autobusu) pieturvietu dati.",
+  "format": "declarative",
+  "id": "ckan-open.latvia.b962d4695b",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Pieturvietas \u2014 BusStops.csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "pieturvietas",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.lv/dati/dataset/ca340e22-3633-473d-94a3-3919bc68e98d/resource/b754ac23-0675-492d-aa64-1f0d7da218c7/download/busstops.csv",
+    "license": "CC0-1.0",
+    "modified": "2026-11-26T04:30:24.622830",
+    "packageVersion": 1,
+    "portal": "latvia",
+    "resourceId": "b754ac23-0675-492d-aa64-1f0d7da218c7",
+    "resourceName": "BusStops.csv",
+    "resourceUrl": "https://data.gov.lv/dati/dataset/ca340e22-3633-473d-94a3-3919bc68e98d/resource/b754ac23-0675-492d-aa64-1f0d7da218c7/download/busstops.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

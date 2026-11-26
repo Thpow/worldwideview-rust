@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geohub.saskatchewan.ca/api/download/v1/items/0fe7a654daae4f9c863576bc86d29e28/csv?layers=0"
+  },
+  "description": "The Ministry of Environment is responsible for Hazardous Substance and Waste Dangerous Goods Storage in Saskatchewan. Storing hazardous materials and waste dangerous goods in accordance with the Hazardous Substances and Waste Dangerous Goods Regulations (HSWDG), helps to avoid environmental impacts or risk to human health. To minimize these risks, the regulations ensure storage facilities are constructed, operated and decommissioned properly. The Ministry of Environment must approve the construction, alteration or expansion of a facility to handle hazardous substances or waste dangerous goods. All hazardous substance storage facilities require construction and operating approvals. Owners also require an approval from the Ministry of Environment to dismantle or decommission equipment used t",
+  "fieldMapping": {
+    "id": "OBJECTID",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.678f13d629",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Hazardous Substances and Waste Dangerous Goods Storage Facilities \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "3af99a88-5ea6-1c71-a553-b484533c6e75",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geohub.saskatchewan.ca/api/download/v1/items/0fe7a654daae4f9c863576bc86d29e28/csv?layers=0",
+    "license": "Government of Saskatchewan Standard Unrestricted Use Data License (Version 2.0)",
+    "modified": "2025-02-05T19:04:47.834477",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "7b1b1d4b-a133-4d0a-87f9-74e44c19d378",
+    "resourceName": "CSV",
+    "resourceUrl": "https://geohub.saskatchewan.ca/api/download/v1/items/0fe7a654daae4f9c863576bc86d29e28/csv?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

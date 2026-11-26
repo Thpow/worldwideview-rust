@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/BIIESA24/JSON-stat/1.0/en"
+  },
+  "description": "Emergency oil stocks (EU based) in days equivalent",
+  "format": "declarative",
+  "id": "ckan-open.ireland.8ed335fa60",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "BIIESA24 - Emergency oil stocks (EU based) in days equivalent",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "biiesa24-emergency-oil-stocks-eu-based-in-days-equivalent",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/BIIESA24/JSON-stat/2.0/en",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T01:09:20.373025",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "55a22614-c4bb-4c4f-9ddb-13bf2bcc7eb3",
+    "resourceName": "Emergency oil stocks (EU based) in days equivalent",
+    "resourceUrl": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/BIIESA24/JSON-stat/1.0/en",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

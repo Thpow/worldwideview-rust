@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/wwnp-woodland-constraints/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-3a6edfe8-3d34-474e-ae35-397fd1f03541%3AWWNP_Woodland_Constraints&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This dataset has been produced as part of the Mapping Potential for Working with Natural Processes research project (SC150005). The project created a toolbox of mapped data and methods which enable operational staff in England to identify potential locations for Working with Natural Processes (WWNP). Data has been produced for each intervention covered by the project. The final outputs include the following datasets: \u2022 Floodplain Woodland Planting Potential \u2022 Riparian Woodland Planting Potential \u2022 Wider Catchment Woodland \u2022 Floodplain Reconnection Potential \u2022 Runoff Attenuation Features 3.3% AEP \u2022 Runoff Attenuation Features 1% AEP \u2022 Woodland Constraints This dataset comprises a range of land cover types where the woodland potential layers have been masked, owing to existing woodland, wate",
+  "format": "declarative",
+  "id": "ckan-open.uk.bc535244e4",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "WWNP Woodland Constraints \u2014 WWNP Woodland Constraints WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "wwnp-woodland-constraints",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://environment.data.gov.uk/spatialdata/wwnp-woodland-constraints/wfs",
+    "license": "see upstream terms",
+    "modified": "2026-04-07T14:35:55.437782",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "f6561b75-5e3a-44e3-a1b5-225d88f72a82",
+    "resourceName": "WWNPWoodlandConstraints_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/wwnp-woodland-constraints/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://smart-urban-heat-map.ch/api/v2/latest"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.switzerland.39a6f5a3c9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Temperature and relative humidity for city and region of Bern \u2014 Smart Urban Heat Map API",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "temperatur-und-relative-feuchtigkeit-fur-stadt-und-region-bern",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://meteotest.github.io/urban-heat-API-docs",
+    "license": "see upstream terms",
+    "modified": "2024-10-08T11:57:41.997233",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "ec364847-b2db-4527-9c54-1bf9a05ccf96",
+    "resourceName": "Smart Urban Heat Map API - Letzte Messungen",
+    "resourceUrl": "https://smart-urban-heat-map.ch/api/v2/latest",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

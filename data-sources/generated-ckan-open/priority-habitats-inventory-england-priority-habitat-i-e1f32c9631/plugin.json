@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/priority-habitat-inventory-england/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-92b43165-0dd0-4e69-a712-1e49bb5aa0d0%3APriority_Habitat_Inventory_England&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The Priority Habitat Inventory is a spatial dataset that maps priority habitats identified in the UK Biodiversity Action Plan and listed as being of principal importance for the purpose of conserving or enhancing biodiversity, under Section 41 of the Natural Environment and Rural Communities Act (2006). The PHI is updated twice a year and where possible habitats are mapped to polygons in OS Mastermap. These polygons are merged or split where necessary to create resulting habitat patches. The PHI currently maps 27 terrestrial and freshwater priority habitats across England. These being: Blanket bog (BLBOG), Calaminarian grassland (CALAM), Coastal & floodplain grazing marsh (CFPGM), Coastal saltmarsh (SALTM), Coastal sand dunes (CSDUN), Coastal vegetated shingle (CVSHI), Deciduous woodland (",
+  "format": "declarative",
+  "id": "ckan-open.uk.e1f32c9631",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Priority Habitats Inventory (England) \u2014 Priority Habitat Inventory England WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "priority-habitats-inventory-england",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://environment.data.gov.uk/spatialdata/priority-habitat-inventory-england/wfs",
+    "license": "see upstream terms",
+    "modified": "2026-11-26T17:09:05.668950",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "9113f590-edee-47c5-9d80-5be5bee041bb",
+    "resourceName": "Priority_Habitat_Inventory_England_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/priority-habitat-inventory-england/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

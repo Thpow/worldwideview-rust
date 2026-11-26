@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/dataset/2188fa9f-802d-426f-bfe3-633114f9b68b/resource/95534f08-fa90-4564-9a66-773164d2af13/download/individualfacilitiessummary.csv"
+  },
+  "description": "Individual Facilities Summary - summaries of emission reports for all facilities with emissions >10,000 tonnes CO2e. Part of the set of data for Industrial Facility Greenhouse Gas Emission Summaries as currently published for 2010, 2011, 2012 and 2013 by the Director under authority of s.29 of the Reporting Regulation (under authority of the Greenhouse Gas Emission Reduction (Cap and Trade) Act with full confidentiality processes completed. ",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.02b8e7c214",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "BC Greenhouse Gas Emissions Individual Facilities Summary \u2014 individual facilities summary.csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bc-greenhouse-gas-emissions-individual-facilities-summary",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/2188fa9f-802d-426f-bfe3-633114f9b68b/resource/95534f08-fa90-4564-9a66-773164d2af13/download/individualfacilitiessummary.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2014-12-11T00:06:46.725000",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "95534f08-fa90-4564-9a66-773164d2af13",
+    "resourceName": "individual_facilities_summary.csv",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/2188fa9f-802d-426f-bfe3-633114f9b68b/resource/95534f08-fa90-4564-9a66-773164d2af13/download/individualfacilitiessummary.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

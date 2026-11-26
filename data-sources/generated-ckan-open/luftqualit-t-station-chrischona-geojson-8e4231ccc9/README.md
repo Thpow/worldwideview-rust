@@ -1,0 +1,13 @@
+# Luftqualität Station Chrischona — geojson
+
+WorldWideView data-source package generated from a CKAN open-data resource.
+
+- Plugin ID: `ckan-open.switzerland.8e4231ccc9`
+- Portal: `switzerland`
+- CKAN package: `luftqualitat-station-chrischona`
+- Resource: `geojson`
+- Source: https://data.bs.ch/explore/dataset/100048/
+- Adapter: `geojson` (geojson)
+- License/terms: see upstream terms
+
+This package is repo-ready: copy it into a private repository and mount or vendor it beneath a directory listed in `WWV_DATA_SOURCE_DIRS`.

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nsw.gov.au/data/api/3/action/datastore_search?resource_id=530d86bc-cdc3-4e3f-b828-5106cd0e48c3&limit=5000"
+  },
+  "description": "Data is subject to Change - The data contained in these reports is current at the time of publication. Conditions of use of information - A Creative Commons Attributions licence applies to Liquor & Gaming NSW data reports (unless otherwise specified). This work is licenced under the Creative Commons Attribution 4.0 Licence. This licence permits the public distribution, reuse, remix and enhancement of data in reports, as long as the original source of the data is acknowledged. Terms and conditions of the licence can be viewed at creativecommons.org/licenses/by/4.0/. We request attribution as: \u2018\u00a9 State of New South Wales (Department of Customer Service) [YEAR].\u2019",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.50a2e3cd06",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Liquor licence premises list as at 8 Feb 2021 \u2014 Premises list (as at 8 February 2021)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "liquor-licence-premises-list-as-at-8-feb-2021",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.nsw.gov.au/data/dataset/f4e5fd07-eb6a-420c-a857-6eda213ba6a3/resource/530d86bc-cdc3-4e3f-b828-5106cd0e48c3/download/premises-list-as-at-8-february-2021.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2021-02-09T10:14:40.396774",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "530d86bc-cdc3-4e3f-b828-5106cd0e48c3",
+    "resourceName": "Premises list (as at 8 February 2021)",
+    "resourceUrl": "https://data.nsw.gov.au/data/dataset/f4e5fd07-eb6a-420c-a857-6eda213ba6a3/resource/530d86bc-cdc3-4e3f-b828-5106cd0e48c3/download/premises-list-as-at-8-february-2021.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

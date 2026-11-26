@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.london.gov.uk/download/em8xy/73728cf4-b70e-48e2-9b97-4e4341a2110d/LFB%20Incident%20data%20from%202009%20-%202017.csv"
+  },
+  "description": " London Fire Brigade is the busiest fire and rescue service in the country and one of the largest firefighting and rescue organisations in the world. On this page, we publish details of every incident attended by the London Fire Brigade since 1 January 2009. Below is a dashboard that allows you to interact with this data and drill down to Ward or Postcode level. If you have any questions about this tool please email data@london-fire.gov.uk The main dataset on this page (zip file) contains the details of every incident which the LFB attended since 1 January 2009. Information is provided for when and where the incident happened and the type of incident. This is a large data file, suitable for data analysts, and those who have data manipulation tools and experience. There is a smaller dataset",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.uk.71d8223a8b",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "London Fire Brigade Incident Records",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "london-fire-brigade-incident-records2",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.london.gov.uk/dataset/london-fire-brigade-incident-records-em8xy",
+    "license": "see upstream terms",
+    "modified": "2026-09-25T11:36:19.878135",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "b4c45fb7-637f-410c-b8db-33187eab5d5d",
+    "resourceName": "LFB Incident Data from 2009 to 2017",
+    "resourceUrl": "https://data.london.gov.uk/download/em8xy/73728cf4-b70e-48e2-9b97-4e4341a2110d/LFB%20Incident%20data%20from%202009%20-%202017.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

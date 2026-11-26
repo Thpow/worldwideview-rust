@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public-gs.geoscience.nsw.gov.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=minview-context%3Aadmin_bounds_fossicking_districts&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Fossicking is the small scale search for and collection of minerals, gemstones or mineral bearing material from the surface (or by digging from the surface) with handheld instruments. This activity may only be undetaken for recreational, tourist or educational purposes. Section 12 of the Mining Act 1992 and Clause 12 of the Mining Regulation 2010 define fossicking as a lawful activity, to be carried out according to the required regulations. Fossicking is generally pemitted to take place on any land, provided permission is obtained from the landowner or land manager, except in National Park and other excepted areas according to the Act. To fossick in State Forest areas a special permit is required.Within a fossicking district, a person can go onto an exploration licence for the purpose of ",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.fbed564763",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "WFS - NSW Fossicking Districts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nsw-fossicking-districts",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://public-gs.geoscience.nsw.gov.au/geoserver/ows?service=WFS&acceptversions=2.0.0&request=GetCapabilities",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-10-02T21:20:13.248959",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "9b103b78-8c70-4d64-8ca5-87ef4faf8434",
+    "resourceName": "WFS - NSW Fossicking Districts",
+    "resourceUrl": "https://public-gs.geoscience.nsw.gov.au/geoserver/ows?service=WFS&acceptversions=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

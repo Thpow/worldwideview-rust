@@ -1,4 +1,4 @@
-# Satellite (MODIS) Thermal Hotspots and Fire Activity-Tes Copy — MODIS Thermal (Last 48 hours)
+# Satellite (MODIS) Thermal Hotspots and Fire Activity-Tes — MODIS Thermal (Last 48 hours)
 
 WorldWideView Rust data-source package for `arcgis.eaed18602575.l0`.
 

@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://erddap.marine.ie/erddap/tabledap/IWBNetwork.csv?station_id,longitude,latitude,time,AtmosphericPressure,WindDirection,WindSpeed,Gust,WaveHeight,WavePeriod,MeanWaveDirection,Hmax,AirTemperature,DewPoint,SeaTemperature,RelativeHumidity,QC_Flag"
+  },
+  "description": "The Irish Weather Buoy Network is a network of 5 weather buoys around Ireland. These weather buoys are moored surface buoys with instruments which collect weather and ocean data including air temperature, atmospheric humidity, sea surface temperature, sea temperature and salinity on moored chain, wave statistics and wind speed/direction. The Weather Buoys are located in marine waters around Ireland including M2 off Co. Dublin in the Irish Sea, M3 in the south-east off Co. Wexford, M4 in the northwest off Co. Donegal, M5 off the southwest coastline of Co. Cork and M6 in deep ocean 200 nautical miles west of Slyne Head Co. Galway. The first weather buoy was deployed in 2001 and the network added to in 2002, 2003, 2004 and 2006. There is, in addition, historical data from M1 between 2001-2007",
+  "fieldMapping": {
+    "id": "station_id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "time"
+  },
+  "format": "declarative",
+  "id": "ckan-open.ireland.2ecd44bd6b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Weather Buoy Network \u2014 Download CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "weather-buoy-network",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://erddap.marine.ie/erddap/tabledap/IWBNetwork.csv?station_id,longitude,latitude,time,AtmosphericPressure,WindDirection,WindSpeed,Gust,WaveHeight,WavePeriod,MeanWaveDirection,Hmax,AirTemperature,DewPoint,SeaTemperature,RelativeHumidity,QC_Flag",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2024-02-26T01:46:00.617199",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "371a5e51-19fa-40ad-9592-8b41ca603eef",
+    "resourceName": "Download CSV",
+    "resourceUrl": "http://erddap.marine.ie/erddap/tabledap/IWBNetwork.csv?station_id,longitude,latitude,time,AtmosphericPressure,WindDirection,WindSpeed,Gust,WaveHeight,WavePeriod,MeanWaveDirection,Hmax,AirTemperature,DewPoint,SeaTemperature,RelativeHumidity,QC_Flag",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/wfd-groundwater-operational-catchments-cycle-2/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-4608c178-1d1f-4d75-84ce-fdaf809cf70f%3AWFD_Groundwater_Operational_Catchments_Cycle_2&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "WFD (Water Framework Directive) Groundwater Operational Catchments (Cycle 2) show how WFD work is grouped geographically for practical management purposes. The Groundwater operational catchments comprise collections of groundwater bodies (AfA 293). Attribution statement: \u00a9 Environment Agency copyright and/or database right 2016. All rights reserved. Derived in part from 1:50,000 and 1:250,000 scale digital data under permission from British Geological Survey. \u00a9NERC. \u00a9 Crown copyright and database rights 2013 Ordnance Survey 100024198.",
+  "format": "declarative",
+  "id": "ckan-open.uk.77a055e946",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "WFD Groundwater Operational Catchments Cycle 2 \u2014 WFD Groundwater Operational Catchments Cycle2",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "wfd-groundwater-operational-catchments-cycle-2",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://environment.data.gov.uk/spatialdata/wfd-groundwater-operational-catchments-cycle-2/wfs",
+    "license": "see upstream terms",
+    "modified": "2026-09-18T14:49:09.879554",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "aa443dfb-c068-4103-9aa6-1bff9d760041",
+    "resourceName": "WFDGroundwaterOperationalCatchmentsCycle2_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/wfd-groundwater-operational-catchments-cycle-2/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

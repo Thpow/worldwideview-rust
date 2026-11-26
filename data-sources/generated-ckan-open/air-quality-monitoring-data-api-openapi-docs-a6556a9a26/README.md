@@ -1,4 +1,4 @@
-# Air Quality Monitoring Data API — OpenAPI docs
+# Air Quality Monitoring Data API — OpenAPI docs (australia)
 
 WorldWideView data-source package generated from a CKAN open-data resource.
 

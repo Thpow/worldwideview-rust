@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/recorded-flood-outlines/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-8c75e700-d465-11e4-8b5b-f0def148f590%3ARecorded_Flood_Outlines&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Recorded Flood Outlines is a GIS layer which shows all our records of historic flooding from rivers, the sea, groundwater and surface water. Each individual Recorded Flood Outline contains a consistent list of information about the recorded flood. Records began in 1946 when predecessor bodies to the Environment Agency started collecting detailed information about flooding incidents, although we may hold limited details about flooding incidents prior to this date. The absence of coverage by Recorded Flood Outlines for an area does not mean that the area has never flooded, only that we do not currently have records of flooding in this area. It is also possible that the pattern of flooding in this area has changed and that this area would now flood or not flood under different circumstances. ",
+  "format": "declarative",
+  "id": "ckan-open.uk.84c8cc3133",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Recorded Flood Outlines \u2014 Recorded Flood Outlines WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "recorded-flood-outlines1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://environment.data.gov.uk/spatialdata/recorded-flood-outlines/wfs",
+    "license": "see upstream terms",
+    "modified": "2026-09-18T14:46:43.149776",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "fc013a07-2d21-4acc-8de1-05d3ba7c4a00",
+    "resourceName": "RecordedFloodOutlines_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/recorded-flood-outlines/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

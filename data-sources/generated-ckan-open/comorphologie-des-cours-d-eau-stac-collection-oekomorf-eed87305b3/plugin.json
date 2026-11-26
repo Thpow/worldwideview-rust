@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geofiles.be.ch/geoportal/pub/stac/de/OEKOMORF/collection.json?.language=de-CH"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.switzerland.eed87305b3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "\u00c9comorphologie des cours d'eau \u2014 STAC-Collection - Oekomorf",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "okomorphologie-der-fliessgewasser",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geofiles.be.ch/geoportal/pub/stac/de/OEKOMORF/collection.json?.language=de-CH",
+    "license": "see upstream terms",
+    "modified": "2026-06-23T00:56:27.333468",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "000602ba-fca8-40b5-8f67-a0863d0ab35c",
+    "resourceName": "STAC-Collection - OEKOMORF",
+    "resourceUrl": "https://geofiles.be.ch/geoportal/pub/stac/de/OEKOMORF/collection.json?.language=de-CH",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

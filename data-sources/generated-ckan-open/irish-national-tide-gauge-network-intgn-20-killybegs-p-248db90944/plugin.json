@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Killybegs%20Port%22"
+  },
+  "description": "Killybegs Port: A tide gauge was installed on Killybegs Port in 2007, as part of the Irish National Tide Gauge Network. The Marine Institute carried out the installation and has managed and funded the gauge since then. For detailed site-specific metadata and broader information about the tide gauge network, please see below. Site-specific Metadata: Installation date: 28/03/2007 Latitude: 54.636420 Longitude: -8.439597 Mean Sea Level, MSL (relative to Ordnance Datum Malin Head, ODMH) = 0.008 m Lowest Astronomical Tide, LAT, relative to ODMH = -2.293 m Tide Gauge Benchmark, TGBM, relative to ODMH = 3.623 m Tidal range, between low and high mean spring tides = 3.41 m Output parameters: \u2013 Time, Latitude, Longitude, Station ID, Data source id \u2013 Water level relative to ODMH (in metres) \u2013 Water l",
+  "fieldMapping": {
+    "id": "station_id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "time"
+  },
+  "format": "declarative",
+  "id": "ckan-open.ireland.248db90944",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Irish National Tide Gauge Network (INTGN) 20 \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "irish-national-tide-gauge-network-intgn-20-killybegs-port-tide-gauge-co-donegal-ireland-2007-present",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Killybegs%20Port%22",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T12:02:35.312858",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "7c30a352-2015-4f41-8bbf-564313214509",
+    "resourceName": "CSV",
+    "resourceUrl": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Killybegs%20Port%22",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -183,6 +183,81 @@ pub fn parse_georss(xml: &str, plugin_id: &str, limit: usize) -> Vec<GeoEntity> 
         .collect()
 }
 
+fn first_kml_coordinate(raw: &str) -> Option<(f64, f64, Option<f64>)> {
+    let first = raw.split_whitespace().next()?;
+    let mut parts = first.split(',');
+    let longitude = parts.next()?.parse::<f64>().ok()?;
+    let latitude = parts.next()?.parse::<f64>().ok()?;
+    let altitude = parts.next().and_then(|value| value.parse::<f64>().ok());
+    valid_coordinates(latitude, longitude).then_some((latitude, longitude, altitude))
+}
+
+pub fn parse_kml(xml: &str, plugin_id: &str, limit: usize) -> Vec<GeoEntity> {
+    let normalized = xml.replace("<kml:", "<").replace("</kml:", "</");
+    normalized
+        .split("<Placemark")
+        .skip(1)
+        .take(limit)
+        .filter_map(|chunk| {
+            let item = chunk
+                .split_once("</Placemark>")
+                .map(|(head, _)| head)
+                .unwrap_or(chunk);
+            let opening_tag = chunk.split_once('>').map(|(head, _)| head).unwrap_or(chunk);
+            let coordinates = tag_value(item, "coordinates")?;
+            let (latitude, longitude, altitude) = first_kml_coordinate(&coordinates)?;
+            let name = tag_value(item, "name");
+            let id = attr(opening_tag, "id")
+                .map(decode_xml)
+                .or_else(|| name.clone())
+                .unwrap_or_else(|| format!("{latitude},{longitude}"));
+            let timestamp = tag_value(item, "when")
+                .and_then(|value| parse_timestamp_str(&value))
+                .unwrap_or_else(Utc::now);
+            let mut entity = GeoEntity::new(
+                format!("{plugin_id}-{id}"),
+                plugin_id,
+                latitude,
+                longitude,
+                timestamp,
+            );
+            entity.altitude = altitude;
+            entity.label = name;
+            let mut properties = Map::new();
+            for (key, tag) in [
+                ("description", "description"),
+                ("style_url", "styleUrl"),
+                ("address", "address"),
+                ("phone_number", "phoneNumber"),
+            ] {
+                insert_string(&mut properties, key, tag_value(item, tag));
+            }
+            for data in item.split("<Data ").skip(1).take(30) {
+                let data_tag = data.split_once('>').map(|(head, _)| head).unwrap_or(data);
+                if let Some(name) = attr(data_tag, "name").map(decode_xml) {
+                    insert_string(
+                        &mut properties,
+                        &format!("data.{name}"),
+                        tag_value(data, "value"),
+                    );
+                }
+            }
+            let geometry_type = if item.contains("<Polygon") {
+                "Polygon"
+            } else if item.contains("<LineString") {
+                "LineString"
+            } else if item.contains("<MultiGeometry") {
+                "MultiGeometry"
+            } else {
+                "Point"
+            };
+            properties.insert("geometryType".into(), Value::String(geometry_type.into()));
+            entity.properties = properties;
+            Some(entity)
+        })
+        .collect()
+}
+
 pub fn parse_unesco_world_heritage(xml: &str, plugin_id: &str, limit: usize) -> Vec<GeoEntity> {
     xml.split("<row>")
         .skip(1)
@@ -264,6 +339,21 @@ mod tests {
         assert_eq!(entities[0].latitude, 12.769);
         assert_eq!(entities[0].longitude, 124.056);
         assert_eq!(entities[0].label.as_deref(), Some("Bulusan"));
+    }
+
+    #[test]
+    fn parses_kml_placemark_coordinates() {
+        let xml = r#"<kml><Document><Placemark id="p1"><name>Test Site</name><description>Example</description><TimeStamp><when>2026-11-26T00:00:00Z</when></TimeStamp><ExtendedData><Data name="category"><value>water</value></Data></ExtendedData><Point><coordinates>124.056,12.769,35</coordinates></Point></Placemark></Document></kml>"#;
+        let entities = parse_kml(xml, "test.kml", 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].latitude, 12.769);
+        assert_eq!(entities[0].longitude, 124.056);
+        assert_eq!(entities[0].altitude, Some(35.0));
+        assert_eq!(entities[0].label.as_deref(), Some("Test Site"));
+        assert_eq!(
+            entities[0].properties.get("data.category"),
+            Some(&Value::String("water".into()))
+        );
     }
 
     #[test]

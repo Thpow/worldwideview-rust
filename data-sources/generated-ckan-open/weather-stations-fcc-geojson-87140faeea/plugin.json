@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.fingal.ie/api/download/v1/items/d03f19144a7d4be7bb185dfd6ef4b4c5/geojson?layers=0"
+  },
+  "description": " Weather Data from Schools across Fingal County Council is been made available on NASA's GLOBE Project online since December 2022 Since 2021, schools across Fingal have been receiving automatic weather stations as part of an effort by Fingal County Council to produce more detailed rainfall, wind speed, wind direction and temperature records for the county. The information collected from the weather stations is visible on Met \u00c9ireann\u2019s Weather Observations Website, WOW-IE, providing essential real-time weather data to the public and to Met \u00c9ireann, the OPW and Fingal County Council\u2019s flood section. The project began in 2021 with Fingal County Council issuing 100 rainfall gauges to primary schools and further advanced with 27 automatic weather stations installed across Fingal throughout 2022",
+  "format": "declarative",
+  "id": "ckan-open.ireland.87140faeea",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Weather Stations FCC \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "weather-stations-fcc3",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.smartdublin.ie/dataset/weather-stations-fcc3",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-25T04:00:41.224596",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "120ddd00-8d2f-4b12-968d-92ea8e4fc366",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://data.fingal.ie/api/download/v1/items/d03f19144a7d4be7bb185dfd6ef4b4c5/geojson?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

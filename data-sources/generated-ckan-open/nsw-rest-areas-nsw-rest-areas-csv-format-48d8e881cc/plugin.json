@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.transport.nsw.gov.au/data/dataset/37a56f96-feb7-49c4-9a7d-06957ccf7368/resource/6f2bcede-9d55-4315-b609-dffa30510894/download/rest-areas-csv-format.csv"
+  },
+  "description": "The NSW Rest Areas dataset provides information on rest area sites managed by Transport for NSW (TfNSW) and other authorities, including local councils and the National Parks and Wildlife Service (NPWS). The dataset includes details such as the rest area name, vehicle category, access direction, and different facilities, e.g. toilets, picnic tables, playground etc., that are available at each site. The dataset does not include TfNSW managed inspection bays. In June 2026, 14 rest areas were added to the dataset. There have been data changes to the following attributes: access_direction, access_direction_cardinal, carriageway_code, carriageway_configuration, category, disabled_toilet, distance_from, food_available, latitude, lga, link_no, litter_bins, longitude, ne_unique, picnic_table, play",
+  "fieldMapping": {
+    "id": "guid",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.48d8e881cc",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "NSW Rest Areas \u2014 NSW Rest Areas - CSV Format",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "2-nsw-rest-areas",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.nsw.gov.au/data/dataset/37a56f96-feb7-49c4-9a7d-06957ccf7368/resource/6f2bcede-9d55-4315-b609-dffa30510894/download/rest-areas-csv-format.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2024-11-19T02:12:05",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "41e1c493-850d-465d-8886-79fc5ef97b6c",
+    "resourceName": "NSW Rest Areas - CSV Format",
+    "resourceUrl": "https://opendata.transport.nsw.gov.au/data/dataset/37a56f96-feb7-49c4-9a7d-06957ccf7368/resource/6f2bcede-9d55-4315-b609-dffa30510894/download/rest-areas-csv-format.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

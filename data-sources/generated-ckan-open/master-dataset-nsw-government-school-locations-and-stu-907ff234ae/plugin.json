@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nsw.gov.au/data/api/3/action/datastore_search?resource_id=3e6d5f6a-055c-440d-a690-fc0537c31095&limit=5000"
+  },
+  "description": "The master dataset contains comprehensive information for all government schools in NSW. Data items include school locations, latitude and longitude coordinates, school type, student enrolment numbers, electorate information, contact details and more. This dataset is publicly available through the [Data NSW](https://data.nsw.gov.au/ \"NSW Data \") website, and is used to support the [School Finder](https://education.nsw.gov.au/school-finder \"School Finder\") tool. **Data Notes:** * Data relating to healthy canteen is no longer up to date as it is no longer updated by the Department, this data can be sourced through NSW health. * Student enrolment numbers are based on the census of government school students undertaken on the first Friday of August; and LBOTE numbers are based on data collecte",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.907ff234ae",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "NSW public schools master dataset",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nsw-education-nsw-public-schools-master-dataset",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.nsw.gov.au/data/dataset/78c10ea3-8d04-4c9c-b255-bbf8547e37e7/resource/3e6d5f6a-055c-440d-a690-fc0537c31095/download/master_dataset.csv",
+    "license": "Licence Specified by Agency",
+    "modified": "2026-10-02T03:50:35.781179",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "3e6d5f6a-055c-440d-a690-fc0537c31095",
+    "resourceName": "NSW public schools master dataset",
+    "resourceUrl": "https://data.nsw.gov.au/data/dataset/78c10ea3-8d04-4c9c-b255-bbf8547e37e7/resource/3e6d5f6a-055c-440d-a690-fc0537c31095/download/master_dataset.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

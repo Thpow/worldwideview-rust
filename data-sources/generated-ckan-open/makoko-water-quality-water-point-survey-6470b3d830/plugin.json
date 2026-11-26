@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.africa/dataset/305abd47-9bf3-4d6d-ba4f-5748fa0f3edf/resource/f3411e17-da41-4154-aec0-1fffff9de28f/download/makoko-water-points-survey.csv"
+  },
+  "description": "Makoko water quality analysis and water point and household survey. ",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.openafrica.6470b3d830",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Makoko Water Quality \u2014 Water Point Survey",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "makoko-water-quality",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.africa/dataset/305abd47-9bf3-4d6d-ba4f-5748fa0f3edf/resource/f3411e17-da41-4154-aec0-1fffff9de28f/download/makoko-water-points-survey.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2021-03-19T15:59:30.299660",
+    "packageVersion": 1,
+    "portal": "openafrica",
+    "resourceId": "f3411e17-da41-4154-aec0-1fffff9de28f",
+    "resourceName": "Water Point Survey",
+    "resourceUrl": "https://open.africa/dataset/305abd47-9bf3-4d6d-ba4f-5748fa0f3edf/resource/f3411e17-da41-4154-aec0-1fffff9de28f/download/makoko-water-points-survey.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

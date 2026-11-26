@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/api/3/action/datastore_search?resource_id=bfa3fdd8-2950-4d3a-b190-52fb39a5ffd4&limit=5000"
+  },
+  "description": "This tabular dataset is the result of an analysis supporting the '[Status of Fine Particulate Matter in B.C.](http://www.env.gov.bc.ca/soe/indicators/air/fine-pm.html)' indicator produced by [Environmental Reporting BC](http://www2.gov.bc.ca/gov/content?id=FF80E0B985F245CEA62808414D78C41B). The results contain the [Canadian Ambient Air Quality Standards (CAAQS)](http://www.ccme.ca/en/resources/air/aqms.html#anchor1) metrics for fine particulate matter (PM2.5) for air quality monitoring stations and [air zones](https://www2.gov.bc.ca/gov/content?id=895F1B8372C44D4FBC2FD43602749747) in B.C. It contains results for the reporting periods 2011-2013, 2014-2016, 2016-2018, 2018-2020, 2019-2021, 2020-2022, 2021-2023 and 2022-2024. The analysis uses the following source datasets: - [Air Quality Mon",
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.048a02ba71",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Indicator Summary Data \u2014 fine particulate matter caaqs",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "indicator-summary-data-bc-fine-particulate-matter-canadian-ambient-air-quality-standards",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/699be99e-a9ba-403e-b0fe-3d13f84f45ab/resource/bfa3fdd8-2950-4d3a-b190-52fb39a5ffd4/download/pm25_stations_summary.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2026-06-18T20:21:23.370724",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "bfa3fdd8-2950-4d3a-b190-52fb39a5ffd4",
+    "resourceName": "fine particulate matter caaqs station results",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/699be99e-a9ba-403e-b0fe-3d13f84f45ab/resource/bfa3fdd8-2950-4d3a-b190-52fb39a5ffd4/download/pm25_stations_summary.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

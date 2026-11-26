@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Haiku_im_Park?service=WFS&version=1.1.0&request=GetFeature&typeName=haiku_p&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=500"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.switzerland.bdefd7b6da",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Haiku im Park \u2014 Web Feature Service",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "haiku-im-park",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.stadt-zuerich.ch/dataset/geo_haiku_im_park",
+    "license": "see upstream terms",
+    "modified": "2026-04-30T03:42:25.477751",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "aa9c4957-b57d-4c66-b22c-4358395f387b",
+    "resourceName": "Web Feature Service",
+    "resourceUrl": "https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Haiku_im_Park?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=1.1.0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nsw.gov.au/data/api/3/action/datastore_search?resource_id=6f487fb4-570c-4210-a9ba-55c894ceafb4&limit=5000"
+  },
+  "description": "A monthly list of liquor licence venue data containing licence number, licence name, licensee name, venue address, venue geocodes, authorisations information, trading hours information and gaming information including the SA2 area name, SA2 band, number of gaming machine entitlements and the number of operating electronic gaming machines at each venue.",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.f158465a30",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Liquor licence premises list \u2014 Premises list (as at May 2020)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "liquor-licence-premises-list",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.nsw.gov.au/data/dataset/297dfb0e-3b94-433b-be64-3bb0905e28a4/resource/6f487fb4-570c-4210-a9ba-55c894ceafb4/download/ebethanypremises-list-as-at-may-2020.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2020-06-03T05:52:21.677330",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "6f487fb4-570c-4210-a9ba-55c894ceafb4",
+    "resourceName": "Premises list (as at May 2020)",
+    "resourceUrl": "https://data.nsw.gov.au/data/dataset/297dfb0e-3b94-433b-be64-3bb0905e28a4/resource/6f487fb4-570c-4210-a9ba-55c894ceafb4/download/ebethanypremises-list-as-at-may-2020.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

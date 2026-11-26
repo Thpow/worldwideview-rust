@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.camden.gov.uk/api/v3/views/jzqb-f3xy/query.geojson?accessType=DOWNLOAD"
+  },
+  "description": "This dataset contains the location of air quality diffusion tubes and annual NO2 measurements across the borough of Camden.",
+  "format": "declarative",
+  "id": "ckan-open.uk.495a6090e8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Camden Air Quality Diffusion Tubes (intelligence)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "camden-air-quality-diffusion-tubes",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.camden.gov.uk/d/jzqb-f3xy",
+    "license": "see upstream terms",
+    "modified": "2026-07-02T07:14:01.544740",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "0ef2835c-3427-4db1-a1e5-86ab4dc72f19",
+    "resourceName": "Camden Air Quality Diffusion Tubes",
+    "resourceUrl": "https://opendata.camden.gov.uk/api/v3/views/jzqb-f3xy/query.geojson?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

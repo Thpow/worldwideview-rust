@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sa.gov.au/data/api/3/action/datastore_search?resource_id=fc0214c9-1399-4b2f-991f-8c6b5364af88&limit=5000"
+  },
+  "description": "Steep Descent Warning Signs on State maintained roads in South Australia",
+  "format": "declarative",
+  "id": "ckan-open.southaustralia.4df51fe7f3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Steep Descent Warning Signs \u2014 Steep Descent Warning Signs (May 2018)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "steep-descent-warning-signs",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.sa.gov.au/data/dataset/a4c79f32-fcc4-4104-8c7b-fedab8a0fe01/resource/fc0214c9-1399-4b2f-991f-8c6b5364af88/download/steep-descent-warning-signs-may-2018.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2018-05-07T05:39:43.987672",
+    "packageVersion": 1,
+    "portal": "south-australia",
+    "resourceId": "fc0214c9-1399-4b2f-991f-8c6b5364af88",
+    "resourceName": "Steep Descent Warning Signs (May 2018)",
+    "resourceUrl": "https://data.sa.gov.au/data/dataset/a4c79f32-fcc4-4104-8c7b-fedab8a0fe01/resource/fc0214c9-1399-4b2f-991f-8c6b5364af88/download/steep-descent-warning-signs-may-2018.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

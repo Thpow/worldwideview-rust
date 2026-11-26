@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "kml",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.transport.nsw.gov.au/data/dataset/7e150818-58c2-43ac-89cb-529cd244b073/resource/8a3f1fa1-2a52-4ff8-b26d-f87f402be600/download/willoughby_council_street_parking_signs_data.kml"
+  },
+  "description": "The raw street parking sign data from Willoughby Council is available only for the Chatswood CBD. The data is supplied in KML format, with the raw data also available as a CSV. Photographs for each sign are provided via embedded links and are included in the CSV. [https://www.willoughby.nsw.gov.au/Home](https://www.willoughby.nsw.gov.au/Home) ",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.2b75ceecd9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-kml"
+  ],
+  "name": "Willoughby Street Parking Signs \u2014 Willoughby Council Street Parking Signs KML",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "2-willoughby-street-parking-signs",
+    "formatKind": "kml",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.nsw.gov.au/data/dataset/7e150818-58c2-43ac-89cb-529cd244b073/resource/8a3f1fa1-2a52-4ff8-b26d-f87f402be600/download/willoughby_council_street_parking_signs_data.kml",
+    "license": "Creative Commons Attribution",
+    "modified": "2020-05-20T13:27:00",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "c91bc271-3309-46fe-bdde-f6832e98dc3a",
+    "resourceName": "Willoughby Council Street Parking Signs KML",
+    "resourceUrl": "https://opendata.transport.nsw.gov.au/data/dataset/7e150818-58c2-43ac-89cb-529cd244b073/resource/8a3f1fa1-2a52-4ff8-b26d-f87f402be600/download/willoughby_council_street_parking_signs_data.kml",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

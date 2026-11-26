@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.africa/dataset/412e57b7-59fe-41bd-8c66-6d7e5da1194d/resource/b833492e-5a5a-43cb-90ad-309af104642b/download/portharcourtdata-bothseasons-long-19aug2016.csv"
+  },
+  "description": "Key water quality parameters for dry and wet season in the Nigerian city of Port Harcourt (Coliforms, Nitrate, pH, turbidity etc.) / 2015-16. Publication Urban Water Services in Fragile States: An Analysis of Drinking Water Sources and Quality in Port Harcourt, Nigeria, and Monrovia, Liberia https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4944695/ ",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "long",
+    "timestamp": "Date"
+  },
+  "format": "declarative",
+  "id": "ckan-open.openafrica.88d825cd6e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Port Harcourt, Nigeria - Key Water Quality Parameters for Dry and Wet Season",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "port-harcourt-nigeria-key-water-quality-parameters-for-dry-and-wet-season",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://wbwaterdata.org/dataset/port-harcourt-nigeria-key-water-quality-parameters-dry-and-wet-season",
+    "license": "Creative Commons Attribution",
+    "modified": "2021-05-04T09:26:16.738126",
+    "packageVersion": 1,
+    "portal": "openafrica",
+    "resourceId": "b833492e-5a5a-43cb-90ad-309af104642b",
+    "resourceName": "portharcourtdata-bothseasons-long-19aug2016.csv",
+    "resourceUrl": "https://open.africa/dataset/412e57b7-59fe-41bd-8c66-6d7e5da1194d/resource/b833492e-5a5a-43cb-90ad-309af104642b/download/portharcourtdata-bothseasons-long-19aug2016.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

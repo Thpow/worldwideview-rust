@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/api/3/action/datastore_search?resource_id=3ca6b086-c92b-4654-ae82-ff5723d00611&limit=5000"
+  },
+  "description": "Programs in BC that provide walk-in treatment services for people who have minor illnesses or injuries that do not require a visit to a hospital emergency department or an urgent care facility. These programs are generally specialized practices set up by groups of physicians operating within the provincial-territorial heath system who are available for patients that do not have family physicians or who need medical treatment and-or diagnosis at times when their family physician is not available. In some areas, a walk-in clinic may rotate between the clinics of different physicians. Some programs, mainly in major metropolitan areas, may operate on a 24-hour basis but all tend to be open for some or all evenings and weekends. Definition is protected by Copyright by Information and Referral F",
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.363ff95c2c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Walk-in Clinics in BC \u2014 hlbc Walk In Clinics",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "walk-in-clinics-in-bc",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/5e2707c3-0aa4-4d2d-aedc-4dd0914b686a/resource/3ca6b086-c92b-4654-ae82-ff5723d00611/download/hlbc_walkinclinics.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2025-11-26T21:48:35.769989",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "3ca6b086-c92b-4654-ae82-ff5723d00611",
+    "resourceName": "hlbc_WalkInClinics",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/5e2707c3-0aa4-4d2d-aedc-4dd0914b686a/resource/3ca6b086-c92b-4654-ae82-ff5723d00611/download/hlbc_walkinclinics.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

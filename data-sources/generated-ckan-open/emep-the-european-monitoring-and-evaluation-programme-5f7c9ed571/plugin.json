@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=EPA%3AAIR_EMEP_MONITORINGSITES&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "This is a dataset of the locations of all currently and previously active EMEP air quality monitoring sites.",
+  "format": "declarative",
+  "id": "ckan-open.ireland.5f7c9ed571",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "EMEP (The European Monitoring and Evaluation Programme) Air Quality monitoring sites \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "emep-the-european-monitoring-and-evaluation-programme-air-quality-monitoring-sites",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gis.epa.ie/EPAMaps/default?easting=?&northing=?&lid=EPA:AIR_EMEP_MONITORINGSITES",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:53:48.025023",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "20173061-239c-451b-93ec-6053dba69490",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:AIR_EMEP_MONITORINGSITES&maxFeatures=50&outputFormat=application%2Fjson&srsName=EPSG:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ogc.nature.scot/geoserver/landscape/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=landscape%3Acgwf2026&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This dataset contains the boundary of the 2026 Cairngorms Wildfire derived from satellite imagery. Extracted from Scottish wildfire and muirburn extents (https://spatialdata.gov.scot/geonetwork/srv/eng/catalog.search#/metadata/bf1698a3-4ef6-4c3d-b691-a35b334d8bcc)",
+  "format": "declarative",
+  "id": "ckan-open.uk.bf05a72608",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Boundary of the 2026 Cairngorms Wildfire \u2014 cgwf2026",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "boundary-of-the-2026-cairngorms-wildfire",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ogc.nature.scot/geoserver/landscape/wfs?request=GetCapabilities&service=WFS&version=2.0.0",
+    "license": "see upstream terms",
+    "modified": "2026-09-25T06:10:27.088012",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "2b57cf4a-4844-48ff-80d2-578b3a8ee827",
+    "resourceName": "landscape:cgwf2026",
+    "resourceUrl": "https://ogc.nature.scot/geoserver/landscape/wfs?request=GetCapabilities&service=WFS&version=2.0.0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

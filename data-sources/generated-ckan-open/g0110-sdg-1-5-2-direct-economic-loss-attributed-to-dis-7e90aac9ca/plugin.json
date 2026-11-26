@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/G0110/JSON-stat/1.0/en"
+  },
+  "description": "SDG 1.5.2 Direct economic loss attributed to disasters in relation to GDP by State, Year and Statistic",
+  "format": "declarative",
+  "id": "ckan-open.ireland.7e90aac9ca",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "G0110 - SDG 1.5.2 Direct economic loss attributed to disasters in relation to GDP by State,",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "g0110-ct-economic-loss-attributed-to-disasters-in-relation-to-gdp-by-state-year-and-statistic-23f5",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/G0110/JSON-stat/2.0/en",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2021-07-09T13:36:30.331841",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "f55a4887-31fc-4ab1-b4d0-0835009816c0",
+    "resourceName": "SDG 1.5.2 Direct economic loss attributed to disasters in relation to GDP by State, Year and Statistic",
+    "resourceUrl": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/G0110/JSON-stat/1.0/en",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://energydata.info/api/3/action/datastore_search?resource_id=94ea2f24-321e-41f0-be34-f5045276fbbd&limit=5000"
+  },
+  "description": "Installed and Effective Capacities (MW) per Power Facilities 2014. Data complied from the Kenya Power annual report 2014 (Data submitted on 30.06.2014); the Kenyan Energy Regulatory Commission and Wikipedia for some geolocalizations. Citation: Negawatt challenge. A curated list of datasets for the World Bank Negawatt Challenge competition in Accra and Nairobi cities. https://datahub.io/dataset/kenya-geolocalized-power-facilities-2014 ",
+  "format": "declarative",
+  "id": "ckan-open.energydata.c0eb8525a2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Kenya - Geolocalized Power Facilities \u2014 Kenya Power Plant Location csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "kenya-geolocalized-power-facilities-2014",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://www.kplc.co.ke/img/full/4rNGlk21KXmA_KENYA%20POWER%20ANNUAL%20REPORT%20FA.pdf",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2018-11-14T12:09:00",
+    "packageVersion": 1,
+    "portal": "energydata",
+    "resourceId": "94ea2f24-321e-41f0-be34-f5045276fbbd",
+    "resourceName": "Kenya Power Plant Location csv ",
+    "resourceUrl": "https://datacatalogfiles.worldbank.org/ddh-published/0039839/1/DR0049568/power-facilities-kenya.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

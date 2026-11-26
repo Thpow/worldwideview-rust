@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Wexford%20Harbour%22"
+  },
+  "description": " Wexford Harbour: A tide gauge was installed in Wexford Harbour in 2007 as part of the Irish National Tide Gauge Network. The gauge was installed, maintained and funded by the Marine Institute, with funding input by Wexford Borough Council early on. A decision by the Harbour Authority to cease dredging meant the site silted up, so the station was move across the river to the Ferrybank pier in 2017. For detailed site-specific metadata and broader information about the tide gauge network, please see below. Site-specific Metadata: Installation date: 13/04/2007 Latitude: 52.338468 Longitude: -6.458961 Mean Sea Level, MSL (relative to Ordnance Datum Malin Head, ODMH) = -0.081 m Lowest Astronomical Tide, LAT, relative to ODMH = -0.956 m Tide Gauge Benchmark, TGBM, relative to ODMH = 1.988 m Tida",
+  "fieldMapping": {
+    "id": "station_id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "time"
+  },
+  "format": "declarative",
+  "id": "ckan-open.ireland.1834fb9df6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Irish National Tide Gauge Network (INTGN) 03 \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "irish-national-tide-gauge-network-intgn-03-wexford-town-tide-gauge-co-wexford-ireland-2007-present",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Wexford%20Harbour%22",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2025-11-13T17:22:43.932983",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "2a3472f4-3b48-432e-8254-97dd7378f624",
+    "resourceName": "CSV",
+    "resourceUrl": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Wexford%20Harbour%22",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geofiles.be.ch/geoportal/pub/stac/de/EINSCHIF/collection.json?.language=de-CH"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.switzerland.1e7badbf2d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Restriction de la navigation sur les eaux \u2014 STAC-Collection - Einschif",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "einschrankung-binnenschifffahrt",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geofiles.be.ch/geoportal/pub/stac/de/EINSCHIF/collection.json?.language=de-CH",
+    "license": "see upstream terms",
+    "modified": "2026-06-23T01:01:37.934196",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "087cd593-fc32-4cad-9bc7-c7f4aa3ea9d8",
+    "resourceName": "STAC-Collection - EINSCHIF",
+    "resourceUrl": "https://geofiles.be.ch/geoportal/pub/stac/de/EINSCHIF/collection.json?.language=de-CH",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

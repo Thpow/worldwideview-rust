@@ -1,4 +1,4 @@
-# My Map Service data — SOUP Kitchens AND FOOD BANKS
+# My data — SOUP Kitchens AND FOOD BANKS
 
 WorldWideView Rust data-source package for `arcgis.f571f6968fbf.l0`.
 

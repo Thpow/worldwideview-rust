@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/api/3/action/datastore_search?resource_id=fee4a7b1-5235-46d4-960b-97dbffc00027&limit=5000"
+  },
+  "description": "Point data that represents the location at which an aerial photo was taken as part of the 2015 PICES Tsunami Debris Aerial Photo Survey. Data contains values which are used to dynamically build links to photos hosted on the flickr.com photo hosting service as well as debris rating values and keywords that describe the nature of debris observed.",
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.b7dd52ccae",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "PICES Photo Points \u2014 Flickr Photos",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "pices-photo-points",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/7b22422b-a8e7-4753-8e14-a6388826f3ab/resource/fee4a7b1-5235-46d4-960b-97dbffc00027/download/flickrphotos.csv",
+    "license": "Access Only",
+    "modified": "2016-04-12T15:07:46.893000",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "fee4a7b1-5235-46d4-960b-97dbffc00027",
+    "resourceName": "FLICKR_PHOTOS",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/7b22422b-a8e7-4753-8e14-a6388826f3ab/resource/fee4a7b1-5235-46d4-960b-97dbffc00027/download/flickrphotos.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.alberta.ca/dataset/905c9b91-a769-4e64-abff-2e6d20c7c83f/resource/4b8c504d-1c95-48df-8fef-9371712ed3e6/download/af-historic-wildfires-1961-1982-data.csv"
+  },
+  "description": "Dataset including information on wildfires in the province of Alberta from 1961 to 1982, inclusive. Information tracked for each fire includes: cause, size, location (latitude and longitude, legal land description, and forest area), time and duration, weather conditions, staffing and physical resources used to suppress the fire, and area burned.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "LAT",
+    "longitude": "LONG"
+  },
+  "format": "declarative",
+  "id": "ckan-open.alberta.0fb431a46b",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Historical wildfire data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "wildfire-data-1961-1982",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.alberta.ca/dataset/905c9b91-a769-4e64-abff-2e6d20c7c83f/resource/4b8c504d-1c95-48df-8fef-9371712ed3e6/download/af-historic-wildfires-1961-1982-data.csv",
+    "license": "Open Government Licence - Alberta",
+    "modified": "2022-11-22T17:48:39.893307",
+    "packageVersion": 1,
+    "portal": "alberta",
+    "resourceId": "4b8c504d-1c95-48df-8fef-9371712ed3e6",
+    "resourceName": "Historical wildfire data : 1961 to 1982",
+    "resourceUrl": "https://open.alberta.ca/dataset/905c9b91-a769-4e64-abff-2e6d20c7c83f/resource/4b8c504d-1c95-48df-8fef-9371712ed3e6/download/af-historic-wildfires-1961-1982-data.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

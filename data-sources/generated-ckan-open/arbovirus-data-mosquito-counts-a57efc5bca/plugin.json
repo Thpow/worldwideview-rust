@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nsw.gov.au/data/api/3/action/datastore_search?resource_id=34758d48-3434-4fd8-bf55-15e34d830c85&limit=5000"
+  },
+  "description": "__Important notes for interpretation__ __Factors influencing exposure__: High mosquito numbers do not always lead to an increase in human arbovirus cases. Other factors, such as weather, human behaviour, and the use of protective measures, can affect the risk of exposure to mosquito-borne viruses. __Trapping locations__: Locations on maps reflect the mid-point of sites within a broader location, not exact mosquito trap sites (as some trapping sites are located on private properties). __Seasonal variation__: Some locations may consistently experience higher mosquito numbers throughout a season while others may have lower numbers and others may have sudden increases in mosquito numbers at points during the season. There may also be variability in mosquito numbers between seasons. __Positive ",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.a57efc5bca",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Arbovirus data \u2014 Mosquito counts",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "arbovirus-data",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.nsw.gov.au/data/dataset/670b37d9-d64c-430c-954f-7ba67f2c9dc3/resource/34758d48-3434-4fd8-bf55-15e34d830c85/download/mosq_counts.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-11-24T06:03:09.956315",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "34758d48-3434-4fd8-bf55-15e34d830c85",
+    "resourceName": "Mosquito counts",
+    "resourceUrl": "https://data.nsw.gov.au/data/dataset/670b37d9-d64c-430c-954f-7ba67f2c9dc3/resource/34758d48-3434-4fd8-bf55-15e34d830c85/download/mosq_counts.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

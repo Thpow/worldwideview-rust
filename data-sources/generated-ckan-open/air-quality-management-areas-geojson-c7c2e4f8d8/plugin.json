@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.wigan.gov.uk/api/download/v1/items/bcc7dfa3031c45b593ca00332c66b7f6/geojson?layers=0"
+  },
+  "description": "Under the Environmental Protection Act 1995 local authorities are required to review air quality in their areas. When pollutants exceed their air quality objectives, local authorities must designate an air quality management area (AQMA).Upon accessing licenced data, you will be deemed to have accepted the terms of the Public Sector End User Licence - INSPIRE ",
+  "format": "declarative",
+  "id": "ckan-open.uk.c7c2e4f8d8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Air Quality Management Areas \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "air-quality-management-areas77",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.wigan.gov.uk/maps/bcc7dfa3031c45b593ca00332c66b7f6",
+    "license": "see upstream terms",
+    "modified": "2025-10-21T15:01:20.307269",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "3b698585-ae43-47e7-80b0-77d900eaccdd",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://opendata.wigan.gov.uk/api/download/v1/items/bcc7dfa3031c45b593ca00332c66b7f6/geojson?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

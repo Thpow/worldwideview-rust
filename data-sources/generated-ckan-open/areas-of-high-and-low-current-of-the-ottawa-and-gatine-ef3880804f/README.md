@@ -1,4 +1,4 @@
-# Areas of high and low current of the Ottawa and Gatineau rivers Appendix E - zoning by-law
+# Areas of high and low current of the Ottawa and Gatineau rivers Appendix E - zoning by-law (canada)
 
 WorldWideView data-source package generated from a CKAN open-data resource.
 

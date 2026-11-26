@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.qld.gov.au/api/3/action/datastore_search?resource_id=7afe7233-fae0-4024-bc98-3a72f05675bd&limit=5000"
+  },
+  "description": "Actual, predicted and residual water level data, measured by storm tide gauges at coastal locations along the Queensland coast.",
+  "format": "declarative",
+  "id": "ckan-open.queensland.79a5e96d03",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Coastal Data System \u2013 Near real time storm tide data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "coastal-data-system-near-real-time-storm-tide-data",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://apps.des.qld.gov.au/data-sets/storm-tides/tide-7dayopdata.csv?timestamp=2026-11-27T08:03:02+10:00",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T22:03:02.438583",
+    "packageVersion": 1,
+    "portal": "queensland",
+    "resourceId": "7afe7233-fae0-4024-bc98-3a72f05675bd",
+    "resourceName": "Storm tide data",
+    "resourceUrl": "https://apps.des.qld.gov.au/data-sets/storm-tides/tide-7dayopdata.csv?timestamp=2026-11-27T08:03:02+10:00",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

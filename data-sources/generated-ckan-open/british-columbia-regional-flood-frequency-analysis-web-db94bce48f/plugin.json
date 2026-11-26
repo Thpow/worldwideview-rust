@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/dataset/f1f86c41-ae83-49d5-92e1-526897b99fa2/resource/1a97a852-7f74-4ebc-8a8e-fa155b7abef2/download/bulletin-2020-1-regional_flood_frequency_analysis_station.csv"
+  },
+  "description": "This ArcGIS Online application displays the hydrometric stations and accompanying drainage areas analyzed as part of Bulletin 2020-1-RFFA described below. A frequency analysis was conducted on Annual Maximum Series (AMS) streamflow data collected at Water Survey of Canada (WSC) and United States Geological Survey (USGS) hydrometric gauge stations that met the following criteria for inclusion in the Bulletin 2020-1-RFFA study: at least 10 years or data (with 350 or more days of observations) above the low outlier threshold; less than 20% (by basin drainage area) regulation; a corresponding basin polygon dataset (either supplied or delineated) with an area <15% different than the basin area reported by WSC or USGS; full metadata coverage for the basin (e.g. mean annual precipitation, elevati",
+  "fieldMapping": {
+    "id": "ObjectID",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.db94bce48f",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "British Columbia Regional Flood Frequency Analysis Web Application \u2014 Bulletin 2020-1-Regional",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "british-columbia-regional-flood-frequency-analysis-web-application",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/f1f86c41-ae83-49d5-92e1-526897b99fa2/resource/1a97a852-7f74-4ebc-8a8e-fa155b7abef2/download/bulletin-2020-1-regional_flood_frequency_analysis_station.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2022-04-29T18:32:28.845220",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "1a97a852-7f74-4ebc-8a8e-fa155b7abef2",
+    "resourceName": "Bulletin 2020-1-Regional Flood Frequency Analysis Station",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/f1f86c41-ae83-49d5-92e1-526897b99fa2/resource/1a97a852-7f74-4ebc-8a8e-fa155b7abef2/download/bulletin-2020-1-regional_flood_frequency_analysis_station.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

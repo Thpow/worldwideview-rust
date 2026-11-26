@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://energydata.info/api/3/action/datastore_search?resource_id=80d246a7-ca7e-4944-b53d-eab6fe3e70be&limit=5000"
+  },
+  "description": "[The Distrubuted Renewable Energy (DRE) Atlas](https://dre.energydata.info) is an open-access, publicly accessible, web-based, and interactive platform providing detailed information on settlements across 58 countries. This platform enables users to easily navigate and obtain essential information about potential mini-grid sites, facilitating informed investment decisions. Its analytics capabilities allow decision-makers to identify key market indicators for investment planning.",
+  "format": "declarative",
+  "id": "ckan-open.energydata.ba2979ad51",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Burundi - Distributed Renewable Energy (DRE) \u2014 Settlements (CSV)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "burundi-distributed-renewable-energy-dre",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://map.vida.place/public/workspace/5b04645c-35d1-4f2a-ac14-17b89f5323b8",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2025-06-12T12:23:48.198215",
+    "packageVersion": 1,
+    "portal": "energydata",
+    "resourceId": "80d246a7-ca7e-4944-b53d-eab6fe3e70be",
+    "resourceName": "Settlements (CSV)",
+    "resourceUrl": "https://energydata.info/dataset/4fab85fa-ac1d-44b9-a235-6af5d23f7f29/resource/80d246a7-ca7e-4944-b53d-eab6fe3e70be/download/burundi_dre_atlas_settlements.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

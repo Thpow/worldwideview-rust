@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Gebietseinteilung_GSZ___GB_Park__und_Gruenanlagen?service=WFS&version=1.1.0&request=GetFeature&typeName=gszpflege_gebietseinteilung&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=25"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.switzerland.a7a12c99c8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Gebietseinteilung GSZ - GB Park- und Gr\u00fcnanlagen \u2014 Web Feature Service",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "gebietseinteilung-gsz-gb-park-und-grunanlagen",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.stadt-zuerich.ch/dataset/geo_gebietseinteilung_gsz___gb_park__und_gruenanlagen",
+    "license": "see upstream terms",
+    "modified": "2026-04-30T03:50:43.542851",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "15fc8306-7cf0-49da-9e49-4ae5ec2f05b3",
+    "resourceName": "Web Feature Service",
+    "resourceUrl": "https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Gebietseinteilung_GSZ___GB_Park__und_Gruenanlagen?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=1.1.0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

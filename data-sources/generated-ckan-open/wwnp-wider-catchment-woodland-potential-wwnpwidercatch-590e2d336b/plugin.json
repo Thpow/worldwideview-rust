@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/wwnp-wider-catchment-woodland-potential/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-7b6c23f0-200e-453d-b3f9-1ace36974bce%3AWWNP_Wider_Catchment_Woodland_Potential&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This dataset has been produced as part of the Mapping Potential for Working with Natural Processes research project (SC150005). The project created a toolbox of mapped data and methods which enable operational staff in England to identify potential locations for Working with Natural Processes (WWNP). Data has been produced for each intervention covered by the project. The final outputs include the following datasets: \u2022 Floodplain Woodland Planting Potential \u2022 Riparian Woodland Planting Potential \u2022 Wider Catchment Woodland \u2022 Floodplain Reconnection Potential \u2022 Runoff Attenuation Features 3.3% AEP \u2022 Runoff Attenuation Features 1% AEP \u2022 Woodland Constraints WWNP Wider Catchment Woodland Potential is our best estimate of locations where there are slowly permeable soils, where scrub and tree pl",
+  "format": "declarative",
+  "id": "ckan-open.uk.590e2d336b",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "WWNP Wider Catchment Woodland Potential \u2014 WWNP Wider Catchment Woodland Potential WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "wwnp-wider-catchment-woodland-potential",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://environment.data.gov.uk/spatialdata/wwnp-wider-catchment-woodland-potential/wfs",
+    "license": "see upstream terms",
+    "modified": "2026-04-07T14:35:53.992738",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "358703e1-2e54-45c0-af6f-8fd66372667e",
+    "resourceName": "WWNPWiderCatchmentWoodlandPotential_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/wwnp-wider-catchment-woodland-potential/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

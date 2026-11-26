@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "kmz",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://s3.ap-southeast-2.amazonaws.com/dmzweb.adelaidecitycouncil.com/OpenData/Major_and_Minor_Roads/MajorRoads.kmz"
+  },
+  "description": "Provides locations and names of every major road and minor road within the Adelaide City Council area.",
+  "format": "declarative",
+  "id": "ckan-open.southaustralia.ea09fdce7b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-kmz"
+  ],
+  "name": "Major and Minor Roads \u2014 Major Roads in KMZ format",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "major-and-minor-roads",
+    "formatKind": "kmz",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://s3.ap-southeast-2.amazonaws.com/dmzweb.adelaidecitycouncil.com/OpenData/Major_and_Minor_Roads/MajorRoads.kmz",
+    "license": "Creative Commons Attribution",
+    "modified": "2025-11-09T23:54:57",
+    "packageVersion": 1,
+    "portal": "south-australia",
+    "resourceId": "8546dab9-08a9-4509-8ce2-b12a4a378fd5",
+    "resourceName": "Major Roads in KMZ format",
+    "resourceUrl": "https://s3.ap-southeast-2.amazonaws.com/dmzweb.adelaidecitycouncil.com/OpenData/Major_and_Minor_Roads/MajorRoads.kmz",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

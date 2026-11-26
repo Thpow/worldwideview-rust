@@ -1,4 +1,4 @@
-# Food Banks Web Map — Cobb Food Banks
+# Food Banks — Cobb Food Banks
 
 WorldWideView Rust data-source package for `arcgis.2f9319d60827.l0`.
 

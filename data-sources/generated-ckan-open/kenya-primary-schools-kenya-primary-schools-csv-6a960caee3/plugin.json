@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.africa/api/3/action/datastore_search?resource_id=e1017278-89dc-4142-ad01-a7c63c9c8397&limit=5000"
+  },
+  "description": "Record of primary schools in Kenya (2013) with details on : - name - Constituency - Ratios on boys/girls , teaching staff - type eg day/ boarding, mixed , public or private",
+  "format": "declarative",
+  "id": "ckan-open.openafrica.6a960caee3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Kenya Primary Schools \u2014 Kenya Primary Schools.csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "kenya-primary-schools-2013",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.africa/dataset/c6c3922e-2f3c-454a-9be5-954d7c474dcc/resource/e1017278-89dc-4142-ad01-a7c63c9c8397/download/kenya_primary_schools.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2019-10-28T09:20:31.348544",
+    "packageVersion": 1,
+    "portal": "openafrica",
+    "resourceId": "e1017278-89dc-4142-ad01-a7c63c9c8397",
+    "resourceName": "Kenya_Primary_Schools.csv",
+    "resourceUrl": "https://open.africa/dataset/c6c3922e-2f3c-454a-9be5-954d7c474dcc/resource/e1017278-89dc-4142-ad01-a7c63c9c8397/download/kenya_primary_schools.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

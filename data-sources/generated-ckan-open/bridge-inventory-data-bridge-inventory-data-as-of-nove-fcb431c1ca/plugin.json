@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.alberta.ca/dataset/2cde9b15-a821-43c5-afaf-8593e0fb20cc/resource/ebe36cf7-d9ab-464d-8b3c-fd5c5adc0470/download/tec-bridge-structure-export-2026-11-10.csv"
+  },
+  "description": "This dataset contains an inventory of bridges and bridge-related structures located throughout Alberta. The data is derived from Alberta Transportation and Economic Corridors' Bridge Information System and provides basic information on bridge infrastructure assets across the province. The dataset includes structure identification details, locations, structure types, and other general inventory attributes. Geographic information, such as coordinates, legal land descriptions, and roadway or watercourse crossing information, is also included where available.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.alberta.fcb431c1ca",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Bridge inventory data \u2014 Bridge inventory data as of November 10, 2026",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bridge-inventory-data",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.alberta.ca/dataset/2cde9b15-a821-43c5-afaf-8593e0fb20cc/resource/ebe36cf7-d9ab-464d-8b3c-fd5c5adc0470/download/tec-bridge-structure-export-2026-11-10.csv",
+    "license": "Open Government Licence - Alberta",
+    "modified": "2026-11-12T17:24:47.983386",
+    "packageVersion": 1,
+    "portal": "alberta",
+    "resourceId": "ebe36cf7-d9ab-464d-8b3c-fd5c5adc0470",
+    "resourceName": "Bridge inventory data as of November 10, 2026",
+    "resourceUrl": "https://open.alberta.ca/dataset/2cde9b15-a821-43c5-afaf-8593e0fb20cc/resource/ebe36cf7-d9ab-464d-8b3c-fd5c5adc0470/download/tec-bridge-structure-export-2026-11-10.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

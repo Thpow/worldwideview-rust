@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/api/3/action/datastore_search?resource_id=8e4e2a87-2d1d-4931-828e-6327b49f310e&limit=5000"
+  },
+  "description": "List of locations of B.C. public and B.C. private degree granting and non-B.C. degree granting post-secondary institutions.",
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.7a537a7c39",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Locations of B.C. Post-Secondary Institutions \u2014 Locations of BC Public Private and Theological",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "locations-of-b-c-post-secondary-institutions",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/81558d54-1f96-46c2-94fe-56d26f69c4f5/resource/8e4e2a87-2d1d-4931-828e-6327b49f310e/download/loc1-locations-of-bc-public-private-and-theological-post-secondary-institutions.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2026-09-01T16:23:55.089592",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "8e4e2a87-2d1d-4931-828e-6327b49f310e",
+    "resourceName": "Locations_of_BC_Public_Private_and_Theological_Post_Secondary_Institutions",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/81558d54-1f96-46c2-94fe-56d26f69c4f5/resource/8e4e2a87-2d1d-4931-828e-6327b49f310e/download/loc1-locations-of-bc-public-private-and-theological-post-secondary-institutions.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

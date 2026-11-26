@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public-gs.geoscience.nsw.gov.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=drilling%3Adrilling_drillholes_coal&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Information about and locations of wells drilled to explore for, assess or extract potential coal seam gas resources. The coal seam gas boreholes dataset stores information about CSG sites within NSW. The dataset has been developed to record summary data on CSG exploration and development drilling for holes drilled in New South Wales. The dataset contains summary information about each drillhole such as location, total depth, azimuth/dip, wireline logs, core availability and library location and DIGS references. This data is part of the New South Wales Geoscientific Data Warehouse (NSW GDW) series.",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.c654447dce",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "WFS - Coal Seam Gas Boreholes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "coal-seam-gas-borehole",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://public-gs.geoscience.nsw.gov.au/geoserver/ows?service=WFS&acceptversions=2.0.0&request=GetCapabilities",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-10-03T20:12:33.840741",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "b001348e-2b9f-4cf0-a106-56f29e8cf51c",
+    "resourceName": "WFS - Coal Seam Gas Boreholes",
+    "resourceUrl": "https://public-gs.geoscience.nsw.gov.au/geoserver/ows?service=WFS&acceptversions=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

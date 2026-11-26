@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datamillnorth.org/download/v8gl3/81c97763-45a6-4e13-b2c8-0d40a97ce2f8/AirQualityMonitors.csv"
+  },
+  "description": " A spatial dataset of fixed and mobile air quality monitors. Please see https://www.durham.gov.uk/airquality for more information. ",
+  "fieldMapping": {
+    "id": "SITE_ID",
+    "latitude": "LAT",
+    "longitude": "LONG"
+  },
+  "format": "declarative",
+  "id": "ckan-open.uk.71b6ad265b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Air Quality Monitors \u2014 Air Quality Monitors 2019",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "air-quality-monitors2",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://datamillnorth.org/dataset/air-quality-monitors-v8gl3",
+    "license": "see upstream terms",
+    "modified": "2026-09-25T12:06:15.406026",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "2d27dcad-0505-4d3a-b4ed-46fa6589a927",
+    "resourceName": "Air Quality Monitors 2019",
+    "resourceUrl": "https://datamillnorth.org/download/v8gl3/81c97763-45a6-4e13-b2c8-0d40a97ce2f8/AirQualityMonitors.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

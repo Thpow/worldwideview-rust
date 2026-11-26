@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sa.gov.au/data/dataset/37f45725-602c-40d5-8f2d-81da545bdc9a/resource/2bdd9cf6-0f59-4e24-9a37-3e35337d15e5/download/2015sitelocationdata.csv"
+  },
+  "description": "List of South Australian education and preschool sites with latitude and longitude, updated as at January 2015",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.southaustralia.f1a433e5fa",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "South Australian Government Education and Child Development Sites Location Data, as at January",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "south-australian-government-education-and-child-development-sites-location-data-as-at-january-2015",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.sa.gov.au/data/dataset/37f45725-602c-40d5-8f2d-81da545bdc9a/resource/2bdd9cf6-0f59-4e24-9a37-3e35337d15e5/download/2015sitelocationdata.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2015-05-29T13:59:00.134635",
+    "packageVersion": 1,
+    "portal": "south-australia",
+    "resourceId": "2bdd9cf6-0f59-4e24-9a37-3e35337d15e5",
+    "resourceName": "South Australian Government Education and Child Development Sites Location Data, as at January 2015",
+    "resourceUrl": "https://data.sa.gov.au/data/dataset/37f45725-602c-40d5-8f2d-81da545bdc9a/resource/2bdd9cf6-0f59-4e24-9a37-3e35337d15e5/download/2015sitelocationdata.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

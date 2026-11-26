@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geofiles.be.ch/geoportal/pub/stac/de/NGKATLGT/collection.json?.language=de-CH"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.switzerland.231a8384c1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Cadastre des \u00e9v\u00e9nements naturels simplifi\u00e9 \u2014 STAC-Collection - Ngkatlgt",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "naturereigniskataster-light",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geofiles.be.ch/geoportal/pub/stac/de/NGKATLGT/collection.json?.language=de-CH",
+    "license": "see upstream terms",
+    "modified": "2026-06-23T01:20:18.774478",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "af68fcea-3eb3-4040-a780-6459de417171",
+    "resourceName": "STAC-Collection - NGKATLGT",
+    "resourceUrl": "https://geofiles.be.ch/geoportal/pub/stac/de/NGKATLGT/collection.json?.language=de-CH",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

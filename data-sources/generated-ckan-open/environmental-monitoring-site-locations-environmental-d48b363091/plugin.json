@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.qld.gov.au/api/3/action/datastore_search?resource_id=37eab16f-d391-44e3-93aa-b0dac0a6a2d8&limit=5000"
+  },
+  "description": "Summary information about locations of environmental monitoring sites that have monitoring data publicly available. Types of monitoring sites are air quality, water quality, storm tides, wave heights and direction. Each site provides links to download its data and to its associated webpage if it exists. **Field descriptions** **Monitoring type:** The type of monitoring being conducted at that location **Site name:** The name of the site **Latitude:** The latitude in decimal degrees **Longitude:** The longitude in decimal degrees **Resource label:** The name of the resource (data file) that is available for download **Start date:** First date of the monitoring for that resource **End date:** Last date of the monitoring for that resource **Near real-time period:** If the resource contains ne",
+  "format": "declarative",
+  "id": "ckan-open.queensland.d48b363091",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Environmental monitoring site locations \u2014 Environmental monitoring site locations (CSV) (queensland)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "environmental-monitoring-site-locations",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.qld.gov.au/dataset/b384718d-c4be-4c2c-bb2c-b9a06fd23afe/resource/37eab16f-d391-44e3-93aa-b0dac0a6a2d8/download/monitoring-sites-on-open-data.csv",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2025-02-21T04:40:32.716746",
+    "packageVersion": 1,
+    "portal": "queensland",
+    "resourceId": "37eab16f-d391-44e3-93aa-b0dac0a6a2d8",
+    "resourceName": "Environmental monitoring site locations (CSV)",
+    "resourceUrl": "https://www.data.qld.gov.au/dataset/b384718d-c4be-4c2c-bb2c-b9a06fd23afe/resource/37eab16f-d391-44e3-93aa-b0dac0a6a2d8/download/monitoring-sites-on-open-data.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

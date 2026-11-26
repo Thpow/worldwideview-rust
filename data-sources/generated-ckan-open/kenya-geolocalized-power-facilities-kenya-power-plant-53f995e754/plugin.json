@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datacatalogfiles.worldbank.org/ddh-published/0039839/1/DR0049567/kenyageolocatedpowerplant.geojson"
+  },
+  "description": "Installed and Effective Capacities (MW) per Power Facilities 2014. Data complied from the Kenya Power annual report 2014 (Data submitted on 30.06.2014); the Kenyan Energy Regulatory Commission and Wikipedia for some geolocalizations. Citation: Negawatt challenge. A curated list of datasets for the World Bank Negawatt Challenge competition in Accra and Nairobi cities. https://datahub.io/dataset/kenya-geolocalized-power-facilities-2014 ",
+  "format": "declarative",
+  "id": "ckan-open.energydata.53f995e754",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Kenya - Geolocalized Power Facilities \u2014 Kenya Power Plant Location GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "kenya-geolocalized-power-facilities-2014",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://www.kplc.co.ke/img/full/4rNGlk21KXmA_KENYA%20POWER%20ANNUAL%20REPORT%20FA.pdf",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2018-11-14T12:09:00",
+    "packageVersion": 1,
+    "portal": "energydata",
+    "resourceId": "0cd8c3c4-727d-4e88-aa10-98c882726dca",
+    "resourceName": "Kenya Power Plant Location GeoJSON",
+    "resourceUrl": "https://datacatalogfiles.worldbank.org/ddh-published/0039839/1/DR0049567/kenyageolocatedpowerplant.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

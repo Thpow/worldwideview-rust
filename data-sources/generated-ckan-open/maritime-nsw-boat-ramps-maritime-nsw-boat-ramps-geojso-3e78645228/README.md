@@ -1,4 +1,4 @@
-# Maritime NSW Boat Ramps — Maritime NSW Boat Ramps - GeoJSON format
+# Maritime NSW Boat Ramps — Maritime NSW Boat Ramps - GeoJSON format (australia)
 
 WorldWideView data-source package generated from a CKAN open-data resource.
 

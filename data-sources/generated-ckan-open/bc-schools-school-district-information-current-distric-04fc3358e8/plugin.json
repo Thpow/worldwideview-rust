@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/api/3/action/datastore_search?resource_id=47357b6e-4b35-48d1-8127-9c6d6e483e6b&limit=5000"
+  },
+  "description": "School Districts - Boards of Education current and historical location and contact information to 2018/2019.",
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.04fc3358e8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "BC Schools - School District Information \u2014 Current District Office Information",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bc-schools-school-district-information",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/87bda664-6d2f-43df-bdd4-9b150d60d67a/resource/47357b6e-4b35-48d1-8127-9c6d6e483e6b/download/current_district_office_information.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2019-07-19T20:31:42.742000",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "47357b6e-4b35-48d1-8127-9c6d6e483e6b",
+    "resourceName": "Current_District_Office_Information",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/87bda664-6d2f-43df-bdd4-9b150d60d67a/resource/47357b6e-4b35-48d1-8127-9c6d6e483e6b/download/current_district_office_information.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

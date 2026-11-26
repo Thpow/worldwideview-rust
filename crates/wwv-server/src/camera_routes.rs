@@ -248,12 +248,8 @@ impl CaltransAdapter {
                 let cam = item.get("cctv").cloned().unwrap_or_default();
                 let loc = cam.get("location").cloned().unwrap_or_default();
                 let (Some(lat), Some(lon)) = (
-                    loc.get("latitude")
-                        .and_then(Value::as_str)
-                        .and_then(|v| v.parse::<f64>().ok()),
-                    loc.get("longitude")
-                        .and_then(Value::as_str)
-                        .and_then(|v| v.parse::<f64>().ok()),
+                    number_value(loc.get("latitude")),
+                    number_value(loc.get("longitude")),
                 ) else {
                     continue;
                 };

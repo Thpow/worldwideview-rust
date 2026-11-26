@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/VpQ6vXBJs92zMqVJ/arcgis/rest/services/Circuits_collecte_publication/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CC_DEC_Circuits_collecte' from 'Circuits_collecte_publication'. Circuit de ramassage des d\u00e9chets sur la communaut\u00e9 de communes Presqu'Ile de Crozon - Aulne Maritime",
+  "format": "declarative",
+  "id": "arcgis.37398e189f31.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Circuits collecte publication \u2014 CC DEC Circuits collecte",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "37398e189f3145e896024191a268980d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=37398e189f3145e896024191a268980d",
+    "layerName": "CC_DEC_Circuits_collecte",
+    "license": "see upstream item/service terms",
+    "modified": 1672904883000,
+    "numViews": 150782,
+    "owner": "SIG_CROZON_29",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/VpQ6vXBJs92zMqVJ/arcgis/rest/services/Circuits_collecte_publication/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/7kZ9ejBkXzDTCStF/arcgis/rest/services/LACoFD_L1014_Demographic/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LACoFD FIre Station' from 'LACoFD_L1014_Demographic'.",
+  "format": "declarative",
+  "id": "arcgis.a0a42688ddce.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "LACoFD L1014 Demographic \u2014 LACoFD FIre Station",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a0a42688ddce4da3bf1694d314318010",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a0a42688ddce4da3bf1694d314318010",
+    "layerName": "LACoFD FIre Station",
+    "license": "see upstream item/service terms",
+    "modified": 1751987837000,
+    "numViews": 33940,
+    "owner": "analyst8_IAFF",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/7kZ9ejBkXzDTCStF/arcgis/rest/services/LACoFD_L1014_Demographic/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

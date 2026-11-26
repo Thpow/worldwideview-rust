@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Ne8d9gKn5SJ3eAaw/arcgis/rest/services/Isochrones_Liveable_Neighbourhoods/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Secondary_Schools_Isochrones' from 'Isochrones_Liveable_Neighbourhoods'. 400/800/1200m isochrones for some of the destinations used in Liveable Neighbourhoods Project. ",
+  "format": "declarative",
+  "id": "arcgis.b434f35c6e89.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Isochrones Liveable Neighbourhoods \u2014 Secondary Schools Isochrones",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b434f35c6e894d90976b85127f576bae",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b434f35c6e894d90976b85127f576bae",
+    "layerName": "Secondary_Schools_Isochrones",
+    "license": "see upstream item/service terms",
+    "modified": 1761312930000,
+    "numViews": 135293,
+    "owner": "LN_NRS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Ne8d9gKn5SJ3eAaw/arcgis/rest/services/Isochrones_Liveable_Neighbourhoods/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/xYpHkZ4yWKs6elku/arcgis/rest/services/SCP_Basemap/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NPDES Outfalls 201901' from 'SCP_Basemap'. McKinley basemap layers for SCP inspections.",
+  "format": "declarative",
+  "id": "arcgis.7a7ae7b8db6e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "SCP Basemap \u2014 NPDES Outfalls 201901",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7a7ae7b8db6e453291ef05ea3742b518",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7a7ae7b8db6e453291ef05ea3742b518",
+    "layerName": "NPDES Outfalls 201901",
+    "license": "see upstream item/service terms",
+    "modified": 1691859362000,
+    "numViews": 98983,
+    "owner": "brobeson_wspchevron",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/xYpHkZ4yWKs6elku/arcgis/rest/services/SCP_Basemap/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

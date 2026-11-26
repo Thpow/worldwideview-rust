@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/EiEr2xT4gB5AIOtc/arcgis/rest/services/ITD_DDI___PUBLISHED/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ITD DDI Signs' from 'ITD DDI _ PUBLISHED'. 2024 ITD Diverging Diamond Interchanges (DDI) showing vehicle & Pedestrian movement, including roadway, sidewalk, crosswalks, traffic signaling, pavement markings, curbs, etc.",
+  "format": "declarative",
+  "id": "arcgis.d07b82824a35.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "ITD DDI Published \u2014 ITD DDI Signs",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d07b82824a3549c89658bf378175e0db",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d07b82824a3549c89658bf378175e0db",
+    "layerName": "ITD DDI Signs",
+    "license": "see upstream item/service terms",
+    "modified": 1708548206000,
+    "numViews": 114558,
+    "owner": "faron.young",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/EiEr2xT4gB5AIOtc/arcgis/rest/services/ITD_DDI___PUBLISHED/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

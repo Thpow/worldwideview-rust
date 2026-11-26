@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Ul9AyFFeFTjf08DW/arcgis/rest/services/ESST_Story_Map_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Points_of_Interest' from 'PR: Elroy-Sparta Story Map Data layer'. Points of interest, municipalities and trails along the Elroy-Sparta State Trail.",
+  "format": "declarative",
+  "id": "arcgis.7aa8d4b2575a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Points of Interest (Wi DNR)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7aa8d4b2575a4af3bd258f4e50efef2b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7aa8d4b2575a4af3bd258f4e50efef2b",
+    "layerName": "Points_of_Interest",
+    "license": "see upstream item/service terms",
+    "modified": 1755808302000,
+    "numViews": 113051,
+    "owner": "Wi_DNR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Ul9AyFFeFTjf08DW/arcgis/rest/services/ESST_Story_Map_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

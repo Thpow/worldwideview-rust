@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/t2yugAJW83eUIFui/arcgis/rest/services/WebEOC_LinkedBridgeStatusBoard_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WebEOC_LinkedBridgeStatusBoard_List' from 'WebEOC_LinkedBridgeStatusBoard_view'. Bridge Feature service from the Bridge status board in WebEOC.",
+  "format": "declarative",
+  "id": "arcgis.2d492f5690b9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "WebEOC Linked Bridge Status Board view \u2014 WebEOC Linked Bridge Status Board List",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2d492f5690b9491bb1240736ca8101db",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2d492f5690b9491bb1240736ca8101db",
+    "layerName": "WebEOC_LinkedBridgeStatusBoard_List",
+    "license": "see upstream item/service terms",
+    "modified": 1693938752000,
+    "numViews": 74269,
+    "owner": "webeoc_sjc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/t2yugAJW83eUIFui/arcgis/rest/services/WebEOC_LinkedBridgeStatusBoard_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

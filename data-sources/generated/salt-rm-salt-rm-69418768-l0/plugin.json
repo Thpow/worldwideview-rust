@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HERT3Lrqxe0YUfxz/arcgis/rest/services/Salt_RM/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Salt_RM' from 'Salt RM'. River mile locations for 1960s drought and surface water intakes",
+  "format": "declarative",
+  "id": "arcgis.69418768a3f5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Salt RM",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "69418768a3f54f34aa03678f99239645",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=69418768a3f54f34aa03678f99239645",
+    "layerName": "Salt_RM",
+    "license": "see upstream item/service terms",
+    "modified": 1576004701000,
+    "numViews": 49949,
+    "owner": "karenreavy",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HERT3Lrqxe0YUfxz/arcgis/rest/services/Salt_RM/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

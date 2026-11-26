@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ysLjTFICU52WWuY9/arcgis/rest/services/Farms_V2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Farms_V2' from 'Farms'. An updated farms layer including Klipspringer & Selati Link. Boundaries updated using the Surveyor General Proclamation Diagram. ",
+  "format": "declarative",
+  "id": "arcgis.3bc6faf01c43.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Farms",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3bc6faf01c434c79b3f2d561c8564b8e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3bc6faf01c434c79b3f2d561c8564b8e",
+    "layerName": "Farms_V2",
+    "license": "see upstream item/service terms",
+    "modified": 1763636776000,
+    "numViews": 135660,
+    "owner": "Steven_Seager",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ysLjTFICU52WWuY9/arcgis/rest/services/Farms_V2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

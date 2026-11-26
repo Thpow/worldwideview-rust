@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/F7DSX1DSNSiWmOqh/arcgis/rest/services/Latin_America_WFL1/FeatureServer/33/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'fCBC_communities' from 'Latin America Layers (All)'. All data layers used in the storymap for Latin America.",
+  "format": "declarative",
+  "id": "arcgis.f5a20dfe1079.l33",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Latin America Layers (All) \u2014 fCBC communities",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f5a20dfe10794ff1a2c447f1ea623a43",
+    "arcgisLayerId": 33,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f5a20dfe10794ff1a2c447f1ea623a43",
+    "layerName": "fCBC_communities",
+    "license": "see upstream item/service terms",
+    "modified": 1737041634000,
+    "numViews": 124647,
+    "owner": "mary.pleasant@tnc.org_TNC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/F7DSX1DSNSiWmOqh/arcgis/rest/services/Latin_America_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

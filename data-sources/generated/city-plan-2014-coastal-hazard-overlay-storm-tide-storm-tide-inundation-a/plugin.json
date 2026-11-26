@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/dEKgZETqwmDAh1rP/arcgis/rest/services/Coastal_hazard_overlay_Storm_tide/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Storm-tide inundation area' from 'City Plan 2014 \u2014 Coastal hazard overlay \u2014 Storm-tide'. This feature class is associated with the Coastal hazard overlay from Brisbane City Plan 2014.",
+  "format": "declarative",
+  "id": "arcgis.d257ed9e9088.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "City Plan 2014 \u2014 Coastal hazard overlay \u2014 Storm-tide \u2014 Storm-tide inundation area",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d257ed9e908845d5b9ff6183df8355ae",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d257ed9e908845d5b9ff6183df8355ae",
+    "layerName": "Storm-tide inundation area",
+    "license": "see upstream item/service terms",
+    "modified": 1762863866000,
+    "numViews": 41273,
+    "owner": "brisbaneopendata",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/dEKgZETqwmDAh1rP/arcgis/rest/services/Coastal_hazard_overlay_Storm_tide/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

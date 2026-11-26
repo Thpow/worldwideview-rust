@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/QeqGrHRDFO8mPwTf/arcgis/rest/services/OK_Mesonet_Analysis_Bands_Partner_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Temperature Bands' from 'OK Mesonet Analysis Bands (Partner View)'. Partner view of the Oklahoma Mesonet analysis bands (temperature, dew point, dew point depression, altimeter pressure). Opens without a sign-in prompt in public maps; data appears only for signed-in partner accounts on the access list.",
+  "format": "declarative",
+  "id": "arcgis.6e731231c254.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "OK Mesonet Analysis Bands (Partner View) \u2014 Temperature Bands",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6e731231c2544f0aa44e570c674fe0d5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6e731231c2544f0aa44e570c674fe0d5",
+    "layerName": "Temperature Bands",
+    "license": "see upstream item/service terms",
+    "modified": 1792435831000,
+    "numViews": 29162,
+    "owner": "sitrm_osdh",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/QeqGrHRDFO8mPwTf/arcgis/rest/services/OK_Mesonet_Analysis_Bands_Partner_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

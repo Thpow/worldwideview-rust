@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/kBkwjVOhc0QonEjP/arcgis/rest/services/OC_Food_Landscape_Layers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Combined_Pantries' from 'OC Food Landscape First Layers'. Layers include food pantries, SNAP stores, Orange County cities, Needs Index, unemployed, families receiving SNAP benefits, poverty, and Hispanic, Asian, and Black population percentages.",
+  "format": "declarative",
+  "id": "arcgis.617d3cf21088.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "OC Food Landscape First Layers \u2014 Combined Pantries",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "617d3cf210884cb6b0924a6e011808ff",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=617d3cf210884cb6b0924a6e011808ff",
+    "layerName": "Combined_Pantries",
+    "license": "see upstream item/service terms",
+    "modified": 1686335559000,
+    "numViews": 36813,
+    "owner": "justintucker_CSUF",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/kBkwjVOhc0QonEjP/arcgis/rest/services/OC_Food_Landscape_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

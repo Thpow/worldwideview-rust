@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/8cv2FuXuWSfF0nbL/arcgis/rest/services/mil_overlay_WFL1/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Air' from 'mil_overlay_WFL1'. mil-overlay",
+  "format": "declarative",
+  "id": "arcgis.5ee7cc9d6a66.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "mil overlay \u2014 Air",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5ee7cc9d6a664a15b763a0406fec65ef",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5ee7cc9d6a664a15b763a0406fec65ef",
+    "layerName": "Air",
+    "license": "see upstream item/service terms",
+    "modified": 1530896863000,
+    "numViews": 100579,
+    "owner": "marc4025",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/8cv2FuXuWSfF0nbL/arcgis/rest/services/mil_overlay_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

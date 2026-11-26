@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/82C0E4OYu0hT3hkh/arcgis/rest/services/TomPrice/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TomPrice_RTIO_Mine_Locations' from 'TomPrice'. Tom Price socioeconomic baseline knowledge",
+  "format": "declarative",
+  "id": "arcgis.7001b01e42c8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "TomPrice \u2014 TomPrice RTIO Mine Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7001b01e42c844cfa21c233cfb3fb341",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7001b01e42c844cfa21c233cfb3fb341",
+    "layerName": "TomPrice_RTIO_Mine_Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1505966434000,
+    "numViews": 92102,
+    "owner": "PER2214",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/82C0E4OYu0hT3hkh/arcgis/rest/services/TomPrice/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

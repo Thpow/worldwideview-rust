@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/W6gamXPYQeLXrdAd/arcgis/rest/services/Permit_Locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Permit Locations' from 'Permit Locations'. Point layer containing permitting data for Brunswick County",
+  "format": "declarative",
+  "id": "arcgis.ffa7fd8c10ae.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Permit Locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ffa7fd8c10ae4616b9d87d6beb9bfe35",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ffa7fd8c10ae4616b9d87d6beb9bfe35",
+    "layerName": "Permit Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1795693725000,
+    "numViews": 76187,
+    "owner": "brunsco_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/W6gamXPYQeLXrdAd/arcgis/rest/services/Permit_Locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

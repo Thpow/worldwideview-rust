@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/2023_Population_and_Poverty_by_Split_Tract/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CT20FIP23CSA_POP23_POV23' from '2023 Population and Poverty at Split Tract'. This split tract with population and poverty data is created by attributing population and poverty information to the split tract geography. Split tract is the product of 2020 census tract boundaries split by LA County legal city boundaries and unincorporated areas (commonly known as CSA) as of July 1, 2023.",
+  "format": "declarative",
+  "id": "arcgis.1acee4bb0b0b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "2023 Population and Poverty at Split Tract",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1acee4bb0b0b42908ca95a5b9eae85f3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1acee4bb0b0b42908ca95a5b9eae85f3",
+    "layerName": "CT20FIP23CSA_POP23_POV23",
+    "license": "see upstream item/service terms",
+    "modified": 1786734483000,
+    "numViews": 38080,
+    "owner": "DNiraula@isd.lacounty.gov_lacounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/2023_Population_and_Poverty_by_Split_Tract/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

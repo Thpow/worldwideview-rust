@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/uFAr0LUPy14bDaLg/arcgis/rest/services/BHI_POLICE_061125/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BHI_POLICE_061125' from 'BHI_POLICE_061125'. This layer is the source of all Computer Aided Dispatch (CAD) 9-1-1 system beat layers. Any edits must be made with the understanding that they affect a mission critical application. Errors introduced to the attributes or boundaries of this layer will affect first reponders' ability to locate citizens who call 9-1-1; so rigorous quality assurance i",
+  "format": "declarative",
+  "id": "arcgis.501e79d8a95c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "BHI Police 061125",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "501e79d8a95c4bc39ef48c6658dcb1ee",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=501e79d8a95c4bc39ef48c6658dcb1ee",
+    "layerName": "BHI_POLICE_061125",
+    "license": "see upstream item/service terms",
+    "modified": 1749656872000,
+    "numViews": 68037,
+    "owner": "patrick.corley_mark_43",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/uFAr0LUPy14bDaLg/arcgis/rest/services/BHI_POLICE_061125/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

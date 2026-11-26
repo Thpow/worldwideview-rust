@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/y16WxFKbs2TG7ATl/arcgis/rest/services/centralina_regional_resilience_2023/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire Stations' from 'centralina_regional_resilience_2023'. Data for 2023 Centralina Experience Builder",
+  "format": "declarative",
+  "id": "arcgis.8235e53d666f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "centralina regional resilience 2023 \u2014 Fire Stations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8235e53d666f45f68987621d2e9c2a96",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8235e53d666f45f68987621d2e9c2a96",
+    "layerName": "Fire Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1706303436000,
+    "numViews": 128832,
+    "owner": "CentralinaEDD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/y16WxFKbs2TG7ATl/arcgis/rest/services/centralina_regional_resilience_2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

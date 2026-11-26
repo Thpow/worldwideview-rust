@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Air_Now_Monitors_Ozone/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Air_Now_Site_Data' from 'AirNow Monitoring Site Data (Last 24 hours \u2013 Ozone only), US EPA, OAR, OAQPS'. This US EPA feature layer is updated hourly and reflects the last 24 hours of air quality data received for each monitoring site that reports to AirNow. The concentration and AQI values are for Ozone (O3) only.",
+  "format": "declarative",
+  "id": "arcgis.e9ac5387e99f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "AirNow Monitoring Site Data (Last 24 hours \u2013 Ozone only), US EPA, OAR, OAQPS \u2014 Air Now Site Data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e9ac5387e99f47e5b9659c4349640614",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e9ac5387e99f47e5b9659c4349640614",
+    "layerName": "Air_Now_Site_Data",
+    "license": "see upstream item/service terms",
+    "modified": 1789164580000,
+    "numViews": 137893,
+    "owner": "OAR_OSAP_EPA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Air_Now_Monitors_Ozone/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

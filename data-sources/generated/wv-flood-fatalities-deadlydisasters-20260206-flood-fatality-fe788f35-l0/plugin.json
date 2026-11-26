@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/cTNi34MxOdcfum3A/arcgis/rest/services/Updated_Flood_Fatalities_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flood Fatality' from 'WV_Flood_Fatalities_DeadlyDisasters_20260206'.",
+  "format": "declarative",
+  "id": "arcgis.fe788f350209.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Flood Fatality",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fe788f35020947d7af4a8429f71a64b6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fe788f35020947d7af4a8429f71a64b6",
+    "layerName": "Flood Fatality",
+    "license": "see upstream item/service terms",
+    "modified": 1770398126000,
+    "numViews": 28936,
+    "owner": "kib00013_WVU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/cTNi34MxOdcfum3A/arcgis/rest/services/Updated_Flood_Fatalities_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

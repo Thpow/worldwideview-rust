@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/RQG3sksSXcoDoIfj/arcgis/rest/services/partner_sites_all/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'partner_sites_all' from 'partner_sites_all'. This feature layer was created by merging 2023 partner sites and 2024 partner sites. The purpose of creating the this feature layer is to use this as the root partner sites layer in the 2023-2024 SHIP App, as well as append future partner site records to this dataset.",
+  "format": "declarative",
+  "id": "arcgis.b11531d11ab0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "partner sites all",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b11531d11ab04c39a36c3817dca53ffd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b11531d11ab04c39a36c3817dca53ffd",
+    "layerName": "partner_sites_all",
+    "license": "see upstream item/service terms",
+    "modified": 1759948108000,
+    "numViews": 33986,
+    "owner": "U_of_M_guest3_MDH",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/RQG3sksSXcoDoIfj/arcgis/rest/services/partner_sites_all/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/RjM4BJrv5ZkqP4XC/arcgis/rest/services/Zoning_Overlays_Hub/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GamingOverlay' from 'Zoning_Overlays_Hub'. Feature layer containing the current City of Reno Zoning Overlays and Overlay Subplans. Available for download from City of Reno GIS Open Data Hub at https://data-cityofreno.opendata.arcgis.com",
+  "format": "declarative",
+  "id": "arcgis.e66482fdcbdc.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Zoning Overlays Hub \u2014 Gaming Overlay",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e66482fdcbdc4587948491843efb28e9",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e66482fdcbdc4587948491843efb28e9",
+    "layerName": "GamingOverlay",
+    "license": "see upstream item/service terms",
+    "modified": 1795104434000,
+    "numViews": 219579,
+    "owner": "gisadmin_cityofreno",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/RjM4BJrv5ZkqP4XC/arcgis/rest/services/Zoning_Overlays_Hub/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

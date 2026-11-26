@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/Galveston_ESI/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Combined Sensitivity Index' from 'Galveston_ESI'. Environmental Sensitivity Index Layers",
+  "format": "declarative",
+  "id": "arcgis.84f368b5b48f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Galveston ESI \u2014 Combined Sensitivity Index",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "84f368b5b48f48628314d71ecff9df20",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=84f368b5b48f48628314d71ecff9df20",
+    "layerName": "Combined Sensitivity Index",
+    "license": "see upstream item/service terms",
+    "modified": 1519853257000,
+    "numViews": 112412,
+    "owner": "usace_sam_akk",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/Galveston_ESI/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

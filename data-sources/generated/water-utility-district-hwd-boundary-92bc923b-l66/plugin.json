@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/aibmLqtvrYjAGXEO/arcgis/rest/services/Water_Utility_District/FeatureServer/66/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HWD Boundary' from 'Water_Utility_District'. Helix Water District Boundary",
+  "format": "declarative",
+  "id": "arcgis.92bc923bcd1d.l66",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Water Utility District \u2014 HWD Boundary",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "92bc923bcd1d4971a478a0c6776eacb0",
+    "arcgisLayerId": 66,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=92bc923bcd1d4971a478a0c6776eacb0",
+    "layerName": "HWD Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1767892332000,
+    "numViews": 42059,
+    "owner": "GIS.Jobs@HELIXWATER.ORG_hwd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/aibmLqtvrYjAGXEO/arcgis/rest/services/Water_Utility_District/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

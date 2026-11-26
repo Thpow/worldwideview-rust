@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/HAZ_1960_TSUNAMI_WHITIANGA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HAZ_1960_TSUNAMI_WHITIANGA' from 'Tsunami Estimated Inundation Area 1960 - Whitianga'. ESTIMATED inundation area for the 1960 Chilean tsunami in Whitianga. This estimated inundation area is based on a combination of written and verbal eyewitness reports with survey and modelling information. The data is displayed as polygon and line vector data.",
+  "format": "declarative",
+  "id": "arcgis.b96c719f58d2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tsunami Estimated Inundation Area 1960 - Whitianga \u2014 HAZ 1960 Tsunami Whitianga",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b96c719f58d240ddb0ba02594d062f62",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b96c719f58d240ddb0ba02594d062f62",
+    "layerName": "HAZ_1960_TSUNAMI_WHITIANGA",
+    "license": "see upstream item/service terms",
+    "modified": 1794797049000,
+    "numViews": 107917,
+    "owner": "WaikatoRegionalCouncil",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/HAZ_1960_TSUNAMI_WHITIANGA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

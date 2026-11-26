@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/xAQPlAgYf0lalE4e/arcgis/rest/services/NEWTS_Dashboard_Webmap_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NEWTS_Power_plant_FGD_effluent' from 'NEWTS Dashboard Webmap_WFL1'. Webmap for NEWTS database dashboard",
+  "format": "declarative",
+  "id": "arcgis.5b206f4e1936.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "NEWTS Dashboard Webmap \u2014 NEWTS Power plant FGD effluent",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5b206f4e19364ac68ecf21bd4abed470",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5b206f4e19364ac68ecf21bd4abed470",
+    "layerName": "NEWTS_Power_plant_FGD_effluent",
+    "license": "see upstream item/service terms",
+    "modified": 1686702453000,
+    "numViews": 53779,
+    "owner": "ryesenchak_NETL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/xAQPlAgYf0lalE4e/arcgis/rest/services/NEWTS_Dashboard_Webmap_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

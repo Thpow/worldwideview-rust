@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/CPA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Community Plan Area' from 'CPA'. Community Plan Areas (CPA) are subdivisions of the City of Los Angeles for the purpose of promoting sound planning practices and fostering a reasonable mix of land uses. There are thirty-four (34) Community Plan Areas. Community Plan Areas were defined by City ordinance in the early 1960s and the naming convention is generally designated by hyphena",
+  "format": "declarative",
+  "id": "arcgis.f4e830d3882d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "CPA \u2014 Community Plan Area",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f4e830d3882d457bb9d9241cdff0b10a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f4e830d3882d457bb9d9241cdff0b10a",
+    "layerName": "Community Plan Area",
+    "license": "see upstream item/service terms",
+    "modified": 1738263384000,
+    "numViews": 97836,
+    "owner": "GIS@LADCP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/CPA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

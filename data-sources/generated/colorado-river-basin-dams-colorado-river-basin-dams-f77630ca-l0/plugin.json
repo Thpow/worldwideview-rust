@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/osPHyJW29upTLmlM/arcgis/rest/services/Colorado_River_Basin_Dams/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Colorado_River_Basin_Dams' from 'Colorado River Basin Dams'. A spatial data layer of major dams in the Colorado River Basin.",
+  "format": "declarative",
+  "id": "arcgis.f77630ca7ac1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Colorado River Basin Dams",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f77630ca7ac1472384e8b298997fcae1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f77630ca7ac1472384e8b298997fcae1",
+    "layerName": "Colorado_River_Basin_Dams",
+    "license": "see upstream item/service terms",
+    "modified": 1750708550000,
+    "numViews": 110130,
+    "owner": "Central_Arizona_Project",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/osPHyJW29upTLmlM/arcgis/rest/services/Colorado_River_Basin_Dams/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

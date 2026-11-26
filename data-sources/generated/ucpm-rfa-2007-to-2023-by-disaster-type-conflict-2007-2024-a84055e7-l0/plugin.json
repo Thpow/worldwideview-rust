@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/YIgJP7b4PEI7pww8/arcgis/rest/services/UCPM_RFA_2007_to_2023_by_disaster_type/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Conflict 2007-2024' from 'UCPM RFA 2007 to 2023 by disaster type'. UCPM RFAs 2007 to 2023, by disaster type",
+  "format": "declarative",
+  "id": "arcgis.a84055e7e483.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "UCPM RFA 2007 to 2023 by disaster type \u2014 Conflict 2007-2024",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a84055e7e483457a903c71ed185764e9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a84055e7e483457a903c71ed185764e9",
+    "layerName": "Conflict 2007-2024",
+    "license": "see upstream item/service terms",
+    "modified": 1731705713000,
+    "numViews": 136799,
+    "owner": "HC@DGECHO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/YIgJP7b4PEI7pww8/arcgis/rest/services/UCPM_RFA_2007_to_2023_by_disaster_type/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

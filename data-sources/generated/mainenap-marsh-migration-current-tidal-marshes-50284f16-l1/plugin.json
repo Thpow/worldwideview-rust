@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Marsh_Migration/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Current Tidal Marshes' from 'MaineNAP Marsh Migration'. These seven datasets identify non-tidal lands within existing tidal estuaries that could be inundated and facilitate the development of new areas of tidal marsh if sea level rises by 0, 1.2, 1.6, 3.9, 6.1, 8.8, or 10.9 feet above current highest astronomical tide (HAT). The primary purpose of these data is to enable appropriate land use planning fo",
+  "format": "declarative",
+  "id": "arcgis.50284f16bcf7.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "MaineNAP Marsh Migration \u2014 Current Tidal Marshes",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "50284f16bcf7430e98f9a6688aea57db",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=50284f16bcf7430e98f9a6688aea57db",
+    "layerName": "Current Tidal Marshes",
+    "license": "see upstream item/service terms",
+    "modified": 1768585551000,
+    "numViews": 57328,
+    "owner": "Abby.Stepanauskas@maine.gov_maine",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Marsh_Migration/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

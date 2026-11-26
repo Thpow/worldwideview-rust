@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/38PTfoP8IjlBsxZN/arcgis/rest/services/LakeCountyBuildingFootprints_Master/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LakeCountyBuildingsMaster' from 'Lake County Building Footprints Master'. Master building footprint layer for Lake County, Colorado. Updated continuously based on satellite imagery. Not survey grade or an exhaustive list of features.",
+  "format": "declarative",
+  "id": "arcgis.d0762940880f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "Lake County Building Footprints Master \u2014 Lake County Buildings Master",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d0762940880f40689cfa2e5a11b296c4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d0762940880f40689cfa2e5a11b296c4",
+    "layerName": "LakeCountyBuildingsMaster",
+    "license": "see upstream item/service terms",
+    "modified": 1772566883000,
+    "numViews": 34161,
+    "owner": "Appraiser2018",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/38PTfoP8IjlBsxZN/arcgis/rest/services/LakeCountyBuildingFootprints_Master/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/ZASkNq1SMoPvFBOv/arcgis/rest/services/Marysville_Public_Water_Utilities_View/FeatureServer/59/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Hydrants' from 'Marysville Water Utility Infrastructure'. Geospatial dataset providing detailed mapping and attributes of Marysville's water utility infrastructure including mains, hydrants, lateral lines, and service areas.",
+  "format": "declarative",
+  "id": "arcgis.7a6cd0217c7d.l59",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Marysville Water Utility Infrastructure \u2014 Water Hydrants",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7a6cd0217c7d4d0484dd7faf832d33ab",
+    "arcgisLayerId": 59,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7a6cd0217c7d4d0484dd7faf832d33ab",
+    "layerName": "Water Hydrants",
+    "license": "see upstream item/service terms",
+    "modified": 1786731671000,
+    "numViews": 34361,
+    "owner": "marysvillewa_gis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/ZASkNq1SMoPvFBOv/arcgis/rest/services/Marysville_Public_Water_Utilities_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

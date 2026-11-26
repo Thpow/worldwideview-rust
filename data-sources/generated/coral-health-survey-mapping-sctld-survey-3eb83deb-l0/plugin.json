@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/C2yYpahRgrVlBqfg/arcgis/rest/services/Coral_Health_Survey_mapping/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SCTLD_Survey' from 'Coral Health Survey_mapping'.",
+  "format": "declarative",
+  "id": "arcgis.3eb83deb776e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Coral Health Survey mapping \u2014 SCTLD Survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3eb83deb776e4f09a08545d74f19e711",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3eb83deb776e4f09a08545d74f19e711",
+    "layerName": "SCTLD_Survey",
+    "license": "see upstream item/service terms",
+    "modified": 1754004962000,
+    "numViews": 110203,
+    "owner": "lynnette.roth",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/C2yYpahRgrVlBqfg/arcgis/rest/services/Coral_Health_Survey_mapping/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

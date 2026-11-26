@@ -1,4 +1,4 @@
-# Recent Earthquakes — Events by Magnitude
+# Recent Earthquakes — Events by Magnitude (esri livefeeds2)
 
 WorldWideView Rust data-source package for `arcgis.9e2f2b544c95.l0`.
 

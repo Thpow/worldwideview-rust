@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/2018_SARSAT_SavesMap/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer '2018_SARSAT_SavesMap' from '2018 Map'. 2018 Search and Rescue Satellite Aided Tracking (SARSAT) Saves Feature Layer from CSV",
+  "format": "declarative",
+  "id": "arcgis.076e6b16c311.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "2018 Map \u2014 2018 Sarsat SavesMap",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "076e6b16c31147b0a2bcb17e551402d8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=076e6b16c31147b0a2bcb17e551402d8",
+    "layerName": "2018_SARSAT_SavesMap",
+    "license": "see upstream item/service terms",
+    "modified": 1718737059000,
+    "numViews": 24744,
+    "owner": "ops.sarsat_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/2018_SARSAT_SavesMap/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

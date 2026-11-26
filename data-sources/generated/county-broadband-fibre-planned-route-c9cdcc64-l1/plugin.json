@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ix1ny7KGzblW5l6Y/arcgis/rest/services/County_Broadband_Fibre/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Planned Route' from 'County Broadband Fibre'. Route of County high speed internet fibre",
+  "format": "declarative",
+  "id": "arcgis.c9cdcc6452d6.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "County Broadband Fibre \u2014 Planned Route",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c9cdcc6452d642a29093fb2d389808a9",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c9cdcc6452d642a29093fb2d389808a9",
+    "layerName": "Planned Route",
+    "license": "see upstream item/service terms",
+    "modified": 1706890284000,
+    "numViews": 102950,
+    "owner": "sturgeonGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ix1ny7KGzblW5l6Y/arcgis/rest/services/County_Broadband_Fibre/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

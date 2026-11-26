@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/BioMap_Elements/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Core Habitat' from 'BioMap  Core Habitat and CNL   Source: MassGIS'. Elements of BioMap: 1) Core Habitat identifies areas critical for the long-term persistence of rare species, exemplary natural communities, and resilient ecosystems; 2} Critical Natural Landscape identifies large landscapes minimally impacted by development and buffers to core habitats and coastal areas, both of which enhance connectivity and resil",
+  "format": "declarative",
+  "id": "arcgis.91708e0472a3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "BioMap Core Habitat and CNL Source \u2014 Core Habitat",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "91708e0472a3421384d85fcb0ea382f0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=91708e0472a3421384d85fcb0ea382f0",
+    "layerName": "Core Habitat",
+    "license": "see upstream item/service terms",
+    "modified": 1748887043000,
+    "numViews": 133815,
+    "owner": "MassEOEEA",
+    "packageVersion": 1,
+    "serviceUrl": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/BioMap_Elements/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

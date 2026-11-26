@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/1vJRPGIS8BjKUEv9/arcgis/rest/services/TRT_Project_Status_WFL1/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Strawberry_Hand_Lines' from 'TRT_Project_Status_WFL1'. This is an interactive map that includes past, ongoing, and upcoming projects at TRT. This map can be embedded into the Tuolumne.org website to allow grant funders, donors, the County, USFS, and the public to learn about TRT projects and track progress.",
+  "format": "declarative",
+  "id": "arcgis.f3224a042d9c.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "TRT Project Status \u2014 Strawberry Hand Lines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f3224a042d9c4446b3e5f4945c16d7ca",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f3224a042d9c4446b3e5f4945c16d7ca",
+    "layerName": "Strawberry_Hand_Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1724367886000,
+    "numViews": 27112,
+    "owner": "tuolumneriver",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/1vJRPGIS8BjKUEv9/arcgis/rest/services/TRT_Project_Status_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

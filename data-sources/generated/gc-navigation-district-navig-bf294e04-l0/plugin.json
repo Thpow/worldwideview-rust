@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/NAnnb4W7JLztFw9i/arcgis/rest/services/GC_Navigation_District/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'navig' from 'GC_Navigation_District'. GC ETJ",
+  "format": "declarative",
+  "id": "arcgis.bf294e043551.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "GC Navigation District \u2014 navig",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bf294e0435514610bb2a2c66c5349466",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bf294e0435514610bb2a2c66c5349466",
+    "layerName": "navig",
+    "license": "see upstream item/service terms",
+    "modified": 1755203229000,
+    "numViews": 180075,
+    "owner": "sigler_n",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/NAnnb4W7JLztFw9i/arcgis/rest/services/GC_Navigation_District/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

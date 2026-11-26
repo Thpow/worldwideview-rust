@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/E0EowMpDSIln8rmj/arcgis/rest/services/Rivers_and_Fisheries_Trusts_of_Scotland_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Trusts_2021' from 'Rivers_and_Fisheries_Trusts_of_Scotland_view'. SEPA (2009) & Marine Scotland Science (2021). Some features of this map are based on digital spatial data licensed from the Centre for Ecology and Hydrology, \u00a9 NERC. Contains Ordnance Survey data.",
+  "format": "declarative",
+  "id": "arcgis.f825ceaf38b8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Rivers and Fisheries Trusts of Scotland view \u2014 Trusts 2021",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f825ceaf38b841a5861e08e2befff609",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f825ceaf38b841a5861e08e2befff609",
+    "layerName": "Trusts_2021",
+    "license": "see upstream item/service terms",
+    "modified": 1763721992000,
+    "numViews": 95816,
+    "owner": "Graeme.C@SFCC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/E0EowMpDSIln8rmj/arcgis/rest/services/Rivers_and_Fisheries_Trusts_of_Scotland_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

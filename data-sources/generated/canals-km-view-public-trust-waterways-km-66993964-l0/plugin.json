@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/DknzyjEEie5tEW0u/arcgis/rest/services/Canals_KM_View_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Trust Waterways (KM)' from 'Canals KM View Public'. A public view dataset of line data showing the individual kilometre lengths of the Canal & River Trust land in England and Wales.",
+  "format": "declarative",
+  "id": "arcgis.669939644ccf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Canals KM View Public \u2014 Trust Waterways (KM)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "669939644ccf41b1b0440c47aa7d0491",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=669939644ccf41b1b0440c47aa7d0491",
+    "layerName": "Trust Waterways (KM)",
+    "license": "see upstream item/service terms",
+    "modified": 1576589623000,
+    "numViews": 115002,
+    "owner": "CanalRiverTrust",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/DknzyjEEie5tEW0u/arcgis/rest/services/Canals_KM_View_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

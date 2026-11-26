@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Wildfire/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wildfire_0' from 'Wildfire RCP 8.5'. Wildfire projections for Los Angeles County. ",
+  "format": "declarative",
+  "id": "arcgis.e96255400b84.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Wildfire RCP 8.5 \u2014 Wildfire 0",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e96255400b844c939d6303b86d78d595",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e96255400b844c939d6303b86d78d595",
+    "layerName": "Wildfire_0",
+    "license": "see upstream item/service terms",
+    "modified": 1689777213000,
+    "numViews": 51096,
+    "owner": "RDhillon@cso.lacounty.gov_lacounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Wildfire/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

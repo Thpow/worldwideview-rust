@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/CXYUMoYknZtf5Qr3/arcgis/rest/services/MiningDistrictsLinkToNVLR/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MiningDistrictsLinkedToNVLR' from 'Historic Mining Districts Linked to BLM NV Land Records'. The purpose of this data was to link existing historic mining districts in Nevada to mineral connection sheets in the BLM's Land Records Search Database.",
+  "format": "declarative",
+  "id": "arcgis.f8244dc38e97.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Historic Mining Districts Linked to BLM NV Land Records \u2014 Mining Districts Linked To NVLR",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f8244dc38e97413aab6678eaad3839ee",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f8244dc38e97413aab6678eaad3839ee",
+    "layerName": "MiningDistrictsLinkedToNVLR",
+    "license": "see upstream item/service terms",
+    "modified": 1792604028000,
+    "numViews": 140492,
+    "owner": "lmpatterson_NDOM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/CXYUMoYknZtf5Qr3/arcgis/rest/services/MiningDistrictsLinkToNVLR/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

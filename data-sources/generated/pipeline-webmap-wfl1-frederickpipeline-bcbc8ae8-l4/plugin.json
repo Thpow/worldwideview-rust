@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/kzGLdibqPsT2oxPF/arcgis/rest/services/Pipeline_webmap_WFL1/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FrederickPipeline' from 'Pipeline webmap_WFL1'. pipeline",
+  "format": "declarative",
+  "id": "arcgis.bcbc8ae8fc54.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Pipeline webmap \u2014 Frederick Pipeline",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bcbc8ae8fc54497bbb37d93aef657fa9",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bcbc8ae8fc54497bbb37d93aef657fa9",
+    "layerName": "FrederickPipeline",
+    "license": "see upstream item/service terms",
+    "modified": 1794532967000,
+    "numViews": 141194,
+    "owner": "aghahramani",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/kzGLdibqPsT2oxPF/arcgis/rest/services/Pipeline_webmap_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

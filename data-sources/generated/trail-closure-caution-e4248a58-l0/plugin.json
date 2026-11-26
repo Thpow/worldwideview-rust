@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/Xv3JMHA0Kl8GN3tJ/arcgis/rest/services/Trail_Closure/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Caution' from 'Trail_Closure'. Trail Closures and Detours",
+  "format": "declarative",
+  "id": "arcgis.e4248a58a7f9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Trail Closure \u2014 Caution",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e4248a58a7f945ac8cf2a074bc5b0cfa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e4248a58a7f945ac8cf2a074bc5b0cfa",
+    "layerName": "Caution",
+    "license": "see upstream item/service terms",
+    "modified": 1795629903000,
+    "numViews": 205501,
+    "owner": "amanda_hpb",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/Xv3JMHA0Kl8GN3tJ/arcgis/rest/services/Trail_Closure/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/1AlElnGrgBM62OSj/arcgis/rest/services/Storymap_Data_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Amazon_Inventory' from 'Storymap_Data_gdb'.",
+  "format": "declarative",
+  "id": "arcgis.bb2ad84dfaa6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Storymap Data \u2014 Amazon Inventory",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bb2ad84dfaa647c6863ad61203477292",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bb2ad84dfaa647c6863ad61203477292",
+    "layerName": "Amazon_Inventory",
+    "license": "see upstream item/service terms",
+    "modified": 1793128495000,
+    "numViews": 154587,
+    "owner": "grock_ohiodot",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/1AlElnGrgBM62OSj/arcgis/rest/services/Storymap_Data_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

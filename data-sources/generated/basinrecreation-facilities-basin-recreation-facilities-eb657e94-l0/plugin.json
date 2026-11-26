@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/aqkQEfCsz2vNDB73/arcgis/rest/services/BasinRecreation_Facilities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Basin Recreation Facilities ' from 'BasinRecreation_Facilities'. Basin Recreation Facilities",
+  "format": "declarative",
+  "id": "arcgis.eb657e94f540.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Basin Recreation Facilities",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eb657e94f5404623910b82b8215f4e3f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eb657e94f5404623910b82b8215f4e3f",
+    "layerName": "Basin Recreation Facilities ",
+    "license": "see upstream item/service terms",
+    "modified": 1789069868000,
+    "numViews": 76771,
+    "owner": "SeychBasinRec",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/aqkQEfCsz2vNDB73/arcgis/rest/services/BasinRecreation_Facilities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

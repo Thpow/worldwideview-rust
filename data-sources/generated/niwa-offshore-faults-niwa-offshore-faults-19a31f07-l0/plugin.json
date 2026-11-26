@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/NIWA_offshore_faults/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NIWA_offshore_faults' from 'NIWA offshore faults'. NIWA offshore faults",
+  "format": "declarative",
+  "id": "arcgis.19a31f07afe6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "NIWA offshore faults",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "19a31f07afe6458d85d7c55142f8ecbe",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=19a31f07afe6458d85d7c55142f8ecbe",
+    "layerName": "NIWA_offshore_faults",
+    "license": "see upstream item/service terms",
+    "modified": 1724126044000,
+    "numViews": 46469,
+    "owner": "Derek.Phyn_waikatoregion",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/NIWA_offshore_faults/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

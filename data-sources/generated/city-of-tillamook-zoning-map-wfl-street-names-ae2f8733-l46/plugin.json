@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/QPZ5EXku3zqXWyqS/arcgis/rest/services/City_of_Tillamook_Zoning_Map_WFL/FeatureServer/46/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Street Names' from 'City of Tillamook Zoning Map_WFL'. Zoning for the City of Tillamook.",
+  "format": "declarative",
+  "id": "arcgis.ae2f8733de58.l46",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "City of Tillamook Zoning Map WFL \u2014 Street Names",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ae2f8733de58409bb9e1a31f82d1ccd8",
+    "arcgisLayerId": 46,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ae2f8733de58409bb9e1a31f82d1ccd8",
+    "layerName": "Street Names",
+    "license": "see upstream item/service terms",
+    "modified": 1784233337000,
+    "numViews": 51532,
+    "owner": "tillamookplanner",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/QPZ5EXku3zqXWyqS/arcgis/rest/services/City_of_Tillamook_Zoning_Map_WFL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

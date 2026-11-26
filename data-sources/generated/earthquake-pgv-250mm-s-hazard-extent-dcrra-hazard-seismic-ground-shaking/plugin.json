@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/hazard_seismic_ground_shaking_PGV_250mm/FeatureServer/111/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'hazard_seismic_ground_shaking_PGV_250mm' from 'Earthquake (PGV 250mm/s) - Hazard Extent  - DCRRA'. This earthquake hazard layer represents regions with a seismic peak ground velocity hazard of 250mm/sec, and is a threat indicator for ductile pipe (arcwelded steel) such as oil and gas pipelines. ",
+  "format": "declarative",
+  "id": "arcgis.988965bc8ac8.l111",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Earthquake (PGV 250mm/s) - Hazard Extent - DCRRA \u2014 hazard seismic ground shaking PGV 250mm",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "988965bc8ac84ba582fe81d96f78c74d",
+    "arcgisLayerId": 111,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=988965bc8ac84ba582fe81d96f78c74d",
+    "layerName": "hazard_seismic_ground_shaking_PGV_250mm",
+    "license": "see upstream item/service terms",
+    "modified": 1793383983000,
+    "numViews": 47276,
+    "owner": "PX.DCRRA.Edit",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/hazard_seismic_ground_shaking_PGV_250mm/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

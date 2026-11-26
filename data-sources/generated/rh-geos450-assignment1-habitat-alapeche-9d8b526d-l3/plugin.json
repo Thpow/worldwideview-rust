@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xYjDUN35YwdCEcMm/arcgis/rest/services/RH_GEOS450_Assignment1/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Habitat_ALaPeche' from 'RH_GEOS450_Assignment1'. This feature layer shows GPS-tracked wolf movement patterns in the Canadian Rockies between 2001 and 2011. The data includes individual wolf locations and movement paths across protected areas, land cover types, and human infrastructure.",
+  "format": "declarative",
+  "id": "arcgis.9d8b526d64c9.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "RH GEOS450 Assignment1 \u2014 Habitat ALaPeche",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9d8b526d64c94f38b938141e2fb4b367",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9d8b526d64c94f38b938141e2fb4b367",
+    "layerName": "Habitat_ALaPeche",
+    "license": "see upstream item/service terms",
+    "modified": 1753915794000,
+    "numViews": 65086,
+    "owner": "BGIS_ON_W24_RomaneHazette",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xYjDUN35YwdCEcMm/arcgis/rest/services/RH_GEOS450_Assignment1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

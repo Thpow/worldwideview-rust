@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/aa38u6OgfNoCkTJ6/arcgis/rest/services/Flown_FlightLine_Paths_SA1_9b/FeatureServer/484/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flown_FlightLine_Paths_MergeSA1_9b' from 'Flight Lines'.",
+  "format": "declarative",
+  "id": "arcgis.abd5ac08c04d.l484",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "Flight Lines \u2014 Flown FlightLine Paths MergeSA1 9b",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "abd5ac08c04d4e60a5147cb69f813a61",
+    "arcgisLayerId": 484,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=abd5ac08c04d4e60a5147cb69f813a61",
+    "layerName": "Flown_FlightLine_Paths_MergeSA1_9b",
+    "license": "see upstream item/service terms",
+    "modified": 1793119019000,
+    "numViews": 35904,
+    "owner": "Michelle.Zhang@water.ca.gov_DWR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/aa38u6OgfNoCkTJ6/arcgis/rest/services/Flown_FlightLine_Paths_SA1_9b/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

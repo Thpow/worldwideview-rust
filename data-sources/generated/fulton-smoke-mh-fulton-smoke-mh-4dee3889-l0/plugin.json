@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/sdPY5hi6k7a8Q48c/arcgis/rest/services/Fulton_Smoke_MH/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fulton_Smoke_MH' from 'Fulton_Smoke_MH'. REQUIRED: A summary of the intentions with which the data set was developed.",
+  "format": "declarative",
+  "id": "arcgis.4dee3889ff54.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Fulton Smoke MH",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4dee3889ff544b7f84b768314cdf58b5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4dee3889ff544b7f84b768314cdf58b5",
+    "layerName": "Fulton_Smoke_MH",
+    "license": "see upstream item/service terms",
+    "modified": 1732554649000,
+    "numViews": 35039,
+    "owner": "cmarlowe.vis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/sdPY5hi6k7a8Q48c/arcgis/rest/services/Fulton_Smoke_MH/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

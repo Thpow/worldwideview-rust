@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.saskatchewan.ca/egis/rest/services/Economy/Lower_Paleozoic/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Top Lower Paleozoic Unconformity Structure Map' from 'Lower Paleozoic'. These structure, isopach and zero edge files are part of a series of stratigraphic framework maps for the Saskatchewan Phanerozoic Fluids and Petroleum Systems (SPFPS) project.",
+  "format": "declarative",
+  "id": "arcgis.fe354c2493f8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Lower Paleozoic \u2014 Top Lower Paleozoic Unconformity Structure Map",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fe354c2493f8454f8b52992b3074d010",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fe354c2493f8454f8b52992b3074d010",
+    "layerName": "Top Lower Paleozoic Unconformity Structure Map",
+    "license": "see upstream item/service terms",
+    "modified": 1731426220000,
+    "numViews": 92781,
+    "owner": "Saskatchewan.Government",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.saskatchewan.ca/egis/rest/services/Economy/Lower_Paleozoic/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

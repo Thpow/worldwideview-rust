@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/DSSF7DFVxfZsz379/arcgis/rest/services/LARAP_Daily_Pool_Operations_Report_v2_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LARAP Daily Pool Operations Report Public' from 'LARAP Daily Pool Operations Report (Public)'. City of Los Angeles Department of Recreation and Parks Current Pool, Splash Pad, and Water Slide Statuses (Public Data)",
+  "format": "declarative",
+  "id": "arcgis.d9df9c99c8fe.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "LARAP Daily Pool Operations Report (Public)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d9df9c99c8fe4a5aa37faec7ff90b18e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d9df9c99c8fe4a5aa37faec7ff90b18e",
+    "layerName": "LARAP Daily Pool Operations Report Public",
+    "license": "see upstream item/service terms",
+    "modified": 1794948771000,
+    "numViews": 111380,
+    "owner": "LARAP_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/DSSF7DFVxfZsz379/arcgis/rest/services/LARAP_Daily_Pool_Operations_Report_v2_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

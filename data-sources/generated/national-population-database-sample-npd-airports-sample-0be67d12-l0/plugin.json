@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/WArKRTa00nSZbjj1/arcgis/rest/services/National_Population_Database_Sample/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NPD_Airports_Sample' from 'National Population Database Sample'. This is a sample of the Health and Safety Executive's National Population Database (NPD) containing 25 different individual layers of population data. ",
+  "format": "declarative",
+  "id": "arcgis.0be67d125ae3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "National Population Database Sample \u2014 NPD Airports Sample",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0be67d125ae3435cbd3e2e2bb245f942",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0be67d125ae3435cbd3e2e2bb245f942",
+    "layerName": "NPD_Airports_Sample",
+    "license": "see upstream item/service terms",
+    "modified": 1623230916000,
+    "numViews": 90847,
+    "owner": "npd_hse",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/WArKRTa00nSZbjj1/arcgis/rest/services/National_Population_Database_Sample/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/FjPcSmEFuDYlIdKC/arcgis/rest/services/CT_DEEP_Boat_Launches_One_Symbol/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DEEP Boat Launch' from 'CT_DEEP_Boat_Launches_One_Symbol'. Boat launches in Connecticut managed by DEEP.",
+  "format": "declarative",
+  "id": "arcgis.d0e312df936f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "CT DEEP Boat Launches One Symbol \u2014 DEEP Boat Launch",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d0e312df936f451fab7fc3c5fa19ff6e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d0e312df936f451fab7fc3c5fa19ff6e",
+    "layerName": "DEEP Boat Launch",
+    "license": "see upstream item/service terms",
+    "modified": 1528394810000,
+    "numViews": 38770,
+    "owner": "deepgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/FjPcSmEFuDYlIdKC/arcgis/rest/services/CT_DEEP_Boat_Launches_One_Symbol/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

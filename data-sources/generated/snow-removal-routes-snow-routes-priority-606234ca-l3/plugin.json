@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/8O9UlSTnqjKptoda/arcgis/rest/services/Snow_Routes_2022/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Snow Routes - Priority' from 'Snow Removal Routes'. Snow removal routes for the City of Lawrence, Kansas.",
+  "format": "declarative",
+  "id": "arcgis.606234ca235a.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Snow Removal Routes \u2014 Snow Routes - Priority",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "606234ca235a44c297b53495723f8de1",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=606234ca235a44c297b53495723f8de1",
+    "layerName": "Snow Routes - Priority",
+    "license": "see upstream item/service terms",
+    "modified": 1767038426000,
+    "numViews": 106512,
+    "owner": "cmiller_lawrenceks",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/8O9UlSTnqjKptoda/arcgis/rest/services/Snow_Routes_2022/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

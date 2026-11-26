@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/nzS0F0zdNLvs7nc8/arcgis/rest/services/Infrastructure_BRI_Oil_Gas_Basins/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Basins_BRI_OilGas' from 'Infrastructure_BRI_Oil_Gas_Basins'. Geologic basins for oil and gas extraction in within countries involved in the Belt and Road Initiative (BRI).",
+  "format": "declarative",
+  "id": "arcgis.44a02892a58f.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Infrastructure BRI Oil Gas Basins \u2014 Basins BRI OilGas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "44a02892a58f4c829a5c7b3a794463cd",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=44a02892a58f4c829a5c7b3a794463cd",
+    "layerName": "Basins_BRI_OilGas",
+    "license": "see upstream item/service terms",
+    "modified": 1516305968000,
+    "numViews": 218951,
+    "owner": "StoryMaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/nzS0F0zdNLvs7nc8/arcgis/rest/services/Infrastructure_BRI_Oil_Gas_Basins/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

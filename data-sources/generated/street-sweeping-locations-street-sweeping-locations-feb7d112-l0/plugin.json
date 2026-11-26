@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/street_sweeping_locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'street_sweeping_locations' from 'street_sweeping_locations'. This feature class defines/describes the extent and boundaries of the Street Sweeping Areas for use in GIS mapping and geospatial analysis. The Street Sweeping areas also support the relating of properties (hence addresses) to the correlating Street Sweeping Schedule for use in the City's data warehousing and central address systems; Street Mainten",
+  "format": "declarative",
+  "id": "arcgis.feb7d112d453.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "street sweeping locations",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "feb7d112d453452cb039000bf7a7ce4e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=feb7d112d453452cb039000bf7a7ce4e",
+    "layerName": "street_sweeping_locations",
+    "license": "see upstream item/service terms",
+    "modified": 1553025770000,
+    "numViews": 128133,
+    "owner": "chad.phillips_cor",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/street_sweeping_locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

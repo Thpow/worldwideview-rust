@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/O9tnbvDaQkJJ8hGN/arcgis/rest/services/Historic_Air_Photo_Centerpoints/FeatureServer/10/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Historic Air Photo Centerpoints' from 'Historic Air Photo Centerpoints'. Minnesota Historical Aerial Photographs Online (MHAPO)-The points in this dataset represent the approximate geographic location of the centroids for scanned, non-georeferenced air photos that were captured between 1923 and 2007 and are freely available via the John R. Borchert Map Library and the Minnesota Department of Natural Resources. The image",
+  "format": "declarative",
+  "id": "arcgis.12ffe029856d.l10",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Historic Air Photo Centerpoints",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "12ffe029856d4221b868d225ad46527f",
+    "arcgisLayerId": 10,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=12ffe029856d4221b868d225ad46527f",
+    "layerName": "Historic Air Photo Centerpoints",
+    "license": "see upstream item/service terms",
+    "modified": 1765894113000,
+    "numViews": 32667,
+    "owner": "smoe_PCG",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/O9tnbvDaQkJJ8hGN/arcgis/rest/services/Historic_Air_Photo_Centerpoints/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

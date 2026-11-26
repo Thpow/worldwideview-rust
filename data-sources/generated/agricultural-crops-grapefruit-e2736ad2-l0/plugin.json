@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/pWmBUdSlVpXStHU6/arcgis/rest/services/Agricultural_Crops/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Grapefruit' from 'Agricultural Crops'. Locations of field boundaries of particular crops grown in Riverside County with a permit expiration date of the end of 2018",
+  "format": "declarative",
+  "id": "arcgis.e2736ad2ba81.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Agricultural Crops \u2014 Grapefruit",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e2736ad2ba814620bc873c6dec244dca",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e2736ad2ba814620bc873c6dec244dca",
+    "layerName": "Grapefruit",
+    "license": "see upstream item/service terms",
+    "modified": 1574392933000,
+    "numViews": 31763,
+    "owner": "BBalisky@RIVCO.ORG",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/pWmBUdSlVpXStHU6/arcgis/rest/services/Agricultural_Crops/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/DBcRJmfPI2l07jMS/arcgis/rest/services/Calvin_Ecosystem_Preserve_and_Native_Gardens_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Public Trails' from 'Calvin Ecosystem Preserve and Native Gardens_WFL1'. This map shows the location of each distinct natural community present at Calvin Ecosystem Preserve and Native Gardens. ",
+  "format": "declarative",
+  "id": "arcgis.c23f1f39fdfc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Calvin Ecosystem Preserve and Native Gardens \u2014 Public Trails",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c23f1f39fdfc4887abbf553e98e87539",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c23f1f39fdfc4887abbf553e98e87539",
+    "layerName": "Public Trails",
+    "license": "see upstream item/service terms",
+    "modified": 1680040697000,
+    "numViews": 125500,
+    "owner": "ecoCalvinGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/DBcRJmfPI2l07jMS/arcgis/rest/services/Calvin_Ecosystem_Preserve_and_Native_Gardens_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

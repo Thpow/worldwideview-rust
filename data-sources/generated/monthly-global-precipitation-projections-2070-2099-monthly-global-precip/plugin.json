@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Lq3V5RFuTBC9I7kv/arcgis/rest/services/Monthly_Global_Precipitation_Projections_2070_2099/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Monthly Global Precipitation Projections 2070-2099' from 'Monthly Global Precipitation Projections 2070-2099'. This data shows the monthly averages of rainfall amount (mm) for 2070-2099 using a combination of the CRU TS (v. 4.06) and UKCP18 global RCP2.6 (aggressive mitigation scenario where greenhouse gas emissions are strongly reduced) datasets. It is provided on the WGS84 grid which measures approximately 60km x 60km (latitude x longitude) at the equator",
+  "format": "declarative",
+  "id": "arcgis.65e226266263.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Monthly Global Precipitation Projections 2070-2099",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "65e22626626349b6a73a013d44993dca",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=65e22626626349b6a73a013d44993dca",
+    "layerName": "Monthly Global Precipitation Projections 2070-2099",
+    "license": "see upstream item/service terms",
+    "modified": 1784627191000,
+    "numViews": 62157,
+    "owner": "MetOffice_data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Lq3V5RFuTBC9I7kv/arcgis/rest/services/Monthly_Global_Precipitation_Projections_2070_2099/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

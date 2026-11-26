@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Rh3p6jlaIKVa2VfP/arcgis/rest/services/ENet_Internet_Signup_Zone_and_Coverage/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Internet_Coverage_Publish_10Aug2026' from 'ENet Internet Signup Zone and Coverage'. Home pass fiver, traditional fiber, and 4G/5G home internet is show in this map. This map does not show any infrastructure or all coverage areas, it only shows the current sign up zones.",
+  "format": "declarative",
+  "id": "arcgis.e8074c74d36c.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "ENet Internet Signup Zone and Coverage \u2014 Internet Coverage Publish 10Aug2026",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e8074c74d36c490493fa73fec7e72c86",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e8074c74d36c490493fa73fec7e72c86",
+    "layerName": "Internet_Coverage_Publish_10Aug2026",
+    "license": "see upstream item/service terms",
+    "modified": 1789999059000,
+    "numViews": 111086,
+    "owner": "EnetAthenaAli",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Rh3p6jlaIKVa2VfP/arcgis/rest/services/ENet_Internet_Signup_Zone_and_Coverage/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/H4FlrMy6xTBd6Ywx/arcgis/rest/services/Constraints_Mapping/FeatureServer/384/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wai_Sites' from 'Constraints Mapping'. Constraints Mapping datasets (Toitu and Toiora) for Constraints Viewer clipped to the Kerikeri Waipapa Spatial Plan Study Area.",
+  "format": "declarative",
+  "id": "arcgis.27903a865b7e.l384",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Constraints Mapping \u2014 Wai Sites",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "27903a865b7e4a3f9bd7b71294cf7c90",
+    "arcgisLayerId": 384,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=27903a865b7e4a3f9bd7b71294cf7c90",
+    "layerName": "Wai_Sites",
+    "license": "see upstream item/service terms",
+    "modified": 1716758759000,
+    "numViews": 25475,
+    "owner": "Brook.Thomson@fndc.govt.nz_FNDC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/H4FlrMy6xTBd6Ywx/arcgis/rest/services/Constraints_Mapping/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/2ECs938g489DMWjt/arcgis/rest/services/HCC_3Waters_Asset_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HCC Potable Water Tank' from 'HCC 3Waters Asset Data'. HCC 3Waters Asset Data exported from Master database at Wellington Water Ltd (WWL) . Made up of 19 layers for water, stormwater & wastewater networks. Please check the Data Update date when downloading from Open Data Portal. ",
+  "format": "declarative",
+  "id": "arcgis.c44206edd5ab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "HCC 3Waters Asset Data \u2014 HCC Potable Water Tank",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c44206edd5ab4637b2c214a6de15e678",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c44206edd5ab4637b2c214a6de15e678",
+    "layerName": "HCC Potable Water Tank",
+    "license": "see upstream item/service terms",
+    "modified": 1754870295000,
+    "numViews": 97922,
+    "owner": "wwl_administrator",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/2ECs938g489DMWjt/arcgis/rest/services/HCC_3Waters_Asset_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/07uNquE7aw4u0I7Q/arcgis/rest/services/LC_TOPO/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FMILL80HYP' from 'LC_TOPO'. Lancaster County Topo",
+  "format": "declarative",
+  "id": "arcgis.d0e48c0afe11.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "LC TOPO \u2014 Fmill80hyp",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d0e48c0afe11493d98544b8b9aeb3adb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d0e48c0afe11493d98544b8b9aeb3adb",
+    "layerName": "FMILL80HYP",
+    "license": "see upstream item/service terms",
+    "modified": 1657122142000,
+    "numViews": 105823,
+    "owner": "mmarcus@lcwasd.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/07uNquE7aw4u0I7Q/arcgis/rest/services/LC_TOPO/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jWPBXspaQsJStWX8/arcgis/rest/services/PLSS_Cadastral_Reference_Data_STATEWIDE/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Section Corners' from 'PLSS_Cadastral_Reference_Data_STATEWIDE'. Representation of the BLM PLSS cadastral reference data. Data was downloaded in 2017 from navigator.blm.gov for the total extent of the state of South Dakota. Data includes section corners, and township, section, and quarter quarter boundaries.",
+  "format": "declarative",
+  "id": "arcgis.6ea4c33f440f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "PLSS Cadastral Reference Data Statewide \u2014 Section Corners",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6ea4c33f440f4d4d8bd1d85aab71f339",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6ea4c33f440f4d4d8bd1d85aab71f339",
+    "layerName": "Section Corners",
+    "license": "see upstream item/service terms",
+    "modified": 1701711865000,
+    "numViews": 44139,
+    "owner": "Samantha.Nichols",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jWPBXspaQsJStWX8/arcgis/rest/services/PLSS_Cadastral_Reference_Data_STATEWIDE/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

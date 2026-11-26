@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/GM2drW70KjAhts06/arcgis/rest/services/Published_map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Area Name (Data_Com_Points_Col_Donnees)' from 'Published map'. Land based Agricultural Map",
+  "format": "declarative",
+  "id": "arcgis.4dc4e97e083a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Published map \u2014 Area Name (Data Com Points Col Donnees)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4dc4e97e083a4cd294d13018e94738b5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4dc4e97e083a4cd294d13018e94738b5",
+    "layerName": "Area Name (Data_Com_Points_Col_Donnees)",
+    "license": "see upstream item/service terms",
+    "modified": 1769697896000,
+    "numViews": 130115,
+    "owner": "jcunningham_cmar",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/GM2drW70KjAhts06/arcgis/rest/services/Published_map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/R0IGaIgf2sox9aCY/arcgis/rest/services/MN_StateAvailDashboard_BroadbandAvailability/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MN_BroadbandAvailability_byCounty' from 'MN_DEED_StateAvailDashboard_CountyStateBroadbandAvailability_20251216'. Spatial & tabular data associated with Minnesota's state availability dashboard. County and State. With provider list.",
+  "format": "declarative",
+  "id": "arcgis.25f7cdea6f45.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "MN Broadband Availability byCounty",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "25f7cdea6f454438a237b54beaf3a542",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=25f7cdea6f454438a237b54beaf3a542",
+    "layerName": "MN_BroadbandAvailability_byCounty",
+    "license": "see upstream item/service terms",
+    "modified": 1764701329000,
+    "numViews": 60508,
+    "owner": "bdudek1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/R0IGaIgf2sox9aCY/arcgis/rest/services/MN_StateAvailDashboard_BroadbandAvailability/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

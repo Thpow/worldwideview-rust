@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/IbvYBHPoRfsshd4f/arcgis/rest/services/earthquake_epicenters_historic_cusec/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'earthquake_epicenters_historic_cusec' from 'EARTHQUAKE_EPICENTERS_HISTORIC_CUSEC'. This data shows the locations of all known historical earthquakes in the eight states comprising the Central United States Earthquake Consortium (CUSEC) with a moment with a moment magnitude (Mw) equal to or greater than 3.0.",
+  "format": "declarative",
+  "id": "arcgis.c7b96d542e2d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Earthquake Epicenters Historic CUSEC",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c7b96d542e2d42b5a3fa4853955df537",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c7b96d542e2d42b5a3fa4853955df537",
+    "layerName": "earthquake_epicenters_historic_cusec",
+    "license": "see upstream item/service terms",
+    "modified": 1793129827000,
+    "numViews": 47300,
+    "owner": "igsmap_IGSMap",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/IbvYBHPoRfsshd4f/arcgis/rest/services/earthquake_epicenters_historic_cusec/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

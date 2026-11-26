@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/GFS_Forecasted_Accumulated_Precipitation_168_Hrs/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GFS___Forecasted_Accumulated_Precipitation___168_Hrs' from 'GFS - Forecasted Accumulated Precipitation - 168 Hrs'. This polygon layer represents accumulated precipitation forecasts from the Global Forecast System (GFS), a global numerical weather prediction model operated by NOAA/NCEP. It provides global medium\u2011range precipitation forecasts, as a 168\u2011hour (7\u2011day) accumulation, to support a wide range of weather and hydrological applications.",
+  "format": "declarative",
+  "id": "arcgis.e6555c379dec.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "GFS - Forecasted Accumulated Precipitation - 168 Hrs",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e6555c379dec4e71955331b120f683f3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e6555c379dec4e71955331b120f683f3",
+    "layerName": "GFS___Forecasted_Accumulated_Precipitation___168_Hrs",
+    "license": "see upstream item/service terms",
+    "modified": 1795710081000,
+    "numViews": 34362,
+    "owner": "Manitoba_Government",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/GFS_Forecasted_Accumulated_Precipitation_168_Hrs/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

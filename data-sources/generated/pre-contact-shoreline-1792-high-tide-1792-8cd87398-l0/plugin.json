@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/vPc5XSUTt57AayTZ/arcgis/rest/services/High_Tide_(1792)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'High_Tide_(1792)' from 'Pre-contact shoreline (1792)'.",
+  "format": "declarative",
+  "id": "arcgis.8cd8739867eb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Pre-contact shoreline (1792) \u2014 High Tide (1792)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8cd8739867eb4e90b1932ab1c2280282",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8cd8739867eb4e90b1932ab1c2280282",
+    "layerName": "High_Tide_(1792)",
+    "license": "see upstream item/service terms",
+    "modified": 1742922914000,
+    "numViews": 25198,
+    "owner": "hannah.flint_ILP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/vPc5XSUTt57AayTZ/arcgis/rest/services/High_Tide_(1792)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

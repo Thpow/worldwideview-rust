@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/3R3y1KXaPJ9BFnsU/arcgis/rest/services/Ground_and_Surface_Water_Monitoring_Network__Jamaica_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Groundwater Monitor Point' from 'Ground and Surface Water Monitoring Network_ Jamaica_WFL1'. Map showing Jamaica's ground and surface water monitoring stations with hydrologic divides.",
+  "format": "declarative",
+  "id": "arcgis.eb0c5da5fef7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Ground and Surface Water Monitoring Network Jamaica \u2014 Groundwater Monitor Point",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eb0c5da5fef74cc892d9e72ae46b4954",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eb0c5da5fef74cc892d9e72ae46b4954",
+    "layerName": "Groundwater Monitor Point",
+    "license": "see upstream item/service terms",
+    "modified": 1647619940000,
+    "numViews": 27365,
+    "owner": "wrajamaica_GOJ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/3R3y1KXaPJ9BFnsU/arcgis/rest/services/Ground_and_Surface_Water_Monitoring_Network__Jamaica_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

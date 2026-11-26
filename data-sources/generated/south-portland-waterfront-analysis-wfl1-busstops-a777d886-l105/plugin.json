@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/0UEH6aSHSRlnunGR/arcgis/rest/services/South_Portland_Waterfront_Analysis_WFL1/FeatureServer/105/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BusStops' from 'South Portland Waterfront Analysis_WFL1'. Master map of South Portland waterfront analysis. Analysis used the new dynamic flood inundation model to assess impacts to resources from 3.0 feet and 3.9 feet of sea level rise with and without a 100 year storm.",
+  "format": "declarative",
+  "id": "arcgis.a777d886f14f.l105",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "South Portland Waterfront Analysis \u2014 BusStops",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a777d886f14f4fa487f7f3724204cd6a",
+    "arcgisLayerId": 105,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a777d886f14f4fa487f7f3724204cd6a",
+    "layerName": "BusStops",
+    "license": "see upstream item/service terms",
+    "modified": 1752263231000,
+    "numViews": 81163,
+    "owner": "MattJablonski",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/0UEH6aSHSRlnunGR/arcgis/rest/services/South_Portland_Waterfront_Analysis_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

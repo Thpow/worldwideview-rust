@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/6Miy5NqQWjMYTGFY/arcgis/rest/services/Grocery_Store_Information_Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Grocery Stores with NO Reserved High Risk Hours' from 'Grocery Store Information Map_WFL1'. Informational interactive web map featuring grocery stores for Portland and the surrounding area. Each point file on the map represents a grocery store, clicking on the symbol will display information on the altered hours and reserved hours for high risk customers that have been implemented due to the coronavirus outbreak. The map was last updated ",
+  "format": "declarative",
+  "id": "arcgis.0e46196f27c6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Grocery Store Information Map \u2014 Grocery Stores with NO Reserved High Risk Hours",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0e46196f27c64983ab4ab058cef219ed",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0e46196f27c64983ab4ab058cef219ed",
+    "layerName": "Grocery Stores with NO Reserved High Risk Hours",
+    "license": "see upstream item/service terms",
+    "modified": 1587441456000,
+    "numViews": 27719,
+    "owner": "ross34_pdxedu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/6Miy5NqQWjMYTGFY/arcgis/rest/services/Grocery_Store_Information_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

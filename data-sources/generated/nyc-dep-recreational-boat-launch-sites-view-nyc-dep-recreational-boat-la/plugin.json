@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/at3rDjch5X7i9Bag/arcgis/rest/services/NYC_DEP_Recreational_Boat_Launch_Sites_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NYC_DEP_Recreational_Boat_Launch_Sites' from 'NYC DEP Recreational Boat Launch Sites View'. Launch sites for recreational boating by permit on NYC water supply reservoirs.",
+  "format": "declarative",
+  "id": "arcgis.209fa5f0e322.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-multipoint"
+  ],
+  "name": "NYC DEP Recreational Boat Launch Sites View \u2014 NYC DEP Recreational Boat Launch Sites",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "209fa5f0e322459e890505293b2c0108",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=209fa5f0e322459e890505293b2c0108",
+    "layerName": "NYC_DEP_Recreational_Boat_Launch_Sites",
+    "license": "see upstream item/service terms",
+    "modified": 1794241716000,
+    "numViews": 64247,
+    "owner": "NYCWatershedGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/at3rDjch5X7i9Bag/arcgis/rest/services/NYC_DEP_Recreational_Boat_Launch_Sites_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

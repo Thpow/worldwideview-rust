@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/WHM6qC35aMtyAAlN/arcgis/rest/services/Swift_Water_Launch_Sites_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Swift Water Launch Sites' from 'Swift Water Launch Sites View for FTB'. View showing just the Baybrook emergency access site.",
+  "format": "declarative",
+  "id": "arcgis.912d1cc7fe40.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Swift Water Launch Sites View for FTB \u2014 Swift Water Launch Sites",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "912d1cc7fe404d8ea5f0ab58ab9156e4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=912d1cc7fe404d8ea5f0ab58ab9156e4",
+    "layerName": "Swift Water Launch Sites",
+    "license": "see upstream item/service terms",
+    "modified": 1749665089000,
+    "numViews": 49785,
+    "owner": "firegis_boise",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/WHM6qC35aMtyAAlN/arcgis/rest/services/Swift_Water_Launch_Sites_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/hazard_seismic_ground_shaking_PGA_09g/FeatureServer/108/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'hazard_seismic_ground_shaking_PGA_09g' from 'Earthquake (PGA 0.09g) - Hazard Extent  - DCRRA'. This earthquake hazard layer represents regions with a seismic peak ground acceleration hazard of 0.09 g, and is the level of ground shaking expected to start causing some building damage. ",
+  "format": "declarative",
+  "id": "arcgis.8405ed0d56e3.l108",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Earthquake (PGA 0.09g) - Hazard Extent - DCRRA \u2014 hazard seismic ground shaking PGA 09g",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8405ed0d56e34aaeb38a106dba2ceecb",
+    "arcgisLayerId": 108,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8405ed0d56e34aaeb38a106dba2ceecb",
+    "layerName": "hazard_seismic_ground_shaking_PGA_09g",
+    "license": "see upstream item/service terms",
+    "modified": 1793383884000,
+    "numViews": 47514,
+    "owner": "PX.DCRRA.Edit",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/hazard_seismic_ground_shaking_PGA_09g/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/BLM_ID_AerialHazards_v2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hazard' from 'BLM ID AerialHazards v2'. PUBLIC VIEW - Aerial Hazards - includes: Powerlines, Visual Route Boundaries, Aerial Recreation Sites, Wind Farms, Towers, Repeaters and Base Stations, Wire Crossings, Bridges, and other misc hazards",
+  "format": "declarative",
+  "id": "arcgis.974a4da180ad.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "BLM ID Aerial Hazards \u2014 Hazard",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "974a4da180ad40398ae69c5c3f6dcd62",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=974a4da180ad40398ae69c5c3f6dcd62",
+    "layerName": "Hazard",
+    "license": "see upstream item/service terms",
+    "modified": 1679520578000,
+    "numViews": 102695,
+    "owner": "bweihausen_nifc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/BLM_ID_AerialHazards_v2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

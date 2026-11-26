@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Lq3V5RFuTBC9I7kv/arcgis/rest/services/Sea_Level_2010_2100/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'UKCP18 Time-mean Sea Level Projections to 2100 (cm)' from 'Time-mean Sea Level Projections to 2100 (cm)'. Time-mean sea-level projections to 2100 from the UK Climate Projections (UKCP18) are presented as the projected change (or 'anomaly') in the time-mean sea-level relative to the average value for the period 1981-2000. Values are given in centimetres and are shown on a WGS84 grid (approximately 12 km resolution) around the coastline of the British Is",
+  "format": "declarative",
+  "id": "arcgis.1b57b2ee4082.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "UKCP18 Time-mean Sea Level Projections to 2100 (cm)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1b57b2ee40824aa69077822b188e5e61",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1b57b2ee40824aa69077822b188e5e61",
+    "layerName": "UKCP18 Time-mean Sea Level Projections to 2100 (cm)",
+    "license": "see upstream item/service terms",
+    "modified": 1789479131000,
+    "numViews": 199441,
+    "owner": "MetOffice_data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Lq3V5RFuTBC9I7kv/arcgis/rest/services/Sea_Level_2010_2100/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/MDBC_storymap_2021_2022_2023_expeditions/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PS2208' from 'DWH MDBC Restoration Portfolio Expedition Working Areas, 2021\u20132024 (for StoryMap)'. Feature layer showing locations of 2021\u20132024 Deepwater Horizon (DWH) Mesophotic and Deep Benthic Communities (MDBC) Restoration Portfolio field activities. Supports the Mesophotic and Deep Benthic Communities Expeditions StoryMap.",
+  "format": "declarative",
+  "id": "arcgis.c27ea13d5ecd.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Ps2208",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c27ea13d5ecd4c53aa7c5019fca5ab2b",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c27ea13d5ecd4c53aa7c5019fca5ab2b",
+    "layerName": "PS2208",
+    "license": "see upstream item/service terms",
+    "modified": 1775667651000,
+    "numViews": 52685,
+    "owner": "claire.mullaney_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/MDBC_storymap_2021_2022_2023_expeditions/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

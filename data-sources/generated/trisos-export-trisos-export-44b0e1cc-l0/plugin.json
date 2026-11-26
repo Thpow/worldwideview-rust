@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/9nfxWATFamVUTTGb/arcgis/rest/services/trisos_export/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'trisos_export' from 'trisos_export'.",
+  "format": "declarative",
+  "id": "arcgis.44b0e1ccb40c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "trisos export",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "44b0e1ccb40c43ab81d98e6237daf719",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=44b0e1ccb40c43ab81d98e6237daf719",
+    "layerName": "trisos_export",
+    "license": "see upstream item/service terms",
+    "modified": 1627461191000,
+    "numViews": 39031,
+    "owner": "samka_UPenn",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/9nfxWATFamVUTTGb/arcgis/rest/services/trisos_export/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

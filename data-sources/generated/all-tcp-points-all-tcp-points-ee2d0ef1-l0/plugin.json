@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/VaY7cY9pvUYUP1Lf/arcgis/rest/services/All_TCP_Points/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'All_TCP_Points' from 'All_TCP_Points'.",
+  "format": "declarative",
+  "id": "arcgis.ee2d0ef106af.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-multipoint"
+  ],
+  "name": "All TCP Points",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ee2d0ef106af4e858bc55a5e2c41d351",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ee2d0ef106af4e858bc55a5e2c41d351",
+    "layerName": "All_TCP_Points",
+    "license": "see upstream item/service terms",
+    "modified": 1756990579000,
+    "numViews": 69565,
+    "owner": "gallowayra_SCDOT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/VaY7cY9pvUYUP1Lf/arcgis/rest/services/All_TCP_Points/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

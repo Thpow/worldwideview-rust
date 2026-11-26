@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/Murray_County_Mapping_Tool_Contents/FeatureServer/10/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Businesses of Murray County' from 'Murray County Mapping Tool Contents'. This map layer contains the updated layers used un the Murray County mapping tool and associated StoryMap. It was updated on 6/22/2021 to abide by a request from the Minnesota Department of Commerce to remove geospatial information relevant to electric infrastructure. ",
+  "format": "declarative",
+  "id": "arcgis.5b4889b054e9.l10",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Murray County Mapping Tool Contents \u2014 Businesses of Murray County",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5b4889b054e94659aeaf3a995987ca3c",
+    "arcgisLayerId": 10,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5b4889b054e94659aeaf3a995987ca3c",
+    "layerName": "Businesses of Murray County",
+    "license": "see upstream item/service terms",
+    "modified": 1628615819000,
+    "numViews": 70444,
+    "owner": "hans4732_UMN",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/Murray_County_Mapping_Tool_Contents/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

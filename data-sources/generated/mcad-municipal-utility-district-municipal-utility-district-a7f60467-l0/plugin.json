@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/PRoAPGnMSUqvTrzq/arcgis/rest/services/MunicipalUtilityDistrict/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Municipal_Utility_District' from 'MCAD Municipal Utility District'. This dataset provides boundary information and attributes for Municipal Utility Districts (MUDs) within Montgomery County, sourced from the Montgomery Central Appraisal District. MUDs are special-purpose districts responsible for providing water, sewer, drainage, and other essential services to residents and businesses within their designated areas",
+  "format": "declarative",
+  "id": "arcgis.a7f60467ace5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "MCAD Municipal Utility District",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a7f60467ace5434089d8967055ceb1e1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a7f60467ace5434089d8967055ceb1e1",
+    "layerName": "Municipal_Utility_District",
+    "license": "see upstream item/service terms",
+    "modified": 1794949338000,
+    "numViews": 156255,
+    "owner": "GIS.Data_MOCO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/PRoAPGnMSUqvTrzq/arcgis/rest/services/MunicipalUtilityDistrict/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

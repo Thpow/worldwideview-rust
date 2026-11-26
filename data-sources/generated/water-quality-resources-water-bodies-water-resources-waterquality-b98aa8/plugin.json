@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ptvDyBs1KkcwzQNJ/arcgis/rest/services/Water_Resources_Water_Bodies/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water_Resources_WaterQuality' from 'Water Quality Resources - Water Bodies'. This polygon feature layer displays a subset of waterbodies in Leon County, Florida that are currently part of the water quality monitoring program at Leon County Public Works.",
+  "format": "declarative",
+  "id": "arcgis.b98aa8e615f0.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Water Quality Resources - Water Bodies \u2014 Water Resources Water Quality",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b98aa8e615f04c70b9a8d3ce0ba4cb37",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b98aa8e615f04c70b9a8d3ce0ba4cb37",
+    "layerName": "Water_Resources_WaterQuality",
+    "license": "see upstream item/service terms",
+    "modified": 1794602826000,
+    "numViews": 114215,
+    "owner": "cakee",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ptvDyBs1KkcwzQNJ/arcgis/rest/services/Water_Resources_Water_Bodies/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/iEkS6Qv6dYmOkqot/arcgis/rest/services/Future_Land_Use_Base_WFL1/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Highways' from 'Future Land Use Base_WFL1'. These datasets illustrate the boundary of Municipal Plan Areas for the cities of Buckeye and Surprise; unincorporated lands in Maricopa County; Skyline and White Tank Mountains Regional Parks; and a limited Maricopa County transportation system. ",
+  "format": "declarative",
+  "id": "arcgis.63c662ab1230.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Future Land Use Base \u2014 Highways",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "63c662ab12304bdc93242b1a83bb7df1",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=63c662ab12304bdc93242b1a83bb7df1",
+    "layerName": "Highways",
+    "license": "see upstream item/service terms",
+    "modified": 1791746132000,
+    "numViews": 57497,
+    "owner": "dwarnecke_wtmc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/iEkS6Qv6dYmOkqot/arcgis/rest/services/Future_Land_Use_Base_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

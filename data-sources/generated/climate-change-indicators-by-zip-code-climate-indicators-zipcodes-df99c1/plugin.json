@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/RiZWfy7B1r76pKTz/arcgis/rest/services/Climate_Change_Indicators_by_Zip_Code/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'climate_indicators_ZipCodes' from 'Climate Change Indicators by Zip Code'. Zip codes with attribute information representing climate change indicators",
+  "format": "declarative",
+  "id": "arcgis.df99c107de64.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Climate Change Indicators by Zip Code \u2014 climate indicators ZipCodes",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "df99c107de6445b380010dc8944772cc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=df99c107de6445b380010dc8944772cc",
+    "layerName": "climate_indicators_ZipCodes",
+    "license": "see upstream item/service terms",
+    "modified": 1773693089000,
+    "numViews": 103199,
+    "owner": "emily.wellman@phd.sccgov.org_sccphd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/RiZWfy7B1r76pKTz/arcgis/rest/services/Climate_Change_Indicators_by_Zip_Code/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/SF19_EX_MMI_Overview/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=500"
+  },
+  "description": "ArcGIS FeatureServer layer 'Epicenter_ShakenFury2019' from 'SF19_EX_MMI_Overview'. Shows exercise MMI from 7.7 earthquake rupture along the southwest segement of the Cottonwood Grove Fault of the NMSZ.",
+  "format": "declarative",
+  "id": "arcgis.2c4535f1df37.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "SF19 EX MMI Overview \u2014 Epicenter Shaken Fury2019",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2c4535f1df374a7192ff347897991f2d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2c4535f1df374a7192ff347897991f2d",
+    "layerName": "Epicenter_ShakenFury2019",
+    "license": "see upstream item/service terms",
+    "modified": 1559661895000,
+    "numViews": 58390,
+    "owner": "FEMA_MAC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/SF19_EX_MMI_Overview/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

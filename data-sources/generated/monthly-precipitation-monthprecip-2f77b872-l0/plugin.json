@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/uYrPnJ33AoJIVlaW/arcgis/rest/services/Monthly_Precipitation/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MonthPrecip' from 'Monthly Precipitation'. The average number of days per month with rainfall over 0.1\u201d and 0.5\u201d at various rain gauges is shown in this layer. This information is useful for budgeting for rainfall events that require Rain Event Action Plans or Monitoring. The data for this layer comes from NOAA daily rain gauges.",
+  "format": "declarative",
+  "id": "arcgis.2f77b872dfee.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Monthly Precipitation \u2014 MonthPrecip",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2f77b872dfee455180fd5054b3fca28f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2f77b872dfee455180fd5054b3fca28f",
+    "layerName": "MonthPrecip",
+    "license": "see upstream item/service terms",
+    "modified": 1638566913000,
+    "numViews": 144430,
+    "owner": "ScottMeyer_OWP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/uYrPnJ33AoJIVlaW/arcgis/rest/services/Monthly_Precipitation/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

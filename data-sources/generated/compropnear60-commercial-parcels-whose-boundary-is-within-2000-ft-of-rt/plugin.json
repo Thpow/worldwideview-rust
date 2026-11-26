@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/nip9boeHfv9Av5yj/arcgis/rest/services/ComPropNear60/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Commercial Parcels whose boundary is within 2000 ft of Rt 60' from 'ComPropNear60'. Commercial Parcels whose boundary is within 2000 ft of Rt 60",
+  "format": "declarative",
+  "id": "arcgis.b2b5c8b196a9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Com Prop Near60 \u2014 Commercial Parcels whose boundary is within 2000 ft of Rt 60",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b2b5c8b196a941b891d9239c86fbaee9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b2b5c8b196a941b891d9239c86fbaee9",
+    "layerName": "Commercial Parcels whose boundary is within 2000 ft of Rt 60",
+    "license": "see upstream item/service terms",
+    "modified": 1736369972000,
+    "numViews": 201035,
+    "owner": "jgarcia@powhatanva.gov_powhatancounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/nip9boeHfv9Av5yj/arcgis/rest/services/ComPropNear60/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

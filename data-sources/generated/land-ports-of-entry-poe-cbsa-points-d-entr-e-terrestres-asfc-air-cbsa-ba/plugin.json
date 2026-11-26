@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/txWDfZ2LIgzmw5Ts/arcgis/rest/services/Point_of_Entry/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Air (CBSA)' from 'Land Ports of Entry (PoE) (CBSA) / Points d'entr\u00e9e terrestres (ASFC)'. U.S. - Canada land Ports of Entry (POEs) / Points d'entr\u00e9e terrestres.",
+  "format": "declarative",
+  "id": "arcgis.badb91eab03b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Land Ports of Entry (PoE) (CBSA) / Points d'entr\u00e9e terrestres (ASFC) \u2014 Air (CBSA)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "badb91eab03b4a88b65d7f34c1da6c79",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=badb91eab03b4a88b65d7f34c1da6c79",
+    "layerName": "Air (CBSA)",
+    "license": "see upstream item/service terms",
+    "modified": 1738007922000,
+    "numViews": 149496,
+    "owner": "cbouchar",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/txWDfZ2LIgzmw5Ts/arcgis/rest/services/Point_of_Entry/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

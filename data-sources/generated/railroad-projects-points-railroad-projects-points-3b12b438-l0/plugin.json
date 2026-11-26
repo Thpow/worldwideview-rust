@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/9Nl857LBlQVyzq54/arcgis/rest/services/Railroad_Projects_Points/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Railroad Projects (points)' from 'Railroad Projects Points'. This dataset illustrates rail projects throughout the City of Charlotte. The railroad projects depicted in this feature class range from unfunded, partially-funded, funded, and complete.",
+  "format": "declarative",
+  "id": "arcgis.3b12b4380f41.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Railroad Projects (points)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3b12b4380f414241bf1db821f1ac21d1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3b12b4380f414241bf1db821f1ac21d1",
+    "layerName": "Railroad Projects (points)",
+    "license": "see upstream item/service terms",
+    "modified": 1733325639000,
+    "numViews": 221961,
+    "owner": "Steven.Castongia@CharlotteNC.gov_charlotte",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/9Nl857LBlQVyzq54/arcgis/rest/services/Railroad_Projects_Points/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

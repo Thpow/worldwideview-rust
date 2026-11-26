@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ZY2TU3F6m1lSbSrn/arcgis/rest/services/Ferguson_Fire_Perimeter/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ferguson Fire Perimeter ' from 'Ferguson Fire Perimeter'. This is the perimeter for the Ferguson Fire download from the NIFC Public FTP folder. Last update 06 August 2018 ~2300h",
+  "format": "declarative",
+  "id": "arcgis.0ed5f2ff12a5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Ferguson Fire Perimeter",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0ed5f2ff12a5461db3fbe8ec46721370",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0ed5f2ff12a5461db3fbe8ec46721370",
+    "layerName": "Ferguson Fire Perimeter ",
+    "license": "see upstream item/service terms",
+    "modified": 1533656965000,
+    "numViews": 73941,
+    "owner": "pjdohertygis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ZY2TU3F6m1lSbSrn/arcgis/rest/services/Ferguson_Fire_Perimeter/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

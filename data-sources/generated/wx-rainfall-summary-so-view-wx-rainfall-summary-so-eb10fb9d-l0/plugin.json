@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/3SZ6e0uCvPROr4mS/arcgis/rest/services/WX_RAINFALL_SUMMARY_SO_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WX_RAINFALL_SUMMARY_SO' from 'WX_RAINFALL_SUMMARY_SO_view'. Rainfall summary for each storm overflow",
+  "format": "declarative",
+  "id": "arcgis.eb10fb9d47d0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "WX Rainfall Summary SO view \u2014 WX Rainfall Summary SO",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eb10fb9d47d04abc8823991b9b0f0d8b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eb10fb9d47d04abc8823991b9b0f0d8b",
+    "layerName": "WX_RAINFALL_SUMMARY_SO",
+    "license": "see upstream item/service terms",
+    "modified": 1714465298000,
+    "numViews": 129643,
+    "owner": "WessexWaterData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/3SZ6e0uCvPROr4mS/arcgis/rest/services/WX_RAINFALL_SUMMARY_SO_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

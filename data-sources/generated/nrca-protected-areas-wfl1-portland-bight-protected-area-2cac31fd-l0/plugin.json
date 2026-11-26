@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/3R3y1KXaPJ9BFnsU/arcgis/rest/services/NRCA_Protected_Areas_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Portland_Bight_Protected_Area' from 'NRCA Protected Areas_WFL1'. Highlighting NRCA Protected Areas",
+  "format": "declarative",
+  "id": "arcgis.2cac31fdd182.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "NRCA Protected Areas \u2014 Portland Bight Protected Area",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2cac31fdd182463abedf81451031bc0f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2cac31fdd182463abedf81451031bc0f",
+    "layerName": "Portland_Bight_Protected_Area",
+    "license": "see upstream item/service terms",
+    "modified": 1678466248000,
+    "numViews": 28507,
+    "owner": "nepaportal_GOJ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/3R3y1KXaPJ9BFnsU/arcgis/rest/services/NRCA_Protected_Areas_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

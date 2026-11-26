@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/vkTwD8kHw2woKBqV/arcgis/rest/services/DDMG_websites/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DDMG_websites' from 'District Disaster Management Groups (DDMG) with Website Links'. This layer contains DDMG boundaries with status levels displayed. Pop up window will also provide a number of links. See description for further details.",
+  "format": "declarative",
+  "id": "arcgis.9fe8c76d5258.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "District Disaster Management Groups (DDMG) with Website Links \u2014 DDMG websites",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9fe8c76d52584b66a7efb2668a5ad0aa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9fe8c76d52584b66a7efb2668a5ad0aa",
+    "layerName": "DDMG_websites",
+    "license": "see upstream item/service terms",
+    "modified": 1792663705000,
+    "numViews": 211774,
+    "owner": "PublicSafetyQld_Data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/vkTwD8kHw2woKBqV/arcgis/rest/services/DDMG_websites/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

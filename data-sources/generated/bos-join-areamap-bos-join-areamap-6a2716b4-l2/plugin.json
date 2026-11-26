@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/kYvfX7YK8OobHItA/arcgis/rest/services/BOS_Join_AreaMap/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BOS_Join_AreaMap' from 'BOS_Join_AreaMap'. Fairfax board of supervisor boundary layer to support the Fairfax County Police's crime mapping applications.",
+  "format": "declarative",
+  "id": "arcgis.6a2716b4fbba.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "BOS Join AreaMap",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6a2716b4fbba4d3db90d63c5f7018451",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6a2716b4fbba4d3db90d63c5f7018451",
+    "layerName": "BOS_Join_AreaMap",
+    "license": "see upstream item/service terms",
+    "modified": 1727284195000,
+    "numViews": 208645,
+    "owner": "FCPDGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/kYvfX7YK8OobHItA/arcgis/rest/services/BOS_Join_AreaMap/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/DO4gTjwJVIJ7O9Ca/arcgis/rest/services/CO_Black_Forest_20130616/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CO_Black_Forest_20130616' from 'CO_Black_Forest_20130616'. This map was created by uploading a shapefile of the Black Forest Fire Perimeter to ArcGIS Online.",
+  "format": "declarative",
+  "id": "arcgis.e2a378becc7a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CO Black Forest 20130616",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e2a378becc7a4f19a933aca47997690c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e2a378becc7a4f19a933aca47997690c",
+    "layerName": "CO_Black_Forest_20130616",
+    "license": "see upstream item/service terms",
+    "modified": 1490963070000,
+    "numViews": 55115,
+    "owner": "archiveDRP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/DO4gTjwJVIJ7O9Ca/arcgis/rest/services/CO_Black_Forest_20130616/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

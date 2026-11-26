@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/LGtNQDlIZBdntoA9/arcgis/rest/services/hosp_geo/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'hosp_geo' from 'US Hospital Locations with Bed Count, 2017'. NOTE: Layer is depreciated because an updated layer is available, please use this instead; it can be found here: https://nmcdc.maps.arcgis.com/home/item.html?id=56213bc129004746a0cf7323c65243f5 . Hospital-level bed data - This file has basic hospital information and bed counts with CMS for 4,766 US Hospitals. Data come from the most recently filed ",
+  "format": "declarative",
+  "id": "arcgis.549b706c1c23.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "US Hospital Locations with Bed Count, 2017 \u2014 hosp geo",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "549b706c1c2349d4a0276cf0936e64c6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=549b706c1c2349d4a0276cf0936e64c6",
+    "layerName": "hosp_geo",
+    "license": "see upstream item/service terms",
+    "modified": 1751486465000,
+    "numViews": 57503,
+    "owner": "EMcRae_NMCDC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/LGtNQDlIZBdntoA9/arcgis/rest/services/hosp_geo/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

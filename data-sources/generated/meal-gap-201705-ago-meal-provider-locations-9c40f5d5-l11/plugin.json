@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/44LEdQX8lKJCx0fI/arcgis/rest/services/Meal_Gap_201705_AGO/FeatureServer/11/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Meal Provider Locations' from 'Meal_Gap_201705_AGO'. Meal Gap",
+  "format": "declarative",
+  "id": "arcgis.9c40f5d55395.l11",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Meal Gap 201705 AGO \u2014 Meal Provider Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9c40f5d55395483fbc2ce750c3a80b07",
+    "arcgisLayerId": 11,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9c40f5d55395483fbc2ce750c3a80b07",
+    "layerName": "Meal Provider Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1612881372000,
+    "numViews": 113219,
+    "owner": "siteadmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/44LEdQX8lKJCx0fI/arcgis/rest/services/Meal_Gap_201705_AGO/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

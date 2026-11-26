@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/yqhlYKSnzjiOzQig/arcgis/rest/services/Tidewater_Buffer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Buffer_Tidewater100ft' from 'Tidewater Buffer'. Tidewater Buffer for Dorchester County, MD",
+  "format": "declarative",
+  "id": "arcgis.2a7a988a8277.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Tidewater Buffer \u2014 Buffer Tidewater100ft",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2a7a988a82774dfcba7cdc550f85e3cd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2a7a988a82774dfcba7cdc550f85e3cd",
+    "layerName": "Buffer_Tidewater100ft",
+    "license": "see upstream item/service terms",
+    "modified": 1659832220000,
+    "numViews": 164210,
+    "owner": "DoCoGo_PZ_1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/yqhlYKSnzjiOzQig/arcgis/rest/services/Tidewater_Buffer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

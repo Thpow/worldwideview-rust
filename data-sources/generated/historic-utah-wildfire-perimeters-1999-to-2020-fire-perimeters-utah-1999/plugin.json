@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ZzrwjTRez6FJiOq4/arcgis/rest/services/Fire_Perimeters_1999_to_2019/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire_Perimeters_Utah_1999_to_2020' from 'Historic Utah Wildfire Perimeters: 1999 to 2020'. Historic fire perimeters in Utah: 1999 to 2020",
+  "format": "declarative",
+  "id": "arcgis.5c06b2ab0a85.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Historic Utah Wildfire Perimeters",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5c06b2ab0a854d6db2569287b57dbbab",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5c06b2ab0a854d6db2569287b57dbbab",
+    "layerName": "Fire_Perimeters_Utah_1999_to_2020",
+    "license": "see upstream item/service terms",
+    "modified": 1651530167000,
+    "numViews": 32924,
+    "owner": "FireFFSL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ZzrwjTRez6FJiOq4/arcgis/rest/services/Fire_Perimeters_1999_to_2019/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

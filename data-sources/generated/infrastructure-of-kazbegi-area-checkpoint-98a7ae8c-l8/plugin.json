@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/bPof4zdpMvLOb5zt/arcgis/rest/services/infrastructure/FeatureServer/8/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'checkpoint' from 'Infrastructure of Kazbegi area'. infrastructure of Kazbegi area: pipeline, checkpoints, powerplants etc.",
+  "format": "declarative",
+  "id": "arcgis.98a7ae8c6898.l8",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Infrastructure of Kazbegi area \u2014 checkpoint",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "98a7ae8c6898478791ddff106ae73a45",
+    "arcgisLayerId": 8,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=98a7ae8c6898478791ddff106ae73a45",
+    "layerName": "checkpoint",
+    "license": "see upstream item/service terms",
+    "modified": 1759402550000,
+    "numViews": 25908,
+    "owner": "CGS_storymap",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/bPof4zdpMvLOb5zt/arcgis/rest/services/infrastructure/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

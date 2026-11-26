@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/NYC_Neighborhood_Tabulation_Areas_2020/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=262"
+  },
+  "description": "ArcGIS FeatureServer layer 'NYC_Neighborhood_Tabulation_Areas_2020' from 'NYC_Neighborhood_Tabulation_Areas_2020'. Neighborhood Tabulation Areas (NTA) are medium-sized statistical geographies for reporting Decennial Census and American Community Survey (ACS). NTAs are created by aggregating census tracts and nest within Community District Tabulation Areas (CDTA). NTAs were created with the need for both geographic specificity and statistical reliability in mind",
+  "format": "declarative",
+  "id": "arcgis.f262ae2935a0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "NYC Neighborhood Tabulation Areas 2020",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.6599999999999999,
+    "maxEntities": 262
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f262ae2935a04f1e83d5e58e0a834785",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f262ae2935a04f1e83d5e58e0a834785",
+    "layerName": "NYC_Neighborhood_Tabulation_Areas_2020",
+    "license": "see upstream item/service terms",
+    "modified": 1795461861000,
+    "numViews": 198336,
+    "owner": "DCP_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/NYC_Neighborhood_Tabulation_Areas_2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

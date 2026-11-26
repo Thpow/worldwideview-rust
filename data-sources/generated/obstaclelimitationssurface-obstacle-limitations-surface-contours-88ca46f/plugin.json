@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/KURAxOhGWn5RdCPg/arcgis/rest/services/ObstacleLimitationsSurface/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Obstacle Limitations Surface (Contours)' from 'ObstacleLimitationsSurface'. Obstacle Limitations Surface zones and contours for the gold coast airport and murwillumbah airport",
+  "format": "declarative",
+  "id": "arcgis.88ca46fffbd5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Obstacle Limitations Surface \u2014 Obstacle Limitations Surface (Contours)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "88ca46fffbd54405acc4ed69b0892e17",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=88ca46fffbd54405acc4ed69b0892e17",
+    "layerName": "Obstacle Limitations Surface (Contours)",
+    "license": "see upstream item/service terms",
+    "modified": 1573013504000,
+    "numViews": 163337,
+    "owner": "gis_tweed",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/KURAxOhGWn5RdCPg/arcgis/rest/services/ObstacleLimitationsSurface/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

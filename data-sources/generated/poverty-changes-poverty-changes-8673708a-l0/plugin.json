@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/iR1gOFe0FlzMQ2yd/arcgis/rest/services/Poverty_changes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'poverty_changes' from 'Poverty_changes'. The percentage change of people living under half of median equivalised household disposable income by SA2",
+  "format": "declarative",
+  "id": "arcgis.8673708a0cd0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Poverty changes",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8673708a0cd043fe9daf42b3e7726487",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8673708a0cd043fe9daf42b3e7726487",
+    "layerName": "poverty_changes",
+    "license": "see upstream item/service terms",
+    "modified": 1731040520000,
+    "numViews": 97652,
+    "owner": "Yogi.Vidyattama@canberra.edu.au_Canberra",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/iR1gOFe0FlzMQ2yd/arcgis/rest/services/Poverty_changes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

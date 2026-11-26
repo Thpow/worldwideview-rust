@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/zEv9BLFdYq38maPG/arcgis/rest/services/Employment_OP_I/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Employment_District' from 'Employment_OP_I'. Employment Designation Layer - Interim layer containing what is currently in place based on Ministry Approval from either 2006 or 2017. Updated with OPA changes August 2023. Updated with OPAs from 2024. Last updated May 9, 2025.",
+  "format": "declarative",
+  "id": "arcgis.2295fac56669.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Employment OP I \u2014 Employment District",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2295fac5666941e783b3a76529488f02",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2295fac5666941e783b3a76529488f02",
+    "layerName": "Employment_District",
+    "license": "see upstream item/service terms",
+    "modified": 1786457130000,
+    "numViews": 103429,
+    "owner": "Sade",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/zEv9BLFdYq38maPG/arcgis/rest/services/Employment_OP_I/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

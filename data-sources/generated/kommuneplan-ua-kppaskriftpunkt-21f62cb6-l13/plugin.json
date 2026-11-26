@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/pjKK828PffsHWkjX/arcgis/rest/services/Kommuneplan_UA/FeatureServer/13/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'KpPaskriftPunkt' from 'Kommuneplan_UA'.",
+  "format": "declarative",
+  "id": "arcgis.21f62cb62aa5.l13",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Kommuneplan UA \u2014 Kp Paskrift Punkt (origo admin.nesodden)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "21f62cb62aa54f39bee0b572f9257585",
+    "arcgisLayerId": 13,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=21f62cb62aa54f39bee0b572f9257585",
+    "layerName": "KpPaskriftPunkt",
+    "license": "see upstream item/service terms",
+    "modified": 1795303917000,
+    "numViews": 104494,
+    "owner": "origo_admin.nesodden",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/pjKK828PffsHWkjX/arcgis/rest/services/Kommuneplan_UA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

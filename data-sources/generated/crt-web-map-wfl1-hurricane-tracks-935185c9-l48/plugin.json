@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/qr14biwnHA6Vis6l/arcgis/rest/services/CRT_Web_Map_WFL1/FeatureServer/48/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hurricane Tracks' from 'CRT Web Map_WFL1'. Visualization of data used on the CRT Hurricane Harvey report.",
+  "format": "declarative",
+  "id": "arcgis.935185c9777f.l48",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "CRT \u2014 Hurricane Tracks",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "935185c9777f4081a7202e3c1d83c795",
+    "arcgisLayerId": 48,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=935185c9777f4081a7202e3c1d83c795",
+    "layerName": "Hurricane Tracks",
+    "license": "see upstream item/service terms",
+    "modified": 1635444222000,
+    "numViews": 44664,
+    "owner": "CTBS2020",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/qr14biwnHA6Vis6l/arcgis/rest/services/CRT_Web_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

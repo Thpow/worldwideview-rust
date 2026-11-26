@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/KaARkuoKF9vrGr3P/arcgis/rest/services/Gravity_Mains/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Gravity Mains' from 'Gravity Mains'. This layer contains the Gravity Mains in the City of Round Rock.",
+  "format": "declarative",
+  "id": "arcgis.c1e5ac2e2e93.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Gravity Mains",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c1e5ac2e2e934247a98cee194affa7d9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c1e5ac2e2e934247a98cee194affa7d9",
+    "layerName": "Gravity Mains",
+    "license": "see upstream item/service terms",
+    "modified": 1775848599000,
+    "numViews": 98657,
+    "owner": "roundrockgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/KaARkuoKF9vrGr3P/arcgis/rest/services/Gravity_Mains/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

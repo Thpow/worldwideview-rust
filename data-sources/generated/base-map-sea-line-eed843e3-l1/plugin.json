@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/tuNLpt6Wfhd22qmO/arcgis/rest/services/Base_Map/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sea Line' from 'Base Map'. Base Map Observatory",
+  "format": "declarative",
+  "id": "arcgis.eed843e36bbb.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polyline"
+  ],
+  "name": "Base Map \u2014 Sea Line",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eed843e36bbb4094950ca667346d23b4",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eed843e36bbb4094950ca667346d23b4",
+    "layerName": "Sea Line",
+    "license": "see upstream item/service terms",
+    "modified": 1697798210000,
+    "numViews": 191701,
+    "owner": "ih43_AUB",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/tuNLpt6Wfhd22qmO/arcgis/rest/services/Base_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

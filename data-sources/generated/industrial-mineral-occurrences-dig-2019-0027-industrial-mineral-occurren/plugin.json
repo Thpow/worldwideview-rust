@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/jQV6VMr2Loovu7GU/arcgis/rest/services/Industrial_Mineral_Occurrences/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Industrial_Mineral_Occurrences__WebM' from 'Industrial Mineral Occurrences (DIG 2019-0027)'. To provide data of industrial mineral occurrences reported by government and industry in Alberta. Data were updated from previous compilations to support Map 590 - Minerals of Alberta and update the Alberta Interactive Minerals Map (AIMM).",
+  "format": "declarative",
+  "id": "arcgis.2ffffdbee3d1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Industrial Mineral Occurrences WebM",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2ffffdbee3d14c74a958d9d984bbafd7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2ffffdbee3d14c74a958d9d984bbafd7",
+    "layerName": "Industrial_Mineral_Occurrences__WebM",
+    "license": "see upstream item/service terms",
+    "modified": 1611663016000,
+    "numViews": 53770,
+    "owner": "alberta-geological-survey",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/jQV6VMr2Loovu7GU/arcgis/rest/services/Industrial_Mineral_Occurrences/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

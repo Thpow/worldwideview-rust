@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/biosds760_fpu/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Conservation Plan Boundaries _ HCP and NCCP _ ds760' from 'Conservation Plan Boundaries - HCP and NCCP [ds760]'. To identify areas and organizations involved in Natural Community Conservation Plans (NCCP) within the state of California. Due to overlapping polygons, to accurately view individual NCCPs, enable data filtering.",
+  "format": "declarative",
+  "id": "arcgis.eab447e3e9f3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Conservation Plan Boundaries - HCP and NCCP [ds760]",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eab447e3e9f340019f00ac1b1640b308",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eab447e3e9f340019f00ac1b1640b308",
+    "layerName": "Conservation Plan Boundaries _ HCP and NCCP _ ds760",
+    "license": "see upstream item/service terms",
+    "modified": 1787245263000,
+    "numViews": 74981,
+    "owner": "BIOS_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/biosds760_fpu/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

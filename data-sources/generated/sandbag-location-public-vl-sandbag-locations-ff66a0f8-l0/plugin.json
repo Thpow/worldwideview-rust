@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/UvqJJ6GFv4u5BZQj/arcgis/rest/services/Sandbag_Location_PUBLIC_VL/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sandbag Locations' from 'Sandbag Location PUBLIC VL'. Sandbag Locations of distribution by the Nevada County Office of Emergency Services",
+  "format": "declarative",
+  "id": "arcgis.ff66a0f83858.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Sandbag Location Public VL \u2014 Sandbag Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ff66a0f8385845c09a9bc80cb594f285",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ff66a0f8385845c09a9bc80cb594f285",
+    "layerName": "Sandbag Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1692292849000,
+    "numViews": 95641,
+    "owner": "CountyofNevada",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/UvqJJ6GFv4u5BZQj/arcgis/rest/services/Sandbag_Location_PUBLIC_VL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

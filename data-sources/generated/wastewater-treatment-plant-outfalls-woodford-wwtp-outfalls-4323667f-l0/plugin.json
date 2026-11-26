@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/vQ8kO5zdqETeirEL/arcgis/rest/services/Wastewater_Treatment_Plant_Outfalls/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WOODFORD_WWTP_Outfalls' from 'Wastewater Treatment Plant Outfalls'. Kentucky Wastewater Treatment Outfalls ",
+  "format": "declarative",
+  "id": "arcgis.4323667fdc0f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Wastewater Treatment Plant Outfalls \u2014 Woodford WWTP Outfalls",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4323667fdc0f4a5d960fb63dde2b2305",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4323667fdc0f4a5d960fb63dde2b2305",
+    "layerName": "WOODFORD_WWTP_Outfalls",
+    "license": "see upstream item/service terms",
+    "modified": 1705429830000,
+    "numViews": 109382,
+    "owner": "jash226@uky.edu_UKY_EDU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/vQ8kO5zdqETeirEL/arcgis/rest/services/Wastewater_Treatment_Plant_Outfalls/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/sdTb0lsRURdKFejG/arcgis/rest/services/Sign_Downriver/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sign' from 'Sign View Downriver'. Danger sign locations downriver of Buford Dam at Lake Lanier on the Chattahoochee River",
+  "format": "declarative",
+  "id": "arcgis.ad4ed2c3eb71.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Sign View Downriver \u2014 Sign",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ad4ed2c3eb714d289c6c05ef914910ac",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ad4ed2c3eb714d289c6c05ef914910ac",
+    "layerName": "Sign",
+    "license": "see upstream item/service terms",
+    "modified": 1786038214000,
+    "numViews": 80382,
+    "owner": "jlrooks_cesamusace",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/sdTb0lsRURdKFejG/arcgis/rest/services/Sign_Downriver/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

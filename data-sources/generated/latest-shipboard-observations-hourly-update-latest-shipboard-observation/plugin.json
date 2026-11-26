@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/7weheFjxuNkGGiZi/arcgis/rest/services/Latest_Shipboard_Observations/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Latest Shipboard Observations' from 'Latest Shipboard Observations (Hourly Update)'. Latest Global Shipboard Observations from the National Data Buoy Center (NDBC).",
+  "format": "declarative",
+  "id": "arcgis.6839c2449692.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Latest Shipboard Observations (Hourly Update) \u2014 Latest Shipboard Observations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6839c244969241808ce0102a033463cb",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6839c244969241808ce0102a033463cb",
+    "layerName": "Latest Shipboard Observations",
+    "license": "see upstream item/service terms",
+    "modified": 1795725356000,
+    "numViews": 33190,
+    "owner": "esri_ocean",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/7weheFjxuNkGGiZi/arcgis/rest/services/Latest_Shipboard_Observations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

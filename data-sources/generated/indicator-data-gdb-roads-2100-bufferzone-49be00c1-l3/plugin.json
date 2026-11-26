@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/fsrDo0QMPlK9CkZD/arcgis/rest/services/Indicator_Data_gdb/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Roads_2100_bufferzone' from 'Indicator_Data_gdb'. This layer contains indicators information for the beach parks, these indicators are used to assess exposure and potential impacts of sea level rise on park assets.",
+  "format": "declarative",
+  "id": "arcgis.49be00c18480.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Indicator Data \u2014 Roads 2100 bufferzone",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "49be00c1848044d081487d431ff03b6b",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=49be00c1848044d081487d431ff03b6b",
+    "layerName": "Roads_2100_bufferzone",
+    "license": "see upstream item/service terms",
+    "modified": 1762210128000,
+    "numViews": 40616,
+    "owner": "KAErikson_MC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/fsrDo0QMPlK9CkZD/arcgis/rest/services/Indicator_Data_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

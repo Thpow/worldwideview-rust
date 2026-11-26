@@ -1,4 +1,4 @@
-# World Country Boundaries — countries
+# World Country Boundaries — countries (cooper.storymaps)
 
 WorldWideView Rust data-source package for `arcgis.dbeebc2c4d70.l0`.
 

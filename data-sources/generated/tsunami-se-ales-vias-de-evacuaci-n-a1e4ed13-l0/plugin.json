@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/5BaAHTQ4nRVz57H5/arcgis/rest/services/Tsunami/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'se\u00f1ales vias de evacuaci\u00f2n' from 'Tsunami'.",
+  "format": "declarative",
+  "id": "arcgis.a1e4ed135398.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Tsunami \u2014 se\u00f1ales vias de evacuaci\u00f2n",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a1e4ed13539842bc96e32bc3a177ccfb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a1e4ed13539842bc96e32bc3a177ccfb",
+    "layerName": "se\u00f1ales vias de evacuaci\u00f2n",
+    "license": "see upstream item/service terms",
+    "modified": 1653665768000,
+    "numViews": 138439,
+    "owner": "deisy.pereira_munivalpo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/5BaAHTQ4nRVz57H5/arcgis/rest/services/Tsunami/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

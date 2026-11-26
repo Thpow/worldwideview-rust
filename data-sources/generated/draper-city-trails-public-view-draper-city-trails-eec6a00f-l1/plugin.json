@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/nAPVXppTJAHM40Se/arcgis/rest/services/Draper_City_Trails_view/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Draper City Trails' from 'Draper City Trails (public view)'. Trails that cross the Draper valley and weave through Corner Canyon and surrounding mountain ridges.",
+  "format": "declarative",
+  "id": "arcgis.eec6a00ff2eb.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Draper City Trails (public view) \u2014 Draper City Trails",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eec6a00ff2eb4cc1bb76ae08997175ec",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eec6a00ff2eb4cc1bb76ae08997175ec",
+    "layerName": "Draper City Trails",
+    "license": "see upstream item/service terms",
+    "modified": 1793118861000,
+    "numViews": 112742,
+    "owner": "graden.swan_draper",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/nAPVXppTJAHM40Se/arcgis/rest/services/Draper_City_Trails_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

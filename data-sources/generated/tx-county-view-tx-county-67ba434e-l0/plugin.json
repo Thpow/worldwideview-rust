@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ELI1iJkCzTIagHkp/arcgis/rest/services/TX_County_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TX_County' from 'TX_County_View'. TX Counties view detailed outline along the TX border, owned by TAMFS EOC.",
+  "format": "declarative",
+  "id": "arcgis.67ba434eb0d2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "TX County View \u2014 TX County",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "67ba434eb0d24f898fbafb142a0012b2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=67ba434eb0d24f898fbafb142a0012b2",
+    "layerName": "TX_County",
+    "license": "see upstream item/service terms",
+    "modified": 1744833442000,
+    "numViews": 171930,
+    "owner": "eoc_tfsgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ELI1iJkCzTIagHkp/arcgis/rest/services/TX_County_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

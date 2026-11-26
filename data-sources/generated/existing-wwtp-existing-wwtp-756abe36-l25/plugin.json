@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/i6sQi3PaY7S1nPsB/arcgis/rest/services/Existing_WWTP/FeatureServer/25/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Existing WWTP' from 'Existing WWTP'. Private wastewater treatment plants",
+  "format": "declarative",
+  "id": "arcgis.756abe368bec.l25",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Existing WWTP",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "756abe368bec473ca23e7e802c42be56",
+    "arcgisLayerId": 25,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=756abe368bec473ca23e7e802c42be56",
+    "layerName": "Existing WWTP",
+    "license": "see upstream item/service terms",
+    "modified": 1793713453000,
+    "numViews": 73762,
+    "owner": "cnicholson@mashpeema.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/i6sQi3PaY7S1nPsB/arcgis/rest/services/Existing_WWTP/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

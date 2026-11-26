@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/j1CY4yzWfwptbTWN/arcgis/rest/services/WorldPortIndex_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ports of the World (WPI)' from 'World Port Index (Twenty Fifth Edition)'. World Port Index Twenty Fifth Edition (2016). The Twenty-Fifth Edition of Pub 150, World Port Index, supersedes the previous edition. This publication gives the location, characteristics, known facilities, and available services of a ports, shipping facilities and oil terminals throughout the world.",
+  "format": "declarative",
+  "id": "arcgis.8be585162b81.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "World Port Index (Twenty Fifth Edition) \u2014 Ports of the World (WPI)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8be585162b814e1f89afa6a3de4e42cb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8be585162b814e1f89afa6a3de4e42cb",
+    "layerName": "Ports of the World (WPI)",
+    "license": "see upstream item/service terms",
+    "modified": 1530255877000,
+    "numViews": 207918,
+    "owner": "spk578",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/j1CY4yzWfwptbTWN/arcgis/rest/services/WorldPortIndex_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

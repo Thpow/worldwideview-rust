@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/7weheFjxuNkGGiZi/arcgis/rest/services/Watershed_Boundary_HUC12/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WBDHU12' from 'Watershed Boundary HUC12'. The Watershed Boundary Dataset (WBD) is the official set of seamless hydrologic basins in the United States. It is a companion dataset to the National Hydrology Dataset (NHD). WBD is produced and updated by the US Geological Survey (USGS) and Esri updates this layer annually. Version 2.3.1.",
+  "format": "declarative",
+  "id": "arcgis.cf8675846932.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Watershed Boundary HUC12 \u2014 Wbdhu12",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cf86758469324bfbaef2b06058c11dd3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cf86758469324bfbaef2b06058c11dd3",
+    "layerName": "WBDHU12",
+    "license": "see upstream item/service terms",
+    "modified": 1794934574000,
+    "numViews": 182374,
+    "owner": "esri_environments",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/7weheFjxuNkGGiZi/arcgis/rest/services/Watershed_Boundary_HUC12/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

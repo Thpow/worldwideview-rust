@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Rvw11bGpzJNE7apK/arcgis/rest/services/TDEM_Disaster_Districts_NEW_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TDEM_Disaster_Districts_NEW' from 'TDEM Disaster Districts Public Stylized'. TDEM Disaster Districts, Publicly Accessible, Stylized with standard TDEM DD Symbology. ",
+  "format": "declarative",
+  "id": "arcgis.134149af06f9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "TDEM Disaster Districts Public Stylized \u2014 TDEM Disaster Districts NEW",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "134149af06f9499fbe5ce9d5f1171f21",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=134149af06f9499fbe5ce9d5f1171f21",
+    "layerName": "TDEM_Disaster_Districts_NEW",
+    "license": "see upstream item/service terms",
+    "modified": 1784568685000,
+    "numViews": 104030,
+    "owner": "TDEM.AdminG",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Rvw11bGpzJNE7apK/arcgis/rest/services/TDEM_Disaster_Districts_NEW_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

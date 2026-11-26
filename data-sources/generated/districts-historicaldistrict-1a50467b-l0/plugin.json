@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/B0h69gkZPiRSTUFu/arcgis/rest/services/Districts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HistoricalDistrict' from 'Districts'.",
+  "format": "declarative",
+  "id": "arcgis.1a50467b3d66.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Districts \u2014 Historical District",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1a50467b3d66431f987d8b041f813b38",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1a50467b3d66431f987d8b041f813b38",
+    "layerName": "HistoricalDistrict",
+    "license": "see upstream item/service terms",
+    "modified": 1722042087000,
+    "numViews": 163575,
+    "owner": "levi.roberts_redmondoregon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/B0h69gkZPiRSTUFu/arcgis/rest/services/Districts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

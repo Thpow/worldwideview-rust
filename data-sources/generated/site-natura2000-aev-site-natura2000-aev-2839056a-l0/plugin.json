@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/ruKJb5uCrBl1RGxR/arcgis/rest/services/site_natura2000_AEV/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'site_natura2000_AEV' from 'site_natura2000_AEV'.",
+  "format": "declarative",
+  "id": "arcgis.2839056aa18b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "site natura2000 AEV",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2839056aa18b4e6db3a2ee76be1c7960",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2839056aa18b4e6db3a2ee76be1c7960",
+    "layerName": "site_natura2000_AEV",
+    "license": "see upstream item/service terms",
+    "modified": 1591104101000,
+    "numViews": 217472,
+    "owner": "AEV",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/ruKJb5uCrBl1RGxR/arcgis/rest/services/site_natura2000_AEV/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

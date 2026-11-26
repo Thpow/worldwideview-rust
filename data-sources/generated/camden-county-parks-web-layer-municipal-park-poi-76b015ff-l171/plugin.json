@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/JGF6qCAQFbROcocK/arcgis/rest/services/Camden_County_Parks_Web_Layer/FeatureServer/171/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Municipal Park POI' from 'Camden County Parks Web Layer'. Web layer of Camden County Park and municipal park assets",
+  "format": "declarative",
+  "id": "arcgis.76b015ffda9b.l171",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Camden County Parks Web Layer \u2014 Municipal Park POI",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "76b015ffda9b4762b3266661a906dc6c",
+    "arcgisLayerId": 171,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=76b015ffda9b4762b3266661a906dc6c",
+    "layerName": "Municipal Park POI",
+    "license": "see upstream item/service terms",
+    "modified": 1701178966000,
+    "numViews": 185854,
+    "owner": "camden_field",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/JGF6qCAQFbROcocK/arcgis/rest/services/Camden_County_Parks_Web_Layer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

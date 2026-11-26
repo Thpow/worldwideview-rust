@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/e79da2LBxIrnj0jp/arcgis/rest/services/Conservation/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WETLANDS (CAD).lyr' from 'Conservation'. Map of Conservation Data",
+  "format": "declarative",
+  "id": "arcgis.351524b3cbb9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Conservation \u2014 Wetlands (CAD).lyr",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "351524b3cbb941f0be2ab633dec8c377",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=351524b3cbb941f0be2ab633dec8c377",
+    "layerName": "WETLANDS (CAD).lyr",
+    "license": "see upstream item/service terms",
+    "modified": 1763391320000,
+    "numViews": 93886,
+    "owner": "WestwoodGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/e79da2LBxIrnj0jp/arcgis/rest/services/Conservation/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

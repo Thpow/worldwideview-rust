@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/TQSFiGYN0xveoERF/arcgis/rest/services/Mongols/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'named_cities' from 'Mongols'. Map to explore the expansion of the Mongols betwen 1206 and 1346.",
+  "format": "declarative",
+  "id": "arcgis.0778e937bbbe.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-multipoint"
+  ],
+  "name": "Mongols \u2014 named cities",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0778e937bbbe4cc4b16e5195e98017fd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0778e937bbbe4cc4b16e5195e98017fd",
+    "layerName": "named_cities",
+    "license": "see upstream item/service terms",
+    "modified": 1758898696000,
+    "numViews": 47059,
+    "owner": "vgagis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/TQSFiGYN0xveoERF/arcgis/rest/services/Mongols/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/qQaNyq8h4wNEdlUV/arcgis/rest/services/Wildland_Fire_Areas_Of_Interest/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire_Perimeters' from 'Wildland Fire Areas Of Interest'. Collections of wildland fire burn areas.",
+  "format": "declarative",
+  "id": "arcgis.41d4443a841f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Wildland Fire Areas Of Interest \u2014 Fire Perimeters",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "41d4443a841f465cb9e6b994b0bbd61a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=41d4443a841f465cb9e6b994b0bbd61a",
+    "layerName": "Fire_Perimeters",
+    "license": "see upstream item/service terms",
+    "modified": 1729691071000,
+    "numViews": 130351,
+    "owner": "ppeterschick",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/qQaNyq8h4wNEdlUV/arcgis/rest/services/Wildland_Fire_Areas_Of_Interest/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

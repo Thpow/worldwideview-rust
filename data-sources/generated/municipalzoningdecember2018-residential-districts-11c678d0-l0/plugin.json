@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/AGRzZ0TKgr5syAM6/arcgis/rest/services/MunicipalZoningDecember2018/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Residential_Districts' from 'MunicipalZoningDecember2018'.",
+  "format": "declarative",
+  "id": "arcgis.11c678d0f51b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Municipal Zoning December2018 \u2014 Residential Districts",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "11c678d0f51b4b29a11d21f14830fdf8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=11c678d0f51b4b29a11d21f14830fdf8",
+    "layerName": "Residential_Districts",
+    "license": "see upstream item/service terms",
+    "modified": 1749666147000,
+    "numViews": 162939,
+    "owner": "cameron.murphy_OrleansPlanning",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/AGRzZ0TKgr5syAM6/arcgis/rest/services/MunicipalZoningDecember2018/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

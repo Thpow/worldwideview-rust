@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Tt2iDHouBsS4VJzu/arcgis/rest/services/Landslide_zone/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Landslide_zones_Pai_Dissolve' from 'Landslide zone'.",
+  "format": "declarative",
+  "id": "arcgis.924571687850.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Landslide zone \u2014 Landslide zones Pai Dissolve",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "92457168785047c3aff1a55adfb03bc2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=92457168785047c3aff1a55adfb03bc2",
+    "layerName": "Landslide_zones_Pai_Dissolve",
+    "license": "see upstream item/service terms",
+    "modified": 1746467116000,
+    "numViews": 61967,
+    "owner": "priya.kayastha_ladbs",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Tt2iDHouBsS4VJzu/arcgis/rest/services/Landslide_zone/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

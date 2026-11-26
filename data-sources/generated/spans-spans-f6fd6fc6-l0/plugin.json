@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/AkUq3zcWf7TVqyR9/arcgis/rest/services/Spans/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Spans' from 'Spans'. Transpower NZ Transmission Line Spans. This includes all overhead transmission lines. It is representational only of the centerline between each tower, pole or termination. ",
+  "format": "declarative",
+  "id": "arcgis.f6fd6fc63633.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Spans",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f6fd6fc63633482d9d246961ba650805",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f6fd6fc63633482d9d246961ba650805",
+    "layerName": "Spans",
+    "license": "see upstream item/service terms",
+    "modified": 1740087968000,
+    "numViews": 125917,
+    "owner": "Transpower_geospatial",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/AkUq3zcWf7TVqyR9/arcgis/rest/services/Spans/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

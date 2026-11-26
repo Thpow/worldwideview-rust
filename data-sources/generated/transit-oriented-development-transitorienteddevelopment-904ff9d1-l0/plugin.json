@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/TransitOrientedDevelopment/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TransitOrientedDevelopment' from 'Transit Oriented Development'. Areas of parking reform for Transit Oriented Development. Areas within a half mile of a light rail, street car or trolley station.",
+  "format": "declarative",
+  "id": "arcgis.904ff9d12714.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Transit Oriented Development",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "904ff9d12714459b887b17750ceeb531",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=904ff9d12714459b887b17750ceeb531",
+    "layerName": "TransitOrientedDevelopment",
+    "license": "see upstream item/service terms",
+    "modified": 1761159524000,
+    "numViews": 201449,
+    "owner": "jeffery.danielson@dallascityhall.com_DallasGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/TransitOrientedDevelopment/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/LkFvjvW56uBq4pMv/arcgis/rest/services/Houston_Ship_Channel_USACE/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USACE_NationalChannel' from 'Houston Ship Channel_USACE'. USACE_NationalChannel",
+  "format": "declarative",
+  "id": "arcgis.4e018f6958ec.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Houston Ship Channel USACE \u2014 USACE National Channel",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4e018f6958ec435ba8321e05df1cc2df",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4e018f6958ec435ba8321e05df1cc2df",
+    "layerName": "USACE_NationalChannel",
+    "license": "see upstream item/service terms",
+    "modified": 1783525543000,
+    "numViews": 65460,
+    "owner": "phagis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/LkFvjvW56uBq4pMv/arcgis/rest/services/Houston_Ship_Channel_USACE/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/OCY4MgI6bGqUzBPm/arcgis/rest/services/Heat_map_layers_clipped_to_Option_5A/FeatureServer/11/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Option5A_AOI_Schools_1kmBuffer' from 'Heat map layers clipped to Option 5A'.",
+  "format": "declarative",
+  "id": "arcgis.2ac00d49b006.l11",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-multipoint"
+  ],
+  "name": "Heat map layers clipped to Option 5A \u2014 Option5A AOI Schools 1kmBuffer",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2ac00d49b0064602aaf12320a98ddcb9",
+    "arcgisLayerId": 11,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2ac00d49b0064602aaf12320a98ddcb9",
+    "layerName": "Option5A_AOI_Schools_1kmBuffer",
+    "license": "see upstream item/service terms",
+    "modified": 1714542882000,
+    "numViews": 29206,
+    "owner": "amelia.stutt@aecom.com_aecom",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/OCY4MgI6bGqUzBPm/arcgis/rest/services/Heat_map_layers_clipped_to_Option_5A/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

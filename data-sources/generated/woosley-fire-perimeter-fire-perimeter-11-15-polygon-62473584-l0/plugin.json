@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Mn9RcWO3YYOeWUyC/arcgis/rest/services/Woosley_Fire_Perimeter/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire-Perimeter-11-15-polygon' from 'Woosley Fire Perimeter'.",
+  "format": "declarative",
+  "id": "arcgis.62473584704b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Woosley Fire Perimeter \u2014 Fire-Perimeter-11-15-polygon",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "62473584704b48f1b56b6949b704e8c7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=62473584704b48f1b56b6949b704e8c7",
+    "layerName": "Fire-Perimeter-11-15-polygon",
+    "license": "see upstream item/service terms",
+    "modified": 1549987806000,
+    "numViews": 211710,
+    "owner": "venturacountysheriff",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Mn9RcWO3YYOeWUyC/arcgis/rest/services/Woosley_Fire_Perimeter/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

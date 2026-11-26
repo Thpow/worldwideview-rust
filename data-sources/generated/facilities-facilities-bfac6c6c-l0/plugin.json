@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/vgIwKKVrFUgB3dTT/arcgis/rest/services/Facilities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Facilities' from 'Facilities'. Using this as our primary map since Aug 7, 2025 Use the script in the \"Factory Farm Watch\" repository to export updates",
+  "format": "declarative",
+  "id": "arcgis.bfac6c6caea8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Facilities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bfac6c6caea84224a12cc4e6dde9bc99",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bfac6c6caea84224a12cc4e6dde9bc99",
+    "layerName": "Facilities",
+    "license": "see upstream item/service terms",
+    "modified": 1789727845000,
+    "numViews": 70504,
+    "owner": "LewisFinn",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/vgIwKKVrFUgB3dTT/arcgis/rest/services/Facilities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

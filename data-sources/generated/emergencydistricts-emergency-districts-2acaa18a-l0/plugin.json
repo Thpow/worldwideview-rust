@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/d53H8HWVL7iicQLS/arcgis/rest/services/EmergencyDistricts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Emergency Districts' from 'EmergencyDistricts'. Used to define areas in the Gulf Shores City Limits for emergency purposes including hurricane evacuation and re-entry. Also shows Baldwin Co. Hurricane Zones 1 & 2 within the Police Jurisdiction and in the Fort Morgan Area. Rev July2026 by Ord 2224",
+  "format": "declarative",
+  "id": "arcgis.2acaa18ab7e6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Emergency Districts",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2acaa18ab7e643c4977c9fe1222bbdbd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2acaa18ab7e643c4977c9fe1222bbdbd",
+    "layerName": "Emergency Districts",
+    "license": "see upstream item/service terms",
+    "modified": 1784053401000,
+    "numViews": 63854,
+    "owner": "sdhenderson",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/d53H8HWVL7iicQLS/arcgis/rest/services/EmergencyDistricts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

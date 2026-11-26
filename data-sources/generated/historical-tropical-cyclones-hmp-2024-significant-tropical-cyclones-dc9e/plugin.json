@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/8cuieNI8NbqQZQVJ/arcgis/rest/services/Historical_Tropical_Cyclones/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Significant Tropical Cyclones' from 'Historical Tropical Cyclones - HMP 2024'. Historical tropical cyclones from 1856 to 2021 that have either passed within 100 miles of New York City or had a significant impact on the city.",
+  "format": "declarative",
+  "id": "arcgis.dc9e249aceb0.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Historical Tropical Cyclones - HMP 2024 \u2014 Significant Tropical Cyclones",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dc9e249aceb04a2c9822515cad4e0430",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dc9e249aceb04a2c9822515cad4e0430",
+    "layerName": "Significant Tropical Cyclones",
+    "license": "see upstream item/service terms",
+    "modified": 1698245089000,
+    "numViews": 28941,
+    "owner": "nycem_adminpub",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/8cuieNI8NbqQZQVJ/arcgis/rest/services/Historical_Tropical_Cyclones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

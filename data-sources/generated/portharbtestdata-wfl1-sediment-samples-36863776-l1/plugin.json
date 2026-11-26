@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/sJjYjtMIvBpP3wGE/arcgis/rest/services/PortHarbTestData_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sediment Samples' from 'PortHarbTestData_WFL1'. Locations of sediment samples where contaminants have been 'flagged' as being above a minimum detect limit.",
+  "format": "declarative",
+  "id": "arcgis.36863776667a.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Port Harb Test Data \u2014 Sediment Samples",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "36863776667a403a9624494d56118e38",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=36863776667a403a9624494d56118e38",
+    "layerName": "Sediment Samples",
+    "license": "see upstream item/service terms",
+    "modified": 1631494479000,
+    "numViews": 52029,
+    "owner": "JLMarsh64",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/sJjYjtMIvBpP3wGE/arcgis/rest/services/PortHarbTestData_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

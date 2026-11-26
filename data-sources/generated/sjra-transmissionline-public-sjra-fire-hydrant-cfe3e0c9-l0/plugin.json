@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/GMTk2nwk5uIyuDun/arcgis/rest/services/SJRA_TransmissionLine_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SJRA Fire Hydrant' from 'SJRA_TransmissionLine_Public'. SJRA Water Transmission Line near SMCMUD",
+  "format": "declarative",
+  "id": "arcgis.cfe3e0c900d6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "SJRA Transmission Line Public \u2014 SJRA Fire Hydrant",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cfe3e0c900d6451681ca6c1ce68496a9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cfe3e0c900d6451681ca6c1ce68496a9",
+    "layerName": "SJRA Fire Hydrant",
+    "license": "see upstream item/service terms",
+    "modified": 1533826651000,
+    "numViews": 47134,
+    "owner": "ljahn@cobbfendley.com",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/GMTk2nwk5uIyuDun/arcgis/rest/services/SJRA_TransmissionLine_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

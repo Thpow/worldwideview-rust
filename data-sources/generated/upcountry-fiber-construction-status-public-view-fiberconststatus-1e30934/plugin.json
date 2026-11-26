@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jdYhsD0guBZyp6BY/arcgis/rest/services/Upcountry_Fiber_Construction_Status_Public_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FiberConstStatus' from 'Upcountry_Fiber_Construction_Status_Public_View'. Upcountry Fiber Construction Status Public View",
+  "format": "declarative",
+  "id": "arcgis.1e309343461c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Upcountry Fiber Construction Status Public View \u2014 Fiber Const Status",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1e309343461c44ed9a7cf1fe4558e368",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1e309343461c44ed9a7cf1fe4558e368",
+    "layerName": "FiberConstStatus",
+    "license": "see upstream item/service terms",
+    "modified": 1652365677000,
+    "numViews": 62599,
+    "owner": "brecmapping",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jdYhsD0guBZyp6BY/arcgis/rest/services/Upcountry_Fiber_Construction_Status_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

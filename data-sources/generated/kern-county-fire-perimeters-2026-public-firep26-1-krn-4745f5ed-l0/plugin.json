@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/q46HhR81JRr5Sz5m/arcgis/rest/services/ONLINE_KERN_FIRE_PERIMETERS_2021_View_Only/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Firep26_1_KRN' from 'KERN COUNTY FIRE PERIMETERS 2026_PUBLIC'. 2026 FIRE PERIMETERS FOR KERN COUNTY",
+  "format": "declarative",
+  "id": "arcgis.4745f5ed0a62.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "KERN County FIRE Perimeters 2026 Public \u2014 Firep26 1 KRN",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4745f5ed0a6248019797b9fff83c385b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4745f5ed0a6248019797b9fff83c385b",
+    "layerName": "Firep26_1_KRN",
+    "license": "see upstream item/service terms",
+    "modified": 1777056185000,
+    "numViews": 51403,
+    "owner": "KERNFIRE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/q46HhR81JRr5Sz5m/arcgis/rest/services/ONLINE_KERN_FIRE_PERIMETERS_2021_View_Only/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

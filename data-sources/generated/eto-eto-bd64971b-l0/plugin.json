@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/Iz3chmSt4P7oOoZy/arcgis/rest/services/ETO/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ETO' from 'ETO'. This dataset represents the BPA customers that are memebers of the Energy Trust of Oregon.",
+  "format": "declarative",
+  "id": "arcgis.bd64971ba8cb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "ETO",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bd64971ba8cb494f8a2a24bb33a3025b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bd64971ba8cb494f8a2a24bb33a3025b",
+    "layerName": "ETO",
+    "license": "see upstream item/service terms",
+    "modified": 1520025570000,
+    "numViews": 153282,
+    "owner": "BPA_Publish",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/Iz3chmSt4P7oOoZy/arcgis/rest/services/ETO/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

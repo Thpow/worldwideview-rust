@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/LLVEmB8Lsae3Um4s/arcgis/rest/services/Local_Administrative_Areas_view/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Local Administrative Areas' from 'Local_Administrative_Areas_view'. Local Administrative Areas used for FSA's County Committee Election process",
+  "format": "declarative",
+  "id": "arcgis.65c01f5bbd5f.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Local Administrative Areas view \u2014 Local Administrative Areas",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "65c01f5bbd5f4c188174f901e486139a",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=65c01f5bbd5f4c188174f901e486139a",
+    "layerName": "Local Administrative Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1789659304000,
+    "numViews": 108655,
+    "owner": "28200406300030039317_usdaonline",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/LLVEmB8Lsae3Um4s/arcgis/rest/services/Local_Administrative_Areas_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

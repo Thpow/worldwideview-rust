@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Lq3V5RFuTBC9I7kv/arcgis/rest/services/Annual_Max_Temperature_Observations_1991_2020/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Annual Max Temperature Observations 1991-2020' from 'Annual Max Temperature Observations 1991-2020 12km'. Annual averages of daily maximum surface temperature (\u00b0C) for the 1991-2020 period from HadUK gridded data (v1.1.0.0), provided on a 12km British National Grid (BNG). This dataset forms part of the Met Office Climate Data Portal service where other datasets, help and guidance can be found: https://climatedataportal.metoffice.gov.uk/ ",
+  "format": "declarative",
+  "id": "arcgis.5534067e9fec.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Annual Max Temperature Observations 1991-2020 12km \u2014 Annual Max Temperature Observations",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5534067e9fec4d1aad93ffcceb67a4fa",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5534067e9fec4d1aad93ffcceb67a4fa",
+    "layerName": "Annual Max Temperature Observations 1991-2020",
+    "license": "see upstream item/service terms",
+    "modified": 1789479024000,
+    "numViews": 63805,
+    "owner": "MetOffice_data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Lq3V5RFuTBC9I7kv/arcgis/rest/services/Annual_Max_Temperature_Observations_1991_2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

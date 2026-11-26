@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/bWPjFyq029ChCGur/arcgis/rest/services/NEVI_2_Corridor_Groups__October_28_2025_/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NEVI_2_Corridor_Groups_(October_28_2025)' from 'NEVI 2 Corridor Groups (October 28 2025)'. This layer displays the groups for Round 2 of California's NEVI Funding Program. California-designated corridors and segments are grouped by location and number of new charging stations required under NEVI. Users can click on a corridor segment to see the start and end points of the segment. A pop-up window will appear that identifies the corridor ",
+  "format": "declarative",
+  "id": "arcgis.b29ef7d0c4f6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "NEVI 2 Corridor Groups (October 28 2025)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b29ef7d0c4f64413b34ccb8e12f1189e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b29ef7d0c4f64413b34ccb8e12f1189e",
+    "layerName": "NEVI_2_Corridor_Groups_(October_28_2025)",
+    "license": "see upstream item/service terms",
+    "modified": 1786576514000,
+    "numViews": 25982,
+    "owner": "BGallagh_CAEnergy",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/bWPjFyq029ChCGur/arcgis/rest/services/NEVI_2_Corridor_Groups__October_28_2025_/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

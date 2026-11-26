@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://coast.noaa.gov/arcgis/rest/services/Hosted/USStateSubmergedLands/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'US State Submerged Lands' from 'U.S. State Submerged Lands'. The federal Submerged Lands Act granted the seabed and waters that are within a state\u2019s boundaries; the territorial sea is a maritime zone recognized under international law.",
+  "format": "declarative",
+  "id": "arcgis.dd9c71709534.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "U.S. State Submerged Lands",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dd9c717095344b41849de70192a40bb1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dd9c717095344b41849de70192a40bb1",
+    "layerName": "US State Submerged Lands",
+    "license": "see upstream item/service terms",
+    "modified": 1767024685000,
+    "numViews": 55652,
+    "owner": "marinecadastre_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://coast.noaa.gov/arcgis/rest/services/Hosted/USStateSubmergedLands/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

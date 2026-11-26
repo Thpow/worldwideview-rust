@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/fp1tibNcN9mbExhG/arcgis/rest/services/CoastalFloodLayersARI100/FeatureServer/17/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CoastalFloodLayersARI100' from 'CoastalFloodLayersARI100'. New Zealand 1% AEP Extreme Sea Level Flooding Map provides a modelled representation of New Zealand\u2019s 1% annual exceedance probability (AEP), or 1-in-100 chance of occurring in any one year, extreme sea level (ESL) flooding under current sea level conditions and relative sea level rise (RSLR).",
+  "format": "declarative",
+  "id": "arcgis.9fef3132380e.l17",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Coastal Flood Layers ARI100",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9fef3132380e473eb5daa28b5293ba62",
+    "arcgisLayerId": 17,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9fef3132380e473eb5daa28b5293ba62",
+    "layerName": "CoastalFloodLayersARI100",
+    "license": "see upstream item/service terms",
+    "modified": 1794992770000,
+    "numViews": 44178,
+    "owner": "sturmanjd_NIWA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/fp1tibNcN9mbExhG/arcgis/rest/services/CoastalFloodLayersARI100/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

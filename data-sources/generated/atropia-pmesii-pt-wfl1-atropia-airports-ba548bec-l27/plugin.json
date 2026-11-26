@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/HWxP3uhYtUIaFpDD/arcgis/rest/services/Atropia_PMESII_PT_WFL1/FeatureServer/27/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Atropia_Airports' from 'Atropia PMESII_PT_WFL1'. Atropia PMESII-PT Point Data",
+  "format": "declarative",
+  "id": "arcgis.ba548becb74c.l27",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Atropia Pmesii PT \u2014 Atropia Airports",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ba548becb74c4a65b0d14fb7faa9bf47",
+    "arcgisLayerId": 27,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ba548becb74c4a65b0d14fb7faa9bf47",
+    "layerName": "Atropia_Airports",
+    "license": "see upstream item/service terms",
+    "modified": 1745337503000,
+    "numViews": 61759,
+    "owner": "keith.a.french.ctr_tradocg2",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/HWxP3uhYtUIaFpDD/arcgis/rest/services/Atropia_PMESII_PT_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

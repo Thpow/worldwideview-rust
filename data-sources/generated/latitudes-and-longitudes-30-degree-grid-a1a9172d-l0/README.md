@@ -1,4 +1,4 @@
-# Latitudes and Longitudes — 30 degree grid
+# Latitudes and Longitudes — 30 degree grid (mm.atlas)
 
 WorldWideView Rust data-source package for `arcgis.a1a9172d2618.l0`.
 

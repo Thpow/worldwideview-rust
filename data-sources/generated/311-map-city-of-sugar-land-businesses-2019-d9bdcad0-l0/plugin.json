@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/SVtsrBXEiBhI5L5n/arcgis/rest/services/311_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'City of Sugar Land Businesses 2019' from '311 Map'. Layers viewable by 311 ambassadors to help answer citizen's calls.",
+  "format": "declarative",
+  "id": "arcgis.d9bdcad0f5a8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "311 Map \u2014 City of Sugar Land Businesses 2019",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d9bdcad0f5a8461da6ad257402a38e3a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d9bdcad0f5a8461da6ad257402a38e3a",
+    "layerName": "City of Sugar Land Businesses 2019",
+    "license": "see upstream item/service terms",
+    "modified": 1646336690000,
+    "numViews": 155163,
+    "owner": "gis_COSL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/SVtsrBXEiBhI5L5n/arcgis/rest/services/311_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

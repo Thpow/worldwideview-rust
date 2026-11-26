@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/4yjifSiIG17X0gW4/arcgis/rest/services/LivestockByCountry/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Country' from 'Most Common Livestock (excluding chicken)'. This layer displays the number of livestock (pigs, sheep, goats, horses, buffalo, cattle, chicken, and ducks) in each country around the world. The default symbology does not include chickens.",
+  "format": "declarative",
+  "id": "arcgis.fef5283ba323.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Most Common Livestock (excluding chicken) \u2014 Country",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fef5283ba3234ac488bf3c811ad25801",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fef5283ba3234ac488bf3c811ad25801",
+    "layerName": "Country",
+    "license": "see upstream item/service terms",
+    "modified": 1794031694000,
+    "numViews": 55552,
+    "owner": "esri_policy_maps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/4yjifSiIG17X0gW4/arcgis/rest/services/LivestockByCountry/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/rEINlaT4LOS0V47X/arcgis/rest/services/203186_TC_MARINVesselDensity_All/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RoRo' from '203186_TC_MARINVesselDensity_All'. Vessel density layers from MARIN. This includes all vessels regardless of speed.",
+  "format": "declarative",
+  "id": "arcgis.1a519e1210c3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "203186 TC MARIN Vessel Density All \u2014 RoRo",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1a519e1210c3471e901ef2746bedffd2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1a519e1210c3471e901ef2746bedffd2",
+    "layerName": "RoRo",
+    "license": "see upstream item/service terms",
+    "modified": 1614006323000,
+    "numViews": 32744,
+    "owner": "jhunter_maps_dillon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/rEINlaT4LOS0V47X/arcgis/rest/services/203186_TC_MARINVesselDensity_All/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

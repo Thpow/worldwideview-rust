@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/B7X7NCOKKXditlwZ/arcgis/rest/services/CommunicationsSystem_viewing_0302c3a9e2e14fae9c2ae700a4c9215f/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Network Interface Unit' from 'SFT Communications Network (View Only)'. Detailed spatial data of communications network infrastructure assets including equipment, structures, cables, and service territories supporting network management and planning.",
+  "format": "declarative",
+  "id": "arcgis.8c45f5529341.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "SFT Communications Network (View Only) \u2014 Network Interface Unit",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8c45f55293414a27b0a62e3a6bc70adc",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8c45f55293414a27b0a62e3a6bc70adc",
+    "layerName": "Network Interface Unit",
+    "license": "see upstream item/service terms",
+    "modified": 1793471376000,
+    "numViews": 174312,
+    "owner": "arcgistelecomteam",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/B7X7NCOKKXditlwZ/arcgis/rest/services/CommunicationsSystem_viewing_0302c3a9e2e14fae9c2ae700a4c9215f/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/DISL_PPTA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DISL_PPTA' from 'DISL_PPTA (GCOOS: NRT Observing System)'. Data for ioos-station-DISL-PPTA for the period 2011/11. 2011/11 time series data for ioos-station-DISL-PPTA platform served via Gulf of Mexico Coastal Observing System (GCOOS) Data Portal.. DISL_PPTA was generated with erddap2agol from the erddap.gcoos.org ERDDAP.",
+  "format": "declarative",
+  "id": "arcgis.f45b27f58dc2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "DISL PPTA (GCOOS \u2014 DISL PPTA",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f45b27f58dc244c19a0c25128c95d1cc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f45b27f58dc244c19a0c25128c95d1cc",
+    "layerName": "DISL_PPTA",
+    "license": "see upstream item/service terms",
+    "modified": 1750768581000,
+    "numViews": 52988,
+    "owner": "GCOOS_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/DISL_PPTA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

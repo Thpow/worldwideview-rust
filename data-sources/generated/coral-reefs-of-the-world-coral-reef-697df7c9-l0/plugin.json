@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/AXaYBvnJsB5Q7sDF/arcgis/rest/services/Coral_Reefs_of_the_World/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Coral Reef ' from 'Coral Reefs of the World'. Global map of shallow, tropical coral reefs, gridded at 500-m resolution for use in the Reefs at Risk Revisited project and converted to polygon.",
+  "format": "declarative",
+  "id": "arcgis.697df7c96004.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Coral Reefs of the World \u2014 Coral Reef",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "697df7c960044433aa286ce29d137d0c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=697df7c960044433aa286ce29d137d0c",
+    "layerName": "Coral Reef ",
+    "license": "see upstream item/service terms",
+    "modified": 1620868675000,
+    "numViews": 49184,
+    "owner": "jtinoco9",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/AXaYBvnJsB5Q7sDF/arcgis/rest/services/Coral_Reefs_of_the_World/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

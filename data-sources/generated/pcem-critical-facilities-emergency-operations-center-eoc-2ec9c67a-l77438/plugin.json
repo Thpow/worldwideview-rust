@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/f5HgUpxURgEzTccH/arcgis/rest/services/PCEM_Critical_Facilities/FeatureServer/77438/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Emergency Operations Center (EOC)' from 'PCEM Critical Facilities'.",
+  "format": "declarative",
+  "id": "arcgis.2ec9c67ae774.l77438",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "PCEM Critical Facilities \u2014 Emergency Operations Center (EOC)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2ec9c67ae7744c7b9af9c62ea182c6e9",
+    "arcgisLayerId": 77438,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2ec9c67ae7744c7b9af9c62ea182c6e9",
+    "layerName": "Emergency Operations Center (EOC)",
+    "license": "see upstream item/service terms",
+    "modified": 1721935648000,
+    "numViews": 45568,
+    "owner": "bts104831@bts.pinellas.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/f5HgUpxURgEzTccH/arcgis/rest/services/PCEM_Critical_Facilities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/Xoz8Es66HpfM8jP9/arcgis/rest/services/temperature_hazardvariables__proj_gwls__classified_aus__mm/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'temp_tday35over_yearcount_proj_gwls___classified_aus__mm' from 'temperature_hazardvariables__proj_gwls__classified_aus__mm'. This feature service contains data for temperature hazard and has been created through a process to classify input NetCDF data into classes and then converted from raster to polygon. The original NetCDF data is available on the ACS data catalogue.",
+  "format": "declarative",
+  "id": "arcgis.3f8d630b0916.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "temperature hazardvariables proj gwls classified aus mm \u2014 temp tday35over yearcount proj gwls",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3f8d630b09164c80b883dad591e1aa12",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3f8d630b09164c80b883dad591e1aa12",
+    "layerName": "temp_tday35over_yearcount_proj_gwls___classified_aus__mm",
+    "license": "see upstream item/service terms",
+    "modified": 1773731998000,
+    "numViews": 64847,
+    "owner": "ACS_ServiceAccount",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/Xoz8Es66HpfM8jP9/arcgis/rest/services/temperature_hazardvariables__proj_gwls__classified_aus__mm/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

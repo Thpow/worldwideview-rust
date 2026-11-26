@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/mMBpeYj0vPFotzbe/arcgis/rest/services/IP_Inland_Port_Overlay/FeatureServer/38/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IP - Inland Port Overlay' from 'IP Inland Port Overlay'. Inland Port Overlay District. See 21A.34.150. Imposes additional regulations on properties within the Inland Port area, the boundary of which is defined by the State of Utah. Source: City Mapworks Server, Feb 2022. ",
+  "format": "declarative",
+  "id": "arcgis.dcbce59c0957.l38",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "IP - Inland Port Overlay",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dcbce59c09574c9badebec348bcd5cf1",
+    "arcgisLayerId": 38,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dcbce59c09574c9badebec348bcd5cf1",
+    "layerName": "IP - Inland Port Overlay",
+    "license": "see upstream item/service terms",
+    "modified": 1646103739000,
+    "numViews": 142564,
+    "owner": "daniel.echeverria_slcgov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/mMBpeYj0vPFotzbe/arcgis/rest/services/IP_Inland_Port_Overlay/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

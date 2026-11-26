@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/VhMjCzR3cIjEkh7L/arcgis/rest/services/2025_Winter_Storm_Snow_Plow_Routes/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Snow Plow Routes' from '2025 Winter Storm - Snow Plow Routes'. Routes being cleared by snow plows for 2025 Winter Storm response",
+  "format": "declarative",
+  "id": "arcgis.cb583a52e3f8.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "2025 Winter Storm - Snow Plow Routes",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cb583a52e3f8402386d0dee1eb28908c",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cb583a52e3f8402386d0dee1eb28908c",
+    "layerName": "Snow Plow Routes",
+    "license": "see upstream item/service terms",
+    "modified": 1778983687000,
+    "numViews": 86951,
+    "owner": "masalvadore",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/VhMjCzR3cIjEkh7L/arcgis/rest/services/2025_Winter_Storm_Snow_Plow_Routes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

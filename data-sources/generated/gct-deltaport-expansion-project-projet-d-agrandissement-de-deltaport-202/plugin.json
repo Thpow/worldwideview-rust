@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/QYrjIhqJ1hspeYVW/arcgis/rest/services/GCT_initial_data_submission/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Marine_Pilot_Station_Location' from 'GCT Deltaport Expansion Project / Projet d'agrandissement de Deltaport (2021-10-19)'. Proponent data submission for GCT Deltaport Expansion Project // Soumission des donn\u00e9es du promoteur pour le Projet d'agrandissement de Deltaport",
+  "format": "declarative",
+  "id": "arcgis.7f1f61c4a3ab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Marine Pilot Station Location",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7f1f61c4a3ab444da5047c5b8baad41f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7f1f61c4a3ab444da5047c5b8baad41f",
+    "layerName": "Marine_Pilot_Station_Location",
+    "license": "see upstream item/service terms",
+    "modified": 1788968970000,
+    "numViews": 89860,
+    "owner": "IAACGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/QYrjIhqJ1hspeYVW/arcgis/rest/services/GCT_initial_data_submission/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/8lRhdTsQyJpO52F1/arcgis/rest/services/511_IA_Counties_View/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Closed_Points' from '511 Traveler Info Events - Iowa Counties View'. Data from ICEASB pulled once an hour.",
+  "format": "declarative",
+  "id": "arcgis.6811bd5464fc.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "511 Traveler Info Events - Iowa Counties View \u2014 Closed Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6811bd5464fc46f5a7964ae9866a44ce",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6811bd5464fc46f5a7964ae9866a44ce",
+    "layerName": "Closed_Points",
+    "license": "see upstream item/service terms",
+    "modified": 1574697290000,
+    "numViews": 43897,
+    "owner": "IowaDOT_SODA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/8lRhdTsQyJpO52F1/arcgis/rest/services/511_IA_Counties_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

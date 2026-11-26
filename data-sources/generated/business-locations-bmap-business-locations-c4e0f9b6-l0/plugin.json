@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/AVP60cs0Q9PEA8rH/arcgis/rest/services/BMAP_Business_Locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BMAP_BUSINESS_LOCATIONS' from 'Business Locations'. All active business licences. Home occupancy locations are rolled up to the Community level to protect the privacy of the business operator.",
+  "format": "declarative",
+  "id": "arcgis.c4e0f9b67190.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "BMAP Business Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c4e0f9b671904a3cb517398e5979de40",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c4e0f9b671904a3cb517398e5979de40",
+    "layerName": "BMAP_BUSINESS_LOCATIONS",
+    "license": "see upstream item/service terms",
+    "modified": 1714398099000,
+    "numViews": 136981,
+    "owner": "calgary.ca",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/AVP60cs0Q9PEA8rH/arcgis/rest/services/BMAP_Business_Locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

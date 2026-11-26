@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/zr3KAIbsRSUyARHG/arcgis/rest/services/Tohoku_Aftershock_Zone/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'M9.1 Aftershock Outline' from 'Tohoku_Aftershock_Zone'. Tohoku Earthquake Aftershock Zone",
+  "format": "declarative",
+  "id": "arcgis.2e77bfa47ee3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tohoku Aftershock Zone \u2014 M9.1 Aftershock Outline",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2e77bfa47ee3488ea582c79906df72c8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2e77bfa47ee3488ea582c79906df72c8",
+    "layerName": "M9.1 Aftershock Outline",
+    "license": "see upstream item/service terms",
+    "modified": 1614652119000,
+    "numViews": 73702,
+    "owner": "gis_cadoc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/zr3KAIbsRSUyARHG/arcgis/rest/services/Tohoku_Aftershock_Zone/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

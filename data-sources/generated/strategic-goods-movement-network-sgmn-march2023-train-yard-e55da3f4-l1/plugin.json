@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/6iGx1Dq91oKtcE7x/arcgis/rest/services/Strategic_Goods_Movement_Network__SGMN_March2023_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Train Yard' from 'Strategic Goods Movement Network _SGMN_March2023'. Updated Strategic Goods Movement Network as of March 2023. Added conflict lines between SGMN and surface rapid transit lines",
+  "format": "declarative",
+  "id": "arcgis.e55da3f40f69.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Strategic Goods Movement Network SGMN March2023 \u2014 Train Yard",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e55da3f40f694ce88171c0f137ff75a0",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e55da3f40f694ce88171c0f137ff75a0",
+    "layerName": "Train Yard",
+    "license": "see upstream item/service terms",
+    "modified": 1692370409000,
+    "numViews": 27454,
+    "owner": "Authoritative_iCorridor_mto_on_ca",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/6iGx1Dq91oKtcE7x/arcgis/rest/services/Strategic_Goods_Movement_Network__SGMN_March2023_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

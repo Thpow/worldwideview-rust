@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/VuwCBhloG26S6mpc/arcgis/rest/services/CitizenProblems_GarbageSanitation/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Citizen Problems' from 'CitizenProblems_GarbageSanitation'. A public view of garbage and sanitation problems reported by the public through focused citizen engagement apps.",
+  "format": "declarative",
+  "id": "arcgis.deb07f56cfec.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Citizen Problems Garbage Sanitation \u2014 Citizen Problems",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "deb07f56cfec47abaa310a8cbd68a1f0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=deb07f56cfec47abaa310a8cbd68a1f0",
+    "layerName": "Citizen Problems",
+    "license": "see upstream item/service terms",
+    "modified": 1653490069000,
+    "numViews": 141094,
+    "owner": "gisagoladmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/VuwCBhloG26S6mpc/arcgis/rest/services/CitizenProblems_GarbageSanitation/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

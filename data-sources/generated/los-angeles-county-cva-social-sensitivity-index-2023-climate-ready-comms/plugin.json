@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Los_Angeles_County_CVA_Social_Sensitivity_Index_2023/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'climate_ready_comms_svi_2023_jan' from 'Los Angeles County CVA Social Sensitivity Index 2023'. Social Sensitivity Index updated in 2023 with the latest data and new inputs. Updated as part of the Climate Ready Communities initiative.",
+  "format": "declarative",
+  "id": "arcgis.5a7ed763b4c3.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Los Angeles County CVA Social Sensitivity Index 2023 \u2014 climate ready comms svi 2023 jan",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5a7ed763b4c34853b8e057b8c5b618df",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5a7ed763b4c34853b8e057b8c5b618df",
+    "layerName": "climate_ready_comms_svi_2023_jan",
+    "license": "see upstream item/service terms",
+    "modified": 1770413941000,
+    "numViews": 178804,
+    "owner": "SJulius@isd.lacounty.gov_lacounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Los_Angeles_County_CVA_Social_Sensitivity_Index_2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

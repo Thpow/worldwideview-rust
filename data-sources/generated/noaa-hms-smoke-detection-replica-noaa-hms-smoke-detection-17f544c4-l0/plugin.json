@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/r6iFVcMJeA4kB4GC/arcgis/rest/services/NOAA_HMS_Smoke_Detection_Replica/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NOAA_HMS_Smoke_Detection' from 'NOAA_HMS_Smoke_Detection_Replica'. Replica of HMS Smoke Detection layer processed through FME in order to include current and previous day's smoke polygons. NOAA's published current layer has no smoke polygons are available during the window when previous day has been archived but current day has not been uploaded. ",
+  "format": "declarative",
+  "id": "arcgis.17f544c411d5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "NOAA HMS Smoke Detection Replica \u2014 NOAA HMS Smoke Detection",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "17f544c411d54203bb60a98c146adc26",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=17f544c411d54203bb60a98c146adc26",
+    "layerName": "NOAA_HMS_Smoke_Detection",
+    "license": "see upstream item/service terms",
+    "modified": 1735596150000,
+    "numViews": 87229,
+    "owner": "Meghan.Wierschke_iowadnr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/r6iFVcMJeA4kB4GC/arcgis/rest/services/NOAA_HMS_Smoke_Detection_Replica/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

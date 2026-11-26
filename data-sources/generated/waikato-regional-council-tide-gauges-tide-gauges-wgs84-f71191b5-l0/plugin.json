@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/Tide_Gauges_WGS84/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tide_Gauges_WGS84' from 'Waikato Regional Council Tide Gauges'. Waikato Regional Council's six tide monitoring stations. Attributes include a link to live tide monitoring data and conversion factors to convert the local vertical datum value used to NZVD2016 values. Data is WGS84 projection.",
+  "format": "declarative",
+  "id": "arcgis.f71191b56df9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Waikato Regional Council Tide Gauges \u2014 Tide Gauges WGS84",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f71191b56df94f299f406870661bbf61",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f71191b56df94f299f406870661bbf61",
+    "layerName": "Tide_Gauges_WGS84",
+    "license": "see upstream item/service terms",
+    "modified": 1794801629000,
+    "numViews": 87060,
+    "owner": "WaikatoRegionalCouncil",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/Tide_Gauges_WGS84/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

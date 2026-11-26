@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Business_Districts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Central District Business Districts' from 'Business Districts'. Location of Pasadena's Business Districts",
+  "format": "declarative",
+  "id": "arcgis.d82baf5a7554.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Central District Business Districts",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d82baf5a755443dbbf5d02469aa1dad1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d82baf5a755443dbbf5d02469aa1dad1",
+    "layerName": "Central District Business Districts",
+    "license": "see upstream item/service terms",
+    "modified": 1723663572000,
+    "numViews": 111179,
+    "owner": "CityOfPasadenaCAGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Business_Districts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/uriU7qOAwPJ7QHJ9/arcgis/rest/services/Fisheries_Management_Chart_Online/FeatureServer/271/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EEZ Boundaries' from 'FMCO Offshore'. Online version of the annual Fisheries Management Chart",
+  "format": "declarative",
+  "id": "arcgis.c908ec53dd4a.l271",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "FMCO Offshore \u2014 EEZ Boundaries",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c908ec53dd4a4b3ca08c51abeae0f37d",
+    "arcgisLayerId": 271,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c908ec53dd4a4b3ca08c51abeae0f37d",
+    "layerName": "EEZ Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1648213383000,
+    "numViews": 80173,
+    "owner": "dallaghan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/uriU7qOAwPJ7QHJ9/arcgis/rest/services/Fisheries_Management_Chart_Online/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/3wFbqsFPLeKqOlIK/arcgis/rest/services/Debris_Survey_Results_Milton/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Debris_Results_Milton' from 'Debris Survey Results Milton'. Debris Survey Results for Hurricane Milton",
+  "format": "declarative",
+  "id": "arcgis.23ce98b4e640.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Debris Survey Results Milton \u2014 Debris Results Milton",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "23ce98b4e6404aa69893bcc8f64d1834",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=23ce98b4e6404aa69893bcc8f64d1834",
+    "layerName": "Debris_Results_Milton",
+    "license": "see upstream item/service terms",
+    "modified": 1729271004000,
+    "numViews": 95800,
+    "owner": "jray5500",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/3wFbqsFPLeKqOlIK/arcgis/rest/services/Debris_Survey_Results_Milton/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

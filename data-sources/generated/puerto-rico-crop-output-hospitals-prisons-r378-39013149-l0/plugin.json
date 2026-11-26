@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/FKwcDz27wRAj4HUT/arcgis/rest/services/Puerto_Rico_Crop_Output/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hospitals_Prisons_R378' from 'Puerto Rico Crop Output'. Top 25 crops of agricultural regions 3, 7 and 8 in Puerto Rico in 2016",
+  "format": "declarative",
+  "id": "arcgis.390131492485.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Puerto Rico Crop Output \u2014 Hospitals Prisons R378",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3901314924854431a882f0c721d9712d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3901314924854431a882f0c721d9712d",
+    "layerName": "Hospitals_Prisons_R378",
+    "license": "see upstream item/service terms",
+    "modified": 1648070735000,
+    "numViews": 49378,
+    "owner": "jdrozd_clarku",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/FKwcDz27wRAj4HUT/arcgis/rest/services/Puerto_Rico_Crop_Output/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

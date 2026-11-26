@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/cd1xypoX1AbRtEm7/arcgis/rest/services/Flu_Map_Template/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Markets - Top 10' from 'Flu_Map_Template'. It's flu season! The flu shot is always your best bet for avoiding the flu. Schedule an appointment at your local Walgreens today!",
+  "format": "declarative",
+  "id": "arcgis.bb9d5be56a29.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Flu Map Template \u2014 Markets - Top 10",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bb9d5be56a29402fa36afb208e49cdc8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bb9d5be56a29402fa36afb208e49cdc8",
+    "layerName": "Markets - Top 10",
+    "license": "see upstream item/service terms",
+    "modified": 1746023151000,
+    "numViews": 97609,
+    "owner": "gina.talarico_Walgreens",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/cd1xypoX1AbRtEm7/arcgis/rest/services/Flu_Map_Template/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

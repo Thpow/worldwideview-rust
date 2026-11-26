@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Critical_Infrastructure_Map_Service/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'National Shelter System Facilities' from 'Lifeline - Energy - Static - Point - 2019 / Electric Power Generation Plants (HIFLD)'. This feature class/shapefile represents electric power planst and it is for the Homeland Infrastructure Foundation Level Database (HIFLD) https://gii.dhs.gov/HIFLD as well as the Energy modelling and simulation community.",
+  "format": "declarative",
+  "id": "arcgis.f94815f3967e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Lifeline - Energy - Static - Point - 2019 / Electric Power Generation Plants (HIFLD) \u2014 National",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f94815f3967e4277ab3315c81142f15c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f94815f3967e4277ab3315c81142f15c",
+    "layerName": "National Shelter System Facilities",
+    "license": "see upstream item/service terms",
+    "modified": 1710290882000,
+    "numViews": 57956,
+    "owner": "FEMA_Region9_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Critical_Infrastructure_Map_Service/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

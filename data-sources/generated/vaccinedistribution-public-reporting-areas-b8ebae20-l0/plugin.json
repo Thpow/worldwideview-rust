@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/0PUGqRSJ5qYd4bLX/arcgis/rest/services/VaccineDistribution_public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Reporting Areas' from 'VaccineDistribution_public'. A feature layer used to store vaccine distribution metrics for a given set of reporting areas.",
+  "format": "declarative",
+  "id": "arcgis.b8ebae207080.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Vaccine Distribution public \u2014 Reporting Areas",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b8ebae207080467bba540296b1279c35",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b8ebae207080467bba540296b1279c35",
+    "layerName": "Reporting Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1790734024000,
+    "numViews": 178040,
+    "owner": "Makati.UDDGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/0PUGqRSJ5qYd4bLX/arcgis/rest/services/VaccineDistribution_public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

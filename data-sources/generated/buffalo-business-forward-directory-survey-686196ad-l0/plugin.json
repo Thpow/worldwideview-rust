@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/BMPgiPHUrkqJdtki/arcgis/rest/services/Open_Business_Listing_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'Buffalo Business Forward Directory'. A directory of Buffalo businesses collected through a registration survey, including contact details, services, business type, ownership status, and update preferences.",
+  "format": "declarative",
+  "id": "arcgis.686196adec62.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Buffalo Business Forward Directory \u2014 survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "686196adec6241ccafbdffd99fa0958e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=686196adec6241ccafbdffd99fa0958e",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1788350221000,
+    "numViews": 108736,
+    "owner": "CityOfBuffalo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/BMPgiPHUrkqJdtki/arcgis/rest/services/Open_Business_Listing_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

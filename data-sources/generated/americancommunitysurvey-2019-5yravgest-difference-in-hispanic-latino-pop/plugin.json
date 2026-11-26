@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/AmericanCommunitySurvey_2019_5yrAvgEst/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Difference in Hispanic/Latino Population 2010-2019' from 'AmericanCommunitySurvey_2019_5yrAvgEst'. US Census Bureau American Community Survey 5yr Average Estimates, tract geography for select demographic variables.",
+  "format": "declarative",
+  "id": "arcgis.abba5fe38a03.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "American Community Survey 2019 5yrAvgEst",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "abba5fe38a034f80a274a66ab227dadc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=abba5fe38a034f80a274a66ab227dadc",
+    "layerName": "Difference in Hispanic/Latino Population 2010-2019",
+    "license": "see upstream item/service terms",
+    "modified": 1617915368000,
+    "numViews": 102200,
+    "owner": "harperb_AGO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/AmericanCommunitySurvey_2019_5yrAvgEst/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

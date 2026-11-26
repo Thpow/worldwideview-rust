@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/1cKSe8lh4duMZ8W0/arcgis/rest/services/Equity/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Equity Zones - Block Group' from 'CCPC - Cuyahoga County Equity Zones (Block Groups)'. 2022 Cuyahoga County Equity Zones, as defined by qualifying census block groups. ",
+  "format": "declarative",
+  "id": "arcgis.d12ab10b1211.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CCPC - Cuyahoga County Equity Zones (Block Groups) \u2014 Equity Zones - Block Group",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d12ab10b121144b1924116eb94a52b4e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d12ab10b121144b1924116eb94a52b4e",
+    "layerName": "Equity Zones - Block Group",
+    "license": "see upstream item/service terms",
+    "modified": 1744305350000,
+    "numViews": 54440,
+    "owner": "dmeaney",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/1cKSe8lh4duMZ8W0/arcgis/rest/services/Equity/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,4 +1,4 @@
-# Harbor Water Quality
+# Harbor Water Quality (data.cityofnewyork.us)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/w657bnjzrjguNyOy/arcgis/rest/services/FEMA_Annual_Hazard/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'STL_0.2%AnnualChance' from 'Flood Hazard Areas - 1% Annual Chance'. Flood Hazard Areas with 1% Annual Chance of flooding in St. Louis County, Missouri.",
+  "format": "declarative",
+  "id": "arcgis.2082093545ed.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Flood Hazard Areas - 1% Annual Chance \u2014 STL 0.2%Annual Chance",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2082093545ed4f9589236a5ce9bcc36c",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2082093545ed4f9589236a5ce9bcc36c",
+    "layerName": "STL_0.2%AnnualChance",
+    "license": "see upstream item/service terms",
+    "modified": 1770137239000,
+    "numViews": 38602,
+    "owner": "GISServiceCenter",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/w657bnjzrjguNyOy/arcgis/rest/services/FEMA_Annual_Hazard/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

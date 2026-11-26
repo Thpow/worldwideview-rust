@@ -1,0 +1,19 @@
+# Otago — Hunting and Fishing
+
+WorldWideView Rust data-source package for `arcgis.771860d8778f.l27`.
+
+ArcGIS FeatureServer layer 'Hunting and Fishing' from 'Otago'.
+
+- ArcGIS item: https://www.arcgis.com/home/item.html?id=771860d8778f41e79a0c72ef4ae03a8b
+- Service: https://services2.arcgis.com/b5ADKIcWivL5vNaV/arcgis/rest/services/Otago/FeatureServer
+- Layer: `Hunting and Fishing` (`esriGeometryPoint`)
+- Owner: `NZWAC_GIS`
+- Runtime contract: `plugin.json`
+- Format adapter: `arcgis-json`
+- License/terms: see the upstream ArcGIS item and service metadata
+
+This generated directory is repo-ready. It can be split or copied into its own
+private git repository and cloned under `data-sources/`; WorldWideView Rust
+loads any directory containing `plugin.json` through `WWV_DATA_SOURCE_DIRS`.
+Re-run `tools/harvest_arcgis_sources.py` in the monorepo to refresh generated
+metadata and query settings when upstream services change.

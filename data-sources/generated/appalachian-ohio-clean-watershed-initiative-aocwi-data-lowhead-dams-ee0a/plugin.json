@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/t4xYDjfDFWC8eyBj/arcgis/rest/services/aowci/FeatureServer/24/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lowhead Dams' from 'Appalachian Ohio Clean Watershed Initiative (AOCWI) Data'. AOCWI Reference data",
+  "format": "declarative",
+  "id": "arcgis.ee0aa59ec114.l24",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Appalachian Ohio Clean Watershed Initiative (AOCWI) Data \u2014 Lowhead Dams",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ee0aa59ec11445599a2b3c4c2db3b684",
+    "arcgisLayerId": 24,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ee0aa59ec11445599a2b3c4c2db3b684",
+    "layerName": "Lowhead Dams",
+    "license": "see upstream item/service terms",
+    "modified": 1542745768000,
+    "numViews": 222909,
+    "owner": "taeil",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/t4xYDjfDFWC8eyBj/arcgis/rest/services/aowci/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

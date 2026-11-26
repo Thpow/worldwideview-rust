@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/u6DhOkbNl0FeW1NE/arcgis/rest/services/PAZ_Boundaries_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PAZ_Boundaries' from 'PAZ Boundaries (Public)'. Emergency Planning Zone (Public View)",
+  "format": "declarative",
+  "id": "arcgis.e8478ce3ec8c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "PAZ Boundaries (Public) \u2014 PAZ Boundaries",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e8478ce3ec8c4b04b6fed43bdb12fb34",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e8478ce3ec8c4b04b6fed43bdb12fb34",
+    "layerName": "PAZ_Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1739895358000,
+    "numViews": 124154,
+    "owner": "RTrapp_OES",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/u6DhOkbNl0FeW1NE/arcgis/rest/services/PAZ_Boundaries_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

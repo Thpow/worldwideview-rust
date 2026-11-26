@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/DO4gTjwJVIJ7O9Ca/arcgis/rest/services/Rainfall_multiday_Top_50_CoCoRaHs_20130915/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Rainfall_multiday_Top_50_CoCoRaHs_20130915' from 'Rainfall_multiday_Top_50_CoCoRaHs_20130915'. CoCoRaHS multiday total top 50 stations (September 9th - 15th PM).",
+  "format": "declarative",
+  "id": "arcgis.4b885adbb78a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Rainfall multiday Top 50 CoCoRaHs 20130915",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4b885adbb78a406294e2c54b3fd92174",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4b885adbb78a406294e2c54b3fd92174",
+    "layerName": "Rainfall_multiday_Top_50_CoCoRaHs_20130915",
+    "license": "see upstream item/service terms",
+    "modified": 1490963121000,
+    "numViews": 193923,
+    "owner": "archiveDRP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/DO4gTjwJVIJ7O9Ca/arcgis/rest/services/Rainfall_multiday_Top_50_CoCoRaHs_20130915/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

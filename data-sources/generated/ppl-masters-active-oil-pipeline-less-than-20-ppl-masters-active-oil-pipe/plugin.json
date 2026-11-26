@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/g7OtfotLzNoMMSUp/arcgis/rest/services/PPL_Masters_Active_Oil_Pipeline_Less_than_20/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PPL_MASTERS_Active_Oil_Pipeline_Less_Than_20' from 'PPL Masters Active Oil Pipeline Less than 20'. PPL MASTERS Active Oil Pipeline Less Than 20\". Queried using Select*From TIMSTABS.PPL_MASTERS WHERE: STATUS_CODE = 'ACT' AND PROD_CODE in ( 'BLKO', 'COND', 'G/O', 'OIL', 'O/W', 'BLOH', 'OILH') AND PPL_SIZE_CODE < '20'",
+  "format": "declarative",
+  "id": "arcgis.37033a581dff.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "PPL Masters Active Oil Pipeline Less than 20",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "37033a581dff4711976b3de154993e68",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=37033a581dff4711976b3de154993e68",
+    "layerName": "PPL_MASTERS_Active_Oil_Pipeline_Less_Than_20",
+    "license": "see upstream item/service terms",
+    "modified": 1533731317000,
+    "numViews": 119204,
+    "owner": "coatsl@mms.gov_BOBSON",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/g7OtfotLzNoMMSUp/arcgis/rest/services/PPL_Masters_Active_Oil_Pipeline_Less_than_20/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

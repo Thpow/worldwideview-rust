@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/lxSAUdLBzqpQJnUP/arcgis/rest/services/Scotia2021/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer '1821S' from 'Scotia Tracks 2021'. Feature layer showing point position data captured from the vessel GPS system in 2021. ",
+  "format": "declarative",
+  "id": "arcgis.3a65fad2c7ab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Scotia Tracks 2021 \u2014 1821S",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3a65fad2c7ab498c9f6865a11d17b883",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3a65fad2c7ab498c9f6865a11d17b883",
+    "layerName": "1821S",
+    "license": "see upstream item/service terms",
+    "modified": 1656511557000,
+    "numViews": 26185,
+    "owner": "ms.gis_MarineScotland",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/lxSAUdLBzqpQJnUP/arcgis/rest/services/Scotia2021/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

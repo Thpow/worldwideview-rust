@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/P90_Scores_2023/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'P90 Scores 2023' from 'MaineDMR Public Health - 2023 P90 Scores'. Geometric mean and 90th percentile of fecal coliform bacterial monitoring data for active and investigative water quality stations based on last 30 samples inclusive to December 31, 2023.",
+  "format": "declarative",
+  "id": "arcgis.3d529c4eddf3.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "MaineDMR Public Health - 2023 P90 Scores \u2014 P90 Scores 2023",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3d529c4eddf34ac8aff74084a7017b30",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3d529c4eddf34ac8aff74084a7017b30",
+    "layerName": "P90 Scores 2023",
+    "license": "see upstream item/service terms",
+    "modified": 1723818955000,
+    "numViews": 147760,
+    "owner": "Kelsey.Peterson@maine.gov_maine",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/P90_Scores_2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

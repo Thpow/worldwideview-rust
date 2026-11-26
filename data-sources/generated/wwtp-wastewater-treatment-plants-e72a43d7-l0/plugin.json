@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/SzoH1oFM2apCSkx3/arcgis/rest/services/WWTP/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wastewater - Treatment Plants' from 'WWTP'. This data set is for general reference purposes only. It presents only a single point in time for Wastewater Treatment Plant locations. It is not the final or authoritative legal documentation for Wastewater Treatment Plant locations or wastewater permitted facilites located in Arizona.",
+  "format": "declarative",
+  "id": "arcgis.e72a43d7a15f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "WWTP \u2014 Wastewater - Treatment Plants",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e72a43d7a15f4819933cfa74510c77da",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e72a43d7a15f4819933cfa74510c77da",
+    "layerName": "Wastewater - Treatment Plants",
+    "license": "see upstream item/service terms",
+    "modified": 1788206996000,
+    "numViews": 188038,
+    "owner": "adeq_gisnp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/SzoH1oFM2apCSkx3/arcgis/rest/services/WWTP/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

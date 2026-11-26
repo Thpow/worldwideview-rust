@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/IKb64LX6xMARlx1c/arcgis/rest/services/Study_sites_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'StudySites' from 'StudySites_UniFR'. The various study sites of the Geomorphology group concern for the most part active rock glaciers, but also partially frozen talus deposits, ice caves, as well as landslides. ",
+  "format": "declarative",
+  "id": "arcgis.6f2ba23723db.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "StudySites UniFR \u2014 StudySites",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6f2ba23723db40cf868778fd41df582b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6f2ba23723db40cf868778fd41df582b",
+    "layerName": "StudySites",
+    "license": "see upstream item/service terms",
+    "modified": 1588679195000,
+    "numViews": 36520,
+    "owner": "reynald.delaloye@unifr.ch_Unifr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/IKb64LX6xMARlx1c/arcgis/rest/services/Study_sites_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

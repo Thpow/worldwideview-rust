@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/LIVE_CLV_BUS/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CLV_BUS' from 'CLV_BUS'. A spatial data set of Business Licenses for the City of Las Vegas",
+  "format": "declarative",
+  "id": "arcgis.4b7031e2d886.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "CLV BUS",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4b7031e2d88644f5a2cfa08330273630",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4b7031e2d88644f5a2cfa08330273630",
+    "layerName": "CLV_BUS",
+    "license": "see upstream item/service terms",
+    "modified": 1795690287000,
+    "numViews": 142046,
+    "owner": "OfficeOfGIS_LasVegas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/LIVE_CLV_BUS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

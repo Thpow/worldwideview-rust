@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Wm9VQDykj8uj2c8Q/arcgis/rest/services/S_G_Constraints/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Karst Landforms' from 'S_G Constraints'. S&G Constraints as Received from ROD. Source: https://docs.b360.autodesk.com/projects/5e64d2f0-0d34-4047-8d5b-6c624fa8105f/folders/urn:adsk.wipprod:fs.folder:co.VV8dzcpzRFa7P0fcSmGGAw/detail MR trimmed this data to remove areas far outside CSA",
+  "format": "declarative",
+  "id": "arcgis.75f52ed856ad.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "S G Constraints \u2014 Karst Landforms",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "75f52ed856ad41178e7e1aeafbdc5417",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=75f52ed856ad41178e7e1aeafbdc5417",
+    "layerName": "Karst Landforms",
+    "license": "see upstream item/service terms",
+    "modified": 1615374286000,
+    "numViews": 38090,
+    "owner": "mrobb@sligococo.ie",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Wm9VQDykj8uj2c8Q/arcgis/rest/services/S_G_Constraints/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

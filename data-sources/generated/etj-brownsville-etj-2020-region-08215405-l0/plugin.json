@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/p65BQlkv8na0Y5l9/arcgis/rest/services/ETJ/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Brownsville_ETJ_2020_region' from 'ETJ'.",
+  "format": "declarative",
+  "id": "arcgis.08215405f49f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "ETJ \u2014 Brownsville ETJ 2020 region",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "08215405f49f4dd5b65c6fdb38e72439",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=08215405f49f4dd5b65c6fdb38e72439",
+    "layerName": "Brownsville_ETJ_2020_region",
+    "license": "see upstream item/service terms",
+    "modified": 1667404425000,
+    "numViews": 122634,
+    "owner": "CAMERONCOUNTY_GIS2",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/p65BQlkv8na0Y5l9/arcgis/rest/services/ETJ/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

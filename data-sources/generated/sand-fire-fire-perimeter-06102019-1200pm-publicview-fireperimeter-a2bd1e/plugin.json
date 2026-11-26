@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/RETsakmE0SJfZXCd/arcgis/rest/services/Sand_Fire_Fire_Perimeter_06102019_1200pm_publicview/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FirePerimeter' from 'Sand Fire Fire Perimeter 06102019 1200pm_publicview'. Sand Fire Fire Perimeter 06102019 1200pm",
+  "format": "declarative",
+  "id": "arcgis.a2bd1e2b2ae3.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Fire Perimeter",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a2bd1e2b2ae345a4ad8facd973e05e94",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a2bd1e2b2ae345a4ad8facd973e05e94",
+    "layerName": "FirePerimeter",
+    "license": "see upstream item/service terms",
+    "modified": 1560194091000,
+    "numViews": 50727,
+    "owner": "yoloagoadmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/RETsakmE0SJfZXCd/arcgis/rest/services/Sand_Fire_Fire_Perimeter_06102019_1200pm_publicview/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

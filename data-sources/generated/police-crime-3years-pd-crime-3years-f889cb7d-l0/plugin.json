@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Police_Crime_3Years/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PD_Crime_3Years' from 'Police_Crime_3Years'. This data is privatized and anonymized showing current-year-to-date and (2) two continuous years of archives of City of Sacramento crime data. This data is only to be used with the Crime Mapper App. Confidential reports and calls for service will also not have location information displayed in the Open Data Portal or Community Crime Map. ",
+  "format": "declarative",
+  "id": "arcgis.f889cb7dbc68.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Police Crime 3Years \u2014 PD Crime 3Years",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f889cb7dbc68439eb0de5f28ed0e9034",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f889cb7dbc68439eb0de5f28ed0e9034",
+    "layerName": "PD_Crime_3Years",
+    "license": "see upstream item/service terms",
+    "modified": 1719011543000,
+    "numViews": 103758,
+    "owner": "Publisher_SacCity",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Police_Crime_3Years/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

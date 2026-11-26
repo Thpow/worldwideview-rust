@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Soil_Landscapes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ACT Soil Landscapes' from 'ACTGOV Soil Landscapes'. Soil and Land Resources of the Australian Capital Territory (ACT). 55 soil landscape map units have been described for the ACT. Each unit is an inventory of soil and landscape information with relatively uniform land management requirements, allowing major soil and landscape qualities and constraints to be identified.",
+  "format": "declarative",
+  "id": "arcgis.8f1a0df6af98.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "ACTGOV Soil Landscapes \u2014 ACT Soil Landscapes",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8f1a0df6af98403a91344263ab9cc747",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8f1a0df6af98403a91344263ab9cc747",
+    "layerName": "ACT Soil Landscapes",
+    "license": "see upstream item/service terms",
+    "modified": 1787116324000,
+    "numViews": 43500,
+    "owner": "environment_ACTGOV",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Soil_Landscapes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

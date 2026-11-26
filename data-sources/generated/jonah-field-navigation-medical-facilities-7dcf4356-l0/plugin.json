@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/bBOs9jhnQypXCpWO/arcgis/rest/services/Jonah_Field_Navigation/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Medical Facilities' from 'Jonah Field Navigation'. Map of the Jonah Field for navigation web app",
+  "format": "declarative",
+  "id": "arcgis.7dcf435672d6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Jonah Field Navigation \u2014 Medical Facilities",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7dcf435672d6478184e193952946a419",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7dcf435672d6478184e193952946a419",
+    "layerName": "Medical Facilities",
+    "license": "see upstream item/service terms",
+    "modified": 1611251085000,
+    "numViews": 28023,
+    "owner": "JE_SVCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/bBOs9jhnQypXCpWO/arcgis/rest/services/Jonah_Field_Navigation/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

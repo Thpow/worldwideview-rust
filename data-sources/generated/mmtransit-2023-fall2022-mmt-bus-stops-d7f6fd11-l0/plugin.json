@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/V0JDguEsaeBdf94U/arcgis/rest/services/MMTransit_2023/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fall2022_MMT_Bus_Stops' from 'MMTransit_2023'. This feature layer includes the most updated (June 2023) Mountain Metro Transit Layer including routes and bus stops.",
+  "format": "declarative",
+  "id": "arcgis.d7f6fd1128a2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "MMTransit 2023 \u2014 Fall2022 MMT Bus Stops",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d7f6fd1128a243b2b3fc4eb8c0b6025e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d7f6fd1128a243b2b3fc4eb8c0b6025e",
+    "layerName": "Fall2022_MMT_Bus_Stops",
+    "license": "see upstream item/service terms",
+    "modified": 1685827580000,
+    "numViews": 78525,
+    "owner": "Theresa.Randall@coloradosprings.gov_coloradosprings",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/V0JDguEsaeBdf94U/arcgis/rest/services/MMTransit_2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

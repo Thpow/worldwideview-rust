@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/wUTTi9yj7Gootw3V/arcgis/rest/services/AS_Corals2018WCMC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AS_Corals2018WCMC' from 'AS_Corals2018WCMC'. Extracted from UNEP-WCMC data of Warm Water Coral Reef data (as of 2018). This layers shows coral reef WITHIN the ASEAN region's Exclusive Economic Zones (EEZ)",
+  "format": "declarative",
+  "id": "arcgis.3d78a43547cd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "AS Corals2018 WCMC",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3d78a43547cd4485a90404967ef100d1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3d78a43547cd4485a90404967ef100d1",
+    "layerName": "AS_Corals2018WCMC",
+    "license": "see upstream item/service terms",
+    "modified": 1766064066000,
+    "numViews": 31496,
+    "owner": "jeejay70",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/wUTTi9yj7Gootw3V/arcgis/rest/services/AS_Corals2018WCMC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

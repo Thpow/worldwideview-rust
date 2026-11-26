@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.saskatchewan.ca/egis/rest/services/Economy/Devonian/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Upper Bakken Structure' from 'Devonian'. These structure, isopach and zero edge files are part of a series of stratigraphic framework maps for the Saskatchewan Phanerozoic Fluids and Petroleum Systems (SPFPS) project.",
+  "format": "declarative",
+  "id": "arcgis.bc70839a29e2.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Devonian \u2014 Upper Bakken Structure",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bc70839a29e24672881fe0aab5d1c78e",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bc70839a29e24672881fe0aab5d1c78e",
+    "layerName": "Upper Bakken Structure",
+    "license": "see upstream item/service terms",
+    "modified": 1731426249000,
+    "numViews": 221194,
+    "owner": "Saskatchewan.Government",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.saskatchewan.ca/egis/rest/services/Economy/Devonian/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

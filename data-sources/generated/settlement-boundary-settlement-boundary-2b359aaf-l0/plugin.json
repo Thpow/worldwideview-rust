@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/U9TdzyuSbEnjj4tz/arcgis/rest/services/Settlement_Boundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Settlement_Boundary' from 'Settlement_Boundary'. Settlement Boundaries within the Forest of Dean District. Taken from the Adopted Allocations Plan 28th June 2018.",
+  "format": "declarative",
+  "id": "arcgis.2b359aafbaf7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Settlement Boundary (FOD Spatial)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2b359aafbaf746f0a51e110f7a011761",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2b359aafbaf746f0a51e110f7a011761",
+    "layerName": "Settlement_Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1674822716000,
+    "numViews": 50973,
+    "owner": "FOD_Spatial",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/U9TdzyuSbEnjj4tz/arcgis/rest/services/Settlement_Boundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

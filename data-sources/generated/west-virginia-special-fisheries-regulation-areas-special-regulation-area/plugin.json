@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/West_Virginia_Special_Fisheries_Regulation_Areas/FeatureServer/31/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Special Regulation Areas (Fisheries)' from 'West Virginia Special Fisheries Regulation Areas'. This dataset represents the boundaries in which the streams contained are subject to special fishing regulations. It includes information about the area names, the types of regulations in place, and the geographical extent of each regulation.",
+  "format": "declarative",
+  "id": "arcgis.49786430a780.l31",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "West Virginia Special Fisheries Regulation Areas \u2014 Special Regulation Areas (Fisheries)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "49786430a7804d2ea73e5419975339bc",
+    "arcgisLayerId": 31,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=49786430a7804d2ea73e5419975339bc",
+    "layerName": "Special Regulation Areas (Fisheries)",
+    "license": "see upstream item/service terms",
+    "modified": 1793112701000,
+    "numViews": 163387,
+    "owner": "bbachman_WVDNR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/West_Virginia_Special_Fisheries_Regulation_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

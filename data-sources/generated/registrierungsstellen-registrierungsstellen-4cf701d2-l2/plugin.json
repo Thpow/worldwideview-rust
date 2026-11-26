@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/38XVhlZhm1ZnNNqw/arcgis/rest/services/Registrierungsstellen/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Registrierungsstellen' from 'Registrierungsstellen'. Daten der Registrierungsstellen f\u00fcr gefl\u00fcchtete Menschen im Zuge der Fluchtbewegungen durch den Ukraine-Konflikt.",
+  "format": "declarative",
+  "id": "arcgis.4cf701d22b03.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Registrierungsstellen",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4cf701d22b034603bf041d97a066dff1",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4cf701d22b034603bf041d97a066dff1",
+    "layerName": "Registrierungsstellen",
+    "license": "see upstream item/service terms",
+    "modified": 1711713409000,
+    "numViews": 59889,
+    "owner": "Bundesministerium.Inneres",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/38XVhlZhm1ZnNNqw/arcgis/rest/services/Registrierungsstellen/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/HAZ_FLOOD_EXTENT_1_AEP_OCT_2021/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HAZ FLOOD EXTENT 1 AEP LINE' from 'Flood Extent (1% AEP) - Lower Waikato and Waipa Rivers'. Lower Waikato River (Horotiu to Port Waikato = Polygon), Mid Waikato River (Cambridge to Taupiri = Line) and Waipa River (Toa Bridge to Ngaruawahia = Line) 1% Annual Exceedance Probability (return period = 100 years) 2D flood extent.",
+  "format": "declarative",
+  "id": "arcgis.c5941663a9ce.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Flood Extent (1% AEP) - Lower Waikato and Waipa Rivers \u2014 HAZ FLOOD Extent 1 AEP LINE",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c5941663a9ce49c4bdb60312c0d8e073",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c5941663a9ce49c4bdb60312c0d8e073",
+    "layerName": "HAZ FLOOD EXTENT 1 AEP LINE",
+    "license": "see upstream item/service terms",
+    "modified": 1794857134000,
+    "numViews": 127324,
+    "owner": "WaikatoRegionalCouncil",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/HAZ_FLOOD_EXTENT_1_AEP_OCT_2021/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

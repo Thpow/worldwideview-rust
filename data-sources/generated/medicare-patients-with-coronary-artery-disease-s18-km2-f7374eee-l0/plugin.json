@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/arcgis/rest/services/tiger_2018_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 's18_km2' from 'Medicare patients with Coronary Artery Disease'.",
+  "format": "declarative",
+  "id": "arcgis.f7374eee5643.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Medicare patients with Coronary Artery Disease \u2014 s18 km2",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f7374eee5643412b98604816e458701e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f7374eee5643412b98604816e458701e",
+    "layerName": "s18_km2",
+    "license": "see upstream item/service terms",
+    "modified": 1585933611000,
+    "numViews": 201659,
+    "owner": "jq2145_columbia",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/IsDCghZ73NgoYoz5/arcgis/rest/services/tiger_2018_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

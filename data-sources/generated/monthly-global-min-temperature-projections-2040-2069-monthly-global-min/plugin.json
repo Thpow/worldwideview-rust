@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Lq3V5RFuTBC9I7kv/arcgis/rest/services/Monthly_Global_Min_Temperature_Projections_2040_2069/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Monthly Global Min Temperature Projections 2040-2069' from 'Monthly Global Min Temperature Projections 2040-2069'. This data shows the monthly averages of minimum surface temperature (\u00b0C) for 2040-2069 using a combination of the CRU TS (v. 4.06) and UKCP18 global RCP2.6 (aggressive mitigation scenario where greenhouse gas emissions are strongly reduced) datasets. It is provided on the WGS84 grid which measures approximately 60km x 60km (latitude x longitude) at",
+  "format": "declarative",
+  "id": "arcgis.ba3d916f8ef1.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Monthly Global Min Temperature Projections 2040-2069",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ba3d916f8ef14aa3bef40afc846d8224",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ba3d916f8ef14aa3bef40afc846d8224",
+    "layerName": "Monthly Global Min Temperature Projections 2040-2069",
+    "license": "see upstream item/service terms",
+    "modified": 1784627163000,
+    "numViews": 59986,
+    "owner": "MetOffice_data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Lq3V5RFuTBC9I7kv/arcgis/rest/services/Monthly_Global_Min_Temperature_Projections_2040_2069/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

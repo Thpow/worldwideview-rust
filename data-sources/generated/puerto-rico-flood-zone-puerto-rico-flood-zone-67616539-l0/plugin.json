@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/a523XM128lX5Nsff/arcgis/rest/services/Puerto_Rico_Flood_Zone/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Puerto_Rico_Flood_Zone' from 'Puerto Rico Flood Zone'. The Advisory Flood Zones are intended to serve as the best available data for understanding coastal and riverine flood hazard risk and the elevations that communities should build to in order to protect themselves from future flood events. The Advisory Coastal A Zone is intended to serve as the best available data for understanding coastal flood ha",
+  "format": "declarative",
+  "id": "arcgis.676165399c21.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Puerto Rico Flood Zone",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "676165399c21465d86bbc1c5fbad1c60",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=676165399c21465d86bbc1c5fbad1c60",
+    "layerName": "Puerto_Rico_Flood_Zone",
+    "license": "see upstream item/service terms",
+    "modified": 1682005524000,
+    "numViews": 34095,
+    "owner": "centrors_HC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/a523XM128lX5Nsff/arcgis/rest/services/Puerto_Rico_Flood_Zone/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,19 @@
+# State (18bce0)
+
+WorldWideView Rust data-source package for `arcgis.3c37aa66f81d.l0`.
+
+ArcGIS FeatureServer layer 'State' from '2010-2014 ACS Poverty Status Variables - Boundaries'. This layer contains 2010-2014 data from the American Community Survey (ACS) about poverty status by age group. These are 5-year estimates by the U.S. Census Bureau shown by tract, county, and state boundaries.
+
+- ArcGIS item: https://www.arcgis.com/home/item.html?id=3c37aa66f81d42ddab396f910a5eb5cd
+- Service: https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_10_14_Poverty_by_Age_Boundaries/FeatureServer
+- Layer: `State` (`esriGeometryPolygon`)
+- Owner: `esri_demographics`
+- Runtime contract: `plugin.json`
+- Format adapter: `arcgis-json`
+- License/terms: see the upstream ArcGIS item and service metadata
+
+This generated directory is repo-ready. It can be split or copied into its own
+private git repository and cloned under `data-sources/`; WorldWideView Rust
+loads any directory containing `plugin.json` through `WWV_DATA_SOURCE_DIRS`.
+Re-run `tools/harvest_arcgis_sources.py` in the monorepo to refresh generated
+metadata and query settings when upstream services change.

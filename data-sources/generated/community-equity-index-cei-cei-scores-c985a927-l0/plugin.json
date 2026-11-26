@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HbzrdBZjOwNHp70P/arcgis/rest/services/CEI_Scores/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CEI Scores' from 'Community Equity Index (CEI)'. Promoting a general understanding of geographic disparities in Montgomery County to inform planning and other public policy decisions.The Community Equity Index (CEI) scores each tract\u2019s level of advantage or disadvantage based on the proportion of residents with various socio-economic characteristics relative to county averages. ",
+  "format": "declarative",
+  "id": "arcgis.c985a927a476.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Community Equity Index (CEI) \u2014 CEI Scores",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c985a927a47648bdb588456dac4c639e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c985a927a47648bdb588456dac4c639e",
+    "layerName": "CEI Scores",
+    "license": "see upstream item/service terms",
+    "modified": 1758647775000,
+    "numViews": 169017,
+    "owner": "jay.mukherjee",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HbzrdBZjOwNHp70P/arcgis/rest/services/CEI_Scores/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

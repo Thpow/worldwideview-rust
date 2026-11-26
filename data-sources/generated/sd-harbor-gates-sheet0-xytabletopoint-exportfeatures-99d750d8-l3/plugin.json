@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/uFAr0LUPy14bDaLg/arcgis/rest/services/SD_Harbor_Gates/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sheet0_XYTableToPoint_ExportFeatures' from 'SD Harbor Gates'.",
+  "format": "declarative",
+  "id": "arcgis.99d750d87a26.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "SD Harbor Gates \u2014 Sheet0 XY Table To Point Export Features",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "99d750d87a2642e5bb1ace1b763ef6bd",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=99d750d87a2642e5bb1ace1b763ef6bd",
+    "layerName": "Sheet0_XYTableToPoint_ExportFeatures",
+    "license": "see upstream item/service terms",
+    "modified": 1777495827000,
+    "numViews": 34342,
+    "owner": "elise.austin_mark43",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/uFAr0LUPy14bDaLg/arcgis/rest/services/SD_Harbor_Gates/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

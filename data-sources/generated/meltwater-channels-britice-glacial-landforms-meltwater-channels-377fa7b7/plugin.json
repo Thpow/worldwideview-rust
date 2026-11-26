@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Dn40vzt2R38VJsSS/arcgis/rest/services/meltwater_channels/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'meltwater_channels' from 'Meltwater channels (BRITICE glacial landforms)'. This dataset summarises the glacial meltwater channels in the UK. Channels cut by glacial meltwater. Includes lateral, marginal, proglacial and subglacial channels, as well as tunnel valleys. It was published in 2017 ",
+  "format": "declarative",
+  "id": "arcgis.377fa7b7bfa8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Meltwater channels (Britice glacial landforms) \u2014 meltwater channels",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "377fa7b7bfa843f4a5a33c9bae411f78",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=377fa7b7bfa843f4a5a33c9bae411f78",
+    "layerName": "meltwater_channels",
+    "license": "see upstream item/service terms",
+    "modified": 1776960617000,
+    "numViews": 119826,
+    "owner": "Britice",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Dn40vzt2R38VJsSS/arcgis/rest/services/meltwater_channels/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

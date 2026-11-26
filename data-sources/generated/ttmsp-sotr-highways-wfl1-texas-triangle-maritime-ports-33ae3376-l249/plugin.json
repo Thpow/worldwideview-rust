@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/TTMSP_SOTR_Highways_WFL1/FeatureServer/249/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Texas Triangle Maritime Ports' from 'TTMSP_SOTR_Highways_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.33ae3376f3dc.l249",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "TTMSP SOTR Highways \u2014 Texas Triangle Maritime Ports",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "33ae3376f3dc42bba99777f5ec031aa3",
+    "arcgisLayerId": 249,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=33ae3376f3dc42bba99777f5ec031aa3",
+    "layerName": "Texas Triangle Maritime Ports",
+    "license": "see upstream item/service terms",
+    "modified": 1738709708000,
+    "numViews": 81715,
+    "owner": "ssalinas@hntb.com_HNTBCorp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/TTMSP_SOTR_Highways_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

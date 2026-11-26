@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/mJI7JYqAOKXPG7Hh/arcgis/rest/services/Severe_Weather_Road_Closures_Not_ReOpened/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Severe_Weather_Road_Closures' from 'Severe_Weather_Road_Closures_Not_ReOpened'. Recorded Severe Weather related Road Closures that have a current status other than ReOpened",
+  "format": "declarative",
+  "id": "arcgis.1162ce0a8f9b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Severe Weather Road Closures Not ReOpened \u2014 Severe Weather Road Closures",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1162ce0a8f9b452582570c3beed6dd54",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1162ce0a8f9b452582570c3beed6dd54",
+    "layerName": "Severe_Weather_Road_Closures",
+    "license": "see upstream item/service terms",
+    "modified": 1671814986000,
+    "numViews": 30069,
+    "owner": "galwaycocogis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/mJI7JYqAOKXPG7Hh/arcgis/rest/services/Severe_Weather_Road_Closures_Not_ReOpened/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

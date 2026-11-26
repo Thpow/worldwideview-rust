@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/XRrSFvEwSsReIxuA/arcgis/rest/services/Electrical_Service/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Electrical Service' from 'Electrical Service Areas (Millcreek, UT)'. General reference layer showing electrical service areas in Millcreek, Utah. This layer helps residents and city staff identify the likely electric utility provider for an address or neighborhood.",
+  "format": "declarative",
+  "id": "arcgis.98dafbd5406b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Electrical Service Areas (Millcreek, UT) \u2014 Electrical Service",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "98dafbd5406b4ce1a569182764cc665b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=98dafbd5406b4ce1a569182764cc665b",
+    "layerName": "Electrical Service",
+    "license": "see upstream item/service terms",
+    "modified": 1780517654000,
+    "numViews": 74176,
+    "owner": "GISMillcreek",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/XRrSFvEwSsReIxuA/arcgis/rest/services/Electrical_Service/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

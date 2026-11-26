@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/AzQRntySsWJjOaKE/arcgis/rest/services/webmap1/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ALC_Small_Acreage_Parcels' from 'webmap1'.",
+  "format": "declarative",
+  "id": "arcgis.dbca608d61e1.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "webmap1 \u2014 ALC Small Acreage Parcels",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dbca608d61e14229b2e7a03a55027d25",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dbca608d61e14229b2e7a03a55027d25",
+    "layerName": "ALC_Small_Acreage_Parcels",
+    "license": "see upstream item/service terms",
+    "modified": 1519741474000,
+    "numViews": 105184,
+    "owner": "AooOffice",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/AzQRntySsWJjOaKE/arcgis/rest/services/webmap1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

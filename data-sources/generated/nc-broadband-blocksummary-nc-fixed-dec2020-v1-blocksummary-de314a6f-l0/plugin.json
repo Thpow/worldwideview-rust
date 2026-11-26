@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/mSDBiLWaIfH92NqI/arcgis/rest/services/NC_Broadband_BlockSummary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NC_Fixed_Dec2020_v1_BlockSummary' from 'NC_Broadband_BlockSummary'. This data summarizes FCC reported Broadband Service per census block using the available technologies deployed in each block to determine speeds and a count of the number of providers in each block. Blocks are then categorized into speed tiers based on the technical capabilities of each technology. In blocks that have multiple technologies availabl",
+  "format": "declarative",
+  "id": "arcgis.de314a6feda2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "NC Broadband Block Summary \u2014 NC Fixed Dec2020 Block Summary",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "de314a6feda24c1b9745ddb27bf54fa3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=de314a6feda24c1b9745ddb27bf54fa3",
+    "layerName": "NC_Fixed_Dec2020_v1_BlockSummary",
+    "license": "see upstream item/service terms",
+    "modified": 1643646696000,
+    "numViews": 42863,
+    "owner": "bdshelton",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/mSDBiLWaIfH92NqI/arcgis/rest/services/NC_Broadband_BlockSummary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

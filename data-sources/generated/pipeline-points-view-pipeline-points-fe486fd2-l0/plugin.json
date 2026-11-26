@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/2uALHsfgqyRHCGRi/arcgis/rest/services/Pipeline_Points_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Pipeline_Points' from 'Pipeline_Points_view'.",
+  "format": "declarative",
+  "id": "arcgis.fe486fd2401a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Pipeline Points view \u2014 Pipeline Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fe486fd2401a4fe49651a6c01c3b7308",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fe486fd2401a4fe49651a6c01c3b7308",
+    "layerName": "Pipeline_Points",
+    "license": "see upstream item/service terms",
+    "modified": 1708094312000,
+    "numViews": 172817,
+    "owner": "Matt.Frow_Seafish",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/2uALHsfgqyRHCGRi/arcgis/rest/services/Pipeline_Points_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

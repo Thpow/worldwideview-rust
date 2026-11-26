@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/NEI2020_Facilities_March2023/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NEI2020_Facilities_March2023' from 'National Emissions Inventory (NEI) 2020 for Facility Point Sources, US EPA, OAR, OAQPS'. This point feature layer depicts Criteria Air Pollutants (CAPs), Hazardous Air Pollutants (HAPs), Greenhouse Gases (GHG), Particulate Matter (PM) Species and Components, PFAS and Other emissions as reported to EPA's 2020 National Emissions Inventory (NEI) within the United States and territories.",
+  "format": "declarative",
+  "id": "arcgis.72ed295d9f3d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "National Emissions Inventory (NEI) 2020 for Facility Point Sources, US EPA, OAR, OAQPS",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "72ed295d9f3d41f19db72c6bc0308a7e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=72ed295d9f3d41f19db72c6bc0308a7e",
+    "layerName": "NEI2020_Facilities_March2023",
+    "license": "see upstream item/service terms",
+    "modified": 1744135994000,
+    "numViews": 84885,
+    "owner": "OAR_OSAP_EPA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/NEI2020_Facilities_March2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

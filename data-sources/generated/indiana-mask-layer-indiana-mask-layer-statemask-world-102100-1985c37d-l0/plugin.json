@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/w1CjlfkUGYWS5MJd/arcgis/rest/services/Indiana_Mask_Layer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'indiana_mask_layer_statemask_world_102100' from 'Indiana_Mask_Layer'. World Map Background provides for displaying a shaded background on which other data can be displayed. For example, use the World Map Background to quickly display a blue ocean layer behind other land-based layers such as World Countries.",
+  "format": "declarative",
+  "id": "arcgis.1985c37df2eb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Indiana Mask Layer \u2014 indiana mask layer statemask world 102100",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1985c37df2eb411db878078b70a26932",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1985c37df2eb411db878078b70a26932",
+    "layerName": "indiana_mask_layer_statemask_world_102100",
+    "license": "see upstream item/service terms",
+    "modified": 1718972990000,
+    "numViews": 144090,
+    "owner": "MScarlet@idem.IN.gov_IndianaDEM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/w1CjlfkUGYWS5MJd/arcgis/rest/services/Indiana_Mask_Layer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

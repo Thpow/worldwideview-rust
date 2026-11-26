@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_Traffic_Signals_Public_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NCDOT_Traffic_Signals' from 'NCDOT Traffic Signals Public View'. Please sign in to ArcGIS Online for the Export Data button to appear. Included within is a projection of NCDOT owned signals and flashers throughout the state of North Carolina. Not included within are signals that are currently owned by local municipalities or governments. ",
+  "format": "declarative",
+  "id": "arcgis.7e9cb03910af.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "NCDOT Traffic Signals Public View \u2014 NCDOT Traffic Signals",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7e9cb03910af4d4a9626dda5dd9af862",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7e9cb03910af4d4a9626dda5dd9af862",
+    "layerName": "NCDOT_Traffic_Signals",
+    "license": "see upstream item/service terms",
+    "modified": 1734111522000,
+    "numViews": 145248,
+    "owner": "Signals.TSMO.NCDOT.GOV",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_Traffic_Signals_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

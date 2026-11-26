@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/pI4ewELlDKS2OpCN/arcgis/rest/services/SDG_14_1_1_Plastic_debris_density/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BNDA50_SDG_14_1_1_New' from 'Beach litter count per square kilometer (EN_MAR_BEALITSQ_FS)'. Plastic debris density. Plastic debris density refers to datasets on plastic litter in the marine environment calculated according to given compartments, namely, beach/shoreline litter, water column litter, seabed/seafloor sediments, etc.",
+  "format": "declarative",
+  "id": "arcgis.b4a65920dd9e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Beach litter count per square kilometer (EN MAR Bealitsq FS) \u2014 Bnda50 SDG 14 1 1 New",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b4a65920dd9e4337bf43ad6896839311",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b4a65920dd9e4337bf43ad6896839311",
+    "layerName": "BNDA50_SDG_14_1_1_New",
+    "license": "see upstream item/service terms",
+    "modified": 1712929405000,
+    "numViews": 148288,
+    "owner": "GPML_OICT_Publisher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/pI4ewELlDKS2OpCN/arcgis/rest/services/SDG_14_1_1_Plastic_debris_density/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

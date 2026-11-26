@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/6EuFgO4fLTqfNOhu/arcgis/rest/services/Susquehanna_Shale_Hills_Critical_Zone_Observatory_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'StreamMonitoringSites' from 'Susquehanna Shale Hills Critical Zone Observatory'. Map of Shale Hills and site locations with instrumentation. Also inclues sites along Shavers Creek.",
+  "format": "declarative",
+  "id": "arcgis.779210a646c2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Susquehanna Shale Hills Critical Zone Observatory \u2014 Stream Monitoring Sites",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "779210a646c24fceb3bdd9175e70939b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=779210a646c24fceb3bdd9175e70939b",
+    "layerName": "StreamMonitoringSites",
+    "license": "see upstream item/service terms",
+    "modified": 1729867793000,
+    "numViews": 28661,
+    "owner": "brf11_pennstate",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/6EuFgO4fLTqfNOhu/arcgis/rest/services/Susquehanna_Shale_Hills_Critical_Zone_Observatory_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

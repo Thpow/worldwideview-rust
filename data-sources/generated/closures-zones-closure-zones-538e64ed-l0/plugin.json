@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Closures_Zones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Closure_Zones' from 'Closures_Zones'.",
+  "format": "declarative",
+  "id": "arcgis.538e64ed1020.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Closures Zones \u2014 Closure Zones",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "538e64ed1020441db48d484a4559733f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=538e64ed1020441db48d484a4559733f",
+    "layerName": "Closure_Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1791997744000,
+    "numViews": 119392,
+    "owner": "coreyunger@utah.gov_uplan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Closures_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

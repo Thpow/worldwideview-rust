@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/PjFRbPV3Hm80T9nj/arcgis/rest/services/LA_Parish_CB_2022/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LA_Parish_CB_2022' from 'LA Parish CB 2022'. Louisiana Parish downloaded from the Census Bureau",
+  "format": "declarative",
+  "id": "arcgis.daed9da22842.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "LA Parish CB 2022",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "daed9da2284244568d34011c38c7baaf",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=daed9da2284244568d34011c38c7baaf",
+    "layerName": "LA_Parish_CB_2022",
+    "license": "see upstream item/service terms",
+    "modified": 1723835719000,
+    "numViews": 42339,
+    "owner": "brennon.harper_LA_DOA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/PjFRbPV3Hm80T9nj/arcgis/rest/services/LA_Parish_CB_2022/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

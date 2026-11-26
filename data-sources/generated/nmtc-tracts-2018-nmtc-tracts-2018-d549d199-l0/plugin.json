@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/NMTC_Tracts_2018/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NMTC_Tracts_2018' from 'NMTC_Tracts_2018'. New Market Tax Credits Census Tracts",
+  "format": "declarative",
+  "id": "arcgis.d549d19928c3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "NMTC Tracts 2018",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d549d19928c34638b0efe5259a7e9751",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d549d19928c34638b0efe5259a7e9751",
+    "layerName": "NMTC_Tracts_2018",
+    "license": "see upstream item/service terms",
+    "modified": 1752682544000,
+    "numViews": 50763,
+    "owner": "awillis_lasvegas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/NMTC_Tracts_2018/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

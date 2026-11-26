@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.iowadot.gov/agshost/rest/services/Maintenance/Culverts_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Culverts' from 'Culverts (Portal)'. Culvert inventory for the Iowa Department of Transportation",
+  "format": "declarative",
+  "id": "arcgis.e4da83ee9c81.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Culverts (Portal) \u2014 Culverts",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e4da83ee9c81442ba7fe560e676f8cfd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e4da83ee9c81442ba7fe560e676f8cfd",
+    "layerName": "Culverts",
+    "license": "see upstream item/service terms",
+    "modified": 1691085234000,
+    "numViews": 126047,
+    "owner": "IowaDOT_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.iowadot.gov/agshost/rest/services/Maintenance/Culverts_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/rGKxabTU9mcXMw7k/arcgis/rest/services/survey123_df232e3010954bb0bcc396ec5b2d55be_stakeholder/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Damage Survey Form' from 'Tornado Damage Survey (Public)'.",
+  "format": "declarative",
+  "id": "arcgis.40a1106f6928.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Tornado Damage Survey (Public) \u2014 Damage Survey Form",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "40a1106f69284536b0a78ff01ec7645e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=40a1106f69284536b0a78ff01ec7645e",
+    "layerName": "Damage Survey Form",
+    "license": "see upstream item/service terms",
+    "modified": 1785262035000,
+    "numViews": 106724,
+    "owner": "ksuthe22_westernu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/rGKxabTU9mcXMw7k/arcgis/rest/services/survey123_df232e3010954bb0bcc396ec5b2d55be_stakeholder/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

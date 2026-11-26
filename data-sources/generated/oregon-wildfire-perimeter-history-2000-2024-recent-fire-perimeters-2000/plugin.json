@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/CD5mKowwN6nIaqd8/arcgis/rest/services/project_landscape_planning_tool_fire_perimeter_history/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Recent Fire Perimeters (2000-2024)' from 'Oregon Wildfire Perimeter History (2000-2024)'. Fire perimeters 2000-2024: The national fire history perimeter data layer of conglomerated Agency Authoritative perimeters was developed in support of the WFDSS application and wildfire decision support. The layer encompasses the final fire perimeters datasets of the USDA Forest Service, US Department of Interior Bureau of Land Management, Bureau o",
+  "format": "declarative",
+  "id": "arcgis.848594cad455.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Oregon Wildfire Perimeter History (2000-2024) \u2014 Recent Fire Perimeters (2000-2024)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "848594cad4554eb9a1965e744d707494",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=848594cad4554eb9a1965e744d707494",
+    "layerName": "Recent Fire Perimeters (2000-2024)",
+    "license": "see upstream item/service terms",
+    "modified": 1788364897000,
+    "numViews": 26823,
+    "owner": "Oregon_Explorer_OSU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/CD5mKowwN6nIaqd8/arcgis/rest/services/project_landscape_planning_tool_fire_perimeter_history/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

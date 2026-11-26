@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/frWyrULhkBA9emzQ/arcgis/rest/services/Survey_Data/FeatureServer/135/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Stream_Plot_20251001' from 'Survey Data'. GIS",
+  "format": "declarative",
+  "id": "arcgis.cfc095361655.l135",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Survey Data",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cfc0953616554b658fa40b7383337084",
+    "arcgisLayerId": 135,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cfc0953616554b658fa40b7383337084",
+    "layerName": "Stream_Plot_20251001",
+    "license": "see upstream item/service terms",
+    "modified": 1793300763000,
+    "numViews": 37121,
+    "owner": "fmwind",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/frWyrULhkBA9emzQ/arcgis/rest/services/Survey_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

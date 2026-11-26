@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/mAHz4TNZ3K1d0hNn/arcgis/rest/services/Service_Interruptions_Public_6802e6ba9cc144e7a99e5cf572bfe38f/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Service Interruptions' from 'Water Utility Service Interruptions Public'. A service used to share details of Water Utility Service Interruptions with the public.",
+  "format": "declarative",
+  "id": "arcgis.e9c704473c19.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Water Utility Service Interruptions Public \u2014 Service Interruptions",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e9c704473c194155977a02b7b9d44725",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e9c704473c194155977a02b7b9d44725",
+    "layerName": "Service Interruptions",
+    "license": "see upstream item/service terms",
+    "modified": 1709040297000,
+    "numViews": 60011,
+    "owner": "CoRH_dps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/mAHz4TNZ3K1d0hNn/arcgis/rest/services/Service_Interruptions_Public_6802e6ba9cc144e7a99e5cf572bfe38f/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

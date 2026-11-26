@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/QMjMSAmycYsExyK7/arcgis/rest/services/SLepCo/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SlepCo' from 'SLE CoP Ecosystem'.",
+  "format": "declarative",
+  "id": "arcgis.003bff8b3392.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "SLE CoP Ecosystem \u2014 SlepCo",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "003bff8b33924339bdd5ce4edebfadbf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=003bff8b33924339bdd5ce4edebfadbf",
+    "layerName": "SlepCo",
+    "license": "see upstream item/service terms",
+    "modified": 1763043702000,
+    "numViews": 41208,
+    "owner": "anuG_TheHenryFord",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/QMjMSAmycYsExyK7/arcgis/rest/services/SLepCo/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

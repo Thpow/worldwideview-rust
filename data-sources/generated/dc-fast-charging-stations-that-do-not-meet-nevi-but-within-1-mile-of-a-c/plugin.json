@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/bWPjFyq029ChCGur/arcgis/rest/services/DC_fast_charging_stations_do_not_meet_1mi_requirement_March2024/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DC_fast_charging_stations_do_not_meet_1mi_requirement_March2024' from 'DC fast charging stations that do not meet NEVI but within 1-mile of a corridor March 2024'. Locations of DC fast charging stations that do not meet NEVI power-level or port count requirements (as of March 2024) but within 1-mile of a corridor. These stations may be upgraded to be NEVI-compliant. Data is from the U.S. Department of Energy's Alternative Fuels Data Center Station Data for Alternative Fuel Corridors (as of March 2024) with an",
+  "format": "declarative",
+  "id": "arcgis.4bf092fb5c69.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "DC fast charging stations that do not meet NEVI but within 1-mile of a corridor March 2024 \u2014 DC",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4bf092fb5c69474694dced3f3cabe5b0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4bf092fb5c69474694dced3f3cabe5b0",
+    "layerName": "DC_fast_charging_stations_do_not_meet_1mi_requirement_March2024",
+    "license": "see upstream item/service terms",
+    "modified": 1786556935000,
+    "numViews": 30696,
+    "owner": "THoang_CAEnergy",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/bWPjFyq029ChCGur/arcgis/rest/services/DC_fast_charging_stations_do_not_meet_1mi_requirement_March2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

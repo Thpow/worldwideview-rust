@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/ProvRes_Requirements/FeatureServer/110/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ProvRes_Requirements' from 'Provincial Principal Residence Requirement Look-up Tool Data'. This feature layer displays census subdivision and mountain resort boundaries for the Provincial Principal Residence Requirement Look-up Tool.",
+  "format": "declarative",
+  "id": "arcgis.69cce6d43743.l110",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Provincial Principal Residence Requirement Look-up Tool Data \u2014 ProvRes Requirements",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "69cce6d437434fd587b658afe49c6651",
+    "arcgisLayerId": 110,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=69cce6d437434fd587b658afe49c6651",
+    "layerName": "ProvRes_Requirements",
+    "license": "see upstream item/service terms",
+    "modified": 1780331565000,
+    "numViews": 62140,
+    "owner": "ELYOUNG.BC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/ProvRes_Requirements/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/DCM_State_Port_AEC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DCM_State_Port_AEC' from 'DCM North Carolina State Port Inlet Management Area of Environmental Concern (AEC)'. North Carolina's State Port Inlet Management Areas. These are Areas of Environmental Concern established by the NC Coastal Resources Commission and identified as areas influenced by natural inlet processes and channel engineering practices.",
+  "format": "declarative",
+  "id": "arcgis.a236021d0d9f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "DCM North Carolina State Port Inlet Management Area of Environmental Concern (AEC) \u2014 DCM State",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a236021d0d9f454ead03c82f7b6486ac",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a236021d0d9f454ead03c82f7b6486ac",
+    "layerName": "DCM_State_Port_AEC",
+    "license": "see upstream item/service terms",
+    "modified": 1745322016000,
+    "numViews": 115934,
+    "owner": "krrichardson_ncdenr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/DCM_State_Port_AEC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

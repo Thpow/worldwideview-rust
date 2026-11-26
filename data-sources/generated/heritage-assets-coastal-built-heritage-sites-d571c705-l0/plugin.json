@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/jD89j6JX786MpRBU/arcgis/rest/services/NMPF_7_3_Heritage_Assets/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Coastal Built Heritage Sites' from 'Heritage Assets'. National Marine Planning Framework, web service for Chapter 7.3, Heritage Assets",
+  "format": "declarative",
+  "id": "arcgis.d571c705c645.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Heritage Assets \u2014 Coastal Built Heritage Sites",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d571c705c645441fb5c839f97f2bd943",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d571c705c645441fb5c839f97f2bd943",
+    "layerName": "Coastal Built Heritage Sites",
+    "license": "see upstream item/service terms",
+    "modified": 1728899588000,
+    "numViews": 154696,
+    "owner": "marineplanningadmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/jD89j6JX786MpRBU/arcgis/rest/services/NMPF_7_3_Heritage_Assets/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

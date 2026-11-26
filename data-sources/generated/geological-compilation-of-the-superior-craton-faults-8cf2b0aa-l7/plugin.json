@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/w89HYkciqfy9pv9D/arcgis/rest/services/Geological_Compilation_of_the_Superior/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Faults' from 'Geological Compilation of the Superior Craton'. The Superior Compilation is a comprehensive dataset of integrated and standardized geospatial and geological data within the Superior Craton, created at a 1:2,000,000 scale.",
+  "format": "declarative",
+  "id": "arcgis.8cf2b0aabee5.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Geological Compilation of the Superior Craton \u2014 Faults",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8cf2b0aabee54953b6be3a081ae15bb5",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8cf2b0aabee54953b6be3a081ae15bb5",
+    "layerName": "Faults",
+    "license": "see upstream item/service terms",
+    "modified": 1620153528000,
+    "numViews": 73884,
+    "owner": "ME_bdaniels",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/w89HYkciqfy9pv9D/arcgis/rest/services/Geological_Compilation_of_the_Superior/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

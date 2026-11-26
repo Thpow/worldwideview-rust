@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/3wFbqsFPLeKqOlIK/arcgis/rest/services/survey123_918ed3a4ba6d4ae9bacdc88210b8f4ea_results/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'Disaster Needs Assesssment_results'.",
+  "format": "declarative",
+  "id": "arcgis.765b99ed02f2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Disaster Needs Assesssment results \u2014 survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "765b99ed02f24f3fb2afffc59ae52172",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=765b99ed02f24f3fb2afffc59ae52172",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1736531992000,
+    "numViews": 75324,
+    "owner": "samantha.strang",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/3wFbqsFPLeKqOlIK/arcgis/rest/services/survey123_918ed3a4ba6d4ae9bacdc88210b8f4ea_results/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

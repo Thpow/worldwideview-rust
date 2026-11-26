@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/nMZadKoFzy6dT2f8/arcgis/rest/services/CADMAP_PtLI/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Road_Intersections' from 'CADMAP_PtLI'.",
+  "format": "declarative",
+  "id": "arcgis.8714b9f481dd.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Cadmap PtLI \u2014 Road Intersections",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8714b9f481dd4538bac8d00f79408396",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8714b9f481dd4538bac8d00f79408396",
+    "layerName": "Road_Intersections",
+    "license": "see upstream item/service terms",
+    "modified": 1793740635000,
+    "numViews": 62625,
+    "owner": "jferguson35",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/nMZadKoFzy6dT2f8/arcgis/rest/services/CADMAP_PtLI/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

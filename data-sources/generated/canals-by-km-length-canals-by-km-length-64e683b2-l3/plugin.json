@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/DknzyjEEie5tEW0u/arcgis/rest/services/Canals_by_KM_length_(Lines)/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Canals by KM length' from 'Canals by KM Length'. Line dataset showing canals/waterways by kilometre length on the Trust network as recorded in our master database by Trust engineers/inspectors.",
+  "format": "declarative",
+  "id": "arcgis.64e683b21ee5.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Canals by KM Length",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "64e683b21ee54ef99b03b7003ed4f70d",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=64e683b21ee54ef99b03b7003ed4f70d",
+    "layerName": "Canals by KM length",
+    "license": "see upstream item/service terms",
+    "modified": 1689844040000,
+    "numViews": 146060,
+    "owner": "gis_bw",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/DknzyjEEie5tEW0u/arcgis/rest/services/Canals_by_KM_length_(Lines)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

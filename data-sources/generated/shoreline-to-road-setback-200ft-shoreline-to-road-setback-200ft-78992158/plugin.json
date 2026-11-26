@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ugcD1wqDyNIfJ9ce/arcgis/rest/services/Shoreline_to_Road_Setback_200ft/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Shoreline_to_Road_Setback_200ft' from 'Shoreline to Road Setback 200ft'. The buffer is to be used to determine if new permits violate setback conditions. Permits may be allowed if the structure is on the mountain side of the road, even when it is within the 200 ft setback.",
+  "format": "declarative",
+  "id": "arcgis.7899215887bf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Shoreline to Road Setback 200ft",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7899215887bf45c78f02c92972b98ffc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7899215887bf45c78f02c92972b98ffc",
+    "layerName": "Shoreline_to_Road_Setback_200ft",
+    "license": "see upstream item/service terms",
+    "modified": 1611563307000,
+    "numViews": 71499,
+    "owner": "Joseph.Meredith_ASDOC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ugcD1wqDyNIfJ9ce/arcgis/rest/services/Shoreline_to_Road_Setback_200ft/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

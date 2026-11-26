@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/RCPJF8Z8BrfjscvL/arcgis/rest/services/FGS_WIG_WIAT_Footpaths/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FGS_WIG_WIAT_Footpaths' from 'FGS WIG WIAT Footpaths'. This dataset identifies areas approved for WIAT Footpaths under FGS. Urban woodlands are those located within one kilometer of settlements with a population of over 2000 people.",
+  "format": "declarative",
+  "id": "arcgis.c16b579cfb77.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "FGS WIG WIAT Footpaths",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c16b579cfb7744288cfe84c343821661",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c16b579cfb7744288cfe84c343821661",
+    "layerName": "FGS_WIG_WIAT_Footpaths",
+    "license": "see upstream item/service terms",
+    "modified": 1754041251000,
+    "numViews": 54914,
+    "owner": "Scottish.Forestry",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/RCPJF8Z8BrfjscvL/arcgis/rest/services/FGS_WIG_WIAT_Footpaths/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Mn9RcWO3YYOeWUyC/arcgis/rest/services/Erbes_Fire_Perimeter/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Erbes_Fire_Perimeter' from 'Erbes_Fire_Perimeter'.",
+  "format": "declarative",
+  "id": "arcgis.88be1c1d898d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Erbes Fire Perimeter",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "88be1c1d898d4cf0b1f56980ff23919d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=88be1c1d898d4cf0b1f56980ff23919d",
+    "layerName": "Erbes_Fire_Perimeter",
+    "license": "see upstream item/service terms",
+    "modified": 1610683822000,
+    "numViews": 68222,
+    "owner": "venturacountysheriff",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Mn9RcWO3YYOeWUyC/arcgis/rest/services/Erbes_Fire_Perimeter/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

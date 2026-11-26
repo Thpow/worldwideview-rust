@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/TXFkQUP5nf5AbBuK/arcgis/rest/services/PublicGarden1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Weather Station' from 'PublicGarden1'. Public Garden feature service. May 2020. ",
+  "format": "declarative",
+  "id": "arcgis.c04fff9fd5c8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Public Garden1 \u2014 Weather Station",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c04fff9fd5c84ac59987164fcda75520",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c04fff9fd5c84ac59987164fcda75520",
+    "layerName": "Weather Station",
+    "license": "see upstream item/service terms",
+    "modified": 1751387080000,
+    "numViews": 74556,
+    "owner": "smcclain_cheekwood",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/TXFkQUP5nf5AbBuK/arcgis/rest/services/PublicGarden1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

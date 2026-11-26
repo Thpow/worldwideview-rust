@@ -1,4 +1,4 @@
-# Reguleringsplan UA VN2 — Rp Juridisk Punkt
+# Reguleringsplan UA VN2 — Rp Juridisk Punkt (origo admin.kongsberg)
 
 WorldWideView Rust data-source package for `arcgis.3b1e5534b980.l12`.
 

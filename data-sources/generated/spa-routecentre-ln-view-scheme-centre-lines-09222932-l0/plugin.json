@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/SPA_RouteCentre_Ln_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Scheme centre lines' from 'SPA_RouteCentre_Ln_View'. Route centre line - proposed route of new pipeline",
+  "format": "declarative",
+  "id": "arcgis.09222932e841.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "SPA RouteCentre Ln View \u2014 Scheme centre lines",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "09222932e841412ba02842ea1cd78a08",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=09222932e841412ba02842ea1cd78a08",
+    "layerName": "Scheme centre lines",
+    "license": "see upstream item/service terms",
+    "modified": 1787047141000,
+    "numViews": 131383,
+    "owner": "Michael.Green_ANG",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/SPA_RouteCentre_Ln_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

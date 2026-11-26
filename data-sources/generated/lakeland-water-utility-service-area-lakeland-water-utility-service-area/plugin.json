@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/mcbQY5xNGGGM1vBX/arcgis/rest/services/Lakeland_Water_Utility_Service_Area/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lakeland_Water_Utility_Service_Area' from 'Lakeland Water Utility Service Area'.",
+  "format": "declarative",
+  "id": "arcgis.3d42d7ea35ad.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Lakeland Water Utility Service Area",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3d42d7ea35ad474abce3fe5df5b2ec93",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3d42d7ea35ad474abce3fe5df5b2ec93",
+    "layerName": "Lakeland_Water_Utility_Service_Area",
+    "license": "see upstream item/service terms",
+    "modified": 1504106044000,
+    "numViews": 68760,
+    "owner": "LakelandFLGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/mcbQY5xNGGGM1vBX/arcgis/rest/services/Lakeland_Water_Utility_Service_Area/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

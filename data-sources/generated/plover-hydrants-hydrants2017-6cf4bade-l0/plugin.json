@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/EzLR0vC4DOzvTZYk/arcgis/rest/services/Plover_Hydrants/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hydrants2017' from 'Plover_Hydrants'. Plover Water Hydrants",
+  "format": "declarative",
+  "id": "arcgis.6cf4bade8e94.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Plover Hydrants \u2014 Hydrants2017",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6cf4bade8e9444b7a51edbe3dc19ed23",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6cf4bade8e9444b7a51edbe3dc19ed23",
+    "layerName": "Hydrants2017",
+    "license": "see upstream item/service terms",
+    "modified": 1783533326000,
+    "numViews": 161006,
+    "owner": "blvoelker",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/EzLR0vC4DOzvTZYk/arcgis/rest/services/Plover_Hydrants/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

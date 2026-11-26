@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/NCwl4fQ6WBkUVdM1/arcgis/rest/services/Yukon_Interactive_Map_WFL1/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire Hydrants' from 'Yukon Interactive Map_WFL1'. This is the interactive map that will host the City of Yukon's publicly available map data. ",
+  "format": "declarative",
+  "id": "arcgis.4c3074a08438.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Yukon Interactive Map \u2014 Fire Hydrants",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4c3074a08438452da1fea8bd8c3fc2ab",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4c3074a08438452da1fea8bd8c3fc2ab",
+    "layerName": "Fire Hydrants",
+    "license": "see upstream item/service terms",
+    "modified": 1785447382000,
+    "numViews": 165951,
+    "owner": "cityofyukon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/NCwl4fQ6WBkUVdM1/arcgis/rest/services/Yukon_Interactive_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

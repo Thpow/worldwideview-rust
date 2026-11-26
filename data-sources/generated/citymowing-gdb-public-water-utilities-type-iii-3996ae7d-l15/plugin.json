@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/iBFmWI3dYPQqS1KF/arcgis/rest/services/CityMowing_gdb_view/FeatureServer/15/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Utilities Type III' from 'CityMowing_gdb_Public'. Mowing classification areas for the City of Abilene mowing program.",
+  "format": "declarative",
+  "id": "arcgis.3996ae7de19d.l15",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "CityMowing Public \u2014 Water Utilities Type III",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3996ae7de19d417fa6be046842375817",
+    "arcgisLayerId": 15,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3996ae7de19d417fa6be046842375817",
+    "layerName": "Water Utilities Type III",
+    "license": "see upstream item/service terms",
+    "modified": 1706576831000,
+    "numViews": 31743,
+    "owner": "GISteam_abilene",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/iBFmWI3dYPQqS1KF/arcgis/rest/services/CityMowing_gdb_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

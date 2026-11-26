@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/5npVRhF4UncTFVpN/arcgis/rest/services/Township_Street_Layers_view_public/FeatureServer/12/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Junction Box' from 'Township_Street_Layers_view_public'. Bethlehem Township Streets",
+  "format": "declarative",
+  "id": "arcgis.754bd2f38865.l12",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Township Street Layers view public \u2014 Junction Box",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "754bd2f388654af385059db5147ec68a",
+    "arcgisLayerId": 12,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=754bd2f388654af385059db5147ec68a",
+    "layerName": "Junction Box",
+    "license": "see upstream item/service terms",
+    "modified": 1745940940000,
+    "numViews": 130284,
+    "owner": "ScottBTMA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/5npVRhF4UncTFVpN/arcgis/rest/services/Township_Street_Layers_view_public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

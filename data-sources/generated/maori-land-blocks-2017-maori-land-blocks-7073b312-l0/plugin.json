@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/97skzKG31fDSvRnN/arcgis/rest/services/Maori_Land_Blocks/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Maori_Land_Blocks' from 'Maori Land Blocks 2017'. Maori land blocks around New Zealand. Data provided by the Ministry for Justice and Ministry for Primary Industries.",
+  "format": "declarative",
+  "id": "arcgis.7073b312d0aa.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Maori Land Blocks 2017 \u2014 Maori Land Blocks",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7073b312d0aa45ec9e8949d99883caab",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7073b312d0aa45ec9e8949d99883caab",
+    "layerName": "Maori_Land_Blocks",
+    "license": "see upstream item/service terms",
+    "modified": 1520287802000,
+    "numViews": 206690,
+    "owner": "tpkmaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/97skzKG31fDSvRnN/arcgis/rest/services/Maori_Land_Blocks/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

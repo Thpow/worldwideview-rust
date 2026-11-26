@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/ktIX0lbLK1PjSHV8/arcgis/rest/services/SFM001a/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Town' from 'SFM1a_Settlement_Pattern_Adopted'. SFM001a Settlement Pattern - Hierarchy of Towns and Township",
+  "format": "declarative",
+  "id": "arcgis.e0c5b00c2b15.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "SFM1a Settlement Pattern Adopted \u2014 Town",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e0c5b00c2b154a3c90c8c5f3dbd575cf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e0c5b00c2b154a3c90c8c5f3dbd575cf",
+    "layerName": "Town",
+    "license": "see upstream item/service terms",
+    "modified": 1790752867000,
+    "numViews": 117948,
+    "owner": "chrcgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/ktIX0lbLK1PjSHV8/arcgis/rest/services/SFM001a/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

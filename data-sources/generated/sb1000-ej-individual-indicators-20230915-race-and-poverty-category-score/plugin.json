@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/9tC74aDHuml0x5Yz/arcgis/rest/services/SB1000_EJ_Individual_Indicators_20230915/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RACE AND POVERTY CATEGORY SCORE' from 'SB1000 EJ Individual Indicators 20230915'. Entire set of SB1000 environmental justice indicators mapped by composite score",
+  "format": "declarative",
+  "id": "arcgis.c8005ff8c798.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "RACE AND Poverty Category SCORE",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c8005ff8c79842c2b56beed279282f2c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c8005ff8c79842c2b56beed279282f2c",
+    "layerName": "RACE AND POVERTY CATEGORY SCORE",
+    "license": "see upstream item/service terms",
+    "modified": 1755018743000,
+    "numViews": 102156,
+    "owner": "mpronio_oakgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/9tC74aDHuml0x5Yz/arcgis/rest/services/SB1000_EJ_Individual_Indicators_20230915/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

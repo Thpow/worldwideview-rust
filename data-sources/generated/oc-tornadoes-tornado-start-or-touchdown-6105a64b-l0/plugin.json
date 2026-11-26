@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/GE4Idg9FL97XBa3P/arcgis/rest/services/OC_Tornadoes_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tornado Start or Touchdown' from 'OC Tornadoes'. Tornado paths and starting/touchdown points in Oakland County, Michigan circa 1953-2015. Data provided by NOAA, OCIT, and Matt Malone of Farmington Hills GIS. Originally published with the April 2017 Map of the Month: Tornadoes in Oakland County.",
+  "format": "declarative",
+  "id": "arcgis.6105a64b8562.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "OC Tornadoes \u2014 Tornado Start or Touchdown",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6105a64b85624b2da027eded3481dd05",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6105a64b85624b2da027eded3481dd05",
+    "layerName": "Tornado Start or Touchdown",
+    "license": "see upstream item/service terms",
+    "modified": 1708629985000,
+    "numViews": 28099,
+    "owner": "OCAGOAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/GE4Idg9FL97XBa3P/arcgis/rest/services/OC_Tornadoes_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

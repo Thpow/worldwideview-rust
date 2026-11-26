@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/8CoGCJETl5DGK9aR/arcgis/rest/services/Boundary_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'tb_management_area' from 'Boundary Data'. Contains current Pest and Disease Management Boundaries. ",
+  "format": "declarative",
+  "id": "arcgis.94972be232d4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Boundary Data \u2014 tb management area",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "94972be232d44984a4d25ad68c0f4067",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=94972be232d44984a4d25ad68c0f4067",
+    "layerName": "tb_management_area",
+    "license": "see upstream item/service terms",
+    "modified": 1784762122000,
+    "numViews": 38297,
+    "owner": "OSPRIGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/8CoGCJETl5DGK9aR/arcgis/rest/services/Boundary_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

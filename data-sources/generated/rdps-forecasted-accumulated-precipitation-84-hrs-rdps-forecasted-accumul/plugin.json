@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/RDPS_Forecasted_Accumulated_Precipitation_84_hrs/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RDPS_Forecasted_Accumulated_Precipitation_84_hrs' from 'RDPS Forecasted Accumulated Precipitation - 84 hrs'. This polygon layer reflects short-range (up to 84 hours) accumulated precipitation forecasts from the Regional Deterministic Prediction System (RDPS), a high-resolution (~10 km) weather model developed by Environment and Climate Change Canada (ECCC). It supports flood forecasting, hydrological modeling, and operational planning by providing refined",
+  "format": "declarative",
+  "id": "arcgis.f06087b70fe3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "RDPS Forecasted Accumulated Precipitation - 84 hrs",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f06087b70fe34b44bcb44a164d8c4ccc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f06087b70fe34b44bcb44a164d8c4ccc",
+    "layerName": "RDPS_Forecasted_Accumulated_Precipitation_84_hrs",
+    "license": "see upstream item/service terms",
+    "modified": 1795706492000,
+    "numViews": 55635,
+    "owner": "Manitoba_Government",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/RDPS_Forecasted_Accumulated_Precipitation_84_hrs/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

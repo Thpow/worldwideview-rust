@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/2brUNFSDOFRyjpnS/arcgis/rest/services/Transmission_Lines_(OHL)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Transmission Lines (OHL)' from 'Transmission Lines (OHL) (Base Demo)'.",
+  "format": "declarative",
+  "id": "arcgis.333f0bdfda2e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Transmission Lines (OHL) (Base Demo) \u2014 Transmission Lines (OHL)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "333f0bdfda2e4b68a8fd8f0a160afc37",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=333f0bdfda2e4b68a8fd8f0a160afc37",
+    "layerName": "Transmission Lines (OHL)",
+    "license": "see upstream item/service terms",
+    "modified": 1769713200000,
+    "numViews": 32688,
+    "owner": "demo_Copperleaf",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/2brUNFSDOFRyjpnS/arcgis/rest/services/Transmission_Lines_(OHL)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/TrCMRSr9CBKziiBY/arcgis/rest/services/___FIBERNET___/FeatureServer/337/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ACC' from '___FIBERNET___'. FiberNet, City of Marshall",
+  "format": "declarative",
+  "id": "arcgis.7723b4a0f7e6.l337",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Fibernet \u2014 ACC",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7723b4a0f7e645faaa3d291d2da527e4",
+    "arcgisLayerId": 337,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7723b4a0f7e645faaa3d291d2da527e4",
+    "layerName": "ACC",
+    "license": "see upstream item/service terms",
+    "modified": 1648128624000,
+    "numViews": 59523,
+    "owner": "jskiles269",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/TrCMRSr9CBKziiBY/arcgis/rest/services/___FIBERNET___/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

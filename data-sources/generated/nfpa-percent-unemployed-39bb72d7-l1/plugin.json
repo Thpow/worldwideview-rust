@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Fh2bD9911cyi2gO2/arcgis/rest/services/NFPA/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Percent Unemployed' from 'NFPA'. NFPA",
+  "format": "declarative",
+  "id": "arcgis.39bb72d7d5fa.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NFPA \u2014 Percent Unemployed",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "39bb72d7d5fa437b9925e3c9838e54f4",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=39bb72d7d5fa437b9925e3c9838e54f4",
+    "layerName": "Percent Unemployed",
+    "license": "see upstream item/service terms",
+    "modified": 1632930707000,
+    "numViews": 47836,
+    "owner": "jbodell9",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Fh2bD9911cyi2gO2/arcgis/rest/services/NFPA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

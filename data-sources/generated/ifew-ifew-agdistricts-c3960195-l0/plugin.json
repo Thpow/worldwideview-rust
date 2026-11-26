@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XORNS2fPFySPlBgy/arcgis/rest/services/IFEW/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IFEW_Agdistricts' from 'IFEW'. This is a dataset developed for the IFEWs. The Ag data (animal and crop) are obtained from USDA quickstats. Nitrogen rates are obtained from the N fertilizer of Peiyu Cao research team. Considering the mentioned data our inputs, using Vishal's equations from 'System Modeling and Sensitivity Analysis of the Iowa Food-Water-Energy Nexus' we obtained ",
+  "format": "declarative",
+  "id": "arcgis.c3960195a27c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "IFEW \u2014 IFEW Agdistricts",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c3960195a27c41019185f02eee6ff6eb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c3960195a27c41019185f02eee6ff6eb",
+    "layerName": "IFEW_Agdistricts",
+    "license": "see upstream item/service terms",
+    "modified": 1668194859000,
+    "numViews": 44672,
+    "owner": "jbrittes@iastate.edu_ISUGISF",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XORNS2fPFySPlBgy/arcgis/rest/services/IFEW/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

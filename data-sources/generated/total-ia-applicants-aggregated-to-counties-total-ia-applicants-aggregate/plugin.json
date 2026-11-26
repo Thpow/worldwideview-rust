@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.fema.gov/arcgis/rest/services/FEMA/IA_Applicants/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Total IA Applicants Aggregated to ZipCode  (Apps > 10)' from 'Total IA Applicants Aggregated to Counties'. Individual Assistance Applicant, Eligibility Obligations and Inspections aggregated to zip code and county boundaries. Data is updated every morning at 3am. Approved amounts are not reflective of any adjustments to awards performed by FEMA Finance Center or US Treasury. NOTES: - Applicants_Valid can be mapped using the Total IA Applicants Aggregate",
+  "format": "declarative",
+  "id": "arcgis.fe3c13c5d648.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Total IA Applicants Aggregated to Counties \u2014 Total IA Applicants Aggregated to ZipCode (Apps >",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fe3c13c5d6484eb396cb22cd34f99494",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fe3c13c5d6484eb396cb22cd34f99494",
+    "layerName": "Total IA Applicants Aggregated to ZipCode  (Apps > 10)",
+    "license": "see upstream item/service terms",
+    "modified": 1756410759000,
+    "numViews": 42469,
+    "owner": "bts104831@bts.pinellas.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.fema.gov/arcgis/rest/services/FEMA/IA_Applicants/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

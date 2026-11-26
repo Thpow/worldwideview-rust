@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/ag0PQXb0mBxAuSZw/arcgis/rest/services/mpatt_hu_fisheries_groundfish/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Red Sea Urchin Filtered Cells (<5 Unique Vessels) 2007-2015' from 'mpatt_hu_fisheries_groundfish'. These datasets show the general spatial distribution of commercial fishing harvest and landed values by fishery on a 1km x 1km planning grid.",
+  "format": "declarative",
+  "id": "arcgis.2c2fbb0be0a1.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "mpatt hu fisheries groundfish",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2c2fbb0be0a145a6bca4dec394b97c0c",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2c2fbb0be0a145a6bca4dec394b97c0c",
+    "layerName": "Red Sea Urchin Filtered Cells (<5 Unique Vessels) 2007-2015",
+    "license": "see upstream item/service terms",
+    "modified": 1679512011000,
+    "numViews": 45818,
+    "owner": "seasketchuser1_mappocean",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/ag0PQXb0mBxAuSZw/arcgis/rest/services/mpatt_hu_fisheries_groundfish/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

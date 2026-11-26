@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/xtfQPw7zwSRPkcfN/arcgis/rest/services/HighValueFarmland/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'High_Value_Farm' from 'High Value Farmland'. High Value Farmland Overlay for Hood River County",
+  "format": "declarative",
+  "id": "arcgis.280fc1b0c110.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "High Value Farmland \u2014 High Value Farm",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "280fc1b0c11045738c24e9f32a1ad61b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=280fc1b0c11045738c24e9f32a1ad61b",
+    "layerName": "High_Value_Farm",
+    "license": "see upstream item/service terms",
+    "modified": 1750438330000,
+    "numViews": 223314,
+    "owner": "jake.edwards_HRC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/xtfQPw7zwSRPkcfN/arcgis/rest/services/HighValueFarmland/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/g7OtfotLzNoMMSUp/arcgis/rest/services/PPL_Masters_Active_Oil_Pipeline_20_and_Greater/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PPL_MASTERS_Active_Oil_Pipeline_20_and_Greater' from 'PPL Masters Active Oil Pipeline 20 and Greater'. PPL MASTERS Active Oil Pipeline 20\" and Greater Queried using Select*From TIMSTABS.PPL_MASTERS WHERE: STATUS_CODE = 'ACT' AND PROD_CODE in ( 'BLKO', 'COND', 'G/O', 'OIL', 'O/W', 'BLOH', 'OILH') AND PPL_SIZE_CODE >= '20'",
+  "format": "declarative",
+  "id": "arcgis.b338dc6387a6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "PPL Masters Active Oil Pipeline 20 and Greater",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b338dc6387a643f4b19aa25d97957b81",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b338dc6387a643f4b19aa25d97957b81",
+    "layerName": "PPL_MASTERS_Active_Oil_Pipeline_20_and_Greater",
+    "license": "see upstream item/service terms",
+    "modified": 1533731058000,
+    "numViews": 119400,
+    "owner": "coatsl@mms.gov_BOBSON",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/g7OtfotLzNoMMSUp/arcgis/rest/services/PPL_Masters_Active_Oil_Pipeline_20_and_Greater/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

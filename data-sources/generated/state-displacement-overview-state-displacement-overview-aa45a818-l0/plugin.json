@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/QYf5PkPqzJKVzrmF/arcgis/rest/services/State_Displacement_Overview/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'State_Displacement_Overview' from 'State_Displacement_Overview'.",
+  "format": "declarative",
+  "id": "arcgis.aa45a8187223.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "State Displacement Overview",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aa45a81872234d81824e80762624c155",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aa45a81872234d81824e80762624c155",
+    "layerName": "State_Displacement_Overview",
+    "license": "see upstream item/service terms",
+    "modified": 1713032593000,
+    "numViews": 39318,
+    "owner": "DTM_Sudan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/QYf5PkPqzJKVzrmF/arcgis/rest/services/State_Displacement_Overview/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

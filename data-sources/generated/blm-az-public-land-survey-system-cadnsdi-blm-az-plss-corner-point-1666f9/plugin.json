@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.blm.gov/azarcgis/rest/services/cadastral/BLM_AZ_PLSS/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BLM AZ PLSS Corner (Point)' from 'BLM AZ Public Land Survey System CadNSDI'. The purpose of this dataset is to inform Public Land Survey System (PLSS) Cadastral National Spatial Data Infrastructure (CadNSDI) users on the cadastral reference features that provide the basis and framework for parcel mapping and other mapping. This dataset contains PLSS townships, first division sections, second division aliquots, corners, inte",
+  "format": "declarative",
+  "id": "arcgis.1666f983e194.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "BLM AZ Public Land Survey System CadNSDI \u2014 BLM AZ PLSS Corner (Point)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1666f983e19448da8b472d60d6dcb96d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1666f983e19448da8b472d60d6dcb96d",
+    "layerName": "BLM AZ PLSS Corner (Point)",
+    "license": "see upstream item/service terms",
+    "modified": 1718388906000,
+    "numViews": 151949,
+    "owner": "blm_arcgis_hub_az",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.blm.gov/azarcgis/rest/services/cadastral/BLM_AZ_PLSS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

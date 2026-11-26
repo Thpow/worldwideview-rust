@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/yFolGKfONX3jIhpY/arcgis/rest/services/PovEdAtt_agol/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Education - BS or better' from 'PovEdAtt_agol'. Education, poverty and income by NKHD regions",
+  "format": "declarative",
+  "id": "arcgis.80e0c26b8396.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "PovEdAtt agol \u2014 Education - BS or better",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "80e0c26b83964555a1430c7a55a345f0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=80e0c26b83964555a1430c7a55a345f0",
+    "layerName": "Education - BS or better",
+    "license": "see upstream item/service terms",
+    "modified": 1528212818000,
+    "numViews": 48676,
+    "owner": "NKHDmapper",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/yFolGKfONX3jIhpY/arcgis/rest/services/PovEdAtt_agol/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/GlobalEVChargingStations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GlobalEVChargingStations' from 'Global EV Charging Stations'. This point feature contains geographic and attribute information for the purposes of depicting the locations of Northeastern University's Amenities - EV Charging Stations on Northeastern campuses. ",
+  "format": "declarative",
+  "id": "arcgis.651de1468414.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Global EV Charging Stations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "651de14684144bd8bd2ae53055d44266",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=651de14684144bd8bd2ae53055d44266",
+    "layerName": "GlobalEVChargingStations",
+    "license": "see upstream item/service terms",
+    "modified": 1739199035000,
+    "numViews": 83557,
+    "owner": "pref.gis.support",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/GlobalEVChargingStations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

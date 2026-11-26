@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/ecupH7bxameyeamw/arcgis/rest/services/Letters_of_Intent_07082022_WFL1/FeatureServer/19/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AT&T' from 'Letters_of_Intent_07082022_WFL1'. Updated for July 8th release",
+  "format": "declarative",
+  "id": "arcgis.d323b0026abb.l19",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "AT&T",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d323b0026abb4c6db5e480c21f212cc3",
+    "arcgisLayerId": 19,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d323b0026abb4c6db5e480c21f212cc3",
+    "layerName": "AT&T",
+    "license": "see upstream item/service terms",
+    "modified": 1793820100000,
+    "numViews": 220354,
+    "owner": "jschmaljohn@ctcnet.us_adeca",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/ecupH7bxameyeamw/arcgis/rest/services/Letters_of_Intent_07082022_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/t6lYS2Pmd8iVx1fy/arcgis/rest/services/rains_24_output_analysis/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'rains_24_output_analysis_polygons' from 'rains_24_output_analysis'. This layer presents a comprehensive analysis of rainfall impact across the Dominican Republic, produced by the ANACAONA automated system. It includes estimates of total and exposed population per municipality, based on national census boundaries intersected with forecasted 24-hour rainfall zones classified by intensity levels. The dataset also prov",
+  "format": "declarative",
+  "id": "arcgis.0ba17b925648.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "rains 24 output analysis \u2014 rains 24 output analysis polygons",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0ba17b92564843ad9d1f01ca5a8b372e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0ba17b92564843ad9d1f01ca5a8b372e",
+    "layerName": "rains_24_output_analysis_polygons",
+    "license": "see upstream item/service terms",
+    "modified": 1795695940000,
+    "numViews": 31823,
+    "owner": "eilhard.molina_unwfp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/t6lYS2Pmd8iVx1fy/arcgis/rest/services/rains_24_output_analysis/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

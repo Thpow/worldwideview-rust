@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/ecfVD60qV4qzSOuf/arcgis/rest/services/Lyme_Disease_05022022/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lyme_Disease_05022022' from 'Lyme Disease 05022022'.",
+  "format": "declarative",
+  "id": "arcgis.1825e930d02a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Lyme Disease 05022022",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1825e930d02a4e07ad6c82eb28268a9d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1825e930d02a4e07ad6c82eb28268a9d",
+    "layerName": "Lyme_Disease_05022022",
+    "license": "see upstream item/service terms",
+    "modified": 1729108221000,
+    "numViews": 44520,
+    "owner": "April.Holmes_idph",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/ecfVD60qV4qzSOuf/arcgis/rest/services/Lyme_Disease_05022022/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

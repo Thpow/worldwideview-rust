@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/o6oETlrWetREI1A2/arcgis/rest/services/Slave_Trade_Database_WFL1/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EmbarkationPoints_Counts' from 'Slave Trade Database_WFL1'. proportional and raw data of African Slave Trade",
+  "format": "declarative",
+  "id": "arcgis.537d1977efcc.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Slave Trade Database \u2014 Embarkation Points Counts",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "537d1977efcc432ebcdea0b642cdb576",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=537d1977efcc432ebcdea0b642cdb576",
+    "layerName": "EmbarkationPoints_Counts",
+    "license": "see upstream item/service terms",
+    "modified": 1583533423000,
+    "numViews": 40423,
+    "owner": "lauryn_carey@redlands.edu_univredlands",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/o6oETlrWetREI1A2/arcgis/rest/services/Slave_Trade_Database_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

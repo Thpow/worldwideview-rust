@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Canada_National_Railway_System_FEB2020/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NRWN_CA_2_0_JUNCTION' from 'National Railway Network in Canada'. National Railway Network feature service which includes tracks, structures, junctions, crossings, marker posts, and stations. Le produit RFN comprend les classes : segment de voie ferroviaire, croisement ferroviaire, gare, panneau de point milliaire.",
+  "format": "declarative",
+  "id": "arcgis.de027f9157ab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "National Railway Network in Canada \u2014 NRWN CA 2 0 Junction",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "de027f9157ab43e286dd7852f74ab2e8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=de027f9157ab43e286dd7852f74ab2e8",
+    "layerName": "NRWN_CA_2_0_JUNCTION",
+    "license": "see upstream item/service terms",
+    "modified": 1786628203000,
+    "numViews": 141842,
+    "owner": "EsriCanadaContent",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Canada_National_Railway_System_FEB2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/bpeS3swje8g57sok/arcgis/rest/services/Drainage_Data_Public_View/FeatureServer/15/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Catch Basin' from 'Drainage Data Public View'. Drainage utility data",
+  "format": "declarative",
+  "id": "arcgis.92324333339e.l15",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Drainage Data Public View \u2014 Catch Basin",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "92324333339e4bd78d06e50f9483cfb8",
+    "arcgisLayerId": 15,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=92324333339e4bd78d06e50f9483cfb8",
+    "layerName": "Catch Basin",
+    "license": "see upstream item/service terms",
+    "modified": 1774379643000,
+    "numViews": 202983,
+    "owner": "nbowen",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/bpeS3swje8g57sok/arcgis/rest/services/Drainage_Data_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/qzGaVFGfQxn25AYB/arcgis/rest/services/Centennial_Airport_Influence_Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Runways' from 'Centennial Airport Influence Map_WFL1'. Made on 3-7-23, with the latest authoritative data from the LGIM to feed into public facing map",
+  "format": "declarative",
+  "id": "arcgis.d28cab82503f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Centennial Airport Influence Map \u2014 Runways",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d28cab82503f47bb993c29e9cfb6b9f4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d28cab82503f47bb993c29e9cfb6b9f4",
+    "layerName": "Runways",
+    "license": "see upstream item/service terms",
+    "modified": 1787953625000,
+    "numViews": 43632,
+    "owner": "CentennialOpenData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/qzGaVFGfQxn25AYB/arcgis/rest/services/Centennial_Airport_Influence_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

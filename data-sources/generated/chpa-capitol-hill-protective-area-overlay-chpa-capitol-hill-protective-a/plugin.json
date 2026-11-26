@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/mMBpeYj0vPFotzbe/arcgis/rest/services/CHPA_Capitol_Hill_Protective_Area_Overlay/FeatureServer/33/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CHPA - Capitol Hill Protective Area Overlay' from 'CHPA Capitol Hill Protective Area Overlay'. Capitol Hill Protective Area Overlay District. See 21A.34.080. Limits height exceptions within the overlay. Source: City Mapworks server, Feb 2022.",
+  "format": "declarative",
+  "id": "arcgis.f5f429a7ef6b.l33",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CHPA - Capitol Hill Protective Area Overlay",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f5f429a7ef6b48a099a0684ebf35ca3e",
+    "arcgisLayerId": 33,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f5f429a7ef6b48a099a0684ebf35ca3e",
+    "layerName": "CHPA - Capitol Hill Protective Area Overlay",
+    "license": "see upstream item/service terms",
+    "modified": 1646102848000,
+    "numViews": 142032,
+    "owner": "daniel.echeverria_slcgov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/mMBpeYj0vPFotzbe/arcgis/rest/services/CHPA_Capitol_Hill_Protective_Area_Overlay/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

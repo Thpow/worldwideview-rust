@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/OnCt8XFWOgmkvMJE/arcgis/rest/services/20211003_SSI_Zone2_TeamC_Ian_Images/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Point layer' from '20211003_SSI_Zone2_TeamC_Ian_Images'. Post Hurricane Ian ground level imagery of damaged structures taken on October 3rd, 2022.",
+  "format": "declarative",
+  "id": "arcgis.0b0ff125207a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Point layer",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0b0ff125207a4bddbcc060de719bbfee",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0b0ff125207a4bddbcc060de719bbfee",
+    "layerName": "Point layer",
+    "license": "see upstream item/service terms",
+    "modified": 1664994174000,
+    "numViews": 85614,
+    "owner": "SanibelGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/OnCt8XFWOgmkvMJE/arcgis/rest/services/20211003_SSI_Zone2_TeamC_Ian_Images/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/t6lYS2Pmd8iVx1fy/arcgis/rest/services/rains_24_shelters_analysis/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'rains_24_shelters_analysis_points' from 'rains_24_shelters_analysis'. This layer shows an analysis of the exposure of official shelters to heavy and extreme rainfall scenarios in the Dominican Republic, using 24-hour forecast weather data. The information includes the location of each shelter within the accumulated rainfall zones, classified by intensity levels, as well as the estimated number of people who could be ",
+  "format": "declarative",
+  "id": "arcgis.4be291915d3b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "rains 24 shelters analysis \u2014 rains 24 shelters analysis points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4be291915d3b415ea18b86da9f63ed83",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4be291915d3b415ea18b86da9f63ed83",
+    "layerName": "rains_24_shelters_analysis_points",
+    "license": "see upstream item/service terms",
+    "modified": 1795695908000,
+    "numViews": 31092,
+    "owner": "eilhard.molina_unwfp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/t6lYS2Pmd8iVx1fy/arcgis/rest/services/rains_24_shelters_analysis/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

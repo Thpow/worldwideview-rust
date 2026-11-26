@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/911_CallsForService_2025/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CallsForService_CurrentYear' from '911 Calls For Service 2025'. This dataset represents the Police Emergency and Non-Emergency calls to 911 for the 2025 calendar year. This dataset is updated daily. NOTE: dates and times displayed in data are currently in Eastern Time minus four hours (ET-4) per platform settings, but data downloads in local Eastern Time (ET).",
+  "format": "declarative",
+  "id": "arcgis.ef0428b9a69e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "911 Calls For Service 2025 \u2014 Calls For Service CurrentYear",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ef0428b9a69e443991c0dd498ec3f352",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ef0428b9a69e443991c0dd498ec3f352",
+    "layerName": "CallsForService_CurrentYear",
+    "license": "see upstream item/service terms",
+    "modified": 1768497276000,
+    "numViews": 88109,
+    "owner": "baltimore_city",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/911_CallsForService_2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

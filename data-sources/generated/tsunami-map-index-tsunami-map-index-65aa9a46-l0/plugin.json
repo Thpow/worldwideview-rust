@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/tNJpAOha4mODLkXz/arcgis/rest/services/Tsunami_Map_Index/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tsunami Map Index' from 'Tsunami Map Index'. Outlines of Tsunami Evacuation Map Extents and links to PDFs",
+  "format": "declarative",
+  "id": "arcgis.65aa9a461e54.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tsunami Map Index",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "65aa9a461e5445f8938098e65394893b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=65aa9a461e5445f8938098e65394893b",
+    "layerName": "Tsunami Map Index",
+    "license": "see upstream item/service terms",
+    "modified": 1770236023000,
+    "numViews": 46351,
+    "owner": "jhayden",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/tNJpAOha4mODLkXz/arcgis/rest/services/Tsunami_Map_Index/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

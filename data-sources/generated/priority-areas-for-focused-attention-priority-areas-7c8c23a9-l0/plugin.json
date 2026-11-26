@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/DRQySz3VhPgOv7Bo/arcgis/rest/services/Tier2_PriorityAreas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Priority Areas' from 'Priority Areas for Focused Attention'. The Priority Area for Focused Attention represent 3.8 million acres of forested land in Montana in which there are significant forest health issues or wildfire risk.",
+  "format": "declarative",
+  "id": "arcgis.7c8c23a92759.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Priority Areas for Focused Attention \u2014 Priority Areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7c8c23a927594112bbb69c4d4a999ffb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7c8c23a927594112bbb69c4d4a999ffb",
+    "layerName": "Priority Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1683575160000,
+    "numViews": 212480,
+    "owner": "MontanaDNRC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/DRQySz3VhPgOv7Bo/arcgis/rest/services/Tier2_PriorityAreas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

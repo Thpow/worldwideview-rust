@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ALxeDxaeNjQo1Mf0/arcgis/rest/services/Waitaki_Coastal_Inundation_Hazard/FeatureServer/30/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WDCH2019_100_07_Extent' from 'Waitaki Coastal Inundation Hazard'. These layers display the inundation extent (modelled) across the populated areas of the Waitaki District coastline (Oamaru, Kakanui, Moeraki and Hampden) based on a 100 year average recurrence interval (ARI), extreme water levels (above mean sea level) and 3 different sea level rise scenarios (0.7, 1.1 and 1.3 m above present mean sea level).",
+  "format": "declarative",
+  "id": "arcgis.128044f22b0b.l30",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Waitaki Coastal Inundation Hazard",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "128044f22b0b4e5ba1945388def81b4d",
+    "arcgisLayerId": 30,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=128044f22b0b4e5ba1945388def81b4d",
+    "layerName": "WDCH2019_100_07_Extent",
+    "license": "see upstream item/service terms",
+    "modified": 1767914888000,
+    "numViews": 27893,
+    "owner": "OTAGOREGIONALCOUNCIL_ORCNZ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ALxeDxaeNjQo1Mf0/arcgis/rest/services/Waitaki_Coastal_Inundation_Hazard/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

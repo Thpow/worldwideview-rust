@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/kSZiBgsXsUF788NB/arcgis/rest/services/VaccineProviders_public_938945f7e4fe45a8b9a5074271fe3456/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'VaccineProviders' from 'VaccineProviders_public'. A feature layer view used to share vaccine distribution locations with the public.",
+  "format": "declarative",
+  "id": "arcgis.77aa99db9e9f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Vaccine Providers public \u2014 Vaccine Providers (PGAdmin)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "77aa99db9e9f4a20929ce89695f83df7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=77aa99db9e9f4a20929ce89695f83df7",
+    "layerName": "VaccineProviders",
+    "license": "see upstream item/service terms",
+    "modified": 1694697575000,
+    "numViews": 63686,
+    "owner": "PGAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/kSZiBgsXsUF788NB/arcgis/rest/services/VaccineProviders_public_938945f7e4fe45a8b9a5074271fe3456/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

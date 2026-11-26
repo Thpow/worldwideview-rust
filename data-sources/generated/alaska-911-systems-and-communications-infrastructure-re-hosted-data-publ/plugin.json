@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://maps.commerce.alaska.gov/server/rest/services/Hosted/Alaska_911_Systems_and_Communications_Infrastructure_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Public_Safety_Answering_Points' from 'Alaska 911 Systems and Communications Infrastructure Re-Hosted Data'. Re-Hosted Feature Layers of emergency 911 systems and telecommunications infrastructure to include mobile broadband deployment by technology type and by carrier. Public Safety Answering Points . This is not considered SOA DCRA key data and is likely out-of-date. It was originally compiled by the MatSu Borough and the State was asked to re-host the ",
+  "format": "declarative",
+  "id": "arcgis.97cd4f963f9c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Alaska 911 Systems and Communications Infrastructure Re-Hosted Data \u2014 Public Safety Answering",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "97cd4f963f9c445db2da4f3ed2505951",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=97cd4f963f9c445db2da4f3ed2505951",
+    "layerName": "Public_Safety_Answering_Points",
+    "license": "see upstream item/service terms",
+    "modified": 1786639294000,
+    "numViews": 27054,
+    "owner": "DCRAOpenData",
+    "packageVersion": 1,
+    "serviceUrl": "https://maps.commerce.alaska.gov/server/rest/services/Hosted/Alaska_911_Systems_and_Communications_Infrastructure_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

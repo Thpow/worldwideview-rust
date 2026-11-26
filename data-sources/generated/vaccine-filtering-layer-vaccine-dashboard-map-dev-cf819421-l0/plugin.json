@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/WzFsmainVTuD5KML/arcgis/rest/services/Vaccine_Base_Map_Minus_Select_Islands/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Vaccine Dashboard Map DEV' from 'Vaccine Filtering Layer'. Vaccine Base Map minus islands that extended past the international date line, used for filtering",
+  "format": "declarative",
+  "id": "arcgis.cf8194217464.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Vaccine Filtering Layer \u2014 Vaccine Dashboard Map DEV",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cf81942174644efca9f7ac62a93c2787",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cf81942174644efca9f7ac62a93c2787",
+    "layerName": "Vaccine Dashboard Map DEV",
+    "license": "see upstream item/service terms",
+    "modified": 1624481520000,
+    "numViews": 219648,
+    "owner": "dhss.covid.admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/WzFsmainVTuD5KML/arcgis/rest/services/Vaccine_Base_Map_Minus_Select_Islands/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

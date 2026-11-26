@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ixD30sld6F8MQ7V5/arcgis/rest/services/2018_WaterSMART_Projects_(POLYGONS)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WaterSMART Plans' from 'WaterSMART Plans'. Feature class depicts the WaterSMART polygon features for following programs: Basin Studies, Impact Assessments, Drought Contingency Plans, and Cooperative Watershed Management Program.",
+  "format": "declarative",
+  "id": "arcgis.35c87973d8e0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "WaterSMART Plans",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "35c87973d8e04db9b8c975c25affe734",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=35c87973d8e04db9b8c975c25affe734",
+    "layerName": "WaterSMART Plans",
+    "license": "see upstream item/service terms",
+    "modified": 1786034215000,
+    "numViews": 44718,
+    "owner": "Reclamation_Public",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ixD30sld6F8MQ7V5/arcgis/rest/services/2018_WaterSMART_Projects_(POLYGONS)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

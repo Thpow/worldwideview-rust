@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XSeYKQzfXnEgju9o/arcgis/rest/services/USA_tornado_patterns_1950_to_2016/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USA_tornado_patterns_1950_to_2016' from 'USA tornado patterns 1950 to 2016 - state level analysis'. Various parameters concerned with tornadoes e.g. fatalities, losses and so on.",
+  "format": "declarative",
+  "id": "arcgis.daa517f730d2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "USA tornado patterns 1950 to 2016 - state level analysis \u2014 USA tornado patterns 1950 to 2016",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "daa517f730d246d8ab5846ec6bd6a60b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=daa517f730d246d8ab5846ec6bd6a60b",
+    "layerName": "USA_tornado_patterns_1950_to_2016",
+    "license": "see upstream item/service terms",
+    "modified": 1664273282000,
+    "numViews": 37221,
+    "owner": "Katie_Education",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XSeYKQzfXnEgju9o/arcgis/rest/services/USA_tornado_patterns_1950_to_2016/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

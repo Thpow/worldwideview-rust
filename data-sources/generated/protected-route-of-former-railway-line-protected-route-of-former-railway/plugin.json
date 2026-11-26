@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/k6HWkz7DMAcnnYfV/arcgis/rest/services/MyMapService/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Protected Route of Former Railway Line' from 'Protected Route of Former Railway Line'. CDC Local Plan Protected Routes of Former Railway Lines",
+  "format": "declarative",
+  "id": "arcgis.b2e4b2014ecd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Protected Route of Former Railway Line",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b2e4b2014ecd4da59beee89dd67cdc6c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b2e4b2014ecd4da59beee89dd67cdc6c",
+    "layerName": "Protected Route of Former Railway Line",
+    "license": "see upstream item/service terms",
+    "modified": 1538582294000,
+    "numViews": 80743,
+    "owner": "jlamoen",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/k6HWkz7DMAcnnYfV/arcgis/rest/services/MyMapService/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

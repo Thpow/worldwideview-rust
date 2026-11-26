@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/EHJIZRZ77WzgIElO/arcgis/rest/services/NewDevelopmentActivityView/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Development Activity Cases' from 'Development Activity View'. The layer is for use in public facing maps.",
+  "format": "declarative",
+  "id": "arcgis.b7961dd4bb7b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Development Activity View \u2014 Development Activity Cases",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b7961dd4bb7b4db0861e16a5e61425f2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b7961dd4bb7b4db0861e16a5e61425f2",
+    "layerName": "Development Activity Cases",
+    "license": "see upstream item/service terms",
+    "modified": 1785428119000,
+    "numViews": 132656,
+    "owner": "jgianelle_pogis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/EHJIZRZ77WzgIElO/arcgis/rest/services/NewDevelopmentActivityView/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

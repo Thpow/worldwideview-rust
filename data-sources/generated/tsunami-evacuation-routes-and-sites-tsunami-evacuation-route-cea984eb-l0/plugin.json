@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.santamonica.gov/server/rest/services/Tsunami_Zone_and_Evacuation_Area/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tsunami Evacuation Route' from 'Tsunami Evacuation Routes and Sites'. Tsunami Evacuation Routes and Sites",
+  "format": "declarative",
+  "id": "arcgis.cea984ebd693.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Tsunami Evacuation Routes and Sites \u2014 Tsunami Evacuation Route",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cea984ebd693427583a14d1a42d9a94e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cea984ebd693427583a14d1a42d9a94e",
+    "layerName": "Tsunami Evacuation Route",
+    "license": "see upstream item/service terms",
+    "modified": 1789691204000,
+    "numViews": 97450,
+    "owner": "smgov_agoladmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.santamonica.gov/server/rest/services/Tsunami_Zone_and_Evacuation_Area/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

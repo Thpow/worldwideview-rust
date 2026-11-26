@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/R03h3Eye4i9N1jwC/arcgis/rest/services/Arrivals_Departures_Routes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Arrivals_Departures_Routes' from 'RSIP - Arrivals & Departures Flight Routes'. This is a line based feature layer displaying the flight arrival and departure routes of both O'Hare and Midway International Airports for a year. ",
+  "format": "declarative",
+  "id": "arcgis.15d678ca7109.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "RSIP - Arrivals & Departures Flight Routes \u2014 Arrivals Departures Routes",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "15d678ca7109482bb6fb6bd17b2ac1d5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=15d678ca7109482bb6fb6bd17b2ac1d5",
+    "layerName": "Arrivals_Departures_Routes",
+    "license": "see upstream item/service terms",
+    "modified": 1628712622000,
+    "numViews": 42316,
+    "owner": "Joseph.McHugh",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/R03h3Eye4i9N1jwC/arcgis/rest/services/Arrivals_Departures_Routes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

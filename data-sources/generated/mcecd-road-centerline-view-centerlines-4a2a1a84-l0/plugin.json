@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/PRoAPGnMSUqvTrzq/arcgis/rest/services/Road_Centerline_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Centerlines' from 'MCECD Road Centerline View'. This dataset view provides road centerline information within Montgomery County, sourced from the Montgomery County Emergency Communication District and provided to the Montgomery County GIS. Road centerlines represent the geometric centerlines of roadways and are essential for navigation, emergency response planning, and spatial analysis.",
+  "format": "declarative",
+  "id": "arcgis.4a2a1a84c710.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "MCECD Road Centerline View \u2014 Centerlines",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4a2a1a84c710407497ce5e3d7cfab958",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4a2a1a84c710407497ce5e3d7cfab958",
+    "layerName": "Centerlines",
+    "license": "see upstream item/service terms",
+    "modified": 1772577991000,
+    "numViews": 211470,
+    "owner": "GIS.Data_MOCO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/PRoAPGnMSUqvTrzq/arcgis/rest/services/Road_Centerline_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

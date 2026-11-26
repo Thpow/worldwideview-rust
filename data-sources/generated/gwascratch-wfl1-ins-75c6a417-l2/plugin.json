@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/sSesAQpGsgRwNIek/arcgis/rest/services/GWAscratch_WFL1/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ins' from 'GWAscratch_WFL1'. GWAscratch",
+  "format": "declarative",
+  "id": "arcgis.75c6a41781ae.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "GWAscratch \u2014 ins",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "75c6a41781ae4337a7641e3e78138360",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=75c6a41781ae4337a7641e3e78138360",
+    "layerName": "ins",
+    "license": "see upstream item/service terms",
+    "modified": 1767663227000,
+    "numViews": 131794,
+    "owner": "WERIGISAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/sSesAQpGsgRwNIek/arcgis/rest/services/GWAscratch_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

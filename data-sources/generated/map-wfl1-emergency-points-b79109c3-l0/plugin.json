@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/8Jz6gNJAysC9KT9W/arcgis/rest/services/Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Emergency Points' from 'Map_WFL1'. Fourth of July fireworks plan. ",
+  "format": "declarative",
+  "id": "arcgis.b79109c34476.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Map \u2014 Emergency Points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b79109c3447645b1bb1ac394d22d26d1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b79109c3447645b1bb1ac394d22d26d1",
+    "layerName": "Emergency Points",
+    "license": "see upstream item/service terms",
+    "modified": 1622640018000,
+    "numViews": 85377,
+    "owner": "progers_roswellga",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/8Jz6gNJAysC9KT9W/arcgis/rest/services/Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

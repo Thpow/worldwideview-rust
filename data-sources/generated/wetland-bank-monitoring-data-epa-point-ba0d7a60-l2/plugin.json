@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/TgFxeQvjFimdfccF/arcgis/rest/services/Wetland_Bank_Monitoring_Data/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EPA Point' from 'Wetland_Bank_Monitoring_Data'. Service contains data collected by wetland bank monitoring staff.",
+  "format": "declarative",
+  "id": "arcgis.ba0d7a60af09.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Wetland Bank Monitoring Data \u2014 EPA Point",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ba0d7a60af094654a0ee7ea112f72a56",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ba0d7a60af094654a0ee7ea112f72a56",
+    "layerName": "EPA Point",
+    "license": "see upstream item/service terms",
+    "modified": 1589509675000,
+    "numViews": 40792,
+    "owner": "aaronspence",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/TgFxeQvjFimdfccF/arcgis/rest/services/Wetland_Bank_Monitoring_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

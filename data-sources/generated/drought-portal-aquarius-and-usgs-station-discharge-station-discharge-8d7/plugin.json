@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/Drought_Portal_Aquarius_and_USGS_Station_Discharge_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'station_discharge' from 'Drought Portal Aquarius and USGS Station Discharge'. Hydrometric data for selected stations in BC (Aquarius) and Washington State (USGS). Discharge (m3/s) maximum, minimum and median for the previous day (PST). Updated daily.",
+  "format": "declarative",
+  "id": "arcgis.8d7ef7991a0f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Drought Portal Aquarius and USGS Station Discharge",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8d7ef7991a0f4a728cf28832b8566f21",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8d7ef7991a0f4a728cf28832b8566f21",
+    "layerName": "station_discharge",
+    "license": "see upstream item/service terms",
+    "modified": 1783362916000,
+    "numViews": 82709,
+    "owner": "PX.SCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/Drought_Portal_Aquarius_and_USGS_Station_Discharge_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

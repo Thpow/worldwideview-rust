@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/TZcrgU6CIbqWt9Qv/arcgis/rest/services/aleas_cotiers_potentiels/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'C\u00f4te potentiellement soumise \u00e0 l'al\u00e9a \u00e9rosion' from 'Al\u00e9as c\u00f4tiers potentiels'. Al\u00e9as c\u00f4tiers potentiels de Nouvelle-Cal\u00e9donie (\u00e9rosion c\u00f4ti\u00e8re, submersion marine et mouvement de terrain)",
+  "format": "declarative",
+  "id": "arcgis.56b4a818170a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Al\u00e9as c\u00f4tiers potentiels \u2014 C\u00f4te potentiellement soumise \u00e0 l'al\u00e9a \u00e9rosion",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "56b4a818170a489f969b894e54aab71b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=56b4a818170a489f969b894e54aab71b",
+    "layerName": "C\u00f4te potentiellement soumise \u00e0 l'al\u00e9a \u00e9rosion",
+    "license": "see upstream item/service terms",
+    "modified": 1793660586000,
+    "numViews": 86439,
+    "owner": "explo_carto",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/TZcrgU6CIbqWt9Qv/arcgis/rest/services/aleas_cotiers_potentiels/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

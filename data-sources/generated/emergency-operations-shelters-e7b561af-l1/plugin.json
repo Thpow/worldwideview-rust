@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/EPmd9E80DVjVOYp6/arcgis/rest/services/Emergency_Operations/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SHELTERS' from 'Emergency Operations'. Emergency Operations",
+  "format": "declarative",
+  "id": "arcgis.e7b561afe407.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Emergency Operations \u2014 Shelters",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e7b561afe4074178895a209d08998064",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e7b561afe4074178895a209d08998064",
+    "layerName": "SHELTERS",
+    "license": "see upstream item/service terms",
+    "modified": 1616982530000,
+    "numViews": 25106,
+    "owner": "strapolino",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/EPmd9E80DVjVOYp6/arcgis/rest/services/Emergency_Operations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

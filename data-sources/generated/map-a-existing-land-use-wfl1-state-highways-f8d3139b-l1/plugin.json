@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/HJ1Z3NQLG9PpeyHj/arcgis/rest/services/Map_A_Existing_Land_Use_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'State Highways' from 'Map A_Existing Land Use_WFL1'. Map A from the Comprehensive Plan. Existing land use determined from parcels information and satellite imagery.",
+  "format": "declarative",
+  "id": "arcgis.f8d3139badce.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polyline"
+  ],
+  "name": "Map A Existing Land Use \u2014 State Highways",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f8d3139badce45928f4db35c4dbbf24a",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f8d3139badce45928f4db35c4dbbf24a",
+    "layerName": "State Highways",
+    "license": "see upstream item/service terms",
+    "modified": 1596835460000,
+    "numViews": 31109,
+    "owner": "rporth1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/HJ1Z3NQLG9PpeyHj/arcgis/rest/services/Map_A_Existing_Land_Use_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

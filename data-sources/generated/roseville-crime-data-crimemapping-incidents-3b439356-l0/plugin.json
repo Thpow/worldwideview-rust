@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/yIZWbv8PF0WADSXn/arcgis/rest/services/CrimeMapping/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CrimeMapping_Incidents' from 'Roseville Crime Data'. Roseville crime map data",
+  "format": "declarative",
+  "id": "arcgis.3b439356bf26.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Roseville Crime Data \u2014 Crime Mapping Incidents",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3b439356bf264e6daf0562f88e8846be",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3b439356bf264e6daf0562f88e8846be",
+    "layerName": "CrimeMapping_Incidents",
+    "license": "see upstream item/service terms",
+    "modified": 1779135063000,
+    "numViews": 77996,
+    "owner": "CityofRoseville",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/yIZWbv8PF0WADSXn/arcgis/rest/services/CrimeMapping/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

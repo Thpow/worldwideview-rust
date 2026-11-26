@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/YOSE_HYDRO_HydroMetStations_pt/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hydromet Stations (Yosemite)' from 'Yosemite National Park - HydroMet Stations'. Hydrometeorological (HydroMet) station locations for all stations that appear on the current conditions map of the Yosemite Observer Physical Sciences Dashboard. HydroMet Station Sensor Data can be joined to locations via the FEATUREID column. HydroMet stations provide real-time data on weather metrics such as: snow depth, precipitation, solar radi",
+  "format": "declarative",
+  "id": "arcgis.f0cfa71dacfa.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Yosemite National Park - HydroMet Stations \u2014 Hydromet Stations (Yosemite)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f0cfa71dacfa4c1cbed82b45c4731e25",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f0cfa71dacfa4c1cbed82b45c4731e25",
+    "layerName": "Hydromet Stations (Yosemite)",
+    "license": "see upstream item/service terms",
+    "modified": 1785452874000,
+    "numViews": 93737,
+    "owner": "YOSE_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/YOSE_HYDRO_HydroMetStations_pt/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

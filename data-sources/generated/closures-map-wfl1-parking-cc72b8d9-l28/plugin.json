@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/04HiymDgLlsbhaV4/arcgis/rest/services/Closures_Map_WFL1/FeatureServer/28/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Parking' from 'Closures Map_WFL1'. Closures Map for Omaha Streetcar Traffic Impact StoryMap",
+  "format": "declarative",
+  "id": "arcgis.cc72b8d97e3b.l28",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Closures Map \u2014 Parking",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cc72b8d97e3b42a48f9dfce964c3b6ef",
+    "arcgisLayerId": 28,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cc72b8d97e3b42a48f9dfce964c3b6ef",
+    "layerName": "Parking",
+    "license": "see upstream item/service terms",
+    "modified": 1764964026000,
+    "numViews": 212365,
+    "owner": "Adesola.Ibitoye@hdrinc.com_HDR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/04HiymDgLlsbhaV4/arcgis/rest/services/Closures_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

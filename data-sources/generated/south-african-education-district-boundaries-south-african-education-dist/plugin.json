@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/jbdCPRrwkIrZb0KZ/arcgis/rest/services/RSA_Education_Districts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'South_African_Education_Districts' from 'South African Education District Boundaries'. This dataset demarcates the boundaries of the education districts across South Africa. Education districts differ greatly in terms of their geographical size, number of schools served and the poverty profile of communities they encompass. There are 86 districts at present, most of which are based on district municipalities or sub-divisions thereof.",
+  "format": "declarative",
+  "id": "arcgis.84c3cce18ef4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "South African Education District Boundaries \u2014 South African Education Districts",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "84c3cce18ef44ce3874bec80a580346b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=84c3cce18ef44ce3874bec80a580346b",
+    "layerName": "South_African_Education_Districts",
+    "license": "see upstream item/service terms",
+    "modified": 1657273548000,
+    "numViews": 182710,
+    "owner": "Curation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/jbdCPRrwkIrZb0KZ/arcgis/rest/services/RSA_Education_Districts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

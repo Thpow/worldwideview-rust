@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/DLryYCwhA8W7Jq7Q/arcgis/rest/services/Common_Layers_Final/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Potentially Contaminated Site Locations' from 'Common Layers'. Low Impact Development (LID) Infeasibility common layers consist of a number of products used in the creation of LID Best Management Practice (BMP) datasets.",
+  "format": "declarative",
+  "id": "arcgis.bae0fc7bf941.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Common Layers \u2014 Potentially Contaminated Site Locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bae0fc7bf9414c1bb5d94b6c675fe3a5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bae0fc7bf9414c1bb5d94b6c675fe3a5",
+    "layerName": "Potentially Contaminated Site Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1591634587000,
+    "numViews": 47400,
+    "owner": "gissupport_seatac",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/DLryYCwhA8W7Jq7Q/arcgis/rest/services/Common_Layers_Final/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

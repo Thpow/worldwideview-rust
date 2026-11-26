@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/rEINlaT4LOS0V47X/arcgis/rest/services/203186_TC_LimitsandTrafficData/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BC Cruise Ship Routes' from '203186_TC_LimitsandTrafficData'. Limits and traffic data combined from multiple sources.",
+  "format": "declarative",
+  "id": "arcgis.987b625a7b12.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "203186 TC Limitsand Traffic Data \u2014 BC Cruise Ship Routes",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "987b625a7b124455ae0223ae0ae44162",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=987b625a7b124455ae0223ae0ae44162",
+    "layerName": "BC Cruise Ship Routes",
+    "license": "see upstream item/service terms",
+    "modified": 1610123771000,
+    "numViews": 125337,
+    "owner": "jhunter_maps_dillon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/rEINlaT4LOS0V47X/arcgis/rest/services/203186_TC_LimitsandTrafficData/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

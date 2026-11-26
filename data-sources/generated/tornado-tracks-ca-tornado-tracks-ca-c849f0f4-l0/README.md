@@ -1,0 +1,19 @@
+# tornado tracks CA
+
+WorldWideView Rust data-source package for `arcgis.c849f0f4586c.l0`.
+
+ArcGIS FeatureServer layer 'tornado_tracks_CA' from 'tornado_tracks_CA'.
+
+- ArcGIS item: https://www.arcgis.com/home/item.html?id=c849f0f4586c4f2e849a82875e839199
+- Service: https://services1.arcgis.com/RCT9RCgW4FY2e7Dk/arcgis/rest/services/tornado_tracks_CA/FeatureServer
+- Layer: `tornado_tracks_CA` (`esriGeometryPolyline`)
+- Owner: `amere003_ucr`
+- Runtime contract: `plugin.json`
+- Format adapter: `arcgis-json`
+- License/terms: see the upstream ArcGIS item and service metadata
+
+This generated directory is repo-ready. It can be split or copied into its own
+private git repository and cloned under `data-sources/`; WorldWideView Rust
+loads any directory containing `plugin.json` through `WWV_DATA_SOURCE_DIRS`.
+Re-run `tools/harvest_arcgis_sources.py` in the monorepo to refresh generated
+metadata and query settings when upstream services change.

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/35T2FAnjA7GU1K13/arcgis/rest/services/I_80_Utility_Conflicts_and_Land_Acquisition_Tracker_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Potential Utility Conflict' from 'I_80 Utility Conflicts and Land Acquisition Tracker_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.d62fa221156a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "I 80 Utility Conflicts and Land Acquisition Tracker \u2014 Potential Utility Conflict",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d62fa221156a4f9394aa4075899cfbda",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d62fa221156a4f9394aa4075899cfbda",
+    "layerName": "Potential Utility Conflict",
+    "license": "see upstream item/service terms",
+    "modified": 1741539439000,
+    "numViews": 50826,
+    "owner": "Peralte-Clark",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/35T2FAnjA7GU1K13/arcgis/rest/services/I_80_Utility_Conflicts_and_Land_Acquisition_Tracker_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

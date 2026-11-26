@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/26j4Vi9jWPFXTsxU/arcgis/rest/services/Lake_wshd_priorities_base_12_1_23/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RIM Program Rivers (CWF)' from 'mississippi_headwaters_priority_areas_12_1_23'. Priority Lakes and Watersheds in Upper Mississippi Basin (from 1w1p, et. al)",
+  "format": "declarative",
+  "id": "arcgis.a60a47947285.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "mississippi headwaters priority areas 12 1 23 \u2014 RIM Program Rivers (CWF)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a60a4794728540f2aa2bbe6a7ba8cf94",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a60a4794728540f2aa2bbe6a7ba8cf94",
+    "layerName": "RIM Program Rivers (CWF)",
+    "license": "see upstream item/service terms",
+    "modified": 1732717479000,
+    "numViews": 61602,
+    "owner": "brinks31",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/26j4Vi9jWPFXTsxU/arcgis/rest/services/Lake_wshd_priorities_base_12_1_23/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

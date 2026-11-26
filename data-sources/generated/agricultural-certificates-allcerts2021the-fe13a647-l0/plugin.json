@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/DeAHiU8MYwLXItRZ/arcgis/rest/services/Agricultural_Certificates/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AllCerts2021THE' from 'Agricultural Certificates'. Certified Members as of 2021, divided by crop groupings as of May 2021",
+  "format": "declarative",
+  "id": "arcgis.fe13a647b41e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Agricultural Certificates \u2014 All Certs2021 THE",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fe13a647b41e4a5bb90dd8e8b1d49d35",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fe13a647b41e4a5bb90dd8e8b1d49d35",
+    "layerName": "AllCerts2021THE",
+    "license": "see upstream item/service terms",
+    "modified": 1656445500000,
+    "numViews": 65005,
+    "owner": "Acramer_RAGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/DeAHiU8MYwLXItRZ/arcgis/rest/services/Agricultural_Certificates/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

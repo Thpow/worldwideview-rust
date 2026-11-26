@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0ZRg6WRC7mxSLyKX/arcgis/rest/services/Hirz_and_Delta_Fire_Perimeter/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hirz and Delta Wildfire Perimeter' from 'Hirz and Delta Fire Perimeter (Last update September 9th)'. LAST UPDATE Sept 9th. Hirz and Delta Fire Perimeter published from GIS data posted to the NIFC FTP Site. It is likely based on overnight infrared flights and adjusted based on other field observations. See Description for latest update.",
+  "format": "declarative",
+  "id": "arcgis.42689b097f85.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Hirz and Delta Fire Perimeter (Last update September 9th) \u2014 Hirz and Delta Wildfire Perimeter",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "42689b097f8547cf9a29e7d52176dcca",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=42689b097f8547cf9a29e7d52176dcca",
+    "layerName": "Hirz and Delta Wildfire Perimeter",
+    "license": "see upstream item/service terms",
+    "modified": 1559184595000,
+    "numViews": 38408,
+    "owner": "pdoherty_napsg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0ZRg6WRC7mxSLyKX/arcgis/rest/services/Hirz_and_Delta_Fire_Perimeter/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

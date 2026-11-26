@@ -6,7 +6,7 @@ on:
       target:
         description: Generated ArcGIS package target
         required: true
-        default: "5000"
+        default: "12000"
       socrata_target:
         description: Generated Socrata package target
         required: true
@@ -38,7 +38,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Synchronize source packages
-        run: python3 tools/sync_data_sources.py --target ${{ github.event.inputs.target || '5000' }} --socrata-target ${{ github.event.inputs.socrata_target || '1000' }} --opendatasoft-target ${{ github.event.inputs.opendatasoft_target || '500' }} --ckan-arcgis-target ${{ github.event.inputs.ckan_arcgis_target || '250' }}
+        run: python3 tools/sync_data_sources.py --target ${{ github.event.inputs.target || '12000' }} --socrata-target ${{ github.event.inputs.socrata_target || '1000' }} --opendatasoft-target ${{ github.event.inputs.opendatasoft_target || '500' }} --ckan-arcgis-target ${{ github.event.inputs.ckan_arcgis_target || '250' }}
       - name: Validate ingestion adapters and manifests
         run: cargo test -p wwv-ingest
       - name: Create update branch and PR

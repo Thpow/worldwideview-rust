@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/QKYMUk2TeCCTQvcy/arcgis/rest/services/Allan_Water_Fishery/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Allan Water Fishery' from 'Allan Water Fishery'. allan",
+  "format": "declarative",
+  "id": "arcgis.ebdcb2917f40.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Allan Water Fishery",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ebdcb2917f404b29813bcffb90928a63",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ebdcb2917f404b29813bcffb90928a63",
+    "layerName": "Allan Water Fishery",
+    "license": "see upstream item/service terms",
+    "modified": 1701769396000,
+    "numViews": 33755,
+    "owner": "trust2_ForthRT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/QKYMUk2TeCCTQvcy/arcgis/rest/services/Allan_Water_Fishery/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

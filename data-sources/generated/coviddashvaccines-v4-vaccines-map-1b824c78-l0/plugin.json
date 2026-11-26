@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/IFfZzsUkSirJaEqg/arcgis/rest/services/COVIDDashVaccines_v4/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Vaccines_map' from 'COVIDDashVaccines_v4'.",
+  "format": "declarative",
+  "id": "arcgis.1b824c785516.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "COVID Dash Vaccines \u2014 Vaccines map",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1b824c785516400e87b574d34ae60b8a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1b824c785516400e87b574d34ae60b8a",
+    "layerName": "Vaccines_map",
+    "license": "see upstream item/service terms",
+    "modified": 1629399954000,
+    "numViews": 98209,
+    "owner": "hrpdcgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/IFfZzsUkSirJaEqg/arcgis/rest/services/COVIDDashVaccines_v4/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

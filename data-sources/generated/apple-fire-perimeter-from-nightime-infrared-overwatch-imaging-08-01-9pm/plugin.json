@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0ZRg6WRC7mxSLyKX/arcgis/rest/services/Apple_Fire_Perimeter_From_Nightime_Infrared_20200801_2100_Heat_Perimeter/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Apple_Fire_Perimeter_From_Nightime_Infrared_20200801_2100_Heat_Perimeter' from 'Apple Fire Perimeter From Nightime Infrared (Overwatch Imaging 08/01 9PM)'. Fire: Apple Briefing Date: 20200802 Imagery Date: 20200801 Imagery Time: 2100 ",
+  "format": "declarative",
+  "id": "arcgis.e38bacf20f9b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Apple Fire Perimeter From Nightime Infrared (Overwatch Imaging 08/01 9PM) \u2014 Apple Fire",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e38bacf20f9b4103abd4edc93b5ff082",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e38bacf20f9b4103abd4edc93b5ff082",
+    "layerName": "Apple_Fire_Perimeter_From_Nightime_Infrared_20200801_2100_Heat_Perimeter",
+    "license": "see upstream item/service terms",
+    "modified": 1596473996000,
+    "numViews": 33571,
+    "owner": "pdoherty_napsg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0ZRg6WRC7mxSLyKX/arcgis/rest/services/Apple_Fire_Perimeter_From_Nightime_Infrared_20200801_2100_Heat_Perimeter/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/West_Virginia_Parking_Areas/FeatureServer/38/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Parking' from 'West Virginia Parking Areas'. This dataset represents designated parking areas associated with public lands in West Virginia, including hunter access parking (such as on Wildlife Management Areas and State Forests) and general parking (such as on State Parks, Wildlife Viewing Areas, and other public recreation sites).",
+  "format": "declarative",
+  "id": "arcgis.bed0e0cd6a30.l38",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "West Virginia Parking Areas \u2014 Parking",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bed0e0cd6a3045a49dabcb023248299f",
+    "arcgisLayerId": 38,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bed0e0cd6a3045a49dabcb023248299f",
+    "layerName": "Parking",
+    "license": "see upstream item/service terms",
+    "modified": 1793113965000,
+    "numViews": 159552,
+    "owner": "bbachman_WVDNR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/West_Virginia_Parking_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

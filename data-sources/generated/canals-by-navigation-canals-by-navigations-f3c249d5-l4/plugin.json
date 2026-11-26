@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/DknzyjEEie5tEW0u/arcgis/rest/services/Canals_by_Navigation_(Lines)/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Canals by navigations' from 'Canals by Navigation'. Line dataset showing canals/waterways by named navigation on the Trust network as recorded in our master database by Trust engineers/inspectors.",
+  "format": "declarative",
+  "id": "arcgis.f3c249d59f0b.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Canals by Navigation \u2014 Canals by navigations",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f3c249d59f0b464d8b09d25e39305a99",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f3c249d59f0b464d8b09d25e39305a99",
+    "layerName": "Canals by navigations",
+    "license": "see upstream item/service terms",
+    "modified": 1689843615000,
+    "numViews": 191461,
+    "owner": "gis_bw",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/DknzyjEEie5tEW0u/arcgis/rest/services/Canals_by_Navigation_(Lines)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

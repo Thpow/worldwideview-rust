@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/J8errK5dyxu7Xjf7/arcgis/rest/services/RegionalPolicyStatement/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Coastal Environment' from 'Regional Policy Statement'. The Regional Policy Statement shows the broad direction for managing Northland's natural and physical resources. These include land, water, air, soil, minerals, plants, animals and all built structures in the Northland region. ",
+  "format": "declarative",
+  "id": "arcgis.58acf642bbe4.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Regional Policy Statement \u2014 Coastal Environment",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "58acf642bbe4481aaec7ffd566541f22",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=58acf642bbe4481aaec7ffd566541f22",
+    "layerName": "Coastal Environment",
+    "license": "see upstream item/service terms",
+    "modified": 1597974455000,
+    "numViews": 98969,
+    "owner": "NRC_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/J8errK5dyxu7Xjf7/arcgis/rest/services/RegionalPolicyStatement/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

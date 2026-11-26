@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/p44fQSGBTnSRR4hh/arcgis/rest/services/SBD/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer '83spec_bus_dist' from 'SBD'. Special Business District",
+  "format": "declarative",
+  "id": "arcgis.a4823ccfb9e2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "SBD \u2014 83spec bus dist",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a4823ccfb9e24756b47bdfa76f077ff4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a4823ccfb9e24756b47bdfa76f077ff4",
+    "layerName": "83spec_bus_dist",
+    "license": "see upstream item/service terms",
+    "modified": 1784722317000,
+    "numViews": 115013,
+    "owner": "Chuckwl",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/p44fQSGBTnSRR4hh/arcgis/rest/services/SBD/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

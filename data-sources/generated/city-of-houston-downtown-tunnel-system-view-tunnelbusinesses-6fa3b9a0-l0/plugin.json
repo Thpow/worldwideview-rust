@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/eTnR8egNkl9d8CQM/arcgis/rest/services/City_of_Houston_Downtown_Tunnel_System_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TunnelBusinesses' from 'City of Houston Downtown Tunnel System_view'. City of Houston Downtown Tunnels and Business. Includes access points into the buildings from the street and the way down into the tunnels.",
+  "format": "declarative",
+  "id": "arcgis.6fa3b9a0e0fb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "City of Houston Downtown Tunnel System view \u2014 Tunnel Businesses",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6fa3b9a0e0fb4762a731265b3022854a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6fa3b9a0e0fb4762a731265b3022854a",
+    "layerName": "TunnelBusinesses",
+    "license": "see upstream item/service terms",
+    "modified": 1782527635000,
+    "numViews": 100780,
+    "owner": "HPDGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/eTnR8egNkl9d8CQM/arcgis/rest/services/City_of_Houston_Downtown_Tunnel_System_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

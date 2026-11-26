@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HbzrdBZjOwNHp70P/arcgis/rest/services/MBDC_20150911/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MCPS_Schools' from 'MBDC_20150911'. Montgomery County Median Income by 2010 Census Tract (ACS 2013-2009 5-yr estimate)",
+  "format": "declarative",
+  "id": "arcgis.7637a341cd24.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "MCPS Schools",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7637a341cd24482eadec3432f3fc3b59",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7637a341cd24482eadec3432f3fc3b59",
+    "layerName": "MCPS_Schools",
+    "license": "see upstream item/service terms",
+    "modified": 1551358278000,
+    "numViews": 139157,
+    "owner": "nicholas.holdzkom",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HbzrdBZjOwNHp70P/arcgis/rest/services/MBDC_20150911/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

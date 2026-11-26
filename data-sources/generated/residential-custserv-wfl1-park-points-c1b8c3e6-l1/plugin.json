@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/2fSaZ65WLJiNAJwJ/arcgis/rest/services/Residential_CustServ_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'park points' from 'Residential_CustServ_WFL1'. Residential_CustServ",
+  "format": "declarative",
+  "id": "arcgis.c1b8c3e64e17.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Residential CustServ \u2014 park points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c1b8c3e64e17432f815c9b61c44ce540",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c1b8c3e64e17432f815c9b61c44ce540",
+    "layerName": "park points",
+    "license": "see upstream item/service terms",
+    "modified": 1612892769000,
+    "numViews": 208475,
+    "owner": "WebsterGroves",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/2fSaZ65WLJiNAJwJ/arcgis/rest/services/Residential_CustServ_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

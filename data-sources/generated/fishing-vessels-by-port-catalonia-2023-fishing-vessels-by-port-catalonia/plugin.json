@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/jQx3MSUVUlE1Xz9I/arcgis/rest/services/Fishing_Vessels_by_Port_(Catalonia_2023)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fishing_Vessels_by_Port_(Catalonia_2023)' from 'Fishing Vessels by Port (Catalonia 2023)'.",
+  "format": "declarative",
+  "id": "arcgis.533222239ab1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Fishing Vessels by Port (Catalonia 2023)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "533222239ab14af1971faa41f8affa22",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=533222239ab14af1971faa41f8affa22",
+    "layerName": "Fishing_Vessels_by_Port_(Catalonia_2023)",
+    "license": "see upstream item/service terms",
+    "modified": 1783721167000,
+    "numViews": 40042,
+    "owner": "NGS_main_gengeo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/jQx3MSUVUlE1Xz9I/arcgis/rest/services/Fishing_Vessels_by_Port_(Catalonia_2023)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

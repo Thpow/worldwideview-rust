@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.crowwing.us/cwc_external_main/rest/services/AssessmentInformation/TaxParcels_public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tax Parcel' from 'Tax Parcels'. Real property areas combined with assessing and tax information.",
+  "format": "declarative",
+  "id": "arcgis.ddbb1314362a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Tax Parcels \u2014 Tax Parcel (nate.r21)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ddbb1314362a4ae49ed9566135f72536",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ddbb1314362a4ae49ed9566135f72536",
+    "layerName": "Tax Parcel",
+    "license": "see upstream item/service terms",
+    "modified": 1712077164000,
+    "numViews": 59580,
+    "owner": "nate.r21",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.crowwing.us/cwc_external_main/rest/services/AssessmentInformation/TaxParcels_public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

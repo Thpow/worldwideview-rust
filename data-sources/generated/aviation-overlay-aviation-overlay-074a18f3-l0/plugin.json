@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/VfOwt1fngp5cVBlk/arcgis/rest/services/Aviation_Overlay/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Aviation Overlay' from 'Aviation_Overlay'. City of Eloy Aviation Overlay",
+  "format": "declarative",
+  "id": "arcgis.074a18f3c428.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Aviation Overlay",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "074a18f3c4284a7ca5c7094d8fedc054",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=074a18f3c4284a7ca5c7094d8fedc054",
+    "layerName": "Aviation Overlay",
+    "license": "see upstream item/service terms",
+    "modified": 1779232310000,
+    "numViews": 29295,
+    "owner": "kfewell@eloyaz.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/VfOwt1fngp5cVBlk/arcgis/rest/services/Aviation_Overlay/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

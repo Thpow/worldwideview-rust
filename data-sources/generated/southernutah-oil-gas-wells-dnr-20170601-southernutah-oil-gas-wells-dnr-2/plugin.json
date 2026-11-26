@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/F4iYwOOvXLYhkPXF/arcgis/rest/services/SouthernUtah_Oil_Gas_Wells_DNR_20170601/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SouthernUtah_Oil_Gas_Wells_DNR_20170601' from 'SouthernUtah_Oil_Gas_Wells_DNR_20170601'. Oil and gas wells in southern Utah. Source: Utah DNR. Updated 6/1/17.",
+  "format": "declarative",
+  "id": "arcgis.450bc2ce84b6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Southern Utah Oil Gas Wells DNR 20170601",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "450bc2ce84b644b9929f5724f8eef27b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=450bc2ce84b644b9929f5724f8eef27b",
+    "layerName": "SouthernUtah_Oil_Gas_Wells_DNR_20170601",
+    "license": "see upstream item/service terms",
+    "modified": 1680214025000,
+    "numViews": 44124,
+    "owner": "OA_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/F4iYwOOvXLYhkPXF/arcgis/rest/services/SouthernUtah_Oil_Gas_Wells_DNR_20170601/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

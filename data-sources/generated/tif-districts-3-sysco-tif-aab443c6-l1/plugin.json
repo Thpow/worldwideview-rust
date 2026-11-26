@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Cxl8RQ4PEBjdRbtW/arcgis/rest/services/TIF_Districts/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '#3 Sysco TIF' from 'TIF Districts'. TIF Districts 2026",
+  "format": "declarative",
+  "id": "arcgis.aab443c65f27.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "TIF Districts \u2014 #3 Sysco TIF",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aab443c65f2742ce9fc522a564d3971d",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aab443c65f2742ce9fc522a564d3971d",
+    "layerName": "#3 Sysco TIF",
+    "license": "see upstream item/service terms",
+    "modified": 1779829576000,
+    "numViews": 222441,
+    "owner": "admin_westbrook",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Cxl8RQ4PEBjdRbtW/arcgis/rest/services/TIF_Districts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

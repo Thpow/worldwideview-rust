@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Z97DqGCAX2zfV5Ss/arcgis/rest/services/AMRR_StoryMaps_Collection_Features_WFL1/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Crash hotspots' from 'AMRR_StoryMaps_Collection_Features_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.6ced6a6a1c15.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "AMRR StoryMaps Collection Features \u2014 Crash hotspots",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6ced6a6a1c1548679baaa1dc0bc36306",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6ced6a6a1c1548679baaa1dc0bc36306",
+    "layerName": "Crash hotspots",
+    "license": "see upstream item/service terms",
+    "modified": 1756907891000,
+    "numViews": 69802,
+    "owner": "Akshita_Velpuru",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Z97DqGCAX2zfV5Ss/arcgis/rest/services/AMRR_StoryMaps_Collection_Features_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

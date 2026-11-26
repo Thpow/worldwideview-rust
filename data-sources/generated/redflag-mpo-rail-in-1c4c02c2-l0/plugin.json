@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/SRuaqVyoD8TEQJga/arcgis/rest/services/RedFlag/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MPO_Rail_In' from 'RedFlag'. Red Flag Ply line",
+  "format": "declarative",
+  "id": "arcgis.1c4c02c2158a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "RedFlag \u2014 MPO Rail In",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1c4c02c2158a41c4b22078e6cb2f3ae8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1c4c02c2158a41c4b22078e6cb2f3ae8",
+    "layerName": "MPO_Rail_In",
+    "license": "see upstream item/service terms",
+    "modified": 1768330650000,
+    "numViews": 25925,
+    "owner": "zher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/SRuaqVyoD8TEQJga/arcgis/rest/services/RedFlag/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

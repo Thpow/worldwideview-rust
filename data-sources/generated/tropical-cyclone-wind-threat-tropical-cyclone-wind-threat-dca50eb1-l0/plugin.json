@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/3wFbqsFPLeKqOlIK/arcgis/rest/services/Tropical_Cyclone_Wind_Threat/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tropical Cyclone Wind Threat' from 'Tropical Cyclone Wind Threat'. Tropical Cyclone Wind Threat from the National Digital Forecast Database.",
+  "format": "declarative",
+  "id": "arcgis.dca50eb1da09.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tropical Cyclone Wind Threat",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dca50eb1da094cf8904bcbd80e9be996",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dca50eb1da094cf8904bcbd80e9be996",
+    "layerName": "Tropical Cyclone Wind Threat",
+    "license": "see upstream item/service terms",
+    "modified": 1690299717000,
+    "numViews": 104031,
+    "owner": "jray5500",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/3wFbqsFPLeKqOlIK/arcgis/rest/services/Tropical_Cyclone_Wind_Threat/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

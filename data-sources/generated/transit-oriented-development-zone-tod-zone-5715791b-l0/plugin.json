@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/dty2kHktVXHrqO8i/arcgis/rest/services/Transit_Oriented_Development_Zone/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TOD Zone' from 'Transit Oriented Development Zone'. This layer demonstrates the Transit Oriented Development (TOD) Zone, defined in section 301.02 of the city's land use code. Zone is developed from high frequency routes operated by GCRTA: https://clevelandgis.maps.arcgis.com/home/item.html?id=ade9d80a2b6140bfb8693c3c52a1714e",
+  "format": "declarative",
+  "id": "arcgis.5715791b7a02.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Transit Oriented Development Zone \u2014 TOD Zone",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5715791b7a024cc9ac64aada69465311",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5715791b7a024cc9ac64aada69465311",
+    "layerName": "TOD Zone",
+    "license": "see upstream item/service terms",
+    "modified": 1793112203000,
+    "numViews": 189152,
+    "owner": "MMoss_ClevelandGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/dty2kHktVXHrqO8i/arcgis/rest/services/Transit_Oriented_Development_Zone/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

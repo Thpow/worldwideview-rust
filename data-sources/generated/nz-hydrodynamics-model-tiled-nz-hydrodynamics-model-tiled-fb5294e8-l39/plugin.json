@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/fp1tibNcN9mbExhG/arcgis/rest/services/NZ_Hydrodynamics_Model_Tiled/FeatureServer/39/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NZ_Hydrodynamics_Model_Tiled' from 'NZ_Hydrodynamics_Model_Tiled'. Tiled hydrodynamics model coverage for New Zealand, providing polygon features and indexing attributes for map display and navigation.",
+  "format": "declarative",
+  "id": "arcgis.fb5294e8a329.l39",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NZ Hydrodynamics Model Tiled",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fb5294e8a32941c1bcd7db335b6e9c10",
+    "arcgisLayerId": 39,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fb5294e8a32941c1bcd7db335b6e9c10",
+    "layerName": "NZ_Hydrodynamics_Model_Tiled",
+    "license": "see upstream item/service terms",
+    "modified": 1787787223000,
+    "numViews": 189603,
+    "owner": "sturmanjd_NIWA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/fp1tibNcN9mbExhG/arcgis/rest/services/NZ_Hydrodynamics_Model_Tiled/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

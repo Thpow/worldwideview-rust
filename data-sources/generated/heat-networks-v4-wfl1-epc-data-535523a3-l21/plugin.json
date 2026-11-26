@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/GuFwwtqhGQWFkVMI/arcgis/rest/services/Heat_Networks_V4_WFL1/FeatureServer/21/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EPC_data' from 'Heat Networks V4_WFL1'. Heat Networks V4 with all datasets from data register.",
+  "format": "declarative",
+  "id": "arcgis.535523a375cf.l21",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Heat Networks \u2014 EPC data",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "535523a375cf4cdeaebb4d7c0b79c10a",
+    "arcgisLayerId": 21,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=535523a375cf4cdeaebb4d7c0b79c10a",
+    "layerName": "EPC_data",
+    "license": "see upstream item/service terms",
+    "modified": 1753802735000,
+    "numViews": 170368,
+    "owner": "sreilly_wcc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/GuFwwtqhGQWFkVMI/arcgis/rest/services/Heat_Networks_V4_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

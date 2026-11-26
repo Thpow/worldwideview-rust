@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/AfWE2HItKofI2Rok/arcgis/rest/services/ReCode_Portland_Zoning_Map_Update_WFL1/FeatureServer/13/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Geocoded_Street_Centerlines' from 'ReCode Portland Zoning Map Update_WFL1'. Basemap for ReCode Portland Zoning Update Portal. Version 03.28.24",
+  "format": "declarative",
+  "id": "arcgis.1a649b036565.l13",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "ReCode Portland Zoning Map Update \u2014 Geocoded Street Centerlines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1a649b03656544548cbef2167ce2b29e",
+    "arcgisLayerId": 13,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1a649b03656544548cbef2167ce2b29e",
+    "layerName": "Geocoded_Street_Centerlines",
+    "license": "see upstream item/service terms",
+    "modified": 1711729886000,
+    "numViews": 157153,
+    "owner": "mcorona_Camiros1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/AfWE2HItKofI2Rok/arcgis/rest/services/ReCode_Portland_Zoning_Map_Update_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XqG0RpqsNfIBGGb2/arcgis/rest/services/Immunization_Locations_PublicView/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ImmunizeLocations' from 'Vaccination Locations_PublicView'. Sites used for immunization of the public and this feature class is the public view",
+  "format": "declarative",
+  "id": "arcgis.c036883c0673.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Vaccination Locations PublicView \u2014 Immunize Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c036883c067349029ccc4aa2866644b2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c036883c067349029ccc4aa2866644b2",
+    "layerName": "ImmunizeLocations",
+    "license": "see upstream item/service terms",
+    "modified": 1610762947000,
+    "numViews": 118367,
+    "owner": "tlgarrison",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XqG0RpqsNfIBGGb2/arcgis/rest/services/Immunization_Locations_PublicView/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

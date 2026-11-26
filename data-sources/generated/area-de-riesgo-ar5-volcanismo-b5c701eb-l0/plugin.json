@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/5YrXOaoVCm5NKrty/arcgis/rest/services/Area_de_Riesgo/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AR5_Volcanismo' from 'Area de Riesgo'.",
+  "format": "declarative",
+  "id": "arcgis.b5c701ebf049.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Area de Riesgo \u2014 AR5 Volcanismo",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b5c701ebf0494e70b501b05076e9d49a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b5c701ebf0494e70b501b05076e9d49a",
+    "layerName": "AR5_Volcanismo",
+    "license": "see upstream item/service terms",
+    "modified": 1660140264000,
+    "numViews": 29760,
+    "owner": "Pablo.Loyola_gispmontt",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/5YrXOaoVCm5NKrty/arcgis/rest/services/Area_de_Riesgo/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

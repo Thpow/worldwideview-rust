@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/fWUhmUATXl9W5CJW/arcgis/rest/services/Smoke_Test/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Smoke Test' from 'Smoke Test'. Smoke Test for Field Testing Sewer and drainage systems",
+  "format": "declarative",
+  "id": "arcgis.2c2f37a48536.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Smoke Test",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2c2f37a485364552b7d283173730182e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2c2f37a485364552b7d283173730182e",
+    "layerName": "Smoke Test",
+    "license": "see upstream item/service terms",
+    "modified": 1741872741000,
+    "numViews": 25963,
+    "owner": "jordan.ousley_prattvilleal",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/fWUhmUATXl9W5CJW/arcgis/rest/services/Smoke_Test/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

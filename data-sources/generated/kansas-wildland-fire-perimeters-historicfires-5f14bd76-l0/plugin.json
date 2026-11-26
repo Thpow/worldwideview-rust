@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/djZgF6YJCuO8rbmH/arcgis/rest/services/Wildfire_Perimeters_-_Reported_209s/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HistoricFires' from 'Kansas Wildland Fire Perimeters'. A fire perimeter of the large fires and/or large fire events that have impacted Kansas. Includes dates and acreage. This data was created by using mainly aerial imagery to determine the burn scar and some ground truthing.",
+  "format": "declarative",
+  "id": "arcgis.5f14bd769a60.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Kansas Wildland Fire Perimeters \u2014 Historic Fires",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5f14bd769a604eada8ffbd770845218c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5f14bd769a604eada8ffbd770845218c",
+    "layerName": "HistoricFires",
+    "license": "see upstream item/service terms",
+    "modified": 1685712251000,
+    "numViews": 39990,
+    "owner": "KFS_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/djZgF6YJCuO8rbmH/arcgis/rest/services/Wildfire_Perimeters_-_Reported_209s/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

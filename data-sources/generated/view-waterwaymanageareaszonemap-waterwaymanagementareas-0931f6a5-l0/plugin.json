@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/vGm0HIi6EkFEEDDl/arcgis/rest/services/view_WaterwayManageAreasZoneMap/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WaterwayManagementAreas' from 'view_WaterwayManageAreasZoneMap'. Waterway Management Areas - Summarized for Waterway Zones and Rules Map. Contains information on waterway name, waterway management area name, Vessel Operating & Zone Rules Schedule Number if relevant, and conditional rules if present.",
+  "format": "declarative",
+  "id": "arcgis.0931f6a537cc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "view Waterway Manage Areas Zone Map \u2014 Waterway Management Areas",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0931f6a537cc4cb5a56598bd24e34aaa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0931f6a537cc4cb5a56598bd24e34aaa",
+    "layerName": "WaterwayManagementAreas",
+    "license": "see upstream item/service terms",
+    "modified": 1639712743000,
+    "numViews": 40001,
+    "owner": "tsv.itsupport@transportsafety.vic.gov.au",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/vGm0HIi6EkFEEDDl/arcgis/rest/services/view_WaterwayManageAreasZoneMap/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

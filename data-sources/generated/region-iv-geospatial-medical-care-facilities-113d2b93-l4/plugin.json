@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/jNL8GAN3Ejyqxy3x/arcgis/rest/services/REGION_IV_GEOSPATIAL/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Medical_Care_Facilities' from 'REGION_IV_GEOSPATIAL'.",
+  "format": "declarative",
+  "id": "arcgis.113d2b9318b4.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Region IV Geospatial \u2014 Medical Care Facilities",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "113d2b9318b4477a9961374c91c7f5f7",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=113d2b9318b4477a9961374c91c7f5f7",
+    "layerName": "Medical_Care_Facilities",
+    "license": "see upstream item/service terms",
+    "modified": 1539033613000,
+    "numViews": 45552,
+    "owner": "KentuckyEM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/jNL8GAN3Ejyqxy3x/arcgis/rest/services/REGION_IV_GEOSPATIAL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

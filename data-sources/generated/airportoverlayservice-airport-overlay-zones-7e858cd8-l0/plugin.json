@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/9zdKz4c9IFXMrlCe/arcgis/rest/services/AirportOverlayService/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airport Overlay Zones' from 'AirportOverlayService'. Airport overlay zones for the Morgan County Airport.",
+  "format": "declarative",
+  "id": "arcgis.7e858cd8a5b3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Airport Overlay Service \u2014 Airport Overlay Zones",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7e858cd8a5b34bd3b77de972b4ce2de9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7e858cd8a5b34bd3b77de972b4ce2de9",
+    "layerName": "Airport Overlay Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1491224751000,
+    "numViews": 176311,
+    "owner": "MCPlanningTwo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/9zdKz4c9IFXMrlCe/arcgis/rest/services/AirportOverlayService/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

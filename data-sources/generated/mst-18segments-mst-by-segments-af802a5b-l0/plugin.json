@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/SEKZuPu27jfvDQ5b/arcgis/rest/services/MST_18Segments/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MST by Segments' from 'MST_18Segments'. MST by 18 Segments from Mountains to Sea, including 11A to 16A",
+  "format": "declarative",
+  "id": "arcgis.af802a5beee3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "MST 18Segments \u2014 MST by Segments",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "af802a5beee348e9870ea895ef1e82a2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=af802a5beee348e9870ea895ef1e82a2",
+    "layerName": "MST by Segments",
+    "license": "see upstream item/service terms",
+    "modified": 1629297483000,
+    "numViews": 66143,
+    "owner": "glocascio",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/SEKZuPu27jfvDQ5b/arcgis/rest/services/MST_18Segments/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

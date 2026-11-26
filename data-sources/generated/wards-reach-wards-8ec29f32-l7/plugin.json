@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/6FZQl5a5SiSFMv8P/arcgis/rest/services/Wards_REACH/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wards' from 'Wards_REACH'. Static Wards Layer for REACH app",
+  "format": "declarative",
+  "id": "arcgis.8ec29f32a6cc.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Wards REACH \u2014 Wards",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8ec29f32a6cc40c79ab2edbb251fb0c5",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8ec29f32a6cc40c79ab2edbb251fb0c5",
+    "layerName": "Wards",
+    "license": "see upstream item/service terms",
+    "modified": 1735682043000,
+    "numViews": 155556,
+    "owner": "mmccammon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/6FZQl5a5SiSFMv8P/arcgis/rest/services/Wards_REACH/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

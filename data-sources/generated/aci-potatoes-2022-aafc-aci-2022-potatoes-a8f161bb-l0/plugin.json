@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/pbmLC0kii9WWwA29/arcgis/rest/services/ACI_Potatoes_2022_AAFC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ACI_2022_Potatoes' from 'ACI Potatoes 2022 AAFC'. Potatoes data from 2022 Annual Crop Inventory. Data source: Annual Crop Inventory 2022, Agriculture and AgriFood Canada.",
+  "format": "declarative",
+  "id": "arcgis.a8f161bb593b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "ACI Potatoes 2022 AAFC \u2014 ACI 2022 Potatoes",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a8f161bb593b4cc08dfa41e6f4833739",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a8f161bb593b4cc08dfa41e6f4833739",
+    "layerName": "ACI_2022_Potatoes",
+    "license": "see upstream item/service terms",
+    "modified": 1684942565000,
+    "numViews": 28867,
+    "owner": "OMAFRAGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/pbmLC0kii9WWwA29/arcgis/rest/services/ACI_Potatoes_2022_AAFC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

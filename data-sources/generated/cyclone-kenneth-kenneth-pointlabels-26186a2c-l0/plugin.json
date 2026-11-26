@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/FOpKVa3lodpsr4bR/arcgis/rest/services/Cyclone_Kenneth/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Kenneth_pointlabels' from 'Cyclone Kenneth'.",
+  "format": "declarative",
+  "id": "arcgis.26186a2cb63c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Cyclone Kenneth \u2014 Kenneth pointlabels",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "26186a2cb63c4a3481998d778b90edc4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=26186a2cb63c4a3481998d778b90edc4",
+    "layerName": "Kenneth_pointlabels",
+    "license": "see upstream item/service terms",
+    "modified": 1649082027000,
+    "numViews": 25935,
+    "owner": "RCRC_Climate_Centre",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/FOpKVa3lodpsr4bR/arcgis/rest/services/Cyclone_Kenneth/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

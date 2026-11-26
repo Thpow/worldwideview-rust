@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/9MmxkLJT84uEwsJx/arcgis/rest/services/Street_Lighting/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Street Lighting' from 'Street Lighting'. Location of lighting columns, lit signs, bollards and feeder pillars in Lancashire, with faults highlighted.",
+  "format": "declarative",
+  "id": "arcgis.ab0e0d2926cb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Street Lighting",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ab0e0d2926cb44a089a6caa45661cf04",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ab0e0d2926cb44a089a6caa45661cf04",
+    "layerName": "Street Lighting",
+    "license": "see upstream item/service terms",
+    "modified": 1769006413000,
+    "numViews": 181663,
+    "owner": "LCCOpenData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/9MmxkLJT84uEwsJx/arcgis/rest/services/Street_Lighting/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

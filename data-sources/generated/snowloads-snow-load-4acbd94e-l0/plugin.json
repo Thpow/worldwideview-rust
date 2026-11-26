@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/DwYBkWQPdaJNWrPG/arcgis/rest/services/SnowLoads/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Snow Load' from 'SnowLoads'. Snow Loads ",
+  "format": "declarative",
+  "id": "arcgis.4acbd94ee306.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "SnowLoads \u2014 Snow Load",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4acbd94ee3064fc49fd5da3c92405baa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4acbd94ee3064fc49fd5da3c92405baa",
+    "layerName": "Snow Load",
+    "license": "see upstream item/service terms",
+    "modified": 1626376858000,
+    "numViews": 87958,
+    "owner": "JCGIS_Owner",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/DwYBkWQPdaJNWrPG/arcgis/rest/services/SnowLoads/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

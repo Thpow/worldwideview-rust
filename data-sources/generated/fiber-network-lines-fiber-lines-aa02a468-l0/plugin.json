@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/RWHujKM5TItecIqp/arcgis/rest/services/Fiber_Network_Lines/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fiber_Lines' from 'Fiber Network Lines'. Kent County fiber lines.",
+  "format": "declarative",
+  "id": "arcgis.aa02a4688984.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Fiber Network Lines \u2014 Fiber Lines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aa02a468898447279480ce41107c90d9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aa02a468898447279480ce41107c90d9",
+    "layerName": "Fiber_Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1557864522000,
+    "numViews": 92100,
+    "owner": "KentCountyMD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/RWHujKM5TItecIqp/arcgis/rest/services/Fiber_Network_Lines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

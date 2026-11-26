@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/J8errK5dyxu7Xjf7/arcgis/rest/services/Biodiversity_Wetlands_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Biodiversity Wetlands' from 'Biodiversity Wetlands '. A public view of Biodiversity Wetlands locations in Northland for Open Data and Localmaps.",
+  "format": "declarative",
+  "id": "arcgis.5695d481a4dc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Biodiversity Wetlands",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5695d481a4dc4f28910301929e1157f1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5695d481a4dc4f28910301929e1157f1",
+    "layerName": "Biodiversity Wetlands",
+    "license": "see upstream item/service terms",
+    "modified": 1782263338000,
+    "numViews": 42139,
+    "owner": "NRC_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/J8errK5dyxu7Xjf7/arcgis/rest/services/Biodiversity_Wetlands_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

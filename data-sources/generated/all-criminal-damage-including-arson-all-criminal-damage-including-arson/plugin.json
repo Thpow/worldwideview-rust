@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/9MmxkLJT84uEwsJx/arcgis/rest/services/All_Criminal_Damage_including_Arson/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'All Criminal Damage (including Arson)' from 'All Criminal Damage including Arson'. Criminal Damage including Arson offences in the previous 12 months",
+  "format": "declarative",
+  "id": "arcgis.b1e79af7fe78.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "All Criminal Damage (including Arson)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b1e79af7fe784d83a5fafd6e2d406b7e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b1e79af7fe784d83a5fafd6e2d406b7e",
+    "layerName": "All Criminal Damage (including Arson)",
+    "license": "see upstream item/service terms",
+    "modified": 1774668282000,
+    "numViews": 136827,
+    "owner": "LCCOpenData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/9MmxkLJT84uEwsJx/arcgis/rest/services/All_Criminal_Damage_including_Arson/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

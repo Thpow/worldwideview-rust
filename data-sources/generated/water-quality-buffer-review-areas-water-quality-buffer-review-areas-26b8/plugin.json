@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/9Nl857LBlQVyzq54/arcgis/rest/services/Water_Quality_Buffer_Review_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Quality Buffer Review Areas' from 'Water Quality Buffer Review Areas'. This is a dataset representing the Water Quality Buffer Review area, and the Reviewer assigned to each area. The data is used to identify which reviewer is responsible for reviewing Applications for Water Quality Buffer Disturbance for land disturbance in certain areas.",
+  "format": "declarative",
+  "id": "arcgis.26b8e5a2f01a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Water Quality Buffer Review Areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "26b8e5a2f01a4db6a383490b3a49a5c1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=26b8e5a2f01a4db6a383490b3a49a5c1",
+    "layerName": "Water Quality Buffer Review Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1795009676000,
+    "numViews": 155519,
+    "owner": "Thomas.Ricard@CharlotteNC.gov_charlotte",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/9Nl857LBlQVyzq54/arcgis/rest/services/Water_Quality_Buffer_Review_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

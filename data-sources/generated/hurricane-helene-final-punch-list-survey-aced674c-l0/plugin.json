@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/eXdFvmkR7OZ7t7xd/arcgis/rest/services/survey123_bfb2a2aeb08e44e9ae0dc818f0321a86/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'Hurricane Helene Final Punch List'. Assements for Debris piles after Hurricane Helene",
+  "format": "declarative",
+  "id": "arcgis.aced674c03cd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Hurricane Helene Final Punch List \u2014 survey",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aced674c03cd461aa2a9023a3344d2b7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aced674c03cd461aa2a9023a3344d2b7",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1736723201000,
+    "numViews": 91859,
+    "owner": "sworsley_eismanrusso",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/eXdFvmkR7OZ7t7xd/arcgis/rest/services/survey123_bfb2a2aeb08e44e9ae0dc818f0321a86/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

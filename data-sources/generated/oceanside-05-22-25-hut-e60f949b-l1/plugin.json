@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/aiYqGENiU4HdJYy1/arcgis/rest/services/OceansideTest_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HUT' from 'Oceanside 05-22-25'. Web map for Oceanside, CA.",
+  "format": "declarative",
+  "id": "arcgis.e60f949b6809.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Oceanside 05-22-25 \u2014 HUT",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e60f949b680941d4811efa99eb6d70a3",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e60f949b680941d4811efa99eb6d70a3",
+    "layerName": "HUT",
+    "license": "see upstream item/service terms",
+    "modified": 1765189746000,
+    "numViews": 203788,
+    "owner": "mdibbinsSNO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/aiYqGENiU4HdJYy1/arcgis/rest/services/OceansideTest_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

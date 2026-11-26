@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/HmXX14BUtsRH0WH5/arcgis/rest/services/Environment_Agency_England_Flood_Areas_with_Current_Severity_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EngCurrentFloodTemp' from 'Environment Agency: England Flood Areas with Current Severity'. Live Flood Alerts, for England, retrieved from the Environment Agency Flood Monitoring API every 60 mins",
+  "format": "declarative",
+  "id": "arcgis.398dbf650530.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Environment Agency \u2014 Eng Current Flood Temp",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "398dbf6505304bd2a681f90de226a085",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=398dbf6505304bd2a681f90de226a085",
+    "layerName": "EngCurrentFloodTemp",
+    "license": "see upstream item/service terms",
+    "modified": 1795429549000,
+    "numViews": 107200,
+    "owner": "GIS_IM_Team",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/HmXX14BUtsRH0WH5/arcgis/rest/services/Environment_Agency_England_Flood_Areas_with_Current_Severity_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

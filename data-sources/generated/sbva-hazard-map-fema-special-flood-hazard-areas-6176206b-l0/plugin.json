@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/hMpg7vsYb74pEKjX/arcgis/rest/services/SBVA_Hazard_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FEMA Special Flood Hazard Areas' from 'SBVA Hazard Map'. Hazard layers detailing existing FEMA flood zones and projected sea level rise impacts for Santa Barbara through 2100 to support coastal planning and resilience.",
+  "format": "declarative",
+  "id": "arcgis.6176206b2074.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "SBVA Hazard Map \u2014 FEMA Special Flood Hazard Areas",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6176206b20744fb79a49540c00b4934e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6176206b20744fb79a49540c00b4934e",
+    "layerName": "FEMA Special Flood Hazard Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1781795624000,
+    "numViews": 66568,
+    "owner": "tbolton@SantaBarbaraCA.gov_santabarbara",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/hMpg7vsYb74pEKjX/arcgis/rest/services/SBVA_Hazard_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/tC18nF87RnYBtzwI/arcgis/rest/services/Olmsted_County_Parks_(Public)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Picnic_Shelter' from 'Olmsted County Parks (Public)'. This layer contains the current Olmsted County Parks GIS data used for staff and the public to provide location and attributes about amenities, facilities, and grounds.",
+  "format": "declarative",
+  "id": "arcgis.ff909f78d06a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Olmsted County Parks (Public) \u2014 Picnic Shelter",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ff909f78d06a4e9e86a5d94887b28d0f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ff909f78d06a4e9e86a5d94887b28d0f",
+    "layerName": "Picnic_Shelter",
+    "license": "see upstream item/service terms",
+    "modified": 1795201582000,
+    "numViews": 219754,
+    "owner": "OC10020@co.olmsted.mn.us_GIS_Olmsted",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/tC18nF87RnYBtzwI/arcgis/rest/services/Olmsted_County_Parks_(Public)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

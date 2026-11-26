@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/9Jk4Zl9KofTtvg3x/arcgis/rest/services/Longleaf_Ecological_Condition/FeatureServer/17/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ecological Condition Info Layer' from 'Longleaf Ecological Condition'. Hosted Feature Service for Longleaf Pine Ecosystem Geodatabase v.4. Layers display various canopy, midstory and ground layer condition characteristics.",
+  "format": "declarative",
+  "id": "arcgis.cf73b9b5c538.l17",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Longleaf Ecological Condition \u2014 Ecological Condition Info Layer",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cf73b9b5c538493eb266b323da311865",
+    "arcgisLayerId": 17,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cf73b9b5c538493eb266b323da311865",
+    "layerName": "Ecological Condition Info Layer",
+    "license": "see upstream item/service terms",
+    "modified": 1630765905000,
+    "numViews": 82535,
+    "owner": "aknight_cosspp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/9Jk4Zl9KofTtvg3x/arcgis/rest/services/Longleaf_Ecological_Condition/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/zbiy4hH0vAQCfqtS/arcgis/rest/services/Population_Vaccinated/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sheet1' from 'Population Vaccinated'.",
+  "format": "declarative",
+  "id": "arcgis.cc65d9c98173.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Population Vaccinated \u2014 Sheet1",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cc65d9c98173430aa0006c11b4ffe2f2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cc65d9c98173430aa0006c11b4ffe2f2",
+    "layerName": "Sheet1",
+    "license": "see upstream item/service terms",
+    "modified": 1650578860000,
+    "numViews": 69550,
+    "owner": "rcarmona06",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/zbiy4hH0vAQCfqtS/arcgis/rest/services/Population_Vaccinated/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

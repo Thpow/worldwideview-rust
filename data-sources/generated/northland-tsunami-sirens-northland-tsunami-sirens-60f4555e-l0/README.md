@@ -1,0 +1,19 @@
+# Northland Tsunami Sirens
+
+WorldWideView Rust data-source package for `arcgis.60f4555ea7cc.l0`.
+
+ArcGIS FeatureServer layer 'Northland Tsunami Sirens' from 'Northland Tsunami Sirens'. Tsunami Sirens Location in Northland. Last updated January 2021
+
+- ArcGIS item: https://www.arcgis.com/home/item.html?id=60f4555ea7cc44508fbf52eac18399a3
+- Service: https://services9.arcgis.com/QYNojhn6G3lxeEgh/arcgis/rest/services/NorthlandTsunamiSirens/FeatureServer
+- Layer: `Northland Tsunami Sirens` (`esriGeometryPoint`)
+- Owner: `NorthlandCDEM`
+- Runtime contract: `plugin.json`
+- Format adapter: `arcgis-json`
+- License/terms: see the upstream ArcGIS item and service metadata
+
+This generated directory is repo-ready. It can be split or copied into its own
+private git repository and cloned under `data-sources/`; WorldWideView Rust
+loads any directory containing `plugin.json` through `WWV_DATA_SOURCE_DIRS`.
+Re-run `tools/harvest_arcgis_sources.py` in the monorepo to refresh generated
+metadata and query settings when upstream services change.

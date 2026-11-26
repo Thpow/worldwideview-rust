@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/lGOekm0RsNxYnT3j/arcgis/rest/services/national_broadband_lcc_py/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'national_broadband_lcc_py' from 'National Broadband Data Coverage in Canada'. This layer shows areas in Canada (2020) where 75% or more dwellings have access to broadband internet meeting a 5/1 Mbps or greater download/upload speed.",
+  "format": "declarative",
+  "id": "arcgis.f2ec5f4e2ee9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "National Broadband Data Coverage in Canada \u2014 national broadband lcc py",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f2ec5f4e2ee94c30881b0519e4406947",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f2ec5f4e2ee94c30881b0519e4406947",
+    "layerName": "national_broadband_lcc_py",
+    "license": "see upstream item/service terms",
+    "modified": 1753905020000,
+    "numViews": 32443,
+    "owner": "AgCanada",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/lGOekm0RsNxYnT3j/arcgis/rest/services/national_broadband_lcc_py/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

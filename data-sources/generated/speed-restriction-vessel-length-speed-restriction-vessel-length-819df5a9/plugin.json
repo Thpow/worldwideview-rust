@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/vGm0HIi6EkFEEDDl/arcgis/rest/services/Bancroft_Bay_5kn_zone/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Speed Restriction - Vessel Length' from 'Speed Restriction - Vessel Length'.",
+  "format": "declarative",
+  "id": "arcgis.819df5a97a26.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Speed Restriction - Vessel Length",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "819df5a97a26400a940c300bbc1966b8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=819df5a97a26400a940c300bbc1966b8",
+    "layerName": "Speed Restriction - Vessel Length",
+    "license": "see upstream item/service terms",
+    "modified": 1684421706000,
+    "numViews": 29518,
+    "owner": "tsv.itsupport@transportsafety.vic.gov.au",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/vGm0HIi6EkFEEDDl/arcgis/rest/services/Bancroft_Bay_5kn_zone/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

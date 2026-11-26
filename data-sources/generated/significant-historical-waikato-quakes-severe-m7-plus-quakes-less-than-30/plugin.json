@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/m7_plus_quakes_less_than_300km_deep_v2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'm7_plus_quakes_less_than_300km_deep_v2' from 'Significant historical Waikato quakes - severe'. Significant historical quakes near the Waikato Region greater than magnitude 7 and less than 300km deep up until 30 June 2025.",
+  "format": "declarative",
+  "id": "arcgis.f28808d03471.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Significant historical Waikato quakes - severe \u2014 m7 plus quakes less than 300km deep",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f28808d0347141818308d75967b7f514",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f28808d0347141818308d75967b7f514",
+    "layerName": "m7_plus_quakes_less_than_300km_deep_v2",
+    "license": "see upstream item/service terms",
+    "modified": 1755474677000,
+    "numViews": 41787,
+    "owner": "Derek.Phyn_waikatoregion",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/m7_plus_quakes_less_than_300km_deep_v2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

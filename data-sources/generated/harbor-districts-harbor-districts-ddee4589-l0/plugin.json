@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/8y4r60VTvWj2wnDH/arcgis/rest/services/Harbor_Districts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Harbor Districts' from 'Harbor Districts'.",
+  "format": "declarative",
+  "id": "arcgis.ddee4589c7e4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Harbor Districts",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ddee4589c7e449dd984ba33e0815e6ac",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ddee4589c7e449dd984ba33e0815e6ac",
+    "layerName": "Harbor Districts",
+    "license": "see upstream item/service terms",
+    "modified": 1764618572000,
+    "numViews": 24898,
+    "owner": "gis@mendocinocounty.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/8y4r60VTvWj2wnDH/arcgis/rest/services/Harbor_Districts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

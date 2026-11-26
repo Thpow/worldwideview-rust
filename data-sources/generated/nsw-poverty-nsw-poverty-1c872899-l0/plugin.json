@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/iR1gOFe0FlzMQ2yd/arcgis/rest/services/NSW_poverty/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NSW_poverty' from 'NSW_poverty'. People living in poverty is defined as those living in household with income 50% of the median equivalised household disposable income after housing costs.",
+  "format": "declarative",
+  "id": "arcgis.1c8728991b3b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NSW poverty",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1c8728991b3b488b950a65896b5abb16",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1c8728991b3b488b950a65896b5abb16",
+    "layerName": "NSW_poverty",
+    "license": "see upstream item/service terms",
+    "modified": 1731040458000,
+    "numViews": 118799,
+    "owner": "Yogi.Vidyattama@canberra.edu.au_Canberra",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/iR1gOFe0FlzMQ2yd/arcgis/rest/services/NSW_poverty/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

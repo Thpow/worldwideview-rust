@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/iFGeGXTAJXnjq0YN/arcgis/rest/services/Global_Power_Plants_Aug24/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NonRenewables' from 'Power Plants'. Global power plants by generation. Data from August 2024 release of Global Energy Monitor Integrated Power Tracker",
+  "format": "declarative",
+  "id": "arcgis.b1f4113aa8eb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Power Plants \u2014 Non Renewables",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b1f4113aa8eb42e0b3c061b16a986236",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b1f4113aa8eb42e0b3c061b16a986236",
+    "layerName": "NonRenewables",
+    "license": "see upstream item/service terms",
+    "modified": 1780080151000,
+    "numViews": 50128,
+    "owner": "mm.atlas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/iFGeGXTAJXnjq0YN/arcgis/rest/services/Global_Power_Plants_Aug24/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

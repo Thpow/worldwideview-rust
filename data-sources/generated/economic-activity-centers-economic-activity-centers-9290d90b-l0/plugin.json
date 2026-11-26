@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/FTrtUCmxaVKdPC5e/arcgis/rest/services/Economic_Activity_Centers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Economic_Activity_Centers' from 'Economic Activity Centers'. Economic Activity Centers",
+  "format": "declarative",
+  "id": "arcgis.9290d90b5b8c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Economic Activity Centers",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9290d90b5b8c4bfaaffdb4e05ac4eb3e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9290d90b5b8c4bfaaffdb4e05ac4eb3e",
+    "layerName": "Economic_Activity_Centers",
+    "license": "see upstream item/service terms",
+    "modified": 1782224221000,
+    "numViews": 184391,
+    "owner": "kevin.hill_sumtercountygis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/FTrtUCmxaVKdPC5e/arcgis/rest/services/Economic_Activity_Centers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

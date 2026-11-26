@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/aCyQID5qQcyrJMm2/arcgis/rest/services/FFA_ForestPlanning/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AOP - Road Construction' from 'FAL - Forest Planning Information'. This service contains Forest Planning data as administered by Forest Ecosystem Management Division, Department of Forestry, Agriculture and Lands. The dataset incudes planning data for Newfoundland, presenting the most current information available, updated regularly.",
+  "format": "declarative",
+  "id": "arcgis.68e0edb94d3b.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "FAL - Forest Planning Information \u2014 AOP - Road Construction",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "68e0edb94d3b4f2ab892e9ac4f2f14d4",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=68e0edb94d3b4f2ab892e9ac4f2f14d4",
+    "layerName": "AOP - Road Construction",
+    "license": "see upstream item/service terms",
+    "modified": 1761934525000,
+    "numViews": 34907,
+    "owner": "AdrianRicketts@gov.nl.ca_GNL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/aCyQID5qQcyrJMm2/arcgis/rest/services/FFA_ForestPlanning/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

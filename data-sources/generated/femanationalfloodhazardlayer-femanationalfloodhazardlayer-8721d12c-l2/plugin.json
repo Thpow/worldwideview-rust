@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/e79da2LBxIrnj0jp/arcgis/rest/services/FEMANationalFloodHazardLayer/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FEMANationalFloodHazardLayer' from 'FEMANationalFloodHazardLayer'. The FIRM is the basis for floodplain management, mitigation, and insurance activities for the National Flood Insurance Program (NFIP). Insurance applications include enforcement of the mandatory purchase requirement of the Flood Disaster Protection Act, which \"... requires the purchase of flood insurance by property owners who are being assisted by",
+  "format": "declarative",
+  "id": "arcgis.8721d12cac36.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "FEMA National Flood Hazard Layer",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8721d12cac3642d09c5a43475ca142e2",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8721d12cac3642d09c5a43475ca142e2",
+    "layerName": "FEMANationalFloodHazardLayer",
+    "license": "see upstream item/service terms",
+    "modified": 1645638631000,
+    "numViews": 31702,
+    "owner": "WestwoodGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/e79da2LBxIrnj0jp/arcgis/rest/services/FEMANationalFloodHazardLayer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

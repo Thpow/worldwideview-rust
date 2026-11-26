@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/l7uujk4hHifqabRB/arcgis/rest/services/FirePerimeters2018to2022NIFC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NewFirePerimeters2018to2022NIFC' from 'FirePerimeters2018to2022NIFC'. Historic Fire Perimeters from 2018 to 2022, Arizona (source: NIFC)",
+  "format": "declarative",
+  "id": "arcgis.64cdd7f17fe1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "New Fire Perimeters2018to2022 NIFC",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "64cdd7f17fe14a019d7680f4649982ac",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=64cdd7f17fe14a019d7680f4649982ac",
+    "layerName": "NewFirePerimeters2018to2022NIFC",
+    "license": "see upstream item/service terms",
+    "modified": 1680634842000,
+    "numViews": 111812,
+    "owner": "dema.admin_AZDEMA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/l7uujk4hHifqabRB/arcgis/rest/services/FirePerimeters2018to2022NIFC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

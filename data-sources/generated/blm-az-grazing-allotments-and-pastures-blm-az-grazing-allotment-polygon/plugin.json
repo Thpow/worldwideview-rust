@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.blm.gov/azarcgis/rest/services/range/BLM_AZ_GRA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BLM AZ Grazing Allotment (Polygon)' from 'BLM AZ Grazing Allotments and Pastures'. This dataset depicts the boundaries of livestock grazing allotments and pastures in Arizona as part of the AZ Bureau of Land Management (BLM) grazing program.",
+  "format": "declarative",
+  "id": "arcgis.b81b0e490993.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "BLM AZ Grazing Allotments and Pastures \u2014 BLM AZ Grazing Allotment (Polygon)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b81b0e4909934f2da26a1ee452d5c64a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b81b0e4909934f2da26a1ee452d5c64a",
+    "layerName": "BLM AZ Grazing Allotment (Polygon)",
+    "license": "see upstream item/service terms",
+    "modified": 1706494904000,
+    "numViews": 49759,
+    "owner": "blm_arcgis_hub_az",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.blm.gov/azarcgis/rest/services/range/BLM_AZ_GRA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

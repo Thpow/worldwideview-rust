@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/Red_Cross_Shelter_List___Klamath_and_Lake_Counties/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Red_Cross_Shelter_List___Klamath_and_Lake_Counties' from 'Red Cross Shelter List _ Klamath and Lake Counties'. Red Cross Shelters",
+  "format": "declarative",
+  "id": "arcgis.217353ffe26e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Red Cross Shelter List Klamath and Lake Counties",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "217353ffe26e48d9bc15ab1186ea4234",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=217353ffe26e48d9bc15ab1186ea4234",
+    "layerName": "Red_Cross_Shelter_List___Klamath_and_Lake_Counties",
+    "license": "see upstream item/service terms",
+    "modified": 1791404347000,
+    "numViews": 43453,
+    "owner": "rescatel_KCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/Red_Cross_Shelter_List___Klamath_and_Lake_Counties/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

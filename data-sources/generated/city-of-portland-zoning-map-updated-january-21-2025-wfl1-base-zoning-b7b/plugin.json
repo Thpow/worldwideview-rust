@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Z84SVYy1QoXoOXkk/arcgis/rest/services/City_of_Portland_Zoning_Map__Updated_January_21__2025__WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Base Zoning' from 'City of Portland Zoning Map _Updated January 21_ 2025__WFL1'. City of Portland Zoning Map as amended on May 19, 2025.",
+  "format": "declarative",
+  "id": "arcgis.b7b2c286e448.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "City of Portland Zoning Map Updated January 21 2025 \u2014 Base Zoning",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b7b2c286e44848de957d9122eb1b5c7d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b7b2c286e44848de957d9122eb1b5c7d",
+    "layerName": "Base Zoning",
+    "license": "see upstream item/service terms",
+    "modified": 1781101363000,
+    "numViews": 136460,
+    "owner": "zpowell_PortlandME",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Z84SVYy1QoXoOXkk/arcgis/rest/services/City_of_Portland_Zoning_Map__Updated_January_21__2025__WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

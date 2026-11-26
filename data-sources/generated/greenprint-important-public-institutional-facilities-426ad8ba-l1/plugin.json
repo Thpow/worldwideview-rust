@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/AK12XGOfzttnFFY1/arcgis/rest/services/GreenPrint/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Important Public / Institutional Facilities' from 'GreenPrint'. Town of Greenville GreenPrint Plan",
+  "format": "declarative",
+  "id": "arcgis.426ad8ba8295.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "GreenPrint \u2014 Important Public / Institutional Facilities",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "426ad8ba82954d2bacb5a58c3c3986a2",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=426ad8ba82954d2bacb5a58c3c3986a2",
+    "layerName": "Important Public / Institutional Facilities",
+    "license": "see upstream item/service terms",
+    "modified": 1644266241000,
+    "numViews": 66596,
+    "owner": "gis_greenvillewi",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/AK12XGOfzttnFFY1/arcgis/rest/services/GreenPrint/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

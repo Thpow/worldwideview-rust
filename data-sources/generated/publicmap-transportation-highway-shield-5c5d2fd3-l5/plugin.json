@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.wacotx.gov/server/rest/services/PublicMap/PublicMap_Transportation/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Highway Shield' from 'PublicMap_Transportation'. Provides publicly accessible transportation reference data including streets, road classifications, highways, railroads, and related transportation infrastructure. Designed to support public map applications, navigation reference, and community geographic awareness.",
+  "format": "declarative",
+  "id": "arcgis.5c5d2fd3895e.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "PublicMap Transportation \u2014 Highway Shield",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5c5d2fd3895e4687a338704b42a191ac",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5c5d2fd3895e4687a338704b42a191ac",
+    "layerName": "Highway Shield",
+    "license": "see upstream item/service terms",
+    "modified": 1773174532000,
+    "numViews": 135386,
+    "owner": "brittanyk@wacotx.gov_WacoGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.wacotx.gov/server/rest/services/PublicMap/PublicMap_Transportation/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

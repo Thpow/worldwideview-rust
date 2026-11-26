@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/DknzyjEEie5tEW0u/arcgis/rest/services/Lakes_Ponds_and_Fisheries_Points_View_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lakes, Ponds &amp; Fisheries Points' from 'Lakes Ponds and Fisheries Points View Public'. A public view dataset containing point locations of lakes, ponds and fisheries that are owned by or impact on Canal & River Trust land in England and Wales.",
+  "format": "declarative",
+  "id": "arcgis.3cbf089e6f25.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Lakes Ponds and Fisheries Points View Public \u2014 Lakes, Ponds &amp; Fisheries Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3cbf089e6f2541fbb376cf3817a71e44",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3cbf089e6f2541fbb376cf3817a71e44",
+    "layerName": "Lakes, Ponds &amp; Fisheries Points",
+    "license": "see upstream item/service terms",
+    "modified": 1576511974000,
+    "numViews": 77166,
+    "owner": "CanalRiverTrust",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/DknzyjEEie5tEW0u/arcgis/rest/services/Lakes_Ponds_and_Fisheries_Points_View_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

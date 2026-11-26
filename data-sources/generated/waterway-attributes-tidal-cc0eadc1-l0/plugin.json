@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/gHEKbPyUl4JoMXql/arcgis/rest/services/Waterway_Sections/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TIDAL' from 'Waterway Attributes'. Waterway Attributes - Synergy AGOL dev feature layers to mock endpoints used for USAIMS Bridges tile Waterway Sections tab/page for USAIMS synergy aws app ww attribute shape creation via GeoJSON.",
+  "format": "declarative",
+  "id": "arcgis.cc0eadc17579.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Waterway Attributes \u2014 TIDAL",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cc0eadc17579454f8eaeee242ff12f8a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cc0eadc17579454f8eaeee242ff12f8a",
+    "layerName": "TIDAL",
+    "license": "see upstream item/service terms",
+    "modified": 1793995080000,
+    "numViews": 130673,
+    "owner": "NNlee_SynergyGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/gHEKbPyUl4JoMXql/arcgis/rest/services/Waterway_Sections/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

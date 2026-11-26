@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/Xtfy79A56GMM2RrJ/arcgis/rest/services/STALM_trails_and_buffers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'STALM_trails' from 'STALM trails and buffers'. STALM trails and buffers showing impact on elk from recreational activities. Hiking and horseback riding - 65% chance of elk flight at 500 meters (1600 feet). Mountain biking - 65% chance of elk flight at 1500 meters (4900 feet).",
+  "format": "declarative",
+  "id": "arcgis.1a1bdda99763.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "STALM trails and buffers \u2014 STALM trails",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1a1bdda997634b19b187c3f8e8ec6716",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1a1bdda997634b19b187c3f8e8ec6716",
+    "layerName": "STALM_trails",
+    "license": "see upstream item/service terms",
+    "modified": 1658341553000,
+    "numViews": 51667,
+    "owner": "andrew.mcaninch",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/Xtfy79A56GMM2RrJ/arcgis/rest/services/STALM_trails_and_buffers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

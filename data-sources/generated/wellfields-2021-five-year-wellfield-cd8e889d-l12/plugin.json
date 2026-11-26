@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/NEMwyqEkTPqdwvOK/arcgis/rest/services/2021_1_and_5_year_wellfields/FeatureServer/12/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Five_Year_Wellfield' from 'Wellfields 2021'. Wellfield Protection Areas of Marion County Indiana as of 1/1/2022.",
+  "format": "declarative",
+  "id": "arcgis.cd8e889dbacd.l12",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Wellfields 2021 \u2014 Five Year Wellfield",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cd8e889dbacd45719e2d010dfeea15c2",
+    "arcgisLayerId": 12,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cd8e889dbacd45719e2d010dfeea15c2",
+    "layerName": "Five_Year_Wellfield",
+    "license": "see upstream item/service terms",
+    "modified": 1740102168000,
+    "numViews": 128957,
+    "owner": "MCWEC_Marion",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/NEMwyqEkTPqdwvOK/arcgis/rest/services/2021_1_and_5_year_wellfields/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

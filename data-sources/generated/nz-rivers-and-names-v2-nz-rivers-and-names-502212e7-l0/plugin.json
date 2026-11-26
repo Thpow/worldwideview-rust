@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/fp1tibNcN9mbExhG/arcgis/rest/services/NZ_Rivers_and_Names_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NZ Rivers and Names' from 'NZ Rivers and Names (v2)'. This layer can be used for New Zealand river catchment overlays with other data such as landcover, geology, land use rainfall etc. Each polygon has a catchment name that is associated with the major river that is contained within each polygon. All these catchment polygons are sea-draining (parent) large catchments.",
+  "format": "declarative",
+  "id": "arcgis.502212e71bce.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "NZ Rivers and Names ( )",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "502212e71bce4c029de8a82cd5bc6302",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=502212e71bce4c029de8a82cd5bc6302",
+    "layerName": "NZ Rivers and Names",
+    "license": "see upstream item/service terms",
+    "modified": 1791858476000,
+    "numViews": 30788,
+    "owner": "NIWA_OpenData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/fp1tibNcN9mbExhG/arcgis/rest/services/NZ_Rivers_and_Names_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

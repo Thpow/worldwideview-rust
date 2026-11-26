@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/2ynJbr9BE17vXxR8/arcgis/rest/services/Los_Angeles_Population_Demographics/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Los_Angeles_Population_Demographics' from 'Los Angeles Population Demographics and Poverty Index'. Feature layer containing population demographic and poverty index data at the census tract level for Los Angeles and Orange Counties.",
+  "format": "declarative",
+  "id": "arcgis.b3c4d0603713.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Los Angeles Population Demographics and Poverty Index \u2014 Los Angeles Population Demographics",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b3c4d0603713499a935322b2c5e3d8f8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b3c4d0603713499a935322b2c5e3d8f8",
+    "layerName": "Los_Angeles_Population_Demographics",
+    "license": "see upstream item/service terms",
+    "modified": 1621626999000,
+    "numViews": 85589,
+    "owner": "JKromer_lahubcom",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/2ynJbr9BE17vXxR8/arcgis/rest/services/Los_Angeles_Population_Demographics/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

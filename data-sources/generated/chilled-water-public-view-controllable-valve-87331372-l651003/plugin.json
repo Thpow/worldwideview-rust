@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/7WaXTZEsI88qiQGw/arcgis/rest/services/Chilled_Water_Public_View/FeatureServer/651003/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Controllable Valve' from 'Chilled Water Public View'. View of Chilled water system on main campus with limited fields for viewing and sharing system status with the public. No editing and most popups are disabled for these layers. ",
+  "format": "declarative",
+  "id": "arcgis.873313728112.l651003",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Chilled Water Public View \u2014 Controllable Valve",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "87331372811240a1b3b850d63d0ba04e",
+    "arcgisLayerId": 651003,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=87331372811240a1b3b850d63d0ba04e",
+    "layerName": "Controllable Valve",
+    "license": "see upstream item/service terms",
+    "modified": 1722438829000,
+    "numViews": 185258,
+    "owner": "wsims6_GTFacilities",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/7WaXTZEsI88qiQGw/arcgis/rest/services/Chilled_Water_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

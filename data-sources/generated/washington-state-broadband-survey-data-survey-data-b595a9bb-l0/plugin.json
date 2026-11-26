@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/07302020/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Survey Data' from 'Washington State Broadband Survey Data'. Washington State Broadband Survey Data with upload and download speeds of participants and other spatial information by survey location.",
+  "format": "declarative",
+  "id": "arcgis.b595a9bbd54a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Washington State Broadband Survey Data",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b595a9bbd54a453e8174e5f6a1d45e9a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b595a9bbd54a453e8174e5f6a1d45e9a",
+    "layerName": "Survey Data",
+    "license": "see upstream item/service terms",
+    "modified": 1635175040000,
+    "numViews": 142164,
+    "owner": "jason.henderson@commerce.wa.gov_WACommerce",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/07302020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

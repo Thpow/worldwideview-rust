@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/tIBLyYZX96jUntYm/arcgis/rest/services/SamsaraAVL_PUBLIC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Samsara AVL' from 'SamsaraAVL_PUBLIC'. GIS Layer utilized FME to convert Samsara API to lat/long truck locations for snow. View layer used for display on public facing map.",
+  "format": "declarative",
+  "id": "arcgis.5ea9c0377b9e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "SamsaraAVL Public \u2014 Samsara AVL",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5ea9c0377b9e4b518836db52f94ee94e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5ea9c0377b9e4b518836db52f94ee94e",
+    "layerName": "Samsara AVL",
+    "license": "see upstream item/service terms",
+    "modified": 1764184467000,
+    "numViews": 165763,
+    "owner": "streets.automation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/tIBLyYZX96jUntYm/arcgis/rest/services/SamsaraAVL_PUBLIC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

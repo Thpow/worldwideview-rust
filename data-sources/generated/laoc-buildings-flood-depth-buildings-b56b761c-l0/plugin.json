@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/zzN1kKcv4jyJtkCg/arcgis/rest/services/LAOC_buildings_flood_depth/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Buildings' from 'LAOC_buildings_flood_depth'. Los Angeles & Orange County building footprints with minimum and mean flood depth for the 100 yr composite flood hazard and neighborhood disadvantage weighted flood hazard. Flood drivers considered include precipitation, streamflow, and ocean tide.",
+  "format": "declarative",
+  "id": "arcgis.b56b761cf45c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "LAOC buildings flood depth \u2014 Buildings",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b56b761cf45c4526ac6e580a7fd4b36b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b56b761cf45c4526ac6e580a7fd4b36b",
+    "layerName": "Buildings",
+    "license": "see upstream item/service terms",
+    "modified": 1657693747000,
+    "numViews": 33941,
+    "owner": "jschubert",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/zzN1kKcv4jyJtkCg/arcgis/rest/services/LAOC_buildings_flood_depth/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

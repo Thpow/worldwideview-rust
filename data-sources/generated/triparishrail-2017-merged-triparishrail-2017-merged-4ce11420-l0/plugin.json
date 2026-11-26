@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/gUiCLK83ql3nCusz/arcgis/rest/services/TriparishRail_2017_Merged/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TriparishRail_2017_Merged' from 'TriparishRail_2017_Merged'. 2017 FRA rail data for Port NOLA tri-parish jurisdiction",
+  "format": "declarative",
+  "id": "arcgis.4ce1142079c0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Triparish Rail 2017 Merged",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4ce1142079c041758917820649e63370",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4ce1142079c041758917820649e63370",
+    "layerName": "TriparishRail_2017_Merged",
+    "license": "see upstream item/service terms",
+    "modified": 1715347880000,
+    "numViews": 115128,
+    "owner": "EngEnv_PortNOLA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/gUiCLK83ql3nCusz/arcgis/rest/services/TriparishRail_2017_Merged/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

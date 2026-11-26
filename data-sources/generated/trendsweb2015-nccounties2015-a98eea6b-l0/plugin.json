@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/iFBq2AW9XO0jYYF7/arcgis/rest/services/TrendsWeb2015/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NCCounties2015' from 'TrendsWeb2015'. Maps of key health indicators for the current 5 year period including graphs of data showing the trends for the last 15 years.",
+  "format": "declarative",
+  "id": "arcgis.a98eea6bc144.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Trends Web2015 \u2014 NC Counties2015",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a98eea6bc1444483ae00e0754b41c3dd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a98eea6bc1444483ae00e0754b41c3dd",
+    "layerName": "NCCounties2015",
+    "license": "see upstream item/service terms",
+    "modified": 1496157658000,
+    "numViews": 55429,
+    "owner": "denright",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/iFBq2AW9XO0jYYF7/arcgis/rest/services/TrendsWeb2015/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

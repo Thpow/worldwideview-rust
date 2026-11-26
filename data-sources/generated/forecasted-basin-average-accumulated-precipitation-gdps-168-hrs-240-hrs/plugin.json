@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/GDPS_SubBasins_Precipitation_Distribution_168_hrs__240_hrs/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Forecasted_Basin_Average_Accumulated_Precipitation__GDPS___168_hrs___240_hrs_' from 'Forecasted Basin-Average Accumulated Precipitation (GDPS - 168 hrs / 240 hrs)'. This polygon layer presents 7\u2011day and 10\u2011day accumulated precipitation forecasts from the Global Deterministic Prediction System (GDPS), aggregated by sub-basin. It is designed to help hydrologists, water resource managers, and emergency planners pinpoint watersheds facing higher rainfall or snowfall totals in the medium-to-long range, enabling pro",
+  "format": "declarative",
+  "id": "arcgis.24b11a375afa.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Forecasted Basin-Average Accumulated Precipitation (GDPS - 168 hrs / 240 hrs) \u2014 Forecasted",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "24b11a375afa475d9925d705fdb14e11",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=24b11a375afa475d9925d705fdb14e11",
+    "layerName": "Forecasted_Basin_Average_Accumulated_Precipitation__GDPS___168_hrs___240_hrs_",
+    "license": "see upstream item/service terms",
+    "modified": 1795712536000,
+    "numViews": 52304,
+    "owner": "Manitoba_Government",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/GDPS_SubBasins_Precipitation_Distribution_168_hrs__240_hrs/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

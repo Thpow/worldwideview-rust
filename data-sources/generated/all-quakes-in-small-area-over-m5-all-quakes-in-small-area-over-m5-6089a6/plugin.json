@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/All_quakes_in_small_area_over_m5/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'All_quakes_in_small_area_over_m5' from 'All_quakes_in_small_area_over_m5'. A small sample of GeoNet CSV historical earthquake data extracted, copied and published as a hosted feature layer. Used by Waikato Regional Council to configure the symbology for historical significant earthquakes in the Council's Hazards Portal Earthquakes and Landslides webmap.",
+  "format": "declarative",
+  "id": "arcgis.6089a6e80eba.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "All quakes in small area over m5",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6089a6e80eba4a7b9419bf84792039bc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6089a6e80eba4a7b9419bf84792039bc",
+    "layerName": "All_quakes_in_small_area_over_m5",
+    "license": "see upstream item/service terms",
+    "modified": 1724126064000,
+    "numViews": 40752,
+    "owner": "Derek.Phyn_waikatoregion",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/All_quakes_in_small_area_over_m5/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

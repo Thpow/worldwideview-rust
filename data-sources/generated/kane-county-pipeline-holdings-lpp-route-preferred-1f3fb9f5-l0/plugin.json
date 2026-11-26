@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/0EOqWPtpCmgQr2ay/arcgis/rest/services/Kane_County_pipeline_holdings/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LPP_Route_preferred' from 'Kane_County_pipeline_holdings'. LPP and Kane County + Noel Holdings",
+  "format": "declarative",
+  "id": "arcgis.1f3fb9f52063.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Kane County pipeline holdings \u2014 LPP Route preferred",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1f3fb9f520634972807a4b8833107294",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1f3fb9f520634972807a4b8833107294",
+    "layerName": "LPP_Route_preferred",
+    "license": "see upstream item/service terms",
+    "modified": 1521148681000,
+    "numViews": 79633,
+    "owner": "kosguthorpe@COAGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/0EOqWPtpCmgQr2ay/arcgis/rest/services/Kane_County_pipeline_holdings/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

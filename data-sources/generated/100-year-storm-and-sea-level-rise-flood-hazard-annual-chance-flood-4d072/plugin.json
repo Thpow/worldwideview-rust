@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Zs2aNLFN00jrS4gG/arcgis/rest/services/100_Year_Storm_and_Sea_Level_Rise/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flood Hazard Annual Chance Flood' from '100 Year Storm and Sea Level Rise'. add later",
+  "format": "declarative",
+  "id": "arcgis.4d07299d14b7.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "100 Year Storm and Sea Level Rise \u2014 Flood Hazard Annual Chance Flood",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4d07299d14b74380a3579cd6ce1f427f",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4d07299d14b74380a3579cd6ce1f427f",
+    "layerName": "Flood Hazard Annual Chance Flood",
+    "license": "see upstream item/service terms",
+    "modified": 1634258389000,
+    "numViews": 99727,
+    "owner": "nancy.milholland_sfdem",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Zs2aNLFN00jrS4gG/arcgis/rest/services/100_Year_Storm_and_Sea_Level_Rise/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

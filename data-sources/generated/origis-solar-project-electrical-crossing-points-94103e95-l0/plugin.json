@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/eM2VFchGNirwcqj6/arcgis/rest/services/Origis_Solar_Project_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Electrical Crossing Points' from 'Origis Solar Project'. Solar field project ",
+  "format": "declarative",
+  "id": "arcgis.94103e958509.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Origis Solar Project \u2014 Electrical Crossing Points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "94103e958509472f8b80e29c95e389d6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=94103e958509472f8b80e29c95e389d6",
+    "layerName": "Electrical Crossing Points",
+    "license": "see upstream item/service terms",
+    "modified": 1613419531000,
+    "numViews": 51455,
+    "owner": "grey.johnson",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/eM2VFchGNirwcqj6/arcgis/rest/services/Origis_Solar_Project_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

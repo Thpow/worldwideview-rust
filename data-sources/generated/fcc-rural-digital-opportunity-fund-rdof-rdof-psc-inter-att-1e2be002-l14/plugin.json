@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/PjFRbPV3Hm80T9nj/arcgis/rest/services/rdof_psc_intersect/FeatureServer/14/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'rdof_psc_inter_att' from 'FCC Rural Digital Opportunity Fund (RDOF)'. rdof_psc_intersect",
+  "format": "declarative",
+  "id": "arcgis.1e2be0024e66.l14",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "FCC Rural Digital Opportunity Fund (RDOF) \u2014 rdof psc inter att",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1e2be0024e6649af90583f2a6d51486a",
+    "arcgisLayerId": 14,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1e2be0024e6649af90583f2a6d51486a",
+    "layerName": "rdof_psc_inter_att",
+    "license": "see upstream item/service terms",
+    "modified": 1723835691000,
+    "numViews": 39175,
+    "owner": "brennon.harper_LA_DOA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/PjFRbPV3Hm80T9nj/arcgis/rest/services/rdof_psc_intersect/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

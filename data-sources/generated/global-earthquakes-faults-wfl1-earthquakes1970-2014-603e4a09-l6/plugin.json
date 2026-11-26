@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/zmk8NL9pBXO4ybJQ/arcgis/rest/services/Global_Earthquakes___Faults_WFL1/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'earthquakes1970-2014' from 'Global Earthquakes _ Faults_WFL1'. data dump for earthquakes and fault data from USGS, UNDRR ",
+  "format": "declarative",
+  "id": "arcgis.603e4a09d9f1.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Global Earthquakes Faults",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "603e4a09d9f14353bf88d10fb37af4c0",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=603e4a09d9f14353bf88d10fb37af4c0",
+    "layerName": "earthquakes1970-2014",
+    "license": "see upstream item/service terms",
+    "modified": 1624848868000,
+    "numViews": 28204,
+    "owner": "W213258041_HCCS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/zmk8NL9pBXO4ybJQ/arcgis/rest/services/Global_Earthquakes___Faults_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

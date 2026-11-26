@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/FTrtUCmxaVKdPC5e/arcgis/rest/services/Urban_Development_Boundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Urban_Development_Boundary' from 'Urban Development Boundary'. Urban Development Boundary. Areas where development is encouraged.",
+  "format": "declarative",
+  "id": "arcgis.b58b56f4c1a0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Urban Development Boundary",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b58b56f4c1a040f18ec7ee314e8694e7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b58b56f4c1a040f18ec7ee314e8694e7",
+    "layerName": "Urban_Development_Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1772037266000,
+    "numViews": 106094,
+    "owner": "kevin.hill_sumtercountygis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/FTrtUCmxaVKdPC5e/arcgis/rest/services/Urban_Development_Boundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

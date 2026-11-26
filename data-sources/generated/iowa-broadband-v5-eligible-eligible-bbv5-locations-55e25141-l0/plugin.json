@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/vPD5PVLI6sfkZ5E4/arcgis/rest/services/Iowa_Broadband_v5_Eligibles/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Eligible BBv5 Locations' from 'Iowa_Broadband_v5_Eligible'. Broadband v5 locations, ITQ eligibility and providers, hosted view of Eligible Locations. Data valid for Community ITQ-Geographic Area of Concern Application Process.",
+  "format": "declarative",
+  "id": "arcgis.55e251417cec.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Iowa Broadband Eligible \u2014 Eligible BBv5 Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "55e251417cec45469e490e0255e4dc79",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=55e251417cec45469e490e0255e4dc79",
+    "layerName": "Eligible BBv5 Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1683823733000,
+    "numViews": 45751,
+    "owner": "pwilkebrown_iowa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/vPD5PVLI6sfkZ5E4/arcgis/rest/services/Iowa_Broadband_v5_Eligibles/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/GqBcgxMu2QWgtftB/arcgis/rest/services/NOACA_FPA_Boundaries_and_Prescriptions_for_Ohio_EPA_Online_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Areawide_Online_Map_FPA_Boundaries_NOACA' from 'NOACA FPA Boundaries and Prescriptions for Ohio EPA Online Map'. NOACA's 208 Plan Facility Planning Area (FPA) Boundaries and Prescriptions for Wastewater Treatment. NOACA's complete 208 Plan available at www.noaca.org.",
+  "format": "declarative",
+  "id": "arcgis.cb1c939bb37b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "NOACA FPA Boundaries and Prescriptions for Ohio EPA Online Map \u2014 Areawide Online Map FPA",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cb1c939bb37b49888c17916504a9b081",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cb1c939bb37b49888c17916504a9b081",
+    "layerName": "Areawide_Online_Map_FPA_Boundaries_NOACA",
+    "license": "see upstream item/service terms",
+    "modified": 1790879205000,
+    "numViews": 71487,
+    "owner": "sstanzi_noaca",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/GqBcgxMu2QWgtftB/arcgis/rest/services/NOACA_FPA_Boundaries_and_Prescriptions_for_Ohio_EPA_Online_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/gqTCvanrwF2z2HEu/arcgis/rest/services/service_45f293355f454cc7bfd0581830f3fcbb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire_Department_Smoke_Alarm_Installation_Program_v2' from 'Fire Department Smoke Alarm Installation Program'.",
+  "format": "declarative",
+  "id": "arcgis.372d18d297b1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Fire Department Smoke Alarm Installation Program",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "372d18d297b141a3b042d24048f25a79",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=372d18d297b141a3b042d24048f25a79",
+    "layerName": "Fire_Department_Smoke_Alarm_Installation_Program_v2",
+    "license": "see upstream item/service terms",
+    "modified": 1769011032000,
+    "numViews": 30459,
+    "owner": "NightlyScripts_wakeforestnc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/gqTCvanrwF2z2HEu/arcgis/rest/services/service_45f293355f454cc7bfd0581830f3fcbb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/CjbW1bVhK4dB3WOa/arcgis/rest/services/Fishing_Access/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fishing Access' from 'Fishing Access'. New Mexico Fishing Access Points view layer which is part of the NM Fishing Waters Map. This layer provides information about fishing locations throughout New Mexico from various sources. It includes information on fish species available, facilities, accessibility, boat ramps, and general regulations. Anglers are encourage to check with the most cu",
+  "format": "declarative",
+  "id": "arcgis.66a2bfcd8c16.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Fishing Access",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "66a2bfcd8c1642b0b9cc5fc6f0acaffc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=66a2bfcd8c1642b0b9cc5fc6f0acaffc",
+    "layerName": "Fishing Access",
+    "license": "see upstream item/service terms",
+    "modified": 1795634637000,
+    "numViews": 106497,
+    "owner": "keary.howley@dgf.nm.gov_nmdgf",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/CjbW1bVhK4dB3WOa/arcgis/rest/services/Fishing_Access/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

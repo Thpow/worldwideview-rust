@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/IAQQkLXctKHrf8Av/arcgis/rest/services/Trump_Offered_Sold/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CO_MT_NM_NV_UT_WY_Trump_Offered' from 'Trump_Offered_Sold'. BLM Oil & Gas leases offered and sold during Trump administration up to 12/2020",
+  "format": "declarative",
+  "id": "arcgis.90d5f9a3ec92.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Trump Offered Sold \u2014 CO MT NM NV UT WY Trump Offered",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "90d5f9a3ec924b969abf23a0f2e54b8e",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=90d5f9a3ec924b969abf23a0f2e54b8e",
+    "layerName": "CO_MT_NM_NV_UT_WY_Trump_Offered",
+    "license": "see upstream item/service terms",
+    "modified": 1660594676000,
+    "numViews": 31667,
+    "owner": "LeaseSale_Wilderness",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/IAQQkLXctKHrf8Av/arcgis/rest/services/Trump_Offered_Sold/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

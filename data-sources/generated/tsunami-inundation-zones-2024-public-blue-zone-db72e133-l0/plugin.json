@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/QYNojhn6G3lxeEgh/arcgis/rest/services/Tsunami_Inundation_Zones_2024__Public_/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Blue Zone' from 'Tsunami Inundation Zones 2024 _Public_'. The Northland Tsunami Evacuation Zones 2024 have been prepared by Jose C. Borrero Ph.D. (ORCA Consulting) for Northland Regional Council, based on numerical modelling and analysis. The objective was to produce tsunami inundation and evacuation zones for the Northland region that are compliant with guidelines set forth in the document \u2018Tsunami Evacu",
+  "format": "declarative",
+  "id": "arcgis.db72e13371a7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tsunami Inundation Zones 2024 Public \u2014 Blue Zone",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "db72e13371a74650a063033aa59feafe",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=db72e13371a74650a063033aa59feafe",
+    "layerName": "Blue Zone",
+    "license": "see upstream item/service terms",
+    "modified": 1741647269000,
+    "numViews": 110205,
+    "owner": "NorthlandCDEM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/QYNojhn6G3lxeEgh/arcgis/rest/services/Tsunami_Inundation_Zones_2024__Public_/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

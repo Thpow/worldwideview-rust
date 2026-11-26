@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/yhIfgvwxY3mhZjvt/arcgis/rest/services/20155_Washougal_SMAP_Web_Layers/FeatureServer/13/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hot Spots' from '20155 Washougal SMAP Web Layers'. These web layers will feed into the Web Map and any Web Apps that will be created for collaboration between the City of Washougal and Otak. ",
+  "format": "declarative",
+  "id": "arcgis.dec990762a41.l13",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "20155 Washougal SMAP Web Layers \u2014 Hot Spots",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dec990762a414901abdcce166d87adc4",
+    "arcgisLayerId": 13,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dec990762a414901abdcce166d87adc4",
+    "layerName": "Hot Spots",
+    "license": "see upstream item/service terms",
+    "modified": 1773442104000,
+    "numViews": 160655,
+    "owner": "Trista.Kobluskie_Otak",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/yhIfgvwxY3mhZjvt/arcgis/rest/services/20155_Washougal_SMAP_Web_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

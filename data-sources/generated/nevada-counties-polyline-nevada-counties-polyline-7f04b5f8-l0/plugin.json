@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/UU5yXg9PV67U0ebq/arcgis/rest/services/County_Borders/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Nevada Counties (polyline)' from 'Nevada Counties (polyline)'. County boundaries for Nevada from the U.S. Census Bureau 2010 TIGER files.",
+  "format": "declarative",
+  "id": "arcgis.7f04b5f8d738.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polyline"
+  ],
+  "name": "Nevada Counties (polyline)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7f04b5f8d738420c9afcb8c211a9f28e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7f04b5f8d738420c9afcb8c211a9f28e",
+    "layerName": "Nevada Counties (polyline)",
+    "license": "see upstream item/service terms",
+    "modified": 1595266331000,
+    "numViews": 90626,
+    "owner": "haley.proehl_NVLCB",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/UU5yXg9PV67U0ebq/arcgis/rest/services/County_Borders/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

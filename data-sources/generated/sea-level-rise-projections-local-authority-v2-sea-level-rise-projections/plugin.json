@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Lq3V5RFuTBC9I7kv/arcgis/rest/services/sea_level_rise_projections_local_authority_v1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sea Level Rise - Projections (Local Authority) v1' from 'Sea Level Rise - Projections (Local Authority) v2'. Relative sea level rise (i.e. including land movements). Values are decadal changes, in cm, relative to a 1981-2000 baseline. The data source is a set of international climate models from the Coupled Model Intercomparison Project (CMIP5), produced on a 12km grid. The projections cover a range of emissions scenarios (RCP2.6, 4.5, 8.5). Values are gi",
+  "format": "declarative",
+  "id": "arcgis.922c68b93fa3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Sea Level Rise - Projections (Local Authority)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "922c68b93fa347e3918b0c90ca21724f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=922c68b93fa347e3918b0c90ca21724f",
+    "layerName": "Sea Level Rise - Projections (Local Authority) v1",
+    "license": "see upstream item/service terms",
+    "modified": 1789473917000,
+    "numViews": 41802,
+    "owner": "MetOffice_data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Lq3V5RFuTBC9I7kv/arcgis/rest/services/sea_level_rise_projections_local_authority_v1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

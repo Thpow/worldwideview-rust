@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/0pgGLzT0Nh7FVjon/arcgis/rest/services/Alternative_Fuel_Locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WEVI EV Charging Stations' from 'WEVI EV Charging Stations'. This layer presents the site locations awarded through Round 1 and Round 1.5 of the Wisconsin Electric Vehicle Infrastructure (WEVI) Program, which are Level 3 Direct Current Fast Charging (DCFC) stations.",
+  "format": "declarative",
+  "id": "arcgis.82bdac1f8ed4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "WEVI EV Charging Stations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "82bdac1f8ed4472cad126417a29e8a0e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=82bdac1f8ed4472cad126417a29e8a0e",
+    "layerName": "WEVI EV Charging Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1788894649000,
+    "numViews": 28842,
+    "owner": "klossjxcdm_WisDOT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/0pgGLzT0Nh7FVjon/arcgis/rest/services/Alternative_Fuel_Locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

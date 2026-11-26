@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/JFYbogndXme7ddg8/arcgis/rest/services/CA_Nature_Regions/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ca. 4th Climate Change Assessment Regions' from 'Ca. 4th Climate Change Assessment Regions'. Regional boundaries for the California Nature project and its support for Executive Order N-82-20 including California 30x30, Climate Smart Land Strategies, and equitable access to open space",
+  "format": "declarative",
+  "id": "arcgis.f74265d7a6ea.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Ca. 4th Climate Change Assessment Regions",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f74265d7a6ea474f8ddc0354b4a58e17",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f74265d7a6ea474f8ddc0354b4a58e17",
+    "layerName": "Ca. 4th Climate Change Assessment Regions",
+    "license": "see upstream item/service terms",
+    "modified": 1650309341000,
+    "numViews": 103104,
+    "owner": "CA_Nature",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/JFYbogndXme7ddg8/arcgis/rest/services/CA_Nature_Regions/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

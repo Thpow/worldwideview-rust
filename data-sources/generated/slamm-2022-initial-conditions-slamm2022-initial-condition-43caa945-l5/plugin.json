@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/wnvDDrXX8EouLkZP/arcgis/rest/services/initial_condition/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SLAMM2022_initial_condition' from 'SLAMM 2022 - Initial Conditions'. Sea Level Affecting Marshes Model (SLAMM) for New Hampshire simulates the dominant processes involved in wetland conversion and shoreline modification under different scenarios of sea level rise. The models were run using 1.) protection off mode, depicting potential for marsh migration into upland despite development; and 2.) connectivity off, simu",
+  "format": "declarative",
+  "id": "arcgis.43caa9451605.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "SLAMM 2022 - Initial Conditions \u2014 SLAMM2022 initial condition",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "43caa94516054a9d8ff1c80708ea6324",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=43caa94516054a9d8ff1c80708ea6324",
+    "layerName": "SLAMM2022_initial_condition",
+    "license": "see upstream item/service terms",
+    "modified": 1729000214000,
+    "numViews": 32353,
+    "owner": "NHGRANIT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/wnvDDrXX8EouLkZP/arcgis/rest/services/initial_condition/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

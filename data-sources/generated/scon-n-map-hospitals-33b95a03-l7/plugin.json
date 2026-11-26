@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/g8yz6WFPMjUDoxKn/arcgis/rest/services/scon_n_map/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hospitals' from 'scon_n_map'. SCON(N) Catchment map. This map is intended to show the available tea farms within SCON(N) Catchment. SCON(N) Catchment map will serve as a corner stone for tracking, mapping,updating, land titles check ups and other field data collection uses.",
+  "format": "declarative",
+  "id": "arcgis.33b95a031795.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "scon n map \u2014 Hospitals",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "33b95a031795440dbd50e54ae84cb85d",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=33b95a031795440dbd50e54ae84cb85d",
+    "layerName": "Hospitals",
+    "license": "see upstream item/service terms",
+    "modified": 1688210385000,
+    "numViews": 195524,
+    "owner": "scon@twfa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/g8yz6WFPMjUDoxKn/arcgis/rest/services/scon_n_map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

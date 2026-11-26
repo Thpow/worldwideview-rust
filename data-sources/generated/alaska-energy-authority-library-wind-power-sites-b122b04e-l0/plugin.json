@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/0DjevcWawQ1dy3il/arcgis/rest/services/AlaskaEnergyAuthority_Vectors/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wind Power Sites' from 'Alaska Energy Authority Library'. Energy and utilities data from the Alaska Energy Authority, Alaska Energy Data Gateway.",
+  "format": "declarative",
+  "id": "arcgis.b122b04ec1e6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Alaska Energy Authority Library \u2014 Wind Power Sites",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b122b04ec1e64ed08ada789f840c4379",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b122b04ec1e64ed08ada789f840c4379",
+    "layerName": "Wind Power Sites",
+    "license": "see upstream item/service terms",
+    "modified": 1700265161000,
+    "numViews": 146071,
+    "owner": "DCRAOpenData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/0DjevcWawQ1dy3il/arcgis/rest/services/AlaskaEnergyAuthority_Vectors/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

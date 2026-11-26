@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/vF5meFYES9JqHHlg/arcgis/rest/services/Refugio_Cercano/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Refugio_Cercano' from 'Refugio Cercano'. Estos puntos representan el lugar al que las personas deben evacuar en caso de un Tsunami con origen cercano.",
+  "format": "declarative",
+  "id": "arcgis.4508a1cd44d9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Refugio Cercano",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4508a1cd44d94bb3888a2dd431139031",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4508a1cd44d94bb3888a2dd431139031",
+    "layerName": "Refugio_Cercano",
+    "license": "see upstream item/service terms",
+    "modified": 1627074815000,
+    "numViews": 40196,
+    "owner": "SINAMOT-UNA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/vF5meFYES9JqHHlg/arcgis/rest/services/Refugio_Cercano/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

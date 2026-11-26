@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/CDe8d2aaeFz4FBy6/arcgis/rest/services/LandPKS_Data_Demo/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Topsoil Texture' from 'LandPKS_Data_Demo'. This map service demonstrates some of the data collected via two mobile and web applications of the Land Potential Knowledge System: LandInfo and LandCover. ",
+  "format": "declarative",
+  "id": "arcgis.0eb6569a8131.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "LandPKS Data Demo \u2014 Topsoil Texture",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0eb6569a81314f10aa5068b7bab598da",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0eb6569a81314f10aa5068b7bab598da",
+    "layerName": "Topsoil Texture",
+    "license": "see upstream item/service terms",
+    "modified": 1627412827000,
+    "numViews": 204882,
+    "owner": "GeoXplore",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/CDe8d2aaeFz4FBy6/arcgis/rest/services/LandPKS_Data_Demo/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

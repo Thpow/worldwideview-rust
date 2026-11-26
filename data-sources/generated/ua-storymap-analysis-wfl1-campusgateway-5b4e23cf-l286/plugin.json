@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/7pXSKI7IPfaZORZE/arcgis/rest/services/UA_Storymap_Analysis_WFL1/FeatureServer/286/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CampusGateway' from 'UA_Storymap_Analysis_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.5b4e23cf7333.l286",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "UA Storymap Analysis \u2014 Campus Gateway",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5b4e23cf7333425c88148b12216af7ae",
+    "arcgisLayerId": 286,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5b4e23cf7333425c88148b12216af7ae",
+    "layerName": "CampusGateway",
+    "license": "see upstream item/service terms",
+    "modified": 1782342434000,
+    "numViews": 167078,
+    "owner": "raybyrd_egisua",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/7pXSKI7IPfaZORZE/arcgis/rest/services/UA_Storymap_Analysis_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

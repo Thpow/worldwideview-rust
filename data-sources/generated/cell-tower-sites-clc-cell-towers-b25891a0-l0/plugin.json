@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/zq1Ay6bxXC1T1CBk/arcgis/rest/services/Cell_Tower_Sites/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'clc_Cell_Towers' from 'Cell Tower Sites'. Field Located Towers",
+  "format": "declarative",
+  "id": "arcgis.b25891a0d604.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Cell Tower Sites \u2014 clc Cell Towers",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b25891a0d6044a2a8d57adc47fffc286",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b25891a0d6044a2a8d57adc47fffc286",
+    "layerName": "clc_Cell_Towers",
+    "license": "see upstream item/service terms",
+    "modified": 1682446080000,
+    "numViews": 40474,
+    "owner": "John_ccpwd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/zq1Ay6bxXC1T1CBk/arcgis/rest/services/Cell_Tower_Sites/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/Rj2KXMMO5HPZ1K2v/arcgis/rest/services/Christmas_Mnts_TSUS/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Elevation (ft)' from 'Christmas_Mnts_TSUS'. Maps and related information about the Texas State University System field station at the Christmas Mountians, Brewster County, Texas",
+  "format": "declarative",
+  "id": "arcgis.b1c8211388d3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Christmas Mnts TSUS \u2014 Elevation (ft)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b1c8211388d34ca7bf7ac766fa57cd62",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b1c8211388d34ca7bf7ac766fa57cd62",
+    "layerName": "Elevation (ft)",
+    "license": "see upstream item/service terms",
+    "modified": 1528993401000,
+    "numViews": 28068,
+    "owner": "env_drh",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/Rj2KXMMO5HPZ1K2v/arcgis/rest/services/Christmas_Mnts_TSUS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

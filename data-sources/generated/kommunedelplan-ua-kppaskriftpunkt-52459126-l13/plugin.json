@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/Vxg3kcs1YZgWWwP2/arcgis/rest/services/Kommunedelplan_UA/FeatureServer/13/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'KpPaskriftPunkt' from 'Kommunedelplan_UA'.",
+  "format": "declarative",
+  "id": "arcgis.524591266dad.l13",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Kommunedelplan UA \u2014 Kp Paskrift Punkt (orgio admin.elverum)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "524591266dad4a00bc56133e805bfbe8",
+    "arcgisLayerId": 13,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=524591266dad4a00bc56133e805bfbe8",
+    "layerName": "KpPaskriftPunkt",
+    "license": "see upstream item/service terms",
+    "modified": 1795609826000,
+    "numViews": 77351,
+    "owner": "orgio_admin.elverum",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/Vxg3kcs1YZgWWwP2/arcgis/rest/services/Kommunedelplan_UA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

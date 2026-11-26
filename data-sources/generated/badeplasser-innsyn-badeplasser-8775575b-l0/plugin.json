@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/11d3pK26AR5cueFZ/arcgis/rest/services/Badeplasser_INNSYN/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Badeplasser' from 'Badeplasser INNSYN'. Innsynstjeneste som inneholder badeplasser med badevannstemperatur i Halden kommune",
+  "format": "declarative",
+  "id": "arcgis.8775575b2647.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Badeplasser Innsyn \u2014 Badeplasser",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8775575b26474c2eb721d01e89d8f138",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8775575b26474c2eb721d01e89d8f138",
+    "layerName": "Badeplasser",
+    "license": "see upstream item/service terms",
+    "modified": 1737367709000,
+    "numViews": 123992,
+    "owner": "Halden_Anne",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/11d3pK26AR5cueFZ/arcgis/rest/services/Badeplasser_INNSYN/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

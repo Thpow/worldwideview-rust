@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/fGahaSQSAcHXfi8G/arcgis/rest/services/Protest_Route_Planned/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Protest_Route' from 'Protest_Route_Planned'. Planned Protest Route for major protest event",
+  "format": "declarative",
+  "id": "arcgis.d5c0ee60177d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polyline"
+  ],
+  "name": "Protest Route Planned \u2014 Protest Route",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d5c0ee60177d4918b4d3381ae5d881b7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d5c0ee60177d4918b4d3381ae5d881b7",
+    "layerName": "Protest_Route",
+    "license": "see upstream item/service terms",
+    "modified": 1570030651000,
+    "numViews": 49786,
+    "owner": "AdminModelLE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/fGahaSQSAcHXfi8G/arcgis/rest/services/Protest_Route_Planned/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

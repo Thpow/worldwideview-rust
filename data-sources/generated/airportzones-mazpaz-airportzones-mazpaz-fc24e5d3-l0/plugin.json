@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Eg4L1xEv2R3abuQd/arcgis/rest/services/AirportZones_MAZPAZ/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AirportZones_MAZPAZ' from 'AirportZones_MAZPAZ'. Military Airport Zone/Private Airport Zone",
+  "format": "declarative",
+  "id": "arcgis.fc24e5d3efb4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Airport Zones Mazpaz",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fc24e5d3efb445959ef8ba7e8d4f8851",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fc24e5d3efb445959ef8ba7e8d4f8851",
+    "layerName": "AirportZones_MAZPAZ",
+    "license": "see upstream item/service terms",
+    "modified": 1767045099000,
+    "numViews": 34607,
+    "owner": "gisupdates_SantaRosaGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Eg4L1xEv2R3abuQd/arcgis/rest/services/AirportZones_MAZPAZ/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

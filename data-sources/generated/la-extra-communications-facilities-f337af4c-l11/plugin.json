@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/p3UBboyC0NH1uCie/arcgis/rest/services/LA_Extra/FeatureServer/11/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Communications Facilities' from 'LA_Extra'. Extra layers for LA County maps",
+  "format": "declarative",
+  "id": "arcgis.f337af4c052a.l11",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "LA Extra \u2014 Communications Facilities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f337af4c052a425aa96f9e811b9f521a",
+    "arcgisLayerId": 11,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f337af4c052a425aa96f9e811b9f521a",
+    "layerName": "Communications Facilities",
+    "license": "see upstream item/service terms",
+    "modified": 1528760179000,
+    "numViews": 51720,
+    "owner": "jbystedt_Latitudegeo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/p3UBboyC0NH1uCie/arcgis/rest/services/LA_Extra/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

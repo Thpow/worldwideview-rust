@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ixApgzWW1LUCWXMY/arcgis/rest/services/CCB_DROUGHT_POI/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Reported Water Waste' from 'CCB_DROUGHT_POI'. Field service activities related to leak and water waste reports.",
+  "format": "declarative",
+  "id": "arcgis.d41429495c6d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "CCB Drought POI \u2014 Reported Water Waste",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d41429495c6d4e089d07f1fb492860a8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d41429495c6d4e089d07f1fb492860a8",
+    "layerName": "Reported Water Waste",
+    "license": "see upstream item/service terms",
+    "modified": 1628540561000,
+    "numViews": 183094,
+    "owner": "SJWC_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ixApgzWW1LUCWXMY/arcgis/rest/services/CCB_DROUGHT_POI/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

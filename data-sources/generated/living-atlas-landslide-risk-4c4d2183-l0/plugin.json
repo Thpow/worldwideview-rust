@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/y3hDMlmip8vWOi7N/arcgis/rest/services/landslide_la_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer '\u571f\u7802\u707d\u5bb3\u306e\u5371\u967a\u5ea6\u5206\u5e03' from '\u571f\u7802\u707d\u5bb3\u306e\u5371\u967a\u5ea6\u5206\u5e03 (Living Atlas \u7248) / Landslide Risk'. \u571f\u7802\u707d\u5bb3\u767a\u751f\u306e\u5371\u967a\u5ea6\u3092\u8868\u3059\u300c\u571f\u7802\u707d\u5bb3\u306e\u5371\u967a\u5ea6\u5206\u5e03\u300d\u30ec\u30a4\u30e4\u30fc\u3067\u3059\u3002\u30c7\u30fc\u30bf\u306f\u7d04 1 \u6642\u9593\u9593\u9694\u3067\u66f4\u65b0\u3055\u308c\u3001\u6c17\u8c61\u30aa\u30f3\u30e9\u30a4\u30f3\u30b5\u30fc\u30d3\u30b9 (\u30b2\u30d2\u30eb\u30f3\u7248) \u306e\u4e00\u90e8\u30c7\u30fc\u30bf\u3092\u57fa\u306b\u4f5c\u6210\u3055\u308c\u3066\u3044\u307e\u3059\u3002\u5371\u967a\u5ea6\u304c\u7121\u3044\u5834\u5408\u3001\u30ec\u30a4\u30e4\u30fc\u306f\u7a7a\u306b\u306a\u308a\u307e\u3059\u3002This layer represents the Landslide Risk Distribution, indicating the level of risk for landslide occurrence. The data are updated approximately every hour, and the layer is empty when no risk is indicated.",
+  "format": "declarative",
+  "id": "arcgis.4c4d2183b930.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "\u571f\u7802\u707d\u5bb3\u306e\u5371\u967a\u5ea6\u5206\u5e03 (Living Atlas \u7248) / Landslide Risk \u2014 \u571f\u7802\u707d\u5bb3\u306e\u5371\u967a\u5ea6\u5206\u5e03",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4c4d2183b9304da381353c50ec508789",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4c4d2183b9304da381353c50ec508789",
+    "layerName": "\u571f\u7802\u707d\u5bb3\u306e\u5371\u967a\u5ea6\u5206\u5e03",
+    "license": "see upstream item/service terms",
+    "modified": 1795723673000,
+    "numViews": 55274,
+    "owner": "onlinesuite2_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/y3hDMlmip8vWOi7N/arcgis/rest/services/landslide_la_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

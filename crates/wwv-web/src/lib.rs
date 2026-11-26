@@ -2164,6 +2164,29 @@ fn render_panel_toggles(state: &FrontendState) {
             .toggle_with_force("sidebar-closed", !left_open)
             .ok();
     }
+    if let Some(window) = web_sys::window() {
+        let mut refresh_tick = 0u32;
+        let refresh = Closure::<dyn FnMut()>::new(move || {
+            refresh_tick += 1;
+            if let Ok(images) = document().query_selector_all("[data-image-stream]") {
+                for index in 0..images.length() {
+                    if let Some(image) = images
+                        .item(index)
+                        .and_then(|node| node.dyn_into::<web_sys::HtmlImageElement>().ok())
+                    {
+                        let src = image.src();
+                        let base = src.split("&_t=").next().unwrap_or(&src);
+                        image.set_src(&format!("{base}&_t={refresh_tick}"));
+                    }
+                }
+            }
+        });
+        let _ = window.set_interval_with_callback_and_timeout_and_arguments_0(
+            refresh.as_ref().unchecked_ref(),
+            10_000,
+        );
+        refresh.forget();
+    }
     if let Some(panel) = document().get_element_by_id("configPanel") {
         panel
             .class_list()
@@ -3196,7 +3219,7 @@ fn render_floating_streams(state: &FrontendState) {
     let html = state.store.floating_streams.iter().map(|stream| {
         let cleaned_url = clean_stream_url(&stream.stream_url);
         let content = if stream.stream_type.as_deref() == Some("image") && !is_hls_url(&cleaned_url) {
-            format!(r#"<img src="{}" alt="{}" draggable="false" />"#, escape_html(&proxied_stream_url(&cleaned_url)), escape_html(&stream.label))
+            format!(r#"<img src="{}" alt="{}" draggable="false" data-image-stream="true" />"#, escape_html(&proxied_stream_url(&cleaned_url)), escape_html(&stream.label))
         } else if stream.is_iframe || is_known_video_platform(&cleaned_url) {
             let embed = youtube_embed_url(&cleaned_url);
             let (src, sandbox) = if major_video_platform(&embed) {

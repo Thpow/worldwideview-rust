@@ -828,6 +828,33 @@ async fn push_globe_state(state: Rc<RefCell<FrontendState>>, session_id: String)
     .await;
 }
 
+fn schedule_command_poll(state: Rc<RefCell<FrontendState>>, session_id: String) {
+    let poll_state = state.clone();
+    let poll_session = session_id.clone();
+    let closure = Closure::<dyn FnMut()>::once(move || {
+        let next_state = poll_state.clone();
+        let next_session = poll_session.clone();
+        spawn_local(async move {
+            let url = format!("/api/globe/commands?sessionId={next_session}");
+            if let Ok(value) = fetch_json(&url).await {
+                if let Some(commands) = value.get("commands").and_then(Value::as_array) {
+                    for command in commands {
+                        apply_globe_command(poll_state.clone(), command);
+                    }
+                }
+            }
+            schedule_command_poll(next_state, next_session);
+        });
+    });
+    let _ = web_sys::window()
+        .expect("window")
+        .set_timeout_with_callback_and_timeout_and_arguments_0(
+            closure.as_ref().unchecked_ref(),
+            1500,
+        );
+    closure.forget();
+}
+
 fn schedule_globe_state_sync(state: Rc<RefCell<FrontendState>>, session_id: String) {
     let tick_state = state.clone();
     let tick_session = session_id.clone();
@@ -959,7 +986,8 @@ pub fn start() {
     let push_state = state.clone();
     let push_session = session_id.clone();
     spawn_local(async move { push_globe_state(push_state, push_session).await });
-    schedule_globe_state_sync(state.clone(), session_id);
+    schedule_globe_state_sync(state.clone(), session_id.clone());
+    schedule_command_poll(state.clone(), session_id);
     wire_timeline(&state);
     render_timeline(&state.borrow());
     schedule_timeline_tick(state.clone());

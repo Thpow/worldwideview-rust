@@ -45,7 +45,10 @@ pub fn router(state: AppState) -> Router {
                 .route("/api/iss/positions", get(iss_positions))
                 .route("/api/iss/tle", get(iss_tle))
                 .route("/api/globe/state", get(globe_state).post(write_globe_state))
-                .route("/api/globe/commands", post(submit_command))
+                .route(
+                    "/api/globe/commands",
+                    get(drain_commands).post(submit_command),
+                )
                 .route("/api/mcp/catalog", get(mcp_catalog))
                 .route("/api/mcp/invocations", post(mcp_invoke))
                 .route("/api/stream", get(stream_events))
@@ -362,12 +365,39 @@ async fn write_globe_state(
             Json(json!({"error":"snapshot is required"})),
         );
     };
-    state
-        .globe_states
-        .write()
-        .expect("globe state poisoned")
-        .insert((user_id, session_id.into()), snapshot.clone());
+    state.write_globe_state(&user_id, session_id, snapshot.clone());
     (StatusCode::OK, Json(json!({"ok":true})))
+}
+
+fn valid_session_id(value: &str) -> bool {
+    value.len() == 36 && value.chars().all(|ch| ch.is_ascii_hexdigit() || ch == '-')
+}
+
+async fn drain_commands(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Query(query): Query<std::collections::HashMap<String, String>>,
+) -> (StatusCode, Json<Value>) {
+    let Some((user_id, _key_id)) = authenticate_request(&state, &headers).await else {
+        return (
+            StatusCode::UNAUTHORIZED,
+            Json(json!({"error":"Unauthorized"})),
+        );
+    };
+    let Some(session_id) = query.get("sessionId") else {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"invalid sessionId"})),
+        );
+    };
+    if !valid_session_id(session_id) {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"invalid sessionId"})),
+        );
+    }
+    let commands = state.drain_globe_commands(&user_id, session_id);
+    (StatusCode::OK, Json(json!({"commands":commands})))
 }
 
 fn valid_number(value: Option<&Value>, min: f64, max: f64) -> bool {
@@ -411,20 +441,29 @@ async fn submit_command(
     headers: HeaderMap,
     Json(command): Json<Value>,
 ) -> (StatusCode, Json<Value>) {
-    if authenticate_request(&state, &headers).await.is_none() {
+    let Some((user_id, _key_id)) = authenticate_request(&state, &headers).await else {
         return (
             StatusCode::UNAUTHORIZED,
             Json(json!({"error": "Unauthorized"})),
         );
-    }
+    };
     if !valid_globe_command(&command) {
         return (
             StatusCode::UNPROCESSABLE_ENTITY,
             Json(json!({"error": "invalid globe command"})),
         );
     }
-    state.record_command(command);
-    (StatusCode::ACCEPTED, Json(json!({"status": "accepted"})))
+    let Some(session_id) = state.resolve_active_session_id(&user_id) else {
+        return (
+            StatusCode::CONFLICT,
+            Json(json!({"error": "no active globe session to control"})),
+        );
+    };
+    state.enqueue_globe_command(&user_id, &session_id, command);
+    (
+        StatusCode::ACCEPTED,
+        Json(json!({"status": "accepted", "sessionId": session_id})),
+    )
 }
 
 async fn mcp_catalog() -> Json<Value> {

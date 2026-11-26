@@ -12,6 +12,7 @@ use std::rc::Rc;
 use wasm_bindgen::prelude::*;
 use wasm_bindgen::JsCast;
 use wasm_bindgen_futures::spawn_local;
+use wwv_core::filters::{apply_filters, FilterDefinition, FilterValue};
 use wwv_core::{GeoEntity, RenderingConfig};
 
 pub mod budget;
@@ -63,6 +64,7 @@ struct FrontendState {
     store: AppStore,
     layer_names: BTreeMap<String, String>,
     layer_renderings: BTreeMap<String, RenderingConfig>,
+    filter_definitions: BTreeMap<String, Vec<FilterDefinition>>,
 }
 
 impl FrontendState {
@@ -152,7 +154,7 @@ impl FrontendState {
         self.store.entities_by_plugin.values().map(Vec::len).sum()
     }
 
-    fn entities(&self) -> Vec<&GeoEntity> {
+    fn entities(&self) -> Vec<GeoEntity> {
         self.store
             .entities_by_plugin
             .iter()
@@ -162,7 +164,15 @@ impl FrontendState {
                     .get(*plugin_id)
                     .is_some_and(|layer| layer.enabled)
             })
-            .flat_map(|(_, entities)| entities)
+            .flat_map(|(plugin_id, entities)| {
+                let active_filters = self.store.filters.get(plugin_id.as_str());
+                let definitions = self.filter_definitions.get(plugin_id.as_str());
+                if let (Some(definitions), Some(active_filters)) = (definitions, active_filters) {
+                    apply_filters(entities, definitions, active_filters)
+                } else {
+                    entities.clone()
+                }
+            })
             .collect()
     }
 }
@@ -228,9 +238,9 @@ fn render_entities(state: &FrontendState) {
         .into_iter()
         .map(|entity| {
             serde_json::json!({
-                "key": FrontendState::key(entity),
-                "entity": entity,
-                "render": render_options(entity, state.layer_renderings.get(&entity.plugin_id)),
+                "key": FrontendState::key(&entity),
+                "entity": entity.clone(),
+                "render": render_options(&entity, state.layer_renderings.get(&entity.plugin_id)),
             })
         })
         .collect::<Vec<_>>();
@@ -906,6 +916,32 @@ fn apply_globe_command(state: Rc<RefCell<FrontendState>>, command: &Value) {
             drop(borrowed);
             render_timeline(&state.borrow());
         }
+        "setFilter" => {
+            let Some(plugin_id) = command.get("pluginId").and_then(Value::as_str) else {
+                return;
+            };
+            let Some(filters) = command.get("filters").and_then(Value::as_object) else {
+                return;
+            };
+            let mut borrowed = state.borrow_mut();
+            for (filter_id, value) in filters {
+                if let Ok(filter) = serde_json::from_value::<FilterValue>(value.clone()) {
+                    borrowed.store.set_filter(plugin_id, filter_id, filter);
+                }
+            }
+            drop(borrowed);
+            sync(&state);
+        }
+        "clearFilter" => {
+            let mut borrowed = state.borrow_mut();
+            if let Some(plugin_id) = command.get("pluginId").and_then(Value::as_str) {
+                borrowed.store.clear_filters(plugin_id);
+            } else {
+                borrowed.store.clear_all_filters();
+            }
+            drop(borrowed);
+            sync(&state);
+        }
         "focusEntity" => {
             let entity_id = command.get("entityId").and_then(Value::as_str);
             let selected = entity_id.and_then(|entity_id| {
@@ -914,7 +950,6 @@ fn apply_globe_command(state: Rc<RefCell<FrontendState>>, command: &Value) {
                     .entities()
                     .into_iter()
                     .find(|entity| entity.id == entity_id)
-                    .cloned()
             });
             let lat = command
                 .get("lat")
@@ -1179,7 +1214,6 @@ pub fn select_entity(key: String) {
                     .entities()
                     .into_iter()
                     .find(|entity| FrontendState::key(entity) == key)
-                    .cloned()
             };
             state.borrow_mut().store.set_selected_entity(selected);
         }

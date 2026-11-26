@@ -1,42 +1,49 @@
 //! Direct Rust translation of the upstream client filter engine.
 
 use crate::GeoEntity;
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::BTreeMap;
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct FilterSelectOption {
     pub value: String,
     pub label: String,
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct FilterRangeConfig {
     pub min: f64,
     pub max: f64,
     pub step: f64,
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
 pub enum FilterDefinitionType {
     Text,
     Select,
     Range,
     Boolean,
-    Unknown(String),
+    #[serde(other)]
+    #[serde(skip)]
+    Unknown,
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct FilterDefinition {
     pub id: String,
     pub label: String,
+    #[serde(rename = "type")]
     pub filter_type: FilterDefinitionType,
     pub property_key: String,
     pub options: Option<Vec<FilterSelectOption>>,
     pub range: Option<FilterRangeConfig>,
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "lowercase")]
 pub enum FilterValue {
     Text { value: String },
     Select { values: Vec<String> },

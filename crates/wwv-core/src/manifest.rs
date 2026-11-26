@@ -461,3 +461,54 @@ mod tests {
         );
     }
 }
+
+/// Direct translation of upstream `parseWwvManifest` safe-hydration semantics.
+///
+/// The input remains untrusted JSON so missing or incorrectly typed required
+/// fields are preserved for [`crate::validate_manifest_value`] to report. Only
+/// fields copied by the upstream parser are retained; modern WWV manifests are
+/// forced to `format: "bundle"` and `trust: "unverified"` just as upstream does.
+pub fn parse_wwv_manifest_value(
+    raw_manifest: &serde_json::Value,
+) -> Result<serde_json::Value, String> {
+    let Some(raw) = raw_manifest.as_object() else {
+        return Err("Manifest must be a JSON object".into());
+    };
+    let mut manifest = serde_json::Map::new();
+    for key in [
+        "id",
+        "name",
+        "version",
+        "description",
+        "icon",
+        "compatibility",
+        "entry",
+        "assets",
+        "extends",
+    ] {
+        if let Some(value) = raw.get(key) {
+            manifest.insert(key.into(), value.clone());
+        }
+    }
+    manifest.insert(
+        "type".into(),
+        raw.get("type")
+            .cloned()
+            .unwrap_or_else(|| "data-layer".into()),
+    );
+    manifest.insert("format".into(), "bundle".into());
+    manifest.insert("trust".into(), "unverified".into());
+    manifest.insert(
+        "capabilities".into(),
+        raw.get("capabilities")
+            .cloned()
+            .unwrap_or_else(|| serde_json::json!([])),
+    );
+    manifest.insert(
+        "category".into(),
+        raw.get("category")
+            .cloned()
+            .unwrap_or_else(|| "custom".into()),
+    );
+    Ok(serde_json::Value::Object(manifest))
+}

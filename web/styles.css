@@ -215,3 +215,17 @@ body:not(.boot-header) .topbar,body:not(.boot-sidebar) .panel,body:not(.boot-tim
 .favorite-item__remove{background:transparent;border:0;color:#91a4b8;cursor:pointer;padding:4px}
 .favorite-item__remove:hover{color:#ff6680}
 #favoriteToggle{background:transparent;border:0;color:#ffcc00;font-size:18px;cursor:pointer;margin-right:8px}
+.geojson-btn{background:#101923;color:#d7e3ef;border:1px solid #2b3b4c;border-radius:7px;padding:8px 10px;font-size:11px;cursor:pointer}
+.geojson-btn--primary{border-color:#00fff7;color:#00fff7;background:rgba(0,255,247,.11);width:100%}
+.geojson-btn:disabled{opacity:.45;cursor:not-allowed}
+.geojson-layer-list{margin-top:10px;overflow-y:auto}
+.geojson-empty{padding:14px;color:#91a4b8;font-size:12px;font-style:italic;text-align:center}
+.geojson-layer-item{display:flex;align-items:center;gap:8px;padding:8px;margin-bottom:6px;background:#101923;border:1px solid #2b3b4c;border-radius:8px}
+.geojson-layer-item__color{width:12px;height:12px;border-radius:3px;flex:none}
+.geojson-layer-item__info{flex:1;min-width:0}.geojson-layer-item__name{font-size:12px;color:#d7e3ef}.geojson-layer-item__count{font-size:10px;color:#91a4b8}
+.geojson-layer-item__btn{background:transparent;border:0;color:#91a4b8;cursor:pointer}.geojson-layer-item__btn:hover{color:#ff6680}
+.geojson-modal-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.58);display:flex;align-items:center;justify-content:center}
+.geojson-modal{width:min(520px,92vw);max-height:86vh;overflow-y:auto;background:#0b1118;border:1px solid #2b3b4c;border-radius:12px;padding:16px;color:#d7e3ef;box-shadow:0 20px 80px #000a}
+.geojson-modal__header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.geojson-modal__header h3{margin:0;font-size:16px}.geojson-modal__header button{background:none;border:0;color:#d7e3ef;font-size:22px;cursor:pointer}
+#geojsonFile{width:100%;margin-bottom:10px;font-size:11px}#geojsonText{width:100%;height:150px;resize:vertical;background:#101923;color:#d7e3ef;border:1px solid #2b3b4c;border-radius:7px;padding:8px;font:11px monospace;box-sizing:border-box;margin-bottom:8px}
+.geojson-error{color:#ff6680;font-size:11px;margin:8px 0}.geojson-preview{background:#101923;border:1px solid #2b3b4c;border-radius:7px;padding:8px;margin:8px 0;font-size:11px}.geojson-metadata{display:grid;gap:8px;margin:8px 0}.geojson-metadata input{background:#101923;color:#d7e3ef;border:1px solid #2b3b4c;border-radius:7px;padding:8px}.geojson-metadata input[type=color]{height:36px;padding:2px}.geojson-modal__footer{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.geojson-modal__footer .geojson-btn--primary{width:auto}

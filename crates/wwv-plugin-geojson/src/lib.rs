@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use unicode_normalization::UnicodeNormalization;
 use wwv_core::GeoEntity;
+#[cfg(feature = "plugin-sdk")]
 use wwv_plugin_sdk::{CesiumEntityOptions, LayerConfig, TimeRange};
 
 pub const LAYER_COLORS: [&str; 8] = [
@@ -232,6 +233,224 @@ pub fn features_to_entities(features: &[GeoJsonFeature], layer_id: &str) -> Vec<
         .collect()
 }
 
+#[derive(Debug, Clone, PartialEq)]
+pub struct NormalizeResult {
+    pub collection: GeoJsonFeatureCollection,
+    pub skipped_count: usize,
+    pub geometry_types: Vec<String>,
+}
+
+fn valid_coordinate(pair: &[f64]) -> bool {
+    pair.len() >= 2 && (-180.0..=180.0).contains(&pair[0]) && (-90.0..=90.0).contains(&pair[1])
+}
+
+fn valid_geometry(geometry: &GeoJsonGeometry) -> bool {
+    match geometry {
+        GeoJsonGeometry::Point { coordinates } => valid_coordinate(coordinates),
+        GeoJsonGeometry::LineString { coordinates }
+        | GeoJsonGeometry::MultiPoint { coordinates } => {
+            coordinates.iter().all(|pair| valid_coordinate(pair))
+        }
+        GeoJsonGeometry::Polygon { coordinates }
+        | GeoJsonGeometry::MultiLineString { coordinates } => coordinates
+            .iter()
+            .all(|ring| ring.iter().all(|pair| valid_coordinate(pair))),
+        GeoJsonGeometry::MultiPolygon { coordinates } => coordinates.iter().all(|polygon| {
+            polygon
+                .iter()
+                .all(|ring| ring.iter().all(|pair| valid_coordinate(pair)))
+        }),
+    }
+}
+
+fn numeric(value: &Value) -> Option<f64> {
+    value.as_f64().or_else(|| {
+        value
+            .as_str()
+            .filter(|raw| !raw.trim().is_empty())
+            .and_then(|raw| raw.parse::<f64>().ok())
+    })
+}
+
+fn field_score(key: &str, patterns: &[&str]) -> Option<usize> {
+    let lower = key.to_lowercase();
+    if let Some(index) = patterns.iter().position(|pattern| *pattern == lower) {
+        return Some(index);
+    }
+    patterns
+        .iter()
+        .enumerate()
+        .find(|(_, pattern)| lower.contains(**pattern))
+        .map(|(index, _)| patterns.len() + index)
+}
+
+fn best_field(row: &Map<String, Value>, patterns: &[&str]) -> Option<String> {
+    row.iter()
+        .filter(|(_, value)| numeric(value).is_some())
+        .filter_map(|(key, _)| field_score(key, patterns).map(|score| (score, key.clone())))
+        .min_by_key(|(score, _)| *score)
+        .map(|(_, key)| key)
+}
+
+fn convert_rows(rows: &[Value]) -> Result<GeoJsonFeatureCollection, String> {
+    if rows.is_empty() {
+        return Err("Input must be a non-empty array of objects.".into());
+    }
+    let Some(first) = rows.first().and_then(Value::as_object) else {
+        return Err("Input must be a non-empty array of objects.".into());
+    };
+    let lat_key = best_field(
+        first,
+        &[
+            "latitude",
+            "lat",
+            "loclat",
+            "coord_lat",
+            "geo_lat",
+            "location_lat",
+            "point_lat",
+            "pos_lat",
+            "y",
+        ],
+    );
+    let lon_key = best_field(
+        first,
+        &[
+            "longitude",
+            "lng",
+            "lon",
+            "long",
+            "loclon",
+            "coord_lon",
+            "coord_lng",
+            "geo_lon",
+            "geo_lng",
+            "location_lon",
+            "location_lng",
+            "point_lon",
+            "pos_lon",
+            "x",
+        ],
+    );
+    let (Some(lat_key), Some(lon_key)) = (lat_key, lon_key) else {
+        return Err("Could not auto-detect latitude/longitude fields.".into());
+    };
+    let alt_key = best_field(
+        first,
+        &[
+            "altitude",
+            "alt",
+            "elevation",
+            "height",
+            "altitude_ft",
+            "altitude_m",
+            "elev",
+            "geo_altitude",
+        ],
+    );
+    let mut features = Vec::new();
+    for row_value in rows {
+        let Some(row) = row_value.as_object() else {
+            continue;
+        };
+        let (Some(lat), Some(lon)) = (
+            row.get(&lat_key).and_then(numeric),
+            row.get(&lon_key).and_then(numeric),
+        ) else {
+            continue;
+        };
+        let altitude = alt_key
+            .as_ref()
+            .and_then(|key| row.get(key))
+            .and_then(numeric);
+        let coordinates = if let Some(altitude) = altitude {
+            vec![lon, lat, altitude]
+        } else {
+            vec![lon, lat]
+        };
+        let mut properties = Map::new();
+        for (key, value) in row {
+            if key != &lat_key && key != &lon_key && Some(key) != alt_key.as_ref() {
+                properties.insert(key.clone(), value.clone());
+            }
+        }
+        features.push(GeoJsonFeature {
+            feature_type: "Feature".into(),
+            geometry: GeoJsonGeometry::Point { coordinates },
+            properties,
+            id: None,
+        });
+    }
+    Ok(GeoJsonFeatureCollection {
+        collection_type: "FeatureCollection".into(),
+        features,
+    })
+}
+
+/// Direct Rust translation of upstream `normalizeToGeoJson` for textual input.
+pub fn normalize_to_geojson(input: &str) -> Result<NormalizeResult, String> {
+    if input.trim().is_empty() {
+        return Err("Input is empty or undefined.".into());
+    }
+    let parsed: Value =
+        serde_json::from_str(input.trim()).map_err(|_| "Input is not valid JSON.".to_owned())?;
+    let raw = if let Some(rows) = parsed.as_array() {
+        convert_rows(rows)?
+    } else if parsed.get("type").and_then(Value::as_str) == Some("FeatureCollection") {
+        serde_json::from_value::<GeoJsonFeatureCollection>(parsed)
+            .map_err(|_| "Unrecognized FeatureCollection format.".to_owned())?
+    } else if parsed.get("type").and_then(Value::as_str) == Some("Feature") {
+        let feature = serde_json::from_value::<GeoJsonFeature>(parsed)
+            .map_err(|_| "Unrecognized Feature format.".to_owned())?;
+        GeoJsonFeatureCollection {
+            collection_type: "FeatureCollection".into(),
+            features: vec![feature],
+        }
+    } else {
+        let geometry = serde_json::from_value::<GeoJsonGeometry>(parsed).map_err(|_| {
+            "Unrecognized format. Expected GeoJSON or an array of objects with lat/lon fields."
+                .to_owned()
+        })?;
+        GeoJsonFeatureCollection {
+            collection_type: "FeatureCollection".into(),
+            features: vec![GeoJsonFeature {
+                feature_type: "Feature".into(),
+                geometry,
+                properties: Map::new(),
+                id: None,
+            }],
+        }
+    };
+    let mut valid = Vec::new();
+    let mut skipped_count = 0;
+    let mut geometry_types = Vec::new();
+    for (index, mut feature) in raw.features.into_iter().enumerate() {
+        if valid_geometry(&feature.geometry) {
+            if feature.id.is_none() {
+                feature.id = Some(GeoJsonFeatureId::String(format!("import-{index}")));
+            }
+            let kind = geometry_type(&feature.geometry).to_owned();
+            if !geometry_types.contains(&kind) {
+                geometry_types.push(kind);
+            }
+            valid.push(feature);
+        } else {
+            skipped_count += 1;
+        }
+    }
+    if valid.is_empty() {
+        return Err("No features with valid geometry found.".into());
+    }
+    Ok(NormalizeResult {
+        collection: GeoJsonFeatureCollection {
+            collection_type: "FeatureCollection".into(),
+            features: valid,
+        },
+        skipped_count,
+        geometry_types,
+    })
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ImportedPluginConfig {
     pub id: String,
@@ -242,6 +461,7 @@ pub struct ImportedPluginConfig {
     pub feature_collection: GeoJsonFeatureCollection,
 }
 
+#[cfg(feature = "plugin-sdk")]
 #[derive(Debug, Clone)]
 pub struct GeoJsonImporterPlugin {
     pub id: String,
@@ -253,6 +473,7 @@ pub struct GeoJsonImporterPlugin {
     entities: Vec<GeoEntity>,
 }
 
+#[cfg(feature = "plugin-sdk")]
 impl GeoJsonImporterPlugin {
     /// Direct translation of upstream `createGeoJsonPlugin`.
     pub fn new(config: ImportedPluginConfig) -> Self {
@@ -366,6 +587,7 @@ mod tests {
     }
 }
 
+#[cfg(feature = "plugin-sdk")]
 #[async_trait::async_trait]
 impl wwv_plugin_sdk::WorldPlugin for GeoJsonImporterPlugin {
     fn id(&self) -> &str {

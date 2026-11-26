@@ -1,6 +1,6 @@
 [package]
 name = "wwv-plugin-geojson"
-version = "0.69.0"
+version = "0.70.0"
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
@@ -13,4 +13,8 @@ serde.workspace = true
 serde_json.workspace = true
 unicode-normalization.workspace = true
 wwv-core = { path = "../wwv-core" }
-wwv-plugin-sdk = { path = "../wwv-plugin-sdk" }
+wwv-plugin-sdk = { path = "../wwv-plugin-sdk", optional = true }
+
+[features]
+default = ["plugin-sdk"]
+plugin-sdk = ["dep:wwv-plugin-sdk"]

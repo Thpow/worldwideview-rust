@@ -14,6 +14,9 @@ use wasm_bindgen::JsCast;
 use wasm_bindgen_futures::spawn_local;
 use wwv_core::filters::{apply_filters, FilterDefinition, FilterDefinitionType, FilterValue};
 use wwv_core::{GeoEntity, RenderingConfig};
+use wwv_plugin_geojson::{
+    features_to_entities, normalize_to_geojson, ImportedLayer, NormalizeResult,
+};
 
 pub mod alerts;
 pub mod budget;
@@ -174,6 +177,9 @@ struct FrontendState {
     search_generation: u64,
     camera_stats_collapsed: bool,
     boot_started: bool,
+    imported_layers: Vec<ImportedLayer>,
+    geojson_preview: Option<NormalizeResult>,
+    geojson_error: Option<String>,
 }
 
 impl FrontendState {
@@ -2110,6 +2116,7 @@ fn render_ui(state: &FrontendState) {
     set_text("entityCount", &state.entity_count().to_string());
     render_details(state);
     render_favorites(state);
+    render_geojson_import(state);
     if let Some(stack) = document().get_element_by_id("alertToastStack") {
         stack.set_inner_html("");
         for toast in &state.alert_toasts {
@@ -3631,6 +3638,7 @@ fn set_sidebar_tab(tab: &str) {
         ("layersTab", "tabLayers", "layers"),
         ("imageryTab", "tabImagery", "imagery"),
         ("favoritesTab", "tabFavorites", "favorites"),
+        ("importTab", "tabImport", "import"),
     ] {
         let active = tab == name;
         if let Some(element) = document().get_element_by_id(panel_id) {
@@ -3792,6 +3800,288 @@ pub fn set_map_fallback(layer: String) {
             });
         }
     });
+}
+
+fn form_input_value(id: &str) -> String {
+    document()
+        .get_element_by_id(id)
+        .and_then(|element| element.dyn_into::<web_sys::HtmlInputElement>().ok())
+        .map(|input| input.value())
+        .unwrap_or_default()
+}
+
+fn render_geojson_import(state: &FrontendState) {
+    if let Some(list) = document().get_element_by_id("importedLayerList") {
+        if state.imported_layers.is_empty() {
+            list.set_inner_html(r#"<div class="geojson-empty">No imported layers yet. Click "Import GeoJSON" to add one.</div>"#);
+        } else {
+            let html = state.imported_layers.iter().map(|layer| format!(
+                r#"<div class="geojson-layer-item"><span class="geojson-layer-item__color" style="background-color:{}"></span><div class="geojson-layer-item__info"><div class="geojson-layer-item__name">{}</div><div class="geojson-layer-item__count">{} features</div></div><button class="geojson-layer-item__btn" data-remove-import="{}" type="button" title="Delete">×</button></div>"#,
+                escape_html(&layer.color), escape_html(&layer.name), layer.feature_collection.features.len(), escape_html(&layer.id)
+            )).collect::<String>();
+            list.set_inner_html(&html);
+        }
+    }
+    if let Some(error) = document().get_element_by_id("geojsonError") {
+        if let Some(message) = &state.geojson_error {
+            error.set_text_content(Some(message));
+            error.class_list().remove_1("hidden").ok();
+        } else {
+            error.set_text_content(None);
+            error.class_list().add_1("hidden").ok();
+        }
+    }
+    if let Some(preview) = document().get_element_by_id("geojsonPreview") {
+        if let Some(result) = &state.geojson_preview {
+            preview.set_text_content(Some(&format!(
+                "{} valid features · {} skipped · {}",
+                result.collection.features.len(),
+                result.skipped_count,
+                result.geometry_types.join(", ")
+            )));
+            preview.class_list().remove_1("hidden").ok();
+        } else {
+            preview.class_list().add_1("hidden").ok();
+        }
+    }
+    for (id, visible) in [("geojsonMetadata", state.geojson_preview.is_some())] {
+        if let Some(element) = document().get_element_by_id(id) {
+            element
+                .class_list()
+                .toggle_with_force("hidden", !visible)
+                .ok();
+        }
+    }
+    if let Some(button) = document().get_element_by_id("geojsonConfirm") {
+        if let Ok(button) = button.dyn_into::<web_sys::HtmlButtonElement>() {
+            button.set_disabled(state.geojson_preview.is_none());
+        }
+    }
+}
+
+fn close_geojson_modal(state: &Rc<RefCell<FrontendState>>) {
+    {
+        let mut borrowed = state.borrow_mut();
+        borrowed.geojson_preview = None;
+        borrowed.geojson_error = None;
+    }
+    if let Some(modal) = document().get_element_by_id("geojsonModal") {
+        modal.class_list().add_1("hidden").ok();
+    }
+    render_geojson_import(&state.borrow());
+}
+
+fn parse_geojson_input(state: Rc<RefCell<FrontendState>>, raw: String) {
+    {
+        let mut borrowed = state.borrow_mut();
+        match normalize_to_geojson(&raw) {
+            Ok(result) => {
+                borrowed.geojson_preview = Some(result);
+                borrowed.geojson_error = None;
+            }
+            Err(error) => {
+                borrowed.geojson_preview = None;
+                borrowed.geojson_error = Some(error);
+            }
+        }
+    }
+    render_geojson_import(&state.borrow());
+}
+
+fn confirm_geojson_import(state: Rc<RefCell<FrontendState>>) {
+    let Some(result) = state.borrow().geojson_preview.clone() else {
+        return;
+    };
+    let now_ms = chrono::Utc::now().timestamp_millis();
+    let layer_id = format!("geojson-{now_ms}");
+    let name = {
+        let raw = form_input_value("geojsonName");
+        if raw.trim().is_empty() {
+            "Untitled Layer".into()
+        } else {
+            raw.trim().to_owned()
+        }
+    };
+    let description = form_input_value("geojsonDescription").trim().to_owned();
+    let color = form_input_value("geojsonColor");
+    let entities = features_to_entities(&result.collection.features, &layer_id);
+    {
+        let mut borrowed = state.borrow_mut();
+        borrowed.imported_layers.push(ImportedLayer {
+            id: layer_id.clone(),
+            name: name.clone(),
+            description,
+            color: color.clone(),
+            visible: true,
+            feature_collection: result.collection,
+        });
+        borrowed.store.init_layer(&layer_id, true);
+        borrowed.layer_names.insert(layer_id.clone(), name);
+        borrowed.layer_renderings.insert(
+            layer_id.clone(),
+            RenderingConfig {
+                entity_type: "point".into(),
+                color: Some(color),
+                icon: None,
+                size_field: None,
+                label_field: None,
+                model_url: None,
+                min_zoom_level: None,
+                cluster_enabled: true,
+                cluster_distance: Some(40),
+                max_entities: None,
+            },
+        );
+        borrowed.store.entities_by_plugin.insert(layer_id, entities);
+    }
+    close_geojson_modal(&state);
+    sync(&state);
+}
+
+fn wire_geojson_import(state: &Rc<RefCell<FrontendState>>) {
+    let bind_click = |id: &str, handler: Box<dyn Fn()>, state: Rc<RefCell<FrontendState>>| {
+        if let Some(element) = document()
+            .get_element_by_id(id)
+            .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+        {
+            let onclick = Closure::<dyn FnMut()>::new(move || {
+                let _ = &state;
+                handler();
+            });
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+            onclick.forget();
+        }
+    };
+    if let Some(button) = document()
+        .get_element_by_id("openGeojsonImport")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let open_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            if let Some(modal) = document().get_element_by_id("geojsonModal") {
+                modal.class_list().remove_1("hidden").ok();
+            }
+            render_geojson_import(&open_state.borrow());
+        });
+        button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    for id in ["geojsonClose", "geojsonCancel"] {
+        if let Some(element) = document()
+            .get_element_by_id(id)
+            .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+        {
+            let close_state = state.clone();
+            let onclick = Closure::<dyn FnMut()>::new(move || close_geojson_modal(&close_state));
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+            onclick.forget();
+        }
+    }
+    if let Some(element) = document()
+        .get_element_by_id("geojsonParse")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let parse_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            let raw = document()
+                .get_element_by_id("geojsonText")
+                .and_then(|element| element.dyn_into::<web_sys::HtmlTextAreaElement>().ok())
+                .map(|textarea| textarea.value())
+                .unwrap_or_default();
+            parse_geojson_input(parse_state.clone(), raw);
+        });
+        element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Some(element) = document()
+        .get_element_by_id("geojsonConfirm")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let confirm_state = state.clone();
+        let onclick =
+            Closure::<dyn FnMut()>::new(move || confirm_geojson_import(confirm_state.clone()));
+        element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Some(list) = document().get_element_by_id("importedLayerList") {
+        let list_state = state.clone();
+        let onclick =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                let Some(target) = event.target() else { return };
+                let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+                    return;
+                };
+                let Ok(Some(button)) = element.closest("[data-remove-import]") else {
+                    return;
+                };
+                let Some(layer_id) = button.get_attribute("data-remove-import") else {
+                    return;
+                };
+                {
+                    let mut borrowed = list_state.borrow_mut();
+                    borrowed
+                        .imported_layers
+                        .retain(|layer| layer.id != layer_id.as_str());
+                    borrowed.store.remove_layer(&layer_id);
+                    borrowed.store.entities_by_plugin.remove(&layer_id);
+                    borrowed.layer_names.remove(&layer_id);
+                    borrowed.layer_renderings.remove(&layer_id);
+                }
+                render_geojson_import(&list_state.borrow());
+                sync(&list_state);
+            });
+        if let Some(element) = list.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
+    if let Some(input) = document()
+        .get_element_by_id("geojsonFile")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+    {
+        let file_state = state.clone();
+        let onchange = Closure::<dyn FnMut()>::new(move || {
+            let Some(input) = document()
+                .get_element_by_id("geojsonFile")
+                .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+            else {
+                return;
+            };
+            let Some(file) = input.files().and_then(|files| files.item(0)) else {
+                return;
+            };
+            let name = file.name().replace(".geojson", "").replace(".json", "");
+            if let Some(name_input) = document()
+                .get_element_by_id("geojsonName")
+                .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+            {
+                name_input.set_value(&name);
+            }
+            if let Ok(reader) = web_sys::FileReader::new() {
+                let read_state = file_state.clone();
+                let reader_clone = reader.clone();
+                let parse_state = read_state.clone();
+                let onload = Closure::<dyn FnMut()>::new(move || {
+                    if let Ok(result) = reader_clone.result() {
+                        if let Some(raw) = result.as_string() {
+                            if let Some(textarea) = document()
+                                .get_element_by_id("geojsonText")
+                                .and_then(|e| e.dyn_into::<web_sys::HtmlTextAreaElement>().ok())
+                            {
+                                textarea.set_value(&raw);
+                            }
+                            parse_geojson_input(parse_state.clone(), raw);
+                        }
+                    }
+                });
+                reader.set_onload(Some(onload.as_ref().unchecked_ref()));
+                onload.forget();
+                let _ = reader.read_as_text(&file);
+            }
+        });
+        input.set_onchange(Some(onchange.as_ref().unchecked_ref()));
+        onchange.forget();
+    }
 }
 
 fn favorite_key(entity: &GeoEntity) -> (String, String) {
@@ -4731,6 +5021,8 @@ pub fn start() {
     APP_STATE.with(|slot| *slot.borrow_mut() = Some(state.clone()));
     wire_imagery_panel(&state);
     wire_favorites(&state);
+    wire_geojson_import(&state);
+    render_geojson_import(&state.borrow());
     let favorites_state = state.clone();
     spawn_local(async move { refresh_favorites(favorites_state).await });
     refresh_map_config_ui(&state.borrow());

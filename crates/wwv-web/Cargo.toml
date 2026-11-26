@@ -1,6 +1,6 @@
 [package]
 name = "wwv-web"
-version = "0.69.0"
+version = "0.70.0"
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
@@ -16,7 +16,7 @@ js-sys.workspace = true
 serde-wasm-bindgen.workspace = true
 web-sys = { workspace = true, features = [
   "console", "Document", "EventSource", "DomTokenList", "Element", "Event", "HtmlButtonElement",
-  "HtmlDocument", "HtmlElement", "HtmlInputElement", "HtmlSelectElement", "Headers", "NodeList", "Location", "MessageEvent", "KeyboardEvent", "MouseEvent", "Node", "RequestInit", "Response", "Storage", "WebSocket", "Window"
+  "File", "FileList", "FileReader", "HtmlDocument", "HtmlElement", "HtmlInputElement", "HtmlTextAreaElement", "HtmlSelectElement", "Headers", "NodeList", "Location", "MessageEvent", "KeyboardEvent", "MouseEvent", "Node", "RequestInit", "Response", "Storage", "WebSocket", "Window"
 ] }
 
 chrono.workspace = true
@@ -24,3 +24,4 @@ serde.workspace = true
 serde_json.workspace = true
 uuid.workspace = true
 wwv-core = { path = "../wwv-core" }
+wwv-plugin-geojson = { path = "../wwv-plugin-geojson", default-features = false }

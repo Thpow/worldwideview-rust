@@ -36,6 +36,7 @@
           <button id="tabLayers" class="panel-tab panel-tab--active" type="button" title="Data Layers">Layers</button>
           <button id="tabImagery" class="panel-tab" type="button" title="Imagery">Imagery</button>
           <button id="tabFavorites" class="panel-tab" type="button" title="Favorites">Favorites</button>
+          <button id="tabImport" class="panel-tab" type="button" title="Import">Import</button>
         </div>
         <div id="layersTab" class="sidebar-tab">
           <div class="panel-header">
@@ -54,6 +55,7 @@
           </div>
         </div>
         <div id="favoritesTab" class="sidebar-tab hidden"><div id="favoritesList" class="favorites-list"></div></div>
+        <div id="importTab" class="sidebar-tab hidden"><button id="openGeojsonImport" class="geojson-btn geojson-btn--primary" type="button">+ Import GeoJSON</button><div id="importedLayerList" class="geojson-layer-list"></div></div>
         <div id="imageryTab" class="sidebar-tab hidden">
           <div class="imagery-picker">
             <div class="imagery-picker__title">View Mode</div>
@@ -133,6 +135,18 @@
         </div>
         <pre id="detailsContent"></pre>
       </aside>
+      <div id="geojsonModal" class="geojson-modal-overlay hidden">
+        <div class="geojson-modal glass-panel">
+          <div class="geojson-modal__header"><h3>Import GeoJSON</h3><button id="geojsonClose" type="button">×</button></div>
+          <input id="geojsonFile" type="file" accept=".json,.geojson,application/geo+json,application/json" />
+          <textarea id="geojsonText" placeholder="Paste GeoJSON or a JSON array with latitude/longitude fields"></textarea>
+          <button id="geojsonParse" class="geojson-btn" type="button">Parse Input</button>
+          <div id="geojsonError" class="geojson-error hidden"></div>
+          <div id="geojsonPreview" class="geojson-preview hidden"></div>
+          <div id="geojsonMetadata" class="geojson-metadata hidden"><input id="geojsonName" type="text" placeholder="Layer name" /><input id="geojsonDescription" type="text" placeholder="Description" /><input id="geojsonColor" type="color" value="#00e5ff" /></div>
+          <div class="geojson-modal__footer"><button id="geojsonCancel" class="geojson-btn" type="button">Cancel</button><button id="geojsonConfirm" class="geojson-btn geojson-btn--primary" type="button" disabled>Import Layer</button></div>
+        </div>
+      </div>
       <div id="errorToast" class="error-toast hidden"><span class="error-toast__icon">⚠</span><span id="errorToastMessage"></span><button id="errorToastDismiss" type="button" aria-label="Dismiss Error">×</button></div><div id="alertToastStack" class="alert-toast-stack" aria-live="polite"></div>
       <div id="cameraStats" class="camera-stats" title="Click to hide HUD"><div class="camera-stats__group"><span class="camera-stats__label">LAT</span><span id="cameraLat" class="camera-stats__value">0.000000</span></div><div class="camera-stats__group"><span class="camera-stats__label">LON</span><span id="cameraLon" class="camera-stats__value">0.000000</span></div><div class="camera-stats__group"><span class="camera-stats__label">ALT</span><span id="cameraAlt" class="camera-stats__value">0 m</span></div><div class="camera-stats__divider"></div><div class="camera-stats__group"><span class="camera-stats__label">HDG</span><span id="cameraHeading" class="camera-stats__value">0.0°</span></div><div class="camera-stats__group"><span class="camera-stats__label">PTC</span><span id="cameraPitch" class="camera-stats__value">0.0°</span></div><div class="camera-stats__group"><span class="camera-stats__label">ROL</span><span id="cameraRoll" class="camera-stats__value">0.0°</span></div><div class="camera-stats__divider"></div><div class="camera-stats__group"><span class="camera-stats__label">FPS</span><span id="cameraFps" class="camera-stats__value">0</span></div><div class="camera-stats__collapsed-label">HUD</div></div>
       <footer class="hud attribution">
@@ -140,7 +154,7 @@
       </footer>
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
-    <script src="/cesium-bridge.js?v=0.69.0"></script>
-    <script type="module" src="/app.js?v=0.69.0"></script>
+    <script src="/cesium-bridge.js?v=0.70.0"></script>
+    <script type="module" src="/app.js?v=0.70.0"></script>
   </body>
 </html>

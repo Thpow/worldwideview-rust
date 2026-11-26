@@ -7,12 +7,15 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::cell::RefCell;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::BTreeMap;
 use std::rc::Rc;
 use wasm_bindgen::prelude::*;
 use wasm_bindgen::JsCast;
 use wasm_bindgen_futures::spawn_local;
 use wwv_core::GeoEntity;
+
+pub mod state;
+use state::AppStore;
 
 #[wasm_bindgen]
 extern "C" {
@@ -36,7 +39,7 @@ struct ManifestSummary {
 
 #[derive(Default)]
 struct FrontendState {
-    entities: HashMap<String, GeoEntity>,
+    store: AppStore,
     layer_names: BTreeMap<String, String>,
 }
 
@@ -45,35 +48,84 @@ impl FrontendState {
         format!("{}/{}", entity.plugin_id, entity.id)
     }
 
-    fn replace_all(&mut self, entities: Vec<GeoEntity>) {
-        self.entities.clear();
-        for entity in entities {
-            self.entities.insert(Self::key(&entity), entity);
+    fn refresh_layer_counts(&mut self) {
+        let counts = self
+            .store
+            .entities_by_plugin
+            .iter()
+            .map(|(plugin_id, entities)| (plugin_id.clone(), entities.len()))
+            .collect::<Vec<_>>();
+        for (plugin_id, count) in counts {
+            self.store.set_entity_count(&plugin_id, count);
         }
+    }
+
+    fn replace_all(&mut self, entities: Vec<GeoEntity>) {
+        self.store.entities_by_plugin.clear();
+        for entity in entities {
+            self.store
+                .entities_by_plugin
+                .entry(entity.plugin_id.clone())
+                .or_default()
+                .push(entity);
+        }
+        self.refresh_layer_counts();
     }
 
     fn replace_layer(&mut self, layer_id: &str, entities: Vec<GeoEntity>) {
-        self.entities
-            .retain(|_, entity| entity.plugin_id != layer_id);
-        for entity in entities {
-            self.entities.insert(Self::key(&entity), entity);
-        }
+        self.store
+            .entities_by_plugin
+            .insert(layer_id.to_owned(), entities);
+        self.refresh_layer_counts();
     }
 
     fn upsert(&mut self, entity: GeoEntity) {
-        self.entities.insert(Self::key(&entity), entity);
+        let entities = self
+            .store
+            .entities_by_plugin
+            .entry(entity.plugin_id.clone())
+            .or_default();
+        if let Some(existing) = entities
+            .iter_mut()
+            .find(|existing| existing.id == entity.id)
+        {
+            *existing = entity;
+        } else {
+            entities.push(entity);
+        }
+        self.refresh_layer_counts();
     }
 
     fn remove(&mut self, layer_id: &str, entity_id: &str) {
-        self.entities.remove(&format!("{layer_id}/{entity_id}"));
+        if let Some(entities) = self.store.entities_by_plugin.get_mut(layer_id) {
+            entities.retain(|entity| entity.id != entity_id);
+        }
+        self.refresh_layer_counts();
     }
 
     fn layer_counts(&self) -> BTreeMap<String, usize> {
-        let mut counts = BTreeMap::new();
-        for entity in self.entities.values() {
-            *counts.entry(entity.plugin_id.clone()).or_insert(0) += 1;
-        }
-        counts
+        self.store
+            .entities_by_plugin
+            .iter()
+            .map(|(plugin_id, entities)| (plugin_id.clone(), entities.len()))
+            .collect()
+    }
+
+    fn entity_count(&self) -> usize {
+        self.store.entities_by_plugin.values().map(Vec::len).sum()
+    }
+
+    fn entity_keys(&self) -> Vec<String> {
+        self.store
+            .entities_by_plugin
+            .values()
+            .flatten()
+            .map(Self::key)
+            .collect()
+    }
+
+    fn entities(&self) -> Vec<&GeoEntity> {
+        self.store.entities_by_plugin.values().flatten().collect()
     }
 }
 
@@ -123,16 +175,15 @@ fn entity_to_js(entity: &GeoEntity) -> JsValue {
 
 fn render_entities(state: &FrontendState, previous_keys: &[String]) {
     let current_keys = state
-        .entities
-        .keys()
-        .cloned()
+        .entity_keys()
+        .into_iter()
         .collect::<std::collections::HashSet<_>>();
     for key in previous_keys {
         if !current_keys.contains(key) {
             remove_entity(key);
         }
     }
-    let mut entities = state.entities.values().collect::<Vec<_>>();
+    let mut entities = state.entities();
     entities.sort_by(|a, b| FrontendState::key(a).cmp(&FrontendState::key(b)));
     for entity in entities {
         upsert_entity(entity_to_js(entity));
@@ -140,7 +191,7 @@ fn render_entities(state: &FrontendState, previous_keys: &[String]) {
 }
 
 fn render_ui(state: &FrontendState) {
-    set_text("entityCount", &state.entities.len().to_string());
+    set_text("entityCount", &state.entity_count().to_string());
     let Some(list) = document().get_element_by_id("layerList") else {
         return;
     };
@@ -187,7 +238,7 @@ fn sync(state: &Rc<RefCell<FrontendState>>) {
     let borrowed = state.borrow();
     PREVIOUS_KEYS.with(|keys| {
         render_entities(&borrowed, &keys.borrow());
-        *keys.borrow_mut() = borrowed.entities.keys().cloned().collect();
+        *keys.borrow_mut() = borrowed.entity_keys();
     });
     render_ui(&borrowed);
 }

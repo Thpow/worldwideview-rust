@@ -2,9 +2,9 @@
 /* eslint-disable */
 export const memory: WebAssembly.Memory;
 export const start: () => void;
-export const __wasm_bindgen_func_elem_606: (a: number, b: number, c: number, d: any) => void;
-export const __wasm_bindgen_func_elem_127: (a: number, b: number, c: any) => void;
-export const __wasm_bindgen_func_elem_129: (a: number, b: number) => void;
+export const __wasm_bindgen_func_elem_622: (a: number, b: number, c: number, d: any) => void;
+export const __wasm_bindgen_func_elem_141: (a: number, b: number, c: any) => void;
+export const __wasm_bindgen_func_elem_143: (a: number, b: number) => void;
 export const __wbindgen_export: (a: number, b: number) => number;
 export const __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
 export const __wbindgen_export3: (a: number, b: number, c: number) => void;

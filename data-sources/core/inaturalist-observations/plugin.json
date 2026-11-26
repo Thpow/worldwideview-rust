@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "arrayPath": "results",
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://api.inaturalist.org/v1/observations?per_page=200&order=desc&order_by=created_at"
+  },
+  "description": "Recent global biodiversity observations with representative point locations from iNaturalist.",
+  "fieldMapping": {
+    "id": "id",
+    "label": "species_guess",
+    "latitude": "geojson.coordinates[1]",
+    "longitude": "geojson.coordinates[0]",
+    "properties": {},
+    "timestamp": "time_observed_at"
+  },
+  "format": "declarative",
+  "id": "earth.inaturalist-observations",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence"
+  ],
+  "name": "iNaturalist Recent Observations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22c55e",
+    "entityType": "point",
+    "maxEntities": 200
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.inaturalist.org/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

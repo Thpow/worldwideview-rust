@@ -1,12 +1,12 @@
 # WorldWideView Rust
 
-A Rust-native reimplementation of the WorldWideView geospatial intelligence platform, developed privately and intended for publication only after feature-parity validation.
+A direct Rust translation of the WorldWideView geospatial intelligence platform, developed privately and intended for publication only after feature-parity validation.
 
 This repository is a derivative work of [`silvertakana/worldwideview`](https://github.com/silvertakana/worldwideview), which is licensed under the Elastic License 2.0. The upstream license is preserved in [`LICENSE`](LICENSE); see [`NOTICE`](NOTICE) for modification attribution.
 
 ## Status
 
-**Foundation stage — not feature complete.** The first implementation establishes the Rust platform architecture:
+**Foundation stage — not feature complete.** The first translation layer establishes the Rust platform architecture that later upstream modules will map onto:
 
 - typed geospatial entity model and spatial queries (`wwv-core`)
 - plugin manifest/capability contract (`wwv-plugin-sdk`)
@@ -41,6 +41,6 @@ cargo test --workspace
 
 ## Architectural direction
 
-Rust owns the security-sensitive and data-plane pieces: ingestion, normalization, entity state, spatial indexing, streaming, plugin validation, persistence, authz, and APIs. The initial globe shell uses CesiumJS in the browser because that is the rendering technology used by the upstream product; browser interaction code is intended to migrate incrementally into Rust/WASM behind a narrow JS rendering bridge.
+The translation goal is to preserve the upstream architecture, API contracts, state model, plugin contracts, and runtime behavior in Rust. Rust owns ingestion, normalization, entity state, spatial indexing, streaming, plugin validation, persistence, authz, and APIs. The globe shell keeps CesiumJS as the rendering engine because that is the upstream rendering technology; browser interaction and state logic are intended to migrate into Rust/WASM behind the narrowest practical Cesium JavaScript rendering bridge.
 
 No part of this repository may be offered to third parties as a hosted or managed service in violation of the Elastic License 2.0.

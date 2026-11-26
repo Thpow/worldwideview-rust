@@ -2,7 +2,9 @@ Cesium.Ion.defaultAccessToken = "";
 
 const viewer = new Cesium.Viewer("cesiumContainer", {
   baseLayer: Cesium.ImageryLayer.fromProviderAsync(
-    Cesium.TileMapServiceImageryProvider.fromUrl("/assets/natural-earth-ii"),
+    Cesium.TileMapServiceImageryProvider.fromUrl(
+      "/vendor/cesium/Assets/Textures/NaturalEarthII",
+    ),
   ),
   animation: false,
   timeline: false,

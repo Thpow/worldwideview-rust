@@ -1542,6 +1542,7 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "futures-core",
+ "futures-util",
  "http",
  "http-body",
  "http-body-util",
@@ -1561,12 +1562,14 @@ dependencies = [
  "sync_wrapper",
  "tokio",
  "tokio-rustls",
+ "tokio-util",
  "tower",
  "tower-http",
  "tower-service",
  "url",
  "wasm-bindgen",
  "wasm-bindgen-futures",
+ "wasm-streams",
  "web-sys",
  "webpki-roots 1.0.12",
 ]
@@ -2558,6 +2561,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "wasm-streams"
+version = "0.4.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "15053d8d85c7eccdbefef60f06769760a563c7f0a9d6902a13d35c7800b0ad65"
+dependencies = [
+ "futures-util",
+ "js-sys",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
+
+[[package]]
 name = "web-sys"
 version = "0.3.107"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2826,7 +2842,7 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
 name = "wwv-cli"
-version = "0.82.0"
+version = "0.83.0"
 dependencies = [
  "clap",
  "serde_json",
@@ -2837,7 +2853,7 @@ dependencies = [
 
 [[package]]
 name = "wwv-core"
-version = "0.82.0"
+version = "0.83.0"
 dependencies = [
  "chrono",
  "serde",
@@ -2850,7 +2866,7 @@ dependencies = [
 
 [[package]]
 name = "wwv-ingest"
-version = "0.82.0"
+version = "0.83.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -2868,7 +2884,7 @@ dependencies = [
 
 [[package]]
 name = "wwv-persistence"
-version = "0.82.0"
+version = "0.83.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2890,7 +2906,7 @@ dependencies = [
 
 [[package]]
 name = "wwv-plugin-geojson"
-version = "0.82.0"
+version = "0.83.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -2903,7 +2919,7 @@ dependencies = [
 
 [[package]]
 name = "wwv-plugin-runtime"
-version = "0.82.0"
+version = "0.83.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -2918,7 +2934,7 @@ dependencies = [
 
 [[package]]
 name = "wwv-plugin-sdk"
-version = "0.82.0"
+version = "0.83.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -2932,10 +2948,11 @@ dependencies = [
 
 [[package]]
 name = "wwv-server"
-version = "0.82.0"
+version = "0.83.0"
 dependencies = [
  "async-trait",
  "axum",
+ "bytes",
  "chrono",
  "futures-util",
  "hex",
@@ -2950,6 +2967,7 @@ dependencies = [
  "tower-http",
  "tracing",
  "tracing-subscriber",
+ "url",
  "urlencoding",
  "uuid",
  "wwv-core",
@@ -2959,7 +2977,7 @@ dependencies = [
 
 [[package]]
 name = "wwv-web"
-version = "0.82.0"
+version = "0.83.0"
 dependencies = [
  "chrono",
  "js-sys",

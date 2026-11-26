@@ -1,3 +1,4 @@
+use crate::marketplace_routes::marketplace_plugin_ticket;
 use crate::state::AppState;
 use axum::extract::State;
 use axum::http::{header, HeaderMap, StatusCode};
@@ -325,10 +326,21 @@ async fn plugin_ticket(
             Json(json!({"error":"Missing pluginId"})),
         ));
     }
-    // Marketplace credential exchange is not yet configured in the Rust
-    // translation; upstream returns this exact no-credential branch when the
-    // user has not connected a marketplace credential.
-    Ok(Json(json!({"noCredential":true})))
+    let plugin_id = query.get("pluginId").expect("checked").as_str();
+    match marketplace_plugin_ticket(&state, plugin_id).await {
+        Ok(Some(token)) => Ok(Json(json!({"token":token}))),
+        Ok(None) => Ok(Json(json!({"noCredential":true}))),
+        Err(message) if message.contains("rejected (401)") => Err((
+            StatusCode::BAD_GATEWAY,
+            Json(
+                json!({"error":"Credential rejected by marketplace","errorCode":"credential_rejected"}),
+            ),
+        )),
+        Err(_) => Err((
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(json!({"error":"Failed to obtain plugin ticket"})),
+        )),
+    }
 }
 
 pub fn auth_router() -> Router<AppState> {

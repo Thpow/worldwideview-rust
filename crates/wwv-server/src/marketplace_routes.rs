@@ -1,11 +1,22 @@
 use crate::auth_routes::authenticate_session;
 use crate::state::AppState;
-use axum::extract::State;
+use aes_gcm::aead::Aead;
+use aes_gcm::{Aes256Gcm, KeyInit, Nonce};
+use axum::extract::{Query, State};
+use axum::http::HeaderValue;
 use axum::http::{HeaderMap, StatusCode};
-use axum::response::Json;
+use axum::response::{IntoResponse, Json, Redirect, Response};
 use axum::routing::{get, post};
 use axum::Router;
+use base64::engine::general_purpose::{STANDARD as BASE64, URL_SAFE_NO_PAD as BASE64URL};
+use base64::Engine;
+use hmac::{Hmac, Mac};
+use rand::RngCore;
 use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
+use std::collections::HashMap;
+use std::sync::{LazyLock, Mutex};
+use url::Url;
 use wwv_core::validate_manifest_value;
 use wwv_persistence::{
     list_installed_plugins, marketplace_enabled_plugins, marketplace_set_enabled,
@@ -33,6 +44,601 @@ async fn require_marketplace_user(
             "Unauthorized — sign in to WWV or provide a valid token",
         )
     })
+}
+
+type HmacSha256 = Hmac<Sha256>;
+static GRANT_TOKEN_LIMITER: LazyLock<Mutex<HashMap<String, (i64, u32)>>> =
+    LazyLock::new(|| Mutex::new(HashMap::new()));
+
+fn base64url(data: &[u8]) -> String {
+    BASE64URL.encode(data)
+}
+
+fn random_urlsafe(byte_len: usize) -> String {
+    let mut bytes = vec![0u8; byte_len];
+    rand::rng().fill_bytes(&mut bytes);
+    base64url(&bytes)
+}
+
+fn marketplace_base_url() -> String {
+    std::env::var("NEXT_PUBLIC_WWV_MARKETPLACE_URL")
+        .unwrap_or_else(|_| "https://marketplace.worldwideview.dev".into())
+        .trim_end_matches('/')
+        .to_owned()
+}
+
+fn request_is_https(headers: &HeaderMap) -> bool {
+    headers
+        .get("x-forwarded-proto")
+        .and_then(|value| value.to_str().ok())
+        .is_some_and(|proto| {
+            proto
+                .split(',')
+                .next()
+                .is_some_and(|value| value.trim() == "https")
+        })
+}
+
+fn request_origin(headers: &HeaderMap) -> String {
+    let host = headers
+        .get("host")
+        .and_then(|value| value.to_str().ok())
+        .unwrap_or("localhost:3000");
+    let scheme = if request_is_https(headers) {
+        "https"
+    } else {
+        "http"
+    };
+    format!("{scheme}://{host}")
+}
+
+fn pkce_cookie_names(headers: &HeaderMap) -> (&'static str, &'static str) {
+    if request_is_https(headers) {
+        ("__Host-pkce_state", "__Host-pkce_verifier")
+    } else {
+        ("pkce_state", "pkce_verifier")
+    }
+}
+
+fn cookie_value(headers: &HeaderMap, name: &str) -> Option<String> {
+    headers
+        .get(axum::http::header::COOKIE)?
+        .to_str()
+        .ok()?
+        .split(';')
+        .filter_map(|part| part.trim().split_once('='))
+        .find(|(key, _)| *key == name)
+        .map(|(_, value)| value.to_owned())
+}
+
+fn pkce_cookie(name: &str, value: &str, https: bool, max_age: i64) -> HeaderValue {
+    let secure = if https { "; Secure" } else { "" };
+    HeaderValue::from_str(&format!(
+        "{name}={value}; HttpOnly; SameSite=Lax; Path=/; Max-Age={max_age}{secure}"
+    ))
+    .expect("valid cookie")
+}
+
+fn redirect_home_with(params: &[(&str, &str)], headers: &HeaderMap) -> Response {
+    let query = params
+        .iter()
+        .map(|(key, value)| {
+            format!(
+                "{}={}",
+                urlencoding::encode(key),
+                urlencoding::encode(value)
+            )
+        })
+        .collect::<Vec<_>>()
+        .join("&");
+    let mut response = Redirect::to(&format!("/?{query}")).into_response();
+    let https = request_is_https(headers);
+    let (state_name, verifier_name) = pkce_cookie_names(headers);
+    for name in [state_name, verifier_name] {
+        response.headers_mut().append(
+            axum::http::header::SET_COOKIE,
+            pkce_cookie(name, "", https, 0),
+        );
+    }
+    response
+}
+
+pub(crate) fn encrypt_credential(
+    plain_text: &str,
+) -> Result<(String, String, String, String), String> {
+    let master = std::env::var("ENCRYPTION_MASTER_KEY")
+        .map_err(|_| "ENCRYPTION_MASTER_KEY env var is required".to_owned())?;
+    let mut salt = [0u8; 16];
+    let mut nonce_bytes = [0u8; 12];
+    rand::rng().fill_bytes(&mut salt);
+    rand::rng().fill_bytes(&mut nonce_bytes);
+    let mut key = [0u8; 32];
+    pbkdf2::pbkdf2_hmac::<Sha256>(master.as_bytes(), &salt, 100_000, &mut key);
+    let cipher = Aes256Gcm::new_from_slice(&key).map_err(|_| "invalid encryption key")?;
+    let encrypted = cipher
+        .encrypt(Nonce::from_slice(&nonce_bytes), plain_text.as_bytes())
+        .map_err(|_| "credential encryption failed")?;
+    if encrypted.len() < 16 {
+        return Err("credential encryption failed".into());
+    }
+    let (ciphertext, tag) = encrypted.split_at(encrypted.len() - 16);
+    Ok((
+        "v1".into(),
+        BASE64.encode(salt),
+        BASE64.encode(nonce_bytes),
+        format!("{}.{}", BASE64.encode(ciphertext), BASE64.encode(tag)),
+    ))
+}
+
+pub(crate) fn decrypt_credential(
+    salt_b64: &str,
+    nonce_b64: &str,
+    ciphertext_payload: &str,
+) -> Result<String, String> {
+    let master = std::env::var("ENCRYPTION_MASTER_KEY")
+        .map_err(|_| "ENCRYPTION_MASTER_KEY env var is required".to_owned())?;
+    let salt = BASE64.decode(salt_b64).map_err(|_| "invalid salt")?;
+    let nonce = BASE64.decode(nonce_b64).map_err(|_| "invalid nonce")?;
+    let (ciphertext_b64, tag_b64) = ciphertext_payload
+        .split_once('.')
+        .ok_or_else(|| "Invalid ciphertext payload".to_owned())?;
+    let mut encrypted = BASE64
+        .decode(ciphertext_b64)
+        .map_err(|_| "invalid ciphertext")?;
+    encrypted.extend(BASE64.decode(tag_b64).map_err(|_| "invalid auth tag")?);
+    let mut key = [0u8; 32];
+    pbkdf2::pbkdf2_hmac::<Sha256>(master.as_bytes(), &salt, 100_000, &mut key);
+    let cipher = Aes256Gcm::new_from_slice(&key).map_err(|_| "invalid encryption key")?;
+    let plain = cipher
+        .decrypt(Nonce::from_slice(&nonce), encrypted.as_ref())
+        .map_err(|_| "credential decryption failed")?;
+    String::from_utf8(plain).map_err(|_| "credential is not utf-8".into())
+}
+
+static PLUGIN_TICKET_CACHE: LazyLock<Mutex<Option<(String, i64)>>> =
+    LazyLock::new(|| Mutex::new(None));
+
+async fn marketplace_api_key(state: &AppState) -> Result<Option<String>, String> {
+    if let Ok(key) = std::env::var("MARKETPLACE_API_KEY") {
+        let key = key.trim();
+        if !key.is_empty() {
+            return Ok(Some(key.to_owned()));
+        }
+    }
+    let Some(database) = state.database.as_ref() else {
+        return Ok(None);
+    };
+    let row: Option<(String, String, String)> = sqlx::query_as(
+        r#"SELECT salt,nonce,ciphertext FROM marketplace_credentials WHERE "tenantId"='local'"#,
+    )
+    .fetch_optional(database.pool())
+    .await
+    .map_err(|_| "failed to load marketplace credential".to_owned())?;
+    let Some((salt, nonce, ciphertext)) = row else {
+        return Ok(None);
+    };
+    decrypt_credential(&salt, &nonce, &ciphertext).map(Some)
+}
+
+pub(crate) async fn marketplace_plugin_ticket(
+    state: &AppState,
+    plugin_id: &str,
+) -> Result<Option<String>, String> {
+    let now = chrono::Utc::now().timestamp();
+    if let Some((ticket, expires)) = PLUGIN_TICKET_CACHE.lock().expect("ticket cache").clone() {
+        if expires > now {
+            return Ok(Some(ticket));
+        }
+    }
+    let Some(api_key) = marketplace_api_key(state).await? else {
+        return Ok(None);
+    };
+    let base = std::env::var("MARKETPLACE_URL")
+        .ok()
+        .or_else(|| std::env::var("NEXT_PUBLIC_WWV_MARKETPLACE_URL").ok())
+        .unwrap_or_else(|| "https://marketplace.worldwideview.dev".into());
+    let response = state
+        .http_client
+        .post(format!("{}/api/auth/exchange", base.trim_end_matches('/')))
+        .json(&serde_json::json!({"apiKey":api_key,"audience":"wwv-data-engine","plugin_id":plugin_id}))
+        .send()
+        .await
+        .map_err(|_| "Token exchange failed".to_owned())?;
+    if response.status() == reqwest::StatusCode::UNAUTHORIZED {
+        return Err("Token exchange rejected (401): credential rejected by marketplace".into());
+    }
+    if !response.status().is_success() {
+        return Err(format!("Token exchange failed ({})", response.status()));
+    }
+    let payload = response
+        .json::<Value>()
+        .await
+        .map_err(|_| "Token exchange response missing 'token' field".to_owned())?;
+    let token = payload
+        .get("token")
+        .and_then(Value::as_str)
+        .ok_or_else(|| "Token exchange response missing 'token' field".to_owned())?
+        .to_owned();
+    *PLUGIN_TICKET_CACHE.lock().expect("ticket cache") = Some((token.clone(), now + 270));
+    Ok(Some(token))
+}
+
+async fn marketplace_connect(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<Response, (StatusCode, Json<Value>)> {
+    if state.demo_mode && authenticate_session(&state, &headers).await.is_none() {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "Admin access required on Demo edition",
+        ));
+    }
+    let state_value = random_urlsafe(32);
+    let verifier = random_urlsafe(64);
+    let challenge = base64url(&Sha256::digest(verifier.as_bytes()));
+    let origin = request_origin(&headers);
+    let mut url = Url::parse(&format!("{}/oauth/authorize", marketplace_base_url()))
+        .map_err(|_| error(StatusCode::INTERNAL_SERVER_ERROR, "Invalid marketplace URL"))?;
+    url.query_pairs_mut()
+        .append_pair("client_id", "local-app")
+        .append_pair("response_type", "code")
+        .append_pair("code_challenge", &challenge)
+        .append_pair("code_challenge_method", "S256")
+        .append_pair("state", &state_value)
+        .append_pair(
+            "redirect_uri",
+            &format!("{origin}/api/marketplace/callback"),
+        )
+        .append_pair("scope", "plugins:read");
+    let mut response = Redirect::to(url.as_str()).into_response();
+    let https = request_is_https(&headers);
+    let (state_name, verifier_name) = pkce_cookie_names(&headers);
+    response.headers_mut().append(
+        axum::http::header::SET_COOKIE,
+        pkce_cookie(state_name, &state_value, https, 600),
+    );
+    response.headers_mut().append(
+        axum::http::header::SET_COOKIE,
+        pkce_cookie(verifier_name, &verifier, https, 600),
+    );
+    Ok(response)
+}
+
+async fn marketplace_callback(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Query(query): Query<HashMap<String, String>>,
+) -> Result<Response, (StatusCode, Json<Value>)> {
+    if state.demo_mode && authenticate_session(&state, &headers).await.is_none() {
+        return Ok(redirect_home_with(&[("error", "admin_required")], &headers));
+    }
+    let (state_name, verifier_name) = pkce_cookie_names(&headers);
+    let state_cookie = cookie_value(&headers, state_name);
+    let verifier = cookie_value(&headers, verifier_name);
+    let url_state = query.get("state").cloned().unwrap_or_default();
+    if state_cookie.is_none() || state_cookie.as_deref() != Some(url_state.as_str()) {
+        return Ok(redirect_home_with(&[("error", "state_mismatch")], &headers));
+    }
+    let Some(verifier) = verifier else {
+        return Ok(redirect_home_with(
+            &[("error", "missing_verifier")],
+            &headers,
+        ));
+    };
+    let Some(code) = query.get("code").cloned().filter(|value| !value.is_empty()) else {
+        return Ok(redirect_home_with(
+            &[("error", "token_exchange_failed")],
+            &headers,
+        ));
+    };
+    let base = marketplace_base_url();
+    let redirect_uri = format!("{}/api/marketplace/callback", request_origin(&headers));
+    let token_response = state
+        .http_client
+        .post(format!("{base}/api/oauth/token"))
+        .form(&[
+            ("grant_type", "authorization_code"),
+            ("code", code.as_str()),
+            ("redirect_uri", redirect_uri.as_str()),
+            ("client_id", "local-app"),
+            ("code_verifier", verifier.as_str()),
+        ])
+        .send()
+        .await;
+    let Ok(response) = token_response else {
+        return Ok(redirect_home_with(
+            &[("error", "token_exchange_failed")],
+            &headers,
+        ));
+    };
+    if !response.status().is_success() {
+        return Ok(redirect_home_with(
+            &[("error", "token_exchange_failed")],
+            &headers,
+        ));
+    }
+    let Ok(payload) = response.json::<Value>().await else {
+        return Ok(redirect_home_with(
+            &[("error", "token_exchange_failed")],
+            &headers,
+        ));
+    };
+    let Some(access_token) = payload.get("access_token").and_then(Value::as_str) else {
+        return Ok(redirect_home_with(
+            &[("error", "token_exchange_failed")],
+            &headers,
+        ));
+    };
+    let encrypted = match encrypt_credential(access_token) {
+        Ok(value) => value,
+        Err(message) => {
+            let key = if message.contains("ENCRYPTION_MASTER_KEY") {
+                "encryption_failed"
+            } else {
+                "token_exchange_failed"
+            };
+            return Ok(redirect_home_with(&[("error", key)], &headers));
+        }
+    };
+    let result = sqlx::query(
+        r#"INSERT INTO marketplace_credentials (id,"tenantId",version,salt,nonce,ciphertext)
+           VALUES ($1,'local',$2,$3,$4,$5)
+           ON CONFLICT ("tenantId") DO UPDATE SET version=$2,salt=$3,nonce=$4,ciphertext=$5,"updatedAt"=now()"#,
+    )
+    .bind(uuid::Uuid::new_v4().to_string())
+    .bind(&encrypted.0)
+    .bind(&encrypted.1)
+    .bind(&encrypted.2)
+    .bind(&encrypted.3)
+    .execute(db(&state)?.pool())
+    .await;
+    if result.is_err() {
+        return Ok(redirect_home_with(
+            &[("error", "encryption_failed")],
+            &headers,
+        ));
+    }
+    Ok(redirect_home_with(&[("connected", "true")], &headers))
+}
+
+fn issue_marketplace_token(user_id: &str) -> Result<String, String> {
+    let secret = std::env::var("BETTER_AUTH_SECRET")
+        .map_err(|_| "BETTER_AUTH_SECRET is not set".to_owned())?;
+    let now = chrono::Utc::now().timestamp();
+    let header = base64url(br#"{"alg":"HS256","typ":"JWT"}"#);
+    let payload = base64url(
+        serde_json::json!({
+            "scope":"marketplace",
+            "sub":user_id,
+            "iss":"worldwideview",
+            "aud":"worldwideview-marketplace",
+            "jti":uuid::Uuid::new_v4().to_string(),
+            "iat":now,
+            "exp":now + 4 * 60 * 60,
+        })
+        .to_string()
+        .as_bytes(),
+    );
+    let signing_input = format!("{header}.{payload}");
+    let mut mac =
+        <HmacSha256 as Mac>::new_from_slice(secret.as_bytes()).map_err(|_| "invalid secret")?;
+    mac.update(signing_input.as_bytes());
+    Ok(format!(
+        "{signing_input}.{}",
+        base64url(&mac.finalize().into_bytes())
+    ))
+}
+
+fn request_ip(headers: &HeaderMap) -> String {
+    headers
+        .get("x-forwarded-for")
+        .and_then(|value| value.to_str().ok())
+        .and_then(|value| value.split(',').next())
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+        .unwrap_or("unknown")
+        .to_owned()
+}
+
+fn grant_rate_limited(headers: &HeaderMap) -> bool {
+    let ip = request_ip(headers);
+    let minute = chrono::Utc::now().timestamp() / 60;
+    let mut limiter = GRANT_TOKEN_LIMITER.lock().expect("limiter lock");
+    limiter.retain(|_, (window, _)| *window >= minute - 1);
+    let entry = limiter.entry(ip).or_insert((minute, 0));
+    if entry.0 != minute {
+        *entry = (minute, 0);
+    }
+    entry.1 += 1;
+    entry.1 > 10
+}
+
+fn safe_redirect_host(url: &str) -> bool {
+    let Ok(parsed) = Url::parse(url) else {
+        return false;
+    };
+    if parsed.scheme() != "http" && parsed.scheme() != "https" {
+        return false;
+    }
+    let host = parsed.host_str().unwrap_or_default().to_ascii_lowercase();
+    let mut allowed = ["localhost", "127.0.0.1", "worldwideview.dev"]
+        .into_iter()
+        .map(str::to_owned)
+        .collect::<Vec<_>>();
+    for key in [
+        "NEXT_PUBLIC_MARKETPLACE_URL",
+        "NEXT_PUBLIC_WWV_MARKETPLACE_URL",
+        "MARKETPLACE_URL",
+    ] {
+        if let Ok(value) = std::env::var(key) {
+            if let Ok(parsed) = Url::parse(&value) {
+                if let Some(host) = parsed.host_str() {
+                    allowed.push(host.to_ascii_lowercase());
+                }
+            }
+        }
+    }
+    allowed.iter().any(|candidate| host == *candidate) || host.ends_with(".worldwideview.dev")
+}
+
+fn redirect_back_with_error(redirect_to: &str, key: &str, value: &str) -> Redirect {
+    if let Ok(mut url) = Url::parse(redirect_to) {
+        url.query_pairs_mut().append_pair(key, value);
+        Redirect::to(url.as_str())
+    } else {
+        Redirect::to("/")
+    }
+}
+
+fn redirect_to_login(path_and_query: &str) -> Redirect {
+    let encoded = urlencoding::encode(path_and_query);
+    Redirect::to(&format!("/login?next={encoded}"))
+}
+
+async fn authenticated_or_redirect(
+    state: &AppState,
+    headers: &HeaderMap,
+    path_and_query: &str,
+) -> Result<String, Redirect> {
+    authenticate_session(state, headers)
+        .await
+        .ok_or_else(|| redirect_to_login(path_and_query))
+}
+
+async fn grant_token(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Query(query): Query<HashMap<String, String>>,
+) -> Result<Redirect, (StatusCode, Json<Value>)> {
+    if state.demo_mode {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "Marketplace tokens are not available on this instance",
+        ));
+    }
+    if grant_rate_limited(&headers) {
+        return Err((
+            StatusCode::TOO_MANY_REQUESTS,
+            Json(json!({"error":"Too many requests"})),
+        ));
+    }
+    let redirect_to = query.get("redirectTo").cloned().unwrap_or_default();
+    let path_and_query = format!(
+        "/api/marketplace/grant-token{}",
+        if redirect_to.is_empty() {
+            String::new()
+        } else {
+            format!("?redirectTo={}", urlencoding::encode(&redirect_to))
+        }
+    );
+    let user_id = match authenticated_or_redirect(&state, &headers, &path_and_query).await {
+        Ok(user) => user,
+        Err(redirect) => return Ok(redirect),
+    };
+    if redirect_to.is_empty() || !safe_redirect_host(&redirect_to) {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "Invalid or missing redirectTo",
+        ));
+    }
+    let token = issue_marketplace_token(&user_id)
+        .map_err(|message| error(StatusCode::INTERNAL_SERVER_ERROR, &message))?;
+    Ok(Redirect::to(&format!("{redirect_to}#token={token}")))
+}
+
+async fn install_redirect(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Query(query): Query<HashMap<String, String>>,
+) -> Result<Redirect, (StatusCode, Json<Value>)> {
+    if state.demo_mode {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "Plugin installation is disabled on this instance",
+        ));
+    }
+    if grant_rate_limited(&headers) {
+        return Err((
+            StatusCode::TOO_MANY_REQUESTS,
+            Json(json!({"error":"Too many requests"})),
+        ));
+    }
+    let redirect_to = query.get("redirectTo").cloned().unwrap_or_default();
+    let original_query = query
+        .iter()
+        .map(|(key, value)| {
+            format!(
+                "{}={}",
+                urlencoding::encode(key),
+                urlencoding::encode(value)
+            )
+        })
+        .collect::<Vec<_>>()
+        .join("&");
+    let path_and_query = format!("/api/marketplace/install-redirect?{original_query}");
+    let user_id = match authenticated_or_redirect(&state, &headers, &path_and_query).await {
+        Ok(user) => user,
+        Err(redirect) => return Ok(redirect),
+    };
+    let Some(plugin_id) = query
+        .get("pluginId")
+        .cloned()
+        .filter(|value| !value.is_empty())
+    else {
+        return Err(error(StatusCode::BAD_REQUEST, "Missing required params"));
+    };
+    let Some(manifest_b64) = query
+        .get("manifest")
+        .cloned()
+        .filter(|value| !value.is_empty())
+    else {
+        return Err(error(StatusCode::BAD_REQUEST, "Missing required params"));
+    };
+    if redirect_to.is_empty() {
+        return Err(error(StatusCode::BAD_REQUEST, "Missing required params"));
+    }
+    if !safe_redirect_host(&redirect_to) {
+        return Err(error(StatusCode::BAD_REQUEST, "Invalid redirectTo domain"));
+    }
+    let decoded = BASE64
+        .decode(manifest_b64)
+        .map_err(|_| error(StatusCode::BAD_REQUEST, "Invalid manifest encoding"))?;
+    let mut manifest = serde_json::from_slice::<Value>(&decoded)
+        .map_err(|_| error(StatusCode::BAD_REQUEST, "Invalid manifest encoding"))?;
+    let validation = validate_manifest_value(&manifest);
+    if !validation.valid {
+        return Err((
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"Invalid manifest","details":validation.errors})),
+        ));
+    }
+    manifest["trust"] = "unverified".into();
+    let version = query
+        .get("version")
+        .cloned()
+        .filter(|value| !value.is_empty())
+        .unwrap_or_else(|| "1.0.0".into());
+    if marketplace_upsert_plugin(
+        db(&state)?.pool(),
+        &plugin_id,
+        &version,
+        Some(&manifest.to_string()),
+    )
+    .await
+    .is_err()
+    {
+        return Ok(redirect_back_with_error(
+            &redirect_to,
+            "install_error",
+            &plugin_id,
+        ));
+    }
+    let token = issue_marketplace_token(&user_id)
+        .map_err(|message| error(StatusCode::INTERNAL_SERVER_ERROR, &message))?;
+    let mut success = Url::parse(&redirect_to)
+        .map_err(|_| error(StatusCode::BAD_REQUEST, "Invalid redirectTo domain"))?;
+    success.query_pairs_mut().append_pair("pending", &plugin_id);
+    Ok(Redirect::to(&format!("{success}#token={token}")))
 }
 
 async fn install(
@@ -189,12 +795,28 @@ async fn status(State(state): State<AppState>, headers: HeaderMap) -> Json<Value
     } else {
         vec![]
     };
-    Json(json!({
-        "connected": false,
+    let credential = if let Some(database) = state.database.as_ref() {
+        sqlx::query_as::<_, (chrono::DateTime<chrono::Utc>, chrono::DateTime<chrono::Utc>)>(
+            r#"SELECT "createdAt","updatedAt" FROM marketplace_credentials WHERE "tenantId"='local'"#,
+        )
+        .fetch_optional(database.pool())
+        .await
+        .ok()
+        .flatten()
+    } else {
+        None
+    };
+    let mut response = json!({
+        "connected": credential.is_some(),
         "plugins": plugins,
         "canManagePlugins": can_manage,
         "encryptionMasterKeyConfigured": std::env::var("ENCRYPTION_MASTER_KEY").is_ok(),
-    }))
+    });
+    if let Some((created, updated)) = credential {
+        response["connectedAt"] = created.to_rfc3339().into();
+        response["lastUpdated"] = updated.to_rfc3339().into();
+    }
+    Json(response)
 }
 
 async fn set_enabled(
@@ -350,6 +972,10 @@ async fn sideload(
 pub fn marketplace_router() -> Router<AppState> {
     Router::new()
         .route("/api/marketplace/install", post(install))
+        .route("/api/marketplace/connect", get(marketplace_connect))
+        .route("/api/marketplace/callback", get(marketplace_callback))
+        .route("/api/marketplace/grant-token", get(grant_token))
+        .route("/api/marketplace/install-redirect", get(install_redirect))
         .route("/api/marketplace/uninstall", post(uninstall))
         .route("/api/marketplace/load", get(load))
         .route("/api/marketplace/status", get(status))
@@ -361,4 +987,47 @@ pub fn marketplace_router() -> Router<AppState> {
         )
         .route("/api/marketplace/check-updates", get(check_updates))
         .route("/api/marketplace/sideload", post(sideload))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn marketplace_token_is_signed_hs256_jwt() {
+        std::env::set_var("BETTER_AUTH_SECRET", "test-marketplace-secret");
+        let token = issue_marketplace_token("user-123").expect("token");
+        let parts = token.split('.').collect::<Vec<_>>();
+        assert_eq!(parts.len(), 3);
+        let payload = BASE64URL.decode(parts[1]).expect("payload");
+        let payload: Value = serde_json::from_slice(&payload).expect("json");
+        assert_eq!(payload["scope"], "marketplace");
+        assert_eq!(payload["sub"], "user-123");
+        assert_eq!(payload["iss"], "worldwideview");
+        assert_eq!(payload["aud"], "worldwideview-marketplace");
+        assert!(payload["exp"].as_i64().unwrap() - payload["iat"].as_i64().unwrap() == 14_400);
+    }
+
+    #[test]
+    fn credential_encryption_round_trips() {
+        std::env::set_var("ENCRYPTION_MASTER_KEY", "test-master-key");
+        let (version, salt, nonce, ciphertext) =
+            encrypt_credential("secret-api-key").expect("encrypt");
+        assert_eq!(version, "v1");
+        assert_ne!(ciphertext, "secret-api-key");
+        assert_eq!(
+            decrypt_credential(&salt, &nonce, &ciphertext).expect("decrypt"),
+            "secret-api-key"
+        );
+    }
+
+    #[test]
+    fn marketplace_redirect_hosts_are_allowlisted() {
+        assert!(safe_redirect_host("http://localhost:3000/callback"));
+        assert!(safe_redirect_host(
+            "https://marketplace.worldwideview.dev/plugins"
+        ));
+        assert!(!safe_redirect_host("https://evil.example/callback"));
+        assert!(!safe_redirect_host("javascript:alert(1)"));
+    }
 }

@@ -329,9 +329,17 @@ window.WwvCesiumBridge = {
     upsertPrimitive(row);
     viewer.scene.requestRender();
   },
-  flyTo(lat, lng, alt) {
+  flyTo(lat, lng, alt, heading, pitch, duration) {
     if (!viewer || !Number.isFinite(lat) || !Number.isFinite(lng)) return;
-    viewer.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(lng, lat, alt || 5_000_000), duration: 1.8 });
+    viewer.camera.flyTo({
+      destination: Cesium.Cartesian3.fromDegrees(lng, lat, alt || 5_000_000),
+      orientation: {
+        heading: Number.isFinite(heading) ? Cesium.Math.toRadians(heading) : viewer.camera.heading,
+        pitch: Number.isFinite(pitch) ? Cesium.Math.toRadians(pitch) : viewer.camera.pitch,
+        roll: viewer.camera.roll,
+      },
+      duration: Number.isFinite(duration) ? duration : 1.8,
+    });
   },
   setHighlight(nextSelectedKey, nextHoveredKey) {
     selectedKey = nextSelectedKey || null;

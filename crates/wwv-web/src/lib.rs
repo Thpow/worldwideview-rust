@@ -40,7 +40,7 @@ extern "C" {
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = setHighlight)]
     fn set_highlight(selected: &str, hovered: &str);
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = flyTo)]
-    fn fly_to(lat: f64, lng: f64, alt: f64);
+    fn fly_to(lat: f64, lng: f64, alt: f64, heading: f64, pitch: f64, duration: f64);
     #[wasm_bindgen(js_namespace = console)]
     fn warn(value: &str);
 }
@@ -712,6 +712,9 @@ fn apply_globe_command(state: Rc<RefCell<FrontendState>>, command: &Value) {
                         .get("alt")
                         .and_then(Value::as_f64)
                         .unwrap_or(5_000_000.0),
+                    f64::NAN,
+                    f64::NAN,
+                    f64::NAN,
                 );
             }
         }
@@ -726,6 +729,18 @@ fn apply_globe_command(state: Rc<RefCell<FrontendState>>, command: &Value) {
                         .get("alt")
                         .and_then(Value::as_f64)
                         .unwrap_or(5_000_000.0),
+                    command
+                        .get("heading")
+                        .and_then(Value::as_f64)
+                        .unwrap_or(f64::NAN),
+                    command
+                        .get("pitch")
+                        .and_then(Value::as_f64)
+                        .unwrap_or(f64::NAN),
+                    command
+                        .get("duration")
+                        .and_then(Value::as_f64)
+                        .unwrap_or(f64::NAN),
                 );
             }
         }
@@ -792,7 +807,7 @@ fn apply_globe_command(state: Rc<RefCell<FrontendState>>, command: &Value) {
                     .and_then(|entity| entity.altitude)
                     .unwrap_or(0.0)
                     + 500_000.0;
-                fly_to(lat, lon, alt);
+                fly_to(lat, lon, alt, f64::NAN, f64::NAN, f64::NAN);
             }
             if let Some(entity) = selected {
                 select_entity(FrontendState::key(&entity));

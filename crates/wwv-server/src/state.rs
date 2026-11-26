@@ -3,6 +3,7 @@ use serde_json::Value;
 use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, RwLock};
 use std::time::Instant;
+use tokio::sync::broadcast;
 use wwv_core::{DataBus, EntityStore, LayerEvent, PluginManifest, SeederHealth};
 use wwv_persistence::{ApiKeySigner, Database};
 
@@ -31,6 +32,7 @@ pub struct AppState {
     pub tool_invocations: Arc<RwLock<HashMap<(String, String), Vec<Value>>>>,
     pub tool_results: Arc<RwLock<HashMap<(String, String, String), (Value, i64)>>>,
     pub invocation_owners: Arc<RwLock<HashMap<(String, String, String), i64>>>,
+    pub agent_buses: Arc<RwLock<HashMap<String, broadcast::Sender<Value>>>>,
     pub seeder_health: Arc<RwLock<HashMap<String, SeederHealth>>>,
     pub started_at: Instant,
     pub http_client: reqwest::Client,
@@ -55,6 +57,7 @@ impl AppState {
             tool_invocations: Arc::new(RwLock::new(HashMap::new())),
             tool_results: Arc::new(RwLock::new(HashMap::new())),
             invocation_owners: Arc::new(RwLock::new(HashMap::new())),
+            agent_buses: Arc::new(RwLock::new(HashMap::new())),
             seeder_health: Arc::new(RwLock::new(HashMap::new())),
             started_at: Instant::now(),
             http_client: reqwest::Client::new(),
@@ -104,6 +107,30 @@ impl AppState {
                 }
             }
         });
+    }
+
+    fn agent_bus(&self, user_id: &str) -> broadcast::Sender<Value> {
+        self.agent_buses
+            .write()
+            .expect("agent buses poisoned")
+            .entry(user_id.into())
+            .or_insert_with(|| broadcast::channel(100).0)
+            .clone()
+    }
+
+    pub fn publish_agent_action(&self, user_id: &str, action: Value) -> (usize, usize) {
+        let bus = self.agent_bus(user_id);
+        let subscribers = bus.receiver_count();
+        let delivered = bus.send(action).unwrap_or(0);
+        (delivered, subscribers)
+    }
+
+    pub fn subscribe_agent_actions(&self, user_id: &str) -> broadcast::Receiver<Value> {
+        self.agent_bus(user_id).subscribe()
+    }
+
+    pub fn agent_subscribers(&self, user_id: &str) -> usize {
+        self.agent_bus(user_id).receiver_count()
     }
 
     pub fn publish_session_catalog(&self, user_id: &str, session_id: &str, catalog: Value) {

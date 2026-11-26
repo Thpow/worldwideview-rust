@@ -1,7 +1,9 @@
+pub mod agent_routes;
 pub mod alert_routes;
 pub mod auth_routes;
 pub mod camera_routes;
 pub mod dev_routes;
+pub mod feedback_routes;
 pub mod marketplace_routes;
 pub mod mcp_routes;
 pub mod proxy;

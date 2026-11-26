@@ -37,6 +37,27 @@ async fn authenticate(state: &AppState, headers: &HeaderMap) -> Option<String> {
         .map(|auth| auth.user_id)
 }
 
+fn command_session(state: &AppState, user_id: &str, args: &Value) -> Option<String> {
+    args.get("sessionId")
+        .and_then(Value::as_str)
+        .filter(|value| !value.is_empty())
+        .map(str::to_owned)
+        .or_else(|| state.resolve_active_session_id(user_id))
+}
+
+fn enqueue_session_command(
+    state: &AppState,
+    user_id: &str,
+    args: &Value,
+    command: Value,
+) -> Result<String, &'static str> {
+    let Some(session_id) = command_session(state, user_id, args) else {
+        return Err("no active globe session to control");
+    };
+    state.enqueue_globe_command(user_id, &session_id, command);
+    Ok(session_id)
+}
+
 async fn mcp_post(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -69,6 +90,9 @@ async fn mcp_post(
             tool("get_entities_in_region","Get streamed entities inside a WGS84 bounding box",json!({"type":"object","properties":{"north":{"type":"number"},"south":{"type":"number"},"east":{"type":"number"},"west":{"type":"number"},"pluginId":{"type":"string"},"limit":{"type":"number"}},"required":["north","south","east","west"]})),
             tool("list_available_plugins","List plugin channels currently streaming on this globe",json!({"type":"object","properties":{}})),
             tool("pan_globe","Fly the active globe browser camera to coordinates",json!({"type":"object","properties":{"lat":{"type":"number"},"lon":{"type":"number"},"alt":{"type":"number"},"heading":{"type":"number"},"pitch":{"type":"number"},"duration":{"type":"number"},"sessionId":{"type":"string"}},"required":["lat","lon","alt"]})),
+            tool("focus_entity","Point the active globe camera at a known entity or coordinate",json!({"type":"object","properties":{"entityId":{"type":"string"},"pluginId":{"type":"string"},"lat":{"type":"number"},"lon":{"type":"number"},"sessionId":{"type":"string"}}})),
+            tool("toggle_layer","Enable or disable a plugin data layer on the globe",json!({"type":"object","properties":{"layerId":{"type":"string"},"enabled":{"type":"boolean"},"sessionId":{"type":"string"}},"required":["layerId"]})),
+            tool("set_timeline","Set globe timeline position, time window, or playback mode",json!({"type":"object","properties":{"currentTime":{"type":"string"},"timeWindow":{"type":"string","enum":["1h","6h","24h","48h","7d"]},"isPlaybackMode":{"type":"boolean"},"sessionId":{"type":"string"}}})),
         ]}}))),
         "resources/list" => Ok(Json(json!({"jsonrpc":"2.0","id":id,"result":{"resources":[
             {"uri":"globe://layers","name":"Loaded layers","mimeType":"application/json"},
@@ -149,6 +173,94 @@ async fn mcp_post(
                         id,
                         json!({"success":true,"entities":entities,"count":entities.len(),"truncated":total>limit,"totalMatched":total}),
                     ))
+                }
+                "focus_entity" => {
+                    let mut lat = args.get("lat").and_then(Value::as_f64);
+                    let mut lon = args.get("lon").and_then(Value::as_f64);
+                    let entity_id = args.get("entityId").and_then(Value::as_str);
+                    if (lat.is_none() || lon.is_none()) && entity_id.is_some() {
+                        let plugin = args.get("pluginId").and_then(Value::as_str);
+                        if let Some(entity) = state
+                            .store
+                            .search(entity_id.unwrap_or_default(), plugin)
+                            .into_iter()
+                            .find(|entity| entity.id == entity_id.unwrap_or_default())
+                        {
+                            lat = Some(entity.latitude);
+                            lon = Some(entity.longitude);
+                        }
+                    }
+                    let (Some(lat), Some(lon)) = (lat, lon) else {
+                        return Ok(text_result(
+                            id,
+                            json!("entity could not be resolved to coordinates"),
+                        ));
+                    };
+                    if !(-90.0..=90.0).contains(&lat) || !(-180.0..=180.0).contains(&lon) {
+                        return Ok(text_result(id, json!("coordinates out of range")));
+                    }
+                    let mut command = json!({"type":"focusEntity","lat":lat,"lon":lon});
+                    if let Some(entity_id) = entity_id {
+                        command["entityId"] = json!(entity_id);
+                    }
+                    match enqueue_session_command(&state, &user_id, &args, command) {
+                        Ok(_) => Ok(text_result(
+                            id,
+                            json!(format!("Focusing entity at lat={lat}, lon={lon}")),
+                        )),
+                        Err(error) => Ok(text_result(id, json!(error))),
+                    }
+                }
+                "toggle_layer" => {
+                    let Some(layer_id) = args.get("layerId").and_then(Value::as_str) else {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"layerId is required"}),
+                        ));
+                    };
+                    let mut command = json!({"type":"toggleLayer","layerId":layer_id});
+                    if let Some(enabled) = args.get("enabled").and_then(Value::as_bool) {
+                        command["enabled"] = json!(enabled);
+                    }
+                    match enqueue_session_command(&state, &user_id, &args, command) {
+                        Ok(_) => Ok(text_result(id, json!(format!("Toggled layer {layer_id}")))),
+                        Err(error) => Ok(text_result(id, json!(error))),
+                    }
+                }
+                "set_timeline" => {
+                    let mut command = json!({"type":"setTimeline"});
+                    let mut has_value = false;
+                    if let Some(current_time) = args.get("currentTime").and_then(Value::as_str) {
+                        if chrono::DateTime::parse_from_rfc3339(current_time).is_err() {
+                            return Ok(text_result(id, json!("currentTime must be ISO 8601")));
+                        }
+                        command["currentTime"] = json!(current_time);
+                        has_value = true;
+                    }
+                    if let Some(window) = args.get("timeWindow").and_then(Value::as_str) {
+                        if !["1h", "6h", "24h", "48h", "7d"].contains(&window) {
+                            return Ok(text_result(
+                                id,
+                                json!("timeWindow must be one of 1h, 6h, 24h, 48h, 7d"),
+                            ));
+                        }
+                        command["timeWindow"] = json!(window);
+                        has_value = true;
+                    }
+                    if let Some(playback) = args.get("isPlaybackMode").and_then(Value::as_bool) {
+                        command["isPlaybackMode"] = json!(playback);
+                        has_value = true;
+                    }
+                    if !has_value {
+                        return Ok(text_result(
+                            id,
+                            json!("at least one timeline value is required"),
+                        ));
+                    }
+                    match enqueue_session_command(&state, &user_id, &args, command) {
+                        Ok(_) => Ok(text_result(id, json!("Timeline updated"))),
+                        Err(error) => Ok(text_result(id, json!(error))),
+                    }
                 }
                 "pan_globe" => {
                     let lat = args.get("lat").and_then(Value::as_f64);

@@ -638,23 +638,33 @@ fn apply_globe_command(state: Rc<RefCell<FrontendState>>, command: &Value) {
             render_timeline(&state.borrow());
         }
         "focusEntity" => {
-            if let Some(entity_id) = command.get("entityId").and_then(Value::as_str) {
-                let selected = {
-                    let borrowed = state.borrow();
-                    borrowed
-                        .entities()
-                        .into_iter()
-                        .find(|entity| entity.id == entity_id)
-                        .cloned()
-                };
-                if let Some(entity) = selected {
-                    fly_to(
-                        entity.latitude,
-                        entity.longitude,
-                        entity.altitude.unwrap_or(0.0) + 500_000.0,
-                    );
-                    select_entity(FrontendState::key(&entity));
-                }
+            let entity_id = command.get("entityId").and_then(Value::as_str);
+            let selected = entity_id.and_then(|entity_id| {
+                let borrowed = state.borrow();
+                borrowed
+                    .entities()
+                    .into_iter()
+                    .find(|entity| entity.id == entity_id)
+                    .cloned()
+            });
+            let lat = command
+                .get("lat")
+                .and_then(Value::as_f64)
+                .or(selected.as_ref().map(|entity| entity.latitude));
+            let lon = command
+                .get("lon")
+                .and_then(Value::as_f64)
+                .or(selected.as_ref().map(|entity| entity.longitude));
+            if let (Some(lat), Some(lon)) = (lat, lon) {
+                let alt = selected
+                    .as_ref()
+                    .and_then(|entity| entity.altitude)
+                    .unwrap_or(0.0)
+                    + 500_000.0;
+                fly_to(lat, lon, alt);
+            }
+            if let Some(entity) = selected {
+                select_entity(FrontendState::key(&entity));
             }
         }
         _ => {}

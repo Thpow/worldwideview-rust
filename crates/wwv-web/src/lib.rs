@@ -14,6 +14,7 @@ use wasm_bindgen::JsCast;
 use wasm_bindgen_futures::spawn_local;
 use wwv_core::GeoEntity;
 
+pub mod filters;
 pub mod state;
 use state::AppStore;
 

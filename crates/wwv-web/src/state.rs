@@ -8,6 +8,8 @@ use serde_json::{Map, Value};
 use std::collections::BTreeMap;
 use wwv_core::GeoEntity;
 
+use crate::filters::FilterValue;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TimeWindow {
     OneHour,
@@ -65,14 +67,6 @@ impl Default for LayerState {
             budget_exceeded: None,
         }
     }
-}
-
-#[derive(Debug, Clone, PartialEq)]
-pub enum FilterValue {
-    Text { value: String },
-    Select { values: Vec<String> },
-    Range { min: f64, max: f64 },
-    Boolean { value: bool },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

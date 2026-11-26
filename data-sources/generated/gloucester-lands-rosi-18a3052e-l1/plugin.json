@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ALQeR5k3182nooX1/arcgis/rest/services/Gloucester_Lands/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ROSI' from 'Gloucester_Lands'. Gloucester County Land",
+  "format": "declarative",
+  "id": "arcgis.18a3052e6b85.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Gloucester_Lands: ROSI",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "18a3052e6b85410d8c8a50a44d9f7219",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=18a3052e6b85410d8c8a50a44d9f7219",
+    "layerName": "ROSI",
+    "license": "see upstream item/service terms",
+    "modified": 1592260422000,
+    "numViews": 808152,
+    "owner": "cgross95",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ALQeR5k3182nooX1/arcgis/rest/services/Gloucester_Lands/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

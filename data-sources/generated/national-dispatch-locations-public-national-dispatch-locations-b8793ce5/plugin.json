@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/DMP_National_Dispatch_Locations_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'National_Dispatch_Locations' from 'National Dispatch Locations Public'. Point locations depicting the Wildland Fire Dispatch Center Offices within the USA from which resources are ordered, mobilized or assigned to an incident, and/or demobilized. Each Dispatch Center Office administers all lands contained within its specific Tier Dispatch Boundary. Dispatch Center locations are provided for Tier 1, 2, and 3 Dispatch Ar",
+  "format": "declarative",
+  "id": "arcgis.b8793ce5b241.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "National Dispatch Locations Public: National_Dispatch_Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b8793ce5b2414754b804daf783fcc34a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b8793ce5b2414754b804daf783fcc34a",
+    "layerName": "National_Dispatch_Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1783544725000,
+    "numViews": 712270,
+    "owner": "DMP_Authoritative",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/DMP_National_Dispatch_Locations_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

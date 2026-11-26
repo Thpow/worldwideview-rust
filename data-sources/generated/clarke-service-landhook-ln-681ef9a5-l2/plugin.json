@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/P2ycm114aIMZgq9f/arcgis/rest/services/Clarke_Service/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LANDHOOK_LN' from 'Clarke_Service'.",
+  "format": "declarative",
+  "id": "arcgis.681ef9a5d687.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Clarke_Service: LANDHOOK_LN",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "681ef9a5d6874e6c86d27cc1ad006971",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=681ef9a5d6874e6c86d27cc1ad006971",
+    "layerName": "LANDHOOK_LN",
+    "license": "see upstream item/service terms",
+    "modified": 1788969761000,
+    "numViews": 671275,
+    "owner": "clarkems",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/P2ycm114aIMZgq9f/arcgis/rest/services/Clarke_Service/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

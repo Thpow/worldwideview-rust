@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Kuf0uTOqI2C0lE9a/arcgis/rest/services/ReferenceData/FeatureServer/47/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Model Junctions' from 'ReferenceData'. Basemap/reference data for use with watershed modeling results map.",
+  "format": "declarative",
+  "id": "arcgis.639215be0e34.l47",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "ReferenceData: Model Junctions",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "639215be0e3446ff84b0eca9fdc2e8f0",
+    "arcgisLayerId": 47,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=639215be0e3446ff84b0eca9fdc2e8f0",
+    "layerName": "Model Junctions",
+    "license": "see upstream item/service terms",
+    "modified": 1701276838000,
+    "numViews": 880779,
+    "owner": "DiraCRWA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Kuf0uTOqI2C0lE9a/arcgis/rest/services/ReferenceData/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

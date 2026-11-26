@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/S9th0jAJ7bqgIRjw/arcgis/rest/services/Community_Assets_21/FeatureServer/16/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Newcomers & Ethnocultural' from 'Community Assets 21'. Community Asset Portal 2021 datasets from 211. Projected from NAD 27.",
+  "format": "declarative",
+  "id": "arcgis.b992051a539e.l16",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Community Assets 21: Newcomers & Ethnocultural",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b992051a539e46daad63509fde1c4455",
+    "arcgisLayerId": 16,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b992051a539e46daad63509fde1c4455",
+    "layerName": "Newcomers & Ethnocultural",
+    "license": "see upstream item/service terms",
+    "modified": 1711132702000,
+    "numViews": 690459,
+    "owner": "TorontoPoliceService",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/S9th0jAJ7bqgIRjw/arcgis/rest/services/Community_Assets_21/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

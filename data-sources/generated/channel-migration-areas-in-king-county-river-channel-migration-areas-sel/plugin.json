@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/CHNLMIGR_AREA_257/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'River Channel Migration Areas (selected)' from 'Channel Migration Areas in King County'. This dataset can be use to estimate the channel migration for seven rivers: White River, Raging River, Tolt River, Three Forks area of Snoqualmie River, Cedar River, Green River, and the South Fork of the Skykomish River.",
+  "format": "declarative",
+  "id": "arcgis.0d0701f75208.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Channel Migration Areas in King County: River Channel Migration Areas (selected)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0d0701f752084a43b358adfab4d2cd1d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0d0701f752084a43b358adfab4d2cd1d",
+    "layerName": "River Channel Migration Areas (selected)",
+    "license": "see upstream item/service terms",
+    "modified": 1785791389000,
+    "numViews": 776126,
+    "owner": "KingCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/CHNLMIGR_AREA_257/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

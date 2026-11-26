@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/NwIC4HArqo0JlKGT/arcgis/rest/services/Flood_Zones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flood_Zones' from 'Flood Zones'.",
+  "format": "declarative",
+  "id": "arcgis.4dfc8b311016.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Flood Zones: Flood_Zones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4dfc8b3110164ff8a1377750f14ca0e2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4dfc8b3110164ff8a1377750f14ca0e2",
+    "layerName": "Flood_Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1712330004000,
+    "numViews": 766454,
+    "owner": "gis_madcotax",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/NwIC4HArqo0JlKGT/arcgis/rest/services/Flood_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Eb8P5h4CJk8utIBz/arcgis/rest/services/PLUZKiosk/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PluzKiosk' from 'PLUZKiosk'. Kiosk Locations for pluz navigation",
+  "format": "declarative",
+  "id": "arcgis.7d20511e71fa.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "PLUZKiosk: PluzKiosk",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7d20511e71fa477e9c21fea1c538e7d8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7d20511e71fa477e9c21fea1c538e7d8",
+    "layerName": "PluzKiosk",
+    "license": "see upstream item/service terms",
+    "modified": 1618845521000,
+    "numViews": 609518,
+    "owner": "william.herman_esrd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Eb8P5h4CJk8utIBz/arcgis/rest/services/PLUZKiosk/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

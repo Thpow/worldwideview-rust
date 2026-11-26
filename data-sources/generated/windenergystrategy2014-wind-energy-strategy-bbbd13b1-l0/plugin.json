@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/FxGqwVH8IzS7QaUY/arcgis/rest/services/WindEnergyStrategy2014/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wind_Energy_Strategy' from 'WindEnergyStrategy2014'. County Development Plan 2014 Wind Energy Strategy Map",
+  "format": "declarative",
+  "id": "arcgis.bbbd13b12c9e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "WindEnergyStrategy2014: Wind_Energy_Strategy",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bbbd13b12c9e49be8a9063f6684b0650",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bbbd13b12c9e49be8a9063f6684b0650",
+    "layerName": "Wind_Energy_Strategy",
+    "license": "see upstream item/service terms",
+    "modified": 1685456626000,
+    "numViews": 813987,
+    "owner": "CorkCoAdminEur",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/FxGqwVH8IzS7QaUY/arcgis/rest/services/WindEnergyStrategy2014/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

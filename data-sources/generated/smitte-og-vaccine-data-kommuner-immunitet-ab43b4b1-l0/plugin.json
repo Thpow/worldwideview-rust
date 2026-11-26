@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Hx7l9qUpAnKPyvNz/arcgis/rest/services/DB_immunitet_data_gdb_v2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'kommuner_immunitet' from 'Smitte og vaccine data'.",
+  "format": "declarative",
+  "id": "arcgis.ab43b4b1e62a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Smitte og vaccine data: kommuner_immunitet",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ab43b4b1e62a42869f6f2623b879568a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ab43b4b1e62a42869f6f2623b879568a",
+    "layerName": "kommuner_immunitet",
+    "license": "see upstream item/service terms",
+    "modified": 1662983950000,
+    "numViews": 882737,
+    "owner": "MKTH_SSerumInstitut",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Hx7l9qUpAnKPyvNz/arcgis/rest/services/DB_immunitet_data_gdb_v2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

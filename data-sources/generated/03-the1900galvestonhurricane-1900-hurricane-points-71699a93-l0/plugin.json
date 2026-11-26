@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/nzS0F0zdNLvs7nc8/arcgis/rest/services/03_The1900GalvestonHurricane_1900/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hurricane Points' from '03_The1900GalvestonHurricane_1900'. The Galveston Hurricane of 1900 (aka The Hurricane of 1900) caused an estimated 8,000 deaths, giving it the deadlist natural disaster ever to strike the US",
+  "format": "declarative",
+  "id": "arcgis.71699a93a1f0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "03_The1900GalvestonHurricane_1900: Hurricane Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "71699a93a1f04be98aaac5a55e611570",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=71699a93a1f04be98aaac5a55e611570",
+    "layerName": "Hurricane Points",
+    "license": "see upstream item/service terms",
+    "modified": 1475786032000,
+    "numViews": 895064,
+    "owner": "StoryMaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/nzS0F0zdNLvs7nc8/arcgis/rest/services/03_The1900GalvestonHurricane_1900/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

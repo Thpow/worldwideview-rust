@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/uFAr0LUPy14bDaLg/arcgis/rest/services/Atascadero_CAD2_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hydrants' from 'Atascadero_CAD2_WFL1'. Map for use in CAD",
+  "format": "declarative",
+  "id": "arcgis.d2ed107bfad8.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Atascadero_CAD2_WFL1: Hydrants",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d2ed107bfad845c8966ac77fb6870c56",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d2ed107bfad845c8966ac77fb6870c56",
+    "layerName": "Hydrants",
+    "license": "see upstream item/service terms",
+    "modified": 1682612492000,
+    "numViews": 627205,
+    "owner": "elise.austin_mark43",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/uFAr0LUPy14bDaLg/arcgis/rest/services/Atascadero_CAD2_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

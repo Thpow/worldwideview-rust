@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/FHSZ_in_SRA_for_FHSZ_in_LRA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FHSZ in SRA for FHSZ in LRA' from 'FHSZ in SRA for FHSZ in LRA'. This public feature service represents Fire Hazard Severity Zones in the State Responsibility Area (SRA), effective April 1st 2024, and recommended Fire Hazard Severity Zones in the Local Responsibility Area (LRA) from 2007-2011. It also represents Fire Hazard Severity Zones originally adopted in SRA that have since been reclassified as LRA.",
+  "format": "declarative",
+  "id": "arcgis.11214e5d6b24.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "FHSZ in SRA for FHSZ in LRA: FHSZ in SRA for FHSZ in LRA",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "11214e5d6b244e199c41c56d57d5cd62",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=11214e5d6b244e199c41c56d57d5cd62",
+    "layerName": "FHSZ in SRA for FHSZ in LRA",
+    "license": "see upstream item/service terms",
+    "modified": 1738881428000,
+    "numViews": 771457,
+    "owner": "prefire.calfire",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/FHSZ_in_SRA_for_FHSZ_in_LRA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

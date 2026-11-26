@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/VIguPNrHLCWUHr2B/arcgis/rest/services/Settlement_Statements/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LDP23: Indicative Routes' from 'LDP23: Settlement Statement Data'. Local Development Plan 2023 Settlement Statement related layers.",
+  "format": "declarative",
+  "id": "arcgis.ee0e33d5bff9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "LDP23: Settlement Statement Data: LDP23: Indicative Routes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ee0e33d5bff94a448261f13b823e8882",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ee0e33d5bff94a448261f13b823e8882",
+    "layerName": "LDP23: Indicative Routes",
+    "license": "see upstream item/service terms",
+    "modified": 1787663720000,
+    "numViews": 843604,
+    "owner": "PPT_Creator2",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/VIguPNrHLCWUHr2B/arcgis/rest/services/Settlement_Statements/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

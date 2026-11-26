@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/7XhimSpf8B7lHIMy/arcgis/rest/services/Other/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bridges_GCS' from 'Other'. Bridges, gates, and hydrants with symbology for RapidDeploy",
+  "format": "declarative",
+  "id": "arcgis.a02226fa1620.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Other: Bridges_GCS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a02226fa16204531b236c45d99c54a62",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a02226fa16204531b236c45d99c54a62",
+    "layerName": "Bridges_GCS",
+    "license": "see upstream item/service terms",
+    "modified": 1568998563000,
+    "numViews": 599460,
+    "owner": "KSNG911",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/7XhimSpf8B7lHIMy/arcgis/rest/services/Other/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

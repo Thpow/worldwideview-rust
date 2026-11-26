@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.trpdmn.org/traditional/rest/services/TrailCenterlines_Public_Viewing/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TrailCenterlines_OpenData_View' from 'Trail Centerlines - Open Data'. This data represents Three River Park District's network of park trails, regional trails, and connecting state trails for Open Data.",
+  "format": "declarative",
+  "id": "arcgis.d0bfcfdb216f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Trail Centerlines - Open Data: TrailCenterlines_OpenData_View",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d0bfcfdb216f4a1eaf2ac3e262441bdc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d0bfcfdb216f4a1eaf2ac3e262441bdc",
+    "layerName": "TrailCenterlines_OpenData_View",
+    "license": "see upstream item/service terms",
+    "modified": 1765883223000,
+    "numViews": 551241,
+    "owner": "gisadmin@trpd",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.trpdmn.org/traditional/rest/services/TrailCenterlines_Public_Viewing/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/rbxWvGybg6v0euvX/arcgis/rest/services/Collections_AGOL/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sewer Clean Outs' from 'Collections_AGOL'. Collections Features",
+  "format": "declarative",
+  "id": "arcgis.e2066561d487.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Collections_AGOL: Sewer Clean Outs",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e2066561d487468c99bee761f74ffa68",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e2066561d487468c99bee761f74ffa68",
+    "layerName": "Sewer Clean Outs",
+    "license": "see upstream item/service terms",
+    "modified": 1755888897000,
+    "numViews": 704789,
+    "owner": "onwasagis1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/rbxWvGybg6v0euvX/arcgis/rest/services/Collections_AGOL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

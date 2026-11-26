@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/ghsX9CKghMvyYjBU/arcgis/rest/services/ky_mesonet_feed_wgs84_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'kymesonet_points' from 'Kentucky Weather Observation Points'. important . . . do not delete.",
+  "format": "declarative",
+  "id": "arcgis.5cc922869f00.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Kentucky Weather Observation Points: kymesonet_points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5cc922869f0047a89546e07a7ed800db",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5cc922869f0047a89546e07a7ed800db",
+    "layerName": "kymesonet_points",
+    "license": "see upstream item/service terms",
+    "modified": 1795708731000,
+    "numViews": 867482,
+    "owner": "Kentucky_DGI",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/ghsX9CKghMvyYjBU/arcgis/rest/services/ky_mesonet_feed_wgs84_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

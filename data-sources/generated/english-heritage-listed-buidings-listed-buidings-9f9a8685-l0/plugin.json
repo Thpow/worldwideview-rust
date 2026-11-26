@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/WQ9KVmV6xGGMnCiQ/arcgis/rest/services/Listed_Buidings/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Listed_Buidings' from 'English Heritage: Listed Buidings'. This is a point feature service showing English Heritage's Listed Buildings dataset",
+  "format": "declarative",
+  "id": "arcgis.9f9a8685c8fc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "English Heritage: Listed Buidings: Listed_Buidings",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9f9a8685c8fc4356a0b13232720c7566",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9f9a8685c8fc4356a0b13232720c7566",
+    "layerName": "Listed_Buidings",
+    "license": "see upstream item/service terms",
+    "modified": 1454595128000,
+    "numViews": 831342,
+    "owner": "Esri_UK",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/WQ9KVmV6xGGMnCiQ/arcgis/rest/services/Listed_Buidings/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

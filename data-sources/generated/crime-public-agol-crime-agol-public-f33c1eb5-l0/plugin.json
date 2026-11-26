@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/t3tlzCPfmaQzSWAk/arcgis/rest/services/Crime_Public_AGOL/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Crime_AGOL_Public' from 'Crime_Public_AGOL'. Crime Data for past 365 Days. This data is refreshed daily. The most recent data is 7 days prior to the current date.",
+  "format": "declarative",
+  "id": "arcgis.f33c1eb54e5b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Crime_Public_AGOL: Crime_AGOL_Public",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f33c1eb54e5b4e638e8c6291e0bcfce3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f33c1eb54e5b4e638e8c6291e0bcfce3",
+    "layerName": "Crime_AGOL_Public",
+    "license": "see upstream item/service terms",
+    "modified": 1736516975000,
+    "numViews": 663381,
+    "owner": "gisteam_CPD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/t3tlzCPfmaQzSWAk/arcgis/rest/services/Crime_Public_AGOL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

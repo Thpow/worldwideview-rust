@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/wb2dkDj6yTkvZmS4/arcgis/rest/services/DGCOLocations_Layers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Black Jack Nature Park' from 'DGCOLocations_CountyParks'. Just County Parks. DGCOLocations but each feature is its own layer so that each feature can be isolated via toggling layer visibility",
+  "format": "declarative",
+  "id": "arcgis.1fbb10eb03ba.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "DGCOLocations_CountyParks: Black Jack Nature Park",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1fbb10eb03ba43358845bfcfa743ef54",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1fbb10eb03ba43358845bfcfa743ef54",
+    "layerName": "Black Jack Nature Park",
+    "license": "see upstream item/service terms",
+    "modified": 1727896809000,
+    "numViews": 804798,
+    "owner": "mwiseman_dgco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/wb2dkDj6yTkvZmS4/arcgis/rest/services/DGCOLocations_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/q2nSlChj7QgGTANO/arcgis/rest/services/HighSchoolLocations/FeatureServer/124/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'wayne.DBO.HIGH_SCHOOLS' from 'High School Locations'. Shows the location of High Schools within Wayne County",
+  "format": "declarative",
+  "id": "arcgis.cc0e9fdb7feb.l124",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "High School Locations: wayne.DBO.HIGH_SCHOOLS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cc0e9fdb7feb40bd89222df0ca816492",
+    "arcgisLayerId": 124,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cc0e9fdb7feb40bd89222df0ca816492",
+    "layerName": "wayne.DBO.HIGH_SCHOOLS",
+    "license": "see upstream item/service terms",
+    "modified": 1707149577000,
+    "numViews": 691978,
+    "owner": "WayneCountyNC-GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/q2nSlChj7QgGTANO/arcgis/rest/services/HighSchoolLocations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

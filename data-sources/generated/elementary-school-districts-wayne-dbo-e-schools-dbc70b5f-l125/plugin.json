@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/q2nSlChj7QgGTANO/arcgis/rest/services/Elementary_School_Districts/FeatureServer/125/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'wayne.DBO.E_SCHOOLS' from 'Elementary School Districts'. Shows the district for the various elementary schools within Wayne County",
+  "format": "declarative",
+  "id": "arcgis.dbc70b5fcd0e.l125",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Elementary School Districts: wayne.DBO.E_SCHOOLS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dbc70b5fcd0e4a18b4a055e913fb5afe",
+    "arcgisLayerId": 125,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dbc70b5fcd0e4a18b4a055e913fb5afe",
+    "layerName": "wayne.DBO.E_SCHOOLS",
+    "license": "see upstream item/service terms",
+    "modified": 1729699674000,
+    "numViews": 694692,
+    "owner": "WayneCountyNC-GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/q2nSlChj7QgGTANO/arcgis/rest/services/Elementary_School_Districts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/rSEU73LH8rcqHJ12/arcgis/rest/services/BoatLaunch_Public_2024/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Boat Launch' from 'Boat Launch Public'. Lake Metroparks Boat Launch",
+  "format": "declarative",
+  "id": "arcgis.82b14bf76324.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Boat Launch Public: Boat Launch",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "82b14bf7632440538942e98ba120f2b6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=82b14bf7632440538942e98ba120f2b6",
+    "layerName": "Boat Launch",
+    "license": "see upstream item/service terms",
+    "modified": 1712340715000,
+    "numViews": 826987,
+    "owner": "lmpgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/rSEU73LH8rcqHJ12/arcgis/rest/services/BoatLaunch_Public_2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

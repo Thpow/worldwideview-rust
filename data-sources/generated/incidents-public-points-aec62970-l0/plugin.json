@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Incidents_public_a0aae2df6349455db16fc3c1b54bb422/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Points' from 'Incidents_public'. A feature layer used to share emergency incident locations and related information.",
+  "format": "declarative",
+  "id": "arcgis.aec629704bd3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Incidents_public: Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aec629704bd34798948edb0016bf4069",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aec629704bd34798948edb0016bf4069",
+    "layerName": "Points",
+    "license": "see upstream item/service terms",
+    "modified": 1700089375000,
+    "numViews": 903296,
+    "owner": "CoconinoCountyGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Incidents_public_a0aae2df6349455db16fc3c1b54bb422/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/SaBe5HMtmnbqSWlu/arcgis/rest/services/Road230Evac/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Road230Evac' from 'Road230Evac'. IDF-Declared Humanitarian Corridor on Road 230 AO JAN 4 2023",
+  "format": "declarative",
+  "id": "arcgis.299e84ff84ad.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Road230Evac: Road230Evac",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "299e84ff84ad4447a1158be2b8447320",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=299e84ff84ad4447a1158be2b8447320",
+    "layerName": "Road230Evac",
+    "license": "see upstream item/service terms",
+    "modified": 1718645784000,
+    "numViews": 829505,
+    "owner": "thestudyofwar",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/SaBe5HMtmnbqSWlu/arcgis/rest/services/Road230Evac/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/arcgis/rest/services/Air_Monitoring_Stations/FeatureServer/18/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Air Monitoring Stations' from 'Ambient Air Quality Monitors of New Jersey'. The ambient pollutant data is collected and analyzed to verify that the pollutants are in compliance with the National Ambient Air Quality Standards. The public is notified in those cases where pollutants exceed accepted levels according to the quality standards.",
+  "format": "declarative",
+  "id": "arcgis.cb09180fc5af.l18",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Ambient Air Quality Monitors of New Jersey: Air Monitoring Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cb09180fc5af4f309531eb1320f0ac75",
+    "arcgisLayerId": 18,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cb09180fc5af4f309531eb1320f0ac75",
+    "layerName": "Air Monitoring Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1777319348000,
+    "numViews": 522425,
+    "owner": "NJDEPBGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/arcgis/rest/services/Air_Monitoring_Stations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

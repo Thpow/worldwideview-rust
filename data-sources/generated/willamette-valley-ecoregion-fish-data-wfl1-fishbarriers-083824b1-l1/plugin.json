@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/sJjYjtMIvBpP3wGE/arcgis/rest/services/Willamette_Valley_Ecoregion_Fish_Data_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FishBarriers' from 'Willamette Valley Ecoregion Fish Data_WFL1'. The Oregon Fish Habitat Distribution Database contains dozens of datasets that represent species specific, and in some cases genus specific, fish habitats within the waters of the state. The purpose of this database is to provide an inventory of fish habitat distribution in support of various natural resource applications, mapping and analysis.",
+  "format": "declarative",
+  "id": "arcgis.083824b15fb2.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Willamette Valley Ecoregion Fish Data_WFL1: FishBarriers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "083824b15fb2419a9249d8c2075102b3",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=083824b15fb2419a9249d8c2075102b3",
+    "layerName": "FishBarriers",
+    "license": "see upstream item/service terms",
+    "modified": 1663457685000,
+    "numViews": 619778,
+    "owner": "JLMarsh64",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/sJjYjtMIvBpP3wGE/arcgis/rest/services/Willamette_Valley_Ecoregion_Fish_Data_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services/Tsunami_Evacuation_Zones_Public_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Extreme Tsunami Evacuation Zones' from 'Tsunami Evacuation Zones Public View'.",
+  "format": "declarative",
+  "id": "arcgis.db1837807569.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tsunami Evacuation Zones Public View: Extreme Tsunami Evacuation Zones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "db183780756943abb7fd89937067d290",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=db183780756943abb7fd89937067d290",
+    "layerName": "Extreme Tsunami Evacuation Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1763074349000,
+    "numViews": 664233,
+    "owner": "GIS.HCCDA.Admin@hawaiicounty.gov_hawaiicountygis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services/Tsunami_Evacuation_Zones_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

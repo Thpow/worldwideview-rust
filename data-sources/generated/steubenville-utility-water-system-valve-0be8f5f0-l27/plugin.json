@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/HKSS1oFEvjUe97xf/arcgis/rest/services/steubenville_utility/FeatureServer/27/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water System Valve' from 'steubenville_utility'. SteubenvillePublished",
+  "format": "declarative",
+  "id": "arcgis.0be8f5f04fdb.l27",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "steubenville_utility: Water System Valve",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0be8f5f04fdb4cf1bbe664ab5ccf191a",
+    "arcgisLayerId": 27,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0be8f5f04fdb4cf1bbe664ab5ccf191a",
+    "layerName": "Water System Valve",
+    "license": "see upstream item/service terms",
+    "modified": 1777462609000,
+    "numViews": 789030,
+    "owner": "hjriggs.glcap",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/HKSS1oFEvjUe97xf/arcgis/rest/services/steubenville_utility/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

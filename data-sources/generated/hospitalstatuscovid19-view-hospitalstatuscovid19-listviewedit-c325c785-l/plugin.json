@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/9qPeW030nUKSmaL4/arcgis/rest/services/HospitalStatusCovid19_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HospitalStatusCovid19_ListViewEdit' from 'HospitalStatusCovid19_View'.",
+  "format": "declarative",
+  "id": "arcgis.c325c785acb7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "HospitalStatusCovid19_View: HospitalStatusCovid19_ListViewEdit",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c325c785acb740158891f01671b9cdcb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c325c785acb740158891f01671b9cdcb",
+    "layerName": "HospitalStatusCovid19_ListViewEdit",
+    "license": "see upstream item/service terms",
+    "modified": 1778082593000,
+    "numViews": 620767,
+    "owner": "g8orshan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/9qPeW030nUKSmaL4/arcgis/rest/services/HospitalStatusCovid19_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

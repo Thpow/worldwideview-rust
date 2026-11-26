@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/cmcEK45KcVMmaCd7/arcgis/rest/services/SpecialFloodHazardArea/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SFHA_Clip_FEMA' from 'Special Flood Hazard Area'. Special Flood Hazard Area provided by FEMA.",
+  "format": "declarative",
+  "id": "arcgis.77325bacff37.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Special Flood Hazard Area: SFHA_Clip_FEMA",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "77325bacff37499cb66ad9521dbf94a1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=77325bacff37499cb66ad9521dbf94a1",
+    "layerName": "SFHA_Clip_FEMA",
+    "license": "see upstream item/service terms",
+    "modified": 1647874293000,
+    "numViews": 886735,
+    "owner": "gis@co.adams.wi.us",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/cmcEK45KcVMmaCd7/arcgis/rest/services/SpecialFloodHazardArea/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

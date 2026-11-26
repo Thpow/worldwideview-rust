@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/VMKRr2Ecl6EFwJpm/arcgis/rest/services/School_Districts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'school_districts' from 'School Districts'. Overlay of school district boundaries. ",
+  "format": "declarative",
+  "id": "arcgis.d3650a8d6c89.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "School Districts: school_districts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d3650a8d6c894fce9f14e7cb3e5a07c0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d3650a8d6c894fce9f14e7cb3e5a07c0",
+    "layerName": "school_districts",
+    "license": "see upstream item/service terms",
+    "modified": 1683309524000,
+    "numViews": 804179,
+    "owner": "cullen-waynecty.gis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/VMKRr2Ecl6EFwJpm/arcgis/rest/services/School_Districts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

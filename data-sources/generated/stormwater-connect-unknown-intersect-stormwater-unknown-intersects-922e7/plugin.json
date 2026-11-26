@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/SW_CONN_UNKNOWNINTERSECT_POINT_2507/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Stormwater: Unknown Intersects' from 'Stormwater Connect Unknown Intersect'. The unknown insections and intersections feature stores information related to intersections between conveyance features. These can be in the form of fittings, valves, or tap in connections.",
+  "format": "declarative",
+  "id": "arcgis.922e7fd94421.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Stormwater Connect Unknown Intersect: Stormwater: Unknown Intersects",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "922e7fd9442144c9bf252e33a9fd8ae5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=922e7fd9442144c9bf252e33a9fd8ae5",
+    "layerName": "Stormwater: Unknown Intersects",
+    "license": "see upstream item/service terms",
+    "modified": 1795617494000,
+    "numViews": 809687,
+    "owner": "KingCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/SW_CONN_UNKNOWNINTERSECT_POINT_2507/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/xLpB90lOmCXYDAWo/arcgis/rest/services/WV_Counties/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GTI_PUB_UTM.DBO.Counties' from 'WV County Boundaries'. Data Current as of 2026; Published July 2026 Data set displays County Boundaries Scale: 1:24000 Extent: Statewide Attribute Information: Federal Information Processing Standards (FIPS) codes and 2000 Census data. Data source: U.S. Geological Survey & WV Department of Environmental Protection Data created: 2002 Coordinate System: Latitude/longitude ",
+  "format": "declarative",
+  "id": "arcgis.be4df6243bf6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "WV County Boundaries: GTI_PUB_UTM.DBO.Counties",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "be4df6243bf648e39fa8f241482324c4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=be4df6243bf648e39fa8f241482324c4",
+    "layerName": "GTI_PUB_UTM.DBO.Counties",
+    "license": "see upstream item/service terms",
+    "modified": 1784570960000,
+    "numViews": 569162,
+    "owner": "WVDOT_Publisher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/xLpB90lOmCXYDAWo/arcgis/rest/services/WV_Counties/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

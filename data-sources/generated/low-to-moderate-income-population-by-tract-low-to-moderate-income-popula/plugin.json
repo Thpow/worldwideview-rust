@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Low_to_Moderate_Income_Population_by_Tract/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Low to Moderate Income Population by Tract' from 'Low to Moderate Income Population by Tract'. This service identifies U.S. Census Tracts in which 51% or more of the households earn less than 80 percent of the Area Median Income (AMI). The Community Development Block Grant (CDBG) program requires that each CDBG funded activity must either principally benefit low- and moderate-income persons, aid in the prevention or elimination of slums or b",
+  "format": "declarative",
+  "id": "arcgis.3bd6767dcc5e.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Low to Moderate Income Population by Tract: Low to Moderate Income Population by Tract",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3bd6767dcc5e4937a6232d9db04dd447",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3bd6767dcc5e4937a6232d9db04dd447",
+    "layerName": "Low to Moderate Income Population by Tract",
+    "license": "see upstream item/service terms",
+    "modified": 1753812729000,
+    "numViews": 521742,
+    "owner": "HUD.Official.Content",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Low_to_Moderate_Income_Population_by_Tract/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

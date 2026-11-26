@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/CA_Lakes_wm/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'California Lakes' from 'California Lakes'. California Lakes. NOTE: In 2013, the California Department of Fish and Game (CDFG, DFG) was renamed to California Department of Fish and Widlife (CDFW). The dataset was created for two purposes: First, to attempt to correct many inaccuracies in current GIS datasets for California waterbodies, especially regarding NAMES. Second, to provide a unique ",
+  "format": "declarative",
+  "id": "arcgis.e3714760314c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "California Lakes: California Lakes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e3714760314c4c92af0d4978c019fe9a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e3714760314c4c92af0d4978c019fe9a",
+    "layerName": "California Lakes",
+    "license": "see upstream item/service terms",
+    "modified": 1709759612000,
+    "numViews": 580294,
+    "owner": "cdfwgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/CA_Lakes_wm/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

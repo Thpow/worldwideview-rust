@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/rkAlbNTwhepotWQn/arcgis/rest/services/Transportation/FeatureServer/95/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Road Centreline Intersection' from 'Transportation'. One of the top level groups of public web map",
+  "format": "declarative",
+  "id": "arcgis.814595ddd217.l95",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-multipoint"
+  ],
+  "name": "Transportation: Road Centreline Intersection",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "814595ddd21747fdb48c4bdbbd51291b",
+    "arcgisLayerId": 95,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=814595ddd21747fdb48c4bdbbd51291b",
+    "layerName": "Road Centreline Intersection",
+    "license": "see upstream item/service terms",
+    "modified": 1759430129000,
+    "numViews": 703755,
+    "owner": "MNC_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/rkAlbNTwhepotWQn/arcgis/rest/services/Transportation/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

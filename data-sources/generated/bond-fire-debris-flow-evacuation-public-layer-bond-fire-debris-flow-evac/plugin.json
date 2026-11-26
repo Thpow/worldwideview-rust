@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/Bond_Fire_Debris_Flow_Evacuation_Public_Layer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bond_Fire_Debris_Flow_Evacuation_Zones' from 'Bond Fire Debris Flow Evacuation Public Layer'.",
+  "format": "declarative",
+  "id": "arcgis.ddad97166bbc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Bond Fire Debris Flow Evacuation Public Layer: Bond_Fire_Debris_Flow_Evacuation_Zones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ddad97166bbc42fd9ac6359f972d2b82",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ddad97166bbc42fd9ac6359f972d2b82",
+    "layerName": "Bond_Fire_Debris_Flow_Evacuation_Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1610061891000,
+    "numViews": 613375,
+    "owner": "EOC.User1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/Bond_Fire_Debris_Flow_Evacuation_Public_Layer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

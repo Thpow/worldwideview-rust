@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/SW_CONN_SUMP_NOSUMP_POINT_2596/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Connect Sump and No Sump' from 'Stormwater Connect Sump and No Sump'. Sump is a connecting structure designed to interrupt the flow of rainwater and allow for settling and collection of sediment, debris, detritus, contaminants, etc., prior to transfer to the outlet pipe. They have an effective sump greater than 12 inches. No Sump features are connecting structures without an effective sump.",
+  "format": "declarative",
+  "id": "arcgis.c73fd3d8e86b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Stormwater Connect Sump and No Sump: Connect Sump and No Sump",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c73fd3d8e86b400aa2285c8728d31684",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c73fd3d8e86b400aa2285c8728d31684",
+    "layerName": "Connect Sump and No Sump",
+    "license": "see upstream item/service terms",
+    "modified": 1795621319000,
+    "numViews": 812341,
+    "owner": "KingCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/SW_CONN_SUMP_NOSUMP_POINT_2596/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

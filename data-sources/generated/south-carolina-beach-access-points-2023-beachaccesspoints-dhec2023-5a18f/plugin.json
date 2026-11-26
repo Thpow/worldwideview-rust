@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/wooIevDLYznutGEM/arcgis/rest/services/Beach_Access_Points_DHEC_2023/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BeachAccessPoints_DHEC2023' from 'South Carolina Beach Access Points 2023'. Beach access points for South Carolina coastal beaches, with information on parking, accessibility, and visitor amenities. Data compiled by SC DHEC in 2023.",
+  "format": "declarative",
+  "id": "arcgis.5a18f4d2b5e6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "South Carolina Beach Access Points 2023: BeachAccessPoints_DHEC2023",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5a18f4d2b5e6442687c57c3eba902dd9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5a18f4d2b5e6442687c57c3eba902dd9",
+    "layerName": "BeachAccessPoints_DHEC2023",
+    "license": "see upstream item/service terms",
+    "modified": 1785856114000,
+    "numViews": 606103,
+    "owner": "kaufmanc_sac",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/wooIevDLYznutGEM/arcgis/rest/services/Beach_Access_Points_DHEC_2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

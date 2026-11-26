@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/7CRlmWNEbeCqEJ6a/arcgis/rest/services/ClaimTunnelFootprints_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'level 152' from 'ClaimTunnelFootprints_WFL1'. Claim and tunnel footprints for Comstock Lode.",
+  "format": "declarative",
+  "id": "arcgis.0b9a233832f8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "ClaimTunnelFootprints_WFL1: level 152",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0b9a233832f84545997ff8c27d8d3d1a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0b9a233832f84545997ff8c27d8d3d1a",
+    "layerName": "level 152",
+    "license": "see upstream item/service terms",
+    "modified": 1568680618000,
+    "numViews": 580480,
+    "owner": "andolson@stanford.edu_Stanford",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/7CRlmWNEbeCqEJ6a/arcgis/rest/services/ClaimTunnelFootprints_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

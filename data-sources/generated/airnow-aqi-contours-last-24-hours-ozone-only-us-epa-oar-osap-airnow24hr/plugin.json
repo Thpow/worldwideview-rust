@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/AirNow24HrOzone/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AirNow24Hr_Ozone' from 'AirNow \u2013 AQI Contours (Last 24 hours, Ozone only), US EPA, OAR, OSAP'. This feature layer is updated hourly and reflects the latest AirNow AQI contours for the previous 24 hour period. The interpolated surfaces are for Ozone (O3) and currently for the US only.",
+  "format": "declarative",
+  "id": "arcgis.865da054330a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "AirNow \u2013 AQI Contours (Last 24 hours, Ozone only), US EPA, OAR, OSAP: AirNow24Hr_Ozone",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "865da054330a4ac7a4c9442bcf00e01d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=865da054330a4ac7a4c9442bcf00e01d",
+    "layerName": "AirNow24Hr_Ozone",
+    "license": "see upstream item/service terms",
+    "modified": 1789421544000,
+    "numViews": 528803,
+    "owner": "OAR_OSAP_EPA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/AirNow24HrOzone/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

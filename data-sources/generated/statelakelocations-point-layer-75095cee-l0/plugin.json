@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/acgZYxoN5Oj8pDLa/arcgis/rest/services/StateLakeLocations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Point layer' from 'StateLakeLocations'. SCDNR State Lake Locations for the Fishing Access App",
+  "format": "declarative",
+  "id": "arcgis.75095cee405f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "StateLakeLocations: Point layer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "75095cee405f4414a76512e05aa1265f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=75095cee405f4414a76512e05aa1265f",
+    "layerName": "Point layer",
+    "license": "see upstream item/service terms",
+    "modified": 1648826992000,
+    "numViews": 859176,
+    "owner": "DavisJH_scdnr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/acgZYxoN5Oj8pDLa/arcgis/rest/services/StateLakeLocations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

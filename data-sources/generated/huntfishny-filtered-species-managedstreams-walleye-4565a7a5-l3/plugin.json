@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/Gm8ErzzGAy0cDiBa/arcgis/rest/services/HuntFishNY_Filtered_Species/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ManagedStreams Walleye' from 'HuntFishNY_Filtered_Species'. Species-filtered subsets derived from HuntFishNY_Map_Data, powering the species filter in the HuntFish NY apps. Layer names must keep their spaces \u2014 the apps parse them.",
+  "format": "declarative",
+  "id": "arcgis.4565a7a53c8c.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "HuntFishNY_Filtered_Species: ManagedStreams Walleye",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4565a7a53c8c496cb345c82cde5a9b94",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4565a7a53c8c496cb345c82cde5a9b94",
+    "layerName": "ManagedStreams Walleye",
+    "license": "see upstream item/service terms",
+    "modified": 1788370275000,
+    "numViews": 874795,
+    "owner": "bicko_gdi",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/Gm8ErzzGAy0cDiBa/arcgis/rest/services/HuntFishNY_Filtered_Species/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

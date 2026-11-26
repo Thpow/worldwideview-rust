@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/q2nSlChj7QgGTANO/arcgis/rest/services/Flood_Zones/FeatureServer/38/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flood Zone' from 'Flood Zones'. Floodways, 100-year, and 500-year flood zones in Wayne County, NC.",
+  "format": "declarative",
+  "id": "arcgis.4e467fb15983.l38",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Flood Zones: Flood Zone",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4e467fb159834c6c815e719d2b40dab6",
+    "arcgisLayerId": 38,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4e467fb159834c6c815e719d2b40dab6",
+    "layerName": "Flood Zone",
+    "license": "see upstream item/service terms",
+    "modified": 1785856352000,
+    "numViews": 699819,
+    "owner": "WayneCountyNC-GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/q2nSlChj7QgGTANO/arcgis/rest/services/Flood_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

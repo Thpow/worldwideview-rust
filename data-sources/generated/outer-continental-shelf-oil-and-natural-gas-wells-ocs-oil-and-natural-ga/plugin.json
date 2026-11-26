@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/OCS_Oil_and_Natural_Gas_Wells_v1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'OCS_Oil_and_Natural_Gas_Wells' from 'Outer Continental Shelf Oil and Natural Gas Wells'. This feature layer, utilizing National Geospatial Data Asset (NGDA) data from the Bureau of Ocean Energy Management, displays oil and natural gas wells found in the United States' federal Outer Continental Shelf waters. This layer is checked weekly for updates",
+  "format": "declarative",
+  "id": "arcgis.caa1bf116575.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Outer Continental Shelf Oil and Natural Gas Wells: OCS_Oil_and_Natural_Gas_Wells",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "caa1bf11657547cc9a1b9d90f41ac405",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=caa1bf11657547cc9a1b9d90f41ac405",
+    "layerName": "OCS_Oil_and_Natural_Gas_Wells",
+    "license": "see upstream item/service terms",
+    "modified": 1791172866000,
+    "numViews": 598924,
+    "owner": "Esri_US_Federal_Data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/OCS_Oil_and_Natural_Gas_Wells_v1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

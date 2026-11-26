@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/HfwHS0BxZBQ1E5DY/arcgis/rest/services/Sanitary_Sewer_mso/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sanitary System Valve' from 'Sanitary Sewer_mso'. City of Missoula authoritative data service for the sanitary sewer infrastructure connected to the municipal system. Data includes valves, manholes, tanks, lift stations, and mains. City-owned as well as infrastructure owned by others is shown.",
+  "format": "declarative",
+  "id": "arcgis.118dcb270d71.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Sanitary Sewer_mso: Sanitary System Valve",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "118dcb270d714780a9f65b830c5e836f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=118dcb270d714780a9f65b830c5e836f",
+    "layerName": "Sanitary System Valve",
+    "license": "see upstream item/service terms",
+    "modified": 1778186505000,
+    "numViews": 822890,
+    "owner": "svcgisdatainterop",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/HfwHS0BxZBQ1E5DY/arcgis/rest/services/Sanitary_Sewer_mso/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

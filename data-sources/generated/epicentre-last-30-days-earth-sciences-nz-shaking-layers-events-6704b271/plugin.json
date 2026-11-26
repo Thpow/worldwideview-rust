@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/X3qSy0bYVFfbfwMe/arcgis/rest/services/a23d9e/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'events' from 'Epicentre Last 30 Days - Earth Sciences NZ Shaking Layers'. This service presents Earth Sciences NZ Shaking Layers information from recent earthquakes with a recorded intensity above MMI 4.0 for the last 30 days. The layer shows earthquake epicentres for earthquakes available in GNS Shaking Layers.",
+  "format": "declarative",
+  "id": "arcgis.6704b2713778.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Epicentre Last 30 Days - Earth Sciences NZ Shaking Layers: events",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6704b27137784faeaa88570134b5f9b0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6704b27137784faeaa88570134b5f9b0",
+    "layerName": "events",
+    "license": "see upstream item/service terms",
+    "modified": 1756865826000,
+    "numViews": 525246,
+    "owner": "GNS_GeoNet",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/X3qSy0bYVFfbfwMe/arcgis/rest/services/a23d9e/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

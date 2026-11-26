@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/GGLRLGImTaR7VQAH/arcgis/rest/services/Gregg_FEMA_Flood_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Center Line' from 'Gregg FEMA Flood Map'. Gregg FEMA Flood Map",
+  "format": "declarative",
+  "id": "arcgis.4657fdb40764.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Gregg FEMA Flood Map: Water Center Line",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4657fdb407644785850402f63823cf0d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4657fdb407644785850402f63823cf0d",
+    "layerName": "Water Center Line",
+    "license": "see upstream item/service terms",
+    "modified": 1686688639000,
+    "numViews": 712439,
+    "owner": "bis_greggcad",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/GGLRLGImTaR7VQAH/arcgis/rest/services/Gregg_FEMA_Flood_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

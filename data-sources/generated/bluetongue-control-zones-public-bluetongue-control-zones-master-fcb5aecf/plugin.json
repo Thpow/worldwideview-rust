@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Bluetongue_Control_Zones_(Public)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bluetongue Control Zones Master' from 'Bluetongue Control Zones (Public)'.",
+  "format": "declarative",
+  "id": "arcgis.fcb5aecf2b4d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Bluetongue Control Zones (Public): Bluetongue Control Zones Master",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fcb5aecf2b4d47a68a8274a385739400",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fcb5aecf2b4d47a68a8274a385739400",
+    "layerName": "Bluetongue Control Zones Master",
+    "license": "see upstream item/service terms",
+    "modified": 1789044849000,
+    "numViews": 659075,
+    "owner": "Chris.Parkin_APHA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Bluetongue_Control_Zones_(Public)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

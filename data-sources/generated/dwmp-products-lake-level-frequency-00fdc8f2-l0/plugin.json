@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/m7XfTm3SBjnY2g9T/arcgis/rest/services/DWMP_Products/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lake Level Frequency' from 'DWMP_Products'. RCWD DWMP_Products",
+  "format": "declarative",
+  "id": "arcgis.00fdc8f20ef9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "DWMP_Products: Lake Level Frequency",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "00fdc8f20ef94662b1a995910ea85c25",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=00fdc8f20ef94662b1a995910ea85c25",
+    "layerName": "Lake Level Frequency",
+    "license": "see upstream item/service terms",
+    "modified": 1778684365000,
+    "numViews": 702704,
+    "owner": "mkocian",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/m7XfTm3SBjnY2g9T/arcgis/rest/services/DWMP_Products/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

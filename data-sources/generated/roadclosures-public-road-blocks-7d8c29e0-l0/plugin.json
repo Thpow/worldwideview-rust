@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/tPtW2sjE3XOR63A7/arcgis/rest/services/RoadClosures_70121083db1d4fddbe70d7960bd8fabc_public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Road Blocks' from 'RoadClosures_public'. A public view of current and planned road blocks, road closures with location affected, and detour routes.",
+  "format": "declarative",
+  "id": "arcgis.7d8c29e00943.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "RoadClosures_public: Road Blocks",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7d8c29e009434eaf861f51017bfc7a0a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7d8c29e009434eaf861f51017bfc7a0a",
+    "layerName": "Road Blocks",
+    "license": "see upstream item/service terms",
+    "modified": 1765992185000,
+    "numViews": 715311,
+    "owner": "cityofcornwall",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/tPtW2sjE3XOR63A7/arcgis/rest/services/RoadClosures_70121083db1d4fddbe70d7960bd8fabc_public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

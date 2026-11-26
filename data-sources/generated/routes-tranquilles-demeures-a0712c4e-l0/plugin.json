@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/kXecvEx21TdaIJzj/arcgis/rest/services/routes_tranquilles/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'demeures' from 'routes_tranquilles'. routes tranquilles",
+  "format": "declarative",
+  "id": "arcgis.a0712c4e4cef.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "routes_tranquilles: demeures",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a0712c4e4cef4765ac63551b48bf192a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a0712c4e4cef4765ac63551b48bf192a",
+    "layerName": "demeures",
+    "license": "see upstream item/service terms",
+    "modified": 1661164715000,
+    "numViews": 681586,
+    "owner": "jonathan_allain",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/kXecvEx21TdaIJzj/arcgis/rest/services/routes_tranquilles/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

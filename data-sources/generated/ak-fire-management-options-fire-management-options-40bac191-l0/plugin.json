@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/AK_Fire_Management_Options/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire_Management_Options' from 'AK Fire Management Options'. Fire management options in Alaska. Fire suppression organizations use the fire management options to determine initial attack priorities and suppression tactics. The highest priority for suppression response is given to fires occurring in or threatening a \"critical\" area, followed in order of priority by \"full\", \"modified\", and \"limited\".",
+  "format": "declarative",
+  "id": "arcgis.40bac1917306.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "AK Fire Management Options: Fire_Management_Options",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "40bac19173064e52a947d0197bf4c9ff",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=40bac19173064e52a947d0197bf4c9ff",
+    "layerName": "Fire_Management_Options",
+    "license": "see upstream item/service terms",
+    "modified": 1791479192000,
+    "numViews": 630370,
+    "owner": "USWFS_AK_Authoritative",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/AK_Fire_Management_Options/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

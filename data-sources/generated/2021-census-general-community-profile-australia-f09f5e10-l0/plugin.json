@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/vHnIGBHHqDR6y0CR/arcgis/rest/services/2021_ABS_General_Community_Profile/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Australia' from '2021 Census - General Community Profile'. This layer provides a selection of the General Community Profile information from the ABS 2021 census. Data is available for Country, States, Greater Capital City Statistical Area, Local Government Area, Statistical Area Level 1 & 2, and Suburb and Localities boundaries.",
+  "format": "declarative",
+  "id": "arcgis.f09f5e102b36.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "2021 Census - General Community Profile: Australia",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f09f5e102b3640a49721d1ec1a6e7699",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f09f5e102b3640a49721d1ec1a6e7699",
+    "layerName": "Australia",
+    "license": "see upstream item/service terms",
+    "modified": 1688540708000,
+    "numViews": 646169,
+    "owner": "Esri_Australia",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/vHnIGBHHqDR6y0CR/arcgis/rest/services/2021_ABS_General_Community_Profile/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

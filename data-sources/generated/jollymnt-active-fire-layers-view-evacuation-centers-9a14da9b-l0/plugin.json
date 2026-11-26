@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/eSnyVpqwqWBADfzp/arcgis/rest/services/Active_Fire_Layers_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Evacuation Centers' from 'JollyMnt_Active_Fire_Layers_view'. Fire layers actively edited during a fire event for planning and public consumption",
+  "format": "declarative",
+  "id": "arcgis.9a14da9b392e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "JollyMnt_Active_Fire_Layers_view: Evacuation Centers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9a14da9b392e4669ab96443237382506",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9a14da9b392e4669ab96443237382506",
+    "layerName": "Evacuation Centers",
+    "license": "see upstream item/service terms",
+    "modified": 1530652602000,
+    "numViews": 568197,
+    "owner": "KitCoGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/eSnyVpqwqWBADfzp/arcgis/rest/services/Active_Fire_Layers_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

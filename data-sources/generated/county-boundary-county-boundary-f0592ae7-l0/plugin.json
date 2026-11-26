@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/County_Boundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'County Boundary' from 'County_Boundary'. To show the extent of the Napa County boundary using the California Government Code 23128 descriptions.",
+  "format": "declarative",
+  "id": "arcgis.f0592ae7f0b3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "County_Boundary: County Boundary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f0592ae7f0b3441187cdb6355c81212d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f0592ae7f0b3441187cdb6355c81212d",
+    "layerName": "County Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1770848831000,
+    "numViews": 761199,
+    "owner": "Napa_County_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/County_Boundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

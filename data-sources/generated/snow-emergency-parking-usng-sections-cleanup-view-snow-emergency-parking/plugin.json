@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Snow_Emergency_Parking_USNG_Sections_Cleanup_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Snow Emergency Parking' from 'Snow Emergency Parking USNG Sections Cleanup View'. A dissolve of Snow Emergency Parking layer using 1km US National Grid location of feature centroids for displaying many features at small scales.",
+  "format": "declarative",
+  "id": "arcgis.1306d88124ea.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Snow Emergency Parking USNG Sections Cleanup View: Snow Emergency Parking",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1306d88124ea4be38d4b465ec969abb1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1306d88124ea4be38d4b465ec969abb1",
+    "layerName": "Snow Emergency Parking",
+    "license": "see upstream item/service terms",
+    "modified": 1676671567000,
+    "numViews": 786897,
+    "owner": "Al.Davison@ci.stpaul.mn.us_stpaul",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Snow_Emergency_Parking_USNG_Sections_Cleanup_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

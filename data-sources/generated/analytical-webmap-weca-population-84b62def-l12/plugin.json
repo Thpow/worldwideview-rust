@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/TuQ8KXxdnKZCJwrs/arcgis/rest/services/Analytical_Webmap_WECA_WFL1/FeatureServer/12/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Population' from 'Analytical Webmap_WECA'.",
+  "format": "declarative",
+  "id": "arcgis.84b62def5ae5.l12",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Analytical Webmap_WECA: Population",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "84b62def5ae54d94bf5a09cfc01ab6d4",
+    "arcgisLayerId": 12,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=84b62def5ae54d94bf5a09cfc01ab6d4",
+    "layerName": "Population",
+    "license": "see upstream item/service terms",
+    "modified": 1716872667000,
+    "numViews": 643101,
+    "owner": "Bijoya.Ganguli@wsp.com_wspglobal",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/TuQ8KXxdnKZCJwrs/arcgis/rest/services/Analytical_Webmap_WECA_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

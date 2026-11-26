@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/sSyqU2G01sKVqGZA/arcgis/rest/services/RCDR/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RCDR' from 'RCDR'. Habitat Conservation Plan Washington County Utah",
+  "format": "declarative",
+  "id": "arcgis.eca4429d024a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "RCDR: RCDR",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eca4429d024a4e8f80e9bd6a1f7f1e6d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eca4429d024a4e8f80e9bd6a1f7f1e6d",
+    "layerName": "RCDR",
+    "license": "see upstream item/service terms",
+    "modified": 1653442137000,
+    "numViews": 732083,
+    "owner": "van.phetsomphou",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/sSyqU2G01sKVqGZA/arcgis/rest/services/RCDR/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

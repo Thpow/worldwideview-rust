@@ -203,6 +203,64 @@ fn append_catalog_tools(tools: &mut Vec<Value>, catalog: Option<&Value>) {
     }
 }
 
+async fn fetch_nominatim(state: &AppState, query: &str, limit: u64) -> Result<Vec<Value>, ()> {
+    let now = chrono::Utc::now().timestamp_millis();
+    let mut gate = state.nominatim_gate.lock().await;
+    let elapsed = now - *gate;
+    if elapsed < 1_000 {
+        tokio::time::sleep(std::time::Duration::from_millis((1_000 - elapsed) as u64)).await;
+    }
+    *gate = chrono::Utc::now().timestamp_millis();
+    drop(gate);
+    let response = state
+        .http_client
+        .get("https://nominatim.openstreetmap.org/search")
+        .query(&[
+            ("q", query),
+            ("format", "json"),
+            ("limit", &limit.to_string()),
+            ("addressdetails", "1"),
+            ("namedetails", "1"),
+        ])
+        .header(
+            reqwest::header::USER_AGENT,
+            "WorldWideView-MCP/1.3 (contact@worldwideview.app)",
+        )
+        .timeout(std::time::Duration::from_secs(8))
+        .send()
+        .await
+        .map_err(|_| ())?;
+    response.json::<Vec<Value>>().await.map_err(|_| ())
+}
+
+fn normalize_nominatim(item: &Value) -> Value {
+    let empty = Vec::new();
+    let bbox = item
+        .get("boundingbox")
+        .and_then(Value::as_array)
+        .unwrap_or(&empty);
+    let num = |value: Option<&Value>| {
+        value
+            .and_then(Value::as_str)
+            .and_then(|v| v.parse::<f64>().ok())
+            .unwrap_or(0.0)
+    };
+    json!({"lat":item.get("lat").and_then(Value::as_str).and_then(|v|v.parse::<f64>().ok()).unwrap_or(0.0),"lng":item.get("lon").and_then(Value::as_str).and_then(|v|v.parse::<f64>().ok()).unwrap_or(0.0),"name":item.get("name").and_then(Value::as_str).unwrap_or_default(),"name_en":item.pointer("/namedetails/name:en").and_then(Value::as_str).or_else(||item.get("name").and_then(Value::as_str)).unwrap_or_default(),"type":item.get("type").and_then(Value::as_str).unwrap_or_default(),"addresstype":item.get("addresstype").and_then(Value::as_str).unwrap_or_default(),"country":item.pointer("/address/country").and_then(Value::as_str).unwrap_or_default(),"display_name":item.get("display_name").and_then(Value::as_str).unwrap_or_default(),"bbox":[num(bbox.get(2)),num(bbox.first()),num(bbox.get(3)),num(bbox.get(1))],"importance":item.get("importance").and_then(Value::as_f64).unwrap_or(0.0)})
+}
+
+fn radius_bbox(lat: f64, lon: f64, radius_km: f64) -> BoundingBox {
+    let lat_delta = radius_km / 111.0;
+    let cos_lat = lat.to_radians().cos().max(0.01);
+    let lon_delta = (radius_km / (111.0 * cos_lat)).min(180.0);
+    let wrap = |value: f64| (value + 180.0).rem_euclid(360.0) - 180.0;
+    BoundingBox {
+        min_latitude: (lat - lat_delta).max(-90.0),
+        min_longitude: wrap(lon - lon_delta),
+        max_latitude: (lat + lat_delta).min(90.0),
+        max_longitude: wrap(lon + lon_delta),
+    }
+}
+
 async fn mcp_post(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -268,9 +326,19 @@ async fn mcp_post(
                     json!({"type":"object","properties":{"currentTime":{"type":"string"},"timeWindow":{"type":"string","enum":["1h","6h","24h","48h","7d"]},"isPlaybackMode":{"type":"boolean"},"sessionId":{"type":"string"}}}),
                 ),
                 tool(
+                    "geocode_location",
+                    "Resolve a place name or address to coordinates via OpenStreetMap Nominatim",
+                    json!({"type":"object","properties":{"query":{"type":"string"},"limit":{"type":"integer"}},"required":["query"]}),
+                ),
+                tool(
                     "fly_to",
-                    "Alias for pan_globe using latitude/longitude/altitude",
-                    json!({"type":"object","properties":{"lat":{"type":"number"},"lon":{"type":"number"},"alt":{"type":"number"},"sessionId":{"type":"string"}},"required":["lat","lon","alt"]}),
+                    "Fly the live globe camera to explicit coordinates, optionally fitting a bounding box",
+                    json!({"type":"object","properties":{"lat":{"type":"number"},"lng":{"type":"number"},"altitude":{"type":"number"},"bbox":{"type":"array"},"sessionId":{"type":"string"}},"required":["lat","lng"]}),
+                ),
+                tool(
+                    "investigate_area",
+                    "Geocode a named place, query matching streaming entities nearby, and pan the globe camera",
+                    json!({"type":"object","properties":{"place_name":{"type":"string"},"entity_type":{"type":"string"},"radius_km":{"type":"number"}},"required":["place_name","entity_type"]}),
                 ),
                 tool(
                     "find_nearby_entities",
@@ -686,6 +754,119 @@ async fn mcp_post(
                         id,
                         json!(format!("Camera panning to lat={lat}, lon={lon}, alt={alt}")),
                     ))
+                }
+                "investigate_area" => {
+                    let Some(place_name) = args
+                        .get("place_name")
+                        .and_then(Value::as_str)
+                        .filter(|v| !v.is_empty())
+                    else {
+                        return Ok(text_result(
+                            id,
+                            json!({"entities":[],"summary":"place_name is required"}),
+                        ));
+                    };
+                    let Some(entity_type) = args
+                        .get("entity_type")
+                        .and_then(Value::as_str)
+                        .filter(|v| !v.is_empty())
+                    else {
+                        return Ok(text_result(
+                            id,
+                            json!({"entities":[],"summary":"entity_type is required"}),
+                        ));
+                    };
+                    let radius = args
+                        .get("radius_km")
+                        .and_then(Value::as_f64)
+                        .unwrap_or(50.0);
+                    let Ok(raw) = fetch_nominatim(&state, place_name, 1).await else {
+                        return Ok(text_result(
+                            id,
+                            json!({"entities":[],"summary":format!("investigate_area encountered an unexpected error for \"{place_name}\". Please retry shortly.")}),
+                        ));
+                    };
+                    let Some(first) = raw.first() else {
+                        return Ok(text_result(
+                            id,
+                            json!({"entities":[],"summary":format!("Could not geocode \"{place_name}\". Try a more specific or differently spelled place name.")}),
+                        ));
+                    };
+                    let geo = normalize_nominatim(first);
+                    let lat = geo.get("lat").and_then(Value::as_f64).unwrap_or(0.0);
+                    let lng = geo.get("lng").and_then(Value::as_f64).unwrap_or(0.0);
+                    let display = geo
+                        .get("display_name")
+                        .and_then(Value::as_str)
+                        .unwrap_or(place_name);
+                    let lower = entity_type.to_ascii_lowercase();
+                    let all = state.store.all_entities();
+                    let mut matched = state
+                        .manifests
+                        .iter()
+                        .filter(|manifest| {
+                            manifest.id.to_ascii_lowercase().contains(&lower)
+                                && all.iter().any(|entity| entity.plugin_id == manifest.id)
+                        })
+                        .map(|manifest| manifest.id.clone())
+                        .collect::<Vec<_>>();
+                    if matched.is_empty() {
+                        matched = state
+                            .manifests
+                            .iter()
+                            .filter(|manifest| manifest.id.to_ascii_lowercase().contains(&lower))
+                            .map(|manifest| manifest.id.clone())
+                            .collect();
+                    }
+                    if matched.is_empty() {
+                        return Ok(text_result(
+                            id,
+                            json!({"entities":[],"summary":format!("No active plugin streams \"{entity_type}\". Use list_available_plugins to see which entity types are currently streaming, then retry investigate_area with a matching entity_type.")}),
+                        ));
+                    }
+                    let bbox = radius_bbox(lat, lng, radius);
+                    let mut entities = Vec::new();
+                    for plugin in &matched {
+                        entities.extend(
+                            state
+                                .store
+                                .region(bbox, Some(plugin))
+                                .into_iter()
+                                .take(100)
+                                .map(|entity| search_result(&entity)),
+                        );
+                    }
+                    let session_present = state.resolve_active_session_id(&user_id).is_some();
+                    if session_present {
+                        let _ = enqueue_session_command(
+                            &state,
+                            &user_id,
+                            &args,
+                            json!({"type":"pan","lat":lat,"lon":lng,"alt":300_000.0}),
+                        );
+                    }
+                    let capped_total = entities.len();
+                    let truncated = capped_total > 200;
+                    if truncated {
+                        entities.truncate(200);
+                    }
+                    let camera_note = if session_present {
+                        "Camera has been panned to the area."
+                    } else {
+                        "No active globe session -- camera pan skipped."
+                    };
+                    let summary = if entities.is_empty() {
+                        format!("No {entity_type} entities found near {display} (plugin: {}). The plugin is streaming but returned no data for this region and radius. {camera_note}",matched[0])
+                    } else {
+                        format!("Found {} {entity_type} entit{} near {display} (plugin: {}). {camera_note}",entities.len(),if entities.len()==1{"y"}else{"ies"},matched[0])
+                    };
+                    let mut result =
+                        json!({"entities":entities,"count":entities.len(),"summary":summary});
+                    if truncated {
+                        result["truncated"] = json!(true);
+                        result["cappedTotal"] = json!(capped_total);
+                    }
+                    Ok(text_result(id, result))
                 }
                 "geocode_location" => {
                     let Some(query) = args

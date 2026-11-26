@@ -636,6 +636,148 @@ function renderSelectionTrail(entity, behavior, key) {
   });
 }
 
+
+const PIN_IMAGE = (() => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="52" viewBox="0 0 40 52"><path d="M20 0C8.954 0 0 8.954 0 20C0 34 20 52 20 52C20 52 40 34 40 20C40 8.954 31.046 0 20 0Z" fill="rgba(255,220,60,.95)"/><circle cx="20" cy="20" r="8" fill="rgba(0,0,0,.55)"/></svg>`;
+  return `data:image/svg+xml;base64,${btoa(svg)}`;
+})();
+let searchPinEntity = null;
+let searchPinFrame = null;
+function cleanupSearchPin() {
+  if (searchPinFrame !== null) cancelAnimationFrame(searchPinFrame);
+  searchPinFrame = null;
+  if (searchPinEntity && viewer && !viewer.isDestroyed()) viewer.entities.remove(searchPinEntity);
+  searchPinEntity = null;
+}
+function easeOutBounce(t) {
+  if (t < 1 / 2.75) return 7.5625 * t * t;
+  if (t < 2 / 2.75) { t -= 1.5 / 2.75; return 7.5625 * t * t + 0.75; }
+  if (t < 2.5 / 2.75) { t -= 2.25 / 2.75; return 7.5625 * t * t + 0.9375; }
+  t -= 2.625 / 2.75;
+  return 7.5625 * t * t + 0.984375;
+}
+function showSearchPin(lat, lon) {
+  if (!viewer || viewer.isDestroyed()) return;
+  cleanupSearchPin();
+  const dropStart = -80;
+  const dropDuration = 600;
+  const totalDuration = 2500;
+  searchPinEntity = viewer.entities.add({
+    position: Cesium.Cartesian3.fromDegrees(lon, lat, 0),
+    billboard: {
+      image: PIN_IMAGE,
+      width: 36,
+      height: 48,
+      verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+      horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
+      pixelOffset: new Cesium.Cartesian2(0, dropStart),
+      color: Cesium.Color.WHITE,
+      heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
+      disableDepthTestDistance: Number.POSITIVE_INFINITY,
+    },
+  });
+  const entity = searchPinEntity;
+  const start = performance.now();
+  const animate = (now) => {
+    if (!entity.billboard || viewer.isDestroyed()) return;
+    const elapsed = now - start;
+    if (elapsed < dropDuration) {
+      const t = elapsed / dropDuration;
+      entity.billboard.pixelOffset = new Cesium.Cartesian2(0, easeOutBounce(t) * -dropStart + dropStart);
+    } else if (elapsed < totalDuration - 600) {
+      entity.billboard.pixelOffset = new Cesium.Cartesian2(0, 0);
+    } else if (elapsed < totalDuration) {
+      const fade = (elapsed - (totalDuration - 600)) / 600;
+      entity.billboard.pixelOffset = new Cesium.Cartesian2(0, 0);
+      entity.billboard.color = Cesium.Color.WHITE.withAlpha(1 - fade);
+    } else {
+      cleanupSearchPin();
+      return;
+    }
+    searchPinFrame = requestAnimationFrame(animate);
+  };
+  searchPinFrame = requestAnimationFrame(animate);
+}
+function cameraGoTo(lat, lon, alt, distanceOpt, maxPitchOpt, headingOpt) {
+  if (!viewer || viewer.isDestroyed() || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
+  setTimeout(() => {
+    if (!viewer || viewer.isDestroyed()) return;
+    const targetPosition = Cesium.Cartesian3.fromDegrees(lon, lat, alt || 0);
+    const cameraPosition = viewer.camera.positionWC;
+    const direction = Cesium.Cartesian3.subtract(targetPosition, cameraPosition, new Cesium.Cartesian3());
+    Cesium.Cartesian3.normalize(direction, direction);
+    const targetLocalUp = Cesium.Ellipsoid.WGS84.geodeticSurfaceNormal(targetPosition, new Cesium.Cartesian3());
+    const pitchDot = Cesium.Cartesian3.dot(direction, targetLocalUp);
+    let pitch = Math.asin(pitchDot);
+    const maxPitch = Cesium.Math.toRadians(Number.isFinite(maxPitchOpt) ? maxPitchOpt : -30);
+    if (pitch > maxPitch) {
+      pitch = maxPitch;
+      const vertical = Cesium.Cartesian3.multiplyByScalar(targetLocalUp, pitchDot, new Cesium.Cartesian3());
+      const horizontal = Cesium.Cartesian3.subtract(direction, vertical, new Cesium.Cartesian3());
+      if (Cesium.Cartesian3.magnitude(horizontal) > 0.0001) {
+        Cesium.Cartesian3.normalize(horizontal, horizontal);
+        const newHorizontal = Cesium.Cartesian3.multiplyByScalar(horizontal, Math.cos(pitch), new Cesium.Cartesian3());
+        const newVertical = Cesium.Cartesian3.multiplyByScalar(targetLocalUp, Math.sin(pitch), new Cesium.Cartesian3());
+        Cesium.Cartesian3.add(newHorizontal, newVertical, direction);
+        Cesium.Cartesian3.normalize(direction, direction);
+      }
+    }
+    const viewDistance = Number.isFinite(distanceOpt) ? distanceOpt : Math.max(10000, (alt || 0) * 2 + 20000);
+    let destination;
+    let orientation;
+    if (Number.isFinite(headingOpt)) {
+      const heading = Cesium.Math.toRadians(headingOpt);
+      const x = Math.cos(pitch) * Math.sin(heading);
+      const y = Math.cos(pitch) * Math.cos(heading);
+      const z = Math.sin(pitch);
+      const offsetEnu = new Cesium.Cartesian3(-x * viewDistance, -y * viewDistance, -z * viewDistance);
+      const transform = Cesium.Transforms.eastNorthUpToFixedFrame(targetPosition);
+      const offset = Cesium.Matrix4.multiplyByPointAsVector(transform, offsetEnu, new Cesium.Cartesian3());
+      destination = Cesium.Cartesian3.add(targetPosition, offset, new Cesium.Cartesian3());
+      orientation = { heading, pitch, roll: 0 };
+    } else {
+      const offset = Cesium.Cartesian3.multiplyByScalar(direction, -viewDistance, new Cesium.Cartesian3());
+      destination = Cesium.Cartesian3.add(targetPosition, offset, new Cesium.Cartesian3());
+      const localUp = Cesium.Ellipsoid.WGS84.geodeticSurfaceNormal(destination, new Cesium.Cartesian3());
+      const right = Cesium.Cartesian3.cross(direction, localUp, new Cesium.Cartesian3());
+      Cesium.Cartesian3.normalize(right, right);
+      const up = Cesium.Cartesian3.cross(right, direction, new Cesium.Cartesian3());
+      Cesium.Cartesian3.normalize(up, up);
+      orientation = { direction, up };
+    }
+    let finalDestination = destination;
+    let finalOrientation = orientation;
+    if (!Cesium.Matrix4.equals(viewer.camera.transform, Cesium.Matrix4.IDENTITY)) {
+      const inverse = Cesium.Matrix4.inverseTransformation(viewer.camera.transform, new Cesium.Matrix4());
+      finalDestination = Cesium.Matrix4.multiplyByPoint(inverse, destination, new Cesium.Cartesian3());
+      if (orientation?.direction) {
+        finalOrientation = {
+          direction: Cesium.Matrix4.multiplyByPointAsVector(inverse, orientation.direction, new Cesium.Cartesian3()),
+          up: Cesium.Matrix4.multiplyByPointAsVector(inverse, orientation.up, new Cesium.Cartesian3()),
+        };
+      }
+    }
+    viewer.camera.flyTo({
+      destination: finalDestination,
+      orientation: finalOrientation,
+      duration: 2,
+      easingFunction: Cesium.EasingFunction.QUINTIC_IN_OUT,
+      complete: () => showSearchPin(lat, lon),
+    });
+  }, 50);
+}
+function cameraFlyToBbox(west, south, east, north) {
+  if (!viewer || viewer.isDestroyed()) return;
+  setTimeout(() => {
+    if (!viewer || viewer.isDestroyed()) return;
+    viewer.camera.flyTo({
+      destination: Cesium.Rectangle.fromDegrees(west, south, east, north),
+      duration: 1.5,
+      easingFunction: Cesium.EasingFunction.QUINTIC_IN_OUT,
+    });
+  }, 50);
+}
+
 window.WwvCesiumBridge = {
   renderSelectionTrail,
   initGlobe() {
@@ -699,6 +841,12 @@ window.WwvCesiumBridge = {
     if (!viewer) return;
     upsertPrimitive(row);
     viewer.scene.requestRender();
+  },
+  cameraGoTo(lat, lon, alt, distance, maxPitch, heading) {
+    cameraGoTo(lat, lon, alt, distance, maxPitch, heading);
+  },
+  flyToBbox(west, south, east, north) {
+    cameraFlyToBbox(west, south, east, north);
   },
   flyTo(lat, lng, alt, heading, pitch, duration) {
     if (!viewer || !Number.isFinite(lat) || !Number.isFinite(lng)) return;

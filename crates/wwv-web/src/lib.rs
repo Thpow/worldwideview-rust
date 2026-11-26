@@ -42,6 +42,10 @@ extern "C" {
     fn set_highlight(selected: &str, hovered: &str);
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = renderSelectionTrail)]
     fn render_selection_trail(entity: JsValue, behavior: JsValue, key: &str);
+    #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = cameraGoTo)]
+    fn camera_go_to(lat: f64, lon: f64, alt: f64, distance: f64, max_pitch: f64, heading: f64);
+    #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = flyToBbox)]
+    fn fly_to_bbox(west: f64, south: f64, east: f64, north: f64);
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = flyTo)]
     fn fly_to(lat: f64, lng: f64, alt: f64, heading: f64, pitch: f64, duration: f64);
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = invokePluginTool)]
@@ -2875,9 +2879,8 @@ fn apply_globe_command(state: Rc<RefCell<FrontendState>>, command: &Value) {
                 let alt = selected
                     .as_ref()
                     .and_then(|entity| entity.altitude)
-                    .unwrap_or(0.0)
-                    + 500_000.0;
-                fly_to(lat, lon, alt, f64::NAN, f64::NAN, f64::NAN);
+                    .unwrap_or(0.0);
+                camera_go_to(lat, lon, alt, f64::NAN, f64::NAN, f64::NAN);
             }
             if let Some(entity) = selected {
                 select_entity(FrontendState::key(&entity));

@@ -412,3 +412,26 @@ pub async fn marketplace_enabled_plugins(
         r#"SELECT id,"tenantId","pluginId",version,config,enabled,"installedAt","updatedAt" FROM installed_plugins WHERE enabled=true ORDER BY "installedAt" DESC"#,
     ).fetch_all(pool).await
 }
+
+pub async fn insert_cross_service_nonce(
+    pool: &PgPool,
+    nonce: &str,
+    expires_at: DateTime<Utc>,
+) -> Result<(), sqlx::Error> {
+    sqlx::query(r#"INSERT INTO cross_service_nonces (id,nonce,"expiresAt") VALUES ($1,$2,$3)"#)
+        .bind(Uuid::new_v4().to_string())
+        .bind(nonce)
+        .bind(expires_at)
+        .execute(pool)
+        .await?;
+    Ok(())
+}
+
+pub async fn delete_expired_cross_service_nonces(pool: &PgPool) -> Result<u64, sqlx::Error> {
+    Ok(
+        sqlx::query(r#"DELETE FROM cross_service_nonces WHERE "expiresAt" < now()"#)
+            .execute(pool)
+            .await?
+            .rows_affected(),
+    )
+}

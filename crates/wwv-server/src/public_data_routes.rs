@@ -249,7 +249,6 @@ pub fn public_data_router() -> Router<AppState> {
         .route("/api/places/search", get(places_search))
         .route("/api/places/details", get(places_details))
         .route("/api/build", get(build_info))
-        .route("/api/service/ping", get(service_ping))
         .route("/api/plugins/osm-search", axum::routing::post(osm_search))
 }
 
@@ -262,10 +261,6 @@ async fn build_info(State(state): State<AppState>) -> Json<Value> {
             "edition": if state.demo_mode{"demo"}else{"local"},
         }
     }))
-}
-
-async fn service_ping() -> Json<Value> {
-    Json(json!({"status":"ok","service":"globe","timestamp":chrono::Utc::now().timestamp_millis()}))
 }
 
 #[derive(Deserialize)]

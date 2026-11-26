@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/q2nSlChj7QgGTANO/arcgis/rest/services/Water_Company/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water_Company' from 'Water Company'. Shows the area of the different sanitary districts within Wayne County.",
+  "format": "declarative",
+  "id": "arcgis.bcc8bab52cdb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Water Company: Water_Company",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bcc8bab52cdb4709a3fc7187c8064e39",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bcc8bab52cdb4709a3fc7187c8064e39",
+    "layerName": "Water_Company",
+    "license": "see upstream item/service terms",
+    "modified": 1664198018000,
+    "numViews": 949466,
+    "owner": "WayneCountyNC-GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/q2nSlChj7QgGTANO/arcgis/rest/services/Water_Company/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

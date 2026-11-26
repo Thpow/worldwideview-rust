@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/yzB9WM8W0BO3Ql7d/arcgis/rest/services/TraffonAllYrs_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TraffOn2025_midpnt' from 'Highway Traffic (All Years)'. This layer includes linear segments representing traffic volume including AADT (Annual Average Daily Traffic) and related fields from 1997 to current. In addition, a midpoint layer for labeling purposes is included for each year. ",
+  "format": "declarative",
+  "id": "arcgis.21dc746fafbf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Highway Traffic (All Years): TraffOn2025_midpnt",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "21dc746fafbf41c8a898d31b414cc3ea",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=21dc746fafbf41c8a898d31b414cc3ea",
+    "layerName": "TraffOn2025_midpnt",
+    "license": "see upstream item/service terms",
+    "modified": 1793306194000,
+    "numViews": 934326,
+    "owner": "ColoradoDOT_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/yzB9WM8W0BO3Ql7d/arcgis/rest/services/TraffonAllYrs_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

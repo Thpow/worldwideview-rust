@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/buildingref-france-sitadel-residentiel/exports/json?limit=5000"
+  },
+  "description": " Dans le cadre de l'ouverture des donn\u00e9es publiques, le Service des donn\u00e9es et \u00e9tudes statistiques (SDES) met \u00e0 disposition les informations issues de la base Sitadel . Cette base centralise les autorisations d'urbanisme (permis de construire, d'am\u00e9nager, de d\u00e9molir et d\u00e9clarations pr\u00e9alables) aliment\u00e9es mensuellement par les collectivit\u00e9s territoriales et les directions d\u00e9partementales des territoires (DDT). Ce jeu de donn\u00e9es sp\u00e9cifique regroupe les permis de construire (PC) et d\u00e9clarations pr\u00e9alables (DP) cr\u00e9ant au moins un logement (construction neuve ou r\u00e9habilitation) depuis 2013. Il fournit des indicateurs pr\u00e9cis sur le nombre et le type de logements cr\u00e9\u00e9s (individuels, collectifs, r\u00e9sidences), les surfaces habitables et les caract\u00e9ristiques techniques du projet. Mise \u00e0 jour mensuell",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denom_dem",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "comm": "comm",
+      "dep_code": "dep_code",
+      "dep_libelle": "dep_libelle",
+      "etat_dau": "etat_dau",
+      "num_dau": "num_dau",
+      "reg_code": "reg_code",
+      "reg_libelle": "reg_libelle",
+      "type_dau": "type_dau"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.buildingreffrancesitadelresidentiel.828d1a82",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Autorisations d'urbanisme - Permis de cr\u00e9ation de logements r\u00e9sidentiels (base Sitadel) - Mill\u00e9sim\u00e9 - France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "buildingref-france-sitadel-residentiel",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/buildingref-france-sitadel-residentiel/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

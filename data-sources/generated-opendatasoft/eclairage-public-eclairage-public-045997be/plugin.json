@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/eclairage-public/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9es d'\u00e9clairage public Le jeu de donn\u00e9es d\u00e9crit les composantes de l\u2019\u00e9clairage public parisien : types d'ouvrage (cand\u00e9labre, console, projecteur\u2026), supports, luminaires, lampes\u2026 Chaque ligne correspond \u00e0 une lampe. Plusieurs lampes peuvent \u00eatre associ\u00e9es au m\u00eame ouvrage. Les donn\u00e9es sont extraites de la base de l\u2019outil de GMAO de Cielis, titulaire du March\u00e9 Global de Performance de la Ville de Paris depuis 2021. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "voie_libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cod_ouvrag": "cod_ouvrag",
+      "foyer": "foyer",
+      "lib_domain": "lib_domain",
+      "lib_ouvrag": "lib_ouvrag",
+      "observatio": "observatio",
+      "posx_ouvra": "posx_ouvra",
+      "posy_ouvra": "posy_ouvra",
+      "x_wgs84": "x_wgs84"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.eclairagepublic.045997be",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Eclairage public",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "eclairage-public",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/eclairage-public/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

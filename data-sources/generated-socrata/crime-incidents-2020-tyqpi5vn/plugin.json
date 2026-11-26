@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://fusioncenter.nhit.org/resource/tyqp-i5vn.json?$limit=5000"
+  },
+  "description": "DC crime incident locations. The dataset contains a subset of locations and attributes of incidents reported in the ASAP (Analytical Services Application) crime report database by the District of Columbia Metropolitan Police Department (MPD). Visit https://crimecards.dc.gov for more information.This data is shared via an automated process where addresses are geocoded to the District's Master Address Repository and assigned to the appropriate street block. Block locations for some crime points could not be automatically assigned resulting in 0,0 for x,y coordinates. These can be interactively assigned using the MAR Geocoder. On February 1 2020, the methodology of geography assignments of crime data was modified to increase accuracy. From January 1 2020 going forward, all crime data will hav",
+  "format": "declarative",
+  "id": "socrata.tyqpi5vn.55e3a964",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Crime Incidents - 2020",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "crime incidents",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://fusioncenter.nhit.org/d/tyqp-i5vn",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "tyqp-i5vn",
+    "sourceDomain": "fusioncenter.nhit.org",
+    "updateStrategy": "poll"
+  }
+}

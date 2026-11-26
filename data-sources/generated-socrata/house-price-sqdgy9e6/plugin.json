@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.marincounty.gov/resource/sqdg-y9e6.json?$limit=5000"
+  },
+  "description": "Detailed information regarding the median home value, by location, in Marin County. Data is sourced from American Community Survey 5-Year Estimates, which is updated annually. This dataset is automatically updated by Socrata; please contact support@socrata.com if you encounter any questions or issues.",
+  "format": "declarative",
+  "id": "socrata.sqdgy9e6.3df2f729",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "House Price",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "marine",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.marincounty.gov/d/sqdg-y9e6",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "sqdg-y9e6",
+    "sourceDomain": "data.marincounty.gov",
+    "updateStrategy": "poll"
+  }
+}

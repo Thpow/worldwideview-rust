@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://controllerdata.lacity.org/resource/ri9s-i2sb.json?$limit=5000"
+  },
+  "description": "Understanding wildfire risks within L.A. Department of Water and Power service territory.",
+  "format": "declarative",
+  "id": "socrata.ri9si2sb.a6b40021",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "DWP Wildfires",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "wildfire",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://controllerdata.lacity.org/d/ri9s-i2sb",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ri9s-i2sb",
+    "sourceDomain": "controllerdata.lacity.org",
+    "updateStrategy": "poll"
+  }
+}

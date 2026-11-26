@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/an2qUXEibSb0SX1R/arcgis/rest/services/Greenbelt_2023/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hamlets' from 'Greenbelt_2023'. This map contains the existing land use designations of the Greenbelt Plan / Cette carte indique les d\u00e9signations d\u2019utilisation du territoire actuelles du Plan de la ceinture de verdure",
+  "format": "declarative",
+  "id": "arcgis.7ecbe1e14e67.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Greenbelt_2023: Hamlets",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7ecbe1e14e674ab3a219890f912f0852",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7ecbe1e14e674ab3a219890f912f0852",
+    "layerName": "Hamlets",
+    "license": "see upstream item/service terms",
+    "modified": 1702564875000,
+    "numViews": 941915,
+    "owner": "mahgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/an2qUXEibSb0SX1R/arcgis/rest/services/Greenbelt_2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

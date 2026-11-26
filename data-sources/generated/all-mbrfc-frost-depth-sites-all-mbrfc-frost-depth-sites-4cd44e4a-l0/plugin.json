@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/All_MBRFC_Frost_Depth_Sites/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'All_MBRFC_Frost_Depth_Sites' from 'All MBRFC Frost Depth Sites'. Map of all sites that report frost depth or have reported frost depth in the past, for which there is data in the Missouri Basin River Forecast Center database. ",
+  "format": "declarative",
+  "id": "arcgis.4cd44e4aa20e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "All MBRFC Frost Depth Sites: All_MBRFC_Frost_Depth_Sites",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4cd44e4aa20e4083a5c8b448a180da4e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4cd44e4aa20e4083a5c8b448a180da4e",
+    "layerName": "All_MBRFC_Frost_Depth_Sites",
+    "license": "see upstream item/service terms",
+    "modified": 1683396601000,
+    "numViews": 981100,
+    "owner": "NWS.MSR_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/All_MBRFC_Frost_Depth_Sites/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

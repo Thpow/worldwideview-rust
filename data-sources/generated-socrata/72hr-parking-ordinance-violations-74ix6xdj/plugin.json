@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://cos-data.seattle.gov/resource/74ix-6xdj.json?$limit=5000"
+  },
+  "description": "This data set contains selected information for Abandoned Vehicle/72hr Parking Ordinance service requests.",
+  "format": "declarative",
+  "id": "socrata.74ix6xdj.f499a31d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "72hr Parking Ordinance Violations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "park",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://cos-data.seattle.gov/d/74ix-6xdj",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "74ix-6xdj",
+    "sourceDomain": "cos-data.seattle.gov",
+    "updateStrategy": "poll"
+  }
+}

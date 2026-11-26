@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cambridgema.gov/resource/2b3j-9kdn.json?$limit=5000"
+  },
+  "description": "The Cambridge Business Diversity Directory is a tool connecting local businesses owned by historically excluded proprietors to customers. The Directory aims to elevate businesses owned by women, people of color, veterans, people with disabilities, members of the LGBTQ+ community, and individuals of Portuguese descent. The Directory serves as a marketing and networking tool to connect these businesses with consumers, companies, and other institutions.  Those listed in this directory range in longevity, from businesses and entities that recently opened in Cambridge to legacy businesses and entities that have been in operation over 50 years. Businesses and entities listed in this edition have elected to be listed as self-identifying members of a historically excluded group. Though the Cambrid",
+  "format": "declarative",
+  "id": "socrata.2b3j9kdn.bf167fc1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Cambridge Business Diversity Directory",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "economic development",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/2b3j-9kdn",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "2b3j-9kdn",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

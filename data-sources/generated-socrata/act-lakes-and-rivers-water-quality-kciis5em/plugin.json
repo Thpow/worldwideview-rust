@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.data.act.gov.au/resource/kcii-s5em.json?$limit=5000"
+  },
+  "description": "The ACT Lakes and Rivers water quality monitoring program (2015 \u2013 2025 inclusive) is a water quality monitoring program operated by the ACT Government. Monitoring is contracted out to a National Association of Testing Authorities (NATA)-accredited laboratory.   Water quality sampling is undertaken 6 \u2013 8 times per year at 20 locations in the ACT, and one additional location in Burrinjuck Reservoir. Sampling locations include major rivers, creeks, urban lakes and ponds. The latitude and longitude of sampling locations is provided, along with a descriptive name of the sampling location. Samples are collected manually, with a water sample taken to the laboratory for analysis. Some parameters (pH, dissolved oxygen, conductivity and temperature) are measured in-situ with a digital probe. Samples",
+  "format": "declarative",
+  "id": "socrata.kciis5em.b7c51639",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "ACT Lakes and Rivers Water Quality",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.data.act.gov.au/d/kcii-s5em",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "kcii-s5em",
+    "sourceDomain": "www.data.act.gov.au",
+    "updateStrategy": "poll"
+  }
+}

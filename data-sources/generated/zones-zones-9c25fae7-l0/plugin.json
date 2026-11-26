@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/gqcDdwE7LMrYrEMJ/arcgis/rest/services/Zones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Zones' from 'Zones'. Boundaries for Emergency Services in Idaho County",
+  "format": "declarative",
+  "id": "arcgis.9c25fae70549.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Zones: Zones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9c25fae705494aa6bfd4d98ce5c9522b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9c25fae705494aa6bfd4d98ce5c9522b",
+    "layerName": "Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1788974000000,
+    "numViews": 1009267,
+    "owner": "gis_idahocounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/gqcDdwE7LMrYrEMJ/arcgis/rest/services/Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

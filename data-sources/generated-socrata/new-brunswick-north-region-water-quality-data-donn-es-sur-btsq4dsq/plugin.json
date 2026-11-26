@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://gnb.socrata.com/resource/btsq-4dsq.json?$limit=5000"
+  },
+  "description": "Oceanographic data from stationary moorings deployed as part of the New Brunswick Coastal Monitoring Program. This Program is a collaboration between the Department of Agriculture, Aquaculture, and Fisheries (DAAF), the Centre for Marine Applied Research (CMAR), Fisheries and Oceans Canada Gulf Region, and several third party field contractors.  Usage Considerations: The Coastal Monitoring Program provides high resolution ocean data from around the coast of New Brunswick. Temperature, dissolved oxygen, salinity, and pH data is collected using sensors deployed on stationary moorings. A typical mooring consists of a line anchored to the sea floor and suspended by a sub-surface buoy, with sensors attached at various depths. Sensors are deployed for several months, and data are measured every ",
+  "format": "declarative",
+  "id": "socrata.btsq4dsq.5f716983",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "New Brunswick North Region Water Quality Data / Donn\u00e9es sur la qualit\u00e9 de l'eau de la r\u00e9gion nord du Nouveau-Brunswick",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://gnb.socrata.com/d/btsq-4dsq",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "btsq-4dsq",
+    "sourceDomain": "gnb.socrata.com",
+    "updateStrategy": "poll"
+  }
+}

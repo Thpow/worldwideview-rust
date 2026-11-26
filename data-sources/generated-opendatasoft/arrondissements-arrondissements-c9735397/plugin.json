@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/arrondissements/exports/json?limit=5000"
+  },
+  "description": " L\u2019arrondissement municipal d\u00e9signe une partition de la commune de Paris. D\u00e9limitation des arrondissements : le d\u00e9cret imp\u00e9rial du 1er novembre 1859 fixe les d\u00e9nominations des vingt arrondissements de la ville de Paris. Les communes de Lyon et Marseille pr\u00e9sentent \u00e9galement une organisation administrative en arrondissements. Contraintes g\u00e9ographiques et topologiques : Un arrondissement est form\u00e9 d\u2019un seul polygone. La couche graphique respecte une topologie de surfaces. La coh\u00e9rence topologique se caract\u00e9rise par l\u2019absence de \u00ab trou \u00bb ou de \u00ab chevauchement \u00bb entre arrondissements. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "l_ar",
+    "latitude": "geom_x_y.lat",
+    "longitude": "geom_x_y.lon",
+    "properties": {
+      "c_ar": "c_ar",
+      "c_arinsee": "c_arinsee",
+      "l_ar": "l_ar",
+      "l_aroff": "l_aroff",
+      "n_sq_ar": "n_sq_ar",
+      "n_sq_co": "n_sq_co",
+      "perimetre": "perimetre",
+      "surface": "surface"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arrondissements.c9735397",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Arrondissements",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arrondissements",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom_x_y",
+    "homepage": "https://opendata.paris.fr/explore/dataset/arrondissements/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

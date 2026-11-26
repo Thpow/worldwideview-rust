@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/guiEgv5T1fmjU8SW/arcgis/rest/services/FOR_Fire_Locations_UT83_Prod/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'For_Wildfire_Locations_UT83' from 'FOR_Fire_Locations_UT83_Prod'.",
+  "format": "declarative",
+  "id": "arcgis.408b103508b2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "FOR_Fire_Locations_UT83_Prod: For_Wildfire_Locations_UT83",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "408b103508b24476906a29aaaff94b9c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=408b103508b24476906a29aaaff94b9c",
+    "layerName": "For_Wildfire_Locations_UT83",
+    "license": "see upstream item/service terms",
+    "modified": 1785265565000,
+    "numViews": 1143530,
+    "owner": "hemali.patel_novascotia",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/guiEgv5T1fmjU8SW/arcgis/rest/services/FOR_Fire_Locations_UT83_Prod/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

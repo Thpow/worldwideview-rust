@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/TRANS_NETWORK_CAR_LINE_1460/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CAR Mode from Transportation Network' from 'Metro Transportation Network (TNET) in King County for Car Mode'. Developed to support transportation planning & engineering; transit routing & transit operations within the Department of Transportation. The data supports the ATIS application used by the Regional Automated Trip Planning group. This group assists Metro bus riders to find the best itinerary possible. Trans_Network is a derived data layer from the T",
+  "format": "declarative",
+  "id": "arcgis.7ba684b9a011.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Metro Transportation Network (TNET) in King County for Car Mode: CAR Mode from Transportation Network",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7ba684b9a011473593e44899fb4912af",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7ba684b9a011473593e44899fb4912af",
+    "layerName": "CAR Mode from Transportation Network",
+    "license": "see upstream item/service terms",
+    "modified": 1795353319000,
+    "numViews": 1176879,
+    "owner": "KingCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/TRANS_NETWORK_CAR_LINE_1460/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

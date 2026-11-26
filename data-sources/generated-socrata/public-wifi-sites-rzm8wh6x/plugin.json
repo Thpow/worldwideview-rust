@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.winnipeg.ca/resource/rzm8-wh6x.json?$limit=5000"
+  },
+  "description": "List of public wifi sites",
+  "format": "declarative",
+  "id": "socrata.rzm8wh6x.818253c7",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Public Wifi Sites",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "public wifi",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.winnipeg.ca/d/rzm8-wh6x",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "rzm8-wh6x",
+    "sourceDomain": "data.winnipeg.ca",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/inventaire-du-patrimoine-immobilier-culturel-wallonie/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es reprend la localisation ainsi que la fiche d\u2019identification des biens repris \u00e0 l\u2019Inventaire du Patrimoine Immobilier Culturel. L'Inventaire a pour objectifs la connaissance, la protection et la gestion des biens inscrits, ainsi que la sensibilisation du public. L'inscription d'un bien \u00e0 l'Inventaire lui reconna\u00eet une qualit\u00e9 patrimoniale au niveau local, \u00e0 la diff\u00e9rence du classement, qui identifie la qualit\u00e9 patrimoniale d'un bien au niveau r\u00e9gional. L'Inventaire reprend des monuments (biens uniques ou multiples) ou des ensembles monumentaux (r\u00e9union de biens immobiliers). L'IPIC constitue un support de recherches privil\u00e9gi\u00e9 pour les acteurs de l'urbanisme (\u00e0 l'\u00e9chelle communale et r\u00e9gionale), les architectes et les particuliers. Chaque bien est identifi\u00e9 de mani\u00e8re uni",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codecarto": "codecarto",
+      "histo": "histo",
+      "historique": "historique",
+      "libelle": "libelle",
+      "libellelg": "libellelg",
+      "liendoc": "liendoc",
+      "nature": "nature",
+      "province": "province"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.inventairedupatrimoineimmobiliercult.d72715b2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Inventaire du Patrimoine Immobilier Culturel Wallonie",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "inventaire-du-patrimoine-immobilier-culturel-wallonie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/inventaire-du-patrimoine-immobilier-culturel-wallonie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

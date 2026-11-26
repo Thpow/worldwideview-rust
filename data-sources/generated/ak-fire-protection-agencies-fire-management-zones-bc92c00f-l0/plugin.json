@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Alaska_Fire_Protection_Agencies/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire_Management_Zones' from 'AK Fire Protection Agencies'. This feature class represents the wildland fire protection areas within Alaska. These data are provided on behalf of the Alaska Wildland Fire Coordinating Group (AWFCG).",
+  "format": "declarative",
+  "id": "arcgis.bc92c00fb3cd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "AK Fire Protection Agencies: Fire_Management_Zones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bc92c00fb3cd4fd4a4383ae42ffce3ca",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bc92c00fb3cd4fd4a4383ae42ffce3ca",
+    "layerName": "Fire_Management_Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1791479195000,
+    "numViews": 984368,
+    "owner": "USWFS_AK_Authoritative",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Alaska_Fire_Protection_Agencies/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/fXXSUzHD5JjcOt1v/arcgis/rest/services/TahoeBoating/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Beaches' from 'Tahoe Boating Feature Layers (Hosted)'. Hosted feature layers that support the Tahoe Boating App, including marinas, no-wake zones, boat ramps, beaches, and other key on-water navigation and safety features.",
+  "format": "declarative",
+  "id": "arcgis.e01314e5c0eb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Tahoe Boating Feature Layers (Hosted): Beaches",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e01314e5c0eb49b2b32e678e2ee71cd1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e01314e5c0eb49b2b32e678e2ee71cd1",
+    "layerName": "Beaches",
+    "license": "see upstream item/service terms",
+    "modified": 1768327947000,
+    "numViews": 938567,
+    "owner": "amydalayna",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/fXXSUzHD5JjcOt1v/arcgis/rest/services/TahoeBoating/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

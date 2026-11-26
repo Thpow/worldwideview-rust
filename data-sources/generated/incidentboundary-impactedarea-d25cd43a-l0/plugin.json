@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/hLFy8tUTEjJLRza1/arcgis/rest/services/IncidentBoundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ImpactedArea' from 'IncidentBoundary'. DC Water Incident Boundary",
+  "format": "declarative",
+  "id": "arcgis.d25cd43acd11.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "IncidentBoundary: ImpactedArea",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d25cd43acd114acbbf995692cf3348ed",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d25cd43acd114acbbf995692cf3348ed",
+    "layerName": "ImpactedArea",
+    "license": "see upstream item/service terms",
+    "modified": 1717436752000,
+    "numViews": 1010468,
+    "owner": "mlankadcwater",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/hLFy8tUTEjJLRza1/arcgis/rest/services/IncidentBoundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

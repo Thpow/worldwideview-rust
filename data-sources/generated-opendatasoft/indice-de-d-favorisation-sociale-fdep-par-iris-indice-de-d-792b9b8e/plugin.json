@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/indice-de-defavorisation-sociale-fdep-par-iris/exports/json?limit=5000"
+  },
+  "description": " L\u2019indice de d\u00e9savantage social, not\u00e9 \u00ab FDep \u00bb a \u00e9t\u00e9 construit \u00e0 l\u2019\u00e9chelle des communes, des cantons et des r\u00e9gions en utilisant les donn\u00e9es disponibles \u00e0 l\u2019\u00e9chelle des communes sur l\u2019ensemble du territoire (source : Insee) : le recensement de la population et les donn\u00e9es de d\u00e9clarations d\u2019imp\u00f4t (disponibles uniquement pour les communes de plus de 50 m\u00e9nages). L\u2019indice a \u00e9t\u00e9 construit afin de respecter les propri\u00e9t\u00e9s suivantes : unidimensionnel, maximisant la repr\u00e9sentation de l\u2019h\u00e9t\u00e9rog\u00e9n\u00e9it\u00e9 de ses composantes et fortement associ\u00e9 avec ses composantes au sein de chaque Tranche d\u2019unit\u00e9 urbaine (TUU). Quatre variables ont \u00e9t\u00e9 retenues : le revenu m\u00e9dian par unit\u00e9 de consommation dans le m\u00e9nage , le pourcentage de bacheliers dans la population de plus de 15 ans, le pourcentage d\u2019ouvriers dan",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "c_nom_iris",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "c_dcomiris": "c_dcomiris",
+      "c_nom_com": "c_nom_com",
+      "c_nom_iris": "c_nom_iris",
+      "c_typ_iris": "c_typ_iris",
+      "t1_com": "t1_com",
+      "t1_p09_pop": "t1_p09_pop",
+      "t1_rev_med": "t1_rev_med",
+      "t1_txbac09": "t1_txbac09"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.indicededefavorisationsocialefdeppar.792b9b8e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Indice de d\u00e9favorisation sociale (FDep) par IRIS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "indice-de-defavorisation-sociale-fdep-par-iris",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/indice-de-defavorisation-sociale-fdep-par-iris/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

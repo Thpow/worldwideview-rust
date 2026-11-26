@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/dujMioKFm7jZpirQ/arcgis/rest/services/DetectionsOfIBCs/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Migratory Routes' from 'DetectionsOfIBCs'. Illegal border crossings by corridors and countries. Source: FRAN and Joint Operations data as of 2nd OCT 2026",
+  "format": "declarative",
+  "id": "arcgis.10ce4d565e5a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "DetectionsOfIBCs: Migratory Routes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "10ce4d565e5a47c8b2ecfcc2054d4a9f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=10ce4d565e5a47c8b2ecfcc2054d4a9f",
+    "layerName": "Migratory Routes",
+    "license": "see upstream item/service terms",
+    "modified": 1793890360000,
+    "numViews": 1034790,
+    "owner": "rau_gis_frontex",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/dujMioKFm7jZpirQ/arcgis/rest/services/DetectionsOfIBCs/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

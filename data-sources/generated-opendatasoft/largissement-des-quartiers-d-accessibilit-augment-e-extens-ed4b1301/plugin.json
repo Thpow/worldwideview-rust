@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/parcoursqaa_extension_et_nouveau/exports/json?limit=5000"
+  },
+  "description": " Mise en accessibilit\u00e9 de nouveaux parcours et d\u2019extension des premiers QAA pour acc\u00e9der \u00e0 une offre de services La premi\u00e8re vague des 17 Quartiers d\u2019accessibilit\u00e9 augment\u00e9e (QAA) d\u00e9ploy\u00e9e lors des Jeux Olympiques et Paralympiques est compl\u00e9t\u00e9e d\u2019une deuxi\u00e8me vague d\u00e9ploy\u00e9e d\u00e9but 2026 compos\u00e9e : D\u2019une densification des 17 premiers parcours existants dans chaque arrondissement en ajoutant un minimum de 3 \u00e9quipements valorisables c\u2019est-\u00e0-dire accessibles ou devant l\u2019\u00eatre en 2025 en priorisant une cat\u00e9gorie d\u2019\u00e9quipement initialement non repr\u00e9sent\u00e9e dans la premi\u00e8re vague. Du d\u00e9ploiement d\u2019un nouveau parcours dans les 10 arrondissements poss\u00e9dant des quartiers populaires (10e, 11e, 12e, 13e, 14e, 15e, 17e, 18e, 19e et 20e). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "secteur_admin",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "objectid": "objectid",
+      "secteur_admin": "secteur_admin",
+      "st_length_shape": "st_length_shape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parcoursqaaextensionetnouveau.ed4b1301",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "\u00c9largissement des Quartiers d'Accessibilit\u00e9 Augment\u00e9e\u00a0: extension des premiers parcours et nouveaux parcours",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "parcoursqaa_extension_et_nouveau",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/parcoursqaa_extension_et_nouveau/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

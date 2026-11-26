@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/resultats-elections-legislatives-france-2017-tour-2/exports/json?limit=5000"
+  },
+  "description": " Les r\u00e9sultats seront progressivement mis en ligne pour t\u00e9l\u00e9chargement \u00e0 partir du 11 juin 20h00 pour le 1er tour. Aucun r\u00e9sultat d\u2019\u00e9lection, partiel ou d\u00e9finitif, ne peut \u00eatre communiqu\u00e9 au public par quelque moyen que ce soit avant la fermeture du dernier bureau de vote sur le territoire m\u00e9tropolitain (art. L. 52-2 du code \u00e9lectoral). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nompsn",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codcirlg": "codcirlg",
+      "coddpt": "coddpt",
+      "coddpt3car": "coddpt3car",
+      "codmindpt": "codmindpt",
+      "codsubcom": "codsubcom",
+      "libdpt": "libdpt",
+      "libsubcom": "libsubcom",
+      "numtour": "numtour"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.resultatselectionslegislativesfrance.9715253e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9sultats \u00e9lections l\u00e9gislatives France 2017 - tour 2",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "resultats-elections-legislatives-france-2017-tour-2",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/resultats-elections-legislatives-france-2017-tour-2/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

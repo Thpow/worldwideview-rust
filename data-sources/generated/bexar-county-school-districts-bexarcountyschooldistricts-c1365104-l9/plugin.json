@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/BexarCountySchoolDistricts/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BexarCountySchoolDistricts' from 'Bexar County School Districts'. School District boundaries for San Antonio and Bexar County.",
+  "format": "declarative",
+  "id": "arcgis.c13651043e83.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Bexar County School Districts: BexarCountySchoolDistricts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c13651043e83498bb01715e2b1a7c992",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c13651043e83498bb01715e2b1a7c992",
+    "layerName": "BexarCountySchoolDistricts",
+    "license": "see upstream item/service terms",
+    "modified": 1725663768000,
+    "numViews": 996526,
+    "owner": "hgolight",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/BexarCountySchoolDistricts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

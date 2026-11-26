@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/postes-publics-des-bibliotheques/exports/json?limit=5000"
+  },
+  "description": " Liste des postes publics des biblioth\u00e8ques de pr\u00eat et sp\u00e9cialis\u00e9es. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "localisation",
+    "latitude": "position.lat",
+    "longitude": "position.lon",
+    "properties": {
+      "localisation": "localisation",
+      "nombre_d_ordinateurs": "nombre_d_ordinateurs",
+      "type_de_poste": "type_de_poste"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.postespublicsdesbibliotheques.cc6732e5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Postes publics des biblioth\u00e8ques",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "postes-publics-des-bibliotheques",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position",
+    "homepage": "https://opendata.paris.fr/explore/dataset/postes-publics-des-bibliotheques/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

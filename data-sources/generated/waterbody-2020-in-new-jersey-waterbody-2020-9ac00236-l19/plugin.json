@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/arcgis/rest/services/Waterbody_2020/FeatureServer/19/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Waterbody 2020' from 'Waterbody 2020 in New Jersey'. The data set will provide Waterbody information for regulators, planners, and others interested in hydrography data. The use of the NHD data layers in hydrologic analyses will provide a means of monitoring \"the health of the citizens and ecosystems of New Jersey\" through the use of diverse applications. This data set is intended to serve as a resou",
+  "format": "declarative",
+  "id": "arcgis.9ac002364ac3.l19",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Waterbody 2020 in New Jersey: Waterbody 2020",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9ac002364ac3410d91a3fe125d2637a9",
+    "arcgisLayerId": 19,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9ac002364ac3410d91a3fe125d2637a9",
+    "layerName": "Waterbody 2020",
+    "license": "see upstream item/service terms",
+    "modified": 1733255535000,
+    "numViews": 1041825,
+    "owner": "NJDEPBGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/arcgis/rest/services/Waterbody_2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

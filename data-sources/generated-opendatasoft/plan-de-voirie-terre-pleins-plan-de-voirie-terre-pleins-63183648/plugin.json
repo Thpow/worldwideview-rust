@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/plan-de-voirie-terre-pleins/exports/json?limit=5000"
+  },
+  "description": " Un terre-plein est une surface de trottoir entour\u00e9e de chauss\u00e9e. C'est un sous espaces de voirie (S.E.V) sur lequel le pi\u00e9ton peut circuler et qui se situe en g\u00e9n\u00e9ral dans un Espace de Voirie (E.V) section courante. A la diff\u00e9rence des trottoirs, le terre-plein ne borde pas un compl\u00e9ment d\u2019espace de voirie. Ce SEV ne se superpose pas aux SEV de type chauss\u00e9e. Cette r\u00e9gion respecte les m\u00eames r\u00e8gles de d\u00e9coupage que les SEV chauss\u00e9e et trottoir Le Plan de Voirie de Paris : Le Plan de Voirie de Paris (PVP) est destin\u00e9 \u00e0 l'instruction technique des projets sur la voie publique, conform\u00e9ment au r\u00e8glement de voirie en vigueur. Chaque objet de l'espace public est repr\u00e9sent\u00e9 par un symbole r\u00e9f\u00e9renc\u00e9 dans la charte graphique topographique. Le syst\u00e8me de cordonn\u00e9es planim\u00e9triques d\u2019origine du PVP e",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "igds_basename",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "igds_basename": "igds_basename",
+      "igds_level": "igds_level",
+      "igds_style": "igds_style",
+      "lib_classe": "lib_classe",
+      "lib_level": "lib_level",
+      "nom_fichier": "nom_fichier",
+      "num_pave": "num_pave",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.plandevoirieterrepleins.63183648",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Plan de voirie - Terre-pleins",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plan-de-voirie-terre-pleins",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/plan-de-voirie-terre-pleins/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

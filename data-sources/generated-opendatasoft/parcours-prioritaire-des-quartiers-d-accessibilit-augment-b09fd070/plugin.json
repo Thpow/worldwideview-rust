@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/parcoursqaa/exports/json?limit=5000"
+  },
+  "description": " Mise en accessibilit\u00e9 de parcours pour acc\u00e9der \u00e0 une offre de services Dans le cadre des Jeux Olympiques et Paralympiques, 17 Quartiers d\u2019accessibilit\u00e9 augment\u00e9e (un par arrondissement) ont \u00e9t\u00e9 d\u00e9ploy\u00e9s afin de permettre \u00e0 tous les usagers, quelle que soit leur situation, de se d\u00e9placer plus facilement dans la capitale. Dans chaque quartier, \u00ab parcours prioritaire \u00bb permet notamment le cheminement entre un ensemble d\u2019\u00e9quipements publics accessibles. Chacun pourra acc\u00e9der \u00e0 plusieurs cat\u00e9gories de service sur ce parcours : sport ; sant\u00e9 ; petite enfance ; enseignement ; culture ; biblioth\u00e8que ; loisirs ; espace vert. Plus d'information sur paris.fr/qaa ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "secteur_admin",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "b_perim_qaa": "b_perim_qaa",
+      "secteur_admin": "secteur_admin",
+      "st_length_shape": "st_length_shape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parcoursqaa.b09fd070",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Parcours prioritaire des Quartiers d'Accessibilit\u00e9 Augment\u00e9e",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "parcoursqaa",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/parcoursqaa/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

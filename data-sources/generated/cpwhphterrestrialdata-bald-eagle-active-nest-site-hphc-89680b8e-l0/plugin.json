@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ttNGmDvKQA7oeDQ3/arcgis/rest/services/CPWHPHTerrestrialData/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bald Eagle Active Nest Site HPHC' from 'CPWHPHTerrestrialData'. CPW High Priority Habitat (HPH) data. This data was compiled for the Colorado Energy & Carbon Management Commission in response to SB181. These layers may contain interim updates by CPW and may not represent features approved by the Commission.",
+  "format": "declarative",
+  "id": "arcgis.89680b8ea64b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CPWHPHTerrestrialData: Bald Eagle Active Nest Site HPHC",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "89680b8ea64b4aa090e8fb904528674b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=89680b8ea64b4aa090e8fb904528674b",
+    "layerName": "Bald Eagle Active Nest Site HPHC",
+    "license": "see upstream item/service terms",
+    "modified": 1766544394000,
+    "numViews": 946653,
+    "owner": "rsaccoCPW",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ttNGmDvKQA7oeDQ3/arcgis/rest/services/CPWHPHTerrestrialData/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

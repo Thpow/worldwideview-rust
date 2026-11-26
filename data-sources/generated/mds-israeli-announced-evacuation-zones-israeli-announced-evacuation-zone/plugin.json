@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/SaBe5HMtmnbqSWlu/arcgis/rest/services/Reported_Evacuation_Zones/FeatureServer/2336/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Israeli Announced Evacuation Zones' from 'MDS_Israeli_Announced_Evacuation_Zones '. Layer showing evacuation blocks within Gaza",
+  "format": "declarative",
+  "id": "arcgis.8767ffe8b630.l2336",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "MDS_Israeli_Announced_Evacuation_Zones : Israeli Announced Evacuation Zones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8767ffe8b6304dcebd99bc1933fc92f9",
+    "arcgisLayerId": 2336,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8767ffe8b6304dcebd99bc1933fc92f9",
+    "layerName": "Israeli Announced Evacuation Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1731007207000,
+    "numViews": 1028414,
+    "owner": "dmealie_understandingwar",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/SaBe5HMtmnbqSWlu/arcgis/rest/services/Reported_Evacuation_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

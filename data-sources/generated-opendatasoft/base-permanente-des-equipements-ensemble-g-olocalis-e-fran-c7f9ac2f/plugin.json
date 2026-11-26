@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/buildingref-france-bpe-all-geolocated/exports/json?limit=5000"
+  },
+  "description": " L'objectif de la Base Permanente des \u00c9quipements ( BPE ) est de proposer annuellement une base d'\u00e9quipements g\u00e9olocalis\u00e9s construite \u00e0 partir de sources administratives diverses. La Base Permanente des \u00c9quipements est r\u00e9parti en 7 grands domaines : services aux particuliers ; commerces ; enseignement ; sant\u00e9 ; transports et d\u00e9placements ; sports, loisirs et culture ; tourisme. \u00c0 partir de la BPE 2021, la source SIRUS remplace la source SIRENE. Suite \u00e0 ce changement de source, les unit\u00e9s \u00ab cess\u00e9es statistiques \u00bb sont exclues de la BPE , on observe donc une baisse notable de 460 000 du nombre d'\u00e9quipements de la BPE 2021. La constitution des gammes d'\u00e9quipements La classification des \u00e9quipements en gammes a pour objectif de r\u00e9unir des \u00e9quipements qui pr\u00e9sentent des logiques d'implantation v",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "equipment_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "category": "category",
+      "com_arm_code": "com_arm_code",
+      "dep_code": "dep_code",
+      "equipment_code": "equipment_code",
+      "equipment_name": "equipment_name",
+      "iris_code": "iris_code",
+      "reg_code": "reg_code",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.buildingreffrancebpeallgeolocated.c7f9ac2f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Base Permanente des Equipements (Ensemble) g\u00e9olocalis\u00e9e - France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "buildingref-france-bpe-all-geolocated",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/buildingref-france-bpe-all-geolocated/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

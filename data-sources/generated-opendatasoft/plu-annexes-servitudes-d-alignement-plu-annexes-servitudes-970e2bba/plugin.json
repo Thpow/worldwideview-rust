@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/plu-annexes-servitudes-dalignement/exports/json?limit=5000"
+  },
+  "description": " Servitudes d'alignement annex\u00e9es au PLU de Paris. Version du PLU arr\u00eat\u00e9e le 24 novembre 2022, applicable \u00e0 partir du 13 d\u00e9cembre 2022. Documentation compl\u00e8te : cf. PLU_ANX_SERV_ALIGN.PDF en pi\u00e8ce jointe Donn\u00e9es disponibles pour information et sans valeur r\u00e9glementaire. Pour acc\u00e9der au PLU officiel (en PDF), consulter www.pluenligne.fr Pour acc\u00e9der aux autres donn\u00e9es du PLU disponibles sur l'Opendata, consulter cette page Pour plus d'information sur le PLU sur Paris.fr et sa carte d\u00e9di\u00e9e Les documents et donn\u00e9es des servitudes d'alignement sont \u00e9galement t\u00e9l\u00e9chargeables sur le G\u00e9oportail National de l'Urbanisme ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresses",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresses": "adresses",
+      "arrete": "arrete",
+      "n_sq_ca": "n_sq_ca",
+      "n_sq_pc": "n_sq_pc",
+      "n_sq_sa": "n_sq_sa",
+      "st_area_shape": "st_area_shape",
+      "st_perimeter_shape": "st_perimeter_shape",
+      "voie": "voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pluannexesservitudesdalignement.970e2bba",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PLU - Annexes - Servitudes d'alignement",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plu-annexes-servitudes-dalignement",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/plu-annexes-servitudes-dalignement/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

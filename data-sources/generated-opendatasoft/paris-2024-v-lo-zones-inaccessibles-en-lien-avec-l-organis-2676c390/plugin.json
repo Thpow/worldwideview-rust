@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/velo_deviation_montage_jop2024_polygone/exports/json?limit=5000"
+  },
+  "description": " Dans le cadre de l\u2019organisation des jeux olympiques et paralympiques Paris 2024, des zones sont rendues inaccessibles aux cyclistes afin de permettre l\u2019organisation de l\u2019\u00e9v\u00e9nement. NB : ces emprises sont physiquement herm\u00e9tiques aux pi\u00e9tons \u00e9galement https://www.paris.fr/pages/des-circulations-velo-modifiees-pour-l-organisation-des-jeux-26937 Voir \u00e9galement le r\u00e9seau cyclable durant les jeux Nom du champ Traduction/explication activation_hours Plage d\u2019activation de la mesure. Syntaxe au format OSM https://wiki.openstreetmap.org/wiki/Key:opening_hours Outil de lecture disponible https://projets.pavie.info/yohours/ category - restricted_area Cat\u00e9gorie - zones ferm\u00e9es comment Commentaire en fran\u00e7ais end_date Date de fin d\u2019activation de la mesure last_upadate Date de derni\u00e8re mise \u00e0 jour de l",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "category": "category",
+      "closing_hours": "closing_hours",
+      "end_date": "end_date",
+      "last_edited_date": "last_edited_date",
+      "name": "name",
+      "st_area_shape": "st_area_shape",
+      "st_perimeter_shape": "st_perimeter_shape",
+      "start_date": "start_date"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.velodeviationmontagejop2024polygone.2676c390",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Paris 2024 \u2013 v\u00e9lo \u2013 zones inaccessibles en lien avec l\u2019organisation des jeux",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "velo_deviation_montage_jop2024_polygone",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/velo_deviation_montage_jop2024_polygone/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

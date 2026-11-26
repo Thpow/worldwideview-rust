@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.kingcounty.gov/resource/er5r-bf3q.json?$limit=5000"
+  },
+  "description": "This dataset contains Puget Sound benthic abundance data. <b>Before accessing data please download the <a href=\"https://data.kingcounty.gov/api/views/er5r-bf3q/files/1c3bb1d7-7baf-4570-ae14-50f03a4c1c52?download=true&filename=README_Benthos.pdf\">README</a> file. </b>  King County monitors the community of animals that live in and on the sediments at the bottom of Puget Sound. These animals, called benthos, are crucial to the health of Puget Sound. We collect sediment samples to help us understand what the sediments are like physically and chemically and how they support different species.   Benthic samples have been collected since 2015 from <a href=\"https://kingcounty.gov/en/dept/dnrp/nature-recreation/environment-ecology-conservation/science-services/puget-sound-marine-monitoring/sedimen",
+  "format": "declarative",
+  "id": "socrata.er5rbf3q.9b79c21d",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "Marine Benthic Abundance Data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "marine",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.kingcounty.gov/d/er5r-bf3q",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "er5r-bf3q",
+    "sourceDomain": "data.kingcounty.gov",
+    "updateStrategy": "poll"
+  }
+}

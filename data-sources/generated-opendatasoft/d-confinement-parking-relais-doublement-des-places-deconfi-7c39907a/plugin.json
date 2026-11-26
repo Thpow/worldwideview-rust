@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/deconfinement-parking-relais-doublement-des-places/exports/json?limit=5000"
+  },
+  "description": " Am\u00e9nagements provisoires - Parking relais - doubler le nombre de places dans ses parkings relais et dans les parcs de stationnement aux portes de Paris. Pour \u00e9viter un report massif des Parisiens et Franciliens vers la voiture individuelle apr\u00e8s le premier confinement, 2000 places r\u00e9parties dans 30 parcs de stationnement ont \u00e9t\u00e9 mises \u00e0 la disposition des titulaires du passe Navigo gratuitement, apr\u00e8s inscription. Depuis le 23 juillet 2020, le dispositif des parcs relais a pris son cours initial. \u00ab Les infos pratiques sur les parkings relais Consulter la carte de synth\u00e8se \" Mobilit\u00e9 : tous les am\u00e9nagements provisoires \" Pour plus d'information sur :\" Mobilit\u00e9s : d\u00e9couvrez les nouveaux am\u00e9nagements \" consulter Paris.fr ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "cp": "cp",
+      "nb_places_dispositif_environ": "nb_places_dispositif_environ",
+      "parcs": "parcs",
+      "societe": "societe",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.deconfinementparkingrelaisdoublement.7c39907a",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9confinement - Parking relais - Doublement des places",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "deconfinement-parking-relais-doublement-des-places",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/deconfinement-parking-relais-doublement-des-places/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

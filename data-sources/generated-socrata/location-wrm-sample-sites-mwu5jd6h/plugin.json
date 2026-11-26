@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datahub.austintexas.gov/resource/mwu5-jd6h.json?$limit=5000"
+  },
+  "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P><SPAN>Locations where environmental sampling has been either planned or performed or may be performed in the future. Some locations have not been sampled; some have been discontinued due to access constraints; some are locations sampled by partner agencies</SPAN></P></DIV></DIV></DIV>",
+  "format": "declarative",
+  "id": "socrata.mwu5jd6h.dc9238c5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "LOCATION.WRM_sample_sites",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.austintexas.gov/d/mwu5-jd6h",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "mwu5-jd6h",
+    "sourceDomain": "datahub.austintexas.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/secteurs-des-bureaux-de-vote-en-2017/exports/json?limit=5000"
+  },
+  "description": " Sectionnement des bureaux de vote en 2017 Repr\u00e9sentation du sectionnement des bureaux de vote, applicable \u00e0 partir du 1er mars 2017. La repr\u00e9sentation du sectionnement ne se calque pas sur le b\u00e2ti ou sur le parcellaire car c\u2019est le rattachement au point-adresse qui est pris en consid\u00e9ration. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id_bv",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arrondissement": "arrondissement",
+      "id_bv": "id_bv",
+      "nbr_elect_e_e": "nbr_elect_e_e",
+      "nbr_elect_e_m": "nbr_elect_e_m",
+      "nbr_elect_f": "nbr_elect_f",
+      "nbr_elect_l12": "nbr_elect_l12",
+      "num_bv": "num_bv",
+      "validite": "validite"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.secteursdesbureauxdevoteen2017.4c07cea5",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Secteurs des bureaux de vote en 2017",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "secteurs-des-bureaux-de-vote-en-2017",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/secteurs-des-bureaux-de-vote-en-2017/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/arc_innovation/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es de l\u2019Arc de l\u2019Innovation a pour vocation de recenser l\u2019ensemble des projets innovants situ\u00e9s dans le p\u00e9rim\u00e8tre de l\u2019Arc, \u00e0 cheval entre Paris et les territoire limitrophes. Ces projets recouvrent diff\u00e9rents champs de l\u2019innovation et constituent une communaut\u00e9 d\u2019acteurs et de lieux qui permettent l\u2019\u00e9mergence de nouveaux projets et la cr\u00e9ation d\u2019emplois au sein de l\u2019Arc. De l\u2019innovation sociale \u00e0 la m\u00e9thode de construction de projets en passant par les nouveaux services urbains, la nouvelle \u00e9conomie et l\u2019enseignement, l\u2019ensemble des grandes dynamiques d\u2019avenir existent et se d\u00e9veloppent dans ces quartiers qui vont devenir les nouvelles centralit\u00e9s de la m\u00e9tropole parisienne. Ce jeu de donn\u00e9e n\u2019est pas exhaustif et a vocation \u00e0 \u00eatre compl\u00e9t\u00e9 / aliment\u00e9 au fur et \u00e0 mesure de",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "xy.lat",
+    "longitude": "xy.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "contact_mail": "contact_mail",
+      "contact_telephonique": "contact_telephonique",
+      "nom": "nom",
+      "reseau_social_facebook": "reseau_social_facebook",
+      "site_internet": "site_internet"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arcinnovation.3666289b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Arc de l'innovation",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arc_innovation",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "xy",
+    "homepage": "https://opendata.paris.fr/explore/dataset/arc_innovation/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

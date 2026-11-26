@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/SqbRuGmmUbhRpdi1/arcgis/rest/services/General_Layers/FeatureServer/7712/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Contours 2m Shire' from 'General Layers'.",
+  "format": "declarative",
+  "id": "arcgis.579aef5429bd.l7712",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "General Layers: Contours 2m Shire",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "579aef5429bd4c2a86acf57683f34928",
+    "arcgisLayerId": 7712,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=579aef5429bd4c2a86acf57683f34928",
+    "layerName": "Contours 2m Shire",
+    "license": "see upstream item/service terms",
+    "modified": 1692851932000,
+    "numViews": 1013700,
+    "owner": "ras_byron",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/SqbRuGmmUbhRpdi1/arcgis/rest/services/General_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

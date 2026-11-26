@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/jardins-partages/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es g\u00e9o-localis\u00e9 des jardins partag\u00e9s parisiens Le jardin partag\u00e9 est un espace vert cultiv\u00e9 et anim\u00e9 par les habitants. C'est un lieu de vie ouvert sur le quartier qui favorise les rencontres entre g\u00e9n\u00e9rations et entre cultures. G\u00e9r\u00e9 par des riverains regroup\u00e9s en association, il facilite les relations entre les diff\u00e9rents lieux de vie de l'arrondissement : \u00e9coles, maisons de retraite, h\u00f4pitaux\u2026 Plus d'informations sur Paris.fr ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_ev",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "domaine": "domaine",
+      "internet_1": "internet_1",
+      "internet_2": "internet_2",
+      "mail_1": "mail_1",
+      "nom_ev": "nom_ev",
+      "nom_gerant": "nom_gerant",
+      "proprietaire_terrain": "proprietaire_terrain"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.jardinspartages.ad343c83",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Jardins partag\u00e9s",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "jardins-partages",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/jardins-partages/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

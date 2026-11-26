@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/bilan-donnees-annuelles-par-site/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es regroupant une partie des indicateurs du bilan des d\u00e9placements publi\u00e9 par l'Observatoire des d\u00e9placements de la Ville de Paris depuis 1990. Certaines donn\u00e9es accessibles ici remontent \u00e0 2018. Les indicateurs sont illustr\u00e9s et l es derniers bilans sont t\u00e9l\u00e9chargeables sur la page Bilan des d\u00e9placements \u00e0 Paris. l ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "site",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "annee": "annee",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "nombre_de_velos_moyen": "nombre_de_velos_moyen",
+      "sens_de_circulation": "sens_de_circulation",
+      "site": "site"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bilandonneesannuellesparsite.643d615c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Observatoire Parisien des Mobilit\u00e9s - Bilan des d\u00e9placements : donn\u00e9es annuelles par site",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bilan-donnees-annuelles-par-site",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://opendata.paris.fr/explore/dataset/bilan-donnees-annuelles-par-site/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

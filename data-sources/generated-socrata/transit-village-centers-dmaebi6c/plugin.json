@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://fusioncenter.nhit.org/resource/dmae-bi6c.json?$limit=5000"
+  },
+  "description": "A designated Transit Village is the area around a transit facility that the municipality has demonstrated a commitment to revitalizing and redeveloping into a compact, mixed-use neighborhood with a strong residential component. The municipality must apply for designation and must meet the Transit Village Criteria. The program is administered by the NJ Department of Transportation (NJDOT), which provides information on the program Web site http://www.state.nj.us/transportation/community/village/index.shtml. This feature class replaces the previous edition of the Transit Village points. This edition uses the same methodology for all the rail station and bus terminal center points. The points are located by using the outside corners of the platform or platforms to create a rectangle, and then",
+  "format": "declarative",
+  "id": "socrata.dmaebi6c.0af33df4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Transit Village Centers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "rail station",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://fusioncenter.nhit.org/d/dmae-bi6c",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "dmae-bi6c",
+    "sourceDomain": "fusioncenter.nhit.org",
+    "updateStrategy": "poll"
+  }
+}

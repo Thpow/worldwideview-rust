@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/oTsZYNubyv7xK5yP/arcgis/rest/services/C19_Hospital_Metrics_VIEW/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'C19 Hospital Metrics VIEW'. View layer for hospitalization data in Denton County, Texas. Includes data after 7/21/2020.",
+  "format": "declarative",
+  "id": "arcgis.01df23159584.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "C19 Hospital Metrics VIEW: survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "01df231595844bbbaddb7efa21ad0b6d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=01df231595844bbbaddb7efa21ad0b6d",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1603991435000,
+    "numViews": 988160,
+    "owner": "DentonCountyGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/oTsZYNubyv7xK5yP/arcgis/rest/services/C19_Hospital_Metrics_VIEW/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

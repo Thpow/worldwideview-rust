@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/dechets-menagers-points-dapport-volontaire-stations-trilib_old/exports/json?limit=5000"
+  },
+  "description": " D\u00e9publi\u00e9 le 26/09/2025 Localisation des conteneurs de tri de proximit\u00e9 accessibles 24h/24 \u2013 TRILIB\u2019. Ces conteneurs de tri de proximit\u00e9 accessibles 24h/24 permettent de collecter plus et mieux, notamment le verre, les emballages en plastique et en m\u00e9tal, les papiers et les cartons. \u00b7 Pourquoi Trilib\u2019 ? \u00b7 Trilib' : comment \u00e7a marche ? \u00b7 Calendrier de d\u00e9ploiement des nouvelles stations Plus d'informations sur Paris.fr ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "coordonnees_geo_wgs84.lat",
+    "longitude": "coordonnees_geo_wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "date_de_mise_en_service": "date_de_mise_en_service",
+      "etat": "etat",
+      "identifiant": "identifiant",
+      "latitude": "latitude",
+      "nombre_de_module_mm_emb": "nombre_de_module_mm_emb",
+      "nombre_de_module_verre": "nombre_de_module_verre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dechetsmenagerspointsdapportvolontai.04c164a6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "OLD - D\u00e9chets m\u00e9nagers - Points d'apport volontaire - Stations Trilib",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dechets-menagers-points-dapport-volontaire-stations-trilib_old",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geo_wgs84",
+    "homepage": "https://opendata.paris.fr/explore/dataset/dechets-menagers-points-dapport-volontaire-stations-trilib_old/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

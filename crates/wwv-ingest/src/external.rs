@@ -370,8 +370,8 @@ mod tests {
             );
         }
         assert!(
-            loaded.len() >= 1_500,
-            "expected generated ArcGIS catalog to remain at 1500+ packages, got {}",
+            loaded.len() >= 2_000,
+            "expected generated ArcGIS catalog to remain at 2000+ packages, got {}",
             loaded.len()
         );
     }
@@ -398,8 +398,8 @@ mod tests {
             );
         }
         assert!(
-            loaded.len() >= 500,
-            "expected generated Socrata catalog to remain at 500+ packages, got {}",
+            loaded.len() >= 650,
+            "expected generated Socrata catalog to remain at 650+ packages, got {}",
             loaded.len()
         );
     }
@@ -451,8 +451,8 @@ mod tests {
             );
         }
         assert!(
-            loaded.len() >= 250,
-            "expected generated OpenDataSoft catalog to remain at 250+ packages, got {}",
+            loaded.len() >= 500,
+            "expected generated OpenDataSoft catalog to remain at 500+ packages, got {}",
             loaded.len()
         );
     }

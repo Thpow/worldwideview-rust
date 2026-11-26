@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.princegeorgescountymd.gov/resource/sphi-rwax.json?$limit=5000"
+  },
+  "description": "This is a list of Famers market in Prince George's County.",
+  "format": "declarative",
+  "id": "socrata.sphirwax.7f5e5833",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Farmers Market",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "farmers market",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.princegeorgescountymd.gov/d/sphi-rwax",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "sphi-rwax",
+    "sourceDomain": "data.princegeorgescountymd.gov",
+    "updateStrategy": "poll"
+  }
+}

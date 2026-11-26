@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.princegeorgescountymd.gov/resource/rv3k-ecwy.json?$limit=5000"
+  },
+  "description": "This is the list of census zip codes according to  census.gov for 2013.This dataset gets refreshed as new data is published by the U.S. Census Bureau.",
+  "format": "declarative",
+  "id": "socrata.rv3kecwy.7900493f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Census Zip Codes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "census",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.princegeorgescountymd.gov/d/rv3k-ecwy",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "rv3k-ecwy",
+    "sourceDomain": "data.princegeorgescountymd.gov",
+    "updateStrategy": "poll"
+  }
+}

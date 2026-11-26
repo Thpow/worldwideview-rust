@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://opendata.maryland.gov/resource/3tf7-ez9t.json?$limit=5000"
+  },
+  "description": "This layer contains information on regional economic development offices throughout the state of Maryland.",
+  "format": "declarative",
+  "id": "socrata.3tf7ez9t.66ee5c00",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Regional Economic Development Offices",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "economic development",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://opendata.maryland.gov/d/3tf7-ez9t",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "3tf7-ez9t",
+    "sourceDomain": "opendata.maryland.gov",
+    "updateStrategy": "poll"
+  }
+}

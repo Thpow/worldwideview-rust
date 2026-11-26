@@ -222,7 +222,7 @@ def manifest_for(candidate):
 
 def write_package(candidate):
     manifest = manifest_for(candidate)
-    slug = slugify(f"{candidate['name']}-{candidate['resource_id']}")
+    slug = slugify(candidate["name"], limit=58) + "-" + candidate["resource_id"].replace("-", "")
     package_dir = OUT / slug
     package_dir.mkdir(parents=True, exist_ok=True)
     (package_dir / "plugin.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")

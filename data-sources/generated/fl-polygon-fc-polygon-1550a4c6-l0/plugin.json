@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/UXGbl1jrb6byd1c6/arcgis/rest/services/fl_polygon/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'fc_polygon' from 'fl_polygon'. Ausbaupolygone in Phase 1 und 3",
+  "format": "declarative",
+  "id": "arcgis.1550a4c6cd9b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "fl_polygon: fc_polygon",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1550a4c6cd9b455b98c170cb6c9cbe53",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1550a4c6cd9b455b98c170cb6c9cbe53",
+    "layerName": "fc_polygon",
+    "license": "see upstream item/service terms",
+    "modified": 1757330383000,
+    "numViews": 1021153,
+    "owner": "jessica.palka_dgn",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/UXGbl1jrb6byd1c6/arcgis/rest/services/fl_polygon/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

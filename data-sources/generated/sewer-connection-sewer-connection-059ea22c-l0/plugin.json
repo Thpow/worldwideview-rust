@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/3vStCH7NDoBOZ5zn/arcgis/rest/services/Sewer_Connection/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sewer Connection' from 'Sewer_Connection'. This layer shows the sewerage house connections from dxf files captured from 1990 to the current year on the Gold Coast.",
+  "format": "declarative",
+  "id": "arcgis.059ea22c1b98.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Sewer_Connection: Sewer Connection",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "059ea22c1b984d5d8e40afb55753525a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=059ea22c1b984d5d8e40afb55753525a",
+    "layerName": "Sewer Connection",
+    "license": "see upstream item/service terms",
+    "modified": 1542175811000,
+    "numViews": 920068,
+    "owner": "opendata_goldcoast",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/3vStCH7NDoBOZ5zn/arcgis/rest/services/Sewer_Connection/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

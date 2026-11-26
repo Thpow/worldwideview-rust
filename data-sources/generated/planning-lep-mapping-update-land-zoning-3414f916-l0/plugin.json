@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/KURAxOhGWn5RdCPg/arcgis/rest/services/Planning_LEP_Mapping_Update/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Land Zoning' from 'Planning_LEP_Mapping_Update'. Planning LEP",
+  "format": "declarative",
+  "id": "arcgis.3414f916b4b6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Planning_LEP_Mapping_Update: Land Zoning",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3414f916b4b64fc299b13dff204a0098",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3414f916b4b64fc299b13dff204a0098",
+    "layerName": "Land Zoning",
+    "license": "see upstream item/service terms",
+    "modified": 1761514830000,
+    "numViews": 1122135,
+    "owner": "gis_tweed",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/KURAxOhGWn5RdCPg/arcgis/rest/services/Planning_LEP_Mapping_Update/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

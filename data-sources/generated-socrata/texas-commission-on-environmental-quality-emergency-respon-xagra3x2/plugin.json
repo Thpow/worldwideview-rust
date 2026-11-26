@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.texas.gov/resource/xagr-a3x2.json?$limit=5000"
+  },
+  "description": "Emergency Response Spills received by the TCEQ are assigned an Incident Tracking Number. The information submitted by the reporting party is documented and associated to that unique number and then further investigated. An Incident Tracking Number may be listed more than once if there are multiple Customer Names, Released Materials, Media, and/or Effects.",
+  "format": "declarative",
+  "id": "socrata.xagra3x2.f87a93f9",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Texas Commission on Environmental Quality - Emergency Response Spills",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "emergency incidents",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.texas.gov/d/xagr-a3x2",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "xagr-a3x2",
+    "sourceDomain": "data.texas.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-france-epci/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es fait partie du \"r\u00e9f\u00e9rentiel g\u00e9ographique\" Opendatasoft. Ces donn\u00e9es sont utilis\u00e9es dans nos processeurs et outils de la plateforme. Ces donn\u00e9es ont \u00e9t\u00e9 cr\u00e9\u00e9es \u00e0 partir de plusieurs sources de donn\u00e9es diff\u00e9rentes. Ce jeu propose les donn\u00e9es les plus r\u00e9centes sur les intercommunalit\u00e9 France M\u00e9tropolitaine et DROM. Il est issu du jeu f\u00e9d\u00e9r\u00e9. Donn\u00e9es Donn\u00e9es COG INSEE Donn\u00e9es IGN (GEOFLA/ADMINEXPRESS) Donn\u00e9es Historique EPCI fournies par l'Observatoire des finances et de la gestion publique locales Enrichissement/Modification Ajout des codes iso 3166-3. Les g\u00e9om\u00e9tries ont \u00e9t\u00e9 simplifi\u00e9es pour am\u00e9liorer les performances d'affichage au sein de la plateforme. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "dep_code": "dep_code",
+      "dep_name": "dep_name",
+      "epci_code": "epci_code",
+      "epci_current_code": "epci_current_code",
+      "epci_name": "epci_name",
+      "reg_code": "reg_code",
+      "reg_name": "reg_name",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georeffranceepci.ec263344",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Intercommunalit\u00e9s - France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-france-epci",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-france-epci/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/commission-du-vieux-paris-adresses-instruites/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es r\u00e9f\u00e9ren\u00e7ant les adresses (dossiers \u00e0 instruire) pr\u00e9sent\u00e9es en Commission du Vieux Paris depuis 2005, pr\u00e9cise les voeux \u00e9mis s\u2019il y en a eu et donne acc\u00e8s \u00e0 partir de 2006 aux documents de s\u00e9ances. La Commission du Vieux Paris est un comit\u00e9 consultatif. Ce comit\u00e9 a pour mission de conseiller le (la) Maire de Paris pour la protection du patrimoine parisien sous ses aspects historiques, artistiques, esth\u00e9tiques, arch\u00e9ologiques, architecturaux et urbains. Plus d\u2019informations : Statuts de la Commission du Vieux Paris La Commission du Vieux Paris - Historique : En 1897, est institu\u00e9e au sein de la Pr\u00e9fecture de la Seine une Commission du Vieux Paris \u00ab charg\u00e9e de rechercher les vestiges du vieux Paris, de constater leur \u00e9tat actuel, de veiller, dans la mesure du possible, \u00e0 leur c",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "annee_passage": "annee_passage",
+      "code_postal": "code_postal",
+      "complement_d_adresse": "complement_d_adresse",
+      "date_passage": "date_passage",
+      "protection": "protection",
+      "resolution": "resolution",
+      "voeu": "voeu"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.commissionduvieuxparisadressesinstru.89a5a483",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Commission du Vieux Paris - Adresses instruites",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "commission-du-vieux-paris-adresses-instruites",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/commission-du-vieux-paris-adresses-instruites/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

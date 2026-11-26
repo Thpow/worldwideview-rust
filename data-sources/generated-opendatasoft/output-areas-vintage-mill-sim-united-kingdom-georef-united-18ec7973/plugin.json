@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-united-kingdom-output-areas-millesime/exports/json?limit=5000"
+  },
+  "description": " This dataset is part of the Geographical repository maintained by Opendatasoft. This dataset contains data for Output Areas (OAs) in the United Kingdom (England/Wales) OAs Output Areas (OAs) are the lowest level of geographical area for census statistics and were first created following the 2001 Census. New 2021 OAs were created by merging or splitting 2011 OAs to make sure they fitted within the population and household thresholds of the unchanged 2011 OAs. Processors and tools are using this data. Enhancements Add ISO 3166-3 codes. Simplify geometries to provide better performance across the services. Add administrative hierarchy. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ctry_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "ctry_code": "ctry_code",
+      "ctry_name": "ctry_name",
+      "lsoa_code": "lsoa_code",
+      "lsoa_name": "lsoa_name",
+      "msoa_code": "msoa_code",
+      "msoa_name": "msoa_name",
+      "oa_code": "oa_code",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefunitedkingdomoutputareasmilles.18ec7973",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Output Areas - Vintage/Mill\u00e9sim\u00e9 - United Kingdom",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-united-kingdom-output-areas-millesime",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-united-kingdom-output-areas-millesime/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

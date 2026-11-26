@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/traces_cheminement_vers_les_sites_de_baignade_en_seine/exports/json?limit=5000"
+  },
+  "description": " Mise en accessibilit\u00e9 des abords des sites de Baignade en Seine La Ville de Paris garantit un acc\u00e8s des sites de baignade en Seine (Bras-Marie, Bercy et Grenelle) aux personnes en situation de handicap. Un chemin d\u2019acc\u00e8s le plus accessible possible est mis en \u0153uvre depuis les transports en commun jusqu\u2019\u00e0 chaque site de baignade en Seine. D\u00e8s cette ann\u00e9e, des travaux ont \u00e9t\u00e9 entrepris pour am\u00e9liorer l\u2019accessibilit\u00e9 de ces cheminements, en concertation avec les associations. Ces donn\u00e9es repr\u00e9sentent les trac\u00e9s de ces parcours pour se rendre plus facilement jusqu'\u00e0 chaque site de baignade. Plus d'informations sur Baignades en Seine : tout savoir sur l\u2019accessibilit\u00e9 - Ville de Paris ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "name": "name"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tracescheminementverslessitesdebaign.6789d816",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Trac\u00e9s de cheminement vers les sites de Baignade en Seine",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "traces_cheminement_vers_les_sites_de_baignade_en_seine",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/traces_cheminement_vers_les_sites_de_baignade_en_seine/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/EMCR_Community_Response_Locations_Warming_Centres_EmergencyMapBC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Community Response Locations Warming Centres' from 'EMCR - Community Response Locations - Warming Centres - Current'. The purpose of this dataset is to provide a geographical referenced layer of the permanent and temporary sites that may be utilized as extreme temperature relief resources during cold events.",
+  "format": "declarative",
+  "id": "arcgis.dbef84690033.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "EMCR - Community Response Locations - Warming Centres - Current: Community Response Locations Warming Centres",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dbef8469003348ffbf8aee3c420db8bd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dbef8469003348ffbf8aee3c420db8bd",
+    "layerName": "Community Response Locations Warming Centres",
+    "license": "see upstream item/service terms",
+    "modified": 1784320278000,
+    "numViews": 911370,
+    "owner": "GeoBC.Mobile",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/EMCR_Community_Response_Locations_Warming_Centres_EmergencyMapBC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

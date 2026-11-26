@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/buildingref-france-arcep-ffth-immeuble/exports/json?limit=5000"
+  },
+  "description": " \u00c9ligibilit\u00e9 fibre optique immeuble par immeuble : ce jeu de donn\u00e9es d\u00e9taille l'avanc\u00e9e du d\u00e9ploiement du haut et tr\u00e8s haut d\u00e9bit en France \u00e0 la maille de l'immeuble. En raison de la taille du jeu de donn\u00e9es, uniquement les donn\u00e9es les plus \u00e0 jour sont disponibles. Les donn\u00e9es sont issues de la collecte trimestrielle 'Observatoire de gros HD/THD' au titre de la d\u00e9cision n\u00b02012-1503. Certaines colonnes non document\u00e9es dans les jeux de donn\u00e9es originels ne sont pas reprises. Enrichissement ajout des hi\u00e9rarchies administratives via rattachement du point \u00e0 une commune/arrondissement municipal. Certains points situ\u00e9s dans l'eau, dans des ports ou \u00e0 proximit\u00e9 des c\u00f4tes ne sont pas rattachables \u00e0 une commune ; concat\u00e9nation de l'adresse. Source : data.gouv.fr ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "building_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "building_id": "building_id",
+      "building_state": "building_state",
+      "building_type": "building_type",
+      "op_code": "op_code",
+      "period": "period",
+      "point_id": "point_id",
+      "point_state": "point_state",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.buildingreffrancearcepffthimmeuble.d9339a74",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9ploiement du haut et tr\u00e8s haut d\u00e9bit - Immeuble - France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "buildingref-france-arcep-ffth-immeuble",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/buildingref-france-arcep-ffth-immeuble/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

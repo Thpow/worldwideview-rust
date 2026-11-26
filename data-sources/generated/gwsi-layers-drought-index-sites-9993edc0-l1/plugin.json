@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/C34zQ7veRS0V1t04/arcgis/rest/services/GWSI_Layers/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Drought_Index_Sites' from 'GWSI_Layers'. For use in the GWSI Web Application.",
+  "format": "declarative",
+  "id": "arcgis.9993edc0d16d.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "GWSI_Layers: Drought_Index_Sites",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9993edc0d16d4d46bdfc89f1f9b6bed4",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9993edc0d16d4d46bdfc89f1f9b6bed4",
+    "layerName": "Drought_Index_Sites",
+    "license": "see upstream item/service terms",
+    "modified": 1794964384000,
+    "numViews": 1165269,
+    "owner": "gis_svc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/C34zQ7veRS0V1t04/arcgis/rest/services/GWSI_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

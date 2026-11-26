@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://cos-data.seattle.gov/resource/gm8h-9449.json?$limit=5000"
+  },
+  "description": "SDOT manages several drawbridges/movable bridges in the City. Their status is monitored automatically and recorded in this table. Please note this data is not checked before publishing and may contain errors or omissions. For example, sometimes a bridge must be moved a few times to get it fully settled and that may show in the data as multiple openings/closings, when in reality it was one bridge event. The sensors may fail and a bridge will still open/close and not be recorded in this dataset.",
+  "format": "declarative",
+  "id": "socrata.gm8h9449.ac47e323",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "SDOT Drawbridge Status",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic sensor",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://cos-data.seattle.gov/d/gm8h-9449",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "gm8h-9449",
+    "sourceDomain": "cos-data.seattle.gov",
+    "updateStrategy": "poll"
+  }
+}

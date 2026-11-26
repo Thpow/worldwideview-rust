@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/world-administrative-boundaries-countries/exports/json?limit=5000"
+  },
+  "description": " This dataset displays level 0 world administrative boundaries. It contains countries. This dataset was created based on this dataset , where shapes are dissolved according to \"iso3 country code\" field, to retrieve sovereign countries shapes. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "region_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "chinese_short": "chinese_short",
+      "english_short": "english_short",
+      "french_short": "french_short",
+      "iso2_code": "iso2_code",
+      "iso3_code": "iso3_code",
+      "preferred_term": "preferred_term",
+      "russian_short": "russian_short",
+      "spanish_short": "spanish_short"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.worldadministrativeboundariescountri.09a267d0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "World Administrative Boundaries - Countries",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "world-administrative-boundaries-countries",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/world-administrative-boundaries-countries/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/bureaux-de-vote-en-2021/exports/json?limit=5000"
+  },
+  "description": " Localisation des bureaux de vote en 2021 Lieu o\u00f9 les personnes inscrites sur les listes \u00e9lectorales se d\u00e9placent pour voter. Il y a 898 bureaux de vote en 2021. Les bureaux de vote sont le plus souvent localis\u00e9s dans les mairies d\u2019arrondissement, les \u00e9tablissements scolaires et les gymnases. Localisation des bureaux de vote issus de SIEL.( syst\u00e8me d\u2019information des \u00e9lections ) Le bureau de vote est g\u00e9n\u00e9ralement situ\u00e9 dans le secteur du bureau de vote associ\u00e9. N\u00e9anmoins, il existe quelques cas de bureaux de vote situ\u00e9s dans un autre secteur. La couche des bureaux de vote version 2021 est une actualisation de la couche des bureaux de vote version 2020.Un bureau de vote dit d\u00e9rogatoire a \u00e9t\u00e9 ajout\u00e9 auquel sont rattach\u00e9s les votes des d\u00e9tenus parisiens et des fran\u00e7ais de l'\u00e9tranger. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "cp": "cp",
+      "id_bv": "id_bv",
+      "lib": "lib",
+      "num_bv": "num_bv",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bureauxdevoteen2021.110dd4f5",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Bureaux de vote en 2021",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bureaux-de-vote-en-2021",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/bureaux-de-vote-en-2021/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

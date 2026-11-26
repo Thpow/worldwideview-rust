@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-france-commune-arrondissement-municipal/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es fait partie du \"r\u00e9f\u00e9rentiel g\u00e9ographique\" Opendatasoft. Ces donn\u00e9es sont utilis\u00e9es dans nos processeurs et outils de la plateforme. Ces donn\u00e9es ont \u00e9t\u00e9 cr\u00e9\u00e9es \u00e0 partir de plusieurs sources de donn\u00e9es diff\u00e9rentes. Ce jeu propose les donn\u00e9es les plus r\u00e9centes sur les communes et arrondissements municipaux pour la France M\u00e9tropolitaine et DROM. Il est issu du jeu f\u00e9d\u00e9r\u00e9. Pour couvrir l'ensemble du territoire et am\u00e9liorer l'utilisation de nos processeurs g\u00e9ographiques, les collectivit\u00e9s d'outre-mer ont \u00e9t\u00e9 \u00e9galement int\u00e9gr\u00e9es. IMPORTANT: Les communes de Polyn\u00e9sie Fran\u00e7aise et de Nouvelle-Cal\u00e9donie ne sont pas disponibles. Donn\u00e9es Donn\u00e9es COG INSEE et informations INSEE sur les collectivit\u00e9s d'outre-mer Donn\u00e9es IGN (GEOFLA/ADMINEXPRESS) Donn\u00e9es Natural Earth pour les collecti",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arrdep_code": "arrdep_code",
+      "arrdep_name": "arrdep_name",
+      "dep_code": "dep_code",
+      "dep_name": "dep_name",
+      "reg_code": "reg_code",
+      "reg_name": "reg_name",
+      "year": "year",
+      "ze2020_code": "ze2020_code"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georeffrancecommunearrondissementmun.b985cf2b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Communes et Arrondissements Municipaux - France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-france-commune-arrondissement-municipal",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-france-commune-arrondissement-municipal/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

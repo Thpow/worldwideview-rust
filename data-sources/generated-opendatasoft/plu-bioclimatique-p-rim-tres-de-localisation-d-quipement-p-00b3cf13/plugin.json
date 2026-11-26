@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/plub_plocequi/exports/json?limit=5000"
+  },
+  "description": " Plan Local d'Urbanisme Bioclimatique de Paris - P\u00e9rim\u00e8tres de localisation d'\u00e9quipement Version du PLU mise en compatibilit\u00e9 le 16 juin 2026. Documentation compl\u00e8te : cf. \"P\u00e9rim\u00e8tre de localisation d \u00e9quipement.pdf\" en pi\u00e8ce jointe. Donn\u00e9es disponibles pour information et sans valeur r\u00e9glementaire. Pour acc\u00e9der au PLU officiel, consulter le Portail des R\u00e8gles d'Urbanisme de Paris. Pour acc\u00e9der aux autres donn\u00e9es du PLU disponibles sur l'Opendata, consulter cette page . Les documents et donn\u00e9es du PLU sont \u00e9galement t\u00e9l\u00e9chargeables sur le G\u00e9oportail National de l'Urbanisme . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "perimetre",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "a04_dest": "a04_dest",
+      "a04_loc": "a04_loc",
+      "a04_rem": "a04_rem",
+      "n_sq_ca": "n_sq_ca",
+      "n_sq_ple": "n_sq_ple",
+      "objectid": "objectid",
+      "perimetre": "perimetre",
+      "st_area_shape": "st_area_shape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.plubplocequi.00b3cf13",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PLU bioclimatique - P\u00e9rim\u00e8tres de localisation d'\u00e9quipement",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plub_plocequi",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/plub_plocequi/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

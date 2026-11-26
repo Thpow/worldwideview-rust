@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.nola.gov/resource/xw7z-p5m2.json?$limit=5000"
+  },
+  "description": "Historical list of businesses operating in New Orleans with valid occupational licenses during calendar year 2014.",
+  "format": "declarative",
+  "id": "socrata.xw7zp5m2.093df348",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Historical Occupational Business Licenses 2014",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "business license",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.nola.gov/d/xw7z-p5m2",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "xw7z-p5m2",
+    "sourceDomain": "data.nola.gov",
+    "updateStrategy": "poll"
+  }
+}

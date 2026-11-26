@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datahub.austintexas.gov/resource/cj3v-cz6n.json?$limit=5000"
+  },
+  "description": "DEPRECATED: Using LOCATION.WRM_SAMPLE_SITES.   https://data.austintexas.gov/Locations-and-Maps/LOCATION-WRM_sample_sites/mwu5-jd6h  Locations for water quality sampling performed in the Austin, TX area by the Watershed Protection Environmental Resource Management division.",
+  "format": "declarative",
+  "id": "socrata.cj3vcz6n.9a456fd9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Water Quality Sampling Locations (deprecated)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.austintexas.gov/d/cj3v-cz6n",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "cj3v-cz6n",
+    "sourceDomain": "datahub.austintexas.gov",
+    "updateStrategy": "poll"
+  }
+}

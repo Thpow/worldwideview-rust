@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/nYfGJ9xFTKW6VPqW/arcgis/rest/services/Monroe_County_Survey_Utility/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PLSS Monument Records' from 'Monroe_County_Survey_Utility'. PLSS Monument Records, PLSS Section Lines, Monroe County Line, Civil Divisions (aka Political Townships), Parcels, and other selected layers from the Monroe County GIS that may be helpful to land surveyors. ",
+  "format": "declarative",
+  "id": "arcgis.c80c13c7d588.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Monroe_County_Survey_Utility: PLSS Monument Records",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c80c13c7d58846f0bbd73d5faa01806f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c80c13c7d58846f0bbd73d5faa01806f",
+    "layerName": "PLSS Monument Records",
+    "license": "see upstream item/service terms",
+    "modified": 1760023647000,
+    "numViews": 1079105,
+    "owner": "MoCo_Surveyor",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/nYfGJ9xFTKW6VPqW/arcgis/rest/services/Monroe_County_Survey_Utility/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

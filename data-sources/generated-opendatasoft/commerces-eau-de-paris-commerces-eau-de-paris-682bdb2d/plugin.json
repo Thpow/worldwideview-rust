@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/commerces-eau-de-paris/exports/json?limit=5000"
+  },
+  "description": " Localisation des commerces partenaires ayant int\u00e9gr\u00e9s le dispositif \"Ici je choisis l'Eau de Paris\" Les commer\u00e7ants permettent aux passants de venir boire de l'eau dans leur commerce ou de remplir leur gourde. C\u2019est l\u2019id\u00e9e d'\u201dIci, je choisis l\u2019eau de Paris\u201d, un dispositif qui vient compl\u00e9ter le r\u00e9seau de 1 200 fontaines et points d\u2019eau d\u00e9j\u00e0 disponibles dans \u00e0 toute heure et dans toute la ville. Chaque commer\u00e7ant a le choix de son mode de distribution : carafe sur le comptoir, fontaine en libre-service ou remplissage \u00e0 la demande. Pour en savoir plus : https://www.eaudeparis.fr/ici-je-choisis-leau-de-paris ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commerce",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_postal": "code_postal",
+      "id": "id",
+      "lat": "lat",
+      "lon": "lon",
+      "nom_commerce": "nom_commerce",
+      "nom_commune": "nom_commune",
+      "nom_voie": "nom_voie",
+      "num_voie": "num_voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.commerceseaudeparis.682bdb2d",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Commerces - Eau de Paris",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "commerces-eau-de-paris",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/commerces-eau-de-paris/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

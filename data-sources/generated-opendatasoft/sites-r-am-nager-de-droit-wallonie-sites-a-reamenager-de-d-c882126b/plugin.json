@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/sites-a-reamenager-de-droit-wallonie/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es reprend les p\u00e9rim\u00e8tres des sites identifi\u00e9s comme \u00e0 r\u00e9am\u00e9nager, c'est-\u00e0-dire devant \u00eatre assaini, r\u00e9habilit\u00e9, r\u00e9nov\u00e9 ou reconstruit. et b\u00e9n\u00e9ficiant d'un arr\u00eat\u00e9 de r\u00e9am\u00e9nagement (SAR de droit). Le r\u00e9gime des \"sites \u00e0 r\u00e9am\u00e9nager\" vise le r\u00e9am\u00e9nagement de biens ou ensemble de biens immobiliers qui ont \u00e9t\u00e9 ou sont destin\u00e9s \u00e0 accueillir des activit\u00e9s (autres que le logement) et dont l\u2019\u00e9tat actuel est contraire au bon am\u00e9nagement des lieux ou qui constituent une d\u00e9structuration du tissu urbanis\u00e9. De ce fait, il pourra s\u2019agir de sites d\u2019activit\u00e9 \u00e9conomique (SAED) mais \u00e9galement de sites affect\u00e9s \u00e0 des activit\u00e9s sociales telles que des \u00e9coles, des h\u00f4pitaux, des installations sportives ou culturelles telles que des th\u00e9\u00e2tres et des cin\u00e9mas ou encore des installations \u00e0 caract\u00e8re p",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codecarto": "codecarto",
+      "datearrete": "datearrete",
+      "histo": "histo",
+      "historique": "historique",
+      "libelle": "libelle",
+      "liendoc": "liendoc",
+      "nature": "nature",
+      "typearrete": "typearrete"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sitesareamenagerdedroitwallonie.c882126b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Sites \u00e0 r\u00e9am\u00e9nager de droit, Wallonie",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sites-a-reamenager-de-droit-wallonie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/sites-a-reamenager-de-droit-wallonie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

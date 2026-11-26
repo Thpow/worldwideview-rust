@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/zr3KAIbsRSUyARHG/arcgis/rest/services/CA_State_Parcels/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CA State Parcels' from 'CA State Parcels'. This map will facilitate disclosure to a potential buyer that the property of interest lies within an earthquake fault zone or seismic hazard zone as required by the Alquist-Priolo Earthquake Fault Zoning Act (Public Resources Code, Division 2, Chapter 7.5) and the Seismic Hazards Mapping Act of 1990 (Public Resources Code, Division 2, Chapter 7.8)",
+  "format": "declarative",
+  "id": "arcgis.0ac4b613e8e2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CA State Parcels: CA State Parcels",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0ac4b613e8e2444ea749b81e4cd8f248",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0ac4b613e8e2444ea749b81e4cd8f248",
+    "layerName": "CA State Parcels",
+    "license": "see upstream item/service terms",
+    "modified": 1794963332000,
+    "numViews": 924237,
+    "owner": "gis_cadoc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/zr3KAIbsRSUyARHG/arcgis/rest/services/CA_State_Parcels/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/plan-de-voirie-emprises-ferroviaires/exports/json?limit=5000"
+  },
+  "description": " Emprises ferroviaires - Essentiellement les emprises de la R.A.T.P. et de la S.N.C.F. \u00e0 l\u2019air libre. Les cours des gares sont consid\u00e9r\u00e9es comme des voies priv\u00e9es ouvertes \u00e0 la circulation publique (la Direction de la voirie et des D\u00e9placements y installe les \u00e9quipements de signalisation). Le Plan de Voirie de Paris : Le Plan de Voirie de Paris (PVP) est destin\u00e9 \u00e0 l'instruction technique des projets sur la voie publique, conform\u00e9ment au r\u00e8glement de voirie en vigueur. Chaque objet de l'espace public est repr\u00e9sent\u00e9 par un symbole r\u00e9f\u00e9renc\u00e9 dans la charte graphique topographique. Le syst\u00e8me de cordonn\u00e9es planim\u00e9triques d\u2019origine du PVP est le Lambert I-54 (Ville de Paris), re- projet\u00e9 en RGF93.CC49 puis en RGF93 \u2013 Lambert 93 (WKID 2154) dans le syst\u00e8me d\u2019information de la Ville, puis dans le",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "igds_basename",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "igds_basename": "igds_basename",
+      "igds_level": "igds_level",
+      "igds_style": "igds_style",
+      "lib_classe": "lib_classe",
+      "lib_level": "lib_level",
+      "nom_fichier": "nom_fichier",
+      "num_pave": "num_pave",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.plandevoirieemprisesferroviaires.beb3ddb3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Plan de voirie - Emprises Ferroviaires",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plan-de-voirie-emprises-ferroviaires",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/plan-de-voirie-emprises-ferroviaires/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

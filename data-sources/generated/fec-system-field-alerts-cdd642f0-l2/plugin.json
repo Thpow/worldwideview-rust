@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/B3FuYHZpRXI3e6dB/arcgis/rest/services/FEC_System/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Field Alerts' from 'FEC_System'. FEC System for any AGOL application",
+  "format": "declarative",
+  "id": "arcgis.cdd642f00b83.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "FEC_System: Field Alerts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cdd642f00b834ec29018d795495f1af0",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cdd642f00b834ec29018d795495f1af0",
+    "layerName": "Field Alerts",
+    "license": "see upstream item/service terms",
+    "modified": 1793631962000,
+    "numViews": 954782,
+    "owner": "clnovotny",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/B3FuYHZpRXI3e6dB/arcgis/rest/services/FEC_System/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/42Dx6OWonqK9LoEE/arcgis/rest/services/Districts_WEBv1_pro/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Congressional District 8' from 'Districts_WEBv1_pro'. Map for Elections Division use only",
+  "format": "declarative",
+  "id": "arcgis.71cfbce985cc.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Districts_WEBv1_pro: Congressional District 8",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "71cfbce985cc486584540359489e093f",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=71cfbce985cc486584540359489e093f",
+    "layerName": "Congressional District 8",
+    "license": "see upstream item/service terms",
+    "modified": 1708130106000,
+    "numViews": 939104,
+    "owner": "JpascELEC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/42Dx6OWonqK9LoEE/arcgis/rest/services/Districts_WEBv1_pro/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

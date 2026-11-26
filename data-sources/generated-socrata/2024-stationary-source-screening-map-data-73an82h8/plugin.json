@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.bayareametro.gov/resource/73an-82h8.json?$limit=5000"
+  },
+  "description": "The data provides the basis for a\u202fscreening tool that assess the level of risks and hazards for facilities with permitted stationary sources of air pollution[1]. The information represents emissions data for the year 2024, submitted to the California Air Resources Board (CARB) as part of the California Emissions Inventory Development and Reporting System (CEIDARS) [2]. The CEIDARS data was used to estimate screening level cancer risks (in millions), PM2.5 concentrations (micrograms per cubic meters), and chronic hazard indices at the centroid of each permitted facility. The methodology used to develop the screening tools are presented in Appendix E of the 2022 CEQA Guidelines.  Screening level risks and hazards are intentionally conservative and based on worst-case assumptions. A Stationar",
+  "format": "declarative",
+  "id": "socrata.73an82h8.a340b207",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "socrata-open-data"
+  ],
+  "name": "2024 Stationary Source Screening Map Data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a855f7",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "research station",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.bayareametro.gov/d/73an-82h8",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "73an-82h8",
+    "sourceDomain": "data.bayareametro.gov",
+    "updateStrategy": "poll"
+  }
+}

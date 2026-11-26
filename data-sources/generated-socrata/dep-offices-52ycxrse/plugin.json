@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.pa.gov/resource/52yc-xrse.json?$limit=5000"
+  },
+  "description": "Department of Environmental Field Office locations.   The Department of Environmental Protection's mission is to protect Pennsylvania's air, land and water from pollution and to provide for the health and safety of its citizens through a cleaner environment. We will work as partners with individuals, organizations, governments and businesses to prevent pollution and restore our natural resources.  DEP's Regional Offices are responsible for implementing department programs through permitting, inspection, enforcement, and other field services for environmental and public health protection; program and technical support to Pennsylvania's 66 conservation districts; and compliance assistance to our regulated community. In addition, staff in the regional offices provide assistance to the public ",
+  "format": "declarative",
+  "id": "socrata.52ycxrse.46ce1dc5",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "DEP_OFFICES",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "mining",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.pa.gov/d/52yc-xrse",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "52yc-xrse",
+    "sourceDomain": "data.pa.gov",
+    "updateStrategy": "poll"
+  }
+}

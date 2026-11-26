@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/School_Board_Districts_(Current)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer '2022 School Board Districts' from 'School Board Districts (Current)'. 2022 School Board Districts for Nashville and Davidson County",
+  "format": "declarative",
+  "id": "arcgis.d949ae68529f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "School Board Districts (Current): 2022 School Board Districts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d949ae68529f4562a84a9ae3804a0158",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d949ae68529f4562a84a9ae3804a0158",
+    "layerName": "2022 School Board Districts",
+    "license": "see upstream item/service terms",
+    "modified": 1790964810000,
+    "numViews": 1057019,
+    "owner": "NashvilleOpenData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/School_Board_Districts_(Current)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

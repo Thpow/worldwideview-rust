@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/zones-touristiques-internationales/exports/json?limit=5000"
+  },
+  "description": " D\u00e9limitation des zones touristiques internationales . Les zones touristiques internationales (ZTI) sont des zones o\u00f9 les commerces de d\u00e9tail peuvent d\u00e9roger au repos dominical des salari\u00e9s Plus d'informations: Apur ( Atelier parisien d'urbanisme): http://www.apur.org/etude/zones-touristiques-inter... Minist\u00e8re de l'Economie, de l'Industrie et des Nouvelles Technologies: http://www.economie.gouv.fr/vous-orienter/entrepri... ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "_timestamp": "_timestamp",
+      "_uid": "_uid",
+      "_user": "_user",
+      "_version": "_version",
+      "boundary": "boundary",
+      "name": "name",
+      "source": "source",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonestouristiquesinternationales.5cb5bdf9",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Zones Touristiques Internationales",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zones-touristiques-internationales",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/zones-touristiques-internationales/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

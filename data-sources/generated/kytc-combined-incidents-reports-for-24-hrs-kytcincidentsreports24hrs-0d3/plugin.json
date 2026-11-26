@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/CcI36Pduqd0OR4W9/arcgis/rest/services/kytc_incidents_reports_24hr/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'kytcIncidentsReports24hrs' from 'KYTC - Combined Incidents Reports for 24 hrs'. This hosted feature layer provides combined roadway incident reports for the most recent 24-hour period.",
+  "format": "declarative",
+  "id": "arcgis.0d38ac2ee097.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "KYTC - Combined Incidents Reports for 24 hrs: kytcIncidentsReports24hrs",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0d38ac2ee0974540914f9ef0c47fc50f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0d38ac2ee0974540914f9ef0c47fc50f",
+    "layerName": "kytcIncidentsReports24hrs",
+    "license": "see upstream item/service terms",
+    "modified": 1789560632000,
+    "numViews": 984969,
+    "owner": "KYTCBigData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/CcI36Pduqd0OR4W9/arcgis/rest/services/kytc_incidents_reports_24hr/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

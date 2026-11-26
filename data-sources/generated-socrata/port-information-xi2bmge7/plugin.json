@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.transparentrichmond.org/resource/xi2b-mge7.json?$limit=5000"
+  },
+  "description": "Socrata open dataset xi2b-mge7.",
+  "format": "declarative",
+  "id": "socrata.xi2bmge7.d5c8f69d",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "Port Information",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "port",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.transparentrichmond.org/d/xi2b-mge7",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "xi2b-mge7",
+    "sourceDomain": "www.transparentrichmond.org",
+    "updateStrategy": "poll"
+  }
+}

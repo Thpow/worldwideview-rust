@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/accessibilite-des-hebergements-en-ile-de-france-paris-je-t-aime/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es pr\u00e9sentant l\u2019accessibilit\u00e9 des h\u00e9bergements touristiques de la M\u00e9tropole du Grand Paris ayant particip\u00e9 au programme d\u2019accompagnement d\u00e9di\u00e9 de Paris je t\u2019aime. Paris je t\u2019aime \u2013 Office de tourisme est engag\u00e9 aux c\u00f4t\u00e9s de la Ville pour am\u00e9liorer l\u2019accessibilit\u00e9 de la destination depuis plusieurs ann\u00e9es avec une personne experte au sein de ses \u00e9quipes. La pr\u00e9cision des informations fournies aux personnes en situation de handicap en visite \u00e0 Paris est un \u00e9l\u00e9ment essentiel pour assurer et rassurer ces visiteurs sur les conditions d\u2019accueil et de circulation. Parall\u00e8lement, selon le type de handicap, l\u2019accessibilit\u00e9 des lieux varie et les informations utiles ne sont pas les m\u00eames. Dans la perspective des JOP24, Paris je t\u2019aime \u2013 Office de tourisme coordonne, avec le soutien de l",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_la_chambre",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "date": "date",
+      "etablissement": "etablissement",
+      "id": "id",
+      "nb_chambre_sourd": "nb_chambre_sourd",
+      "parking_nombre_de_places": "parking_nombre_de_places",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.accessibilitedeshebergementseniledef.27143dfb",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Accessibilit\u00e9 des H\u00e9bergements en Ile de France - Paris je t'aime",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "accessibilite-des-hebergements-en-ile-de-france-paris-je-t-aime",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://opendata.paris.fr/explore/dataset/accessibilite-des-hebergements-en-ile-de-france-paris-je-t-aime/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

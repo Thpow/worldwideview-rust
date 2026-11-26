@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/voie/exports/json?limit=5000"
+  },
+  "description": " Le filaire de voie d\u00e9signe la repr\u00e9sentation lin\u00e9aire de l'axe des voies de circulation. U ne voie est un emplacement localis\u00e9 et d\u00e9nomm\u00e9 par un arr\u00eat\u00e9 municipal ou, dans le cas d\u2019une voie priv\u00e9e, agr\u00e9\u00e9 par une d\u00e9cision administrative. Etendue g\u00e9ographique : Paris Fichier joint contient la description des donn\u00e9es ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "c_desi",
+    "latitude": "geom_x_y.lat",
+    "longitude": "geom_x_y.lon",
+    "properties": {
+      "c_coinsee": "c_coinsee",
+      "c_desi": "c_desi",
+      "c_liaison": "c_liaison",
+      "c_voie": "c_voie",
+      "l_courtmin": "l_courtmin",
+      "l_longmin": "l_longmin",
+      "l_voie": "l_voie",
+      "n_sq_vo": "n_sq_vo"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.voie.92cd7ea2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Filaire de voies",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "voie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom_x_y",
+    "homepage": "https://opendata.paris.fr/explore/dataset/voie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

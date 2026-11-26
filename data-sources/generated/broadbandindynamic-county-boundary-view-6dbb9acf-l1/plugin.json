@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/3BIBAkkTYicFwv1e/arcgis/rest/services/BroadBandINDynamic/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'County Boundary View' from 'BroadBandINDynamic'. broadband",
+  "format": "declarative",
+  "id": "arcgis.6dbb9acfb2a8.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "BroadBandINDynamic: County Boundary View",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6dbb9acfb2a8427c837f1c547fdfdbf7",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6dbb9acfb2a8427c837f1c547fdfdbf7",
+    "layerName": "County Boundary View",
+    "license": "see upstream item/service terms",
+    "modified": 1576078925000,
+    "numViews": 1082496,
+    "owner": "Prem_GIO_Broadband",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/3BIBAkkTYicFwv1e/arcgis/rest/services/BroadBandINDynamic/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

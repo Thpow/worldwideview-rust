@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/adresses_des_panneaux_cq/exports/json?limit=5000"
+  },
+  "description": " Liste des panneaux d'affichage des Conseils de Quartier. Le jeu de donn\u00e9es pr\u00e9cise: - Le type de panneau - L'adresse - Le conseil de quartier responsable du panneau - Les personnes \u00e0 contacter Les lignes vides dans le jeu de donn\u00e9es signifient qu'il n'y a pas de panneaux dans l'arrondissement en question. Consultez l'annuaire des conseils de quartier : http://www.paris.fr/participez/participation-citoy... ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "latitude_longitude.lat",
+    "longitude": "latitude_longitude.lon",
+    "properties": {
+      "adresse": "adresse",
+      "arrondissement": "arrondissement",
+      "conseil_de_quartier_concerne": "conseil_de_quartier_concerne",
+      "personnes_a_contacter": "personnes_a_contacter",
+      "precision": "precision",
+      "type_de_panneau_vitre_ou_sans_vitre": "type_de_panneau_vitre_ou_sans_vitre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.adressesdespanneauxcq.53bc322e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Adresses des panneaux d'affichage des Conseils de Quartier",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "adresses_des_panneaux_cq",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "latitude_longitude",
+    "homepage": "https://opendata.paris.fr/explore/dataset/adresses_des_panneaux_cq/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

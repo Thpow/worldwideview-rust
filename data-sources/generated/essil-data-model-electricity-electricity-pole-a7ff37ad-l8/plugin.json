@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/9nlQUywsHzFwAwIM/arcgis/rest/services/ESSIL_Data_Model_Electricity/FeatureServer/8/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Electricity_Pole' from 'ESSIL_Data_Model_Electricity'.",
+  "format": "declarative",
+  "id": "arcgis.a7ff37ade436.l8",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "ESSIL_Data_Model_Electricity: Electricity_Pole",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a7ff37ade4364aa9acb1aa6b05deba95",
+    "arcgisLayerId": 8,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a7ff37ade4364aa9acb1aa6b05deba95",
+    "layerName": "Electricity_Pole",
+    "license": "see upstream item/service terms",
+    "modified": 1741155478000,
+    "numViews": 1217878,
+    "owner": "HunterWater_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/9nlQUywsHzFwAwIM/arcgis/rest/services/ESSIL_Data_Model_Electricity/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

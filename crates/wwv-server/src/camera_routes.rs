@@ -57,16 +57,20 @@ pub struct CameraRegistry {
 impl CameraRegistry {
     fn new() -> Self {
         Self {
-            adapters: vec![Arc::new(OsmSurveillanceAdapter)],
+            adapters: vec![
+                Arc::new(CaltransAdapter),
+                Arc::new(GdotAdapter),
+                Arc::new(TflAdapter),
+                Arc::new(Ny511Adapter),
+                Arc::new(WsdotAdapter),
+                Arc::new(OsmSurveillanceAdapter),
+            ],
             cache: RwLock::new(HashMap::new()),
         }
     }
     pub fn global() -> &'static CameraRegistry {
         static REGISTRY: OnceLock<CameraRegistry> = OnceLock::new();
         REGISTRY.get_or_init(Self::new)
-    }
-    fn ids(&self) -> Vec<&'static str> {
-        self.adapters.iter().map(|a| a.id()).collect()
     }
     fn resolve(&self, raw: Option<&str>) -> Vec<Arc<dyn CameraAdapter>> {
         match raw {
@@ -163,6 +167,449 @@ impl CameraRegistry {
             }
         }
         out
+    }
+}
+
+macro_rules! simple_adapter {
+    ($name:ident,$id:literal,$display:literal,$region:literal) => {
+        struct $name;
+        #[async_trait]
+        impl CameraAdapter for $name {
+            fn id(&self) -> &'static str {
+                $id
+            }
+            fn display_name(&self) -> &'static str {
+                $display
+            }
+            fn region(&self) -> &'static str {
+                $region
+            }
+            async fn fetch(&self, client: &reqwest::Client) -> Result<Vec<CameraFeature>, String> {
+                self.fetch_impl(client).await
+            }
+        }
+    };
+}
+
+fn number_value(value: Option<&Value>) -> Option<f64> {
+    value.and_then(|v| {
+        v.as_f64()
+            .or_else(|| v.as_str().and_then(|s| s.parse::<f64>().ok()))
+    })
+}
+
+fn traffic_properties(
+    source: &str,
+    name: &str,
+    stream: Value,
+    hls: Value,
+    region: &str,
+    city: &str,
+    route: &str,
+    direction: &str,
+    description: &str,
+) -> Value {
+    json!({"stream":stream,"hls":hls,"country":if source=="tfl"{"United Kingdom"}else{"United States"},"region":region,"city":city,"source":source,"name":name,"route":route,"direction":direction,"location_description":description,"categories":["traffic"]})
+}
+
+simple_adapter!(
+    CaltransAdapter,
+    "caltrans",
+    "Caltrans (California)",
+    "United States — California"
+);
+impl CaltransAdapter {
+    async fn fetch_impl(&self, client: &reqwest::Client) -> Result<Vec<CameraFeature>, String> {
+        let mut out = vec![];
+        for district in 1..=12u8 {
+            let url = format!(
+                "https://cwwp2.dot.ca.gov/data/d{district}/cctv/cctvStatusD{district:02}.json"
+            );
+            let Ok(response) = client
+                .get(url)
+                .header("User-Agent", "WorldWideView/1.0")
+                .send()
+                .await
+            else {
+                continue;
+            };
+            if !response.status().is_success() {
+                continue;
+            }
+            let Ok(data) = response.json::<Value>().await else {
+                continue;
+            };
+            for item in data
+                .get("data")
+                .and_then(Value::as_array)
+                .cloned()
+                .unwrap_or_default()
+            {
+                let cam = item.get("cctv").cloned().unwrap_or_default();
+                let loc = cam.get("location").cloned().unwrap_or_default();
+                let (Some(lat), Some(lon)) = (
+                    loc.get("latitude")
+                        .and_then(Value::as_str)
+                        .and_then(|v| v.parse::<f64>().ok()),
+                    loc.get("longitude")
+                        .and_then(Value::as_str)
+                        .and_then(|v| v.parse::<f64>().ok()),
+                ) else {
+                    continue;
+                };
+                if cam.get("inService").and_then(Value::as_str) == Some("false") {
+                    continue;
+                }
+                let hls = cam
+                    .pointer("/imageData/streamingVideoURL")
+                    .cloned()
+                    .unwrap_or(Value::Null);
+                let jpeg = cam
+                    .pointer("/imageData/static/currentImageURL")
+                    .cloned()
+                    .unwrap_or_else(|| "".into());
+                let stream = if hls.is_string() { hls.clone() } else { jpeg };
+                let name = loc
+                    .get("locationName")
+                    .and_then(Value::as_str)
+                    .unwrap_or("");
+                let region = format!(
+                    "District {}, California",
+                    loc.get("district").and_then(Value::as_str).unwrap_or("")
+                );
+                out.push(CameraFeature::point(
+                    lon,
+                    lat,
+                    traffic_properties(
+                        "caltrans",
+                        name,
+                        stream,
+                        hls,
+                        &region,
+                        loc.get("nearbyPlace")
+                            .and_then(Value::as_str)
+                            .unwrap_or("California"),
+                        loc.get("route").and_then(Value::as_str).unwrap_or(""),
+                        loc.get("direction").and_then(Value::as_str).unwrap_or(""),
+                        name,
+                    ),
+                ));
+            }
+        }
+        Ok(out)
+    }
+}
+
+simple_adapter!(
+    GdotAdapter,
+    "gdot",
+    "GDOT (Georgia)",
+    "United States — Georgia"
+);
+impl GdotAdapter {
+    async fn fetch_impl(&self, client: &reqwest::Client) -> Result<Vec<CameraFeature>, String> {
+        let base="https://services1.arcgis.com/2iUE8l8JKrP2tygQ/arcgis/rest/services/GDOT_Live_Traffic_Cameras/FeatureServer/0/query";
+        let mut out = vec![];
+        let mut offset = 0usize;
+        loop {
+            let url=format!("{base}?where=1%3D1&outFields=*&outSR=4326&f=json&resultRecordCount=2000&resultOffset={offset}");
+            let response = client
+                .get(url)
+                .header("User-Agent", "WorldWideView/1.0")
+                .send()
+                .await
+                .map_err(|e| e.to_string())?;
+            if !response.status().is_success() {
+                return Err(format!("GDOT API returned {}", response.status()));
+            }
+            let data = response.json::<Value>().await.map_err(|e| e.to_string())?;
+            let features = data
+                .get("features")
+                .and_then(Value::as_array)
+                .cloned()
+                .unwrap_or_default();
+            for feature in &features {
+                let attrs = feature.get("attributes").cloned().unwrap_or_default();
+                let geom = feature.get("geometry").cloned().unwrap_or_default();
+                let (Some(lon), Some(lat)) = (
+                    geom.get("x").and_then(Value::as_f64),
+                    geom.get("y").and_then(Value::as_f64),
+                ) else {
+                    continue;
+                };
+                let stream = attrs
+                    .get("HLS")
+                    .or_else(|| attrs.get("url"))
+                    .cloned()
+                    .unwrap_or_else(|| "".into());
+                let dead_stream = stream.as_str().is_some_and(|v| {
+                    v.contains("navigator-c2c.dot.ga.gov") || v.contains("vss5live.dot.ga.gov")
+                });
+                let stream = if dead_stream { Value::Null } else { stream };
+                let name = attrs.get("name").and_then(Value::as_str).unwrap_or("");
+                let region = format!(
+                    "{} County, Georgia",
+                    attrs.get("county").and_then(Value::as_str).unwrap_or("")
+                );
+                out.push(CameraFeature::point(
+                    lon,
+                    lat,
+                    traffic_properties(
+                        "gdot",
+                        name,
+                        stream.clone(),
+                        attrs.get("HLS").cloned().unwrap_or(Value::Null),
+                        &region,
+                        attrs
+                            .get("subdivision")
+                            .and_then(Value::as_str)
+                            .unwrap_or("Georgia"),
+                        attrs.get("route").and_then(Value::as_str).unwrap_or(""),
+                        attrs.get("dir").and_then(Value::as_str).unwrap_or(""),
+                        attrs
+                            .get("location_description")
+                            .and_then(Value::as_str)
+                            .unwrap_or(""),
+                    ),
+                ));
+            }
+            let more = data
+                .get("exceededTransferLimit")
+                .and_then(Value::as_bool)
+                .unwrap_or(false);
+            offset += features.len();
+            if !more || features.is_empty() {
+                break;
+            }
+        }
+        Ok(out)
+    }
+}
+
+simple_adapter!(
+    TflAdapter,
+    "tfl",
+    "TfL JamCams (London)",
+    "United Kingdom — London"
+);
+impl TflAdapter {
+    async fn fetch_impl(&self, client: &reqwest::Client) -> Result<Vec<CameraFeature>, String> {
+        let response = client
+            .get("https://api.tfl.gov.uk/Place/Type/JamCam")
+            .header("User-Agent", "WorldWideView/1.0")
+            .send()
+            .await
+            .map_err(|e| e.to_string())?;
+        if !response.status().is_success() {
+            return Err(format!("TfL API returned {}", response.status()));
+        }
+        let data = response
+            .json::<Vec<Value>>()
+            .await
+            .map_err(|e| e.to_string())?;
+        Ok(data
+            .iter()
+            .filter_map(|raw| {
+                let (Some(lat), Some(lon)) = (
+                    raw.get("lat").and_then(Value::as_f64),
+                    raw.get("lon").and_then(Value::as_f64),
+                ) else {
+                    return None;
+                };
+                let props = raw
+                    .get("additionalProperties")
+                    .and_then(Value::as_array)
+                    .cloned()
+                    .unwrap_or_default();
+                let prop = |key: &str| {
+                    props
+                        .iter()
+                        .find(|p| p.get("key").and_then(Value::as_str) == Some(key))
+                        .and_then(|p| p.get("value").and_then(Value::as_str))
+                        .unwrap_or("")
+                };
+                if prop("available") == "false" {
+                    return None;
+                }
+                let image = prop("imageUrl");
+                let video = prop("videoUrl");
+                let stream = if !video.is_empty() {
+                    json!(video)
+                } else {
+                    json!(image)
+                };
+                let name = raw
+                    .get("commonName")
+                    .and_then(Value::as_str)
+                    .or_else(|| raw.get("id").and_then(Value::as_str))
+                    .unwrap_or("");
+                Some(CameraFeature::point(
+                    lon,
+                    lat,
+                    traffic_properties(
+                        "tfl",
+                        name,
+                        stream,
+                        Value::Null,
+                        "London",
+                        "London",
+                        prop("view"),
+                        "",
+                        name,
+                    ),
+                ))
+            })
+            .collect())
+    }
+}
+
+simple_adapter!(
+    Ny511Adapter,
+    "ny511",
+    "511NY (New York State)",
+    "United States — New York"
+);
+impl Ny511Adapter {
+    async fn fetch_impl(&self, client: &reqwest::Client) -> Result<Vec<CameraFeature>, String> {
+        let key = std::env::var("NY511_API_KEY").unwrap_or_else(|_| "test".into());
+        let url = format!(
+            "https://511ny.org/api/getcameras?key={}&format=json",
+            urlencoding::encode(&key)
+        );
+        let response = client
+            .get(url)
+            .header("User-Agent", "WorldWideView/1.0")
+            .send()
+            .await
+            .map_err(|e| e.to_string())?;
+        if !response.status().is_success() {
+            return Err(format!("511NY API returned {}", response.status()));
+        }
+        let data = response
+            .json::<Vec<Value>>()
+            .await
+            .map_err(|e| e.to_string())?;
+        Ok(data
+            .iter()
+            .filter_map(|c| {
+                if c.get("Disabled").and_then(Value::as_bool).unwrap_or(false)
+                    || c.get("Blocked").and_then(Value::as_bool).unwrap_or(false)
+                {
+                    return None;
+                }
+                let (Some(lat), Some(lon)) = (
+                    c.get("Latitude").and_then(Value::as_f64),
+                    c.get("Longitude").and_then(Value::as_f64),
+                ) else {
+                    return None;
+                };
+                let hls = c.get("VideoUrl").cloned().unwrap_or(Value::Null);
+                let stream = if hls.is_string() {
+                    hls.clone()
+                } else {
+                    c.get("Url").cloned().unwrap_or_else(|| "".into())
+                };
+                let roadway = c.get("RoadwayName").and_then(Value::as_str).unwrap_or("");
+                let name = c.get("ID").and_then(Value::as_str).unwrap_or("");
+                let direction = c
+                    .get("DirectionOfTravel")
+                    .and_then(Value::as_str)
+                    .filter(|v| *v != "Unknown")
+                    .unwrap_or("");
+                Some(CameraFeature::point(
+                    lon,
+                    lat,
+                    traffic_properties(
+                        "ny511",
+                        name,
+                        stream,
+                        hls,
+                        "New York",
+                        "New York",
+                        roadway,
+                        direction,
+                        c.get("Name").and_then(Value::as_str).unwrap_or(""),
+                    ),
+                ))
+            })
+            .collect())
+    }
+}
+
+simple_adapter!(
+    WsdotAdapter,
+    "wsdot",
+    "WSDOT (Washington State)",
+    "United States — Washington"
+);
+impl WsdotAdapter {
+    async fn fetch_impl(&self, client: &reqwest::Client) -> Result<Vec<CameraFeature>, String> {
+        let Ok(key) = std::env::var("WSDOT_API_KEY") else {
+            return Ok(vec![]);
+        };
+        let url=format!("https://wsdot.wa.gov/Traffic/api/HighwayCameras/HighwayCamerasREST.svc/GetCamerasAsJson?AccessCode={}",urlencoding::encode(&key));
+        let response = client
+            .get(url)
+            .header("User-Agent", "WorldWideView/1.0")
+            .send()
+            .await
+            .map_err(|e| e.to_string())?;
+        if !response.status().is_success() {
+            return Err(format!("WSDOT API returned {}", response.status()));
+        }
+        let data = response
+            .json::<Vec<Value>>()
+            .await
+            .map_err(|e| e.to_string())?;
+        Ok(data
+            .iter()
+            .filter_map(|c| {
+                if !c.get("IsActive").and_then(Value::as_bool).unwrap_or(false) {
+                    return None;
+                }
+                let lat = c
+                    .get("DisplayLatitude")
+                    .and_then(Value::as_f64)
+                    .or_else(|| {
+                        c.pointer("/CameraLocation/Latitude")
+                            .and_then(Value::as_f64)
+                    })?;
+                let lon = c
+                    .get("DisplayLongitude")
+                    .and_then(Value::as_f64)
+                    .or_else(|| {
+                        c.pointer("/CameraLocation/Longitude")
+                            .and_then(Value::as_f64)
+                    })?;
+                let stream = c.get("ImageURL").cloned().unwrap_or_else(|| "".into());
+                if stream.as_str().is_none_or(str::is_empty) {
+                    return None;
+                }
+                let owner = c.get("CameraOwner").and_then(Value::as_str).unwrap_or("");
+                let odot = owner.to_ascii_lowercase().contains("odot")
+                    || owner.to_ascii_lowercase().contains("tripcheck");
+                let name = c.get("Title").and_then(Value::as_str).unwrap_or("Camera");
+                Some(CameraFeature::point(
+                    lon,
+                    lat,
+                    traffic_properties(
+                        "wsdot",
+                        name,
+                        stream,
+                        Value::Null,
+                        if odot { "Oregon" } else { "Washington" },
+                        if odot { "Oregon" } else { "Washington" },
+                        c.pointer("/CameraLocation/RoadName")
+                            .and_then(Value::as_str)
+                            .unwrap_or(""),
+                        c.pointer("/CameraLocation/Direction")
+                            .and_then(Value::as_str)
+                            .unwrap_or(""),
+                        name,
+                    ),
+                ))
+            })
+            .collect())
     }
 }
 

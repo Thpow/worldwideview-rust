@@ -189,11 +189,13 @@ struct FrontendState {
     marketplace_plugins: Vec<Value>,
     pending_unverified_plugins: Vec<Value>,
     unverified_selected: BTreeSet<String>,
+    initial_disabled_builtin_ids: Option<BTreeSet<String>>,
     unverified_dialog_loading: bool,
     plugin_updates: BTreeMap<String, String>,
     checking_plugin_updates: bool,
     updating_plugin: Option<String>,
     plugin_needs_reload: bool,
+    reload_toast_dismissed: bool,
     active_config_tab: String,
     feedback_open: bool,
     feedback_screenshots: Vec<String>,
@@ -2521,6 +2523,45 @@ fn wire_panel_toggles(state: &Rc<RefCell<FrontendState>>) {
     render_panel_toggles(&state.borrow());
 }
 
+fn render_reload_toast(state: &FrontendState) {
+    if let Some(toast) = document().get_element_by_id("reloadToast") {
+        toast
+            .class_list()
+            .toggle_with_force(
+                "hidden",
+                !state.plugin_needs_reload || state.reload_toast_dismissed,
+            )
+            .ok();
+    }
+}
+
+fn wire_reload_toast(state: &Rc<RefCell<FrontendState>>) {
+    if let Some(button) = document()
+        .get_element_by_id("reloadToastReload")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            if let Some(window) = web_sys::window() {
+                window.location().reload().ok();
+            }
+        });
+        button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Some(button) = document()
+        .get_element_by_id("reloadToastDismiss")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let click_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            click_state.borrow_mut().reload_toast_dismissed = true;
+            render_reload_toast(&click_state.borrow());
+        });
+        button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+}
+
 fn render_unverified_dialog(state: &FrontendState) {
     let Some(overlay) = document().get_element_by_id("unverifiedPluginOverlay") else {
         return;
@@ -2684,6 +2725,7 @@ fn render_ui(state: &FrontendState) {
     render_floating_streams(state);
     render_panel_toggles(state);
     render_bottom_panel(state);
+    render_reload_toast(state);
     if let Some(stack) = document().get_element_by_id("alertToastStack") {
         stack.set_inner_html("");
         for toast in &state.alert_toasts {
@@ -5458,6 +5500,21 @@ fn dynamic_plugin_disabled(plugin_id: &str) -> bool {
         .unwrap_or(false)
 }
 
+async fn fetch_disabled_builtin_ids() -> Option<BTreeSet<String>> {
+    let value = fetch_json("/api/marketplace/disabled-builtins")
+        .await
+        .ok()?;
+    Some(
+        value
+            .get("disabledIds")
+            .and_then(Value::as_array)?
+            .iter()
+            .filter_map(Value::as_str)
+            .map(str::to_owned)
+            .collect(),
+    )
+}
+
 async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
     let already_syncing = MARKETPLACE_SYNC_IN_FLIGHT.with(|slot| {
         if *slot.borrow() {
@@ -5469,6 +5526,18 @@ async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
     });
     if already_syncing {
         return;
+    }
+    if let Some(current_disabled) = fetch_disabled_builtin_ids().await {
+        let mut borrowed = state.borrow_mut();
+        if let Some(initial) = borrowed.initial_disabled_builtin_ids.as_ref() {
+            if *initial != current_disabled {
+                borrowed.plugin_needs_reload = true;
+                render_reload_toast(&borrowed);
+            }
+        } else {
+            borrowed.initial_disabled_builtin_ids = Some(current_disabled);
+        }
+        drop(borrowed);
     }
     let Ok(value) = fetch_json("/api/marketplace/load").await else {
         MARKETPLACE_SYNC_IN_FLIGHT.with(|slot| *slot.borrow_mut() = false);
@@ -8015,6 +8084,7 @@ pub fn start() {
     wire_data_config_panel(&state);
     wire_feedback(&state);
     wire_unverified_dialog(&state);
+    wire_reload_toast(&state);
     wire_floating_stream_refresh();
     wire_panel_toggles(&state);
     wire_service_keys(&state);

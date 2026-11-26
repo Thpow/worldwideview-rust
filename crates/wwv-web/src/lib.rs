@@ -5254,6 +5254,7 @@ fn update_auth_ui(session: Option<&Value>) {
         .and_then(Value::as_str)
         .unwrap_or("Sign in");
     set_text("authButton", label);
+    set_hidden("signOutButton", session.is_none());
     set_hidden("authPanel", session.is_some());
 }
 
@@ -5292,6 +5293,24 @@ fn submit_auth(state: Rc<RefCell<FrontendState>>, session_id: String, sign_up: b
             Err(error) => set_text("authMessage", &error),
         }
     });
+}
+
+fn wire_sign_out() {
+    let Some(button) = document()
+        .get_element_by_id("signOutButton")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    else {
+        return;
+    };
+    let onclick = Closure::<dyn FnMut()>::new(move || {
+        spawn_local(async move {
+            let _ = post_json("/api/ba/sign-out", json!({})).await;
+            update_auth_ui(None);
+            set_hidden("authPanel", false);
+        });
+    });
+    button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+    onclick.forget();
 }
 
 fn wire_auth(state: &Rc<RefCell<FrontendState>>, session_id: &str) {
@@ -8542,6 +8561,7 @@ pub fn start() {
     connect_command_stream(state.clone(), session_id.clone());
     schedule_mcp_relay(session_id.clone());
     wire_auth(&state, &session_id);
+    wire_sign_out();
     if let Some(storage) =
         web_sys::window().and_then(|window| window.local_storage().ok().flatten())
     {

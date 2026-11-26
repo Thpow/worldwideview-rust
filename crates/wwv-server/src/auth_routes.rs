@@ -10,7 +10,8 @@ use serde::Deserialize;
 use serde_json::{json, Value};
 use uuid::Uuid;
 use wwv_persistence::{
-    authenticate_password, create_session, create_user_with_password, get_session_user,
+    authenticate_password, create_session, create_user_with_password, delete_session_by_token,
+    get_session_user,
 };
 
 #[derive(Debug, Deserialize)]
@@ -151,6 +152,29 @@ async fn get_session(
         "session": { "token": token },
         "user": user,
     })))
+}
+
+async fn sign_out(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<([(header::HeaderName, String); 1], Json<Value>), (StatusCode, Json<Value>)> {
+    let db = database(&state)?;
+    if let Some(token) = cookie_value(&headers, "better-auth.session_token") {
+        delete_session_by_token(db.pool(), &token)
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "SESSION_DELETE_FAILED",
+                    &err.to_string(),
+                )
+            })?;
+    }
+    let clear = format!(
+        "better-auth.session_token=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0{}",
+        if state.secure_cookies { "; Secure" } else { "" }
+    );
+    Ok(([(header::SET_COOKIE, clear)], Json(json!({"success":true}))))
 }
 
 pub async fn authenticate_session(state: &AppState, headers: &HeaderMap) -> Option<String> {
@@ -348,6 +372,7 @@ pub fn auth_router() -> Router<AppState> {
         .route("/api/ba/sign-up/email", post(sign_up_email))
         .route("/api/ba/sign-in/email", post(sign_in_email))
         .route("/api/ba/get-session", get(get_session))
+        .route("/api/ba/sign-out", post(sign_out))
         .route("/api/ba/session", get(get_session))
         .route(
             "/api/auth/setup-status",

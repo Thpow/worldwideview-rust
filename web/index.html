@@ -25,7 +25,7 @@
         </nav>
         <div class="status">
           <select id="themeSelect" class="theme-select" aria-label="Theme"><option value="dark">Dark</option><option value="black" selected>Black</option><option value="light">Light</option><option value="legacy">Legacy</option><option value="tactical">Tactical</option></select><button id="alertsButton" class="alerts-button" type="button" aria-label="Alerts">Alerts<span id="alertBadge" class="alert-badge hidden">0</span></button>
-          <button id="authButton" class="auth-button" type="button">Sign in</button>
+          <button id="authButton" class="auth-button" type="button">Sign in</button><button id="signOutButton" class="auth-button hidden" type="button" title="Sign Out">Sign Out</button>
           <span id="connectionDot" class="dot offline"></span>
           <span id="connectionText">connecting</span>
         </div>
@@ -227,8 +227,8 @@
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
     <script src="/vendor/hls/hls.min.js"></script>
-    <script src="/cesium-bridge.js?v=0.115.0"></script>
+    <script src="/cesium-bridge.js?v=0.116.0"></script>
     <script src="/api/public-config.js"></script>
-    <script type="module" src="/app.js?v=0.115.0"></script>
+    <script type="module" src="/app.js?v=0.116.0"></script>
   </body>
 </html>

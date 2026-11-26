@@ -192,6 +192,14 @@ pub async fn delete_user_sessions(pool: &PgPool, user_id: &str) -> Result<(), sq
     Ok(())
 }
 
+pub async fn delete_session_by_token(pool: &PgPool, token: &str) -> Result<(), sqlx::Error> {
+    sqlx::query("DELETE FROM session WHERE token=$1")
+        .bind(token)
+        .execute(pool)
+        .await?;
+    Ok(())
+}
+
 pub async fn create_session(
     pool: &PgPool,
     user_id: &str,

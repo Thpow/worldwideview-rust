@@ -1,45 +1,171 @@
-// Narrow Cesium interop surface. Application state and stream logic live in Rust/WASM.
+// Narrow Cesium primitive interop. Application state, stream semantics, and
+// rendering decisions live in Rust/WASM; this file only owns Cesium objects.
 Cesium.Ion.defaultAccessToken = "";
 
 let viewer = null;
+let points = null;
+let billboards = null;
+let labels = null;
 const rendered = new Map();
+const labelRendered = new Map();
+const dotIconCache = new Map();
+const colorCache = new Map();
+const DEFAULT_BILLBOARD_SCALE = 0.7;
 
-function colorFromCss(css, fallback) {
-  try { return Cesium.Color.fromCssColorString(css); } catch { return fallback; }
+function cachedColor(css, fallback = Cesium.Color.CYAN) {
+  if (!css) return fallback;
+  if (!colorCache.has(css)) colorCache.set(css, Cesium.Color.fromCssColorString(css));
+  return colorCache.get(css);
 }
 
 function keyFor(entity) {
   return `${entity.pluginId}/${entity.id}`;
 }
 
-function makeOptions(entity) {
-  const render = entity.render || {};
-  const color = colorFromCss(render.color || "#ffffff", Cesium.Color.WHITE);
-  const altitude = entity.altitude ?? 0;
-  const position = Cesium.Cartesian3.fromDegrees(entity.longitude, entity.latitude, Math.max(0, altitude));
-  const label = entity.label || entity.id;
-  return {
-    id: keyFor(entity),
-    position,
-    point: {
-      pixelSize: render.pixelSize || 8,
-      color,
-      outlineColor: Cesium.Color.BLACK.withAlpha(0.65),
-      outlineWidth: 1,
-      disableDepthTestDistance: Number.POSITIVE_INFINITY,
-    },
-    label: {
-      text: label,
-      font: "11px JetBrains Mono, monospace",
+function defaultPointSize() {
+  return window.matchMedia("(pointer: coarse)").matches ? 12 : 8;
+}
+
+function defaultDotIcon(color, outlineColor, outlineWidth, size) {
+  const fill = color.toCssColorString();
+  const stroke = outlineColor.toCssColorString();
+  const key = `${fill}_${stroke}_${outlineWidth}_${size}`;
+  if (!dotIconCache.has(key)) {
+    const actualSize = size + outlineWidth * 2 + 4;
+    const center = actualSize / 2;
+    const radius = size / 2;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${actualSize}" height="${actualSize}"><circle cx="${center}" cy="${center}" r="${radius}" fill="${fill}" stroke="${stroke}" stroke-width="${outlineWidth}"/></svg>`;
+    dotIconCache.set(key, `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`);
+  }
+  return dotIconCache.get(key);
+}
+
+function effectiveOptions(render) {
+  const options = { ...(render || {}) };
+  if (!options.iconUrl && options.type !== "model") {
+    const color = cachedColor(options.color);
+    const outline = cachedColor(options.outlineColor, Cesium.Color.BLACK);
+    const width = options.outlineWidth || 1;
+    const size = options.size || defaultPointSize();
+    options.iconUrl = defaultDotIcon(color, outline, width, size);
+    options.iconScale = 1.0;
+    options._isAutoSVG = true;
+  }
+  return options;
+}
+
+function removePrimitive(key) {
+  const item = rendered.get(key);
+  if (!item) return;
+  if (item.kind === "billboard") billboards.remove(item.primitive);
+  else points.remove(item.primitive);
+  rendered.delete(key);
+  const label = labelRendered.get(key);
+  if (label) {
+    labels.remove(label);
+    labelRendered.delete(key);
+  }
+}
+
+function upsertPrimitive(row) {
+  const entity = row.entity;
+  const key = row.key || keyFor(entity);
+  const options = effectiveOptions(row.render);
+  const color = cachedColor(options.color);
+  const outline = cachedColor(options.outlineColor, Cesium.Color.BLACK);
+  const altitude = entity.altitude || 0;
+  const position = Cesium.Cartesian3.fromDegrees(entity.longitude, entity.latitude, altitude);
+  const isGroundBased = altitude < 100;
+  const disableDepthTestDistance = isGroundBased
+    ? Number.POSITIVE_INFINITY
+    : options.disableDepthTestDistance;
+  const ddc = options.distanceDisplayCondition
+    ? new Cesium.DistanceDisplayCondition(options.distanceDisplayCondition.near, options.distanceDisplayCondition.far)
+    : undefined;
+  const useBillboard = Boolean(options.iconUrl);
+  const kind = useBillboard ? "billboard" : "point";
+  let item = rendered.get(key);
+
+  if (item && item.kind !== kind) {
+    removePrimitive(key);
+    item = undefined;
+  }
+
+  if (!item) {
+    const common = {
+      position,
+      show: true,
+      scaleByDistance: new Cesium.NearFarScalar(1e6, 1.0, 2e7, 0.5),
+      id: { wwvKey: key, wwvEntity: entity },
+      disableDepthTestDistance,
+      distanceDisplayCondition: ddc,
+    };
+    const primitive = useBillboard
+      ? billboards.add({
+          ...common,
+          image: options.iconUrl,
+          width: 32,
+          height: 32,
+          scale: options.iconScale ?? DEFAULT_BILLBOARD_SCALE,
+          verticalOrigin: Cesium.VerticalOrigin.CENTER,
+          horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
+          rotation: options.rotation ? -Cesium.Math.toRadians(options.rotation) : 0,
+          color: options._isAutoSVG ? Cesium.Color.WHITE : color,
+        })
+      : points.add({
+          ...common,
+          pixelSize: options.size || defaultPointSize(),
+          color,
+          outlineColor: outline,
+          outlineWidth: options.outlineWidth || 1,
+        });
+    item = { primitive, kind };
+    rendered.set(key, item);
+  } else {
+    const primitive = item.primitive;
+    primitive.position = position;
+    primitive.disableDepthTestDistance = disableDepthTestDistance;
+    primitive.distanceDisplayCondition = ddc;
+    if (kind === "billboard") {
+      primitive.image = options.iconUrl;
+      primitive.rotation = options.rotation ? -Cesium.Math.toRadians(options.rotation) : 0;
+      primitive.scale = options.iconScale ?? DEFAULT_BILLBOARD_SCALE;
+      primitive.color = options._isAutoSVG ? Cesium.Color.WHITE : color;
+    } else {
+      primitive.pixelSize = options.size || defaultPointSize();
+      primitive.color = color;
+      primitive.outlineColor = outline;
+      primitive.outlineWidth = options.outlineWidth || 1;
+    }
+  }
+
+  const existingLabel = labelRendered.get(key);
+  if (options.labelText) {
+    const labelOptions = {
+      position,
+      text: options.labelText,
+      font: options.labelFont || "12px Inter, sans-serif",
       fillColor: Cesium.Color.WHITE,
       outlineColor: Cesium.Color.BLACK,
-      outlineWidth: 3,
-      style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-      pixelOffset: new Cesium.Cartesian2(0, -18),
-      distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 8_000_000),
-      disableDepthTestDistance: Number.POSITIVE_INFINITY,
-    },
-  };
+      outlineWidth: 2,
+      verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+      pixelOffset: new Cesium.Cartesian2(0, -12),
+      show: true,
+      id: { wwvKey: key, wwvEntity: entity },
+      disableDepthTestDistance: options.disableDepthTestDistance ?? Number.POSITIVE_INFINITY,
+      translucencyByDistance: new Cesium.NearFarScalar(1e3, 1.0, 5e5, 0.0),
+      distanceDisplayCondition: ddc,
+    };
+    if (existingLabel) {
+      existingLabel.position = position;
+      existingLabel.text = options.labelText;
+    } else {
+      labelRendered.set(key, labels.add(labelOptions));
+    }
+  } else if (existingLabel) {
+    labels.remove(existingLabel);
+    labelRendered.delete(key);
+  }
 }
 
 window.WwvCesiumBridge = {
@@ -61,30 +187,37 @@ window.WwvCesiumBridge = {
       selectionIndicator: false,
     });
     viewer.scene.globe.enableLighting = false;
+    points = viewer.scene.primitives.add(new Cesium.PointPrimitiveCollection());
+    billboards = viewer.scene.primitives.add(new Cesium.BillboardCollection({ scene: viewer.scene }));
+    labels = viewer.scene.primitives.add(new Cesium.LabelCollection({ scene: viewer.scene }));
     viewer.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(-30, 25, 18_000_000), duration: 0 });
   },
-  upsertEntity(entity) {
-    if (!viewer) return;
-    const key = keyFor(entity);
-    const options = makeOptions(entity);
-    const existing = rendered.get(key);
-    if (existing) {
-      existing.position = options.position;
-      existing.point.pixelSize = options.point.pixelSize;
-      existing.point.color = options.point.color;
-      existing.label.text = options.label.text;
-      return;
+  syncEntities(rows) {
+    if (!viewer || !Array.isArray(rows)) return;
+    const current = new Set();
+    for (const row of rows) {
+      const key = row.key || keyFor(row.entity);
+      current.add(key);
+      upsertPrimitive(row);
     }
-    rendered.set(key, viewer.entities.add(options));
+    for (const key of Array.from(rendered.keys())) {
+      if (!current.has(key)) removePrimitive(key);
+    }
+    viewer.scene.requestRender();
+  },
+  upsertEntity(row) {
+    if (!viewer) return;
+    upsertPrimitive(row);
+    viewer.scene.requestRender();
   },
   removeEntity(key) {
-    if (!viewer || !rendered.has(key)) return;
-    viewer.entities.remove(rendered.get(key));
-    rendered.delete(key);
+    if (!viewer) return;
+    removePrimitive(key);
+    viewer.scene.requestRender();
   },
   clearEntities() {
     if (!viewer) return;
-    for (const entity of rendered.values()) viewer.entities.remove(entity);
-    rendered.clear();
+    for (const key of Array.from(rendered.keys())) removePrimitive(key);
+    viewer.scene.requestRender();
   },
 };

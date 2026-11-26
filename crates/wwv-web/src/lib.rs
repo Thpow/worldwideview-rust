@@ -12,7 +12,7 @@ use std::rc::Rc;
 use wasm_bindgen::prelude::*;
 use wasm_bindgen::JsCast;
 use wasm_bindgen_futures::spawn_local;
-use wwv_core::GeoEntity;
+use wwv_core::{GeoEntity, RenderingConfig};
 
 pub mod budget;
 pub mod filters;
@@ -28,6 +28,8 @@ use state::AppStore;
 extern "C" {
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = initGlobe)]
     fn init_globe();
+    #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = syncEntities)]
+    fn sync_entities(rows: JsValue);
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = upsertEntity)]
     fn upsert_entity(entity: JsValue);
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = removeEntity)]
@@ -42,12 +44,15 @@ extern "C" {
 struct ManifestSummary {
     id: String,
     name: String,
+    #[serde(default)]
+    rendering: Option<RenderingConfig>,
 }
 
 #[derive(Default)]
 struct FrontendState {
     store: AppStore,
     layer_names: BTreeMap<String, String>,
+    layer_renderings: BTreeMap<String, RenderingConfig>,
 }
 
 impl FrontendState {
@@ -137,15 +142,6 @@ impl FrontendState {
         self.store.entities_by_plugin.values().map(Vec::len).sum()
     }
 
-    fn entity_keys(&self) -> Vec<String> {
-        self.store
-            .entities_by_plugin
-            .values()
-            .flatten()
-            .map(Self::key)
-            .collect()
-    }
-
     fn entities(&self) -> Vec<&GeoEntity> {
         self.store
             .entities_by_plugin
@@ -184,42 +180,49 @@ fn set_connection(online: bool) {
     );
 }
 
-fn entity_to_js(entity: &GeoEntity) -> JsValue {
-    let mut value = serde_json::to_value(entity).unwrap_or_else(|_| serde_json::json!({}));
-    let magnitude = entity
-        .properties
-        .get("magnitude")
-        .or_else(|| entity.properties.get("mag"))
-        .and_then(Value::as_f64)
-        .unwrap_or(0.0);
-    let (color, pixel_size) = if entity.plugin_id.contains("earthquake") {
-        ("#f97316", (5.0 + magnitude * 1.7).min(18.0))
-    } else if entity.plugin_id.contains("iss") {
-        ("#22d3ee", 10.0)
+fn render_options(entity: &GeoEntity, rendering: Option<&RenderingConfig>) -> Value {
+    let color = rendering
+        .and_then(|config| config.color.clone())
+        .unwrap_or_else(|| "#3b82f6".into());
+    let entity_type = rendering
+        .map(|config| config.entity_type.as_str())
+        .unwrap_or("point");
+    let entity_type = if entity_type == "billboard" {
+        "billboard"
     } else {
-        ("#ffffff", 8.0)
+        "point"
     };
-    value["render"] = serde_json::json!({ "color": color, "pixelSize": pixel_size });
-    value
-        .serialize(&serde_wasm_bindgen::Serializer::json_compatible())
-        .unwrap_or(JsValue::NULL)
+    let size = if rendering.and_then(|config| config.max_entities).is_some() {
+        Value::Null
+    } else {
+        Value::from(6)
+    };
+    serde_json::json!({
+        "type": entity_type,
+        "color": color,
+        "size": size,
+        "iconUrl": rendering.and_then(|config| config.icon.clone()),
+        "labelText": entity.label,
+    })
 }
 
-fn render_entities(state: &FrontendState, previous_keys: &[String]) {
-    let current_keys = state
-        .entity_keys()
-        .into_iter()
-        .collect::<std::collections::HashSet<_>>();
-    for key in previous_keys {
-        if !current_keys.contains(key) {
-            remove_entity(key);
-        }
-    }
+fn render_entities(state: &FrontendState) {
     let mut entities = state.entities();
     entities.sort_by(|a, b| FrontendState::key(a).cmp(&FrontendState::key(b)));
-    for entity in entities {
-        upsert_entity(entity_to_js(entity));
-    }
+    let rows = entities
+        .into_iter()
+        .map(|entity| {
+            serde_json::json!({
+                "key": FrontendState::key(entity),
+                "entity": entity,
+                "render": render_options(entity, state.layer_renderings.get(&entity.plugin_id)),
+            })
+        })
+        .collect::<Vec<_>>();
+    let value = Value::Array(rows)
+        .serialize(&serde_wasm_bindgen::Serializer::json_compatible())
+        .unwrap_or(JsValue::NULL);
+    sync_entities(value);
 }
 
 fn render_ui(state: &FrontendState) {
@@ -280,14 +283,8 @@ fn render_ui(state: &FrontendState) {
 }
 
 fn sync(state: &Rc<RefCell<FrontendState>>) {
-    thread_local! {
-        static PREVIOUS_KEYS: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
-    }
     let borrowed = state.borrow();
-    PREVIOUS_KEYS.with(|keys| {
-        render_entities(&borrowed, &keys.borrow());
-        *keys.borrow_mut() = borrowed.entity_keys();
-    });
+    render_entities(&borrowed);
     render_ui(&borrowed);
 }
 
@@ -311,6 +308,11 @@ async fn refresh_layers(state: Rc<RefCell<FrontendState>>) {
                 if let Ok(manifest) = serde_json::from_value::<ManifestSummary>(row) {
                     let mut borrowed = state.borrow_mut();
                     borrowed.store.init_layer(&manifest.id, true);
+                    if let Some(rendering) = manifest.rendering {
+                        borrowed
+                            .layer_renderings
+                            .insert(manifest.id.clone(), rendering);
+                    }
                     borrowed.layer_names.insert(manifest.id, manifest.name);
                 }
             }

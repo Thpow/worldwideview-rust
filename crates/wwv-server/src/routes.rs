@@ -72,12 +72,13 @@ struct HealthResponse {
     timestamp: DateTime<Utc>,
 }
 
-async fn health() -> Json<HealthResponse> {
-    Json(HealthResponse {
-        status: "ok",
-        version: env!("CARGO_PKG_VERSION"),
-        timestamp: Utc::now(),
-    })
+async fn health(State(state): State<AppState>) -> Json<Value> {
+    Json(json!({
+        "status": "ok",
+        "version": env!("CARGO_PKG_VERSION"),
+        "timestamp": Utc::now(),
+        "seederHealth": state.seeder_health_snapshot(),
+    }))
 }
 
 async fn readiness(State(state): State<AppState>) -> Json<Value> {

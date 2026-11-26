@@ -54,8 +54,20 @@ async fn handle_socket(mut socket: WebSocket, state: AppState) {
                                 | wwv_core::LayerEvent::Error { layer_id, .. } => Some(layer_id.clone()),
                                 wwv_core::LayerEvent::Upsert { entity, .. } => Some(entity.plugin_id.clone()),
                                 wwv_core::LayerEvent::GlobeCommand { .. } => None,
+                                wwv_core::LayerEvent::SeederHealth { layer_id, .. } => {
+                                    Some(layer_id.clone())
+                                }
                             };
                             layer.filter(|layer| subscriptions.contains(layer)).and_then(|layer| {
+                                if let wwv_core::LayerEvent::SeederHealth { health, .. } = &event {
+                                    return Some(json!({
+                                        "type":"status",
+                                        "pluginId":layer,
+                                        "status":if health.last_error.is_some(){"error"}else{"ok"},
+                                        "lastGood":health.last_run,
+                                        "health":health,
+                                    }).to_string());
+                                }
                                 if matches!(event, wwv_core::LayerEvent::Error { .. }) {
                                     Some(json!({
                                         "type":"status",
@@ -111,6 +123,18 @@ async fn handle_socket(mut socket: WebSocket, state: AppState) {
                                 };
                                 if socket.send(Message::Text(frame.to_string().into())).await.is_err() {
                                     break;
+                                }
+                                if let Some(health) = state.seeder_health_snapshot().get(&plugin_id) {
+                                    let status = json!({
+                                        "type":"status",
+                                        "pluginId":plugin_id,
+                                        "status":if health.last_error.is_some(){"error"}else{"ok"},
+                                        "lastGood":health.last_run,
+                                        "health":health,
+                                    });
+                                    if socket.send(Message::Text(status.to_string().into())).await.is_err() {
+                                        break;
+                                    }
                                 }
                             } else if !plugin_id.is_empty() && action == "unsubscribe" {
                                 subscriptions.remove(&plugin_id);

@@ -1,4 +1,4 @@
-use crate::GeoEntity;
+use crate::{GeoEntity, SeederHealth};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -30,6 +30,11 @@ pub enum LayerEvent {
         command: Value,
         emitted_at: DateTime<Utc>,
     },
+    SeederHealth {
+        layer_id: String,
+        health: Box<SeederHealth>,
+        emitted_at: DateTime<Utc>,
+    },
 }
 
 impl LayerEvent {
@@ -51,6 +56,14 @@ impl LayerEvent {
     pub fn globe_command(command: Value) -> Self {
         Self::GlobeCommand {
             command,
+            emitted_at: Utc::now(),
+        }
+    }
+
+    pub fn seeder_health(layer_id: impl Into<String>, health: SeederHealth) -> Self {
+        Self::SeederHealth {
+            layer_id: layer_id.into(),
+            health: Box::new(health),
             emitted_at: Utc::now(),
         }
     }

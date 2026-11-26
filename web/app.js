@@ -99,8 +99,13 @@ window.WwvPluginStreamClient = {
     }
   },
   handleFrame(frame) {
-    if (frame.type !== "data" || !frame.pluginId || frame.payload === undefined) return;
+    if (!frame.pluginId) return;
     const pluginId = this.normalizePluginId(frame.pluginId);
+    if (frame.type === "status") {
+      if (frame.health) window.WwvWasmBridge?.updateSeederHealth?.(pluginId, frame.health);
+      return;
+    }
+    if (frame.type !== "data" || frame.payload === undefined) return;
     const managed = window.WwvPluginRuntime?.plugins?.get(pluginId);
     const plugin = managed?.instance || managed;
     if (!Array.isArray(frame.payload) && typeof frame.payload?.fetchedAt === "string") {

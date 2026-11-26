@@ -52,6 +52,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         info!("DATABASE_URL not set; auth and persistence endpoints return 503");
     }
 
+    state.spawn_seeder_health_collector();
+
     if std::env::var("WWV_ENABLE_LIVE_INGEST").as_deref() == Ok("true") {
         scheduler.start(state.store.clone(), state.bus.clone());
         info!("live ingestion enabled");

@@ -1288,6 +1288,33 @@ fn render_ui(state: &FrontendState) {
         toggle.set_text_content(Some(if enabled { "enabled" } else { "disabled" }));
         let _ = section.append_child(&title);
         let _ = section.append_child(&count);
+        if let Some(health) = state.store.seeder_health.get(&id) {
+            if let Ok(badge) = document().create_element("span") {
+                let (class, label, title_text) = if let Some(error) = &health.last_error {
+                    (
+                        "seeder-health-badge seeder-health-badge--error",
+                        "error",
+                        format!("Seeder error: {error}"),
+                    )
+                } else if health.stale {
+                    (
+                        "seeder-health-badge seeder-health-badge--stale",
+                        "stale",
+                        "Seeder is stale (last run exceeded its expected freshness window)".into(),
+                    )
+                } else {
+                    (
+                        "seeder-health-badge seeder-health-badge--live",
+                        "live",
+                        "Seeder is live".into(),
+                    )
+                };
+                badge.set_class_name(class);
+                badge.set_text_content(Some(label));
+                let _ = badge.set_attribute("title", &title_text);
+                let _ = section.append_child(&badge);
+            }
+        }
         let _ = section.append_child(&toggle);
         let _ = list.append_child(&section);
     }
@@ -2193,6 +2220,22 @@ fn schedule_alert_toast_dismissal(toast_id: String) {
     closure.forget();
 }
 
+async fn refresh_seeder_health(state: Rc<RefCell<FrontendState>>) {
+    if let Ok(value) = fetch_json("/api/health").await {
+        if let Some(entries) = value.get("seederHealth").and_then(Value::as_object) {
+            {
+                let mut borrowed = state.borrow_mut();
+                for (plugin_id, health) in entries {
+                    borrowed
+                        .store
+                        .update_seeder_health(plugin_id, health.clone());
+                }
+            }
+            sync(&state);
+        }
+    }
+}
+
 async fn refresh_alert_rules(state: Rc<RefCell<FrontendState>>) {
     state.borrow_mut().alert_rules_loading = true;
     match fetch_json("/api/alerts").await {
@@ -3023,6 +3066,23 @@ pub fn plugin_error(plugin_id: String, message: String) {
     warn(&format!("plugin {plugin_id} error: {message}"));
 }
 
+#[wasm_bindgen(js_name = updateSeederHealth)]
+pub fn update_seeder_health(plugin_id: String, health: JsValue) {
+    APP_STATE.with(|slot| {
+        let Some(state) = slot.borrow().as_ref().cloned() else {
+            return;
+        };
+        let Ok(patch) = serde_wasm_bindgen::from_value::<Value>(health) else {
+            return;
+        };
+        state
+            .borrow_mut()
+            .store
+            .update_seeder_health(&plugin_id, patch);
+        sync(&state);
+    });
+}
+
 #[wasm_bindgen(js_name = setLayerFetchedAt)]
 pub fn set_layer_fetched_at(plugin_id: &str, fetched_at: &str) {
     APP_STATE.with(|slot| {
@@ -3129,6 +3189,8 @@ pub fn start() {
     spawn_local(async move { sync_marketplace_plugins(marketplace_state).await });
     wire_marketplace_focus_sync(&state);
     let alert_state = state.clone();
+    let health_state = state.clone();
+    spawn_local(async move { refresh_seeder_health(health_state).await });
     spawn_local(async move { refresh_alert_rules(alert_state).await });
     schedule_alert_rules_refresh(state.clone());
     if let Some(button) = document().get_element_by_id("refreshButton") {

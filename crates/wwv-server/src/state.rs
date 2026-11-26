@@ -3,7 +3,7 @@ use serde_json::Value;
 use std::collections::HashMap;
 use std::sync::{Arc, RwLock};
 use std::time::Instant;
-use wwv_core::{DataBus, EntityStore, PluginManifest};
+use wwv_core::{DataBus, EntityStore, LayerEvent, PluginManifest, SeederHealth};
 use wwv_persistence::{ApiKeySigner, Database};
 
 #[derive(Clone)]
@@ -29,6 +29,7 @@ pub struct AppState {
     pub tool_invocations: Arc<RwLock<HashMap<(String, String), Vec<Value>>>>,
     pub tool_results: Arc<RwLock<HashMap<(String, String, String), (Value, i64)>>>,
     pub invocation_owners: Arc<RwLock<HashMap<(String, String, String), i64>>>,
+    pub seeder_health: Arc<RwLock<HashMap<String, SeederHealth>>>,
     pub started_at: Instant,
     pub http_client: reqwest::Client,
     pub database: Option<Database>,
@@ -50,6 +51,7 @@ impl AppState {
             tool_invocations: Arc::new(RwLock::new(HashMap::new())),
             tool_results: Arc::new(RwLock::new(HashMap::new())),
             invocation_owners: Arc::new(RwLock::new(HashMap::new())),
+            seeder_health: Arc::new(RwLock::new(HashMap::new())),
             started_at: Instant::now(),
             http_client: reqwest::Client::new(),
             database: None,
@@ -69,6 +71,35 @@ impl AppState {
         self.api_key_signer = Some(signer);
         self.secure_cookies = secure_cookies;
         self
+    }
+
+    pub fn update_seeder_health(&self, health: SeederHealth) {
+        self.seeder_health
+            .write()
+            .expect("seeder health poisoned")
+            .insert(health.plugin_id.clone(), health);
+    }
+
+    pub fn seeder_health_snapshot(&self) -> HashMap<String, SeederHealth> {
+        self.seeder_health
+            .read()
+            .expect("seeder health poisoned")
+            .clone()
+    }
+
+    pub fn spawn_seeder_health_collector(&self) {
+        let mut receiver = self.bus.subscribe();
+        let registry = self.seeder_health.clone();
+        tokio::spawn(async move {
+            while let Ok(event) = receiver.recv().await {
+                if let LayerEvent::SeederHealth { health, .. } = event {
+                    registry
+                        .write()
+                        .expect("seeder health poisoned")
+                        .insert(health.plugin_id.clone(), *health);
+                }
+            }
+        });
     }
 
     pub fn publish_session_catalog(&self, user_id: &str, session_id: &str, catalog: Value) {

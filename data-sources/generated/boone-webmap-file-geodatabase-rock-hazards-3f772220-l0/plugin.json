@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/w8auYAijfGK1Mydj/arcgis/rest/services/Boone_WebMap_File_Geodatabase/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Rock_Hazards' from 'Boone WebMap File Geodatabase'.",
+  "format": "declarative",
+  "id": "arcgis.3f772220427e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Boone WebMap File Geodatabase \u2014 Rock Hazards",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3f772220427e446fa9b993935a73d6ee",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3f772220427e446fa9b993935a73d6ee",
+    "layerName": "Rock_Hazards",
+    "license": "see upstream item/service terms",
+    "modified": 1750774975000,
+    "numViews": 4894,
+    "owner": "dcmichaels@tva.gov_tva",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/w8auYAijfGK1Mydj/arcgis/rest/services/Boone_WebMap_File_Geodatabase/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

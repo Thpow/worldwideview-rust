@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/LGtNQDlIZBdntoA9/arcgis/rest/services/SNAP_Grocers_Dec_2019/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SNAP_Grocers_Dec_2019' from 'SNAP Food Retail Locations, New Mexico, 2019'. SNAP Grocer Retail Locations According to the USDA as of December 2019. See updated 2022 layer here: https://nmcdc.maps.arcgis.com/home/item.html?id=79018ad311f94af98e1523c47256599e",
+  "format": "declarative",
+  "id": "arcgis.e9d79a3be90e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "SNAP Food Retail Locations, New Mexico, 2019 \u2014 SNAP Grocers Dec 2019",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e9d79a3be90e4246aa9a4ed7b921e72c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e9d79a3be90e4246aa9a4ed7b921e72c",
+    "layerName": "SNAP_Grocers_Dec_2019",
+    "license": "see upstream item/service terms",
+    "modified": 1701402407000,
+    "numViews": 12915,
+    "owner": "EMcRae_NMCDC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/LGtNQDlIZBdntoA9/arcgis/rest/services/SNAP_Grocers_Dec_2019/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

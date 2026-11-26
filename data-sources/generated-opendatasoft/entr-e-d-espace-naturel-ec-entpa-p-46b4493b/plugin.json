@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/ec_entpa_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es localise par un ponctuel les entr\u00e9es des espaces naturels ouverts au public sur le territoire de Bordeaux M\u00e9tropole. Seuls les parcs ayant des entr\u00e9es bien identifi\u00e9es sont concern\u00e9s (par exemple lorsque le parc est clos et poss\u00e8de 2 ou 3 entr\u00e9es). Il n'y a pas de donn\u00e9es lorsque l'espace naturel est tr\u00e8s ouvert (plaine de jeux, for\u00eat, prairie...) Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "geom_err",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "code_commune": "code_commune",
+      "commune": "commune",
+      "geom_err": "geom_err",
+      "geom_o": "geom_o",
+      "gid": "gid",
+      "mdate": "mdate",
+      "rs_ec_parc_s": "rs_ec_parc_s"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ecentpap.46b4493b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Entr\u00e9e d'espace naturel",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ec_entpa_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/ec_entpa_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

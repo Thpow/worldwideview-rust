@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/re_noeudreseau_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente les n\u0153uds r\u00e9seau d\u00e9finit par la CNIG, qui indique que les n\u0153uds sont des points de rupture entre deux tron\u00e7ons d'ouvrage cons\u00e9cutifs. Ils permettent de donner une information fonctionnelle. Ils sont facultatifs (pas d\u2019information topologique port\u00e9e par le mod\u00e8le, rien n\u2019oblige donc \u00e0 disposer de n\u0153uds \u00e0 chaque point de rupture). Les n\u0153uds regroupent les \u00e9l\u00e9ments ponctuels constitutifs du r\u00e9seau. Ce jeu de donn\u00e9e peut \u00eatre mis en relation avec les \u00e9l\u00e9ments repr\u00e9sentant un objet du r\u00e9seau de Bordeaux M\u00e9tropole ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "geom_o",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "geom_err": "geom_err",
+      "geom_o": "geom_o",
+      "gid": "gid",
+      "ident": "ident",
+      "mdate": "mdate",
+      "rs_re_ouvrage_a": "rs_re_ouvrage_a"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.renoeudreseaup.4a3ba642",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Ensemble des \u00e9l\u00e9ments ayant pour fonction une connexion du r\u00e9seau de Bordeaux M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "re_noeudreseau_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/re_noeudreseau_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

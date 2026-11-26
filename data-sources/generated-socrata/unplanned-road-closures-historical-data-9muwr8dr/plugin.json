@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.data.act.gov.au/resource/9muw-r8dr.json?$limit=5000"
+  },
+  "description": "This data set is a record of unplanned road closures within the ACT. This data contains all information recorded since the implementation of an ESRI Survey 123 solution to handle Temporary Traffic Management (TTM) Applications.",
+  "format": "declarative",
+  "id": "socrata.9muwr8dr.a935feaa",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Unplanned Road Closures (Historical Data)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "road",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.data.act.gov.au/d/9muw-r8dr",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "9muw-r8dr",
+    "sourceDomain": "www.data.act.gov.au",
+    "updateStrategy": "poll"
+  }
+}

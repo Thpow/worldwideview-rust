@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoportal.dggs.dnr.alaska.gov/arcgis/rest/services/Hosted/geothermal_springs_2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'geothermal springs' from 'Geothermal Springs Alaska'. Alaska is geothermally active with 97 known thermal springs. It is one of eight states generating electricity from geothermal energy. Alaska's first geothermal power plant at Chena Hot Springs has a generating capacity of 730 kilowatts and began operation in 2006.",
+  "format": "declarative",
+  "id": "arcgis.017974a5bf7a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Geothermal Springs Alaska \u2014 geothermal springs",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "017974a5bf7a4e4ba97e250487231b48",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=017974a5bf7a4e4ba97e250487231b48",
+    "layerName": "geothermal springs",
+    "license": "see upstream item/service terms",
+    "modified": 1784756924000,
+    "numViews": 21196,
+    "owner": "ggs_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://geoportal.dggs.dnr.alaska.gov/arcgis/rest/services/Hosted/geothermal_springs_2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/0HvWfm6i99NZFHqu/arcgis/rest/services/Significant_Weather_Events_Jan2000_Dec2019_View4_Fire/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SigWxEvents_Jan2000_Dec2019' from 'Significant_Weather_Events_Jan2000_Dec2019_View4_Fire'. NWS reported significant weather events from NCDC storm database.",
+  "format": "declarative",
+  "id": "arcgis.85200c0fb905.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Significant Weather Events Jan2000 Dec2019 View4 Fire \u2014 SigWxEvents Jan2000 Dec2019",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "85200c0fb9054aa8a05e16e8f26b78e5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=85200c0fb9054aa8a05e16e8f26b78e5",
+    "layerName": "SigWxEvents_Jan2000_Dec2019",
+    "license": "see upstream item/service terms",
+    "modified": 1589250573000,
+    "numViews": 18240,
+    "owner": "ed.amrhein-tr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/0HvWfm6i99NZFHqu/arcgis/rest/services/Significant_Weather_Events_Jan2000_Dec2019_View4_Fire/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/SignificantWaveHeight/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SWH_Ann_mean_ALL_polygon' from 'Significant Wave Height Annual Climatology'. Annual mean climatology for significant wave height (Hs) . Climatology created using AVISO wave data for years 2007 through 2016.",
+  "format": "declarative",
+  "id": "arcgis.347d5808f090.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Significant Wave Height Annual Climatology \u2014 SWH Ann mean ALL polygon",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "347d5808f09049cfba7726237cf8a2de",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=347d5808f09049cfba7726237cf8a2de",
+    "layerName": "SWH_Ann_mean_ALL_polygon",
+    "license": "see upstream item/service terms",
+    "modified": 1772665162000,
+    "numViews": 9017,
+    "owner": "nccos_msp_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/SignificantWaveHeight/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

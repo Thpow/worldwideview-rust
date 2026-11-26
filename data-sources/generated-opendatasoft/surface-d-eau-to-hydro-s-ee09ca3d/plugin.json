@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/to_hydro_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente sous la forme d'objets surfaciques le r\u00e9seau hydrographique de type Fleuve, Ruisseau, Jalle, Canal, Foss\u00e9, Lac, Bassin Public, Bassin de r\u00e9tention, Zone de gravi\u00e8re sur le territoire de Bordeaux M\u00e9tropole. Il renseigne sur leur d\u00e9nomination, leur nature (artificiel ou naturel), leur r\u00e9gime (eau permanente ou intermittente) et classe suivant l'importance (principale, moyenne ou faible). Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "artifice": "artifice",
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "insee": "insee",
+      "nom": "nom",
+      "regime": "regime",
+      "source": "source",
+      "typea": "typea"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tohydros.ee09ca3d",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Surface d'eau",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "to_hydro_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/to_hydro_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

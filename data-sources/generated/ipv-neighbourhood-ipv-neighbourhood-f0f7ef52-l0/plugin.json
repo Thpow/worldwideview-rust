@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/S9th0jAJ7bqgIRjw/arcgis/rest/services/IPV_NEIGHBOURHOOD/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IPV_NEIGHBOURHOOD' from 'IPV_NEIGHBOURHOOD'. Intimate Partner Violence Map Layer by Neighbourhood",
+  "format": "declarative",
+  "id": "arcgis.f0f7ef5294be.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "IPV Neighbourhood",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f0f7ef5294be4f43a398d7d2c85468b9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f0f7ef5294be4f43a398d7d2c85468b9",
+    "layerName": "IPV_NEIGHBOURHOOD",
+    "license": "see upstream item/service terms",
+    "modified": 1794325991000,
+    "numViews": 7307,
+    "owner": "TorontoPoliceService",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/S9th0jAJ7bqgIRjw/arcgis/rest/services/IPV_NEIGHBOURHOOD/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

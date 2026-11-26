@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/dataset/a29fea1f-3ed7-4257-8bcf-8f6feb996723/resource/aca8c605-8866-47cf-b9af-95044b6ac839/download/20190815-australias-first-points-of-entry-for-vessels.csv"
+  },
+  "description": "Goods may only be landed at certain points. International vessels must comply with the Biosecurity Act 2015 and the First Point of Entry Biosecurity Determinations when entering an Australian port. Approval for the landing of goods must be granted from the department. - Vessels with ships pets are required to arrive at a port that is a first point of entry. - View more information about biosecurity requirements for importing goods is available at http://www.agriculture.gov.au/import - For more details on ship sanitation and certification refer to http://www.agriculture.gov.au/biosecurity/avm/vessels/commercial-vessels/sanitation Please be aware that as of 16 June 2019 there have been changes to the determination of ports which may impact what classes of vessels and goods are permitted to a",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Lat",
+    "longitude": "Lon"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.d52d6becf6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "First Points of Entry (FPOE) for vessels",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "test-dataset-2",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/a29fea1f-3ed7-4257-8bcf-8f6feb996723/resource/aca8c605-8866-47cf-b9af-95044b6ac839/download/20190815-australias-first-points-of-entry-for-vessels.csv",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2019-08-20T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "aca8c605-8866-47cf-b9af-95044b6ac839",
+    "resourceName": "20190815 Australia's first points of entry for vessels.csv",
+    "resourceUrl": "https://data.gov.au/data/dataset/a29fea1f-3ed7-4257-8bcf-8f6feb996723/resource/aca8c605-8866-47cf-b9af-95044b6ac839/download/20190815-australias-first-points-of-entry-for-vessels.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

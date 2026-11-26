@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.pa.gov/d/8p7f-3pj5
 - Portal domain: `data.pa.gov`
 - Resource ID: `8p7f-3pj5`
-- Discovery term: `rail station`
+- Discovery term: `trail`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

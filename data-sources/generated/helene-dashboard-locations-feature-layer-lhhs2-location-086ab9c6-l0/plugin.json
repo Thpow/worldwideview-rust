@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/Lhhs2_location/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lhhs2_location' from 'Helene Dashboard: Locations Feature Layer'. Locations of river gauges and cities used in Hurricane Helene Interactive Dashboard",
+  "format": "declarative",
+  "id": "arcgis.086ab9c6ecc4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Helene Dashboard \u2014 Lhhs2 location",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "086ab9c6ecc4469ea43855720f170c33",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=086ab9c6ecc4469ea43855720f170c33",
+    "layerName": "Lhhs2_location",
+    "license": "see upstream item/service terms",
+    "modified": 1756232931000,
+    "numViews": 15605,
+    "owner": "Jared.Rennie_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/Lhhs2_location/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

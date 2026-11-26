@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/NqGokVvI0NQ6O9Jf/arcgis/rest/services/Havnplan/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Havnplan_Cable_corridors_for_renewable_energy' from 'Havnplan'.",
+  "format": "declarative",
+  "id": "arcgis.f506d285bf65.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Havnplan \u2014 Havnplan Cable corridors for renewable energy",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f506d285bf6542b9b82bc131a8f39b2f",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f506d285bf6542b9b82bc131a8f39b2f",
+    "layerName": "Havnplan_Cable_corridors_for_renewable_energy",
+    "license": "see upstream item/service terms",
+    "modified": 1792756252000,
+    "numViews": 13938,
+    "owner": "BRMC_RambollGlobal",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/NqGokVvI0NQ6O9Jf/arcgis/rest/services/Havnplan/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

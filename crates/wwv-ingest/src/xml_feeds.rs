@@ -135,6 +135,54 @@ pub fn parse_gdacs_rss(xml: &str, plugin_id: &str, limit: usize) -> Vec<GeoEntit
         .collect()
 }
 
+pub fn parse_georss(xml: &str, plugin_id: &str, limit: usize) -> Vec<GeoEntity> {
+    xml.split("<item")
+        .skip(1)
+        .take(limit)
+        .filter_map(|chunk| {
+            let item = chunk
+                .split_once("</item>")
+                .map(|(head, _)| head)
+                .unwrap_or(chunk);
+            let point = tag_value(item, "georss:point")?;
+            let mut parts = point.split_whitespace();
+            let latitude = parts.next()?.parse::<f64>().ok()?;
+            let longitude = parts.next()?.parse::<f64>().ok()?;
+            if !valid_coordinates(latitude, longitude) {
+                return None;
+            }
+            let guid = tag_value(item, "guid")
+                .or_else(|| tag_value(item, "id"))
+                .unwrap_or_else(|| format!("{latitude},{longitude}"));
+            let timestamp = tag_value(item, "pubDate")
+                .or_else(|| tag_value(item, "updated"))
+                .or_else(|| tag_value(item, "dc:date"))
+                .and_then(|value| parse_timestamp_str(&value))
+                .unwrap_or_else(Utc::now);
+            let mut entity = GeoEntity::new(
+                format!("{plugin_id}-{guid}"),
+                plugin_id,
+                latitude,
+                longitude,
+                timestamp,
+            );
+            entity.label = tag_value(item, "title");
+            let mut properties = Map::new();
+            for (key, tag) in [
+                ("description", "description"),
+                ("summary", "summary"),
+                ("link", "link"),
+                ("published", "pubDate"),
+                ("category", "category"),
+            ] {
+                insert_string(&mut properties, key, tag_value(item, tag));
+            }
+            entity.properties = properties;
+            Some(entity)
+        })
+        .collect()
+}
+
 pub fn parse_unesco_world_heritage(xml: &str, plugin_id: &str, limit: usize) -> Vec<GeoEntity> {
     xml.split("<row>")
         .skip(1)
@@ -206,6 +254,16 @@ mod tests {
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].latitude, -63.1);
         assert_eq!(entities[0].longitude, 170.9);
+    }
+
+    #[test]
+    fn parses_georss_point_items() {
+        let xml = r#"<rss><channel><item><title>Bulusan</title><guid>V1</guid><pubDate>Wed, 25 Nov 2026 01:52:01 GMT</pubDate><georss:point>12.769 124.056</georss:point><description>Volcanic unrest</description></item></channel></rss>"#;
+        let entities = parse_georss(xml, "test.georss", 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].latitude, 12.769);
+        assert_eq!(entities[0].longitude, 124.056);
+        assert_eq!(entities[0].label.as_deref(), Some("Bulusan"));
     }
 
     #[test]

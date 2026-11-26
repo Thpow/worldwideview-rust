@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/w3wD6O3UWAqbTJ2Q/arcgis/rest/services/HumaneOfficer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'City/Village/Town Humane Officer' from 'HumaneOfficer'. Appointed humane officers in Wisconsin.",
+  "format": "declarative",
+  "id": "arcgis.04f15d1d6ce4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "City/Village/Town Humane Officer",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "04f15d1d6ce4462f88479fedbd23e64d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=04f15d1d6ce4462f88479fedbd23e64d",
+    "layerName": "City/Village/Town Humane Officer",
+    "license": "see upstream item/service terms",
+    "modified": 1535489219000,
+    "numViews": 4188,
+    "owner": "JonLaa_WIDATCP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/w3wD6O3UWAqbTJ2Q/arcgis/rest/services/HumaneOfficer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/7J7xKhWzm5wnlQir/arcgis/rest/services/FTRP_07_14_2024_WFL1/FeatureServer/19/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ferryWaypoint' from 'FTRP 07 14 2024_WFL1'. San Francisco Bay Region Ferry Traffic Routing Protocol with Richmond routes added.",
+  "format": "declarative",
+  "id": "arcgis.6dc5ac03020d.l19",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "ferry Waypoint",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6dc5ac03020d43d7b8026b662bf7361d",
+    "arcgisLayerId": 19,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6dc5ac03020d43d7b8026b662bf7361d",
+    "layerName": "ferryWaypoint",
+    "license": "see upstream item/service terms",
+    "modified": 1736394913000,
+    "numViews": 4375,
+    "owner": "Scotthumphrey",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/7J7xKhWzm5wnlQir/arcgis/rest/services/FTRP_07_14_2024_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

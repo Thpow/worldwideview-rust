@@ -1,4 +1,4 @@
-# ACT Lakes and Rivers Water Quality
+# ACT Lakes and Rivers Water Quality (www.data.act.gov.au)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

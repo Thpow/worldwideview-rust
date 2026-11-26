@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/filaire-de-circulation/exports/json?limit=5000"
+  },
+  "description": " Le filaire de circulation est la description la plus fine d\u2019un \u00e9l\u00e9ment de circulation (automobile, pi\u00e9tonne, cycle\u2026). Il est constitu\u00e9 de sous tron\u00e7ons, d\u00e9coup\u00e9s d\u00e8s qu\u2019un attribut s\u00e9mantique l\u2019exige. Des informations d'adressage (nom de la voie, classement administratif...) ainsi que les d\u00e9coupages territoriaux (commune, quartier...) sont \u00e9galement d\u00e9crits. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune_droit",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "etat": "etat",
+      "id_sous_troncon": "id_sous_troncon",
+      "id_troncon": "id_troncon",
+      "nature": "nature",
+      "niveau": "niveau",
+      "numero_commune_droit": "numero_commune_droit",
+      "numero_commune_gauche": "numero_commune_gauche",
+      "source_geometrique": "source_geometrique"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.filairedecirculation.71284b05",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Filaire de circulation",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "filaire-de-circulation",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/filaire-de-circulation/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

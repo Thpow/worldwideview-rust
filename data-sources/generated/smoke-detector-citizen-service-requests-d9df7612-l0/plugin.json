@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qDOnMQ2aoGtLgVxL/arcgis/rest/services/Smoke_Detector/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Citizen Service Requests' from 'Smoke Detector'. General service request hosted service from AGOL Template for AMS (City Works) use of Crowd Source Reporter App.",
+  "format": "declarative",
+  "id": "arcgis.d9df76126e49.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Smoke Detector \u2014 Citizen Service Requests",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d9df76126e4941768abb448b27d98361",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d9df76126e4941768abb448b27d98361",
+    "layerName": "Citizen Service Requests",
+    "license": "see upstream item/service terms",
+    "modified": 1747152377000,
+    "numViews": 8486,
+    "owner": "CWPflugerville",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qDOnMQ2aoGtLgVxL/arcgis/rest/services/Smoke_Detector/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

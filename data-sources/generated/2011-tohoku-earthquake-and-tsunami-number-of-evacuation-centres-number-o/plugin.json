@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/XqaKEQIgV03geG0E/arcgis/rest/services/Number_of_Evacuation_Centres/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Number of Evacuation Centres' from '2011 Tohoku Earthquake and Tsunami - Number of Evacuation Centres'. This layer shows all the number of evacuation centres across prefectures affected by the 2011 Tohoku Earthquake and Tsunami. These were set up from 6 April 2011 to 13 February 2012. ",
+  "format": "declarative",
+  "id": "arcgis.cebe260b3a3b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "2011 Tohoku Earthquake and Tsunami - Number of Evacuation Centres",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cebe260b3a3b4ebdbbe0ad31dde021aa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cebe260b3a3b4ebdbbe0ad31dde021aa",
+    "layerName": "Number of Evacuation Centres",
+    "license": "see upstream item/service terms",
+    "modified": 1568606308000,
+    "numViews": 20545,
+    "owner": "GY_admin7",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/XqaKEQIgV03geG0E/arcgis/rest/services/Number_of_Evacuation_Centres/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

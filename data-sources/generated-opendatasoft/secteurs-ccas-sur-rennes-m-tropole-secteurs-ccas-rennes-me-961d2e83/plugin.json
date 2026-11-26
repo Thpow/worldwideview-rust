@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/secteurs_ccas_rennes_metropole/exports/json?limit=5000"
+  },
+  "description": "Cette couche contient les p\u00e9rim\u00e8tres d'action des diff\u00e9rents CCAS pr\u00e9sents sur le territoire de Rennes M\u00e9tropole. Sur Rennes, ce sont 6 secteurs CCAS certains regroupant 2 quartiers chacun. Pour les autres communes de la M\u00e9tropole, le CCAS indiqu\u00e9 correspond au site o\u00f9 se renseigner pour avoir des informations en mati\u00e8re d'aides sociales (en g\u00e9n\u00e9ral la mairie de la commune concern\u00e9e sauf pour le CIAS \u00e0 l'Ouest de Rennes qui regroupent plusieurs communes). Parmi les attributs d\u00e9crivant la couche : - nom_ctr_social = nom du CCAS ; - secteur_ccas = identifiant du CCAS ; - num_quartier = num\u00e9ro du quartier (uniquement sur Rennes) ; - quartier = nom du quartier (uniquement sur Rennes) ; - id_org = identifiant de l'organisme CCAS dans la couche de donn\u00e9es Organismes de la base de donn\u00e9es Sites &",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_ctr_social",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "commune": "commune",
+      "gml_id": "gml_id",
+      "id": "id",
+      "nom_ctr_social": "nom_ctr_social",
+      "num_quartier": "num_quartier",
+      "quartier": "quartier",
+      "secteur_ccas": "secteur_ccas"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.secteursccasrennesmetropole.961d2e83",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Secteurs CCAS sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "secteurs_ccas_rennes_metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/secteurs_ccas_rennes_metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

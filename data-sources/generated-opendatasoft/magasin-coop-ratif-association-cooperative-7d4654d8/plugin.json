@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/association_cooperative/exports/json?limit=5000"
+  },
+  "description": " Associations coop\u00e9ratives pour la carte des approvisionnements en circuits courts. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "commune": "commune",
+      "contact": "contact",
+      "email": "email",
+      "lieu_de_distribution": "lieu_de_distribution",
+      "logo": "logo",
+      "nom": "nom",
+      "site": "site"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.associationcooperative.7d4654d8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Magasin coop\u00e9ratif",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "association_cooperative",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/association_cooperative/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

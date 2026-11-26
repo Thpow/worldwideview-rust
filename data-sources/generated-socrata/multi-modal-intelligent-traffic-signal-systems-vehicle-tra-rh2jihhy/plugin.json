@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://datahub.transportation.gov/resource/rh2j-ihhy.json?$limit=5000"
+  },
+  "description": "Data were collected during the Multi-Modal Intelligent Transportation Signal Systems (MMITSS) study. MMITSS is a next-generation traffic signal system that seeks to provide a comprehensive traffic information framework to service all modes of transportation. The Vehicle Trajectories file is populated with basic safety messages received from equipped vehicle within the communication range of an Roadside Equipment (RSEs).  The data also contains elements that communicate additional details about the vehicle that is used for vehicle safety applications, and elements that communicate specific items of a vehicle\u2018s status that are used in data event snapshots which are gathered and periodically reported to an RSEs. These data are transmitted at a rate of 10 Hz.\r \r NOTE: All extra attachments are",
+  "format": "declarative",
+  "id": "socrata.rh2jihhy.2c278b5f",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Multi-Modal Intelligent Traffic Signal Systems Vehicle Trajectories for Roadside Equipment",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic signal",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.transportation.gov/d/rh2j-ihhy",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "rh2j-ihhy",
+    "sourceDomain": "datahub.transportation.gov",
+    "updateStrategy": "poll"
+  }
+}

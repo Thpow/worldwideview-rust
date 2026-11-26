@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/bruit_a_fer_lna_ems2017/exports/json?limit=5000"
+  },
+  "description": " Carte de bruit des zones expos\u00e9es au bruit ferroviaire pour l'indicateur Ln (nuit). Mill\u00e9sime 2017 Une information compl\u00e8te sur le bruit est disponible sur les pages d\u00e9di\u00e9es de strasbourg.eu ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "db_lo",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "db_hi": "db_hi",
+      "db_lo": "db_lo"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bruitaferlnaems2017.5ad5775a",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Bruit 2017 - Zones expos\u00e9es au bruit ferroviaire (nuit)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bruit_a_fer_lna_ems2017",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/bruit_a_fer_lna_ems2017/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

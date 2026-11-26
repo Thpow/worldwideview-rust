@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.donneesquebec.ca/recherche/dataset/5db8415e-89eb-4b5f-a086-692bfb72d929/resource/534dd28b-8ed7-4163-a0b2-ec310e21368a/download/apaisement-de-la-circulation.csv"
+  },
+  "description": "Location of installations aimed at slowing traffic on the territory of the City of Repentigny.**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "fieldMapping": {
+    "id": "ID",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.fb838d0637",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Traffic calming measure \u2014 Calming the traffic (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "5db8415e-89eb-4b5f-a086-692bfb72d929",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.donneesquebec.ca/recherche/dataset/5db8415e-89eb-4b5f-a086-692bfb72d929/resource/534dd28b-8ed7-4163-a0b2-ec310e21368a/download/apaisement-de-la-circulation.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-05-27T18:35:07.304802",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "a43e09a9-3fb6-49d1-89f3-24b02c943b2e",
+    "resourceName": "Calming the traffic",
+    "resourceUrl": "https://www.donneesquebec.ca/recherche/dataset/5db8415e-89eb-4b5f-a086-692bfb72d929/resource/534dd28b-8ed7-4163-a0b2-ec310e21368a/download/apaisement-de-la-circulation.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

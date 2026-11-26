@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://donnees.montreal.ca/dataset/224948ab-167c-4727-a663-25d2495a40a0/resource/0d2582fb-8bb8-44c6-a55f-bf4ffb3ae53e/download/gbdouble.json"
+  },
+  "description": "The double geobase is presented as a projection of the geobase's filamentary network that approximately simulates the boundaries of sidewalks and curbs. The [geobase poles] (/city-of-montreal/geobase-pole), a punctual representation of the left and right sides of segmented sections of the road network, are also available on the portal. The [Snow Planner API] (https://donnees.montreal.ca/ville-de-montreal/deneigement) refers to a static version of the double geobase data extracted at the beginning of the season. To monitor the changes made during the winter season, you can refer to the following data sets: [Geobase - section management] (https://donnees.montreal.ca/ville-de-montreal/geobase-gestion-troncon) and [Geobase - destroyed sections] (https://donnees.montreal.ca/ville-de-montreal/ge",
+  "format": "declarative",
+  "id": "ckan-open.canada.565bd9e405",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Dual geobase - street sides of the road network (static)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "224948ab-167c-4727-a663-25d2495a40a0",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://donnees.montreal.ca/dataset/224948ab-167c-4727-a663-25d2495a40a0/resource/0d2582fb-8bb8-44c6-a55f-bf4ffb3ae53e/download/gbdouble.json",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-11-25T19:02:40.436576",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "23cf84ee-d7f9-4ac9-8a6b-8c6d5dae5f5c",
+    "resourceName": "Double geobase - 2026-2027",
+    "resourceUrl": "https://donnees.montreal.ca/dataset/224948ab-167c-4727-a663-25d2495a40a0/resource/0d2582fb-8bb8-44c6-a55f-bf4ffb3ae53e/download/gbdouble.json",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

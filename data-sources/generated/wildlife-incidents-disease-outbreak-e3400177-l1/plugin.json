@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/CmINIEzurW7Tagtl/arcgis/rest/services/WildlifeIncidents/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Disease Outbreak' from ' Wildlife Incidents'. KWS",
+  "format": "declarative",
+  "id": "arcgis.e340017774d0.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Wildlife Incidents \u2014 Disease Outbreak",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e340017774d0458f9004cd59d7e6fe90",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e340017774d0458f9004cd59d7e6fe90",
+    "layerName": "Disease Outbreak",
+    "license": "see upstream item/service terms",
+    "modified": 1575886865000,
+    "numViews": 14174,
+    "owner": "BarbaraSj",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/CmINIEzurW7Tagtl/arcgis/rest/services/WildlifeIncidents/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

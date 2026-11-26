@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/Nt9PzCzX9tz2k5Lq/arcgis/rest/services/sir_poly_agence/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'sir_poly_agence' from 'POLYGONE_AGENCES_CD76_20210616'. Limite administratives des agences des routes du D\u00e9partement de la Seine-Maritime",
+  "format": "declarative",
+  "id": "arcgis.8f8752ea8929.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "sir poly agence",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8f8752ea8929401ab42278d546b63d81",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8f8752ea8929401ab42278d546b63d81",
+    "layerName": "sir_poly_agence",
+    "license": "see upstream item/service terms",
+    "modified": 1628170398000,
+    "numViews": 23770,
+    "owner": "opendata76",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/Nt9PzCzX9tz2k5Lq/arcgis/rest/services/sir_poly_agence/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

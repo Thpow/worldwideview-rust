@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/i3mLmgyL55IkFf81/arcgis/rest/services/ABQ_Displacement_Index_WFL1/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Interstates' from 'ABQ Displacement Index_WFL1'. ABQ Displacement Index by MRMPO",
+  "format": "declarative",
+  "id": "arcgis.e0aa8e02be3f.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "ABQ Displacement Index \u2014 Interstates",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e0aa8e02be3f4fd5a133a0a8e326a39a",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e0aa8e02be3f4fd5a133a0a8e326a39a",
+    "layerName": "Interstates",
+    "license": "see upstream item/service terms",
+    "modified": 1790781088000,
+    "numViews": 11705,
+    "owner": "cthomas_MRMPO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/i3mLmgyL55IkFf81/arcgis/rest/services/ABQ_Displacement_Index_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/boulangeries-qui-proposent-la-baguette-des-franciliens/exports/json?limit=5000"
+  },
+  "description": " Boulangeries achetant la farine \"\u00c9motion\" des Moulins des Chars dans le Val-d'Oise (95). Cette farine Label Rouge est aujourd'hui issue \u00e0 50 % de bl\u00e9 d'\u00cele-de-France. D\u00e8s septembre 2019, elle sera 100% francilienne. Pour en savoir plus : une baguette des Franciliens garantie \u00e0 100 % \u00ab Produit en \u00cele-de-France \u00bb ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "result_name",
+    "latitude": "localisation.lat",
+    "longitude": "localisation.lon",
+    "properties": {
+      "adresse": "adresse",
+      "cp": "cp",
+      "ex_adr1_tiers_facture": "ex_adr1_tiers_facture",
+      "ex_adr2_tiers_facture": "ex_adr2_tiers_facture",
+      "ex_client": "ex_client",
+      "ex_ville": "ex_ville",
+      "nom": "nom",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.boulangeriesquiproposentlabaguettede.4bcf1f89",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Boulangeries qui proposent la baguette des franciliens",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "boulangeries-qui-proposent-la-baguette-des-franciliens",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "localisation",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/boulangeries-qui-proposent-la-baguette-des-franciliens/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

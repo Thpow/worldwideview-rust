@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.winnipeg.ca/resource/g3p4-h83y.json?$limit=5000"
+  },
+  "description": "This dataset provides address-level snow clearing status and parking ban information for residential streets, back lanes, and walkways in the City of Winnipeg. It includes current clearing status, descriptive status text, applicable parking bans (current and upcoming), and associated block and street context. The data mirrors what is currently used for the City\u2019s public snow clearing map and is intended to support citizen-facing tools and dashboards.",
+  "format": "declarative",
+  "id": "socrata.g3p4h83y.59df438d",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Snow Clearing Status and Winter Parking Bans (Address-Level)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "snow plow",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.winnipeg.ca/d/g3p4-h83y",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "g3p4-h83y",
+    "sourceDomain": "data.winnipeg.ca",
+    "updateStrategy": "poll"
+  }
+}

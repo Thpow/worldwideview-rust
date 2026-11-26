@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/r4A0V7UzH9fcLVvv/arcgis/rest/services/Avalanche_Paths_Public_View/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AvalanchePaths' from 'Avalanche Paths Public View'.",
+  "format": "declarative",
+  "id": "arcgis.4b5f0d1f8b7f.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Avalanche Paths Public View \u2014 Avalanche Paths",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4b5f0d1f8b7f4c4eb8778666c75cbf62",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4b5f0d1f8b7f4c4eb8778666c75cbf62",
+    "layerName": "AvalanchePaths",
+    "license": "see upstream item/service terms",
+    "modified": 1712155782000,
+    "numViews": 6513,
+    "owner": "AKDOT_AVALANCHE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/r4A0V7UzH9fcLVvv/arcgis/rest/services/Avalanche_Paths_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

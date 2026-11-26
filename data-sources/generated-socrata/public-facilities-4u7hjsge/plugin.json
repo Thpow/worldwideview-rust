@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.brla.gov/resource/4u7h-jsge.json?$limit=5000"
+  },
+  "description": "This dataset contains information and addresses for all City-Parish facilities.",
+  "format": "declarative",
+  "id": "socrata.4u7hjsge.94644474",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Public Facilities",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "community center",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.brla.gov/d/4u7h-jsge",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "4u7h-jsge",
+    "sourceDomain": "data.brla.gov",
+    "updateStrategy": "poll"
+  }
+}

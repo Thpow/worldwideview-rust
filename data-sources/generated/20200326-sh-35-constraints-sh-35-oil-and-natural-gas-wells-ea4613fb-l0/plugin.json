@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/20200326_SH_35_Constraints/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SH_35_Oil_and_Natural_Gas_Wells' from '20200326_SH_35_Constraints'. Constraints Map",
+  "format": "declarative",
+  "id": "arcgis.ea4613fb3e7b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "SH 35 Oil and Natural Gas Wells",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ea4613fb3e7b49c5a0850304d031987e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ea4613fb3e7b49c5a0850304d031987e",
+    "layerName": "SH_35_Oil_and_Natural_Gas_Wells",
+    "license": "see upstream item/service terms",
+    "modified": 1744051176000,
+    "numViews": 21293,
+    "owner": "anhernandez@hntb.com_HNTBCorp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/20200326_SH_35_Constraints/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

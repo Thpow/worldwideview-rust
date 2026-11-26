@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://warehouse.ausseabed.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ausseabed%3ASeabed_Sediments_Collection&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The MARine Sediment (MARS) database contains detailed information on seabed sediment characteristics for samples collected from Australia's marine jurisdiction, including the Australian Antarctic Territory. It is an important scientific resource that includes sediment properties from seabed and sub-seabed samples spanning coastal, continental shelf and deep sea locations. Analytical properties include grain size, carbonate content, mineralogy, geochemical properties and age determinations. MARS currently holds approximately 100,000 sample records and new data are being added as they become available. Please contact us at ausseabed@ga.gov.au if you wish to contribute marine sediment data to the MARS database.",
+  "format": "declarative",
+  "id": "ckan-open.australia.ad9664162c",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Marine Sediments (MARS) Database \u2014 Seabed Sediments Collectio",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "marine-sediments-mars-database7",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://warehouse.ausseabed.gov.au/geoserver/wfs",
+    "license": "notspecified",
+    "modified": "2026-03-07T08:52:56.200682",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "eda285c2-86fa-422b-8401-d1200e48e92c",
+    "resourceName": "MARS WFS webservices (please select Featuretype: \u2018ausseabed:Seabed_Sediments_Collection\u2019)",
+    "resourceUrl": "https://warehouse.ausseabed.gov.au/geoserver/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "ausseabed:Seabed_Sediments_Collection",
+    "wfsVersion": "2.0.0"
+  }
+}

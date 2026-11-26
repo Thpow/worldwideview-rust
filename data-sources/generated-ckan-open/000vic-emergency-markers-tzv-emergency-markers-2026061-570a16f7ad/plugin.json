@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.gov.au/data/dataset/39183381-79c8-4b56-9102-263ad6fd7086/resource/6fbbdbc0-8277-4798-b9ff-80a5636c22d2/download/tzv_emergency_markers_20260611.geojson.json"
+  },
+  "description": "Triple Zero Victoria (previously known as ESTA) . Emergency markers look like a street sign, have three letters and three numbers and have a green background and white text. Emergency markers are spaced at regular intervals within metropolitan Melbourne. Emergency markers enable the exact location of a Triple Zero Victoria (000) caller to be accurately identified. Markers are more than just signs. They are supported by GPS co- ordinates and within EST linked to an internal dataset of directional instructions enabling EST operators to provide directional information to police, fire, ambulance and VICSES advising of obstructions such as locked gates, road closures and quickest access points.",
+  "format": "declarative",
+  "id": "ckan-open.australia.570a16f7ad",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "000VIC Emergency Markers (81cc69)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "em",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/39183381-79c8-4b56-9102-263ad6fd7086/resource/6fbbdbc0-8277-4798-b9ff-80a5636c22d2/download/tzv_emergency_markers_20260611.geojson.json",
+    "license": "Creative Commons Attribution Share Alike 4.0 International",
+    "modified": "2026-06-11T06:20:04.232574",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "6fbbdbc0-8277-4798-b9ff-80a5636c22d2",
+    "resourceName": "TZV_EMERGENCY_MARKERS_20260611.geojson",
+    "resourceUrl": "https://data.gov.au/data/dataset/39183381-79c8-4b56-9102-263ad6fd7086/resource/6fbbdbc0-8277-4798-b9ff-80a5636c22d2/download/tzv_emergency_markers_20260611.geojson.json",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

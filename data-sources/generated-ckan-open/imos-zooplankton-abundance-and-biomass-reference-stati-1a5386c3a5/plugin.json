@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://geoserver-123.aodn.org.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=imos%3Abgc_zooplankton_abundance_copepods_data&outputFormat=json&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "This dataset comprises the zooplankton abundance and biomass measurements from samples collected at the Integrated Marine Observing Systems (IMOS) National Reference Stations (NRS) and other repeatedly sampled stations. For information on using the data from the NRS stations please refer to Eriksen et al. 2019. It is advised that anyone using this data should read this methodology or contact the project contact person to understand the nuances of each sampling and analysis chain. The data are made available in binned products for ease of use. As taxonomy changes over time and the ability of analysts improves with training more and more species can be identified over time. The products account for these changes and for real absences from the samples. A 0 abundance means that the species was",
+  "format": "declarative",
+  "id": "ckan-open.australia.1a5386c3a5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "IMOS - Zooplankton Abundance and Biomass (reference stations) \u2014 bgc zooplankton abundance raw",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "imos-zooplankton-abundance-and-biomass-reference-stations",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://geoserver-123.aodn.org.au/geoserver/ows",
+    "license": "notspecified",
+    "modified": "2026-03-30T03:07:20.409883",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "d1151ee7-47ba-4c19-a9e2-62ebdcb031d2",
+    "resourceName": "imos:bgc_zooplankton_abundance_raw_data",
+    "resourceUrl": "http://geoserver-123.aodn.org.au/geoserver/ows",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "imos:bgc_zooplankton_abundance_copepods_data",
+    "wfsVersion": "2.0.0"
+  }
+}

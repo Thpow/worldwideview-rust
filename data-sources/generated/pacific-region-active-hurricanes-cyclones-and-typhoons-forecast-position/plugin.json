@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/US2CQcYoshdQ3Zaf/arcgis/rest/services/Pacific_Region_Active_Hurricanes_Cyclones_and_Typhoons/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Forecast_Position' from 'Pacific Region Active Hurricanes Cyclones and Typhoons'. This layer describes the observed path, forecast track, and intensity of tropical cyclone activity (hurricanes, typhoons, cyclones) from the National Hurricane Center (NHC) and Joint Typhoon Warning Center (JTWC).",
+  "format": "declarative",
+  "id": "arcgis.871312a13c07.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Pacific Region Active Hurricanes Cyclones and Typhoons \u2014 Forecast Position",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "871312a13c074923b2953b5714008d62",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=871312a13c074923b2953b5714008d62",
+    "layerName": "Forecast_Position",
+    "license": "see upstream item/service terms",
+    "modified": 1719427522000,
+    "numViews": 8205,
+    "owner": "dkaragulle_pacificcore",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/US2CQcYoshdQ3Zaf/arcgis/rest/services/Pacific_Region_Active_Hurricanes_Cyclones_and_Typhoons/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

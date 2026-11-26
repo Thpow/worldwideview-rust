@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/HmXX14BUtsRH0WH5/arcgis/rest/services/SarM5/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GBRROI_POI_CitiesOfSanctuary_CityOfSanctuary_20210312' from 'Cities Of Sanctuary (UK and RoI)'. City of Sanctuary locations- estimated from named locations on website",
+  "format": "declarative",
+  "id": "arcgis.31b4550f6ccf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Cities Of Sanctuary (UK and RoI)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "31b4550f6ccf4a0d9f78b735edd21d62",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=31b4550f6ccf4a0d9f78b735edd21d62",
+    "layerName": "GBRROI_POI_CitiesOfSanctuary_CityOfSanctuary_20210312",
+    "license": "see upstream item/service terms",
+    "modified": 1749032352000,
+    "numViews": 5722,
+    "owner": "GIS_IM_Team",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/HmXX14BUtsRH0WH5/arcgis/rest/services/SarM5/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

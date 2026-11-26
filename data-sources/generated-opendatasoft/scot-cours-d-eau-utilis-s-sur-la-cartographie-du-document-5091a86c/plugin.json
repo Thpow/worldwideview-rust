@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/scot-cours-deau-utilises-sur-la-cartographie-du-document-dorientations-et-dobjec/exports/json?limit=5000"
+  },
+  "description": "Cette couche de lignes repr\u00e9sente les cours d'eau pr\u00e9sents sur le territoire du Pays de Rennes. Conform\u00e9ment aux SAGE, les zones humides et cours d\u2019eau du territoire sont recens\u00e9es et prot\u00e9g\u00e9es. A l\u2019\u00e9chelon local, les inventaires des zones humides et cours d\u2019eau sont r\u00e9alis\u00e9s ou consolid\u00e9s lors de l\u2019\u00e9laboration, la r\u00e9vision ou la modification des documents d\u2019urbanisme. Ce document veille \u00e0 adopter des dispositions sp\u00e9cifiques \u00e0 ces zones permettant d\u2019emp\u00eacher toute forme d\u2019occupation des sols susceptible d\u2019entra\u00eener leur destruction ou de nature \u00e0 compromettre leurs fonctionnalit\u00e9s. Cette donn\u00e9e est \u00e0 utiliser avec les autres couches constituant le SCoT du Pays de Rennes. Elle est \u00e0 consulter \u00e0 l'\u00e9chelle du 1:50000\u00e8me.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "nature": "nature",
+      "objectid": "objectid",
+      "st_length_shape": "st_length_shape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.scotcoursdeauutilisessurlacartograph.5091a86c",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "SCoT - Cours d'eau utilis\u00e9s sur la cartographie du Document d'Orientations et d'Objectif du",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "scot-cours-deau-utilises-sur-la-cartographie-du-document-dorientations-et-dobjec",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/scot-cours-deau-utilises-sur-la-cartographie-du-document-dorientations-et-dobjec/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/rLkpFp1GxgPDr9HL/arcgis/rest/services/Water_mains/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water_mains' from 'Water mains'. Water mains for the District of West Vancouver. ",
+  "format": "declarative",
+  "id": "arcgis.fa151a27cc06.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Water mains",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fa151a27cc064595a4fe813480cb7d29",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fa151a27cc064595a4fe813480cb7d29",
+    "layerName": "Water_mains",
+    "license": "see upstream item/service terms",
+    "modified": 1608686072000,
+    "numViews": 22607,
+    "owner": "dsfgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/rLkpFp1GxgPDr9HL/arcgis/rest/services/Water_mains/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

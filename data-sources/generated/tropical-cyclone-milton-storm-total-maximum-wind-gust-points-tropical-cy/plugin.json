@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FL_MaxWindAnalysis_20241009_1200_20241010_1200_Points/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tropical Cyclone Milton Storm-Total Maximum Wind Gust Points' from 'Tropical Cyclone Milton Storm-Total Maximum Wind Gust Points'. Tropical Cyclone Milton Storm-Total Maximum Wind Gust Points since 8am ET Wednesday October 9th, 2024.",
+  "format": "declarative",
+  "id": "arcgis.8a4b5dcc8991.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Tropical Cyclone Milton Storm-Total Maximum Wind Gust Points \u2014 Tropical Cyclone Milton",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8a4b5dcc89914c789e99fde248a39bd9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8a4b5dcc89914c789e99fde248a39bd9",
+    "layerName": "Tropical Cyclone Milton Storm-Total Maximum Wind Gust Points",
+    "license": "see upstream item/service terms",
+    "modified": 1745610378000,
+    "numViews": 16194,
+    "owner": "NWS.GISMutualAid_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/FL_MaxWindAnalysis_20241009_1200_20241010_1200_Points/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

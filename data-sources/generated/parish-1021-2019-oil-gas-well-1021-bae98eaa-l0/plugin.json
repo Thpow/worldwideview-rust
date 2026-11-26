@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/mYjQzrgIZpZWPtyo/arcgis/rest/services/Parish_1021_2019/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1999"
+  },
+  "description": "ArcGIS FeatureServer layer 'oil_gas_well_1021' from 'Parish_1021_2019'.",
+  "format": "declarative",
+  "id": "arcgis.bae98eaab551.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "oil gas well 1021",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1999
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bae98eaab5514aed90d641fabc452214",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bae98eaab5514aed90d641fabc452214",
+    "layerName": "oil_gas_well_1021",
+    "license": "see upstream item/service terms",
+    "modified": 1571650070000,
+    "numViews": 9192,
+    "owner": "Leibowivz",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/mYjQzrgIZpZWPtyo/arcgis/rest/services/Parish_1021_2019/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

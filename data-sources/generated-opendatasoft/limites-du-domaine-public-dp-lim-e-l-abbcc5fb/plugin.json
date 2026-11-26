@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/dp_lim_e_l/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es, produit par Bordeaux M\u00e9tropole, repr\u00e9sente par un lin\u00e9aire les limites du domaine public relatif \u00e0 l'emprise des voies publiques telles que les rues, les places publiques, les routes nationales et d\u00e9partementales, les voies m\u00e9tropolitaines et les chemins ruraux sur le territoire de Bordeaux M\u00e9tropole. Ce jeu de donn\u00e9es renseigne sur le type de limites : - Limites 'dures' ('d') mat\u00e9rialis\u00e9es par des murs, cl\u00f4tures, b\u00e2tis, bordures,etc. - Limites 'incertaines' ('i') non mat\u00e9rialis\u00e9es, comme les talus, foss\u00e9s, cadastres, communes, etc. - et les 'limites voirie' ('v') qui correspondent aux jonctions entres limites, au niveau des carrefours. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "geom_err",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "mdate": "mdate",
+      "typlim": "typlim"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dplimel.abbcc5fb",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Limites du Domaine Public",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dp_lim_e_l",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/dp_lim_e_l/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

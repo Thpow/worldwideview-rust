@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/lieux-de-vaccination-contre-la-covid-19-bordeaux-metropole/exports/json?limit=5000"
+  },
+  "description": " Strat\u00e9gie vaccinale La strat\u00e9gie vaccinale mise en place doit permettre de remplir trois objectifs de sant\u00e9 publique : Faire baisser la mortalit\u00e9 et les formes graves de la maladie Prot\u00e9ger les soignants et le syst\u00e8me de soins Garantir la s\u00e9curit\u00e9 des vaccins et de la vaccination Dans le cadre de cette strat\u00e9gie des lieux d\u00e9di\u00e9s \u00e0 la vaccination sont mis en place. Les donn\u00e9es Le jeu de donn\u00e9es contient la liste des lieux d\u00e9di\u00e9s \u00e0 la vaccination contre la Covid-19 sur le territoire de Bordeaux M\u00e9tropole. Cette liste provient des d\u00e9clarations des Agences R\u00e9gionales de Sant\u00e9, qui consolident les centres de leurs r\u00e9gions. La vari\u00e9t\u00e9 des sources de donn\u00e9es engendrent des diff\u00e9rences de format notamment sur les horaires d'ouverture. Enrichissement ajout des hi\u00e9rarchies administratives. lab\u00e9lisa",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arrete_pref_numero": "arrete_pref_numero",
+      "com_arm_code": "com_arm_code",
+      "gid": "gid",
+      "name": "name",
+      "structure_siren": "structure_siren",
+      "structure_type": "structure_type",
+      "vaccine_center_address_city": "vaccine_center_address_city",
+      "vaccine_center_address_pc": "vaccine_center_address_pc"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lieuxdevaccinationcontrelacovid19bor.defb4746",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Lieux de vaccination contre la Covid-19 - Bordeaux M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lieux-de-vaccination-contre-la-covid-19-bordeaux-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/lieux-de-vaccination-contre-la-covid-19-bordeaux-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

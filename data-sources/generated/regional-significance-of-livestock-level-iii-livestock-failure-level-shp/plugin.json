@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/xfYJHREDl2f8UUyZ/arcgis/rest/services/level_iii_livestock_failure_level_shp/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'level_iii_livestock_failure_level_shp' from 'Regional Significance of Livestock'. Significance of livestock grazing as a cause of failure to meet land health standards at the Level III Ecoregional scale. The layer represents the intersection of BLM LAND HEALTH STATUS (2020) and Western Level III Ecoregions. Allotments on Level III ecoregion boundaries are split and the portions within each ecoregion used to calculate the area of",
+  "format": "declarative",
+  "id": "arcgis.9fc45d3a05a0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Regional Significance of Livestock \u2014 level iii livestock failure level shp",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9fc45d3a05a04a54952dd7bf1294311a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9fc45d3a05a04a54952dd7bf1294311a",
+    "layerName": "level_iii_livestock_failure_level_shp",
+    "license": "see upstream item/service terms",
+    "modified": 1646756335000,
+    "numViews": 4229,
+    "owner": "PEER2022",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/xfYJHREDl2f8UUyZ/arcgis/rest/services/level_iii_livestock_failure_level_shp/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

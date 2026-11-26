@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/concerts-orchestre-national-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense la programmation des concerts de l'Orchestre national d'\u00cele-de-France (Ondif), sur les saisons actuellement publi\u00e9es par l'orchestre. \u00c0 propos de l'orchestre L'Orchestre national d'\u00cele-de-France (Ondif) a \u00e9t\u00e9 cr\u00e9\u00e9 en 1974 \u00e0 l'initiative du compositeur fran\u00e7ais Marcel Landowski. Financ\u00e9 \u00e0 70 % par la R\u00e9gion \u00cele-de-France, il a pour mission principale de diffuser l'art symphonique sur l'ensemble du territoire r\u00e9gional et tout particuli\u00e8rement aupr\u00e8s de nouveaux publics. Site de l'Orchestre national d'\u00cele-de-France Contenu et granularit\u00e9 Chaque ligne correspond \u00e0 une repr\u00e9sentation : un m\u00eame concert programm\u00e9 dans plusieurs villes ou \u00e0 plusieurs dates g\u00e9n\u00e8re donc autant de lignes, avec des informations communes (titre, programme, direction, interpr\u00e8tes) et des infor",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "lieu_libelle_source",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "accroche": "accroche",
+      "direction": "direction",
+      "genre": "genre",
+      "interpretes": "interpretes",
+      "lieu": "lieu",
+      "programme": "programme",
+      "saison": "saison",
+      "titre": "titre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.concertsorchestrenationaliledefrance.b3f28cc3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Concerts de l'Orchestre national d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "concerts-orchestre-national-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/concerts-orchestre-national-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

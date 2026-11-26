@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/Ownership_Exposure/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Total Land Exposed' from 'Ownership Exposure'. Layer of the percentage of total county area (square mile) in volcanic hazard zones. ",
+  "format": "declarative",
+  "id": "arcgis.6056159c23c8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Ownership Exposure \u2014 Total Land Exposed",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6056159c23c844eabe64e9261f583898",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6056159c23c844eabe64e9261f583898",
+    "layerName": "Total Land Exposed",
+    "license": "see upstream item/service terms",
+    "modified": 1582224565000,
+    "numViews": 7511,
+    "owner": "jpeters@usgs.gov_USGS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/Ownership_Exposure/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

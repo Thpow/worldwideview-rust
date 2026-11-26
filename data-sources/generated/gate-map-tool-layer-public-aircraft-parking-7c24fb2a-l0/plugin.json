@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/YTApDBs0YanBdxkq/arcgis/rest/services/Gate_Map_Tool_Layer_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Aircraft Parking' from 'Gate Map Tool Layer Public'.",
+  "format": "declarative",
+  "id": "arcgis.7c24fb2aabf2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Gate Map Tool Layer Public \u2014 Aircraft Parking",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7c24fb2aabf2455cb5dd62526436671f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7c24fb2aabf2455cb5dd62526436671f",
+    "layerName": "Aircraft Parking",
+    "license": "see upstream item/service terms",
+    "modified": 1768917852000,
+    "numViews": 11633,
+    "owner": "MScott@tampaairport.com_flytpa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/YTApDBs0YanBdxkq/arcgis/rest/services/Gate_Map_Tool_Layer_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

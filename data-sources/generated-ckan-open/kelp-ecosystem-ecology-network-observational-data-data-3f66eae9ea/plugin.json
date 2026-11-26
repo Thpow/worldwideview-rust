@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.imas.utas.edu.au/geoserver/imas/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=TRB_KEEN_ObsData_Sites&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Observational data for the Kelp Ecosystem Ecology Network. These data come from transects of rocky reefs taken around the world using the KEEN observational data protocol (see http://kelpecosystems.org for full description of methods and handbook). See \u201cHow\u201d for methods. Briefly, the observational data consists of the following components, all included here: site information, fish observations, quadrat sampling, band transect sampling, percent cover from uniform point counts, and kelp morphometrics. Data Files Data files included and what they contain are as follows: keen_sites.csv - Physical and locational data for all KEEN sites and transect. keen_cover.csv - Percent cover of sessile algae and invertebrates. keen_fish.csv - Counts of fish by size class along a transect. keen_quads.csv - ",
+  "format": "declarative",
+  "id": "ckan-open.australia.3f66eae9ea",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Kelp Ecosystem Ecology Network Observational Data \u2014 DATA Access - Sampling Site info [from keen",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "kelp-ecosystem-ecology-network-observational-data3",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoserver.imas.utas.edu.au/geoserver/imas/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=TRB_KEEN_ObsData_Sites&outputFormat=csv",
+    "license": "notspecified",
+    "modified": "2026-09-25T00:48:20.246141",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "4aa0d432-e86f-4ad3-86ba-76f9a3303ba3",
+    "resourceName": "DATA ACCESS - Sampling Site info [from keen_sites.csv]",
+    "resourceUrl": "https://geoserver.imas.utas.edu.au/geoserver/imas/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=TRB_KEEN_ObsData_Sites&outputFormat=csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "TRB_KEEN_ObsData_Sites",
+    "wfsVersion": "2.0.0"
+  }
+}

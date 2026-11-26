@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/tsDpkyNqjjzAB8LP/arcgis/rest/services/survey123_a865fd453e004db99115c22f0bae773e_results/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'Drone Flights - Test_results'.",
+  "format": "declarative",
+  "id": "arcgis.464134c257d9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Drone Flights - Test results \u2014 survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "464134c257d94f7d93b65acb77173795",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=464134c257d94f7d93b65acb77173795",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1704984005000,
+    "numViews": 7164,
+    "owner": "hilton_k",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/tsDpkyNqjjzAB8LP/arcgis/rest/services/survey123_a865fd453e004db99115c22f0bae773e_results/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

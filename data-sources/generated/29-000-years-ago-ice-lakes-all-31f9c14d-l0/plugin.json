@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/RSxoCJGNVoiAd2K8/arcgis/rest/services/Ice_Lakes_ALL/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ice_Lakes_ALL' from '29,000 years ago'. Laurentide Ice Sheet: Approximate Ice-Margin Positions and extent of ice-marginal lakes 29,000 calendar years ago in Wisconsin.",
+  "format": "declarative",
+  "id": "arcgis.31f9c14d7e53.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "29,000 years ago \u2014 Ice Lakes ALL",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "31f9c14d7e5349cda0b08c200f7417fd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=31f9c14d7e5349cda0b08c200f7417fd",
+    "layerName": "Ice_Lakes_ALL",
+    "license": "see upstream item/service terms",
+    "modified": 1680454781000,
+    "numViews": 15513,
+    "owner": "OnWiscoGeo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/RSxoCJGNVoiAd2K8/arcgis/rest/services/Ice_Lakes_ALL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

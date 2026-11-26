@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=57a7247b-afe5-4759-b586-6c6463e02e73&limit=5000"
+  },
+  "description": "This dataset describes counts made of wifi devices by nCounters distributed in Ballarat. This dataset will supersede the previous wifi counts dataset on 1/7/21 https://data.ballarat.vic.gov.au/explore/dataset/wifi-device-counters/table/ The information was collected in real time by the counters. The intended use of the information is to inform the public of longitudinal counts of wifi devices in Ballarat. The dataset counts are typically updated every 15 minutes.",
+  "format": "declarative",
+  "id": "ckan-open.australia.04e338be7d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Wifi Device Counts \u2014 Wifi Device Counts 2020",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "wifi-device-counts",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/98684eac-c6cc-4798-ae3c-8f35b7f7d0be/resource/57a7247b-afe5-4759-b586-6c6463e02e73/download/wifi-device-counts-2020.csv",
+    "license": "Creative Commons Attribution 2.5 Australia",
+    "modified": "2023-04-11T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "57a7247b-afe5-4759-b586-6c6463e02e73",
+    "resourceName": "Wifi Device Counts 2020",
+    "resourceUrl": "https://data.gov.au/data/dataset/98684eac-c6cc-4798-ae3c-8f35b7f7d0be/resource/57a7247b-afe5-4759-b586-6c6463e02e73/download/wifi-device-counts-2020.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

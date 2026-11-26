@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=3cd7a45f-11d7-434e-a016-64338076bf37&limit=5000"
+  },
+  "description": "Culverts in Southern Grampians Shire Council",
+  "format": "declarative",
+  "id": "ckan-open.australia.1a288f3419",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Southern Grampians Culverts",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "southern-grampians-culverts",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/cb0a5710-1f00-4f4e-ab01-84ca9f856f24/resource/3cd7a45f-11d7-434e-a016-64338076bf37/download/southern-grampians-culverts.csv",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2016-07-15T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "3cd7a45f-11d7-434e-a016-64338076bf37",
+    "resourceName": "Southern Grampians Culverts",
+    "resourceUrl": "https://data.gov.au/data/dataset/cb0a5710-1f00-4f4e-ab01-84ca9f856f24/resource/3cd7a45f-11d7-434e-a016-64338076bf37/download/southern-grampians-culverts.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

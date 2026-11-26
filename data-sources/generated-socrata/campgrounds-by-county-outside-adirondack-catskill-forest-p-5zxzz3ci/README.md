@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.ny.gov/d/5zxz-z3ci
 - Portal domain: `data.ny.gov`
 - Resource ID: `5zxz-z3ci`
-- Discovery term: `tourism`
+- Discovery term: `boat`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

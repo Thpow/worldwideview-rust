@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/evenements-festival-futur-en-seine-2014/exports/json?limit=5000"
+  },
+  "description": " Liste des \u00e9v\u00e9nements se d\u00e9roulant durant le Festival Futur en Seine 2014 du 12 au 22 juin en \u00cele-de-France. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_l_evenement",
+    "latitude": "wgs.lat",
+    "longitude": "wgs.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "festival_de_rattachement": "festival_de_rattachement",
+      "lieu": "lieu",
+      "ndeg_departement": "ndeg_departement",
+      "nom_de_l_evenement": "nom_de_l_evenement",
+      "nom_departement": "nom_departement",
+      "thematique_s": "thematique_s"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.evenementsfestivalfuturenseine2014.9f6aa316",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9v\u00e9nements Festival Futur en Seine 2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "evenements-festival-futur-en-seine-2014",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/evenements-festival-futur-en-seine-2014/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

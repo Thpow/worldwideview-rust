@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/ci_trafi_l/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Bordeaux M\u00e9tropole a \u00e9quip\u00e9 une partie de ses tron\u00e7ons de voiries de capteurs permettant de mesurer l'encombrement de la chauss\u00e9e en temps r\u00e9el. La couche regroupe les donn\u00e9es issues de ces capteurs, ainsi que les donn\u00e9es provenant de la DIRA (Direction Interd\u00e9partementale des Routes d'Atlantique) pour la rocade. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG Ce jeu de donn\u00e9e est rafraichi toutes les : 1 Minute(s) . Attention, pour des raisons de performance, ce jeu de donn\u00e9es (onglets Tableau, Carte, Analyse et Export) peut \u00eatre mis \u00e0 jour moins fr\u00e9quemment que ne l'est la source et un \u00e9cart peut exister. Aussi nous vous invitons \u00e0 utiliser nos Webservices (voir onglet Webservices BM) pour r\u00e9cup\u00e9rer la donn\u00e9e la plus",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "code_commune": "code_commune",
+      "etat": "etat",
+      "gid": "gid",
+      "gml_id": "gml_id",
+      "ident": "ident",
+      "mdate": "mdate",
+      "typevoie": "typevoie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.citrafil.9b0ad267",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Etat du trafic en temps r\u00e9el",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ci_trafi_l",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/ci_trafi_l/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.bts.gov/d/keg4-3bc2
 - Portal domain: `data.bts.gov`
 - Resource ID: `keg4-3bc2`
-- Discovery term: `port`
+- Discovery term: `pedestrian`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

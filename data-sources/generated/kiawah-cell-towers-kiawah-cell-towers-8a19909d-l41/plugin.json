@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/QNHNk0Cmg2csuv9p/arcgis/rest/services/Kiawah_Cell_Towers/FeatureServer/41/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Kiawah Cell Towers' from 'Kiawah Cell Towers'.",
+  "format": "declarative",
+  "id": "arcgis.8a19909d65b6.l41",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Kiawah Cell Towers",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8a19909d65b642cfb5fd80ba7ece0a71",
+    "arcgisLayerId": 41,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8a19909d65b642cfb5fd80ba7ece0a71",
+    "layerName": "Kiawah Cell Towers",
+    "license": "see upstream item/service terms",
+    "modified": 1749048369000,
+    "numViews": 4541,
+    "owner": "dvincent_toki",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/QNHNk0Cmg2csuv9p/arcgis/rest/services/Kiawah_Cell_Towers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

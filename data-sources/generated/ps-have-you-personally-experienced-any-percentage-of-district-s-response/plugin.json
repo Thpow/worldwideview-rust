@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/PS_Have_you_personally_experienced_any_of_the_following_in_the_past_12_months/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PQ9: Verbal Abuse' from 'PS: Have you personally experienced any... [Percentage of District's Responses]'. Original Question: Have you personally experienced any of the following in the past 12 months?",
+  "format": "declarative",
+  "id": "arcgis.ab389857ae1c.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Verbal Abuse",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ab389857ae1c43e0a6714c4da00344dd",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ab389857ae1c43e0a6714c4da00344dd",
+    "layerName": "PQ9: Verbal Abuse",
+    "license": "see upstream item/service terms",
+    "modified": 1722878285000,
+    "numViews": 20168,
+    "owner": "CPIO.Publisher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/PS_Have_you_personally_experienced_any_of_the_following_in_the_past_12_months/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

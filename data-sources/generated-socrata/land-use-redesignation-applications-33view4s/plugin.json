@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.calgary.ca/resource/33vi-ew4s.json?$limit=5000"
+  },
+  "description": "Applications for land use redesignations, outline plans and road closures in Calgary. For more information on the land use redesignation process, visit <a href=\"https://www.calgary.ca/PDA/pd/Pages/Residential-Building-and-Development/Land-use-redesignation.aspx\">Calgary.ca</href>.",
+  "format": "declarative",
+  "id": "socrata.33view4s.d46d9476",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Land Use Redesignation Applications",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "land use",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.calgary.ca/d/33vi-ew4s",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "33vi-ew4s",
+    "sourceDomain": "data.calgary.ca",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/strasbourg-conseils-de-quartier/exports/json?limit=5000"
+  },
+  "description": " Le Conseil de quartier \u00e0 Strasbourg est une instance de d\u00e9bat permettant d'associer les habitants-es et les forces vives d'un quartier sur des projets d'am\u00e9nagement, d'urbanisme, et de vivre ensemble. Il existe 10 Conseils de quartier \u00e0 Strasbourg. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_sct": "code_sct",
+      "libelle": "libelle"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.strasbourgconseilsdequartier.e282bbd9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Conseils de quartier de la ville de Strasbourg",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "strasbourg-conseils-de-quartier",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/strasbourg-conseils-de-quartier/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

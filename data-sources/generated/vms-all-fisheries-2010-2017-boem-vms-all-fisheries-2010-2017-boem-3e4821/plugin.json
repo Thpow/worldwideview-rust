@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/G5Ma95RzqJRPKsWL/arcgis/rest/services/VMS_All_Fisheries__BOEM__2010_2017/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'VMS All Fisheries 2010-2017 (BOEM) ' from 'VMS All Fisheries 2010-2017 (BOEM)'. Dataset of fishing effort for all fisheries created from 2010-2017 Vessel Monitoring System (VMS) data.",
+  "format": "declarative",
+  "id": "arcgis.3e4821f2f455.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "VMS All Fisheries 2010-2017 (BOEM)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3e4821f2f4554992b91f4b7cf67da718",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3e4821f2f4554992b91f4b7cf67da718",
+    "layerName": "VMS All Fisheries 2010-2017 (BOEM) ",
+    "license": "see upstream item/service terms",
+    "modified": 1723682115000,
+    "numViews": 8384,
+    "owner": "BOEM_PAC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/G5Ma95RzqJRPKsWL/arcgis/rest/services/VMS_All_Fisheries__BOEM__2010_2017/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

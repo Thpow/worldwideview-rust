@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.canada.ca/data/dataset/39a6d21d-642f-4393-ad58-b60945a77830/resource/61ce58f3-cf60-4208-a5c7-676255f3e942/download/blister_rust_kootenay_2003_2009_data.csv"
+  },
+  "description": "Whitebark pine blister rust (Cronartium ribicola) is an introduced pathogen affecting whitebark pine (Pinus albicaulis) and limber pine (Pinus flexilis). Whitebark pine is an endangered species protected under the Federal Species at Risk Act (SARA) and Limber pine is designated as an endangered species by the Committee on the Status of Endangered Wildlife in Canada (COSEWIC). Infection and mortality rates of these species are increasing across their northern range. Every five years, data are collected from permanently marked plots to monitor infection levels across the mountain national parks. Survey data are collected to quantify infection in Kootenay National Park to inform management action",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.324833b189",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Blister Rust - Kootenay",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "39a6d21d-642f-4393-ad58-b60945a77830",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.canada.ca/data/dataset/39a6d21d-642f-4393-ad58-b60945a77830/resource/61ce58f3-cf60-4208-a5c7-676255f3e942/download/blister_rust_kootenay_2003_2009_data.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2024-05-13T19:05:20.793851",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "61ce58f3-cf60-4208-a5c7-676255f3e942",
+    "resourceName": "Blister Rust - Kootenay",
+    "resourceUrl": "https://open.canada.ca/data/dataset/39a6d21d-642f-4393-ad58-b60945a77830/resource/61ce58f3-cf60-4208-a5c7-676255f3e942/download/blister_rust_kootenay_2003_2009_data.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

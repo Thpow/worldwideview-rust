@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://citydata.mesaaz.gov/resource/cu8w-2sp7.json?$limit=5000"
+  },
+  "description": "Graffiti abated with location, date of abatement and square footage abated. Data is from October 2015 to present. Days to abatement information is calculated based on receipt during normal workday. See attachment for how \"normal workday\" information is calculated. Calculated workday request was received by the city staff. Normal workday is generally defined as M-Th excluding holidays. Go to https://citylink.mesaaz.gov/Create to report graffiti or find the link to download an app for your mobile device that you can use to report graffiti.",
+  "format": "declarative",
+  "id": "socrata.cu8w2sp7.f037d246",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Transportation Graffiti (citydata.mesaaz.gov)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "transportation",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://citydata.mesaaz.gov/d/cu8w-2sp7",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "cu8w-2sp7",
+    "sourceDomain": "citydata.mesaaz.gov",
+    "updateStrategy": "poll"
+  }
+}

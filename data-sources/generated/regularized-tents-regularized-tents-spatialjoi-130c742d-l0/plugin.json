@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/LG9Yn2oFqZi5PnO5/arcgis/rest/services/Regularized_Tents/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Regularized_Tents_SpatialJoi' from 'Regularized_Tents'. Detected Refugee Tents",
+  "format": "declarative",
+  "id": "arcgis.130c742ddc2b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Regularized Tents \u2014 Regularized Tents SpatialJoi",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "130c742ddc2b42f59c2ebed9435928b7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=130c742ddc2b42f59c2ebed9435928b7",
+    "layerName": "Regularized_Tents_SpatialJoi",
+    "license": "see upstream item/service terms",
+    "modified": 1644955543000,
+    "numViews": 15341,
+    "owner": "ralouta.aiddev",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/LG9Yn2oFqZi5PnO5/arcgis/rest/services/Regularized_Tents/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

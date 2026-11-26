@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/produit-en-ile-de-france-les-producteurs/exports/json?limit=5000"
+  },
+  "description": " En alimentation, la R\u00e9gion \u00cele-de-France favorise la qualit\u00e9 et les circuits courts \u00e0 travers sa marque \u00ab Produit en \u00cele-de-France \u00bb. Elle certifie l\u2019ancrage territorial de ses adh\u00e9rents et l\u2019origine trac\u00e9e des produits. Sous cette banni\u00e8re, les producteurs b\u00e9n\u00e9ficient d\u2019un rayonnement r\u00e9gional et national. Le site produiteniledefrance.fr, recense les produits d\u2019artisans et de petites entreprises de tous les pans de l\u2019agriculture et de l\u2019agroalimentaire francilien. Ces producteurs franciliens proposent une s\u00e9lection de produits locaux et vari\u00e9s : fruits, l\u00e9gumes, fromages, boissons, moutardes et vinaigres, miels, confitures liqueurs, \u00e9picerie sal\u00e9e et sucr\u00e9e, produit d\u2019\u00e9levage, etc. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomducompte",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "codeinsee": "codeinsee",
+      "emailetablissement": "emailetablissement",
+      "nomducompte": "nomducompte",
+      "siren": "siren",
+      "tag": "tag",
+      "telephonediffuse": "telephonediffuse",
+      "uai": "uai"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.produiteniledefrancelesproducteurs.5c80e67f",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Producteurs de la marque \u00ab Produit en \u00cele-de-France \u00bb",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "produit-en-ile-de-france-les-producteurs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/produit-en-ile-de-france-les-producteurs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

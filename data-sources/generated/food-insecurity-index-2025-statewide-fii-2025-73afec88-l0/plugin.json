@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/ZhGlVAkMcw1MX9ec/arcgis/rest/services/Food_Insecurity_Index_2025_Statewide/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FII_2025' from 'Food Insecurity Index 2025 Statewide'. The base layer of the Food Insecurity Index for 2025 produced by Em Ostrowski. Includes segment data, variable percentages, and overall score. ",
+  "format": "declarative",
+  "id": "arcgis.73afec883de9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Food Insecurity Index 2025 Statewide \u2014 FII 2025",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "73afec883de94aecae52bb5c84b70abe",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=73afec883de94aecae52bb5c84b70abe",
+    "layerName": "FII_2025",
+    "license": "see upstream item/service terms",
+    "modified": 1787838396000,
+    "numViews": 5734,
+    "owner": "equiroz_thtnj",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/ZhGlVAkMcw1MX9ec/arcgis/rest/services/Food_Insecurity_Index_2025_Statewide/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

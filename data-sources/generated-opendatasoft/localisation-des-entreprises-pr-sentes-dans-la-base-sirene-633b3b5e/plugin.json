@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/insee-sirene/exports/json?limit=5000"
+  },
+  "description": "Cette couche de points est une g\u00e9olocalisation affin\u00e9e de la base Sirene\u00ae de l'INSEE enrichie par OpenDataSoft. La base Sirene\u00ae est le fournisseur des donn\u00e9es d\u2019identit\u00e9 des entreprises et des \u00e9tablissements. Elle fait partie des donn\u00e9es de r\u00e9f\u00e9rence du Service public de la donn\u00e9e mis en place par la loi pour une R\u00e9publique num\u00e9rique. OpenDataSoft proc\u00e8de \u00e0 une premi\u00e8re g\u00e9olocalisation et rajoute des libell\u00e9s de nomenclature. Rennes M\u00e9tropole corrige et/ou affine la g\u00e9olocalisation et l'adresse litt\u00e9rale en s'adossant au R\u00e9f\u00e9rentiel Voies et Adresses (RVA) de Rennes M\u00e9tropole. Rennes M\u00e9tropole proc\u00e8de enfin \u00e0 des croisements avec d'autres donn\u00e9es locales pour enrichissement attributaire.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "etablissement_denomination_usuelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "etablissement_denomination_usuelle": "etablissement_denomination_usuelle",
+      "etablissement_enseigne1": "etablissement_enseigne1",
+      "gml_id": "gml_id",
+      "siren": "siren",
+      "siret": "siret",
+      "unite_legale_denomination": "unite_legale_denomination",
+      "unite_legale_nom": "unite_legale_nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.inseesirene.633b3b5e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Localisation des entreprises pr\u00e9sentes dans la base Sirene de l'INSEE sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "insee-sirene",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/insee-sirene/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

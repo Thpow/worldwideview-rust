@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.imas.utas.edu.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=imas%3AMB_EXTRACT_SAMPLE_QUADRAT_DATA&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The data is the percent algal cover derived from underwater visual census methods involving transect counts at rocky reef sites around Tasmania. This data forms part of a larger dataset that also surveyed fish and megafaunal invertebrate abundance for the area. The aggregated dataset allows examination of changes in Tasmanian shallow reef floral and faunal communities over a decadal scale - initial surveys were conducted in 1992-1995, and again at the same sites in 2006-2007. There are plans for ongoing surveys. An additional component was added in the latter study - a boat ramp study looking at the proximity of boat ramps and their effects of fishing. We analysed underwater visual census data on fishes and macroinvertebrates (abalone and rock lobsters) at 133 shallow rocky reef sites arou",
+  "format": "declarative",
+  "id": "ckan-open.australia.1e1acef4fe",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Condition of rocky reef communities around Tasmania \u2014 MB Extract Sample Quadrat DATA",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "condition-of-rocky-reef-communities-around-tasmania-algal-surveys4",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoserver.imas.utas.edu.au/geoserver/wfs",
+    "license": "notspecified",
+    "modified": "2026-09-07T08:55:04.106128",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "f2f13f41-04a8-441b-8ea4-ab102d61e6b3",
+    "resourceName": "imas:MB_EXTRACT_SAMPLE_QUADRAT_DATA",
+    "resourceUrl": "https://geoserver.imas.utas.edu.au/geoserver/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "imas:MB_EXTRACT_SAMPLE_QUADRAT_DATA",
+    "wfsVersion": "2.0.0"
+  }
+}

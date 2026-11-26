@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.gov.au/data/dataset/7d7b5b6d-9e46-449a-bb2b-38210f84c4b3/resource/1ee33bff-5220-40e2-99a0-4c9cdd53bb65/download/esta_emergency_markers.geojson"
+  },
+  "description": "Emergency markers look like a street sign, have three letters and three numbers and have a green background and white text. Emergency markers are spaced at regular intervals within metropolitan Melbourne. Emergency markers enable the exact location of a Triple Zero Victoria (000) caller to be accurately identified. Markers are more than just signs. They are supported by GPS co- ordinates and within EST linked to an internal dataset of directional instructions enabling EST operators to provide directional information to police, fire, ambulance and VICSES advising of obstructions such as locked gates, road closures and quickest access points.",
+  "format": "declarative",
+  "id": "ckan-open.australia.8e5c37584e",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "000VIC Emergency Markers \u2014 ESTA Emergency Markers",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "emergency-markers",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/7d7b5b6d-9e46-449a-bb2b-38210f84c4b3/resource/1ee33bff-5220-40e2-99a0-4c9cdd53bb65/download/esta_emergency_markers.geojson",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-04-07T06:26:43.328025",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "1ee33bff-5220-40e2-99a0-4c9cdd53bb65",
+    "resourceName": "ESTA_EMERGENCY_MARKERS",
+    "resourceUrl": "https://data.gov.au/data/dataset/7d7b5b6d-9e46-449a-bb2b-38210f84c4b3/resource/1ee33bff-5220-40e2-99a0-4c9cdd53bb65/download/esta_emergency_markers.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

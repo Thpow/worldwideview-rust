@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cincinnati-oh.gov/resource/cncm-znd6.json?$limit=5000"
+  },
+  "description": "Data Description: This data set contains all code enforcement data, including abandoned vehicles; building code enforcement; demolition program; property enforcement; and zoning enforcement. This includes complaints, inspections, and violations from both residential and commercial properties. For more information visit: https://www.cincinnati-oh.gov/buildings/property-maintenance-code-enforcement/  Data Creation: The content of this data is entered and updated by respective enforcing agencies, and is maintained and stored by the Cincinnati Area Geographic Information Systems consortium (CAGIS).  Data Created By: CAGIS  Refresh Frequency: Daily  CincyInsights: The City of Cincinnati maintains an interactive dashboard portal, CincyInsights in addition to our Open Data in an effort to increas",
+  "format": "declarative",
+  "id": "socrata.cncmznd6.7bdaaa70",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Code Enforcement",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "commercial property",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cincinnati-oh.gov/d/cncm-znd6",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "cncm-znd6",
+    "sourceDomain": "data.cincinnati-oh.gov",
+    "updateStrategy": "poll"
+  }
+}

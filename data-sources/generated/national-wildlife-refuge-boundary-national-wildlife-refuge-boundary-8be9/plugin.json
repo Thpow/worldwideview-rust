@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/cm0SaLTiMKD4Qj4p/arcgis/rest/services/National_Wildlife_Refuge_Boundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'National_Wildlife_Refuge_Boundary' from 'National Wildlife Refuge Boundary'.  This dataset was generated to test the federal Cadastral Data Standards as well as improve the quality of the administrative large parcel boundaries. It can be used for mapping or analysis. ",
+  "format": "declarative",
+  "id": "arcgis.8be94b94897c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "National Wildlife Refuge Boundary",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8be94b94897c45b48dcdeaa1ba943781",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8be94b94897c45b48dcdeaa1ba943781",
+    "layerName": "National_Wildlife_Refuge_Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1767899659000,
+    "numViews": 5725,
+    "owner": "achambers_CIRIGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/cm0SaLTiMKD4Qj4p/arcgis/rest/services/National_Wildlife_Refuge_Boundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

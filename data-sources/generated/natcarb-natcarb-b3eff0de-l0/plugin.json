@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/natcarb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'natcarb' from 'natcarb'. This dataset provides a single, seamless spatial database of carbon storage potentials for oil and gas reservoirs across the USA and Canada compiled from regional datasets created by RCSPs and the KGS. Storage resource estimates are based on physically accessible CO2 storage pore volume within subsurface geologic formations, and on the assumption t",
+  "format": "declarative",
+  "id": "arcgis.b3eff0ded5ef.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "natcarb",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b3eff0ded5ef42cfad634b33d86400e1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b3eff0ded5ef42cfad634b33d86400e1",
+    "layerName": "natcarb",
+    "license": "see upstream item/service terms",
+    "modified": 1724266632000,
+    "numViews": 5769,
+    "owner": "intern_ft",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/natcarb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/DRQySz3VhPgOv7Bo/arcgis/rest/services/BOG_Units/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BOG Units' from 'BOG Units'. Oil and Gas units in the state of Montana administered by the DNRC Board of Oil & Gas.",
+  "format": "declarative",
+  "id": "arcgis.f5c7169b0499.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "BOG Units",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f5c7169b04994973b21f362d171ee011",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f5c7169b04994973b21f362d171ee011",
+    "layerName": "BOG Units",
+    "license": "see upstream item/service terms",
+    "modified": 1795690881000,
+    "numViews": 9800,
+    "owner": "MontanaDNRC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/DRQySz3VhPgOv7Bo/arcgis/rest/services/BOG_Units/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

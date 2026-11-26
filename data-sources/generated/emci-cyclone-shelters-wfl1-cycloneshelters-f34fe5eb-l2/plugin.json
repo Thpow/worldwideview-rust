@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/bnPfZiGl7R8Djqsc/arcgis/rest/services/EMCI_Cyclone_Shelters_WFL1/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CycloneShelters' from 'EMCI Cyclone Shelters_WFL1'. Official EMCI Primary Shelters in the Cook Islands",
+  "format": "declarative",
+  "id": "arcgis.f34fe5eb2faf.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "EMCI Cyclone Shelters",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f34fe5eb2faf4bb89ebcd3053617898c",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f34fe5eb2faf4bb89ebcd3053617898c",
+    "layerName": "CycloneShelters",
+    "license": "see upstream item/service terms",
+    "modified": 1749241986000,
+    "numViews": 6540,
+    "owner": "stephano.tou@cookislands.gov.ck",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/bnPfZiGl7R8Djqsc/arcgis/rest/services/EMCI_Cyclone_Shelters_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

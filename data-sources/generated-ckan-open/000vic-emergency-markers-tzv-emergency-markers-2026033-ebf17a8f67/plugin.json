@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=4f18ad78-4a2d-4c29-9cb8-d59cb07949a4&limit=5000"
+  },
+  "description": "Emergency markers look like a street sign, have three letters and three numbers and have a green background and white text. Emergency markers are spaced at regular intervals within metropolitan Melbourne. Emergency markers enable the exact location of a Triple Zero Victoria (000) caller to be accurately identified. Markers are more than just signs. They are supported by GPS co- ordinates and within EST linked to an internal dataset of directional instructions enabling EST operators to provide directional information to police, fire, ambulance and VICSES advising of obstructions such as locked gates, road closures and quickest access points.",
+  "format": "declarative",
+  "id": "ckan-open.australia.ebf17a8f67",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "000VIC Emergency Markers (cf090a)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "000vic_emergencymarkers",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/2aebecc4-147c-42dd-b032-d50fbf245b86/resource/4f18ad78-4a2d-4c29-9cb8-d59cb07949a4/download/tzv_emergency_markers_20260331.csv",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-04-09T04:46:29.678674",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "4f18ad78-4a2d-4c29-9cb8-d59cb07949a4",
+    "resourceName": "TZV_EMERGENCY_MARKERS_20260331",
+    "resourceUrl": "https://data.gov.au/data/dataset/2aebecc4-147c-42dd-b032-d50fbf245b86/resource/4f18ad78-4a2d-4c29-9cb8-d59cb07949a4/download/tzv_emergency_markers_20260331.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

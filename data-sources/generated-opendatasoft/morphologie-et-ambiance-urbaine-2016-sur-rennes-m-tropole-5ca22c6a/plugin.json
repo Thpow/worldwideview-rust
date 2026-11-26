@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/morphologie_ambiance_urbaine_2016/exports/json?limit=5000"
+  },
+  "description": "Cette couche d'informations parcellaires sur la morphologie urbaine du territoire de Rennes M\u00e9tropole pr\u00e9sente les formes et les caract\u00e9ristiques d\u2019une ville (la voirie, le d\u00e9coupage parcellaire, les usages) et les ph\u00e9nom\u00e8nes qui en sont \u00e0 l\u2019origine (la topographie, l\u2019histoire, les r\u00e8gles d\u2019urbanisme\u2026) recens\u00e9es en 2016. Il s'agit d'un diagnostic morphologique est fond\u00e9 sur l'analyse des formes urbaines et des espaces libres participant au ressenti de l'ambiance urbaine d'un quartier. Ce zonage caract\u00e9rise les ambiances urbaines du territoire et alimente le r\u00e9cit du d\u00e9veloppement de l'urbanisation. Il permet de comprendre les diff\u00e9rentes phases d'\u00e9volution du territoire pr\u00e9sent\u00e9 dans le rapport de pr\u00e9sentation (tome 3) du PLUi de Rennes M\u00e9tropole. Ces zonages ont servi de support pour l\u2019\u00e9l",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "equipement": "equipement",
+      "gml_id": "gml_id",
+      "id_parc": "id_parc",
+      "objectid": "objectid",
+      "tu": "tu",
+      "typo1": "typo1",
+      "typo2": "typo2"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.morphologieambianceurbaine2016.5ca22c6a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Morphologie et ambiance urbaine 2016 sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "morphologie_ambiance_urbaine_2016",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/morphologie_ambiance_urbaine_2016/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

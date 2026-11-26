@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/U0vgiXgwLpyQDfbW/arcgis/rest/services/PAWG_Aircraft_Status_Report_(20202804)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PAWG_Aircraft_Status_Report' from 'PAWG Aircraft Status Report'.",
+  "format": "declarative",
+  "id": "arcgis.3cb6cbf417fc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "PAWG Aircraft Status Report",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3cb6cbf417fc4260bfb53f6b7af85259",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3cb6cbf417fc4260bfb53f6b7af85259",
+    "layerName": "PAWG_Aircraft_Status_Report",
+    "license": "see upstream item/service terms",
+    "modified": 1614555713000,
+    "numViews": 6592,
+    "owner": "bcuceCAP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/U0vgiXgwLpyQDfbW/arcgis/rest/services/PAWG_Aircraft_Status_Report_(20202804)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/4yjifSiIG17X0gW4/arcgis/rest/services/Data_Centers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Data Centers' from 'Data Centers in the United States'. A point layer of data center facilities with location, operational, capacity, power, cooling, and source information for site inventory and research. Data is downloaded from FracTracker Alliance's U.S. Data Centers Tracker and is updated daily.",
+  "format": "declarative",
+  "id": "arcgis.41afd711ce9a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Data Centers in the United States \u2014 Data Centers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "41afd711ce9a45609bb8c84c3f44beb8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=41afd711ce9a45609bb8c84c3f44beb8",
+    "layerName": "Data Centers",
+    "license": "see upstream item/service terms",
+    "modified": 1794949497000,
+    "numViews": 6403,
+    "owner": "stevenaviles_UO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/4yjifSiIG17X0gW4/arcgis/rest/services/Data_Centers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

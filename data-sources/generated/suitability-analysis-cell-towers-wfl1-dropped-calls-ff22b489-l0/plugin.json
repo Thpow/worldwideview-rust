@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/69xzlSZAGOD0C4No/arcgis/rest/services/Suitability_Analysis_Cell_Towers_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Dropped Calls' from 'Suitability Analysis Cell Towers_WFL1'. Web map containing data for Cell Site Suitability Storymap. PUBLIC DATA.",
+  "format": "declarative",
+  "id": "arcgis.ff22b48961e4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Suitability Analysis Cell Towers \u2014 Dropped Calls",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ff22b48961e4431caf2c212e36814516",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ff22b48961e4431caf2c212e36814516",
+    "layerName": "Dropped Calls",
+    "license": "see upstream item/service terms",
+    "modified": 1701787324000,
+    "numViews": 12148,
+    "owner": "IMorton@esriuk.com_esriukutil",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/69xzlSZAGOD0C4No/arcgis/rest/services/Suitability_Analysis_Cell_Towers_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

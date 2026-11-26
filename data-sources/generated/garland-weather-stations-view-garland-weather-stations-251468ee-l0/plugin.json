@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/g3rbttPStUJTjAz2/arcgis/rest/services/Garland_Weather_Stations_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Garland_Weather_Stations' from 'Garland Weather Stations_view'. These are weather stations placed in the North, South, Central, East, and West regions of Garland. Contact the Department of Emergency Management for questions.",
+  "format": "declarative",
+  "id": "arcgis.251468ee21ab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Garland Weather Stations view \u2014 Garland Weather Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "251468ee21ab4a0b8e3117d2ec8f1736",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=251468ee21ab4a0b8e3117d2ec8f1736",
+    "layerName": "Garland_Weather_Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1688341708000,
+    "numViews": 4199,
+    "owner": "EOC1_garland",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/g3rbttPStUJTjAz2/arcgis/rest/services/Garland_Weather_Stations_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

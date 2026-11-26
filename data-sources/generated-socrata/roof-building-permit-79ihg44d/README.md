@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.cambridgema.gov/d/79ih-g44d
 - Portal domain: `data.cambridgema.gov`
 - Resource ID: `79ih-g44d`
-- Discovery term: `building permits`
+- Discovery term: `construction permit`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

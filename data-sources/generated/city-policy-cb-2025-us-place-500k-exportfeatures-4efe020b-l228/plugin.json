@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/lqRTrQp2HrfnJt8U/arcgis/rest/services/City_Policy/FeatureServer/228/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'cb_2025_us_place_500k_ExportFeatures' from 'City Policy'. cb_2025_us_place_500k joined with Local Policy csv, export features https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html ",
+  "format": "declarative",
+  "id": "arcgis.4efe020b54d5.l228",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "City Policy \u2014 cb 2025 us place 500k Export Features",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4efe020b54d54ac78aa578e53bf11ea3",
+    "arcgisLayerId": 228,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4efe020b54d54ac78aa578e53bf11ea3",
+    "layerName": "cb_2025_us_place_500k_ExportFeatures",
+    "license": "see upstream item/service terms",
+    "modified": 1787166504000,
+    "numViews": 4774,
+    "owner": "ces_ricegis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/lqRTrQp2HrfnJt8U/arcgis/rest/services/City_Policy/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

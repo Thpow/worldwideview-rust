@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/met_cartographie-mutualisation/exports/json?limit=5000"
+  },
+  "description": "Ce jeu pr\u00e9sente la liste des domaines et sous-domaines associ\u00e9s mutualis\u00e9s par commune sur le territoire de Bordeaux M\u00e9tropole.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "domaine_mutualise": "domaine_mutualise",
+      "domaine_sous_domaine": "domaine_sous_domaine",
+      "entree": "entree",
+      "insee": "insee",
+      "sous_domaine_mutualise": "sous_domaine_mutualise"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.metcartographiemutualisation.fc0843b6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cartographie de mutualisation des communes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "met_cartographie-mutualisation",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/met_cartographie-mutualisation/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

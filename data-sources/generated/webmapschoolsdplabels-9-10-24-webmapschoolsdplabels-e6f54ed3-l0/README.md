@@ -1,4 +1,4 @@
-# School SDP Labels 9.10.24 — School SDP Labels
+# Web Map School SDP Labels 9.10.24 — Web Map School SDP Labels
 
 WorldWideView Rust data-source package for `arcgis.e6f54ed3e54e.l0`.
 

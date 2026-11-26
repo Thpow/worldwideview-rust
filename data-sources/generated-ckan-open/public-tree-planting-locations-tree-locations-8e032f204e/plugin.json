@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://donnees.montreal.ca/dataset/a91a1b46-2bbb-4532-87a6-9d35b4d12ec7/resource/148b3e7d-f739-4c7a-941a-02baf2576e56/download/arbres-emplacements-publics.csv"
+  },
+  "description": "Data on locations reserved for planting in areas designated as \u201cpublic domain\u201d including street borders and off-street areas (parks and public squares). This data is complementary to [tree assets] (https://donnees.montreal.ca/dataset/arbres). Please note that in many cases, the City's data on the spatial location of trees may be inaccurate or out of date. In addition, in some boroughs, park trees are not indicated.**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.8e032f204e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Public tree planting locations \u2014 Tree locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "a91a1b46-2bbb-4532-87a6-9d35b4d12ec7",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://donnees.montreal.ca/dataset/a91a1b46-2bbb-4532-87a6-9d35b4d12ec7/resource/148b3e7d-f739-4c7a-941a-02baf2576e56/download/arbres-emplacements-publics.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-11-25T18:31:54.012437",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "3c778795-38cd-4d19-9be1-56c77a6c154d",
+    "resourceName": "Tree locations",
+    "resourceUrl": "https://donnees.montreal.ca/dataset/a91a1b46-2bbb-4532-87a6-9d35b4d12ec7/resource/148b3e7d-f739-4c7a-941a-02baf2576e56/download/arbres-emplacements-publics.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

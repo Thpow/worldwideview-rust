@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/fmL63zawJNFGptQt/arcgis/rest/services/Key_Box_Buildings_Served_AGOL/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Buildings_Serviced_by_Key_Boxes' from 'Key_Box_Buildings_Served_AGOL'. Buildings serviced by satellite key boxes.",
+  "format": "declarative",
+  "id": "arcgis.a52d2b1b62a1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "Key Box Buildings Served AGOL \u2014 Buildings Serviced by Key Boxes",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a52d2b1b62a141c794e20e7d90d15e19",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a52d2b1b62a141c794e20e7d90d15e19",
+    "layerName": "Buildings_Serviced_by_Key_Boxes",
+    "license": "see upstream item/service terms",
+    "modified": 1795006870000,
+    "numViews": 12791,
+    "owner": "rhp5000",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/fmL63zawJNFGptQt/arcgis/rest/services/Key_Box_Buildings_Served_AGOL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

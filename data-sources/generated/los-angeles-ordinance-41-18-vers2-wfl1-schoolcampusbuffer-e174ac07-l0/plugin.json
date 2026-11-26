@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/2hYXmwteFLemN5bW/arcgis/rest/services/Los_Angeles_ordinance_41_18_vers2_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SchoolCampusBuffer' from 'Los Angeles ordinance 41_18 vers2_WFL1'. Zones with City of Los Angeles where sleeping, sitting, etc prohibited under proposed LA city ordinance 41.18: updated to include all K-12 schools, child care facilities, college and universities, public parks, public libraries, fire hydrants, freeway on/off ramps, bridges, metro stations, driveways, homeless shelters and service providers, tunnels",
+  "format": "declarative",
+  "id": "arcgis.e174ac07d770.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Los Angeles ordinance 41 18 vers2 \u2014 School Campus Buffer",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e174ac07d77044a4a3dbc8ac87234d5d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e174ac07d77044a4a3dbc8ac87234d5d",
+    "layerName": "SchoolCampusBuffer",
+    "license": "see upstream item/service terms",
+    "modified": 1626812314000,
+    "numViews": 21811,
+    "owner": "CLShover_gisucla",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/2hYXmwteFLemN5bW/arcgis/rest/services/Los_Angeles_ordinance_41_18_vers2_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

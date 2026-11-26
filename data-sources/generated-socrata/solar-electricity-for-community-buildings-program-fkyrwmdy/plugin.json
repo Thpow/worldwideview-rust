@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.novascotia.ca/resource/fkyr-wmdy.json?$limit=5000"
+  },
+  "description": "Successful applicants of the 2017-2019 Solar for Community Buildings Program, that enables eligible community groups and organizations to generate solar photovoltaic (PV) electricity on their roofs or properties",
+  "format": "declarative",
+  "id": "socrata.fkyrwmdy.07f5b586",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Solar Electricity for Community Buildings Program",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "municipal building",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.novascotia.ca/d/fkyr-wmdy",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "fkyr-wmdy",
+    "sourceDomain": "data.novascotia.ca",
+    "updateStrategy": "poll"
+  }
+}

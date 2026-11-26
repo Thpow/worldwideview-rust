@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/uKh72TYBlxpm42Cm/arcgis/rest/services/Landslide_Deposit/FeatureServer/21/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Landslide Deposit' from 'Landslide Deposit'. These data were produced to provide attribute and spatial information on landslides in Washington State. This data is non-regulatory and is intended for informational purposes. It may not be suitable for legal, engineering, forestry, or surveying purposes; but it is intended to assist planners, homeowners, regulators, and others by identifying area",
+  "format": "declarative",
+  "id": "arcgis.53e403750c6f.l21",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Landslide Deposit",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "53e403750c6f42fb98803ee7ed12276e",
+    "arcgisLayerId": 21,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=53e403750c6f42fb98803ee7ed12276e",
+    "layerName": "Landslide Deposit",
+    "license": "see upstream item/service terms",
+    "modified": 1753730934000,
+    "numViews": 6535,
+    "owner": "SkamaniaGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/uKh72TYBlxpm42Cm/arcgis/rest/services/Landslide_Deposit/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

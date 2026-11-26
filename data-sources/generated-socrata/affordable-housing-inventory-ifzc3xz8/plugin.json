@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datahub.austintexas.gov/resource/ifzc-3xz8.json?$limit=5000"
+  },
+  "description": "This dataset includes all housing projects that have received a subsidy from or participated in a City of Austin developer incentive program. Projects may include a mix of income-restricted and market rate units and span the development pipeline from developer incentive certification or loan approval to project completion.",
+  "format": "declarative",
+  "id": "socrata.ifzc3xz8.2dc7fb4e",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Affordable Housing Inventory",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "development project",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.austintexas.gov/d/ifzc-3xz8",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ifzc-3xz8",
+    "sourceDomain": "datahub.austintexas.gov",
+    "updateStrategy": "poll"
+  }
+}

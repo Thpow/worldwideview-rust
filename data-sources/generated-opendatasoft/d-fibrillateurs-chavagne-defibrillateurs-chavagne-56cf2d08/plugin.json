@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/defibrillateurs-chavagne/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es cr\u00e9\u00e9 dans le cadre du Challenge Data qui recense les adresses et localisations des d\u00e9fibrillateurs de la Commune de Chavagne. Ce jeu de donn\u00e9es respecte le sch\u00e9ma national des DAE (version 1.0.5) disponible sur schema.data.gouv.fr ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees_geographiques.lat",
+    "longitude": "coordonnees_geographiques.lon",
+    "properties": {
+      "adr_num": "adr_num",
+      "adr_voie": "adr_voie",
+      "com_cp": "com_cp",
+      "com_insee": "com_insee",
+      "com_nom": "com_nom",
+      "lat_coor1": "lat_coor1",
+      "long_coor1": "long_coor1",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.defibrillateurschavagne.56cf2d08",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9fibrillateurs - Chavagne",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "defibrillateurs-chavagne",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geographiques",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/defibrillateurs-chavagne/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

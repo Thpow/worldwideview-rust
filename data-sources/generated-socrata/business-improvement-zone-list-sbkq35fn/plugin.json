@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.winnipeg.ca/resource/sbkq-35fn.json?$limit=5000"
+  },
+  "description": "A list of Business Improvement Zones (aka BIZ) with contact information.",
+  "format": "declarative",
+  "id": "socrata.sbkq35fn.a88047d6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Business Improvement Zone (List)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "zoning",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.winnipeg.ca/d/sbkq-35fn",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "sbkq-35fn",
+    "sourceDomain": "data.winnipeg.ca",
+    "updateStrategy": "poll"
+  }
+}

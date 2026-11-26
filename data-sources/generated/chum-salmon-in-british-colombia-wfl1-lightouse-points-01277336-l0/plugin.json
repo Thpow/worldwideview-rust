@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/KsnB2VOAvO5LjdB4/arcgis/rest/services/Chum_Salmon_in_British_Colombia_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'lightouse_points' from 'Chum Salmon in British Colombia_WFL1'. A map showing the causes of the declining population of chum salmon in British Colombia along with other geographical features",
+  "format": "declarative",
+  "id": "arcgis.012773363715.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Chum Salmon in British Colombia \u2014 lightouse points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "01277336371546ef8bc5053c0c5537a1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=01277336371546ef8bc5053c0c5537a1",
+    "layerName": "lightouse_points",
+    "license": "see upstream item/service terms",
+    "modified": 1773671271000,
+    "numViews": 14733,
+    "owner": "2026_xrpa_tmartins7",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/KsnB2VOAvO5LjdB4/arcgis/rest/services/Chum_Salmon_in_British_Colombia_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

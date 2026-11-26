@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/B6yKvIZqzuOr0jBR/arcgis/rest/services/Monkeypox_Aug_12/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Monkeypox_Aug_12' from 'Global.health monkeypox cases 2022'. Monkeypox cases from the 2022 global outbreak, up to August 12, 2022.",
+  "format": "declarative",
+  "id": "arcgis.0129d7c3bcc0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Global.health monkeypox cases 2022 \u2014 Monkeypox Aug 12",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0129d7c3bcc0492e8ad6ac5b8b5c0d84",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0129d7c3bcc0492e8ad6ac5b8b5c0d84",
+    "layerName": "Monkeypox_Aug_12",
+    "license": "see upstream item/service terms",
+    "modified": 1666626728000,
+    "numViews": 21554,
+    "owner": "kpetrasek_exchange",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/B6yKvIZqzuOr0jBR/arcgis/rest/services/Monkeypox_Aug_12/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

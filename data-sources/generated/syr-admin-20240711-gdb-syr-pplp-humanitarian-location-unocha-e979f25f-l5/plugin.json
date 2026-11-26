@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/9pLtiug18wgR3gBR/arcgis/rest/services/syr_admin_20240711_gdb/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'syr_pplp_humanitarian_location_unocha' from 'syr_admin_20240711_gdb'.",
+  "format": "declarative",
+  "id": "arcgis.e979f25f2b7f.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "syr pplp humanitarian location unocha",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e979f25f2b7f48e9b39fd77d82ce59cf",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e979f25f2b7f48e9b39fd77d82ce59cf",
+    "layerName": "syr_pplp_humanitarian_location_unocha",
+    "license": "see upstream item/service terms",
+    "modified": 1741923239000,
+    "numViews": 11269,
+    "owner": "Wassim.Ammane",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/9pLtiug18wgR3gBR/arcgis/rest/services/syr_admin_20240711_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

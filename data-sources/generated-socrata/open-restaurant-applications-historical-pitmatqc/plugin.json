@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/pitm-atqc.json?$limit=5000"
+  },
+  "description": "The Temporary Program, is no longer accepting applications.  *****Visit Permanent Dining Out website for information: https://www.diningoutnyc.info/  The New York City Open Restaurant is an effort to implement a citywide multi-phase program to expand outdoor seating options for food establishments to promote open space, enhance social distancing, and help them rebound in these difficult economic times.  For real time updates on restaurants registered in the program,  please visit NYC Open Restaurants dashboard: https://bit.ly/2Z00kn8  ** Please note this Open Restaurant Applications dataset may contain multiple entries (e.g. restaurants submitting 2 or more applications). The Open Restaurants dashboard website containing real time update, noted above, will have fewer total records due to t",
+  "format": "declarative",
+  "id": "socrata.pitmatqc.0219d177",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Open Restaurant Applications (Historical)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "sidewalk",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/pitm-atqc",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "pitm-atqc",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

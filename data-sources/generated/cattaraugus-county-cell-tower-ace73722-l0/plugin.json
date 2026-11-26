@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Cattaraugus_County/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cell Tower' from 'Cattaraugus County'. Cell Phone Towers, Emergency 911 Roads, Hiking Trails, and Zoning in Cattaraugus County.",
+  "format": "declarative",
+  "id": "arcgis.ace73722747f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Cattaraugus County \u2014 Cell Tower",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ace73722747f427d9946755f6dfba111",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ace73722747f427d9946755f6dfba111",
+    "layerName": "Cell Tower",
+    "license": "see upstream item/service terms",
+    "modified": 1692355121000,
+    "numViews": 24695,
+    "owner": "NYSGIS_GPO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/Cattaraugus_County/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

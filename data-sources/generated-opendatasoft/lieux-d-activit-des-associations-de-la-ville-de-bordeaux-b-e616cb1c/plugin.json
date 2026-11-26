@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/bor_associations_lieux_activite/exports/json?limit=5000"
+  },
+  "description": " Lieux d'activit\u00e9 des associations de la ville de Bordeaux, r\u00e9f\u00e9renc\u00e9s sur le site https://assos.bordeaux.fr/ Ce jeu de donn\u00e9es peut \u00eatre mis en relation avec Association de la ville de Bordeaux ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geopoint.lat",
+    "longitude": "geopoint.lon",
+    "properties": {
+      "activite_libelle": "activite_libelle",
+      "activite_nomcontactactivite": "activite_nomcontactactivite",
+      "anneecreation": "anneecreation",
+      "datedevalidationstatuts": "datedevalidationstatuts",
+      "description": "description",
+      "nom": "nom",
+      "rna": "rna",
+      "sigle": "sigle"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.borassociationslieuxactivite.e616cb1c",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Lieux d'activit\u00e9 des associations de la ville de Bordeaux",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bor_associations_lieux_activite",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geopoint",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/bor_associations_lieux_activite/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

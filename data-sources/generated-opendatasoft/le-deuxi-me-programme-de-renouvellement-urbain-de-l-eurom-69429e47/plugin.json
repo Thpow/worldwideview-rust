@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/qpv_anru/exports/json?limit=5000"
+  },
+  "description": " Le programme de renouvellement urbain et les projets urbains qui en d\u00e9coulent sont au c\u0153ur du projet de transition climatique, sociale et d\u00e9mocratique du territoire port\u00e9 par la Ville et l\u2019Eurom\u00e9tropole de Strasbourg. Ils sont mis en \u0153uvre pour am\u00e9liorer le cadre de vie des habitant\u00b7es de 8 quartiers populaires et lutter contre les in\u00e9galit\u00e9s territoriales. Plus d'informations sur le site institutionnel : https://www.strasbourg.eu/renouvellement-urbain ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_direction",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse_direction": "adresse_direction",
+      "commune_qp": "commune_qp",
+      "courriel": "courriel",
+      "nom_direction": "nom_direction",
+      "telephone": "telephone",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.qpvanru.69429e47",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Le deuxi\u00e8me programme de renouvellement urbain de l\u2019Eurom\u00e9tropole de Strasbourg",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "qpv_anru",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/qpv_anru/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

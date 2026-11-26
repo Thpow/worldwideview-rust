@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/operations-de-construction-et-de-renovation-dans-les-lycees-francilens/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es retrace les op\u00e9rations de construction et de r\u00e9novation men\u00e9es par la r\u00e9gion depuis une vingtaine d\u2019ann\u00e9es. Il ne s\u2019agit pas d\u2019une liste exhaustive, mais seulement des op\u00e9rations programm\u00e9es dans un plan pluriannuel d\u2019investissement (PPI) vot\u00e9 par l\u2019assembl\u00e9e r\u00e9gionale. Des travaux de maintenance sont r\u00e9alis\u00e9s sur tous les lyc\u00e9es, y compris ceux qui ne figurent pas dans ces donn\u00e9es . La liste comprend des op\u00e9rations termin\u00e9es (dans ce cas, la date de livraison des b\u00e2timents est mentionn\u00e9e) des op\u00e9rations en cours (l\u2019\u00e9tat d\u2019avancement est pr\u00e9cis\u00e9), et des op\u00e9rations tr\u00e8s r\u00e9cemment lanc\u00e9es (12, dans le cadre du PPI 2017/2027). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "codeuai",
+    "latitude": "pointgeo.lat",
+    "longitude": "pointgeo.lon",
+    "properties": {
+      "annee_d_individualisation": "annee_d_individualisation",
+      "codeuai": "codeuai",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "lycee": "lycee",
+      "ppi": "ppi",
+      "titreoperation": "titreoperation",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.operationsdeconstructionetderenovati.89a65501",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Op\u00e9rations de construction et de r\u00e9novation dans les lyc\u00e9es francilens",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "operations-de-construction-et-de-renovation-dans-les-lycees-francilens",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "pointgeo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/operations-de-construction-et-de-renovation-dans-les-lycees-francilens/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

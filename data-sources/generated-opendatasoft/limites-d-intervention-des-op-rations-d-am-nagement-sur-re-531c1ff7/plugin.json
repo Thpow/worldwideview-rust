@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/limites-dintervention-des-operations-damenagement-sur-rennes-metropole/exports/json?limit=5000"
+  },
+  "description": "Cette couche \"m\u00e9tier\" de donn\u00e9es contient les p\u00e9rim\u00e8tres d'intervention des am\u00e9nageurs dans le cadre d'une op\u00e9ration d'am\u00e9nagement (Zone d'Am\u00e9nagement Concert\u00e9 par exemple). Il s'agit d'un document de travail utilis\u00e9 par Rennes M\u00e9tropole pour des besoins m\u00e9tiers. Cette couche informative n'a pas de valeur r\u00e9glementaire. Cette couche n'est pas la limite officielle des Zones d'Am\u00e9nagement Concert\u00e9. Pour cette derni\u00e8re, consulter la m\u00e9tadonn\u00e9e ci-dessous : https://public.sig.rennesmetropole.fr/geonetwork/srv/fre/catalog.search#/metadata/c41ad277-bc32-4eed-b681-b4f8f75d3276",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomopa",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "archive": "archive",
+      "date_modif": "date_modif",
+      "datesig": "datesig",
+      "gml_id": "gml_id",
+      "id_tabou": "id_tabou",
+      "nature": "nature",
+      "nomopa": "nomopa",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.limitesdinterventiondesoperationsdam.531c1ff7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Limites d'intervention des op\u00e9rations d'am\u00e9nagement sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "limites-dintervention-des-operations-damenagement-sur-rennes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/limites-dintervention-des-operations-damenagement-sur-rennes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

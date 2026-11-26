@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.uri.edu/arcgis/rest/services/Hosted/ChargePoints_Public/FeatureServer/25/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Chargepoints' from 'EV Chargers (Read-Only)'. Hosted view of electric vehicle charging stations on URI's campus.",
+  "format": "declarative",
+  "id": "arcgis.25183bc6b6d0.l25",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "EV Chargers (Read-Only) \u2014 Chargepoints",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "25183bc6b6d0434ca15d7091f92e79aa",
+    "arcgisLayerId": 25,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=25183bc6b6d0434ca15d7091f92e79aa",
+    "layerName": "Chargepoints",
+    "license": "see upstream item/service terms",
+    "modified": 1755105343000,
+    "numViews": 13499,
+    "owner": "mshanaghan@uri.edu_uriadmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.uri.edu/arcgis/rest/services/Hosted/ChargePoints_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

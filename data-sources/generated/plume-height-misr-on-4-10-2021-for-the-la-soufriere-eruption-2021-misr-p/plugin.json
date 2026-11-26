@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/WSiUmUhlFx4CtMBB/arcgis/rest/services/misr_plumeheights_20210410/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MISR Plume Height 4/10/2021' from 'Plume Height (MISR) on 4/10/2021 for the La Soufriere Eruption 2021'. Plume Height (MISR) on 4/10/2021 for the La Soufriere Eruption 2021",
+  "format": "declarative",
+  "id": "arcgis.e9fe2ce883d6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "MISR Plume Height 4/10/2021",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e9fe2ce883d640fc8359b0922ce6cab2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e9fe2ce883d640fc8359b0922ce6cab2",
+    "layerName": "MISR Plume Height 4/10/2021",
+    "license": "see upstream item/service terms",
+    "modified": 1618509438000,
+    "numViews": 10126,
+    "owner": "gwlayne_NASA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/WSiUmUhlFx4CtMBB/arcgis/rest/services/misr_plumeheights_20210410/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

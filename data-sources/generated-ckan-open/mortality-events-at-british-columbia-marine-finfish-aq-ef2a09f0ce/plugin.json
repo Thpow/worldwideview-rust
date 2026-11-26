@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/7fbb2662-391a-4df7-99b4-3343fa68fc93/attachments/ep-mort-ev-2011-ongoing-rpt-pac-dfo-mpo-aquaculture-eng.csv"
+  },
+  "description": "Mortality at salmon aquaculture facilities is closely monitored. If the amount of dead fish at a farm exceeds thresholds outlined in conditions of licence, a mortality event is said to have occurred and must be reported to DFO within 24 hours of discovery. Facility managers and veterinarian(s) must determine the probable cause of the event and develop a plan to mitigate ongoing harm to the farmed fish and reduce any risk to wild fish. Companies must continue to update Fisheries and Oceans Canada (DFO) every 10 days for the duration of the mortality event, including daily mortality counts, mitigation applied, determination of the cause(s) of the event and any updated plan. This report provides a summary of mortality events reported by aquaculture companies to Fisheries and Oceans Canada. Hi",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.ef2a09f0ce",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Mortality events at British Columbia marine finfish aquaculture sites \u2014 Data - Mortality events (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "7fbb2662-391a-4df7-99b4-3343fa68fc93",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/7fbb2662-391a-4df7-99b4-3343fa68fc93/attachments/ep-mort-ev-2011-ongoing-rpt-pac-dfo-mpo-aquaculture-eng.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-10-07T18:53:26",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "a2eab780-658f-3c33-ad52-d4abee692f87",
+    "resourceName": "Data - Mortality events - English",
+    "resourceUrl": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/7fbb2662-391a-4df7-99b4-3343fa68fc93/attachments/ep-mort-ev-2011-ongoing-rpt-pac-dfo-mpo-aquaculture-eng.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

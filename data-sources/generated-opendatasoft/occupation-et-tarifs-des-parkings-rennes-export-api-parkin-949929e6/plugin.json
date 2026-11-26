@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/export-api-parking-citedia/exports/json?limit=5000"
+  },
+  "description": " Export partiel des donn\u00e9es de l'API Parkings https://data.rennesmetropole.fr/explore/dataset/ap... ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "key",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "free": "free",
+      "id": "id",
+      "key": "key",
+      "max": "max",
+      "status": "status",
+      "tarif_15": "tarif_15",
+      "tarif_1h": "tarif_1h",
+      "tarif_30": "tarif_30"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.exportapiparkingcitedia.949929e6",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Occupation et tarifs des parkings Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "export-api-parking-citedia",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/export-api-parking-citedia/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

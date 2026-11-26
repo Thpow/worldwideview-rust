@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.imas.utas.edu.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=imas%3AAQF_KMSwadling_Abundance_distribution_coastal_inshore_zooplankton_grazing_study_GV&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "We implemented a monitoring program developed by Crawford and White (2006), which was designed to assess the current condition of six key estuaries in NW Tasmania: Port Sorell, the Leven, Inglis, Black, Montagu and Arthur River estuaries. This study considered a range of water quality and ecological indictors commonly used to monitor estuaries. These included: salinity, temperature, dissolved oxygen, turbidity, pH, nutrients (nitrate + nitrite, dissolved reactive phosphorus and ammonia), silica molybdate reactive and chlorophyll a for the water column; chlorophyll a and macroinvertebrate community structure amongst the sediments.",
+  "format": "declarative",
+  "id": "ckan-open.australia.f8bb59b188",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Developing an estuary monitoring program in North-West Tasmania \u2014 NR1 CMCrawford Monitoring (australia)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "developing-an-estuary-monitoring-program-in-north-west-tasmania5",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoserver.imas.utas.edu.au/geoserver/wfs",
+    "license": "notspecified",
+    "modified": "2026-09-28T07:42:18.247162",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "330c3d24-2bbd-496d-8f2a-0f4c85235eb2",
+    "resourceName": "imas:NR1_CMCrawford_Monitoring_program_GV",
+    "resourceUrl": "https://geoserver.imas.utas.edu.au/geoserver/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "imas:AQF_KMSwadling_Abundance_distribution_coastal_inshore_zooplankton_grazing_study_GV",
+    "wfsVersion": "2.0.0"
+  }
+}

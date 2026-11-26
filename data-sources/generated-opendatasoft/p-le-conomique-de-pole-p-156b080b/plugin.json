@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/de_pole_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente sous forme de ponctuels les p\u00f4les \u00e9conomiques fonctionnels m\u00e9tropolitains. Ces p\u00f4les \u00e9conomiques peuvent \u00eatre mis en relation avec les sites \u00e9conomiques m\u00e9tropolitains. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "geom_o": "geom_o",
+      "gid": "gid",
+      "mdate": "mdate",
+      "nb_etab": "nb_etab",
+      "nb_site": "nb_site",
+      "nom": "nom",
+      "vocadomi": "vocadomi"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.depolep.156b080b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00f4le \u00e9conomique",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "de_pole_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/de_pole_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

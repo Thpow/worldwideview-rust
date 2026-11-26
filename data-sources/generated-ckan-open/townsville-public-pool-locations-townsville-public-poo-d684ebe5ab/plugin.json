@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=6275708e-1702-4cc4-bd91-d4dedd922905&limit=5000"
+  },
+  "description": "There are several aquatic facilities across the Townsville region offering a range of opportunities for fun, fitness and recreation. This dataset includes the location of public swimming pools in Townsville including information on accessibility. ",
+  "format": "declarative",
+  "id": "ckan-open.australia.d684ebe5ab",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Townsville Public Pool Locations (australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "townsville-public-pool-locations",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/118ea333-c0e3-4520-92c5-44d2c89f325c/resource/6275708e-1702-4cc4-bd91-d4dedd922905/download/townsville-public-pool-locations.xlsx",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2020-08-04T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "6275708e-1702-4cc4-bd91-d4dedd922905",
+    "resourceName": "Townsville Public Pool Locations",
+    "resourceUrl": "https://data.gov.au/data/dataset/118ea333-c0e3-4520-92c5-44d2c89f325c/resource/6275708e-1702-4cc4-bd91-d4dedd922905/download/townsville-public-pool-locations.xlsx",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

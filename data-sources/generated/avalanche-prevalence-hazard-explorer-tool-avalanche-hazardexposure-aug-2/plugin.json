@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Avalanche_Prevalence_Hazard_Explorer_Tool/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Avalanche_HazardExposure_Aug_2021' from 'Avalanche Prevalence Hazard Explorer Tool'. Avalanche Hazard Exposure from NRI.",
+  "format": "declarative",
+  "id": "arcgis.1a1f8eeea70e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Avalanche Prevalence Hazard Explorer Tool \u2014 Avalanche Hazard Exposure Aug 2021",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1a1f8eeea70e4f66bd586d86d0347831",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1a1f8eeea70e4f66bd586d86d0347831",
+    "layerName": "Avalanche_HazardExposure_Aug_2021",
+    "license": "see upstream item/service terms",
+    "modified": 1758314537000,
+    "numViews": 8492,
+    "owner": "FEMA_Archive",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Avalanche_Prevalence_Hazard_Explorer_Tool/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

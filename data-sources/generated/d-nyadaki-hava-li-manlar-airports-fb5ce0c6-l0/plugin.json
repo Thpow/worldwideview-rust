@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/62zavqsrcK71xG8O/arcgis/rest/services/airports/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'airports' from 'D\u00fcnyadaki Hava L\u0130manlar\u0131'. A huge database of airports with links to airport weather, departures, arrivals, routes and runway statistics.",
+  "format": "declarative",
+  "id": "arcgis.fb5ce0c66127.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "D\u00fcnyadaki Hava L\u0130manlar\u0131 \u2014 airports",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fb5ce0c661274e9e89e63e6372d86def",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fb5ce0c661274e9e89e63e6372d86def",
+    "layerName": "airports",
+    "license": "see upstream item/service terms",
+    "modified": 1788971400000,
+    "numViews": 15146,
+    "owner": "irfanakar_ebacbsegitim",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/62zavqsrcK71xG8O/arcgis/rest/services/airports/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

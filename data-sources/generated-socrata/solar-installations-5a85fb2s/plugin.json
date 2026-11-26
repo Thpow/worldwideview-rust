@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cambridgema.gov/resource/5a85-fb2s.json?$limit=5000"
+  },
+  "description": "This dataset identifies locations of known solar installations. It includes both photovoltaic (PV) and solar hot water installations. The location coordinates may not represent the exact placement of the solar equipment on each parcel, particularly for larger parcels or those with solar equipment in multiple locations. This dataset only includes PV and solar hot water systems that have been installed. This dataset will be updated quarterly to add new installations and to remove records for systems that were previously permitted and installed but have since been retired and removed.  This dataset is different than the similar Solar Installation Permits dataset maintained by ISD (https://data.cambridgema.gov/d/whpw-w55x). That dataset includes all permits filed for Solar Installations in Ope",
+  "format": "declarative",
+  "id": "socrata.5a85fb2s.6f1b8896",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Solar Installations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "solar installation",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/5a85-fb2s",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "5a85-fb2s",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

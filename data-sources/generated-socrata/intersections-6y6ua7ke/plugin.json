@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.bloomington.in.gov/resource/6y6u-a7ke.json?$limit=5000"
+  },
+  "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P STYLE=\"margin:0 0 0 0;\"><SPAN><SPAN>This map data layer represents intersection points within the roadway network for the City of Bloomington, Indiana. It includes source data from the City of Bloomington and Monroe County to create a countywide network. The data set includes non-street intersection points wherever the road network is divided such as changes of jurisdiction, maintenance responsibility, or changes of road type.</SPAN></SPAN></P><P /><P STYLE=\"margin:0 0 0 0;\"><SPAN>Intersections outside the City's mapped area may not be positioned accurately. Attributes for intersections outside the City of Bloomington are updated from information supplied by Monroe County Planning, Monroe County Public Works, and Ellettsville Planning.</SPAN></P><",
+  "format": "declarative",
+  "id": "socrata.6y6ua7ke.9a2c1d4b",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Intersections",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "intersection",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.bloomington.in.gov/d/6y6u-a7ke",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "6y6u-a7ke",
+    "sourceDomain": "data.bloomington.in.gov",
+    "updateStrategy": "poll"
+  }
+}

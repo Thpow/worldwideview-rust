@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.ny.gov/resource/c3dv-qqzw.json?$limit=5000"
+  },
+  "description": "Special \"Texting Zones\" locations along the New York State Thruway and State Highways that give motorists a pull-off area to park and use their mobile devices. Existing Park-n-Ride facilities, rest stops, parking areas and travel plazas along the Thruway and State Highways will have a dual-function as a texting zone.  A total of 90 Texting Zones are located along major highways across the state. New York State Department of Transportation (NYSDOT) in coordination with the Thruway Authority, have collaborated to provide Texting Zones location information and signage to inform drivers.",
+  "format": "declarative",
+  "id": "socrata.c3dvqqzw.863f1876",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Texting Zone Locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "zoning",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.ny.gov/d/c3dv-qqzw",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "c3dv-qqzw",
+    "sourceDomain": "data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/IyvyFk20mB7Wpc95/arcgis/rest/services/Transatlantic_Slave_Trade_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Places of slave departure' from 'Transatlantic Slave Trade'. Visualizing routes, ports of arrival, and ports of departure of the Transatlantic Slave Trade",
+  "format": "declarative",
+  "id": "arcgis.a03abba55c3c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Transatlantic Slave Trade \u2014 Places of slave departure",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a03abba55c3c41938a607cf8561cd9d6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a03abba55c3c41938a607cf8561cd9d6",
+    "layerName": "Places of slave departure",
+    "license": "see upstream item/service terms",
+    "modified": 1729878015000,
+    "numViews": 14145,
+    "owner": "sdgs.today",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/IyvyFk20mB7Wpc95/arcgis/rest/services/Transatlantic_Slave_Trade_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

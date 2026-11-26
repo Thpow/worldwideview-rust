@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/demande-de-valeurs-foncieres-geolocalisee-bordeaux-metropole/exports/json?limit=5000"
+  },
+  "description": " Le pr\u00e9sent jeu de donn\u00e9es \u00ab Demandes de valeurs fonci\u00e8res \u00bb, publi\u00e9 et produit par la direction g\u00e9n\u00e9rale des finances publiques, permet de conna\u00eetre les transactions immobili\u00e8res intervenues au cours des cinq derni\u00e8res ann\u00e9es sur le territoire de Bordeaux M\u00e9tropole. Conform\u00e9ment au d\u00e9cret n\u00b0 2018-1350 du 28 d\u00e9cembre 2018 relatif \u00e0 la publication sous forme \u00e9lectronique des informations portant sur les valeurs fonci\u00e8res d\u00e9clar\u00e9es \u00e0 l'occasion des mutations immobili\u00e8res, le pr\u00e9sent fichier DVF est d\u00e9sormais disponible en open data. La publication de ces donn\u00e9es r\u00e9pond \u00e0 l\u2019objectif de transparence des march\u00e9s fonciers et immobiliers. Le fichier DVF contient des donn\u00e9es \u00e0 caract\u00e8re personnel et la DGFiP attire votre attention sur les obligations l\u00e9gales qui en d\u00e9coulent. L\u2019article R112 A-3 du",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "com_name",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "adresse_nom_voie": "adresse_nom_voie",
+      "adresse_numero": "adresse_numero",
+      "adresse_suffixe": "adresse_suffixe",
+      "date_mutation": "date_mutation",
+      "id_mutation": "id_mutation",
+      "nature_mutation": "nature_mutation",
+      "numero_disposition": "numero_disposition",
+      "valeur_fonciere": "valeur_fonciere"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.demandedevaleursfoncieresgeolocalise.d08b0bab",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Demande de valeurs fonci\u00e8res g\u00e9olocalis\u00e9e sur Bordeaux M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "demande-de-valeurs-foncieres-geolocalisee-bordeaux-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/demande-de-valeurs-foncieres-geolocalisee-bordeaux-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

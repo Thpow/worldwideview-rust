@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.launceston.tas.gov.au/api/download/v1/items/6a42d960075045d6bceb9ad1ec364249/geojson?layers=1"
+  },
+  "description": "No description available.",
+  "format": "declarative",
+  "id": "ckan-open.australia.95d83697c2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Water Points \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "water-points",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.launceston.tas.gov.au/api/download/v1/items/6a42d960075045d6bceb9ad1ec364249/geojson?layers=1",
+    "license": "Other",
+    "modified": "2026-06-25T08:36:19.239075",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "1619b861-97bc-4dc1-91a5-851e5bc65b12",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://opendata.launceston.tas.gov.au/api/download/v1/items/6a42d960075045d6bceb9ad1ec364249/geojson?layers=1",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

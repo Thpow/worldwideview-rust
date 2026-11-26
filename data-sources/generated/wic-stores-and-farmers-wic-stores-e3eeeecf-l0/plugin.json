@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/Z0rixLlManVefxqY/arcgis/rest/services/wic_stores_6_24/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WIC_stores' from 'WIC Stores and Farmers'. WIC data updated as of 4.24.26",
+  "format": "declarative",
+  "id": "arcgis.e3eeeecf3b68.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "WIC Stores and Farmers \u2014 WIC stores",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e3eeeecf3b684a2b8d4b9e628b9004e5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e3eeeecf3b684a2b8d4b9e628b9004e5",
+    "layerName": "WIC_stores",
+    "license": "see upstream item/service terms",
+    "modified": 1786384747000,
+    "numViews": 5849,
+    "owner": "veronica.daddio_njhealth",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/Z0rixLlManVefxqY/arcgis/rest/services/wic_stores_6_24/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

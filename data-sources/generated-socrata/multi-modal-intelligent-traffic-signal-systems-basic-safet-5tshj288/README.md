@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://datahub.transportation.gov/d/5tsh-j288
 - Portal domain: `datahub.transportation.gov`
 - Resource ID: `5tsh-j288`
-- Discovery term: `traffic collision`
+- Discovery term: `traffic signal`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

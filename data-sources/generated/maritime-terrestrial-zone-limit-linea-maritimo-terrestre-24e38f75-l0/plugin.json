@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/QwVReOib6QNUWA6n/arcgis/rest/services/Linea_Maritimo_Terrestre/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Linea_Maritimo_Terrestre' from 'Maritime Terrestrial Zone Limit'.",
+  "format": "declarative",
+  "id": "arcgis.24e38f75e293.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Maritime Terrestrial Zone Limit \u2014 Linea Maritimo Terrestre",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "24e38f75e293459dac74310234e00db6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=24e38f75e293459dac74310234e00db6",
+    "layerName": "Linea_Maritimo_Terrestre",
+    "license": "see upstream item/service terms",
+    "modified": 1756925422000,
+    "numViews": 14542,
+    "owner": "integradesign",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/QwVReOib6QNUWA6n/arcgis/rest/services/Linea_Maritimo_Terrestre/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

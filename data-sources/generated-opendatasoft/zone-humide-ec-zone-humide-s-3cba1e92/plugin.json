@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/ec_zone_humide_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente sous forme de polygone les zones humides (telles que d\u00e9finies par l'arr\u00eat\u00e9 minist\u00e9riel du 24 juin 2008) du territoire de Bordeaux M\u00e9tropole. Il distingue 4 types de donn\u00e9es : les zones humides issues d'\u00e9tudes, les zones humides selon le crit\u00e8re de la v\u00e9g\u00e9tation issue de relev\u00e9 du conservatoire Botanique national Sud Atlantique, les zones humides p\u00e9dologiques potentielles issues d'une mod\u00e9lisation de Bordeaux Sciences Agro et les zones humides ind\u00e9termin\u00e9es qui repr\u00e9sentent des secteurs encore \u00e0 l'\u00e9tude. Il informe \u00e9galement sur la source de la donn\u00e9e et la date d'acquisition de la donn\u00e9e. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "type",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee": "annee",
+      "cdate": "cdate",
+      "code_cb": "code_cb",
+      "gid": "gid",
+      "insee": "insee",
+      "mdate": "mdate",
+      "producteur": "producteur",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.eczonehumides.3cba1e92",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Zone humide",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ec_zone_humide_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/ec_zone_humide_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

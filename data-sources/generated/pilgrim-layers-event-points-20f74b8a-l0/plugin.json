@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/TXaY625xGc0yvAuQ/arcgis/rest/services/Pilgrim_Layers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Event - Points' from 'Pilgrim_Layers'. Data layers for the Pilgrim Nuclear Power Plant",
+  "format": "declarative",
+  "id": "arcgis.20f74b8a7104.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Pilgrim Layers \u2014 Event - Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "20f74b8a710443cda4803b66a295bf66",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=20f74b8a710443cda4803b66a295bf66",
+    "layerName": "Event - Points",
+    "license": "see upstream item/service terms",
+    "modified": 1442866382000,
+    "numViews": 5642,
+    "owner": "dlkocis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/TXaY625xGc0yvAuQ/arcgis/rest/services/Pilgrim_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

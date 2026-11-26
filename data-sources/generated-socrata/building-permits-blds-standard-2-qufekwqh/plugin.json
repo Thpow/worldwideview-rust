@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://austin-metro.demo.socrata.com/resource/qufe-kwqh.json?$limit=5000"
+  },
+  "description": "Socrata open dataset qufe-kwqh.",
+  "format": "declarative",
+  "id": "socrata.qufekwqh.3245dcb9",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Building Permits BLDS Standard 2",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "building permits",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://austin-metro.demo.socrata.com/d/qufe-kwqh",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "qufe-kwqh",
+    "sourceDomain": "austin-metro.demo.socrata.com",
+    "updateStrategy": "poll"
+  }
+}

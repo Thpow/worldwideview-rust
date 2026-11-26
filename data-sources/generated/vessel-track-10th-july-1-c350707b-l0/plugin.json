@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ZozYr1WfCwexXgcn/arcgis/rest/services/Vessel_Track/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '10th_july_1' from 'Vessel Track'.",
+  "format": "declarative",
+  "id": "arcgis.c350707be74c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Vessel Track \u2014 10th july 1",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c350707be74c4b7e8834d8c29d5494ad",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c350707be74c4b7e8834d8c29d5494ad",
+    "layerName": "10th_july_1",
+    "license": "see upstream item/service terms",
+    "modified": 1690234183000,
+    "numViews": 11270,
+    "owner": "karachch_MUN",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ZozYr1WfCwexXgcn/arcgis/rest/services/Vessel_Track/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

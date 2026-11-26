@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Brg1qbmzmFn7JtpX/arcgis/rest/services/Ambient_Weather_Station_Feeds_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MM_weather_station' from 'Ambient Weather Station Feeds View'. Real-time data from Milanes Manor and Es\u00b2 Ambient Weather Stations",
+  "format": "declarative",
+  "id": "arcgis.f64d5c7af73a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Ambient Weather Station Feeds View \u2014 MM weather station",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f64d5c7af73a4b73b80ea75820f218b4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f64d5c7af73a4b73b80ea75820f218b4",
+    "layerName": "MM_weather_station",
+    "license": "see upstream item/service terms",
+    "modified": 1668741274000,
+    "numViews": 8052,
+    "owner": "amilanes",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Brg1qbmzmFn7JtpX/arcgis/rest/services/Ambient_Weather_Station_Feeds_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

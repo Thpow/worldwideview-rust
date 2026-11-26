@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/ppri_eurometrostras_pdf/exports/json?limit=5000"
+  },
+  "description": " Plan de Pr\u00e9vention des Risques d'Inondation (PPRi) de l'Eurom\u00e9tropole de Strasbourg approuv\u00e9 le 18 avril 2018. La modification n\u00b01 du PPRi de l'EMS sur les communes de Blaesheim, de Fegersheim, de Geispolsheim et de Lipsheim a \u00e9t\u00e9 prescrite par arr\u00eat\u00e9 pr\u00e9fectoral du 16 septembre 2024 et a \u00e9t\u00e9 approuv\u00e9e par arr\u00eat\u00e9 pr\u00e9fectoral du 5 septembre 2025 . Cette carte donne acc\u00e8s aux planches PDF des zones inondables par cours d'eau et des zones de remont\u00e9e de nappe phr\u00e9atique. Le dossier complet du PPRi est t\u00e9l\u00e9chargeable \u00e0 cette adresse Le PPRi est un plan pr\u00e9vention des risques naturels (PPRn) \u00e9labor\u00e9 et mis en application par l\u2019\u00c9tat. Plus d'informations sur le site de la DDT du Bas-Rhin . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "rn_nompdf",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "id": "id",
+      "ipd_baseurl": "ipd_baseurl",
+      "ipd_nompdf": "ipd_nompdf",
+      "ipd_taillemo": "ipd_taillemo",
+      "rn_baseurl": "rn_baseurl",
+      "rn_nompdf": "rn_nompdf",
+      "rn_taillemo": "rn_taillemo"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pprieurometrostraspdf.a75d95f8",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "opendatasoft"
+  ],
+  "name": "PPRi Eurom\u00e9tropole de Strasbourg \u2013 Carte d'assemblage des planches PDF",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ppri_eurometrostras_pdf",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/ppri_eurometrostras_pdf/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/RiZWfy7B1r76pKTz/arcgis/rest/services/schools_near_tobacco_retail_locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'School Distance to Tobacco Retail Locations' from 'School Distance to Tobacco Retail Locations'. The number of tobacco retail locations within 1000 feet of a given school.",
+  "format": "declarative",
+  "id": "arcgis.0adb8d438d99.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "School Distance to Tobacco Retail Locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0adb8d438d994de68608d07fa29d1d93",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0adb8d438d994de68608d07fa29d1d93",
+    "layerName": "School Distance to Tobacco Retail Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1524874753000,
+    "numViews": 5197,
+    "owner": "SCCPHD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/RiZWfy7B1r76pKTz/arcgis/rest/services/schools_near_tobacco_retail_locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

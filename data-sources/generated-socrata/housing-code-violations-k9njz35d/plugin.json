@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.montgomerycountymd.gov/resource/k9nj-z35d.json?$limit=5000"
+  },
+  "description": "Housing Code Enforcement data from 2013 to the present , including violations identified.\r Update Frequency: Weekly",
+  "format": "declarative",
+  "id": "socrata.k9njz35d.437119cb",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Housing Code Violations (data.montgomerycountymd.gov)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "municipal building",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.montgomerycountymd.gov/d/k9nj-z35d",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "k9nj-z35d",
+    "sourceDomain": "data.montgomerycountymd.gov",
+    "updateStrategy": "poll"
+  }
+}

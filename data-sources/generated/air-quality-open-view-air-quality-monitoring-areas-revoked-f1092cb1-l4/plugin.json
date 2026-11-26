@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/fq3IIWzrdf1xBoPI/arcgis/rest/services/AIR_QUALITY_OPEN_View/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Air Quality Monitoring Areas Revoked' from 'AIR_QUALITY_OPEN_View'. Air Quality associated data including Smoke Control Zones and the newly revoked Areas which are being shown in the LDP3 Evidence Report Health and Safety web app",
+  "format": "declarative",
+  "id": "arcgis.f1092cb1af55.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "AIR Quality OPEN View \u2014 Air Quality Monitoring Areas Revoked",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f1092cb1af554a4496e60f2f82f1633d",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f1092cb1af554a4496e60f2f82f1633d",
+    "layerName": "Air Quality Monitoring Areas Revoked",
+    "license": "see upstream item/service terms",
+    "modified": 1758621156000,
+    "numViews": 6887,
+    "owner": "publichealth_ren",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/fq3IIWzrdf1xBoPI/arcgis/rest/services/AIR_QUALITY_OPEN_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

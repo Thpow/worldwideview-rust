@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/AxQ36D0Busi2R792/arcgis/rest/services/NCTCOG_WWService/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Trinity River' from 'NCTCOG_WWService'. Wastewater Service Areas ",
+  "format": "declarative",
+  "id": "arcgis.48fa834baf6a.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Nctcog WWService \u2014 Trinity River",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "48fa834baf6a4d39b64d04d52d742d27",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=48fa834baf6a4d39b64d04d52d742d27",
+    "layerName": "Trinity River",
+    "license": "see upstream item/service terms",
+    "modified": 1697729326000,
+    "numViews": 23373,
+    "owner": "AKnox@nctcog.org_NCTCOGGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/AxQ36D0Busi2R792/arcgis/rest/services/NCTCOG_WWService/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

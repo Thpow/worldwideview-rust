@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/40CMVGZPtmu7aNof/arcgis/rest/services/Map_Devastating_Floods_2022_in_Pakistan_3_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'places' from 'Map Devastating Floods 2022 in Pakistan 3_WFL1'. The map shows which area or locations flooded. Where the floods went, and damaged, or destroyed property, infrastructure, livestock and agricultural lands and killed or injured people.",
+  "format": "declarative",
+  "id": "arcgis.5a96bc8a1bfa.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Map Devastating Floods 2022 in Pakistan 3 \u2014 places",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5a96bc8a1bfa46b8bf9ac060a00b63f7",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5a96bc8a1bfa46b8bf9ac060a00b63f7",
+    "layerName": "places",
+    "license": "see upstream item/service terms",
+    "modified": 1663615796000,
+    "numViews": 4637,
+    "owner": "ismail_brandeis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/40CMVGZPtmu7aNof/arcgis/rest/services/Map_Devastating_Floods_2022_in_Pakistan_3_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

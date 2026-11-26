@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoegl.msp.gouv.qc.ca/apis/wss/historiquesc.fcgi?service=wfs&version=1.1.0&request=getfeature&typename=MSP_DELAISS_CRUE_PUBLIC_P&outputformat=geojson&srsName=epsg:4326"
+  },
+  "description": "The Department of Homeland Security (MSI) supports the development of flood risk knowledge. In collaboration with Laval University and the Reunification of Quebec Basin Organizations, the MSI has developed a methodical and rigorous process for documenting floods that have an impact on the safety of people and essential goods. Thus, since 2017, the Ministry of Homeland Security (MSI) has been acquiring in certain cases data related to the water level reached when floods with proven consequences occur in southern Quebec. Maximum water levels are indicated by flood overflows. __What is a flood disaster? __ A flood (flood) is characterized by a rise in water on land that is usually dry, the reaching of a peak, then a descent of water (decline). Waste forms at the beginning of the flood when th",
+  "format": "declarative",
+  "id": "ckan-open.canada.6d32616510",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Water levels during a flood (since 2017) \u2014 Water levels during a flood",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "1935bceb-4045-436e-9c1b-3997b55752a8",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoegl.msp.gouv.qc.ca/apis/wss/historiquesc.fcgi?service=wfs&version=1.1.0&request=getfeature&typename=MSP_DELAISS_CRUE_PUBLIC_P&outputformat=geojson&srsName=epsg:4326",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-11-25T18:32:08.529007",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "85203fc8-9710-4fe3-961c-c3d7cc8033eb",
+    "resourceName": "Water levels during a flood",
+    "resourceUrl": "https://geoegl.msp.gouv.qc.ca/apis/wss/historiquesc.fcgi?service=wfs&version=1.1.0&request=getfeature&typename=MSP_DELAISS_CRUE_PUBLIC_P&outputformat=geojson&srsName=epsg:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

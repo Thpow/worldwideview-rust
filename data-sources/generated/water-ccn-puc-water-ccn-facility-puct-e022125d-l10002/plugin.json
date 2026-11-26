@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/L0MLvN0Ay0iEjnCT/arcgis/rest/services/Water_PUC_CCN/FeatureServer/10002/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water CCN Facility (PUCT)' from 'Water CCN (PUC)'. This dataset is used by PUCT's Water Utility Regulation Division to maintain a current spatial inventory of all CCNs. This information is used by state and local governmental agencies, water and sewer utility service purveyors, and the public. This layer shows the official sewer CCN service areas that have been designated by the PUCT. All CCNs go t",
+  "format": "declarative",
+  "id": "arcgis.e022125d5cfe.l10002",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Water CCN (PUC) \u2014 Water CCN Facility (PUCT)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e022125d5cfe46378c006ab9ec17b215",
+    "arcgisLayerId": 10002,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e022125d5cfe46378c006ab9ec17b215",
+    "layerName": "Water CCN Facility (PUCT)",
+    "license": "see upstream item/service terms",
+    "modified": 1791565065000,
+    "numViews": 12682,
+    "owner": "LeanderTX_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/L0MLvN0Ay0iEjnCT/arcgis/rest/services/Water_PUC_CCN/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

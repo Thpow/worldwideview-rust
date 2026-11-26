@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datacatalog.cookcountyil.gov/resource/3qf7-xrf4.json?$limit=5000"
+  },
+  "description": "Data Updated 10/27/2014. This dataset contains the Polling Place locations in suburban Cook County for the 2014 Gubernatorial Election on November 4. For more information on Polling Locations see http://www.cookcountyclerk.com/elections/pollinglocations/Pages/default.aspx",
+  "format": "declarative",
+  "id": "socrata.3qf7xrf4.314e07e8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Cook County Clerk - Polling Place Locations - 2014 November 4 Gubernatorial Election",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "polling place",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datacatalog.cookcountyil.gov/d/3qf7-xrf4",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "3qf7-xrf4",
+    "sourceDomain": "datacatalog.cookcountyil.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/7CRlmWNEbeCqEJ6a/arcgis/rest/services/CalGEM_All_Wells_Jan_2024/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CalGEM_All_Wells_Jan_2024' from 'CalGEM All Wells Jan 2024'. This feature class contains an up-to-date oil and gas wells data compiled by the Division of Oil, Gas and Geothermal Resources, California Department of Conservation.",
+  "format": "declarative",
+  "id": "arcgis.6d4659f28873.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CalGEM All Wells Jan 2024",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6d4659f2887343cb99786b5672972ef8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6d4659f2887343cb99786b5672972ef8",
+    "layerName": "CalGEM_All_Wells_Jan_2024",
+    "license": "see upstream item/service terms",
+    "modified": 1718833856000,
+    "numViews": 8796,
+    "owner": "ahkohli@stanford.edu_Stanford",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/7CRlmWNEbeCqEJ6a/arcgis/rest/services/CalGEM_All_Wells_Jan_2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

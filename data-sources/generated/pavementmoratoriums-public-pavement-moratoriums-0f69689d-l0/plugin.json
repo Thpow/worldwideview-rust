@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/Pu6Fai10JE2L2xUd/arcgis/rest/services/PavementMoratoriums_public_f61d3d9c0496495dbf2933b6faf07e5b/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Pavement Moratoriums' from 'PavementMoratoriums_public'. A public view of moratoriums issued on newly paved streets that preclude, or restrict, right-of-way activity.",
+  "format": "declarative",
+  "id": "arcgis.0f69689def6d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Pavement Moratoriums public \u2014 Pavement Moratoriums",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0f69689def6d4f3d830e9e7f88d27f74",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0f69689def6d4f3d830e9e7f88d27f74",
+    "layerName": "Pavement Moratoriums",
+    "license": "see upstream item/service terms",
+    "modified": 1605289318226,
+    "numViews": 20672,
+    "owner": "LocalGovTryItLive",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/Pu6Fai10JE2L2xUd/arcgis/rest/services/PavementMoratoriums_public_f61d3d9c0496495dbf2933b6faf07e5b/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

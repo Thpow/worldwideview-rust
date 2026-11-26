@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/amenagement_cyclable/exports/json?limit=5000"
+  },
+  "description": "Cette couche de lignes localise les am\u00e9nagements cyclables r\u00e9alis\u00e9s sur le territoire de Rennes M\u00e9tropole. Ci-dessous, une d\u00e9finition des diff\u00e9rents types d'am\u00e9nagements cyclables pr\u00e9sents dans la couche de donn\u00e9es : - Bandes cyclables : Elles se trouvent sur la chauss\u00e9e. Elles sont signal\u00e9es par un marquage au sol, une ligne continue ou discontinue, et un pictogramme de v\u00e9lo permet de voir qu'il s'agit de voies r\u00e9serv\u00e9es aux cyclistes et adapt\u00e9es \u00e0 leur mode de circulation. Une bande cyclable ne pr\u00e9sente aucune s\u00e9paration physique et est au m\u00eame niveau que la chauss\u00e9e. - Pistes cyclables : Ce sont des zones prot\u00e9g\u00e9es des v\u00e9hicules motoris\u00e9s, qui peuvent \u00eatre install\u00e9es sur les trottoirs ou sur chauss\u00e9e avec une s\u00e9paration physique de la chauss\u00e9e automobile (terre-plein, obstacle ou du sta",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_amenagement_velo": "id_amenagement_velo",
+      "position": "position",
+      "rive": "rive",
+      "transitoire": "transitoire",
+      "type_amenagement": "type_amenagement",
+      "type_revet": "type_revet"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.amenagementcyclable.f16ce625",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Am\u00e9nagements cyclables sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "amenagement_cyclable",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/amenagement_cyclable/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

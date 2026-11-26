@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/commerces-chavagne-challenge-data/exports/json?limit=5000"
+  },
+  "description": " Inventaire des commerces de la commune de Chavagne r\u00e9alis\u00e9 dans le cadre du Challenge Data en Novembre 2022. Cette base de donn\u00e9es est le premier r\u00e9f\u00e9rentiel publi\u00e9 et pourra servir de base pour un prochain inventaire. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "donnees_geo.lat",
+    "longitude": "donnees_geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "categorie": "categorie",
+      "com_name": "com_name",
+      "horaires_d_ouverture": "horaires_d_ouverture",
+      "infos_fermeture": "infos_fermeture",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "name": "name"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.commerceschavagnechallengedata.8786de24",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Commerces - Chavagne",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "commerces-chavagne-challenge-data",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "donnees_geo",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/commerces-chavagne-challenge-data/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

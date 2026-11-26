@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/dIDU3ttIicDWLftk/arcgis/rest/services/Securite/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DAE' from 'Securite'. donn\u00e9es de la Ville relatives \u00e0 le securite",
+  "format": "declarative",
+  "id": "arcgis.710f93de2a48.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Securite \u2014 DAE",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "710f93de2a4849799821a9a5de82244a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=710f93de2a4849799821a9a5de82244a",
+    "layerName": "DAE",
+    "license": "see upstream item/service terms",
+    "modified": 1624505556000,
+    "numViews": 7762,
+    "owner": "VILLE_DE_NOUMEA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/dIDU3ttIicDWLftk/arcgis/rest/services/Securite/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

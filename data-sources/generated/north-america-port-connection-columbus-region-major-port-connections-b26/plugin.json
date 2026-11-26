@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/5mGRyMY1aooqHJpu/arcgis/rest/services/Columbus_Region_Major_Port_Connections/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Columbus_Region_Major_Port_Connections' from 'North America Port Connection'. Major port origin/destinations connection lines showing approximate transit times to the Columbus Region by truck, rail, and ocean. Includes major US coast ports as well as Mexico City.",
+  "format": "declarative",
+  "id": "arcgis.b266aa5da79b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "North America Port Connection \u2014 Columbus Region Major Port Connections",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b266aa5da79b4ad6b487b77440cc4af8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b266aa5da79b4ad6b487b77440cc4af8",
+    "layerName": "Columbus_Region_Major_Port_Connections",
+    "license": "see upstream item/service terms",
+    "modified": 1598294622000,
+    "numViews": 13435,
+    "owner": "Columbus_Region",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/5mGRyMY1aooqHJpu/arcgis/rest/services/Columbus_Region_Major_Port_Connections/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/0xEpEhgj2AqvWPLe/arcgis/rest/services/Food_Insecurity_2020/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Insecurity_2021' from 'Food_Insecurity_2020'. Projections of Food Insecurity Percentages in Virginia as of 2021",
+  "format": "declarative",
+  "id": "arcgis.290dd9e6c37e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Food Insecurity 2020 \u2014 Insecurity 2021",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "290dd9e6c37e4a81b3496d89e4b17fc7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=290dd9e6c37e4a81b3496d89e4b17fc7",
+    "layerName": "Insecurity_2021",
+    "license": "see upstream item/service terms",
+    "modified": 1636486295000,
+    "numViews": 6229,
+    "owner": "FeedVA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/0xEpEhgj2AqvWPLe/arcgis/rest/services/Food_Insecurity_2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

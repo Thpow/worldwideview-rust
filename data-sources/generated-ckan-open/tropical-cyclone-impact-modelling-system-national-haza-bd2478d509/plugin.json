@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://nhirs.ga.gov.au/geoserver/nhirs/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=nhirs%3Alatest_tc_event_impact&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This dynamic dataset is composed of data layers representing the potential damage arising from the impacts of Tropical Cyclone (TC) related winds on residential houses. The impacts are determined using information on the forecast track of the TC issued by the Bureau of Meteorology, nationally consistent exposure (residential building) and vulnerability (likely level of damage) information maintained by Geoscience Australia. The tracks are based on the content of Technical Bulletins issued by the Bureau of Meteorology\u2019s Tropical Cyclone Warning Centres every 6 hours for active TCs in the Australian region. As such, information is generated intermittently, depending on the occurrence of TCs. The tracks are a forecast only, so do not include past position information of the TC. Forecasts may ",
+  "format": "declarative",
+  "id": "ckan-open.australia.bd2478d509",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Tropical Cyclone Impact Modelling System \u2014 National Hazard Impact and Risk Service WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "tropical-cyclone-impact-modelling-system",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://nhirs.ga.gov.au/geoserver/nhirs/ows",
+    "license": "notspecified",
+    "modified": "2025-10-16T12:16:27.779486",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "078ba9b3-df81-498f-9434-220e7d6fd8a7",
+    "resourceName": "National Hazard Impact and Risk Service WFS",
+    "resourceUrl": "https://nhirs.ga.gov.au/geoserver/nhirs/ows",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "nhirs:latest_tc_event_impact",
+    "wfsVersion": "2.0.0"
+  }
+}

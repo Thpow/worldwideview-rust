@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.data.act.gov.au/api/v3/views/426s-vdu4/export.csv?accessType=DOWNLOAD"
+  },
+  "description": "This dataset provides the locations of all traffic enforcement cameras in the ACT, including locations that have been decommissioned. Location types include fixed speed cameras, red light cameras, point-to-point cameras, and mobile speed camera sites. Usage: \"Camera Location Code\" can be used to link with the \"Traffic and Camera Offences and Fines\" dataset. Note: Some data cleansing may be required.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.82c9b4d6a7",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Traffic speed camera locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "426s-vdu4",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.act.gov.au/api/v3/views/426s-vdu4/export.csv?accessType=DOWNLOAD",
+    "license": "Other",
+    "modified": "2026-09-30T16:18:12.484771",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "8f8eb396-a1a3-403b-a115-72e8bd934019",
+    "resourceName": "Traffic speed camera locations",
+    "resourceUrl": "https://www.data.act.gov.au/api/v3/views/426s-vdu4/export.csv?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

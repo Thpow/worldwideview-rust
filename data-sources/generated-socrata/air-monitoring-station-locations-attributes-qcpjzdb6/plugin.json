@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.ny.gov/resource/qcpj-zdb6.json?$limit=5000"
+  },
+  "description": "Location maps of  monitoring sites and measured parameters in the NY State Ambient Air Monitoring Network",
+  "format": "declarative",
+  "id": "socrata.qcpjzdb6.ae66be8b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Air Monitoring Station Locations & Attributes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "environmental monitoring",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.ny.gov/d/qcpj-zdb6",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "qcpj-zdb6",
+    "sourceDomain": "data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://citydata.mesaaz.gov/resource/9yt7-wcb8.json?$limit=5000"
+  },
+  "description": "Information about applications received through the Mesa CARES Rental Assistance - Eviction Prevention program. More information about this program is available at  https://form.jotform.com/turnanewleaf/mesacaresassistance",
+  "format": "declarative",
+  "id": "socrata.9yt7wcb8.d252c472",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Mesa CARES - Rent and Mortgage Assistance",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "eviction",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://citydata.mesaaz.gov/d/9yt7-wcb8",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "9yt7-wcb8",
+    "sourceDomain": "citydata.mesaaz.gov",
+    "updateStrategy": "poll"
+  }
+}

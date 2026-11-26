@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/FQMgDfaSplXrXkUI/arcgis/rest/services/operational_wind/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'operational_onshore_wind' from 'operational_wind'. Operational onshore wind farms in Wales",
+  "format": "declarative",
+  "id": "arcgis.4d45430b79fe.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "operational wind \u2014 operational onshore wind",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4d45430b79fe4f749a7ed2f1f35e4cfe",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4d45430b79fe4f749a7ed2f1f35e4cfe",
+    "layerName": "operational_onshore_wind",
+    "license": "see upstream item/service terms",
+    "modified": 1698763995000,
+    "numViews": 4511,
+    "owner": "student.UWE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/FQMgDfaSplXrXkUI/arcgis/rest/services/operational_wind/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

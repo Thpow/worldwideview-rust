@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.canada.ca/data/api/action/datastore_search?resource_id=b5099cae-95c7-4df8-a842-8e914ca46727&limit=5000"
+  },
+  "description": "Existing invasive exotic species and the potential introduction of new invasive species pose a threat to forest biodiversity and function. The PEI National Park invasive species composite measure consists of two annual field measurements: the percentage of forest ecosystem with invasive species present (measured by proportion of 244, 441 m2 quadrats covering the forest ecosystem), and the percentage of total forest area (ha) with invasive species present. The measure includes four invasive plants and one insect: Garlic Mustard (Alliaria petiolata), Japanese Knotweed (Polygonum cuspidatum), Scots Pine (Pinus sylvestris), and Glossy Buckthorn (Frangula alnus), and Gypsy Moth (Lymantria dispar), which is measured for presence only.",
+  "format": "declarative",
+  "id": "ckan-open.canada.5b9762df85",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Invasive Species Composite - Prince Edward Island \u2014 Invasive Species Composite - Prince Edward",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "c733971a-b612-496c-b692-ab94a8c87a10",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.canada.ca/data/dataset/c733971a-b612-496c-b692-ab94a8c87a10/resource/b5099cae-95c7-4df8-a842-8e914ca46727/download/pei_np_forest_invasive_species_composite_glossy_buckthorn_2012-2025_data.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-03-09T14:38:26.462062",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "b5099cae-95c7-4df8-a842-8e914ca46727",
+    "resourceName": "Invasive Species Composite - Prince Edward Island - Glossy Buckthorn Data - 2",
+    "resourceUrl": "https://open.canada.ca/data/dataset/c733971a-b612-496c-b692-ab94a8c87a10/resource/b5099cae-95c7-4df8-a842-8e914ca46727/download/pei_np_forest_invasive_species_composite_glossy_buckthorn_2012-2025_data.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

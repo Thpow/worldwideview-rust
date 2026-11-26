@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/TZcrgU6CIbqWt9Qv/arcgis/rest/services/zones_survol_drones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Zone_survol_drone_loisir' from 'Zones de survol des drones de loisir'. Zones de restrictions de survol pour les drones de loisir selon les conditions particuli\u00e8res publi\u00e9es \u00e0 l\u2019Arr\u00eat\u00e9 du 3 d\u00e9cembre 2020 relatif \u00e0 l\u2019utilisation de l\u2019espace a\u00e9rien par les a\u00e9ronefs sans \u00e9quipage \u00e0 bord.",
+  "format": "declarative",
+  "id": "arcgis.de5276edc849.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Zones de survol des drones de loisir \u2014 Zone survol drone loisir",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "de5276edc84942bba02097cff75672e4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=de5276edc84942bba02097cff75672e4",
+    "layerName": "Zone_survol_drone_loisir",
+    "license": "see upstream item/service terms",
+    "modified": 1793656403000,
+    "numViews": 23923,
+    "owner": "explo_carto",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/TZcrgU6CIbqWt9Qv/arcgis/rest/services/zones_survol_drones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

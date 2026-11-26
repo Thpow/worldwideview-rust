@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.cdc.gov/resource/8i5t-42wz.json?$limit=5000"
+  },
+  "description": "Rate of deaths by age/sex (per 100,000 population) for motor vehicle occupants killed in crashes, 2012 & 2014. 2012 Source: Fatality Analysis Reporting System (FARS). 2014 Source: National Highway Traffic Safety Administration's (NHTSA) Fatality Analysis Reporting System (FARS), 2014 Annual Report File Note: Blank cells indicate data are suppressed. Fatality rates based on fewer than 20 deaths are suppressed.  Updated on April 28, 2025, to comply with the President\u2019s Executive Order 14168.",
+  "format": "declarative",
+  "id": "socrata.8i5t42wz.1b219a60",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Motor Vehicle Occupant Death Rate, by Age and Sex, 2012 & 2014, Region 8 - Denver",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic crash",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cdc.gov/d/8i5t-42wz",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "8i5t-42wz",
+    "sourceDomain": "data.cdc.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=3c76c92b-acc4-4424-9df2-5d53c4f8da2e&limit=5000"
+  },
+  "description": "The Living Murray (TLM) Fish data is from 2007 to 2012. The data include use of controlled vocabulary for fish taxonomy, occurrence, age, size and recruitment of fish caught and observed at two of the six TLM icon sites: Barmah-Millewa Forests and Gunbower-Koondrook-Pericoota Forests",
+  "format": "declarative",
+  "id": "ckan-open.australia.6ffb14b2b0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "The Living Murray Fish data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "the-living-murray-fish-data",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/0a6bd0db-86a6-459e-abf8-f155d3cd6b57/resource/3c76c92b-acc4-4424-9df2-5d53c4f8da2e/download/tlmfishcaughtobserved.csv",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2016-06-03T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "3c76c92b-acc4-4424-9df2-5d53c4f8da2e",
+    "resourceName": "the-living-murray-fish-data",
+    "resourceUrl": "https://data.gov.au/data/dataset/0a6bd0db-86a6-459e-abf8-f155d3cd6b57/resource/3c76c92b-acc4-4424-9df2-5d53c4f8da2e/download/tlmfishcaughtobserved.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

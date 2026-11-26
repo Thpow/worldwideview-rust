@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/IyvyFk20mB7Wpc95/arcgis/rest/services/SDG_14__Fishing_Hours_of_Detected_Vessels_by_Country_(Global_Fishing_Watch)_1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'fishing_vessels_v2' from 'Fishing Hours of Detected Vessels by Country Ownership (Global Fishing Watch)'. Fishing hours of detected vessels by country for 2012-2020.",
+  "format": "declarative",
+  "id": "arcgis.dc40f839aa65.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Fishing Hours of Detected Vessels by Country Ownership (Global Fishing Watch) \u2014 fishing vessels",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dc40f839aa654e59bf16a5ef35faa77a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dc40f839aa654e59bf16a5ef35faa77a",
+    "layerName": "fishing_vessels_v2",
+    "license": "see upstream item/service terms",
+    "modified": 1695852326000,
+    "numViews": 8671,
+    "owner": "sdgs.today",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/IyvyFk20mB7Wpc95/arcgis/rest/services/SDG_14__Fishing_Hours_of_Detected_Vessels_by_Country_(Global_Fishing_Watch)_1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

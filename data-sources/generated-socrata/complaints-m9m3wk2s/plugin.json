@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.norfolk.gov/resource/m9m3-wk2s.json?$limit=5000"
+  },
+  "description": "This dataset provides data from the City of Norfolk\u2019s complaint tracking system. Complaints originate from calls by citizens to the Norfolk Cares Center or are staff reported. The Department of Neighborhood Services and the Department of City Planning address complaints by inspecting properties and, if applicable, notifying property owners of violations. The goal of pursuing compliance is to strengthen neighborhood standards and improve property safety. Types of complaints may include property issues such tall weeds and grass, trash and debris, abandoned vehicles, graffiti, parking in residential areas, and others. This dataset includes a rolling three years of data and will be updated daily.  Disclaimer: Unless otherwise indicated, presence in this dataset signifies only that a complaint ",
+  "format": "declarative",
+  "id": "socrata.m9m3wk2s.57e206ad",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Complaints",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "short term rental",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.norfolk.gov/d/m9m3-wk2s",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "m9m3-wk2s",
+    "sourceDomain": "data.norfolk.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/stationnement_duree_limitee/exports/json?limit=5000"
+  },
+  "description": "Cette couche de lignes localise les diff\u00e9rents types de zones de stationnement \u00e0 dur\u00e9e limit\u00e9e sur Rennes M\u00e9tropole. Le champ type_limitation indique le type de zone concern\u00e9 \u00e0 savoir : =&gt; Les arr\u00eats minute (ou stationnements minute) : Il s'agit d'un stationnement gratuit pour un court laps de temps. Ces stationnements se destinent \u00e0 faciliter l\u2019acc\u00e8s aux \u00e9coles, aux gares et aux commerces afin de d\u00e9poser en toute s\u00e9curit\u00e9 les passagers. La dur\u00e9e sur ce type de stationnement est indiqu\u00e9e dans le champ duree ; =&gt; Les zones bleues : Il s'agit d'un stationnement gratuit \u00e0 dur\u00e9e limit\u00e9e pour faire les achats. La dur\u00e9e sur ce type de stationnement est indiqu\u00e9e dans le champ duree. Cette dur\u00e9e est mentionn\u00e9e sous chaque panneau d'entr\u00e9e de zone bleue. L'apposition derri\u00e8re le pare-brise d'",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "duree_minutes": "duree_minutes",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_stationnement_limite": "id_stationnement_limite",
+      "nb_places_covoit": "nb_places_covoit",
+      "nb_places_impair": "nb_places_impair",
+      "nb_places_pair": "nb_places_pair",
+      "type_limitation": "type_limitation"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationnementdureelimitee.728aa1f8",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stationnement \u00e0 dur\u00e9e limit\u00e9e sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stationnement_duree_limitee",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/stationnement_duree_limitee/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

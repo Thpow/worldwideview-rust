@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoportal.gov.mb.ca/api/download/v1/items/f83c9942e8204395af90075558a4e8eb/geojson?layers=0"
+  },
+  "description": "This polygon layer presents the spatial distribution of forecasted accumulated precipitation from the Global Forecast System (GFS) over watershed sub\u2011basins. GFS APCP raster data are overlaid with global watershed boundaries, and zonal statistics are computed to derive average precipitation per sub\u2011basin over a 7\u2011day (168\u2011hour) period. This product aids in global disaster preparedness and water management planning. GFS model output is processed into APCP rasters that capture accumulated precipitation over a 7\u2011day forecast period. These rasters are then combined with watershed boundary data, and zonal statistics are applied to compute average precipitation for each sub\u2011basin. The final polygon features provide a clear depiction of global rainfall and snowfall patterns, offering critical inf",
+  "format": "declarative",
+  "id": "ckan-open.canada.d86f20cba0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Forecasted Basin-Average Accumulated Precipitation (GFS - 168 Hrs) \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "563638a3-a52d-9145-528e-b59ed661b35f",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoportal.gov.mb.ca/api/download/v1/items/f83c9942e8204395af90075558a4e8eb/geojson?layers=0",
+    "license": "OpenMB Information and Data Use License",
+    "modified": "2026-03-18T11:31:21.542668",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "04f95a40-8671-44c3-936e-a756ede59d77",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://geoportal.gov.mb.ca/api/download/v1/items/f83c9942e8204395af90075558a4e8eb/geojson?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

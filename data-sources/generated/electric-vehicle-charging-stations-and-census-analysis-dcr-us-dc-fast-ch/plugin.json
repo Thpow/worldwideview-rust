@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/arcgis/rest/services/Electric_Vehicle_Charging_Stations_and_Census_Analysis_WFL1/FeatureServer/49/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'US DC Fast Charging Lessthan8ports 24hr Tesla' from 'Electric Vehicle Charging Stations and Census Analysis_DCR'. This Web map contains location information from the National Renewable Energy Laboratory showing details of where Level 1, Level 2, and DC Fast Stations are located as of December 2023. Additional buffer layers are included to show the differences in the Tesla versus non-Tesla network as well as comparing the number of station that have 8 or less v",
+  "format": "declarative",
+  "id": "arcgis.fc7010409fc1.l49",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Electric Vehicle Charging Stations and Census Analysis DCR \u2014 US DC Fast Charging Lessthan8ports",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fc7010409fc14f38b67c4e9d5eaf1ea1",
+    "arcgisLayerId": 49,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fc7010409fc14f38b67c4e9d5eaf1ea1",
+    "layerName": "US DC Fast Charging Lessthan8ports 24hr Tesla",
+    "license": "see upstream item/service terms",
+    "modified": 1717122100000,
+    "numViews": 23188,
+    "owner": "dreyno40_GISandData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/arcgis/rest/services/Electric_Vehicle_Charging_Stations_and_Census_Analysis_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

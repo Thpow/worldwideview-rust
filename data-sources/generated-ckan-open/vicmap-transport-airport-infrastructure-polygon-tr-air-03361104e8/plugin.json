@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Atr_air_infra_area_polygon&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This layer is part of Vicmap Transport and exists is a dataset containing polygon features delineating airport runways. Includes; Airports When capturing the Airport data for the state, some data was captured in polygon form some was captured in line form. To get a more complete portrayal of Airport data, this dataset should be used with the \"Airport Infrastructure - Vicmap Transport\" dataset. Also available in a point layer.",
+  "format": "declarative",
+  "id": "ckan-open.australia.03361104e8",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Vicmap Transport - Airport Infrastructure Polygon \u2014 TR AIR INFRA AREA Polygon WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "vicmap-transport-airport-infrastructure-polygon",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-07-22T06:35:34.634159",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "04b7cb20-7709-4f6c-b700-985f59bbb235",
+    "resourceName": "TR_AIR_INFRA_AREA_POLYGON WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "open-data-platform:tr_air_infra_area_polygon",
+    "wfsVersion": "2.0.0"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.calgary.ca/resource/ybd2-54bg.json?$limit=5000"
+  },
+  "description": "The bicycle count is one of the ways the Bicycle Program is monitoring and evaluating cycling data, in keeping with the Council approved Cycling Strategy. Pedestrian counts are included to monitor pathway traffic. The City collects and monitors information on the number of bicycle riders, gender, age, and helmet use and will be reported on annually. Dependent on weather conditions and construction, count locations that were counted first in 2013 will be counted in future years in order to gauge trends about cycling. Additional count locations are added as resources become available.  This dataset includes counts completed from 2013-2016.",
+  "format": "declarative",
+  "id": "socrata.ybd254bg.cd73704d",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Bicycle and Pedestrian Counts (2013-2016)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "pedestrian",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.calgary.ca/d/ybd2-54bg",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ybd2-54bg",
+    "sourceDomain": "data.calgary.ca",
+    "updateStrategy": "poll"
+  }
+}

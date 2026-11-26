@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/DO4gTjwJVIJ7O9Ca/arcgis/rest/services/2014_Tornado_Paths_PRELIM_1Mi_Buffer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '2014_Tornado_Paths_PRELIM_1Mi_Buffer' from '20140427 April Tornado Outbreak (Arkansas - Mayflower)'. Preliminary tornado swaths with 1 mile buffer from Arkansas GeoStor.",
+  "format": "declarative",
+  "id": "arcgis.af06ae446bc8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "2014 Tornado Paths Prelim 1Mi Buffer",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "af06ae446bc84eb8a358d0753f346d09",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=af06ae446bc84eb8a358d0753f346d09",
+    "layerName": "2014_Tornado_Paths_PRELIM_1Mi_Buffer",
+    "license": "see upstream item/service terms",
+    "modified": 1490963057000,
+    "numViews": 16562,
+    "owner": "archiveDRP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/DO4gTjwJVIJ7O9Ca/arcgis/rest/services/2014_Tornado_Paths_PRELIM_1Mi_Buffer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

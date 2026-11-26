@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ZqUZ99cjRiEOyN05/arcgis/rest/services/Wind_Arrow/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wind Speed Arrow' from 'Wind_Arrow'. This feature layer is to indicate wind direction for each of the nuclear plants in exercises and incidents.",
+  "format": "declarative",
+  "id": "arcgis.44e7e6745f1e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Wind Arrow \u2014 Wind Speed Arrow",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "44e7e6745f1e4393b10da53c833001cd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=44e7e6745f1e4393b10da53c833001cd",
+    "layerName": "Wind Speed Arrow",
+    "license": "see upstream item/service terms",
+    "modified": 1674073801000,
+    "numViews": 7279,
+    "owner": "msp.seocgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ZqUZ99cjRiEOyN05/arcgis/rest/services/Wind_Arrow/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

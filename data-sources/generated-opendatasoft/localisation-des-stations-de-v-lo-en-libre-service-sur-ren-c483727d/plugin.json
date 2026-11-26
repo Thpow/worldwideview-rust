@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/stations_vls/exports/json?limit=5000"
+  },
+  "description": "Couche de points permettant de conna\u00eetre l'emplacement des stations de pr\u00eat du syst\u00e8me de v\u00e9lo en libre service (VLS) \"LE v\u00e9lo STAR\" de la Ville de Rennes et notamment les anciennes stations aujourd'hui d\u00e9mantel\u00e9es. Cette couche n'a pas vocation \u00e0 \u00eatre \u00e0 jour. Pour disposer des donn\u00e9es \u00e0 jour, r\u00e9f\u00e9rez-vous au site Open data de Keolis \u00e0 l'adresse : https://data.explore.star.fr/page/home/",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_exploitation": "code_exploitation",
+      "d_mes": "d_mes",
+      "etat": "etat",
+      "nb_socles": "nb_socles",
+      "nom": "nom",
+      "objectid": "objectid",
+      "vls_id": "vls_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationsvls.c483727d",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Localisation des stations de v\u00e9lo en libre service sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stations_vls",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/stations_vls/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/population-bordeaux-metropole-donnees-carroyees-a-200-metres-millesime-2015/exports/json?limit=5000"
+  },
+  "description": " Les donn\u00e9es fournies ici proviennent d'une exploitation sp\u00e9cifique des fichiers fiscaux visant \u00e0 attribuer \u00e0 chaque m\u00e9nage une position g\u00e9ographique pr\u00e9cise. Les estimations se pr\u00e9sentent sous forme d'un jeu de donn\u00e9e carroy\u00e9e \u00e0 200 m. Le fichier, publi\u00e9 initialement par l'INSEE en 2019, se base sur les d\u00e9clarations fiscales des m\u00e9nages au 31 D\u00e9cembre 2015. Les donn\u00e9es carroy\u00e9es de population sont coh\u00e9rentes avec les donn\u00e9es diffus\u00e9es par la source \u00ab revenus fiscaux localis\u00e9s \u00bb, mais elles ne peuvent fournir qu'une vision partielle de la population, rappelons que par rapport au recensement : les populations non r\u00e9f\u00e9renc\u00e9es \u00e0 la taxe d'habitation ne sont pas pr\u00e9sentes : personnes sans domicile, collectivit\u00e9s ; les \u00e9tudiants sont g\u00e9n\u00e9ralement localis\u00e9s au domicile de leurs parents ; la noti",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "idinspire",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code": "code",
+      "groupe": "groupe",
+      "i_est_cr": "i_est_cr",
+      "id_carr1km": "id_carr1km",
+      "id_carr_n": "id_carr_n",
+      "idinspire": "idinspire",
+      "libepci": "libepci",
+      "libgeo": "libgeo"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.populationbordeauxmetropoledonneesca.baf70501",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Population Bordeaux M\u00e9tropole \u2014 Donn\u00e9es Carroy\u00e9es \u00e0 200 m\u00e8tres - Mill\u00e9sim\u00e9 2015",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "population-bordeaux-metropole-donnees-carroyees-a-200-metres-millesime-2015",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/population-bordeaux-metropole-donnees-carroyees-a-200-metres-millesime-2015/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

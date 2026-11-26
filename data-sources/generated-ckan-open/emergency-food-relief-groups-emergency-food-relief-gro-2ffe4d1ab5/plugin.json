@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/emergency-food-relief-groups/exports/geojson"
+  },
+  "description": "This dataset provides the locations and key details of emergency food relief groups operating within the City of Casey. It includes community organisations and service providers that offer food assistance to residents experiencing food insecurity. these companies may be offering free or low cost meals, vouchers, or pantry items amongst other food relief The dataset contains location and service information for each emergency food relief group, including suburb, postcode, service provider name, address, contact details, service descriptions, and operating hours where available. Each record is geospatially referenced, allowing the data to be explored on a map or filtered by suburb, postcode, or provider. This dataset supports public access to food support services by helping residents, commu",
+  "format": "declarative",
+  "id": "ckan-open.australia.2ffe4d1ab5",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Emergency Food Relief Groups \u2014 Emergency Food Relief Groups Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "emergency-food-relief-groups",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/emergency-food-relief-groups",
+    "license": "Other (Open)",
+    "modified": "2024-12-16T17:05:42.214887",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "71d2fb4b-cb53-548d-b00c-91a8300556f2",
+    "resourceName": "Emergency Food Relief Groups GEOJSON",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/emergency-food-relief-groups/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

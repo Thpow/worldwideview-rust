@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datacube.services.geo.ca/pgstac/api/collections/canada-landcover-mr-spot-2005-2010"
+  },
+  "description": "The Government of Canada acquired a national image coverage from the Systeme Pour l'Observation de la Terre (SPOT 4 - 5) satellites that includes four multispectral bands in the visible to shortwave infrared region at 20m spatial resolution. Five years from 2005 - 2010 were necessary to image all of Canada under clear-sky conditions, while acquisition anniversary dates were less important provided the data were imaged during the snow-free period. These data were downloaded from the GeoBase Orthoimage 2005 - 2010 dataset (http://www.geobase.ca/geobase/en/data/imagery/imr/description.html) and used to map 2005 - 2010 land cover south of treeline. Northern Canada has not currently been remapped since circa 2000 due to technical challenges associated with land cover variability and image acqui",
+  "format": "declarative",
+  "id": "ckan-open.canada.383d108114",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Canada Landco",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "d1fc6010-e2e7-401a-8dc1-544cd2ac0b03",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://datacube.services.geo.ca/pgstac/api/collections/canada-landcover-mr-spot-2005-2010",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-10-14T19:01:45.012721",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "4388db50-088d-40a3-bc54-2c846a09e452",
+    "resourceName": "Canada Landcover Spot 2005-2010 - SpatioTemporal Asset Catalog (STAC) Application Programming Interface (API)",
+    "resourceUrl": "https://datacube.services.geo.ca/pgstac/api/collections/canada-landcover-mr-spot-2005-2010",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

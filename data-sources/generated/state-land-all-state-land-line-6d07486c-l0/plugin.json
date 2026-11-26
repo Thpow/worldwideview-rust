@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://arcgis.dnr.alaska.gov/arcgis/rest/services/OpenData/Ownership_StateLandAll/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'State Land - Line' from 'State Land - All'. This data set was developed to provide the general public with easy access to land records information as it appears on the State status plats.",
+  "format": "declarative",
+  "id": "arcgis.6d07486cc579.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polyline"
+  ],
+  "name": "State Land - All \u2014 State Land - Line",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6d07486cc5794308917dfbd72ce8cb5f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6d07486cc5794308917dfbd72ce8cb5f",
+    "layerName": "State Land - Line",
+    "license": "see upstream item/service terms",
+    "modified": 1736983257000,
+    "numViews": 11421,
+    "owner": "irm_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://arcgis.dnr.alaska.gov/arcgis/rest/services/OpenData/Ownership_StateLandAll/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

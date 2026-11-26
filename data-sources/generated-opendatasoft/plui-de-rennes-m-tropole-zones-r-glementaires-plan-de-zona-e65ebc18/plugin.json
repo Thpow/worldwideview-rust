@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/plui-de-rennes-metropole-plan-de-zonage-simplifie/exports/json?limit=5000"
+  },
+  "description": "Cette couche de donn\u00e9es du zonage r\u00e9glementaire du PLUi est une agr\u00e9gation du zonage con\u00e7ue pour les visualiser de fa\u00e7on simplifi\u00e9e, et en couleur. Les r\u00e8gles sont indiqu\u00e9es dans le r\u00e8glement graphique et pr\u00e9cis\u00e9es dans le r\u00e8glement litt\u00e9ral du PLUi. La s\u00e9miologie graphique utilis\u00e9e pour la repr\u00e9sentation du zonage simplifi\u00e9 est sp\u00e9cifique au territoire de Rennes M\u00e9tropole (elle ne reprend pas volontairement la s\u00e9miologie propos\u00e9e par le CNIG).",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "couleur": "couleur",
+      "etiquette": "etiquette",
+      "gml_id": "gml_id",
+      "objectid": "objectid",
+      "type": "type",
+      "zonage": "zonage"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pluiderennesmetropoleplandezonagesim.e65ebc18",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PLUi de Rennes M\u00e9tropole \u2014 Zones r\u00e8glementaires - plan de zonage du r\u00e8glement",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plui-de-rennes-metropole-plan-de-zonage-simplifie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/plui-de-rennes-metropole-plan-de-zonage-simplifie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

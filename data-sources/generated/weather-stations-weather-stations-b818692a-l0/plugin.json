@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/1UvBaQ5y1ubjUPmd/arcgis/rest/services/Weather_Stations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=100"
+  },
+  "description": "ArcGIS FeatureServer layer 'Weather Stations' from 'Weather_Stations'. GPS'd locations of weather stations used and maintained by Pierce County Surface Water Management.",
+  "format": "declarative",
+  "id": "arcgis.b818692a52d7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Weather Stations (PCWA OpenData)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b818692a52d749acbbafe2dbad5c8bee",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b818692a52d749acbbafe2dbad5c8bee",
+    "layerName": "Weather Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1710889245000,
+    "numViews": 11280,
+    "owner": "PCWA_OpenData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/1UvBaQ5y1ubjUPmd/arcgis/rest/services/Weather_Stations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

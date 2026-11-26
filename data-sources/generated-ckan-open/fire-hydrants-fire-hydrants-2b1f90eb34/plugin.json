@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/fire-hydrants/exports/geojson"
+  },
+  "description": "This dataset contains all the fire hydrants that are maintained by the City of Melbourne",
+  "format": "declarative",
+  "id": "ckan-open.australia.2b1f90eb34",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Fire Hydrants (australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "fire-hydrants1",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/fire-hydrants/exports/geojson",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-10-01T14:29:16.561299",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "99935132-6d17-4e4c-946e-bdd88a0202c1",
+    "resourceName": "Fire Hydrants",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/fire-hydrants/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

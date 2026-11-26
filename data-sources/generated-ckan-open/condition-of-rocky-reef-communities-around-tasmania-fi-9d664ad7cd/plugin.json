@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.imas.utas.edu.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=imas%3AMB_EXTRACT_SAMPLE_FISH_ALL_DATA&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The data is the quantitative abundance of fish derived from underwater visual census methods involving transect counts at rocky reef sites around Tasmania. This data forms part of a larger dataset that also surveyed megafaunal invertebrate abundance and algal cover for the area. The aggregated dataset allows examination of changes in Tasmanian shallow reef floral and faunal communities over a decadal scale - initial surveys were conducted in 1992-1995, and again at the same sites in 2006-2007. There are plans for ongoing surveys. An additional component was added in the latter study - a boat ramp study looking at the proximity of boat ramps and their effects of fishing. We analysed underwater visual census data on fishes and macroinvertebrates (abalone and rock lobsters) at 133 shallow roc",
+  "format": "declarative",
+  "id": "ckan-open.australia.9d664ad7cd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Condition of rocky reef communities around Tasmania \u2014 DATA Access - all fish surveys [direct",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "condition-of-rocky-reef-communities-around-tasmania-fish-surveys3",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoserver.imas.utas.edu.au/geoserver/wfs?version=1.0.0&request=GetFeature&typeName=imas:MB_EXTRACT_SAMPLE_FISH_ALL_DATA&outputFormat=csv",
+    "license": "notspecified",
+    "modified": "2026-09-19T00:04:18.860728",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "de7b0c51-0fa2-4431-8d65-4ec9a9978662",
+    "resourceName": "DATA ACCESS - all fish surveys [direct download]",
+    "resourceUrl": "https://geoserver.imas.utas.edu.au/geoserver/wfs?version=1.0.0&request=GetFeature&typeName=imas:MB_EXTRACT_SAMPLE_FISH_ALL_DATA&outputFormat=csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "imas:MB_EXTRACT_SAMPLE_FISH_ALL_DATA",
+    "wfsVersion": "2.0.0"
+  }
+}

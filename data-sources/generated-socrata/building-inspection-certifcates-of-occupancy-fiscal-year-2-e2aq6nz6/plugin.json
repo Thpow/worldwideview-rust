@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.dallasopendata.com/resource/e2aq-6nz6.json?$limit=5000"
+  },
+  "description": "Building Inspection Certificates Of Occupancy for fiscal year 2017.",
+  "format": "declarative",
+  "id": "socrata.e2aq6nz6.1ea9545a",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Building Inspection Certifcates Of Occupancy Fiscal Year 2016 - 2017",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "land use",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.dallasopendata.com/d/e2aq-6nz6",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "e2aq-6nz6",
+    "sourceDomain": "www.dallasopendata.com",
+    "updateStrategy": "poll"
+  }
+}

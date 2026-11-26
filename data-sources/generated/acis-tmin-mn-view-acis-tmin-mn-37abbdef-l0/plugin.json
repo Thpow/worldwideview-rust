@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/acis_tmin_mn_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'acis_tmin_mn' from 'acis_tmin_mn_view'. Minimum daily temp data from weather stations in Minnesota. Data came from the Applied Climate Information System (ACIS). Only includes stations which reported daily min temp data 90% or more days since January 1991.",
+  "format": "declarative",
+  "id": "arcgis.37abbdef1c25.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "acis tmin mn view \u2014 acis tmin mn",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "37abbdef1c254e7d8fe14e3426e73720",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=37abbdef1c254e7d8fe14e3426e73720",
+    "layerName": "acis_tmin_mn",
+    "license": "see upstream item/service terms",
+    "modified": 1710961964000,
+    "numViews": 8401,
+    "owner": "U-Spatial_HMP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/acis_tmin_mn_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

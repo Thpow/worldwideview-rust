@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/wi1yEacfYjH5viqb/arcgis/rest/services/Facility_UAT/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ELMSFacilityExport112026_ExcelToTable_XYTableToPoint' from 'Healthcare Facilities'. A component of the California Wildfire Smoke and Air Pollution Health Burden Mapping Dashboard",
+  "format": "declarative",
+  "id": "arcgis.11816e9056fc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Healthcare Facilities \u2014 ELMS Facility Export112026 Excel To Table XY Table To Point",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "11816e9056fc472c84fa104150aa842e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=11816e9056fc472c84fa104150aa842e",
+    "layerName": "ELMSFacilityExport112026_ExcelToTable_XYTableToPoint",
+    "license": "see upstream item/service terms",
+    "modified": 1673631570000,
+    "numViews": 10220,
+    "owner": "Thomas.Hayashi@cdph.ca.gov_CDPHDATA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/wi1yEacfYjH5viqb/arcgis/rest/services/Facility_UAT/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

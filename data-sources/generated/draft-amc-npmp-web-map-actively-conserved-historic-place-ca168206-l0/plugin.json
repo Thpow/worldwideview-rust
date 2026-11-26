@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/3JjYDyG3oajxU6HO/arcgis/rest/services/Draft_AMC_NPMP_Web_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Actively conserved historic place' from 'Draft AMC NPMP Web Map'. Map layers for draft AMC NPMP web map. Labels and pop-ups pre-configured. Add PCL, park boundary, tracks and marine reserves once in AGOL. Use other aircraft access zone layer. Did not work here.",
+  "format": "declarative",
+  "id": "arcgis.ca1682068c13.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "AMC NPMP \u2014 Actively conserved historic place",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ca1682068c1348a9903b7880e05beb90",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ca1682068c1348a9903b7880e05beb90",
+    "layerName": "Actively conserved historic place",
+    "license": "see upstream item/service terms",
+    "modified": 1635365285000,
+    "numViews": 11362,
+    "owner": "DOC_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/3JjYDyG3oajxU6HO/arcgis/rest/services/Draft_AMC_NPMP_Web_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datahub.austintexas.gov/resource/edir-dcnf.json?$limit=5000"
+  },
+  "description": "This data set contains information about zoning cases submitted for review to the City of Austin where records existed.  It includes information about case status, case number, proposed use, applicant, owner, and location.  Another version of this data in the form of a location dataset exists, showing cases starting in about 2007, when cases were first created in GIS.",
+  "format": "declarative",
+  "id": "socrata.edirdcnf.4d7e4db4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Zoning Cases",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "zoning",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.austintexas.gov/d/edir-dcnf",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "edir-dcnf",
+    "sourceDomain": "datahub.austintexas.gov",
+    "updateStrategy": "poll"
+  }
+}

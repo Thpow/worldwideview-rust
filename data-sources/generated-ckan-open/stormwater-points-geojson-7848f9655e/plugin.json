@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.launceston.tas.gov.au/api/download/v1/items/6a42d960075045d6bceb9ad1ec364249/geojson?layers=6"
+  },
+  "description": "No description available.",
+  "format": "declarative",
+  "id": "ckan-open.australia.7848f9655e",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Stormwater Points \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "stormwater-points",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.launceston.tas.gov.au/api/download/v1/items/6a42d960075045d6bceb9ad1ec364249/geojson?layers=6",
+    "license": "Other",
+    "modified": "2026-06-25T08:36:30.836815",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "3e72146f-f866-4b05-aab6-16e82f51c138",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://opendata.launceston.tas.gov.au/api/download/v1/items/6a42d960075045d6bceb9ad1ec364249/geojson?layers=6",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

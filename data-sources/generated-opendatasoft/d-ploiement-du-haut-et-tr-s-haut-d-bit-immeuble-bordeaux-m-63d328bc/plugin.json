@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/deploiement-du-haut-et-tres-haut-debit-immeuble-bordeaux-metropole/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es d\u00e9taille l'avanc\u00e9e du d\u00e9ploiement du haut et tr\u00e8s haut d\u00e9bit, sur le territoire de Bordeaux M\u00e9tropole, par immeuble. Ces donn\u00e9es sont issues de la collecte trimestrielle 'Observatoire de gros HD/THD' au titre de la d\u00e9cision n\u00b02012-1503 et sont mises \u00e0 jour de mani\u00e8re trimestrielle. En raison de la taille du jeu de donn\u00e9es, uniquement les donn\u00e9es les plus \u00e0 jour sont disponibles. Certaines colonnes non document\u00e9es dans les jeux de donn\u00e9es originels ne sont pas reprises. Ces donn\u00e9es ont donc \u00e9t\u00e9 mises de c\u00f4t\u00e9, mais il est possible de les r\u00e9-incorporer \u00e0 l\u2019avenir, par exemple lors d\u2019une mise \u00e0 jour de la documentation associ\u00e9e. Enrichissements ajout des hi\u00e9rarchies administratives via un traitement sur l'appartenance du point dans une commune/arrondissement municipal. Certa",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "building_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "building_id": "building_id",
+      "building_state": "building_state",
+      "building_type": "building_type",
+      "op_code": "op_code",
+      "period": "period",
+      "point_id": "point_id",
+      "point_state": "point_state",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.deploiementduhautettreshautdebitimme.63d328bc",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9ploiement du haut et tr\u00e8s haut d\u00e9bit - Immeuble - Bordeaux M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "deploiement-du-haut-et-tres-haut-debit-immeuble-bordeaux-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/deploiement-du-haut-et-tres-haut-debit-immeuble-bordeaux-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

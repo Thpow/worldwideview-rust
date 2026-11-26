@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/9nfxWATFamVUTTGb/arcgis/rest/services/internally_displaced_people/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1999"
+  },
+  "description": "ArcGIS FeatureServer layer 'internally_displaced_people' from 'internally displaced people'. https://www.unhcr.org/refugee-statistics/download/?url=mRr0Ax",
+  "format": "declarative",
+  "id": "arcgis.0390d7a46337.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "internally displaced people",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1999
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0390d7a463374f30ac0dc7b2fdad7feb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0390d7a463374f30ac0dc7b2fdad7feb",
+    "layerName": "internally_displaced_people",
+    "license": "see upstream item/service terms",
+    "modified": 1636711990000,
+    "numViews": 7926,
+    "owner": "annanusca_UPenn",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/9nfxWATFamVUTTGb/arcgis/rest/services/internally_displaced_people/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

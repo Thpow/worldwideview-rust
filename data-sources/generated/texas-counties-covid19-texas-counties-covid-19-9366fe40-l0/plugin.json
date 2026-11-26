@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/bYwPXLF6B338QSdx/arcgis/rest/services/Dunaway_Texas_Counties_COVID19/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Texas Counties - COVID-19' from 'Texas_Counties_COVID19'. Dunaway Associates - Texas Counties",
+  "format": "declarative",
+  "id": "arcgis.9366fe40df0e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Texas Counties - COVID-19",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9366fe40df0e4aa59463f23a9e22d6a8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9366fe40df0e4aa59463f23a9e22d6a8",
+    "layerName": "Texas Counties - COVID-19",
+    "license": "see upstream item/service terms",
+    "modified": 1585593292000,
+    "numViews": 19199,
+    "owner": "Dunaway_Associates",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/bYwPXLF6B338QSdx/arcgis/rest/services/Dunaway_Texas_Counties_COVID19/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

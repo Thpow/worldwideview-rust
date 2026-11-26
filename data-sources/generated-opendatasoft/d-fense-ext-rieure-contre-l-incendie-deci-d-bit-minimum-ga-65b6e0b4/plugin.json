@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/deci_pei/exports/json?limit=5000"
+  },
+  "description": " Le service de l\u2019Eau et de l\u2019Assainissement de l\u2019Eurom\u00e9tropole de Strasbourg, met \u00e0 disposition en acc\u00e8s libre les informations concernant les Points d\u2019Eau Incendie. Vous y trouverez les informations concernant les num\u00e9ros des appareils (EMS et SIS67), ainsi que les d\u00e9bits garantis et la pression statique du r\u00e9seau. Si votre demande concerne plus particuli\u00e8rement un permis de construire, vous avez la possibilit\u00e9 de consulter les renseignements n\u00e9cessaires \u00e0 l'analyse des risques de la DECI de votre projet sur https://www.strasbourg.eu/permis-de-construire et nous contacter par la suite si besoin. Pr\u00e9cisions : Les PEI situ\u00e9s de l\u2019autre c\u00f4t\u00e9 d\u2019une voie \u00e0 grande circulation ou des voies du tram ne sont pas \u00e0 consid\u00e9rer comme participant \u00e0 la d\u00e9fense incendie d\u2019un b\u00e2timent. Les volumes indiqu\u00e9",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "identifiant",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "debit_classe": "debit_classe",
+      "identifiant": "identifiant",
+      "identifiant_sis": "identifiant_sis",
+      "pression_statique": "pression_statique",
+      "secteur": "secteur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.decipei.65b6e0b4",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9fense Ext\u00e9rieure Contre l\u2019Incendie (DECI) \u2014 D\u00e9bit minimum garanti \u00e0 1bar des Point d'Eau",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "deci_pei",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/deci_pei/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

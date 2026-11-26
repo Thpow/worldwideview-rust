@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/0pndfWMorRqrVu6q/arcgis/rest/services/Lamwo_sub_program/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Zone centroids' from 'Lamwo sub program'. LWF Interventions in Lamwo district",
+  "format": "declarative",
+  "id": "arcgis.9272fcf44d21.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Lamwo sub program \u2014 Zone centroids",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9272fcf44d214b409c97a8e8f446476f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9272fcf44d214b409c97a8e8f446476f",
+    "layerName": "Zone centroids",
+    "license": "see upstream item/service terms",
+    "modified": 1671021098000,
+    "numViews": 16117,
+    "owner": "lwfuganda",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/0pndfWMorRqrVu6q/arcgis/rest/services/Lamwo_sub_program/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/structures_relais_broyage/exports/json?limit=5000"
+  },
+  "description": "Dans le cadre du territoire z\u00e9ro d\u00e9chet z\u00e9ro gaspillage, Rennes M\u00e9tropole souhaite faire \u00e9merger des changements de pratiques aupr\u00e8s des usagers en incitant les habitants \u00e0 g\u00e9rer leurs v\u00e9g\u00e9taux \u00e0 domicile. D\u00e8s 2005, Rennes M\u00e9tropole a permis \u00e0 diff\u00e9rentes structures d'acqu\u00e9rir des broyeurs de v\u00e9g\u00e9taux en subventionnant leur achat \u00e0 hauteur de 50 % du montant du mat\u00e9riel achet\u00e9. Afin de diffuser plus largement ce changement de pratiques, la collectivit\u00e9 a d\u00e9cid\u00e9 de faire l'acquisition de broyeurs de v\u00e9g\u00e9taux qui seront mis \u00e0 disposition des usagers de la m\u00e9tropole par le biais de conventions avec des structures \"relais\" de type associations, comit\u00e9s d'entreprises et communes. Les structures auront \u00e0 leur charge la mise \u00e0 disposition, la formation et l'entretien courant du mat\u00e9riel. Rennes M",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse_site_retrait": "adresse_site_retrait",
+      "gml_id": "gml_id",
+      "id_organisme": "id_organisme",
+      "insee": "insee",
+      "nom_commune": "nom_commune",
+      "nom_site_retrait": "nom_site_retrait",
+      "nom_structure_relais": "nom_structure_relais",
+      "url_communication": "url_communication"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.structuresrelaisbroyage.5ab76e71",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Structures relais mettant \u00e0 disposition des mat\u00e9riels de broyage sur le territoire de Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "structures_relais_broyage",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/structures_relais_broyage/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

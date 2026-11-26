@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/traffic-volume-survey-copy/exports/geojson"
+  },
+  "description": "This GIS dataset contains traffic survey findings within the City of Casey. Information collected includes survey point locations, traffic volume counts, 85th percentile average speeds measurements, commercial vehicle proportions, and peak period usage levels.",
+  "format": "declarative",
+  "id": "ckan-open.australia.6033f047fa",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Traffic Volume Survey \u2014 Traffic Volume Survey Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "traffic-volume-survey",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/traffic-volume-survey-copy",
+    "license": "Other (Open)",
+    "modified": "2024-11-18T09:37:42.827883",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "de39a7b3-bf9a-5296-8ac2-2cd78ba013a9",
+    "resourceName": "Traffic Volume Survey GEOJSON",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/traffic-volume-survey-copy/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

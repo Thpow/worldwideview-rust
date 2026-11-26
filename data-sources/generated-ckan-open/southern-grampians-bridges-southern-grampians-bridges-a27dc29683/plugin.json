@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=3209926a-4eed-456a-9be5-579d84236834&limit=5000"
+  },
+  "description": "Bridges in Southern Grampians Shire Council",
+  "format": "declarative",
+  "id": "ckan-open.australia.a27dc29683",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Southern Grampians Bridges (australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "southern-grampians-bridges",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/7affd6f8-69ec-46ec-82a2-1c9db8166d8f/resource/3209926a-4eed-456a-9be5-579d84236834/download/southern-grampians-bridges.csv",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2016-07-15T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "3209926a-4eed-456a-9be5-579d84236834",
+    "resourceName": "Southern Grampians Bridges",
+    "resourceUrl": "https://data.gov.au/data/dataset/7affd6f8-69ec-46ec-82a2-1c9db8166d8f/resource/3209926a-4eed-456a-9be5-579d84236834/download/southern-grampians-bridges.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ZGrptGlLV2IILABw/arcgis/rest/services/Fire_and_Landslide_Overlay_Buffer_10_miles/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'c0_Buffer' from 'Fire_and_Landslide_Overlay_Buffer_10_miles'. Overlay of burn scars and high landslide susceptibility areas",
+  "format": "declarative",
+  "id": "arcgis.2479b34296c5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Fire and Landslide Overlay Buffer 10 miles \u2014 c0 Buffer",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2479b34296c54fd6954bc154d4c8c084",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2479b34296c54fd6954bc154d4c8c084",
+    "layerName": "c0_Buffer",
+    "license": "see upstream item/service terms",
+    "modified": 1575921982000,
+    "numViews": 4205,
+    "owner": "InternationalPrograms_DirectRelief",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ZGrptGlLV2IILABw/arcgis/rest/services/Fire_and_Landslide_Overlay_Buffer_10_miles/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofgainesville.org/resource/7q5z-hj6a.json?$limit=5000"
+  },
+  "description": "RTS Bus Stops Fall 2021 data is provided by Regional Transit System department.",
+  "format": "declarative",
+  "id": "socrata.7q5zhj6a.614f263d",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "RTS Bus Stops Fall 2021",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "bus stop",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofgainesville.org/d/7q5z-hj6a",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "7q5z-hj6a",
+    "sourceDomain": "data.cityofgainesville.org",
+    "updateStrategy": "poll"
+  }
+}

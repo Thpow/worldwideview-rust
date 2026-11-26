@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/East_Coast_Wind_Farm_Export_Cable_Routes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'East_Coast_Wind_Farm_Export_Cable_Routes' from 'East Coast Wind Farm Export Cable Routes'.",
+  "format": "declarative",
+  "id": "arcgis.7b35a8a11ce2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "East Coast Wind Farm Export Cable Routes",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7b35a8a11ce245d8849cc845002a42be",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7b35a8a11ce245d8849cc845002a42be",
+    "layerName": "East_Coast_Wind_Farm_Export_Cable_Routes",
+    "license": "see upstream item/service terms",
+    "modified": 1396275098000,
+    "numViews": 5418,
+    "owner": "geography.mmo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/East_Coast_Wind_Farm_Export_Cable_Routes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

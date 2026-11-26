@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/qnw9CxcuDG55fwTB/arcgis/rest/services/E911_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Mile Post' from 'E911 Data'. Mile Post, Cell Towers, Law Zones, Law Reporting Areas, Fire Zones, EMS Zones",
+  "format": "declarative",
+  "id": "arcgis.cf930c1fbe0f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "E911 Data \u2014 Mile Post",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cf930c1fbe0f45b88d40802b959c932e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cf930c1fbe0f45b88d40802b959c932e",
+    "layerName": "Mile Post",
+    "license": "see upstream item/service terms",
+    "modified": 1743189797000,
+    "numViews": 6258,
+    "owner": "admin_caribou",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/qnw9CxcuDG55fwTB/arcgis/rest/services/E911_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

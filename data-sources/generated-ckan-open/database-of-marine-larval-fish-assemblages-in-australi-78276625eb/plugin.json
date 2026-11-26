@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://data.aodn.org.au/CSIRO/Atlas/Larval_Fish/Marine_larvalfish_database_snapshot_20180323.csv"
+  },
+  "description": "Larval fishes are a useful metric of marine ecosystem state and change, as well as species-specific patterns in phenology. The high level of taxonomic expertise required to identify larval fishes to species level, and the considerable effort required to collect them, make these data extremely valuable. Here we collate 3178 samples of larval fishes, from 12 research projects from 1983 to November 2016, from temperate and subtropical Australian waters. This forms a benchmark for the larval fish assemblage for the region, and includes recent monitoring of larval fishes at coastal oceanographic reference stations. Comparing larval fishes among projects can be problematic to due to differences in taxonomic resolution, and identifying all taxa to species can extremely challenging, so this study ",
+  "fieldMapping": {
+    "id": "id",
+    "label": "Station",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "timestamp": "Date"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.78276625eb",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Database snapsh",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "database-of-marine-larval-fish-assemblages-in-australian-temperate-and-subtropical-wa-1983-2016",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://data.aodn.org.au/CSIRO/Atlas/Larval_Fish/Marine_larvalfish_database_snapshot_20180323.csv",
+    "license": "notspecified",
+    "modified": "2026-07-22T09:09:15.825820",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "a85604b0-2394-4f81-94ce-64c3c5fe7a41",
+    "resourceName": "Database snapshot",
+    "resourceUrl": "http://data.aodn.org.au/CSIRO/Atlas/Larval_Fish/Marine_larvalfish_database_snapshot_20180323.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

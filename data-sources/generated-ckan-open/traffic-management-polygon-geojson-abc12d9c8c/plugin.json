@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data-1-hobartcc.opendata.arcgis.com/api/download/v1/items/3e825f958d134c07b9a80775ac7bca7c/geojson?layers=1"
+  },
+  "description": "City of Hobart: Base Road Assets",
+  "format": "declarative",
+  "id": "ckan-open.australia.abc12d9c8c",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Traffic Management Polygon \u2014 GeoJSON (australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "traffic-management-polygon",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data-1-hobartcc.opendata.arcgis.com/api/download/v1/items/3e825f958d134c07b9a80775ac7bca7c/geojson?layers=1",
+    "license": "Other",
+    "modified": "2026-06-25T08:28:47.663425",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "5ee93d78-e16e-45a1-bb63-fe6d4c18c9d1",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://data-1-hobartcc.opendata.arcgis.com/api/download/v1/items/3e825f958d134c07b9a80775ac7bca7c/geojson?layers=1",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

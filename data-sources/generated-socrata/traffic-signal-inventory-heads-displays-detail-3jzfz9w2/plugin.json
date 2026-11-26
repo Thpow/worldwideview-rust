@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.winnipeg.ca/resource/3jzf-z9w2.json?$limit=5000"
+  },
+  "description": "Detailed information about traffic signal pedestrian and vehicular heads and the display indications, such as \u201cWalk/Don\u2019t Walk\u201d, \u201cPedestrian Countdowns\u201d, \u201cRed Ball, Amber Ball, Green Ball, Turn Indications\u201d, etc.  Includes direction accommodated by the vehicular or pedestrian display.  Signal Location Number is based on general point location data from the Traffic Signals Inventory \u2013 Locations.   Point data in dataset maps to the specific pole location that supports these components. This data may change periodically. Parent Component ID maps to Traffic Signal Inventory \u2013 Poles and Arms Detail dataset.",
+  "format": "declarative",
+  "id": "socrata.3jzfz9w2.5ba55983",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Traffic Signal Inventory - Heads (Displays) Detail",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic signal",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.winnipeg.ca/d/3jzf-z9w2",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "3jzf-z9w2",
+    "sourceDomain": "data.winnipeg.ca",
+    "updateStrategy": "poll"
+  }
+}

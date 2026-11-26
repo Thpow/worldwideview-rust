@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://opendata.maryland.gov/resource/4z3c-43ce.json?$limit=5000"
+  },
+  "description": "This dataset provides the locations of Traffic Cameras in Maryland from the Coordinated Highways Action Response Team (CHART). The data also includes a URL to the live camera feeds.",
+  "format": "declarative",
+  "id": "socrata.4z3c43ce.f13fbd4f",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Traffic Cameras (opendata.maryland.gov)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "camera",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://opendata.maryland.gov/d/4z3c-43ce",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "4z3c-43ce",
+    "sourceDomain": "opendata.maryland.gov",
+    "updateStrategy": "poll"
+  }
+}

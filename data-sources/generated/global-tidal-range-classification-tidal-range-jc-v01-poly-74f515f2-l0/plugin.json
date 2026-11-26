@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/bDAhvQYMG4WL8O5o/arcgis/rest/services/Global_Tidal_Range/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tidal_Range_JC_v01_Poly' from 'Global Tidal Range Classification'. Global Tidal Ranges classified into macro, meso, and micro tide categories.",
+  "format": "declarative",
+  "id": "arcgis.74f515f20673.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Global Tidal Range Classification \u2014 Tidal Range JC Poly",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "74f515f206734aafbb080d76e20ef7f2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=74f515f206734aafbb080d76e20ef7f2",
+    "layerName": "Tidal_Range_JC_v01_Poly",
+    "license": "see upstream item/service terms",
+    "modified": 1670422016000,
+    "numViews": 22705,
+    "owner": "kvangraafeiland_oceans",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/bDAhvQYMG4WL8O5o/arcgis/rest/services/Global_Tidal_Range/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

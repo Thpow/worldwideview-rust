@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://cos-data.seattle.gov/d/bwk6-iycu
 - Portal domain: `cos-data.seattle.gov`
 - Resource ID: `bwk6-iycu`
-- Discovery term: `research station`
+- Discovery term: `electric vehicle charging station`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

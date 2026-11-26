@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=f89a1c35-73de-4ec9-b71f-64215c0af803&limit=5000"
+  },
+  "description": "Monthly counts from sensors on the Murray to Mountains Rail Trail.",
+  "format": "declarative",
+  "id": "ckan-open.australia.85491b2f09",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Murray to Mountains Rail Trail Counts",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "murray-to-mountains-rail-trail-counts",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/11eb418a-840a-4fdd-bb45-2386cf620222/resource/f89a1c35-73de-4ec9-b71f-64215c0af803/download/rail-trail-counts.csv",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2024-11-30T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "f89a1c35-73de-4ec9-b71f-64215c0af803",
+    "resourceName": "Rail Trail Counts",
+    "resourceUrl": "https://data.gov.au/data/dataset/11eb418a-840a-4fdd-bb45-2386cf620222/resource/f89a1c35-73de-4ec9-b71f-64215c0af803/download/rail-trail-counts.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

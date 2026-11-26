@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/europeenne2019_carto/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9e structur\u00e9 pour pr\u00e9senter les r\u00e9sultats par bureau de vote sous forme de carte dans le jeu de donn\u00e9es R\u00e9sultats des Europ\u00e9ennes sur Strasbourg ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom10",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "abstentions": "abstentions",
+      "blancs": "blancs",
+      "bureau": "bureau",
+      "exprimes": "exprimes",
+      "id_bureau": "id_bureau",
+      "inscrits": "inscrits",
+      "nuls": "nuls",
+      "votants": "votants"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.europeenne2019carto.267c8df5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Europ\u00e9ennes 2019 - Cartographie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "europeenne2019_carto",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/europeenne2019_carto/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

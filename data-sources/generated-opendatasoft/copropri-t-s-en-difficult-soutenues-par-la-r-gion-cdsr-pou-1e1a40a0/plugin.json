@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/cdsr-coproprietes-en-difficulte-soutenues-par-la-region-travaux-economie/exports/json?limit=5000"
+  },
+  "description": " Copropri\u00e9t\u00e9s labellis\u00e9es \"Copropri\u00e9t\u00e9 en difficult\u00e9 soutenue par la R\u00e9gion\" (CDSR). Elles sont aid\u00e9es pour faire des travaux permettant jusqu'\u00e0 60% d'\u00e9conomies d'\u00e9nergie dans les logements collectifs priv\u00e9s franciliens. Une enveloppe pr\u00e9visionnelle de travaux de 28 M\u20ac leur est d\u00e9di\u00e9e. Elles b\u00e9n\u00e9ficient d\u2019un cahier des charges sp\u00e9cifique comprenant un volet r\u00e9novation thermique/\u00e9nerg\u00e9tique. L'enveloppe pr\u00e9visionnelle concerne l'ensemble des travaux : classiques + \u00e9conomies d'\u00e9nergie. En savoir plus : des copropri\u00e9t\u00e9s aid\u00e9es pour faire des travaux d'\u00e9conomies d'\u00e9nergie ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_copropriete",
+    "latitude": "geolocalisation.lat",
+    "longitude": "geolocalisation.lon",
+    "properties": {
+      "adresse_copropriete": "adresse_copropriete",
+      "adresse_geo": "adresse_geo",
+      "commune": "commune",
+      "departement": "departement",
+      "nom_copropriete": "nom_copropriete",
+      "numero_iris": "numero_iris",
+      "numero_label": "numero_label",
+      "residence_et_adresse": "residence_et_adresse"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cdsrcoproprietesendifficultesoutenue.1e1a40a0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Copropri\u00e9t\u00e9s en difficult\u00e9 soutenues par la R\u00e9gion (CDSR) pour des travaux d'\u00e9conomies d'\u00e9nergie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cdsr-coproprietes-en-difficulte-soutenues-par-la-region-travaux-economie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/cdsr-coproprietes-en-difficulte-soutenues-par-la-region-travaux-economie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

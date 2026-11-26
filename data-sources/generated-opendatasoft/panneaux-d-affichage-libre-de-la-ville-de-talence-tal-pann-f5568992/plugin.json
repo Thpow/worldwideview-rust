@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/tal_panneaux_affichage_libre/exports/json?limit=5000"
+  },
+  "description": " Localisation des panneaux d'affichage libre sur le territoire de la commune de Talence ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "rue",
+    "latitude": "coordonnees_.lat",
+    "longitude": "coordonnees_.lon",
+    "properties": {
+      "code_postal": "code_postal",
+      "panneau": "panneau",
+      "rue": "rue",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.talpanneauxaffichagelibre.f5568992",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Panneaux d'affichage libre de la ville de Talence",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "tal_panneaux_affichage_libre",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/tal_panneaux_affichage_libre/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

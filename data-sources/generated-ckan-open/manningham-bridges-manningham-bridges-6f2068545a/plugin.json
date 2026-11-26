@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=c166b614-0c5a-4b0e-9812-cff53864ce89&limit=5000"
+  },
+  "description": "Spatial data showing the location of bridges within Manningham City Council. Although all due care has been taken to ensure that this data is correct, no warranty is expressed or implied by Manningham City Council in its use. ",
+  "format": "declarative",
+  "id": "ckan-open.australia.6f2068545a",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Manningham Bridges",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "manningham-bridges",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/d7716fbb-96c4-4ef1-b2d0-009d0c8836b5/resource/c166b614-0c5a-4b0e-9812-cff53864ce89/download/manninghambridges.csv",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2017-12-12T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "c166b614-0c5a-4b0e-9812-cff53864ce89",
+    "resourceName": "Manningham Bridges",
+    "resourceUrl": "https://data.gov.au/data/dataset/d7716fbb-96c4-4ef1-b2d0-009d0c8836b5/resource/c166b614-0c5a-4b0e-9812-cff53864ce89/download/manninghambridges.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

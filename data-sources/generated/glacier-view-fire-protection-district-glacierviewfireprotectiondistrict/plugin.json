@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/dWHEh421aJXJWvGu/arcgis/rest/services/Glacier_View_Fire_Protection_District/FeatureServer/24/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GlacierViewFireProtectionDistrict' from 'Glacier View Fire Protection District'.",
+  "format": "declarative",
+  "id": "arcgis.0aac899bf007.l24",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Glacier View Fire Protection District",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0aac899bf0074222ab7ff96a939e6929",
+    "arcgisLayerId": 24,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0aac899bf0074222ab7ff96a939e6929",
+    "layerName": "GlacierViewFireProtectionDistrict",
+    "license": "see upstream item/service terms",
+    "modified": 1670603395000,
+    "numViews": 4514,
+    "owner": "Fireadaptedco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/dWHEh421aJXJWvGu/arcgis/rest/services/Glacier_View_Fire_Protection_District/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

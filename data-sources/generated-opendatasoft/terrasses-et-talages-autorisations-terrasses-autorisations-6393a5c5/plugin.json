@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/terrasses-autorisations/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es liste et g\u00e9olocalise les terrasses permanentes et estivales ainsi que les \u00e9talages, autoris\u00e9s \u00e0 Paris. L'installation des \u00e9talages et terrasses sur la voie publique ainsi que des contre-\u00e9talages et contre-terrasses, des commerces accessoires aux terrasses et des d\u00e9p\u00f4ts de mat\u00e9riel ou objets divers devant les boutiques sont soumises \u00e0 autorisation. Plus d'informations: http://www.paris.fr/professionnels/l-entreprise-au-quotidien/terrasses-et-etalages-3516 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_enseigne",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "arrondissement": "arrondissement",
+      "largeur": "largeur",
+      "longueur": "longueur",
+      "nom_enseigne": "nom_enseigne",
+      "nom_societe": "nom_societe",
+      "siret": "siret",
+      "typologie": "typologie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.terrassesautorisations.6393a5c5",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Terrasses et \u00e9talages \u2014 Autorisations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "terrasses-autorisations",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/terrasses-autorisations/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

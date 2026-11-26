@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/myRUAsa84ahaMBXL/arcgis/rest/services/Cell_Tower_Location_Preference/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CellTower' from 'Cell Tower Location Preference'.",
+  "format": "declarative",
+  "id": "arcgis.1b4008330556.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Cell Tower Location Preference \u2014 CellTower",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1b400833055647038ef61ca54a5a7068",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1b400833055647038ef61ca54a5a7068",
+    "layerName": "CellTower",
+    "license": "see upstream item/service terms",
+    "modified": 1733253843000,
+    "numViews": 5659,
+    "owner": "porttownsend",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/myRUAsa84ahaMBXL/arcgis/rest/services/Cell_Tower_Location_Preference/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

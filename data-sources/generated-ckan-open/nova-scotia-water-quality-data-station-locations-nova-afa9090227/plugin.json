@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.novascotia.ca/api/views/cjfb-f4d4/rows.csv?accessType=DOWNLOAD"
+  },
+  "description": "Locations of sampling stations for sensor strings deployed as part of the Centre for Marine Applied Research's (CMAR) Coastal Monitoring Program. Sensor strings record high-resolution temperature, dissolved oxygen, and intermittent salinity data at various depths, typically for several months. The dataset for each county is available at https://data.novascotia.ca/browse?Detailed-Metadata_Department=Fisheries+and+Aquaculture&tags=coastal+monitoring+program For more information on CMAR and the Coastal Monitoring Program go to: https://cmar.ca/reports/",
+  "fieldMapping": {
+    "id": "id",
+    "label": "Station",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.afa9090227",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Nova Scotia Water Quality Data \u2014 Station Locations (CSV)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "13c9a919-ea18-beee-a796-578448c651e5",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.novascotia.ca/api/views/cjfb-f4d4/rows.csv?accessType=DOWNLOAD",
+    "license": "Open Government Licence \u2013 Nova Scotia",
+    "modified": "2026-11-11T17:34:20.782022",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "82c9a604-df7a-4315-864c-d1ae3692b8f5",
+    "resourceName": "Nova Scotia Water Quality Data: Station Locations (CSV)",
+    "resourceUrl": "https://data.novascotia.ca/api/views/cjfb-f4d4/rows.csv?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/LLVEmB8Lsae3Um4s/arcgis/rest/services/ELAP_Eligible_Counties_PY24/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ELAP Eligible Counties PY24' from 'ELAP Eligible Counties PY24'. Counties that are eligible for Emergency Livestock Assistance Program (ELAP) for perennial forage due to drought conditions",
+  "format": "declarative",
+  "id": "arcgis.1af7f4d0cab0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "ELAP Eligible Counties PY24",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1af7f4d0cab04edd9b7b6af9d02d7a14",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1af7f4d0cab04edd9b7b6af9d02d7a14",
+    "layerName": "ELAP Eligible Counties PY24",
+    "license": "see upstream item/service terms",
+    "modified": 1789659213000,
+    "numViews": 12604,
+    "owner": "28200406300030039317_usdaonline",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/LLVEmB8Lsae3Um4s/arcgis/rest/services/ELAP_Eligible_Counties_PY24/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

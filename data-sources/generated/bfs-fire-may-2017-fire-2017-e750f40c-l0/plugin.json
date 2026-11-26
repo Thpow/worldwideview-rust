@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/hVnyNvwbpFFPDV5j/arcgis/rest/services/BFSFireMay2017/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire 2017' from 'BFS Fire May 2017'. Fire perimeter digitized by Jack Halsey from 2017 May Drone Capture by Warren Roberts ",
+  "format": "declarative",
+  "id": "arcgis.e750f40c7c97.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "BFS Fire May 2017 \u2014 Fire 2017",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e750f40c7c97401aa6f1eb4e48ed134c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e750f40c7c97401aa6f1eb4e48ed134c",
+    "layerName": "Fire 2017",
+    "license": "see upstream item/service terms",
+    "modified": 1784674331000,
+    "numViews": 6256,
+    "owner": "claremontcolleges",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/hVnyNvwbpFFPDV5j/arcgis/rest/services/BFSFireMay2017/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.transport.nsw.gov.au/data/dataset/a4ff969f-7b1a-4085-af93-3bbf45f13b70/resource/a579674a-d998-4ff4-b36a-fc1c2e0821f7/download/transport-for-nsw-street-light-locations.csv"
+  },
+  "description": "Street lighting is a vital community asset that helps our community feel safer and more secure. Ausgrid maintains streetlights within our network area on behalf of local councils across Sydney, the Central Coast and the Hunter. This dataset contains locations for 1509 street light locations. For a searchable map of their locations please visit https://www.ausgrid.com.au/In-your-community/Our-services/Streetlights#!/map.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.47a82acfbe",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Street Light Location \u2014 Ausgrid - TfNSW Street Light Locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nsw-2-street-light-location",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.nsw.gov.au/data/dataset/a4ff969f-7b1a-4085-af93-3bbf45f13b70/resource/a579674a-d998-4ff4-b36a-fc1c2e0821f7/download/transport-for-nsw-street-light-locations.csv",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2020-04-11T15:48:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "763bf548-4445-418f-a73f-3ae90faf6c5d",
+    "resourceName": "Ausgrid - TfNSW Street Light Locations",
+    "resourceUrl": "https://opendata.transport.nsw.gov.au/data/dataset/a4ff969f-7b1a-4085-af93-3bbf45f13b70/resource/a579674a-d998-4ff4-b36a-fc1c2e0821f7/download/transport-for-nsw-street-light-locations.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

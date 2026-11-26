@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/en_empac_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ces donn\u00e9es indiquent les emplacements des bornes de r\u00e9cup\u00e9ration du verre et des biod\u00e9chets qui sont mises \u00e0 disposition du public sur le territoire de Bordeaux M\u00e9tropole. Ces bornes d'apports volontaires peuvent \u00eatre pos\u00e9es au sol ou enterr\u00e9es selon le cas et sont localis\u00e9es \u00e0 partir de rep\u00e9rages faits sur le terrain. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "date_debut_service": "date_debut_service",
+      "gid": "gid",
+      "ident": "ident",
+      "nature": "nature",
+      "type": "type",
+      "type_emplacement": "type_emplacement",
+      "volume": "volume"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.enempacp.8e383d39",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Emplacements d'apport volontaire",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "en_empac_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/en_empac_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

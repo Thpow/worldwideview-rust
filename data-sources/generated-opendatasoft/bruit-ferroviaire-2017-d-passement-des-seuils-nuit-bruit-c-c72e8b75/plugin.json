@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/bruit_c_fer_lnc_ems2017/exports/json?limit=5000"
+  },
+  "description": " Carte de type C indiquant les zones o\u00f9 les valeurs limites r\u00e9glementaires pour le bruit ferroviaire pour l'indicateur Ln (nuit) sont d\u00e9pass\u00e9s : 65 dB(A) pour les lignes conventionnelles 62 dB(A) pour les lignes \u00e0 grande vitesse Mill\u00e9sime 2017 Une information compl\u00e8te sur le bruit est disponible sur les pages d\u00e9di\u00e9es de strasbourg.eu ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "db_lo",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "db_hi": "db_hi",
+      "db_lo": "db_lo",
+      "fme_feature_type": "fme_feature_type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bruitcferlncems2017.c72e8b75",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Bruit ferroviaire 2017 - D\u00e9passement des seuils (nuit)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bruit_c_fer_lnc_ems2017",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/bruit_c_fer_lnc_ems2017/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

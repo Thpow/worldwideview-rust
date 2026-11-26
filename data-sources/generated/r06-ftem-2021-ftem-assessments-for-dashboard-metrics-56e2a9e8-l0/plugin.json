@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/R06_FTEM_2021_20220224/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FTEM Assessments - For Dashboard Metrics' from 'R06_FTEM_2021'. Fuels Treatment Effectiveness Monitoring (FTEM) aggregated data from 2021 field data collection teams. Also includes treatment units that were monitored and 2021 fire perimeters.",
+  "format": "declarative",
+  "id": "arcgis.56e2a9e83dc4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "R06 FTEM 2021 \u2014 FTEM Assessments - For Dashboard Metrics",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "56e2a9e83dc447a49e499ed26fd4d517",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=56e2a9e83dc447a49e499ed26fd4d517",
+    "layerName": "FTEM Assessments - For Dashboard Metrics",
+    "license": "see upstream item/service terms",
+    "modified": 1652301708000,
+    "numViews": 16913,
+    "owner": "USFSRegion06",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/R06_FTEM_2021_20220224/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/principaux-etablissements-denseignement-superieur/exports/json?limit=5000"
+  },
+  "description": " Caract\u00e9ristiques des principaux \u00e9tablissements d'enseignement sup\u00e9rieur. Situation \u00e0 date. Cette liste ne prends pas en compte les \u00e9tablissements-composantes des \u00e9tablissements publics exp\u00e9rimentaux et des \u00e9tablissements publics pr\u00e9c\u00e9demment exp\u00e9rimentaux ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_court",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "etablissement_id_paysage": "etablissement_id_paysage",
+      "nom_court": "nom_court",
+      "secteur_d_etablissement": "secteur_d_etablissement",
+      "sigle": "sigle",
+      "type_d_etablissement": "type_d_etablissement",
+      "typologie_d_universites_et_assimiles": "typologie_d_universites_et_assimiles",
+      "uo_lib": "uo_lib",
+      "vague_contractuelle": "vague_contractuelle"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.principauxetablissementsdenseignemen.cfa91dd0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Principaux \u00e9tablissements d'enseignement sup\u00e9rieur",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "principaux-etablissements-denseignement-superieur",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/principaux-etablissements-denseignement-superieur/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

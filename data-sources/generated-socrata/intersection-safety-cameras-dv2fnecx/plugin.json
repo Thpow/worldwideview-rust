@@ -3,11 +3,11 @@
     "data:own",
     "network:fetch"
   ],
-  "category": "conflict",
+  "category": "infrastructure",
   "dataSource": {
     "format": "json",
     "method": "GET",
-    "pollInterval": 300000,
+    "pollInterval": 3600000,
     "url": "https://data.calgary.ca/resource/dv2f-necx.json?$limit=5000"
   },
   "description": "Intersection Safety Cameras (ISCs) are cameras that detect the travel speed of vehicular traffic. The ISC is also able to detect whether a vehicle fails to stop for the red light phase in a signalized intersection. ISCs are deployed at signalized intersections throughout the city with high collision rates and a history of serious injury or fatal collisions. More information on this is available at: http://www.calgary.ca/cps/Pages/Traffic/Speed-on-green-and-red-light-cameras.aspx",
@@ -15,25 +15,25 @@
   "id": "socrata.dv2fnecx.1f9962db",
   "mcpCapabilities": [
     "point-layer",
-    "conflict",
+    "infrastructure",
     "socrata-open-data"
   ],
   "name": "Intersection Safety Cameras",
   "rendering": {
     "clusterDistance": 60,
     "clusterEnabled": true,
-    "color": "#fbbf24",
+    "color": "#eab308",
     "entityType": "billboard",
-    "icon": "/icons/semantic/transport.png",
+    "icon": "/icons/semantic/infrastructure.png",
     "iconColor": "#ffffff",
     "iconScale": 0.48,
     "maxEntities": 5000
   },
-  "trust": "community",
+  "trust": "unverified",
   "type": "data-layer",
   "version": "0.1.0",
   "x-wwv-source": {
-    "discoveredByTerm": "traffic collision",
+    "discoveredByTerm": "intersection",
     "generatedBy": "tools/harvest_socrata_sources.py",
     "homepage": "https://data.calgary.ca/d/dv2f-necx",
     "license": "source portal terms; verify before redistribution",

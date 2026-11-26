@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.imas.utas.edu.au/geoserver/NESP/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=NESP_Seabed_Habitat_SolitarySouth_DATA&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Digitised habitat layers for the southern section of the Solitary Islands Marine Park and Solitary Islands Marine Reserve, NSW. Includes reef and unconsolidated seafloor types as interpreted from a series of high resolution bathymetry and backscatter data obtained during swath surveys 2005-2012.",
+  "format": "declarative",
+  "id": "ckan-open.australia.8c13c86902",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Seabed Habitat Solitary Islands Marine Park and Commonwealth Marine Reserve (South) \u2014 Shape-zip",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "seabed-habitat-solitary-islands-marine-park-and-commonwealth-marine-reserve-south",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoserver.imas.utas.edu.au/geoserver/NESP/wfs?version=1.0.0&request=GetFeature&typeName=NESP_Seabed_Habitat_SolitarySouth_DATA&outputFormat=SHAPE-ZIP",
+    "license": "notspecified",
+    "modified": "2026-06-04T12:24:09.332429",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "94f7dae3-f9a4-4b79-8401-3d6d0bc4166b",
+    "resourceName": "SHAPE-ZIP",
+    "resourceUrl": "https://geoserver.imas.utas.edu.au/geoserver/NESP/wfs?version=1.0.0&request=GetFeature&typeName=NESP_Seabed_Habitat_SolitarySouth_DATA&outputFormat=SHAPE-ZIP",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "NESP_Seabed_Habitat_SolitarySouth_DATA",
+    "wfsVersion": "2.0.0"
+  }
+}

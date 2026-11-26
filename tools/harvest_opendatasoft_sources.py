@@ -20,6 +20,12 @@ DOMAINS = [
     "data.rennesmetropole.fr",
     "data.strasbourg.eu",
     "data.laregion.fr",
+    "data.toulouse-metropole.fr",
+    "data.nantesmetropole.fr",
+    "data.sncf.com",
+    "data.metropole-rouen-normandie.fr",
+    "data.economie.gouv.fr",
+    "data.iledefrance-mobilites.fr",
 ]
 
 COLORS = {
@@ -173,7 +179,7 @@ def manifest_for(candidate):
         "description": re.sub(r"\s+", " ", candidate["description"])[:800],
         "type": "data-layer",
         "format": "declarative",
-        "trust": "community",
+        "trust": "unverified",
         "capabilities": ["data:own", "network:fetch"],
         "category": candidate["category"],
         "dataSource": {

@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/iti_convois_exceptionnels/exports/json?limit=5000"
+  },
+  "description": "Un transport exceptionnel concerne la circulation en convoi exceptionnel de marchandises, engins ou v\u00e9hicules dont les dimensions ou le poids d\u00e9passent les limites r\u00e9glementaires et sont susceptibles de g\u00eaner la circulation ou de provoquer des accidents. Ce transport est soumis \u00e0 une autorisation pr\u00e9alable et \u00e0 des conditions strictes. La circulation des transports exceptionnels est r\u00e9glement\u00e9e par les articles R. 433-1 \u00e0 R. 433-6 du code de la route et par l'arr\u00eat\u00e9 d'application du 4 mai 2006 modifi\u00e9 relatif aux transports exceptionnels. Cette couche permet de localiser les tron\u00e7ons de voies autoris\u00e9s aux marchandises, engins ou v\u00e9hicules class\u00e9s en tant que convois exceptionnels selon trois niveaux du r\u00e9seau routier \u00e0 port\u00e9e nationale (TE120, TE94 et TE72) d\u00e9finis par un arr\u00eat\u00e9 en date d",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "id": "id",
+      "tonnage": "tonnage"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.iticonvoisexceptionnels.61f63a61",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Itin\u00e9raires des convois exceptionnels selon leur tonnage sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "iti_convois_exceptionnels",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/iti_convois_exceptionnels/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

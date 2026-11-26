@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cambridgema.gov/resource/72g6-j7aq.json?$limit=5000"
+  },
+  "description": "This dataset contains compliance status and energy and water use data gathered under the Building Energy Use Disclosure Ordinance (BEUDO) program. Property details, energy use and water use data are submitted by property owners or managers whose properties are subject to BEUDO through an online tool called ENERGY STAR Portfolio Manager. Parcel level property information is obtained from the City of Cambridge Property Database.   Energy and water use information submitted by property owners and managers is shown beginning in 2015. Emission Factors are values used to assign Greenhouse Gas Emissions to each energy use type. Those listed and applied in this data set are pulled from Energy Star Portfolio Manager.  Properties subject to BEUDO reporting include: - nonresidential properties 25,000",
+  "format": "declarative",
+  "id": "socrata.72g6j7aq.e5a629e0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Cambridge Building Energy Use Disclosure Ordinance (BEUDO) Data 2015-2024",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "municipal building",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/72g6-j7aq",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "72g6-j7aq",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

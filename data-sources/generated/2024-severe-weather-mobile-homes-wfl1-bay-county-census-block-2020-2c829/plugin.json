@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/3wFbqsFPLeKqOlIK/arcgis/rest/services/2024_Severe_Weather___Mobile_Homes_WFL1/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bay County - Census Block 2020' from '2024 Severe Weather _ Mobile Homes_WFL1'. Mobile Home locations in impacted areas",
+  "format": "declarative",
+  "id": "arcgis.2c8297903c29.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "2024 Severe Weather Mobile Homes \u2014 Bay County - Census Block 2020",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2c8297903c29482fb3b88c87357f2215",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2c8297903c29482fb3b88c87357f2215",
+    "layerName": "Bay County - Census Block 2020",
+    "license": "see upstream item/service terms",
+    "modified": 1704824075000,
+    "numViews": 5411,
+    "owner": "samantha.strang",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/3wFbqsFPLeKqOlIK/arcgis/rest/services/2024_Severe_Weather___Mobile_Homes_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

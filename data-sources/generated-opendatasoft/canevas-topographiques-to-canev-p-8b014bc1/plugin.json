@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/to_canev_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente par un ponctuel la position des points de canevas la M\u00e9tropole Bordelaise et fourni toutes les indications n\u00e9cessaire pour leur utilisation sur le terrain (matricule, coordonn\u00e9es, adresse...) Le canevas topographique se compose d'un ensemble de points de rep\u00e8re r\u00e9partis sur le territoire de Bordeaux M\u00e9tropole. Ces points, calcul\u00e9s tr\u00e8s pr\u00e9cisement en X,Y et Z sont convertis dans la projection l\u00e9gale plane Lambert 93 - CC45 et figurent sur des fiches signal\u00e9tiques tenues \u00e0 la disposition des divers intervenants, notamment au travers de l'application SIG canevas sur internet. Il sert de r\u00e9f\u00e9rence aux g\u00e9om\u00e8tres pour caler les lev\u00e9s de terrain. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "localis4",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "dat_rimp": "dat_rimp",
+      "localis1": "localis1",
+      "localis2": "localis2",
+      "localis3": "localis3",
+      "localis4": "localis4",
+      "type_l3": "type_l3",
+      "y_cc45": "y_cc45"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tocanevp.8b014bc1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Canevas topographiques",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "to_canev_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/to_canev_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

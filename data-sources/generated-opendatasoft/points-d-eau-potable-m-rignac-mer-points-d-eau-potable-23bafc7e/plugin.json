@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/mer_points-d-eau-potable/exports/json?limit=5000"
+  },
+  "description": " G\u00e9olocalisation des points d'eau potable dans la Ville de M\u00e9rignac en cas de d\u00e9clenchement du plan \"fortes chaleurs\". ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_points_d_eau",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "acces_libre": "acces_libre",
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "disponibilite": "disponibilite",
+      "id": "id",
+      "nom_points_d_eau": "nom_points_d_eau",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.merpointsdeaupotable.23bafc7e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Points d'eau potable \u00e0 M\u00e9rignac",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mer_points-d-eau-potable",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/mer_points-d-eau-potable/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Aslr00cm_2009&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The Victorian Coastal Inundation Dataset (the product) is a digital dataset consisting of eight spatial layers modelling the extent of land subject to coastal inundation due to projected sea level rise and storm tide from 2009 to 2100. This product is recommended for use at a scale of approximately 1:75,000 or less detail to reflect the limitations in the modelling and the recommended catchment to regional scale of inundation assessments with this product. The product is NOT suitable for assessments of potential risks at property level. The datasets available are: Sea Level Rise: - SLR00CM_2009 - Current (2009) sea level - SLR20CM_2040 - Projected 20cm sea level rise by 2040 - SLR47CM_2070 - Projected 47cm sea level rise by 2070 - SLR82CM_2100 - Projected 82cm sea level rise by 2100 Storm ",
+  "format": "declarative",
+  "id": "ckan-open.australia.9069180ea2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Victorian Coastal Inundation Sea Level Rise Storm Tide 2009 \u2014 Slr00cm ST 2009 WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "victorian-coastal-inundation-sea-level-rise-storm-tide-2009",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-07-22T06:51:21.777193",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "9535dae1-1c46-47eb-a973-14b7768f38ae",
+    "resourceName": "SLR00CM_ST_2009 WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "open-data-platform:slr00cm_2009",
+    "wfsVersion": "2.0.0"
+  }
+}

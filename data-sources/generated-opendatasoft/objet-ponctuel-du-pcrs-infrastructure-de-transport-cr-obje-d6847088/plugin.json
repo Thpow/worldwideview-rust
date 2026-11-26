@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/cr_objet_infra_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9e r\u00e9f\u00e9rence les Objets ponctuels du PCRS du th\u00e8me \"Infrastructure de transport\". Le Plan Corps de Rue Simplifi\u00e9 (PCRS) est constitu\u00e9 et actualis\u00e9 sur Bordeaux M\u00e9tropole dans le cadre de la r\u00e9forme anti-endommagement des r\u00e9seaux de 2012 afin de servir de r\u00e9f\u00e9rentiel g\u00e9ographique de pr\u00e9cision pour la s\u00e9curisation des interventions \u00e0 proximit\u00e9 des r\u00e9seaux en tant que support \u00e0 la localisation des r\u00e9seaux dans les r\u00e9ponses aux d\u00e9clarations de travaux (DT et DICT). Le PCRS sur Bordeaux M\u00e9tropole est une restitution d'objets vecteur 3D avec une classe de pr\u00e9cision de [3 cm] en XY et Z pouvant servir \u00e0 d\u2019autres usages allant au-del\u00e0 de la r\u00e9glementation anti-endommagement pour laquelle il a \u00e9t\u00e9 initialement constitu\u00e9. Ce jeu de donn\u00e9es est disponible dans un fo",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "classe": "classe",
+      "geom_err": "geom_err",
+      "geom_o": "geom_o",
+      "gid": "gid",
+      "ident": "ident",
+      "ssclasse": "ssclasse",
+      "sstheme": "sstheme",
+      "theme": "theme"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.crobjetinfrap.d6847088",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Objet ponctuel du PCRS \u2014 infrastructure de transport",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cr_objet_infra_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/cr_objet_infra_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

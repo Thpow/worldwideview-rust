@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://donnees.montreal.ca/fr/dataset/30e414ed-320c-46a6-bdf5-02c90dc151f2/resource/39dabd00-09b3-413b-941b-d6d531236d54/download/mesures-niveaux-acoustiques-gilford.csv"
+  },
+  "description": "Compilation of noise levels collected on an ad hoc basis or for an extended period using sound level meters in order to assess background noise levels.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.b033ab7b6d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Acoustic level measurements \u2014 Sound level measurements (Gilford)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "30e414ed-320c-46a6-bdf5-02c90dc151f2",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://donnees.montreal.ca/fr/dataset/30e414ed-320c-46a6-bdf5-02c90dc151f2/resource/39dabd00-09b3-413b-941b-d6d531236d54/download/mesures-niveaux-acoustiques-gilford.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-05-27T16:03:49.641913",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "ef906b2c-5cfa-4637-b8f3-c085f15dc520",
+    "resourceName": "Sound level measurements (Gilford)",
+    "resourceUrl": "https://donnees.montreal.ca/fr/dataset/30e414ed-320c-46a6-bdf5-02c90dc151f2/resource/39dabd00-09b3-413b-941b-d6d531236d54/download/mesures-niveaux-acoustiques-gilford.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

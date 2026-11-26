@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/4Z9x989NrBVrvFwm/arcgis/rest/services/Coastal_Nearshore_Hydrological_Conditions/FeatureServer/243/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wave Climate - Wind Waves (100-yr, ft) (DHI 2011, 2013)' from 'Coastal Nearshore Hydrological Conditions'. This map contains Coastal Nearshore Hydrological Conditions data layers relevant to the Regional Shoreline Adaptation Plan (RSAP). These layers can support implementation of RSAP elements including Planning Process, Existing Conditions, Strategic Regional Priorities, Vulnerability Assessment, and Adaptation Strategies and Pathways. This data comes ",
+  "format": "declarative",
+  "id": "arcgis.2d4c9626dc79.l243",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Coastal Nearshore Hydrological Conditions",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2d4c9626dc794b0ebee9b7599ed55e15",
+    "arcgisLayerId": 243,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2d4c9626dc794b0ebee9b7599ed55e15",
+    "layerName": "Wave Climate - Wind Waves (100-yr, ft) (DHI 2011, 2013)",
+    "license": "see upstream item/service terms",
+    "modified": 1752367132000,
+    "numViews": 23581,
+    "owner": "bayrat_BCDC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/4Z9x989NrBVrvFwm/arcgis/rest/services/Coastal_Nearshore_Hydrological_Conditions/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/plui-de-rennes-metropole-plan-thematique-risques-air-bruit-lignes-ht-tht/exports/json?limit=5000"
+  },
+  "description": "Ces secteurs recensent les zones de vigilance Air/Bruit (plan th\u00e9matique) Ces prescriptions r\u00e9glementaires s'appliquent aux emprises d\u00e9finbies part rapport \u00e0 l'axe viaire d\u00e9finissant la disposition. Une emprise de 50m. est d\u00e9finie de part et d'autre de l'axe viaire de cat\u00e9gorie 3, elle est de 75m. pour les cat\u00e9gories 2 et de 100m. pour les cat\u00e9gories 1. Les r\u00e8gles qui s'appliquent aux parcelles sur ces secteurs sont indiqu\u00e9es dans le r\u00e8glement graphique (cf. plans th\u00e9matiques des zones de vigilance Air/Bruit - Ligne HT/THT) et pr\u00e9cis\u00e9es dans le r\u00e8glement litt\u00e9ral du PLUi.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "etiquette_angle": "etiquette_angle",
+      "gml_id": "gml_id",
+      "semio": "semio",
+      "semio_categorie": "semio_categorie",
+      "semio_type": "semio_type",
+      "stypepsc": "stypepsc",
+      "typepsc": "typepsc",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pluiderennesmetropoleplanthematiquer.327a9b87",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PLUi de Rennes M\u00e9tropole \u2014 air, bruit, lignes HT THT",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plui-de-rennes-metropole-plan-thematique-risques-air-bruit-lignes-ht-tht",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/plui-de-rennes-metropole-plan-thematique-risques-air-bruit-lignes-ht-tht/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

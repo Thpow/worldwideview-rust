@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0H6bQdxd9223gQB5/arcgis/rest/services/Airport_Overlay_Zone_4/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AOZ 4' from 'Airport Overlay Zone 4'. Midland International Air & Space Port runway protection zone.",
+  "format": "declarative",
+  "id": "arcgis.95b19676475d.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Airport Overlay Zone 4 \u2014 AOZ 4",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "95b19676475d4e718b313e76e8ad156f",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=95b19676475d4e718b313e76e8ad156f",
+    "layerName": "AOZ 4",
+    "license": "see upstream item/service terms",
+    "modified": 1772737501000,
+    "numViews": 12613,
+    "owner": "comadmin_comgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0H6bQdxd9223gQB5/arcgis/rest/services/Airport_Overlay_Zone_4/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://controllerdata.lacity.org/resource/5gc4-smjq.json?$limit=5000"
+  },
+  "description": "Housing and Community Investment Department's (HCID) monitoring data from 2014. HCID\u2019s inventory does not include all of the affordable units administered by the Housing Authority of the City of Los Angeles (HACLA) - HACLA\u2019s portfolio includes 79,379 units, which consist of Public Housing Units, Housing Choice Vouchers, Project Based Section 8 properties and other housing assistance program units. Source: HACLA\u2019s 2016 Final Agency Plan.",
+  "format": "declarative",
+  "id": "socrata.5gc4smjq.d151270c",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Affordable Housing Monitoring Data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "housing",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://controllerdata.lacity.org/d/5gc4-smjq",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "5gc4-smjq",
+    "sourceDomain": "controllerdata.lacity.org",
+    "updateStrategy": "poll"
+  }
+}

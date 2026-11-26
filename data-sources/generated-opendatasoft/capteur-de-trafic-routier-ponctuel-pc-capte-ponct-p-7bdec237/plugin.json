@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/pc_capte_ponct_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Bordeaux M\u00e9tropole r\u00e9alise des comptages routier ponctuels sur son r\u00e9seau pour \u00e9valuer l'\u00e9tat de la circulation sur son territoire. Ce jeu de donn\u00e9es pr\u00e9sente la g\u00e9olocalisation de ces capteurs sur la chauss\u00e9e et les principales statistiques (trafic et vitesse) issues du recueil des mesures de comptage collect\u00e9es. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "num_materiel",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gid": "gid",
+      "insee": "insee",
+      "num_materiel": "num_materiel",
+      "orientation": "orientation",
+      "sens_orientation": "sens_orientation",
+      "tmjo_tv": "tmjo_tv",
+      "tmjo_vl": "tmjo_vl",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pccapteponctp.7bdec237",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Capteur de trafic routier ponctuel",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pc_capte_ponct_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/pc_capte_ponct_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

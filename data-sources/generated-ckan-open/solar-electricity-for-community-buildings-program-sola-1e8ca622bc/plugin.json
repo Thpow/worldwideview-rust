@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.novascotia.ca/api/geospatial/fkyr-wmdy?method=export&format=GeoJSON"
+  },
+  "description": "Successful applicants of the 2017-2019 Solar for Community Buildings Program, that enables eligible community groups and organizations to generate solar photovoltaic (PV) electricity on their roofs or properties",
+  "format": "declarative",
+  "id": "ckan-open.canada.1e8ca622bc",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Solar Electricity for Community Buildings Program \u2014 Solar Electricity for Community Buildings",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "7861f42a-85c7-6281-af58-734216da3240",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.novascotia.ca/api/geospatial/fkyr-wmdy?method=export&format=GeoJSON",
+    "license": "Open Government Licence \u2013 Nova Scotia",
+    "modified": "2026-11-11T17:37:15.861668",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "81b7ea53-3d60-43c6-b829-4708847b7a80",
+    "resourceName": "Solar Electricity for Community Buildings Program (Geojson)",
+    "resourceUrl": "https://data.novascotia.ca/api/geospatial/fkyr-wmdy?method=export&format=GeoJSON",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

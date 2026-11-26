@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/jWXb6JPWtBjOCalT/arcgis/rest/services/STL_SAVE_Coalition_Search_Grids/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'STL Search Grids' from 'May 16th, 2025 - St Louis Tornado Response: SAVE Coalition Assessment Grid'. This grid has been refined from the original Grid System employed during the Search and Rescue operations in St. Louis, Missouri (05/16/2025), to align more effectively with the upcoming (05/21/2025) mission of the SAVE Coalition. The grid has been expanded, and the boundaries have been meticulously adjusted to more accurately reflect a grid of Let",
+  "format": "declarative",
+  "id": "arcgis.1098b49a6257.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "May 16th, 2025 - St Louis Tornado Response \u2014 STL Search Grids",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1098b49a6257494c9234fa3a84730b2c",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1098b49a6257494c9234fa3a84730b2c",
+    "layerName": "STL Search Grids",
+    "license": "see upstream item/service terms",
+    "modified": 1749235155000,
+    "numViews": 19616,
+    "owner": "missouri_sema",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/jWXb6JPWtBjOCalT/arcgis/rest/services/STL_SAVE_Coalition_Search_Grids/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

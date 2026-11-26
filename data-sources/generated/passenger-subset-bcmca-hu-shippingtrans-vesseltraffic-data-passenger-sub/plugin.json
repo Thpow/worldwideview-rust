@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/yHbO69mL1QTGCPQG/arcgis/rest/services/passenger_subset_BCMCA_HU_ShippingTrans_VesselTraffic_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'passenger_subset_BCMCA_HU_ShippingTrans_VesselTraffic_Data' from 'passenger_subset_BCMCA_HU_ShippingTrans_VesselTraffic_Data'. For the BCMCA, the dataset's purpose is to illustrate the distribution and density of vessel traffic in 2010. The British Columbia Marine Conservation Analysis (BCMCA) is a collaborative project assembling and analyzing spatial information about Canada's Pacific Ocean. The overall goal of the BCMCA is to identify marine areas of high conservation v",
+  "format": "declarative",
+  "id": "arcgis.11be4da14efd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "passenger subset BCMCA HU Shipping Trans Vessel Traffic Data",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "11be4da14efd47b687ed97c367fdac67",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=11be4da14efd47b687ed97c367fdac67",
+    "layerName": "passenger_subset_BCMCA_HU_ShippingTrans_VesselTraffic_Data",
+    "license": "see upstream item/service terms",
+    "modified": 1565205441000,
+    "numViews": 6424,
+    "owner": "psf_salishsea",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/yHbO69mL1QTGCPQG/arcgis/rest/services/passenger_subset_BCMCA_HU_ShippingTrans_VesselTraffic_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

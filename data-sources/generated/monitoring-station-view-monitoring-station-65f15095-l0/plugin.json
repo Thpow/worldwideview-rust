@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/lnVW0dLI3fvST2hd/arcgis/rest/services/Monitoring_Station_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Monitoring Station' from 'Monitoring Station view'. This layer shows the location of storm water monitoring stations within the City of Gold Coast",
+  "format": "declarative",
+  "id": "arcgis.65f150957e61.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Monitoring Station view \u2014 Monitoring Station",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "65f150957e6146b28f887326a4bb382a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=65f150957e6146b28f887326a4bb382a",
+    "layerName": "Monitoring Station",
+    "license": "see upstream item/service terms",
+    "modified": 1708990613000,
+    "numViews": 12617,
+    "owner": "CoGC_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/lnVW0dLI3fvST2hd/arcgis/rest/services/Monitoring_Station_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

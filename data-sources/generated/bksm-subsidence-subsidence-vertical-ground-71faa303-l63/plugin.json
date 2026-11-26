@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/nPtzMLkb4jZLRdvG/arcgis/rest/services/BKSM_Subsidence/FeatureServer/63/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Subsidence - Vertical Ground ' from 'BKSM_Subsidence'. This dataset represents measurements of vertical ground surface displacement from June of 2015 to June of 2018. It is a polygon layer based on the following raster on Open Data: https://gis.water.ca.gov/arcgisimg/rest/services/SAR/Vertical_Displacement_TRE_ALTAMIRA_v2019_Total_Since_20150613_20180601/ImageServer",
+  "format": "declarative",
+  "id": "arcgis.71faa3033c5b.l63",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "BKSM Subsidence \u2014 Subsidence - Vertical Ground",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "71faa3033c5b44698a09d5d0a40b7ae0",
+    "arcgisLayerId": 63,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=71faa3033c5b44698a09d5d0a40b7ae0",
+    "layerName": "Subsidence - Vertical Ground ",
+    "license": "see upstream item/service terms",
+    "modified": 1781572410000,
+    "numViews": 6371,
+    "owner": "mantono@rinconconsultants.com_Rincon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/nPtzMLkb4jZLRdvG/arcgis/rest/services/BKSM_Subsidence/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

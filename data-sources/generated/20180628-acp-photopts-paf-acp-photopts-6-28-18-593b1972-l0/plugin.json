@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/PAF_ACP_Flight_20180628_WV/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PAF ACP PhotoPts (6/28/18)' from '20180628_ACP_PhotoPts'. This layer displays the locations where aerial photos were taken and the approximate aircraft flight path over a portion of the Atlantic Coast Pipeline proposed route. Flight was conducted on 5/21/2018.",
+  "format": "declarative",
+  "id": "arcgis.593b197295ee.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "PAF ACP PhotoPts (6/28/18)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "593b197295ee4cab800f95a82c2028d0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=593b197295ee4cab800f95a82c2028d0",
+    "layerName": "PAF ACP PhotoPts (6/28/18)",
+    "license": "see upstream item/service terms",
+    "modified": 1597765555000,
+    "numViews": 4514,
+    "owner": "CSI_TEAM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/PAF_ACP_Flight_20180628_WV/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

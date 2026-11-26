@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datacatalog.cookcountyil.gov/resource/nj4t-kc8j.json?$limit=5000"
+  },
+  "description": "A complete, longitudinal universe of Cook County parcels with attached geographic, governmental, and spatial data starting in 1999. This dataset is useful for analysis of data from previous tax years.  <b>Recommendation:</b> if your analysis question is \"Total current parcel counts in a municipality\", or a similar question relying only on <i>current</i> parcel locations, you might prefer the faster and easier <a href=\"https://datacatalog.cookcountyil.gov/Property-Taxation/Assessor-Parcel-Universe-Current-Year-Only-/pabr-t5kh/about_data\">Parcel Universe (Current)</a> version of this dataset.  When working with Parcel Index Numbers (PINs) make sure to zero-pad them to 14 digits. Some datasets may lose leading zeros for PINs when downloaded.  Additional notes:<ul><li>Non-taxing district data ",
+  "format": "declarative",
+  "id": "socrata.nj4tkc8j.4f8f3cb7",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Assessor - Parcel Universe (Historical)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "flood zone",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datacatalog.cookcountyil.gov/d/nj4t-kc8j",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "nj4t-kc8j",
+    "sourceDomain": "datacatalog.cookcountyil.gov",
+    "updateStrategy": "poll"
+  }
+}

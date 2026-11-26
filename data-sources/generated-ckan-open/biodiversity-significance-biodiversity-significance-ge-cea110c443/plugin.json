@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/biodiversity_significance/exports/geojson"
+  },
+  "description": "This dataset provides information about different biodiversity significant areas across the Casey region. ",
+  "format": "declarative",
+  "id": "ckan-open.australia.cea110c443",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Biodiversity Significance \u2014 Biodiversity Significance Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "biodiversity-significance",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/biodiversity_significance",
+    "license": "Other (Open)",
+    "modified": "2026-09-10T00:35:50.470671",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "cb94c702-d44b-5e46-a0d5-35dcbdd81344",
+    "resourceName": "Biodiversity Significance GEOJSON",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/biodiversity_significance/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

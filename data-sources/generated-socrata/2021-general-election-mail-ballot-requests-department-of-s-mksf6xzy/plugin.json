@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.pa.gov/resource/mksf-6xzy.json?$limit=5000"
+  },
+  "description": "he dataset describes a current state of mail ballot requests for the 2021 General Election. It\u2019s a snapshot in time of the current volume of ballot requests across the Commonwealth. The reason some birth dates will display as 1/1/1800 is due to confidentiality reasons of the registered voters.  Usually this is for victims of domestic violence.  <B> The following are considered UOCAVA: </B> <B> Application Type</B> <B> CRI</B> - Civilian - Remote/Isolated <B> CVO</B> - Civilian Overseas <B> F</B> - Federal (Unregistered) <B> M</B> - Military <B> MRI</B> - Military - Remote/Isolated <B> V</B> - Veteran <B> BV</B> - Bedridden Veteran <B> BVRI</B> - Bedridden Veteran - Remote/Isolated   We may not have all types in the file for every election.",
+  "format": "declarative",
+  "id": "socrata.mksf6xzy.d89cd639",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "2021 General Election Mail Ballot Requests Department of State NO Further Updates",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "polling place",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.pa.gov/d/mksf-6xzy",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "mksf-6xzy",
+    "sourceDomain": "data.pa.gov",
+    "updateStrategy": "poll"
+  }
+}

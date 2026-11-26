@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/HJKXwJwr6cXL7ioD/arcgis/rest/services/StreetClearingCrewZones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'StreetClearingCrewZones' from 'StreetClearingCrewZones'. Zones for Crews clearing streets for severe or winter weather",
+  "format": "declarative",
+  "id": "arcgis.147a9bbfc503.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Street Clearing Crew Zones",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "147a9bbfc5034f199ec8b2ad81226e2f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=147a9bbfc5034f199ec8b2ad81226e2f",
+    "layerName": "StreetClearingCrewZones",
+    "license": "see upstream item/service terms",
+    "modified": 1736477251000,
+    "numViews": 7856,
+    "owner": "lwrakestraw81",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/HJKXwJwr6cXL7ioD/arcgis/rest/services/StreetClearingCrewZones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

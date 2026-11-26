@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/T8YQJgvRBuOztSrZ/arcgis/rest/services/Asylum_Seekers/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'asylum_seekers2' from 'Asylum Seekers 2018'. The asylum seekers data is from the United Nations Refugee Agency for 2014",
+  "format": "declarative",
+  "id": "arcgis.98e26203ad6c.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Asylum Seekers 2018 \u2014 asylum seekers2",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "98e26203ad6c4773b5aeff4dfe0fcc05",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=98e26203ad6c4773b5aeff4dfe0fcc05",
+    "layerName": "asylum_seekers2",
+    "license": "see upstream item/service terms",
+    "modified": 1635181042000,
+    "numViews": 23528,
+    "owner": "EISimmons",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/T8YQJgvRBuOztSrZ/arcgis/rest/services/Asylum_Seekers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

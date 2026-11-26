@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://cos-data.seattle.gov/resource/ajvs-k55z.json?$limit=5000"
+  },
+  "description": "Privately Owned Public Spaces are created as a public benefit as part of a private development project, usually in exchange for certain project advantages allowed by City code.",
+  "format": "declarative",
+  "id": "socrata.ajvsk55z.dc07a04a",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Privately Owned Public Spaces",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "intersection",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://cos-data.seattle.gov/d/ajvs-k55z",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ajvs-k55z",
+    "sourceDomain": "cos-data.seattle.gov",
+    "updateStrategy": "poll"
+  }
+}

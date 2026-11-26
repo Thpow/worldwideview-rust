@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/referentiel-des-voies/exports/json?limit=5000"
+  },
+  "description": " La table des voies est une des composantes du filaire de circulation, elle r\u00e9capitule toutes les d\u00e9nominations officielles de voies existantes sur le territoire de l'Eurom\u00e9tropole de Strasbourg. Il s'agit de donn\u00e9es purement alphanum\u00e9riques. Remarques : Il n'y a pas dans ce jeu de donn\u00e9es de gestion des caract\u00e8res sp\u00e9ciaux (exemple \" \u0153 \"). Une \u00e9volution future pourrait les int\u00e9grer ; L'attribut code postal est g\u00e9r\u00e9 par La poste. Certaines voies peuvent \u00eatre concern\u00e9es par deux codes postaux, dans ce cas un seul code postal figure dans ce jeu de donn\u00e9es (correspondant au code postal du premier tron\u00e7on de voie cr\u00e9\u00e9 dans la base de donn\u00e9es). Il est conseill\u00e9 de g\u00e9rer les codes postaux au niveau des adresses ; L'attribut code RIVOLI est g\u00e9r\u00e9 par la Direction G\u00e9n\u00e9rale des Finances Publiques, l",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_eurometropole": "code_eurometropole",
+      "id_voie": "id_voie",
+      "libelle_complet_voie": "libelle_complet_voie",
+      "libelle_typographique": "libelle_typographique",
+      "libelle_voie": "libelle_voie",
+      "nom_commune": "nom_commune",
+      "numero_commune": "numero_commune",
+      "numero_departement": "numero_departement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.referentieldesvoies.d359eb28",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9f\u00e9rentiel des voies",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "referentiel-des-voies",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/referentiel-des-voies/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

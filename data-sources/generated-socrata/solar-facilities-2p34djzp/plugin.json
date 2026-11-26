@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.bloomington.in.gov/resource/2p34-djzp.json?$limit=5000"
+  },
+  "description": "Solar installation sites for the city",
+  "format": "declarative",
+  "id": "socrata.2p34djzp.a28e0648",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Solar Facilities",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "solar installation",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.bloomington.in.gov/d/2p34-djzp",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "2p34-djzp",
+    "sourceDomain": "data.bloomington.in.gov",
+    "updateStrategy": "poll"
+  }
+}

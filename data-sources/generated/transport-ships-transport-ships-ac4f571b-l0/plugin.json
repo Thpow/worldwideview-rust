@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/9PtzeAadJyclx9t7/arcgis/rest/services/Transport_Ships/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Transport_Ships' from 'Transport_Ships'. Ships used transport the Acadians from Port Royale.",
+  "format": "declarative",
+  "id": "arcgis.ac4f571bf91f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-multipoint"
+  ],
+  "name": "Transport Ships",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ac4f571bf91f4a32ab3a2cf381284d8b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ac4f571bf91f4a32ab3a2cf381284d8b",
+    "layerName": "Transport_Ships",
+    "license": "see upstream item/service terms",
+    "modified": 1605779748000,
+    "numViews": 23344,
+    "owner": "CommMappingAGOL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/9PtzeAadJyclx9t7/arcgis/rest/services/Transport_Ships/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/GCnZOUuPzk5Nht4G/arcgis/rest/services/COAvAccidents_2016/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Av Accidents 2016' from 'COAvAccidents_2016'. Avalanche deaths and other mountain information for Colorado.",
+  "format": "declarative",
+  "id": "arcgis.0967acba9000.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "CO Av Accidents 2016",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0967acba90004b358cf2fe12cb141c4f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0967acba90004b358cf2fe12cb141c4f",
+    "layerName": "Av Accidents 2016",
+    "license": "see upstream item/service terms",
+    "modified": 1471657714000,
+    "numViews": 8489,
+    "owner": "ddscott40",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/GCnZOUuPzk5Nht4G/arcgis/rest/services/COAvAccidents_2016/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

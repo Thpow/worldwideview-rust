@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/NpwFUWAmNhyx31by/arcgis/rest/services/Ukraine_Humanitarian_Aid/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Seaports' from 'Ukraine Humanitarian Aid'. Counts of people reached by humanitarian aid by Oblast in Ukraine. Also includes IDP and major transportation points.",
+  "format": "declarative",
+  "id": "arcgis.5415456a4103.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Ukraine Humanitarian Aid \u2014 Seaports",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5415456a410340789e44157612417a80",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5415456a410340789e44157612417a80",
+    "layerName": "Seaports",
+    "license": "see upstream item/service terms",
+    "modified": 1651607910000,
+    "numViews": 5223,
+    "owner": "bladds_demo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/NpwFUWAmNhyx31by/arcgis/rest/services/Ukraine_Humanitarian_Aid/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

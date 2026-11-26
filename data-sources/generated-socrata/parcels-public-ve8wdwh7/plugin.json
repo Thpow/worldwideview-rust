@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.bayareametro.gov/resource/ve8w-dwh7.json?$limit=5000"
+  },
+  "description": "The seamless, county-wide parcel layer was digitized from official Assessor Parcel (AP) Maps which were originally maintained on mylar sheets and/or maintained as individual Computer Aided Design (CAD) drawing files (e.g., DWG). The CRA office continues to maintain the official AP Maps in CAD drawings and Information Systems Department/Geographic Information Systems (ISD/GIS) staff apply updates from these maps to the seamless parcel base in the County\u2019s Enterprise GIS. The seamless parcel layer is updated and published to the Internet on a monthly basis. The primary difference between this version and the \u2018Parcels Public\u2019 layer is the inclusion of additional attributes licensed for internal use ONLY.The seamless parcel layer was developed from the source data using the general methodology",
+  "format": "declarative",
+  "id": "socrata.ve8wdwh7.bcd5278a",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Parcels Public",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "parcel",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.bayareametro.gov/d/ve8w-dwh7",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ve8w-dwh7",
+    "sourceDomain": "data.bayareametro.gov",
+    "updateStrategy": "poll"
+  }
+}

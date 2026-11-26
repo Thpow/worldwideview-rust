@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/batiment_projet_operation_amenagement/exports/json?limit=5000"
+  },
+  "description": "Cette couche de donn\u00e9es contient les emprises des b\u00e2timents projets sur les op\u00e9rations d'am\u00e9nagement (Zone d'Am\u00e9nagement Concert\u00e9 par exemple). Les b\u00e2timents repr\u00e9sent\u00e9s dans cette couche repr\u00e9sentent une intention de construction (localisation, superficie, hauteur, volume...). Ils n'ont pas vocation \u00e0 repr\u00e9senter fid\u00e8lement le b\u00e2timent tel qu'il sera construit en d\u00e9finitive.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "archive": "archive",
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "height": "height",
+      "id": "id",
+      "nb_niv": "nb_niv",
+      "objectid": "objectid",
+      "rehabilitation": "rehabilitation"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.batimentprojetoperationamenagement.c6223e7d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "B\u00e2timents projets des op\u00e9rations d'am\u00e9nagement sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "batiment_projet_operation_amenagement",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/batiment_projet_operation_amenagement/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

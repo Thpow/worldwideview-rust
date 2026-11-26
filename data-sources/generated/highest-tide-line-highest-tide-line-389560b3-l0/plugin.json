@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/eclQh1J6mUFYeV4m/arcgis/rest/services/Highest_Tide_Line/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Highest_Tide_Line' from 'Highest Tide Line'. Highest Tide Line, clipped to Benicia",
+  "format": "declarative",
+  "id": "arcgis.389560b38285.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Highest Tide Line",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "389560b382854de6a73ebc77e7b8f636",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=389560b382854de6a73ebc77e7b8f636",
+    "layerName": "Highest_Tide_Line",
+    "license": "see upstream item/service terms",
+    "modified": 1696634811000,
+    "numViews": 17720,
+    "owner": "EWilhelm_Admin1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/eclQh1J6mUFYeV4m/arcgis/rest/services/Highest_Tide_Line/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

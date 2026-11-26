@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/6c891715-317c-4d4d-9fe8-ea425e01d9d2/attachments/health-audit-fac-verif-sante-inst-2011-ongoing-encours-rpt-pac-dfo-mpo-aquaculture-eng.csv"
+  },
+  "description": "This report provides summary fish health data collected by Fisheries and Oceans Canada (DFO) from randomly selected licensed marine facilities culturing salmon in British Columbia (BC). Results of polymerase chain reaction (PCR) screening are provided, as well as a list of the bacterial pathogens isolated by culture, and whether a pathogen or disease has been confirmed by histopathology (microscopic examination). DFO veterinarians provide a farm-level diagnosis and identify any conditions of note based on these laboratory findings and any other information collected during the fish health audit or reported by companies as a condition of licence. The terminology used in the report\u2019s column headings can be found in the terminology file below. DFO Science is engaged in numerous active researc",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.884942b5d4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Results of DFO fish health audits of British Columbian marine finfish aquaculture sites, by (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "6c891715-317c-4d4d-9fe8-ea425e01d9d2",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/6c891715-317c-4d4d-9fe8-ea425e01d9d2/attachments/health-audit-fac-verif-sante-inst-2011-ongoing-encours-rpt-pac-dfo-mpo-aquaculture-eng.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-08-13T18:16:33",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "4eb427c3-7e71-3f71-b025-8d138f19fd66",
+    "resourceName": "Data - Results of DFO fish health audits of BC marine finfish aquaculture sites - English",
+    "resourceUrl": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/6c891715-317c-4d4d-9fe8-ea425e01d9d2/attachments/health-audit-fac-verif-sante-inst-2011-ongoing-encours-rpt-pac-dfo-mpo-aquaculture-eng.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

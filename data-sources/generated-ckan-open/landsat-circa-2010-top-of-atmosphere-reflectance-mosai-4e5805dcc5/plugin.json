@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datacube.services.geo.ca/pgstac/api/collections/canada-composite-landsat-2010"
+  },
+  "description": "Landsat Thematic Mapper (TM) and Enhanced Thematic Mapper (ETM+) sensors were used to generate the circa 2010 Mosaic of Canada at 30 m spatial resolution. All scenes were processed to Standard Terrain Correction Level 1T by the United States Geological Survey (USGS). Further processing performed by the Canada Centre for Remote Sensing included conversion of sensor measurements to top of atmosphere reflectance, cloud and cloud shadow detection, re-projection, selection of best measurements, mosaic generation ,noise removal and quality control. To provide a clear sky measurement for each location in Canada, data from the years 2009, 2010, and 2011 were used, but 2010 was preferentially selected. Bands 3 (0.63-0.69 \u00b5m), 4 (0.76-0.90 \u00b5m), 5 (1.55-1.75 \u00b5m), and 7 (2.08-2.35 \u00b5m) are provided in ",
+  "format": "declarative",
+  "id": "ckan-open.canada.4e5805dcc5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Landsat Circa 2010 Top of Atmosphere Reflectance Mosaic of Canada \u2014 Canada Composite Landsat",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "16052985-5af8-e991-40d5-6afbc3a90875",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://datacube.services.geo.ca/pgstac/api/collections/canada-composite-landsat-2010",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-10-14T19:01:38.624405",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "3d277984-782e-429f-b89d-98af7a6bdc71",
+    "resourceName": "Canada Composite Landsat 2010 - SpatioTemporal Asset Catalog (STAC) Application Programming Interface (API)",
+    "resourceUrl": "https://datacube.services.geo.ca/pgstac/api/collections/canada-composite-landsat-2010",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

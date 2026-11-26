@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/residences-de-tourisme-classees-en-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Liste des r\u00e9sidences de tourisme class\u00e9es comprenant les donn\u00e9es publiques mentionn\u00e9es \u00e0 l'article 5 de l'arr\u00eat\u00e9 du 4 juin 2010 fixant les normes et la proc\u00e9dure de classement des r\u00e9sidences de tourisme. (Donn\u00e9es du 23 juin 2017) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commercial",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "classement": "classement",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "date_de_classement": "date_de_classement",
+      "date_de_publication_de_l_etablissement": "date_de_publication_de_l_etablissement",
+      "nom_commercial": "nom_commercial",
+      "typologie_etablissement": "typologie_etablissement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.residencesdetourismeclasseeseniledef.8782ea97",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9sidences de tourisme class\u00e9es en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "residences-de-tourisme-classees-en-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/residences-de-tourisme-classees-en-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

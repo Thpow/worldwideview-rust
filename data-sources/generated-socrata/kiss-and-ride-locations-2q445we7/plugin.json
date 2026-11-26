@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.data.act.gov.au/resource/2q44-5we7.json?$limit=5000"
+  },
+  "description": "This dataset contains the locations and descriptions of Kiss and Ride parking bays which are located near public transport stops. Vehicles can park in the kiss and ride parking bays for a short time for pick up or drop off (up to 2 minutes while you remain with your vehicle).   During Light Rail service disruptions, these facilities will be converted into temporary replacement bus stops.    A link to more information will be provided once published on the Transport Canberra website.",
+  "format": "declarative",
+  "id": "socrata.2q445we7.6799d5e8",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Kiss And Ride Locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "bus stop",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.data.act.gov.au/d/2q44-5we7",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "2q44-5we7",
+    "sourceDomain": "www.data.act.gov.au",
+    "updateStrategy": "poll"
+  }
+}

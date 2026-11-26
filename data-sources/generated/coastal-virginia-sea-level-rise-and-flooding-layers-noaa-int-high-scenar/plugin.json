@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/2DbqGRRQS9wbBetw/arcgis/rest/services/SLR/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flooded Streets (2060)' from 'Coastal Virginia Sea Level Rise and Flooding Layers (NOAA Int-High Scenario 2017)'. Layers represents inundation in the years 2040,2060,2080 caused by sea level rise (NOAA Int-high scenario) and both \"minor\" (recurrent tidal nuisance) and \"moderate\" flood events (defined by NOAA Technical Report NOS CO-OPS 086, 2016).",
+  "format": "declarative",
+  "id": "arcgis.ece801f239cb.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Coastal Virginia Sea Level Rise and Flooding Layers (NOAA Int-High Scenario 2017) \u2014 Flooded",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ece801f239cb425196054ebf55973e8d",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ece801f239cb425196054ebf55973e8d",
+    "layerName": "Flooded Streets (2060)",
+    "license": "see upstream item/service terms",
+    "modified": 1722278526000,
+    "numViews": 18740,
+    "owner": "bsteiner@odu.edu_ODU_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/2DbqGRRQS9wbBetw/arcgis/rest/services/SLR/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

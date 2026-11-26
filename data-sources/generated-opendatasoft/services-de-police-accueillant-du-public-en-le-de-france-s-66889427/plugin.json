@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/services-de-police-accueillant-du-public-en-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense les services de la Police nationale qui accueillent du public en \u00cele-de-France : commissariats de police, h\u00f4tels de police, postes de police (dont ceux des r\u00e9seaux franciliens de transport), postes de plaintes, postes d\u2019accueil temporaires et bases avanc\u00e9es. Pour chaque service, il indique son libell\u00e9, son type, son adresse postale, sa commune (avec son code INSEE), son num\u00e9ro de t\u00e9l\u00e9phone et sa localisation g\u00e9ographique (coordonn\u00e9es WGS 84). Origine des donn\u00e9es Il s\u2019agit de l\u2019extraction francilienne (Paris, Seine-et-Marne, Yvelines, Essonne, Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne et Val-d\u2019Oise) du jeu de donn\u00e9es national publi\u00e9 par le minist\u00e8re de l\u2019Int\u00e9rieur : Liste des services de police accueillant du public avec g\u00e9olocalisation . Les services de la ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_geographique",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "acces_adresse_code_postal": "acces_adresse_code_postal",
+      "adresse_geographique": "adresse_geographique",
+      "code_commune_insee": "code_commune_insee",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "service": "service",
+      "type_de_service": "type_de_service",
+      "voie": "voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.servicesdepoliceaccueillantdupublice.66889427",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "opendatasoft"
+  ],
+  "name": "Services de police accueillant du public en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "services-de-police-accueillant-du-public-en-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/services-de-police-accueillant-du-public-en-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

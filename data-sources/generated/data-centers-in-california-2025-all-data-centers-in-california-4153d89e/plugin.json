@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/yiuFazTjHE8F5gzQ/arcgis/rest/services/Data_Centers_in_California_2025/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'All data centers in California ' from 'Data Centers in California 2025'. Locations of data centers, sourced from from datacentermap.com and other open sources. ",
+  "format": "declarative",
+  "id": "arcgis.4153d89ea216.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Data Centers in California 2025 \u2014 All data centers in California",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4153d89ea216470fa350fe78f030f55f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4153d89ea216470fa350fe78f030f55f",
+    "layerName": "All data centers in California ",
+    "license": "see upstream item/service terms",
+    "modified": 1757694422000,
+    "numViews": 9863,
+    "owner": "aaroncantu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/yiuFazTjHE8F5gzQ/arcgis/rest/services/Data_Centers_in_California_2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

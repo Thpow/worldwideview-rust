@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/Do88DoK2xjTUCXd1/arcgis/rest/services/OpenStreetMap_Charging_Stations_for_North_America/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'OSM_NA_Charging_Stations' from 'OpenStreetMap Charging Stations for North America'. This feature layer provides access to OpenStreetMap charging station data for North America, which is updated frequently. Zoom in to large scales (e.g. 1:144k) to see the charging station features display. Click on feature for popup.",
+  "format": "declarative",
+  "id": "arcgis.457f33054685.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Open Street Map Charging Stations for North America \u2014 OSM NA Charging Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "457f330546854c9cb8c8782504daad8b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=457f330546854c9cb8c8782504daad8b",
+    "layerName": "OSM_NA_Charging_Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1664395317000,
+    "numViews": 9357,
+    "owner": "smoore_osm",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/Do88DoK2xjTUCXd1/arcgis/rest/services/OpenStreetMap_Charging_Stations_for_North_America/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

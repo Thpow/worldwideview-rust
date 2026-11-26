@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/mTaShYKffyWc5uRb/arcgis/rest/services/Substations_275/FeatureServer/59/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Substations_275' from 'Substations_275'. This is Proposal ID 275 substation layer from PJM's RTEP Window 1 Proposals that came out in 10/08/2025. For internal use only. ",
+  "format": "declarative",
+  "id": "arcgis.48e8b3b747ae.l59",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Substations 275",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "48e8b3b747ae4d0f8c89343cf2e64916",
+    "arcgisLayerId": 59,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=48e8b3b747ae4d0f8c89343cf2e64916",
+    "layerName": "Substations_275",
+    "license": "see upstream item/service terms",
+    "modified": 1764100438000,
+    "numViews": 9327,
+    "owner": "ashabab@pecva.org_piedmont",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/mTaShYKffyWc5uRb/arcgis/rest/services/Substations_275/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

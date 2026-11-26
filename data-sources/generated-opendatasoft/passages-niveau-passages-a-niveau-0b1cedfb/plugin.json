@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/passages_a_niveau/exports/json?limit=5000"
+  },
+  "description": " Passages \u00e0 niveau permettant le franchissement pi\u00e9ton ou routier d\u2019une ligne ferroviaire \u00e0 son niveau.Le fichier contient : le code de la ligne sur laquelle est situ\u00e9 le passage \u00e0 niveau le type de passage \u00e0 niveau le statut \"prioritaire\" du passage \u00e0 niveau (circulation importante de trains et de v\u00e9hicules) la position WGS84 du passage \u00e0 niveau en degr\u00e9s d\u00e9cimaux le d\u00e9partement, le code postal et la commune (Source : R\u00e9seau ferr\u00e9 de France, 14/11/2011) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "code_ligne",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "cp": "cp",
+      "dept": "dept",
+      "latitude_wgs84": "latitude_wgs84",
+      "longitude_wgs84": "longitude_wgs84",
+      "prioritaire": "prioritaire",
+      "type": "type",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.passagesaniveau.0b1cedfb",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Passages \u00e0 niveau",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "passages_a_niveau",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/passages_a_niveau/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

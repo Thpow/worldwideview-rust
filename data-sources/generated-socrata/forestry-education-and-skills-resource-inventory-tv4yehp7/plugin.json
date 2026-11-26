@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.novascotia.ca/resource/tv4y-ehp7.json?$limit=5000"
+  },
+  "description": "The dataset contains information relating to forestry-related trades education, associations, education, innovation, education/macro-credentials, institutions, and research.",
+  "format": "declarative",
+  "id": "socrata.tv4yehp7.8a3818a3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Forestry Education and Skills Resource Inventory",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "forestry",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.novascotia.ca/d/tv4y-ehp7",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "tv4y-ehp7",
+    "sourceDomain": "data.novascotia.ca",
+    "updateStrategy": "poll"
+  }
+}

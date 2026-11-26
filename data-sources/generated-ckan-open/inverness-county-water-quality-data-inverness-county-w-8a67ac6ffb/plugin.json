@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.novascotia.ca/api/views/a9za-3t63/rows.csv?accessType=DOWNLOAD&bom=true&format=true"
+  },
+  "description": "Oceanographic data from stationary moorings deployed as part of the Centre for Marine Applied Research's (CMAR) Coastal Monitoring Program.",
+  "fieldMapping": {
+    "id": "id",
+    "label": "station",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.8a67ac6ffb",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Inverness County Water Quality Data \u2014 Inverness County Water Quality Data (CSV Excel)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "96270a61-0de3-12f7-20b4-9288d18a63e1",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.novascotia.ca/api/views/a9za-3t63/rows.csv?accessType=DOWNLOAD&bom=true&format=true",
+    "license": "Open Government Licence \u2013 Nova Scotia",
+    "modified": "2026-11-11T17:33:10.922442",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "7cd69e09-8a18-47a0-80f9-aac77d4d30dd",
+    "resourceName": "Inverness County Water Quality Data (CSV Excel)",
+    "resourceUrl": "https://data.novascotia.ca/api/views/a9za-3t63/rows.csv?accessType=DOWNLOAD&bom=true&format=true",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

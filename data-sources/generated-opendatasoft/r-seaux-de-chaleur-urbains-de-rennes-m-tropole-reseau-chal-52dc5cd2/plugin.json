@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/reseau_chaleur_urbain_rennes/exports/json?limit=5000"
+  },
+  "description": "Les R\u00e9seaux de Chaleur Urbains (RCU) fonctionnent sur le principe suivant : des chaufferies produisent de la chaleur qui est ensuite distribu\u00e9e aux abonn\u00e9s via des canalisations souterraines. Cette couche localise le trac\u00e9 des r\u00e9seaux de chaleur urbains sur le territoire de Rennes M\u00e9tropole.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "etat": "etat",
+      "gml_id": "gml_id",
+      "id_reseau_chaleur_urbain": "id_reseau_chaleur_urbain",
+      "nom": "nom",
+      "precision": "precision",
+      "releve": "releve",
+      "tube_dimension": "tube_dimension",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.reseauchaleururbainrennes.52dc5cd2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9seaux de chaleur urbains de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "reseau_chaleur_urbain_rennes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/reseau_chaleur_urbain_rennes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

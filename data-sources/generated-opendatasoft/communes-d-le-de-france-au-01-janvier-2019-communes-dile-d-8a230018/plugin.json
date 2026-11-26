@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/communes-dile-de-france-au-01-janvier/exports/json?limit=5000"
+  },
+  "description": "[Situation 2019] Les limites de communes sont des simplifications propres \u00e0 l'IAU sur la base du r\u00e9f\u00e9rentiel IGN de la BD-TOPO. La \"loi n o 2010-1563 du 16 d\u00e9cembre 2010\" de la r\u00e9forme des collectivit\u00e9s territoriales a permis la fusion des communes, Le 1er janvier 2015 les communes de Moret sur Loing et d'Ecuelles fusionnent et prennent le nom d\u2019Orvanne. Le 1er janvier 2016 les communes d'\u00c9pisy et de Montarlot rejoignent la commune d'Orvanne pour former celle de Moret Loing et Orvanne Le 1er janvier 2017 la commune de Veneux-le-Sablons a rejoint la commune nouvelle de Moret Loing et Orvanne Le 1er janvier 2018 la commune de Gadancourt a rejoint la commune nouvelle de d'Avernes Le 1er janvier 2019, les communes d\u2019\u00c9vry et Courcouronnes fusionnent et prennent le nom d\u2019\u00c9vry-Courcouronnes les c",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomcom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "fusioinsee": "fusioinsee",
+      "insee": "insee",
+      "nomcom": "nomcom",
+      "nomcomto": "nomcomto",
+      "numdep": "numdep",
+      "objectid": "objectid",
+      "shape_leng": "shape_leng",
+      "st_areasha": "st_areasha"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.communesdiledefranceau01janvier.8a230018",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Communes d'\u00cele-de-France au 01 janvier 2019",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "communes-dile-de-france-au-01-janvier",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/communes-dile-de-france-au-01-janvier/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

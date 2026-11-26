@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/centroide-des-emprises-des-photographies-aeriennes-obliques-et-perspectives/exports/json?limit=5000"
+  },
+  "description": "Cette couche est enti\u00e8rement d\u00e9riv\u00e9e de la couche des emprises des photos obliques. Elle permet d'afficher un point au centre des emprises des photos obliques.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee": "annee",
+      "comment": "comment",
+      "date": "date",
+      "fichier": "fichier",
+      "gml_id": "gml_id",
+      "heure": "heure",
+      "id": "id",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.centroidedesemprisesdesphotographies.ccd268ee",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Centro\u00efde des emprises des photographies a\u00e9riennes obliques et perspectives",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "centroide-des-emprises-des-photographies-aeriennes-obliques-et-perspectives",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/centroide-des-emprises-des-photographies-aeriennes-obliques-et-perspectives/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

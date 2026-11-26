@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/PwY9ZuZRDiI5nXUB/arcgis/rest/services/140427_Tornado_for_AGOL_final/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Final NGA Damage Assessment' from '140427_Tornado_for_AGOL_final'. Final NWS tornado paths and NGA damage assessments for April 27, 2014.",
+  "format": "declarative",
+  "id": "arcgis.ed8fad83f26f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "140427 Tornado for AGOL final \u2014 Final NGA Damage Assessment",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ed8fad83f26f4a9793f1e2466a6054eb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ed8fad83f26f4a9793f1e2466a6054eb",
+    "layerName": "Final NGA Damage Assessment",
+    "license": "see upstream item/service terms",
+    "modified": 1398915711000,
+    "numViews": 16220,
+    "owner": "jonathan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/PwY9ZuZRDiI5nXUB/arcgis/rest/services/140427_Tornado_for_AGOL_final/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

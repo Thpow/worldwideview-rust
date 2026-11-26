@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/plui-de-rennes-metropole-plan-thematique-des-regles-du-coefficient-de-vegetalisa/exports/json?limit=5000"
+  },
+  "description": "Ces secteurs identifient le coefficient de v\u00e9g\u00e9talisation devant \u00eatre appliqu\u00e9 au terrain pour renforcer la part de surfaces \u00e9co-am\u00e9nag\u00e9es par rapport \u00e0 la surface totale du terrain. Ce coefficient de v\u00e9g\u00e9talisation s'applique sur le territoire tel qu'il est identifi\u00e9 au titre du Plan Local d'Urbanisme intercommunal (PLUi) de Rennes M\u00e9tropole. Ce secteurs sont indiqu\u00e9s dans le r\u00e8glement graphique (plan th\u00e9matique relatif au coefficient de v\u00e9g\u00e9talisation) et pr\u00e9cis\u00e9s dans le r\u00e8glement litt\u00e9ral du PLUi. Les informations suivantes en sont extraites. La valeur minimale du coefficient de v\u00e9g\u00e9talisation exig\u00e9 est exprim\u00e9e au r\u00e8glement graphique par diff\u00e9rentes annotations graphiques. Elles sont identifi\u00e9es de la mani\u00e8re suivante : - V = x% (y% PT) : le coefficient de v\u00e9g\u00e9talisation minimal \u00e0 att",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "bonus": "bonus",
+      "etiquette_angle": "etiquette_angle",
+      "gml_id": "gml_id",
+      "semio": "semio",
+      "semio_categorie": "semio_categorie",
+      "semio_type": "semio_type",
+      "surf_min_ecoamenagee": "surf_min_ecoamenagee",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pluiderennesmetropoleplanthematiqued.1069e9f5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PLUi de Rennes M\u00e9tropole \u2014 plan th\u00e9matique des r\u00e8gles du coefficient de v\u00e9g\u00e9talisation",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plui-de-rennes-metropole-plan-thematique-des-regles-du-coefficient-de-vegetalisa",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/plui-de-rennes-metropole-plan-thematique-des-regles-du-coefficient-de-vegetalisa/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

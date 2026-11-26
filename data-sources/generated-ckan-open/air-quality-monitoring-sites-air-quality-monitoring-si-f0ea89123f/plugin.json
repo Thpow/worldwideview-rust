@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sa.gov.au/data/dataset/a768c1f5-9714-4576-90bd-9dddaaa66ce4/resource/206bce6a-d345-4147-bebd-b16959e47718/download/topo_epa_airqualitymonitoringsites_wgs84.geojson"
+  },
+  "description": "The EPA conducts air quality monitoring at various locations throughout metropolitan Adelaide and in Port Pire and Whyalla. This spatial data includes the locations of the monitoring sites, the types of pollutants monitored and URL links to recent air quality data (where available). Further information: https://www.epa.sa.gov.au/environmental_info/air_quality/new-air-quality-monitoring?view=map",
+  "format": "declarative",
+  "id": "ckan-open.australia.f0ea89123f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Air Quality Monitoring Sites \u2014 Air Quality Monitoring Sites (GeoJSON)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "air-quality-monitoring-sites",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.sa.gov.au/data/dataset/a768c1f5-9714-4576-90bd-9dddaaa66ce4/resource/206bce6a-d345-4147-bebd-b16959e47718/download/topo_epa_airqualitymonitoringsites_wgs84.geojson",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2025-07-08T02:01:09.929840",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "206bce6a-d345-4147-bebd-b16959e47718",
+    "resourceName": "Air Quality Monitoring Sites (GeoJSON)",
+    "resourceUrl": "https://data.sa.gov.au/data/dataset/a768c1f5-9714-4576-90bd-9dddaaa66ce4/resource/206bce6a-d345-4147-bebd-b16959e47718/download/topo_epa_airqualitymonitoringsites_wgs84.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

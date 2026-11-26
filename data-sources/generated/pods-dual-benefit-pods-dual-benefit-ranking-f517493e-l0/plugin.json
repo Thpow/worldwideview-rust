@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/4x406oNViizbGo13/arcgis/rest/services/PODs_Qualitative_Ranking/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PODs dual benefit ranking' from 'PODs Dual Benefit'. This polygon layer displays Potential Operational Delineations (PODs) ranked as first, second, or third priority. PODs were delineated by fire staff from relevant Ranger Districts with the USDA Forest Service and by regional fire staff with the Washington Department of Natural Resources. PODs were prioritized based on their scores in the landscape ",
+  "format": "declarative",
+  "id": "arcgis.f517493ed356.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "PODs Dual Benefit \u2014 PODs dual benefit ranking",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f517493ed3564b06985289a94c21ba9a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f517493ed3564b06985289a94c21ba9a",
+    "layerName": "PODs dual benefit ranking",
+    "license": "see upstream item/service terms",
+    "modified": 1795635681000,
+    "numViews": 14558,
+    "owner": "aleksandar.dozic@dnr.wa.gov_wadnr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/4x406oNViizbGo13/arcgis/rest/services/PODs_Qualitative_Ranking/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

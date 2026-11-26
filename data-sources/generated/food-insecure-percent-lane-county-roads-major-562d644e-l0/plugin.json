@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/W1uyphp8h2tna3qJ/arcgis/rest/services/food_insecure_percent/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lane_County_roads_major' from 'food insecure_percent'.",
+  "format": "declarative",
+  "id": "arcgis.562d644e0f17.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "food insecure percent \u2014 Lane County roads major",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "562d644e0f1749779e279ae779fc4472",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=562d644e0f1749779e279ae779fc4472",
+    "layerName": "Lane_County_roads_major",
+    "license": "see upstream item/service terms",
+    "modified": 1682717215000,
+    "numViews": 5057,
+    "owner": "joelleh_UO_online",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/W1uyphp8h2tna3qJ/arcgis/rest/services/food_insecure_percent/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

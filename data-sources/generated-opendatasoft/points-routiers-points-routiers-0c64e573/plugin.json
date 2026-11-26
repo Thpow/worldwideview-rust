@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/points_routiers/exports/json?limit=5000"
+  },
+  "description": " Les points de rep\u00e8re routiers (PR), sont des points cr\u00e9\u00e9s par les gestionnaires des r\u00e9seaux routiers. Cr\u00e9\u00e9s dans un but de gestion et d'exploitation du domaine public routier, ils permettent de d\u00e9terminer de fa\u00e7on pr\u00e9cise une zone de travaux, d'intervention, de d\u00e9viation, de manifestation, etc, sur une route. Lors de tout \u00e9v\u00e8nement sur le r\u00e9seau routier (sinistre, accident ou autre incident), le num\u00e9ro du PR deviendra un \u00e9l\u00e9ment essentiel pour les interventions du personnel d'exploitation, des services de secours et des autorit\u00e9s comp\u00e9tentes (gendarmerie, police). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gestionnaire": "gestionnaire",
+      "id": "id",
+      "identifiant_pr": "identifiant_pr",
+      "identifiant_pr_0": "identifiant_pr_0",
+      "identifiant_pr_suivant": "identifiant_pr_suivant",
+      "inter_distance": "inter_distance",
+      "obsolete": "obsolete",
+      "ordre": "ordre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointsroutiers.0c64e573",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Points routiers",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "points_routiers",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/points_routiers/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

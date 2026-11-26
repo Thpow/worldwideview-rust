@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://www.dallasopendata.com/resource/99fn-pvaf.json?$limit=5000"
+  },
+  "description": "Police Response to Resistance - 2016",
+  "format": "declarative",
+  "id": "socrata.99fnpvaf.359cf26c",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Police Response to Resistance 2016",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "police incident",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.dallasopendata.com/d/99fn-pvaf",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "99fn-pvaf",
+    "sourceDomain": "www.dallasopendata.com",
+    "updateStrategy": "poll"
+  }
+}

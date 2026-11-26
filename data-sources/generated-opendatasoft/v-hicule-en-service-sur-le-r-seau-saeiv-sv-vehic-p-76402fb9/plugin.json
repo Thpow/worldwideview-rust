@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/sv_vehic_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es ponctuelles issu du Syst\u00e8mes d'Aide \u00e0 l'Exploitation et d'Information des Voyageurs (SAEIV) repr\u00e9sente l'emplacement et l'orientation en temps r\u00e9el des v\u00e9hicules de transport (bus, navettes) sur le r\u00e9seau de la M\u00e9tropole Bordelaise TBM. Il est \u00e9galement possible de retrouver les courses, lignes et arr\u00eats associ\u00e9s au v\u00e9hicule. Ce jeu de donn\u00e9es peut \u00eatre mis en relation avec Chemin d'une ligne , Course d'un v\u00e9hicule et Ligne commerciale SAEIV Ce jeu de donn\u00e9e est rafraichi toutes les : 10 Seconde(s) . Attention, pour des raisons de performance, ce jeu de donn\u00e9es (onglets Tableau, Carte, Analyse et Export) peut \u00eatre mis \u00e0 jour moins fr\u00e9quemment que ne l'est la source et un \u00e9cart peut exister. Aussi nous vous invitons \u00e0 utiliser nos Webservices (voir ong",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "vehicule",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arret": "arret",
+      "cdate": "cdate",
+      "etat": "etat",
+      "pmr": "pmr",
+      "retard": "retard",
+      "rs_sv_cours_a": "rs_sv_cours_a",
+      "statut": "statut",
+      "vehicule": "vehicule"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.svvehicp.76402fb9",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "V\u00e9hicule en service sur le r\u00e9seau SAEIV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sv_vehic_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/sv_vehic_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

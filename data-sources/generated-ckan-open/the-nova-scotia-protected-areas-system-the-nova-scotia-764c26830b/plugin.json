@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.novascotia.ca/api/geospatial/ticv-5du5?method=export&format=GeoJSON"
+  },
+  "description": "These lands help preserve Nova Scotia\u2019s natural values through a blend of legislation, ownership and management. Included here are: National Parks, National Wildlife Areas, Provincial Wilderness Areas, Provincial Nature Reserves, selected Provincial Parks and selected land trust properties and easements. This combination of federal, provincial and private lands contributes to both provincial and national land conservation and biodiversity goals.",
+  "format": "declarative",
+  "id": "ckan-open.canada.764c26830b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "The Nova Scotia Protected Areas System \u2014 The Nova Scotia Protected Areas System (Geojson)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "21a1cbdc-7a9d-cdf0-d272-6dbb965e97dc",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.novascotia.ca/api/geospatial/ticv-5du5?method=export&format=GeoJSON",
+    "license": "Open Government Licence \u2013 Nova Scotia",
+    "modified": "2026-11-11T17:31:12.131484",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "aa014463-3af4-49dd-b56a-c1eea660c311",
+    "resourceName": "The Nova Scotia Protected Areas System (Geojson)",
+    "resourceUrl": "https://data.novascotia.ca/api/geospatial/ticv-5du5?method=export&format=GeoJSON",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

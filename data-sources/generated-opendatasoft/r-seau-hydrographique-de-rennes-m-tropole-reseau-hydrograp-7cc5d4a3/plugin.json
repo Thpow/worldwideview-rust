@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/reseau_hydrographique/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones permet de repr\u00e9senter le r\u00e9seau hydrographique de surface sur Rennes M\u00e9tropole. Sont principalement repr\u00e9sent\u00e9s les cours d'eau et les \u00e9tendues d'eau. Cette couche est l'agr\u00e9gation des surfaces visibles et invisibles (champ hydro_visible) des donn\u00e9es utilis\u00e9es pour le plan de ville communal et intercommunal (PVCI). Parmi les autres champs disponibles : - hydro_visible : cours ou \u00e9tendue d'eau visible du ciel (vrai ou faux) ; - type_hydro_nom : type du cours ou de l'\u00e9tendue d'eau ; - deno_hydr_nom : d\u00e9nomination du cours ou de l'\u00e9tendue d'eau.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "hydro_code_insee": "hydro_code_insee",
+      "hydro_date_maj": "hydro_date_maj",
+      "hydro_visible": "hydro_visible",
+      "nom": "nom",
+      "objectid": "objectid",
+      "ope_id": "ope_id",
+      "type_hydro_id": "type_hydro_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.reseauhydrographique.7cc5d4a3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9seau hydrographique de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "reseau_hydrographique",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/reseau_hydrographique/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/troncons-de-voies-du-referentiel-voies-et-adresses-de-rennes-metropole/exports/json?limit=5000"
+  },
+  "description": "Rennes M\u00e9tropole dispose depuis 2013 d'un R\u00e9f\u00e9rentiel Voies et Adresses (RVA) sur les communes de la M\u00e9tropole. Cette couche contient les lignes repr\u00e9sentant chaque tron\u00e7on des voies le composant. Elle r\u00e9pond aux r\u00e8gles g\u00e9n\u00e9rales suivantes : - Un tron\u00e7on appartient \u00e0 au moins une voie ; - Un tron\u00e7on appartient \u00e0 une ou plusieurs communes. Un tron\u00e7on repr\u00e9sente, le plus souvent, le centre de la chauss\u00e9e. Un tron\u00e7on commence \u00e0 une intersection ou une jonction et se termine \u00e0 une autre intersection ou une autre jonction sauf dans le cas d'une impasse. Les tron\u00e7ons de voies sont topologiques : les extr\u00e9mit\u00e9s d\u2019un tron\u00e7on correspondent \u00e0 des intersections ou des jonctions, sauf dans le cas d'un chevauchement. Les tron\u00e7ons g\u00e8rent les cas de chevauchement gr\u00e2ce \u00e0 l'attribut \u00ab Niveau \u00bb. Cet attrib",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denomination",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "etat": "etat",
+      "gml_id": "gml_id",
+      "hierarchie": "hierarchie",
+      "id": "id",
+      "id_troncon": "id_troncon",
+      "id_voie": "id_voie",
+      "mode": "mode",
+      "niveau": "niveau"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tronconsdevoiesdureferentielvoieseta.d9745f68",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Tron\u00e7ons de voies du R\u00e9f\u00e9rentiel Voies et Adresses (RVA) de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "troncons-de-voies-du-referentiel-voies-et-adresses-de-rennes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/troncons-de-voies-du-referentiel-voies-et-adresses-de-rennes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

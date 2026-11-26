@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.norfolk.gov/resource/fahm-yuh4.json?$limit=5000"
+  },
+  "description": "This dataset offers a listing of permits issued by Norfolk City Planning\u2019s Development Service Center (DSC). It encompasses a wide range of permit types, including those for building, plumbing, electrical, mechanical, fire safety, amusement, elevators, certificates of occupancy, zoning, and others. The dataset provides valuable insights into construction and development activities within the city, offering details on permit numbers, locations, types, statuses, dates, and other essential information. This dataset will be updated daily on weekdays.",
+  "format": "declarative",
+  "id": "socrata.fahmyuh4.eab7b70b",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Permits",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "construction permit",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.norfolk.gov/d/fahm-yuh4",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "fahm-yuh4",
+    "sourceDomain": "data.norfolk.gov",
+    "updateStrategy": "poll"
+  }
+}

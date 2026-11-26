@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/bdinventaire_mob_lin_aev_wgs84/exports/json?limit=5000"
+  },
+  "description": " Mobilier lin\u00e9aire inventori\u00e9 par les agents de la Direction de l\u2019Am\u00e9nagement et de la Gestion de l\u2019AEV par relev\u00e9 GPS. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "natur_mobl",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date": "date",
+      "ident": "ident",
+      "natur_mobl": "natur_mobl",
+      "num_prif": "num_prif",
+      "shape_leng": "shape_leng",
+      "st_length": "st_length"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bdinventairemoblinaevwgs84.1cd5113f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Mobilier lin\u00e9aire \u00cele-de-France 2018",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bdinventaire_mob_lin_aev_wgs84",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/bdinventaire_mob_lin_aev_wgs84/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

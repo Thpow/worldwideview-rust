@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/perimetres-police-circulation-stationnement/exports/json?limit=5000"
+  },
+  "description": "Les P\u00e9rim\u00e8tres d'agglom\u00e9ration permettent de d\u00e9limiter le pouvoir de police sp\u00e9ciale de la circulation et du stationnement sur le domaine public routier du territoire m\u00e9tropolitain. Les limites de l'agglom\u00e9ration sont fix\u00e9es par arr\u00eat\u00e9 du Maire (article R411-2 du code de la Route) et sont signal\u00e9es par des panneaux plac\u00e9s \u00e0 cet effet le long de la route qui la traverse ou qui la borde (article R110-2 du code de la Route). Le domaine public routier est d\u00e9fini par l'article L111-1 du code de la voirie routi\u00e8re et par l'article L2111-14 du Code g\u00e9n\u00e9ral de la propri\u00e9t\u00e9 des personnes publiques. Le pouvoir de police de la circulation routi\u00e8re et du stationnement est d\u00e9fini aux articles L411-1 et suivants du code de la route et L2213-1 et suivants du code g\u00e9n\u00e9ral des collectivit\u00e9s territoriales. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee_ville30": "annee_ville30",
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "nom_commune": "nom_commune",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.perimetrespolicecirculationstationne.1260f498",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tres d'agglom\u00e9ration de la Police de la circulation et du stationnement sur le territoire",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "perimetres-police-circulation-stationnement",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/perimetres-police-circulation-stationnement/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/kpe5MwFGvZu9ezGW/arcgis/rest/services/MoGoStations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MoGo Stations' from 'MoGoStations'. Locations of MoGo Bike Share pickup / drop-off stations, as of August of 2017. These are the initial locations put in place at launch. ",
+  "format": "declarative",
+  "id": "arcgis.aed58cd4930d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Mo Go Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aed58cd4930d44db9da8867c5e784efd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aed58cd4930d44db9da8867c5e784efd",
+    "layerName": "MoGo Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1537547456000,
+    "numViews": 22393,
+    "owner": "JLongDDP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/kpe5MwFGvZu9ezGW/arcgis/rest/services/MoGoStations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

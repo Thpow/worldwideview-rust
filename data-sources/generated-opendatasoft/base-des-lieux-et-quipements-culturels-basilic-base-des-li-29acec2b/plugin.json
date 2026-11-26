@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/base-des-lieux-et-des-equipements-culturels-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Cette base g\u00e9ocod\u00e9e des sites, lieux et \u00e9quipements culturels est con\u00e7ue et administr\u00e9e par le d\u00e9partement des \u00e9tudes, de la prospective, des statistiques et de la documentation du minist\u00e8re de la Culture. Elle alimente notamment la base permanente des \u00e9quipements de l'Insee et l'Atlas Culture des territoires. Elle est r\u00e9alis\u00e9e par agr\u00e9gation de diff\u00e9rentes sources : bases de la direction g\u00e9n\u00e9rale des patrimoines et de l'architecture, de la direction g\u00e9n\u00e9rale de la cr\u00e9ation artistique, de la direction g\u00e9n\u00e9rale des m\u00e9dias et des industries culturelles, de la d\u00e9l\u00e9gation g\u00e9n\u00e9rale \u00e0 la transmission, aux territoires et \u00e0 la d\u00e9mocratie culturelle, du Centre national du cin\u00e9ma et de l'image anim\u00e9e, du Centre national du livre, du Centre national des arts du cirque, de la rue et du th\u00e9\u00e2tre (Artce",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees_geo.lat",
+    "longitude": "coordonnees_geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "adresse_postale": "adresse_postale",
+      "code_insee": "code_insee",
+      "code_insee_arrondt": "code_insee_arrondt",
+      "code_postal": "code_postal",
+      "complement_adresse": "complement_adresse",
+      "libelle_geographique": "libelle_geographique",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.basedeslieuxetdesequipementsculturel.29acec2b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Base des lieux et \u00e9quipements culturels (Basilic)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "base-des-lieux-et-des-equipements-culturels-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/base-des-lieux-et-des-equipements-culturels-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

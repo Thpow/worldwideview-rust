@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ep2P4aOWGVVBct0i/arcgis/rest/services/Hazards/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Whittier Fault' from 'Hazards'. Layers for Natural Hazards Map",
+  "format": "declarative",
+  "id": "arcgis.ea679297ddaa.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Hazards \u2014 Whittier Fault",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ea679297ddaa4d2bb189a4cc8204215d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ea679297ddaa4d2bb189a4cc8204215d",
+    "layerName": "Whittier Fault",
+    "license": "see upstream item/service terms",
+    "modified": 1756240690000,
+    "numViews": 24456,
+    "owner": "Publisher_WhittierGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ep2P4aOWGVVBct0i/arcgis/rest/services/Hazards/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

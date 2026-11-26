@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/WRP/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Recognized Ecological Complex' from 'Waterfront Revitalization Program (WRP)'. The Waterfront Revitalization Program (WRP) geodatabase contains several files related to coastal management and development. They include the coastal zone boundary (CZB), environmental significant maritime and industrial areas (ESMIA), priority marine activity zones (PMAZ), recognized ecological complexes (REC), significant maritime and industrial",
+  "format": "declarative",
+  "id": "arcgis.f04326f0ec50.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Waterfront Revitalization Program (WRP) \u2014 Recognized Ecological Complex",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f04326f0ec50496cbf81015d002e9655",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f04326f0ec50496cbf81015d002e9655",
+    "layerName": "Recognized Ecological Complex",
+    "license": "see upstream item/service terms",
+    "modified": 1593618192000,
+    "numViews": 20797,
+    "owner": "DCP_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/WRP/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

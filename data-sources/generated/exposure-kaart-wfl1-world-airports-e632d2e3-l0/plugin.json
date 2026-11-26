@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/rtefou6JFIxFvYTf/arcgis/rest/services/Exposure_kaart_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'World Airports' from 'Exposure kaart_WFL1'. Bevolkingsomvang en vliegvelden",
+  "format": "declarative",
+  "id": "arcgis.e632d2e3661c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Exposure kaart \u2014 World Airports",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e632d2e3661c44c39986a83d66d9f321",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e632d2e3661c44c39986a83d66d9f321",
+    "layerName": "World Airports",
+    "license": "see upstream item/service terms",
+    "modified": 1642450035000,
+    "numViews": 13498,
+    "owner": "Jurjen_Rouwenhorst",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/rtefou6JFIxFvYTf/arcgis/rest/services/Exposure_kaart_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

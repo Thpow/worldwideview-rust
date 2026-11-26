@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.data.act.gov.au/api/v3/views/e7m7-6tg8/query.geojson?accessType=DOWNLOAD"
+  },
+  "description": "This point dataset shows the locations of Water Valves in the Australian Capital Territory. These assets are either owned or managed by City Services, City and Environment Directorate (CED). Assets managed and / or owned privately, by other ACT Government Directorates or by the Federal Government may not be included.Attributes include location description, suburb, ownership, maintained by, asset sub type (Air Relief Valve, Butterfly Valve, Gate Valve, Hydrant, Isolation Valve, Pressure Relief Valve, Solenoid Valve, Stop Valve, Swing Check Valve), material, make and model, lid type and size, valve size, surface level and depth where available.These assets are captured and maintained in the asset database through the works as executed (WAE) handover process or field audits.For additional inf",
+  "format": "declarative",
+  "id": "ckan-open.australia.030588c380",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "ACTGOV Water Valve Assets (australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "e7m7-6tg8",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.act.gov.au/api/v3/views/e7m7-6tg8/query.geojson?accessType=DOWNLOAD",
+    "license": "Other",
+    "modified": "2026-09-30T16:29:31.075996",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "57efbb39-4b40-4b34-84d1-80d817ddb951",
+    "resourceName": "ACTGOV Water Valve Assets",
+    "resourceUrl": "https://www.data.act.gov.au/api/v3/views/e7m7-6tg8/query.geojson?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

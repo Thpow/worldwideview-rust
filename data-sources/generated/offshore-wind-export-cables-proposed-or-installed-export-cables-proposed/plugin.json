@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/G5Ma95RzqJRPKsWL/arcgis/rest/services/Export_Cables_(Proposed_or_Installed)_view/FeatureServer/15/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Export Cables (Proposed or Installed)' from 'Offshore Wind - Export Cables (Proposed or Installed)'. These lines which represent the installed or proposed locations of the \"Export Cable\" portions of a wind farm show the current plans that the developers of the wind farms intend to build. Note that until installation occurs, these locations can change.",
+  "format": "declarative",
+  "id": "arcgis.543f73764529.l15",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Offshore Wind - Export Cables (Proposed or Installed)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "543f737645294d4e994059a5941d8133",
+    "arcgisLayerId": 15,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=543f737645294d4e994059a5941d8133",
+    "layerName": "Export Cables (Proposed or Installed)",
+    "license": "see upstream item/service terms",
+    "modified": 1775225341000,
+    "numViews": 9069,
+    "owner": "BOEM_GeoSEAS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/G5Ma95RzqJRPKsWL/arcgis/rest/services/Export_Cables_(Proposed_or_Installed)_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/t3pN9Jcj9jMzAhjA/arcgis/rest/services/Kalagwees_photos_view_drone/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'photos' from 'livingmap_photos_view_drone'.",
+  "format": "declarative",
+  "id": "arcgis.6c01665460fa.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "livingmap photos view drone \u2014 photos",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6c01665460fa4a738d38a3ef4b31dd49",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6c01665460fa4a738d38a3ef4b31dd49",
+    "layerName": "photos",
+    "license": "see upstream item/service terms",
+    "modified": 1613948303000,
+    "numViews": 4653,
+    "owner": "aTlowitsis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/t3pN9Jcj9jMzAhjA/arcgis/rest/services/Kalagwees_photos_view_drone/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

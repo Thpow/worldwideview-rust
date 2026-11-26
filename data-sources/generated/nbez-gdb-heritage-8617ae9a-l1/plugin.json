@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/rcR6NmM708l8kJG6/arcgis/rest/services/NBEZ_gdb/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Heritage' from 'NBEZ_gdb'. Navakavu Blue Economic Zone",
+  "format": "declarative",
+  "id": "arcgis.8617ae9a094b.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "NBEZ \u2014 Heritage",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8617ae9a094b4d1e819e82294c414fed",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8617ae9a094b4d1e819e82294c414fed",
+    "layerName": "Heritage",
+    "license": "see upstream item/service terms",
+    "modified": 1619259680000,
+    "numViews": 7541,
+    "owner": "joeli.varo_fnucest",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/rcR6NmM708l8kJG6/arcgis/rest/services/NBEZ_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

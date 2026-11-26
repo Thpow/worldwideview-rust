@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/tal_assmat_2019/exports/json?limit=5000"
+  },
+  "description": " La ville de Talence vous propose un outil de g\u00e9olocalisation des assistantes maternelles. Seules les donn\u00e9es personnelles des assistantes maternelles ayant donn\u00e9 pr\u00e9alablement leur accord apparaissent dans ce jeu de donn\u00e9es. Pour conna\u00eetre leurs disponibilit\u00e9s : https://www.talence.fr/quotidien/petite-enfance/carte-assistantes-maternelles/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "1",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "1": "1",
+      "2": "2",
+      "3": "3"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.talassmat2019.a8a71f11",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Carte des assistantes maternelles en 2019 de Talence",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "tal_assmat_2019",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/tal_assmat_2019/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

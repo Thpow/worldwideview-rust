@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/3wFbqsFPLeKqOlIK/arcgis/rest/services/Chemical_Facilities_and_Natural_Hazards_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'High Wildfire Risk Potential' from 'Chemical Facilities and Natural Hazards_WFL1'. Chemical Facilities and Natural Hazards",
+  "format": "declarative",
+  "id": "arcgis.0e6c62678f1a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Chemical Facilities and Natural Hazards \u2014 High Wildfire Risk Potential",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0e6c62678f1a4769beae63884c98c547",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0e6c62678f1a4769beae63884c98c547",
+    "layerName": "High Wildfire Risk Potential",
+    "license": "see upstream item/service terms",
+    "modified": 1666802659000,
+    "numViews": 17384,
+    "owner": "daniel.rydl",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/3wFbqsFPLeKqOlIK/arcgis/rest/services/Chemical_Facilities_and_Natural_Hazards_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

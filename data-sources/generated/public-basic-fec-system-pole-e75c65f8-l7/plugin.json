@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/B3FuYHZpRXI3e6dB/arcgis/rest/services/Public_Basic_FEC_System/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Pole' from 'Public_Basic_FEC_System'. Publicly available electrical grid information provided by Flathead Electric Cooperative in Kalispell Montana.",
+  "format": "declarative",
+  "id": "arcgis.e75c65f850d0.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Public Basic FEC System \u2014 Pole",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e75c65f850d04ae38db3b324c0b4e60a",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e75c65f850d04ae38db3b324c0b4e60a",
+    "layerName": "Pole",
+    "license": "see upstream item/service terms",
+    "modified": 1793632060000,
+    "numViews": 9420,
+    "owner": "clnovotny",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/B3FuYHZpRXI3e6dB/arcgis/rest/services/Public_Basic_FEC_System/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

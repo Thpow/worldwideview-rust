@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/5Gtv38l8677OspKm/arcgis/rest/services/MyMapService_data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SOUP KITCHENS AND FOOD BANKS ' from 'MyMapService_data'. data farm",
+  "format": "declarative",
+  "id": "arcgis.f571f6968fbf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "My Map Service data \u2014 SOUP Kitchens AND FOOD BANKS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f571f6968fbf40358e2c740fde5e6527",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f571f6968fbf40358e2c740fde5e6527",
+    "layerName": "SOUP KITCHENS AND FOOD BANKS ",
+    "license": "see upstream item/service terms",
+    "modified": 1588726895000,
+    "numViews": 20365,
+    "owner": "dovesr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/5Gtv38l8677OspKm/arcgis/rest/services/MyMapService_data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

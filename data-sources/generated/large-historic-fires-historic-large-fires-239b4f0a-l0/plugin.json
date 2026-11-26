@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/DO4gTjwJVIJ7O9Ca/arcgis/rest/services/Historic_Fires6/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Historic Large Fires' from 'Large Historic Fires'. Historic and current fire perimeters.",
+  "format": "declarative",
+  "id": "arcgis.239b4f0a906f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Large Historic Fires \u2014 Historic Large Fires",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "239b4f0a906f4b528d117d286f445eb6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=239b4f0a906f4b528d117d286f445eb6",
+    "layerName": "Historic Large Fires",
+    "license": "see upstream item/service terms",
+    "modified": 1377649858000,
+    "numViews": 19893,
+    "owner": "mharlowDRP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/DO4gTjwJVIJ7O9Ca/arcgis/rest/services/Historic_Fires6/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

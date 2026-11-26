@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/uKh72TYBlxpm42Cm/arcgis/rest/services/Volcanic_MtStHelens_Lahars/FeatureServer/19/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Volcanic_MtStHelens_Lahars' from 'Volcanic_MtStHelens_Lahars'. The purpose of this compilation is to provide information on volcanic hazards in Washington State.",
+  "format": "declarative",
+  "id": "arcgis.1296787035a7.l19",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Volcanic MtStHelens Lahars",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1296787035a741c4aed239193ec83060",
+    "arcgisLayerId": 19,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1296787035a741c4aed239193ec83060",
+    "layerName": "Volcanic_MtStHelens_Lahars",
+    "license": "see upstream item/service terms",
+    "modified": 1753731209000,
+    "numViews": 6852,
+    "owner": "SkamaniaGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/uKh72TYBlxpm42Cm/arcgis/rest/services/Volcanic_MtStHelens_Lahars/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

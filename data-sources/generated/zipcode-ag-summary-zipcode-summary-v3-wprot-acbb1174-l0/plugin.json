@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/V786FT3XLu62GlQE/arcgis/rest/services/ZIPCODE_AG_Summary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ZIPCODE_Summary_V3_wProt' from 'ZIPCODE_AG_Summary'. USA Zipcodes with AG + Protestant Church Summary, from 2024 ACMRs. All Assigned to US Districts",
+  "format": "declarative",
+  "id": "arcgis.acbb117435f9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Zipcode AG Summary \u2014 Zipcode Summary wProt",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "acbb117435f947df9952ba0bdb923f65",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=acbb117435f947df9952ba0bdb923f65",
+    "layerName": "ZIPCODE_Summary_V3_wProt",
+    "license": "see upstream item/service terms",
+    "modified": 1759150871000,
+    "numViews": 24292,
+    "owner": "jfisher_CMN",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/V786FT3XLu62GlQE/arcgis/rest/services/ZIPCODE_AG_Summary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/lieux_rafraichis/exports/json?limit=5000"
+  },
+  "description": " Dans le cadre de la veille canicule, la Ville identifie avec ses partenaires des lieux rafra\u00eechis qui peuvent accueillir des personnes vuln\u00e9rables. Ces structures s'engagent \u00e0 prendre soin de ces publics. Ce jeu de donn\u00e9es peut \u00eatre associ\u00e9 au jeu de donn\u00e9es Plan canicule . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "actif": "actif",
+      "adresse": "adresse",
+      "nom": "nom",
+      "quartier": "quartier",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lieuxrafraichis.5540aea1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Lieux rafraichis",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lieux_rafraichis",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/lieux_rafraichis/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.sccgov.org/resource/s3fb-yrjp.json?$limit=5000"
+  },
+  "description": "Note: This Dataset is updated nightly and contains all downloadable Medical Examiner-Coroner records, January 1, 2018 to current, related to deaths that occurred in the County of Santa Clara under the Medical Examiner-Coroner\u2019s jurisdiction and those deaths reportable to the Medical Examiner-Coroner (non-jurisdictional cases/NJA) but in which the office did not assume jurisdiction.    The Santa Clara County Medical Examiner- Coroner\u2019s Office determines cause and manner of death for those deaths that fall under the jurisdiction of the Medical Examiner-Coroner, as defined by California Government code 27491.  The Medical Examiner-Coroner will not be responsible for data verification, interpretation or misinformation once data has been downloaded and manipulated from the dashboard.  Refer to ",
+  "format": "declarative",
+  "id": "socrata.s3fbyrjp.2de45b61",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Medical Examiner-Coroner, Full dataset",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "public health",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.sccgov.org/d/s3fb-yrjp",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "s3fb-yrjp",
+    "sourceDomain": "data.sccgov.org",
+    "updateStrategy": "poll"
+  }
+}

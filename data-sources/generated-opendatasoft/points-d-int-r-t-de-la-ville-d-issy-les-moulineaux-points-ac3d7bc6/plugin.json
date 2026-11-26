@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/points-dinteret-de-la-ville-dissy-les-moulineaux/exports/json?limit=5000"
+  },
+  "description": " Les points d'int\u00e9r\u00eat g\u00e9olocalis\u00e9s \u00e0 Issy-les-Moulineaux: Administrations, bureaux de poste, cimeti\u00e8res, secours Education (\u00e9coles maternelles et \u00e9l\u00e9mentaires, coll\u00e8ges, lyc\u00e9es...) Cadre de vie (aires de jeux, arbres remarquables, conteneurs \u00e0 verre, jardins, parcs, squares...) H\u00f4tels et chambres d'h\u00f4tes Petite enfance (cr\u00e8ches, haltes-garderies...) Sant\u00e9 (h\u00f4pitaux, cliniques, d\u00e9fibrillateurs, PMI, pharmacies...) Seniors (h\u00e9bergement, services...) Les \u00e9quipements sportifs Transports (Autolib', location automobile, m\u00e9tro, parkings 2 roues, parkings voitures en sous-sol, RER C, Tramway T2, V\u00e9lib') Culture et loisirs (cin\u00e9ma, m\u00e9diath\u00e8ques, musique, tourisme, scultures de m\u00e9tal...) Tous commerces Entreprises TIC de + de 50 salari\u00e9s ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "categorie1": "categorie1",
+      "categorie2": "categorie2",
+      "categorie3": "categorie3",
+      "categorie4": "categorie4",
+      "description": "description",
+      "favoris": "favoris",
+      "titre": "titre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointsdinteretdelavilledissylesmouli.ac3d7bc6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Points d'int\u00e9r\u00eat de la ville d'Issy-les-Moulineaux",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "points-dinteret-de-la-ville-dissy-les-moulineaux",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/points-dinteret-de-la-ville-dissy-les-moulineaux/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

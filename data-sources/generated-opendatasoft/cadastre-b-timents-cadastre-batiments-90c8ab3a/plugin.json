@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/cadastre-batiments/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones contient les b\u00e2timents qui figurent sur le plan cadastral. Les b\u00e2timents sont figur\u00e9s par leur emprise au sol. Il est possible de distinguer les b\u00e2timents l\u00e9gers et les b\u00e2timents en dur.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "geo_batiment": "geo_batiment",
+      "geo_dur": "geo_dur",
+      "gml_id": "gml_id",
+      "lot": "lot",
+      "object_rid": "object_rid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cadastrebatiments.90c8ab3a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cadastre \u2014 B\u00e2timents",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cadastre-batiments",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/cadastre-batiments/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

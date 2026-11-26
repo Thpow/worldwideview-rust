@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/BUFFER_LAYERS_WFL1/FeatureServer/23/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Oil_Gas_Pipeline_Buffer' from 'BUFFER_LAYERS_WFL1'. This buffer creates a polygon layer that represents a specific distance or radius around a given feature. This is useful for analyzing spatial relationships and identifying intersecting features. ",
+  "format": "declarative",
+  "id": "arcgis.c5c8945eb957.l23",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Buffer Layers \u2014 Oil Gas Pipeline Buffer",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c5c8945eb957456f89cbfe506c175a76",
+    "arcgisLayerId": 23,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c5c8945eb957456f89cbfe506c175a76",
+    "layerName": "Oil_Gas_Pipeline_Buffer",
+    "license": "see upstream item/service terms",
+    "modified": 1682398862000,
+    "numViews": 9081,
+    "owner": "boddeps_CU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/BUFFER_LAYERS_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

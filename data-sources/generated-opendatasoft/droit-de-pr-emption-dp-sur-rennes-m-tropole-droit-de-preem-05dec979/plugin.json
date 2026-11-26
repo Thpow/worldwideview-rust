@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/droit-de-preemption-dp-sur-rennes-metropole/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones recense les p\u00e9rim\u00e8tres dans lesquels s'exercent un droit de pr\u00e9emption (DP) sur Rennes M\u00e9tropole. Le Droit de Pr\u00e9emption Urbain (DPU) est une proc\u00e9dure qui permet notamment \u00e0 une personne publique d'acqu\u00e9rir en priorit\u00e9, dans certaines zones pr\u00e9alablement d\u00e9finies par elle, un bien immobilier mis en vente par une personne physique (un particulier) ou morale (entreprise), pour r\u00e9aliser des op\u00e9rations d'am\u00e9nagement urbain. Le propri\u00e9taire du bien n'est alors pas libre de vendre son bien \u00e0 l'acqu\u00e9reur de son choix et aux conditions qu'il souhaite. Ce droit ne peut intervenir que dans des zones pr\u00e9alablement d\u00e9finies par un acte administratif, qui d\u00e9signe en m\u00eame temps le titulaire de droit. Le plus courant est le droit de pr\u00e9emption urbain (DPU) que la commune peut e",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_dp",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "benefic": "benefic",
+      "code_insee": "code_insee",
+      "datedecis": "datedecis",
+      "dateexe": "dateexe",
+      "decis": "decis",
+      "gml_id": "gml_id",
+      "id_dp": "id_dp",
+      "type_dp": "type_dp"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.droitdepreemptiondpsurrennesmetropol.05dec979",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Droit de pr\u00e9emption (DP) sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "droit-de-preemption-dp-sur-rennes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/droit-de-preemption-dp-sur-rennes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

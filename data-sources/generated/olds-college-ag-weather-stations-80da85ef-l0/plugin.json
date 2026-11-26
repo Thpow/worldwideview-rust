@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/7tj7rgpq1fcYCLtB/arcgis/rest/services/Olds_College_Ag/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'weather stations' from 'Olds_College_Ag'. Olds College Agriculture",
+  "format": "declarative",
+  "id": "arcgis.80da85efe182.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Olds College Ag \u2014 weather stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "80da85efe1824aada89fa12762fa5d00",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=80da85efe1824aada89fa12762fa5d00",
+    "layerName": "weather stations",
+    "license": "see upstream item/service terms",
+    "modified": 1517947703000,
+    "numViews": 6747,
+    "owner": "bhoffos",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/7tj7rgpq1fcYCLtB/arcgis/rest/services/Olds_College_Ag/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

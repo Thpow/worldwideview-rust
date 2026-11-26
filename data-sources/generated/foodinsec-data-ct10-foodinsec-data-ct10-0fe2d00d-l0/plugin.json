@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/FoodInsec_Data_CT10/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FoodInsec_Data_CT10' from 'FoodInsec_Data_CT10'.",
+  "format": "declarative",
+  "id": "arcgis.0fe2d00d4ca6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "FoodInsec Data CT10",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0fe2d00d4ca64dd29d79436eb5e44932",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0fe2d00d4ca64dd29d79436eb5e44932",
+    "layerName": "FoodInsec_Data_CT10",
+    "license": "see upstream item/service terms",
+    "modified": 1501273497000,
+    "numViews": 4368,
+    "owner": "aziskin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/FoodInsec_Data_CT10/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

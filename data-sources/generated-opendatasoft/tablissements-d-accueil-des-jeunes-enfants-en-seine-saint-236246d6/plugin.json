@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/eaje_cd93_l93/exports/json?limit=5000"
+  },
+  "description": " Localisation des \u00e9tablissement d'accueil des jeunes enfants (EAJE). C'est un concept qui regroupe, depuis le d\u00e9cret n\u00b0 2000-762 du 1 er ao\u00fbt 2000, les cr\u00e8ches, les haltes-garderies et les \u00e9tablissements r\u00e9alisant du multi-accueil donc l'ensemble des dispositifs ni familiaux, ni scolaires qui offrent un lieu de vie \u00e0 l'enfant de 0 \u00e0 6 ans. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "gestionnaire": "gestionnaire",
+      "id": "id",
+      "nbr_place": "nbr_place",
+      "nom": "nom",
+      "statut": "statut",
+      "type_daccueil": "type_daccueil",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.eajecd93l93.236246d6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9tablissements d'accueil des jeunes enfants en Seine-Saint-Denis",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "eaje_cd93_l93",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/eaje_cd93_l93/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

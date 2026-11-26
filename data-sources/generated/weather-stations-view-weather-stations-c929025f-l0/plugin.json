@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/7ldwmV3MFwjrElY8/arcgis/rest/services/Weather_Stations_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Weather Stations' from 'Weather Stations view'. Location of all SCE Weather stations shown as points on map.",
+  "format": "declarative",
+  "id": "arcgis.c929025ffa6b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Weather Stations view \u2014 Weather Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c929025ffa6b4801b6b53fe3fa8d220a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c929025ffa6b4801b6b53fe3fa8d220a",
+    "layerName": "Weather Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1754604612000,
+    "numViews": 10876,
+    "owner": "APPID_WISDM_TEST",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/7ldwmV3MFwjrElY8/arcgis/rest/services/Weather_Stations_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

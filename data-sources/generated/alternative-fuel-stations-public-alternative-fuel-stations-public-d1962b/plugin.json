@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ziLNoRgqnICUM0q1/arcgis/rest/services/Alternative_Fuel_Stations___Public/FeatureServer/11/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Alternative Fuel Stations - Public' from 'Alternative Fuel Stations _ Public'. This dataset contains alternative fueling stations that are useable by the general public who own alternative fuel vehicles. The following is a list of the alternative fuels station types included: Biodiesel Stations, EV Charging Stations, Ethanol (E85) Stations, Propane (Liquefied Petroleum Gas, LPG) Stations, Natural Gas Stations, and Hydrogen St",
+  "format": "declarative",
+  "id": "arcgis.d1962bf66d2f.l11",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Alternative Fuel Stations - Public",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d1962bf66d2f41dabde3faef79d3c70a",
+    "arcgisLayerId": 11,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d1962bf66d2f41dabde3faef79d3c70a",
+    "layerName": "Alternative Fuel Stations - Public",
+    "license": "see upstream item/service terms",
+    "modified": 1652376859000,
+    "numViews": 9069,
+    "owner": "hennepin.county.maps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ziLNoRgqnICUM0q1/arcgis/rest/services/Alternative_Fuel_Stations___Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.cityofnewyork.us/d/4e2n-s75z
 - Portal domain: `data.cityofnewyork.us`
 - Resource ID: `4e2n-s75z`
-- Discovery term: `agriculture`
+- Discovery term: `parking lot`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

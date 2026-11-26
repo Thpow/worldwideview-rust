@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.kingcounty.gov/resource/n3km-dyia.json?$limit=5000"
+  },
+  "description": "King County Boundary Review Board calendar, meeting agendas and minutes",
+  "format": "declarative",
+  "id": "socrata.n3kmdyia.9722f3e7",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Boundary Review Board meeting information",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "property assessment",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.kingcounty.gov/d/n3km-dyia",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "n3km-dyia",
+    "sourceDomain": "data.kingcounty.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/s6OKoKSAZqsNBCMJ/arcgis/rest/services/Power_Plants/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GlobalWindPowerTrackerDecember2023_XYTableToPoint' from 'Power_Plants'.",
+  "format": "declarative",
+  "id": "arcgis.955ddf49fa78.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Power Plants \u2014 Global Wind Power Tracker December2023 XY Table To Point",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "955ddf49fa78403dab8a62b6780adb01",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=955ddf49fa78403dab8a62b6780adb01",
+    "layerName": "GlobalWindPowerTrackerDecember2023_XYTableToPoint",
+    "license": "see upstream item/service terms",
+    "modified": 1711545694000,
+    "numViews": 14756,
+    "owner": "tis607_spatialsk",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/s6OKoKSAZqsNBCMJ/arcgis/rest/services/Power_Plants/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

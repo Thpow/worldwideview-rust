@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cambridgema.gov/resource/rh2v-p4tg.json?$limit=5000"
+  },
+  "description": "Stormwater Permits since May 2019.   Stormwater runoff is generated when precipitation from rain and snowmelt flows over land and does not soak into the ground. As runoff flows over impervious surfaces (paved streets, parking lots, and building rooftops), it accumulates debris, oil, pet waste, chemicals, sediment or other pollutants that could adversely affect the  quality of nearby waterways if untreated.   Stormwater management is a combination of engineering, construction, site maintenance and public outreach efforts to address runoff quality and quantity.  Structural controls such as pipes, catch basins, and grit chambers are used to control both the quantity and rate of stormwater runoff and the quality of stormwater discharged to water bodies.  Non-structural controls such as water q",
+  "format": "declarative",
+  "id": "socrata.rh2vp4tg.3323284a",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Stormwater Permits",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "stormwater",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/rh2v-p4tg",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "rh2v-p4tg",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

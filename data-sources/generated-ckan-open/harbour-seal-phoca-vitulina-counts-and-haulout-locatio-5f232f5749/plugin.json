@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/be5a4ba8-79dd-4787-bf8a-0d460d25954c/attachments/Harbour_seal_counts_haulout_locs_BCcoast.csv"
+  },
+  "description": "Harbour seals (Phoca vitulina) are found along temperate and Arctic marine coastlines of the Northern Hemisphere. They are found in coastal waters of the northern Atlantic and Pacific Oceans, as well as those of the Baltic and North Seas. In Canada, they may be found off the coastal waters of British Columbia, Nunavut, Manitoba, Ontario, Quebec, New Brunswick, Prince Edward Island, Nova Scotia, and Newfoundland and Labrador. Population trends and abundance of harbour seals in British Columbia are assessed based on aerial surveys conducted during 1966-2019. Based on counts conducted in Index Areas distributed throughout the province, the trend observed in the Strait of Georgia appears to be generally indicative of harbour seal populations throughout British Columbia. Total abundance of harb",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "timestamp": "Date"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.5f232f5749",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Harbour seal (Phoca vitulina) counts and haulout locations along BC coast \u2014 Harbour seal counts",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "be5a4ba8-79dd-4787-bf8a-0d460d25954c",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/be5a4ba8-79dd-4787-bf8a-0d460d25954c/attachments/Harbour_seal_counts_haulout_locs_BCcoast.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-03-24T08:39:43.424147",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "3178dfba-a8e0-4f9f-866a-05a86e12b774",
+    "resourceName": "Harbour seal counts and haulout locations",
+    "resourceUrl": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/be5a4ba8-79dd-4787-bf8a-0d460d25954c/attachments/Harbour_seal_counts_haulout_locs_BCcoast.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

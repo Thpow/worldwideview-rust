@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/carte_des_campings_classes/exports/json?limit=5000"
+  },
+  "description": " Liste et g\u00e9olocalisation des campings franciliens class\u00e9s. 1 \u00e9toile correspond \u00e0 l'h\u00f4tellerie de plein air \u00e9conomique Le nombre d'emplacements maximum \u00e0 l'hectare est de 100 pour les campings et de 80 maximum pour les parcs r\u00e9sidentiels de loisirs (PRL). 2 et 3 \u00e9toiles correspondent au milieu de gamme Le personnel parle au moins deux langues officielles en plus du fran\u00e7ais en 3 \u00e9toiles. Les \u00e9tablissements sont \u00e9quip\u00e9s d'un bureau d'accueil (ou pavillon d'administration pour les parcs r\u00e9sidentiels de loisirs 2*) incluant une permanence assur\u00e9e 24h/24 en 3*. Les espaces communs proposent notamment une aire de jeux \u00e9quip\u00e9e pour enfants ainsi qu'une gamme plus importante de services offerte \u00e0 la client\u00e8le (acc\u00e8s internet dans les espaces communs, service de boissons, \u2026) en 3*. 4 et 5 \u00e9toiles ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commercial",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "categorie": "categorie",
+      "classement": "classement",
+      "code_postal": "code_postal",
+      "date_de_classement": "date_de_classement",
+      "date_de_publication_de_l_etablissement": "date_de_publication_de_l_etablissement",
+      "dep": "dep",
+      "nom_commercial": "nom_commercial"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cartedescampingsclasses.55ab3c52",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Carte des campings class\u00e9s",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "carte_des_campings_classes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/carte_des_campings_classes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

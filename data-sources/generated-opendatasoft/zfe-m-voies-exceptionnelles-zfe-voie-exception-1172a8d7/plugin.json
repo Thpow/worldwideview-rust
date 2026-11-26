@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/zfe_voie_exception/exports/json?limit=5000"
+  },
+  "description": " Voies exceptionnelles sur lesquelles la r\u00e8gle de la Zone \u00e0 Faibles Emissions-mobilit\u00e9 (ZFE-m) de l'eurom\u00e9tropole de Strasbourg s'appliquent diff\u00e9remment. Ce jeu de donn\u00e9es vient compl\u00e9ter celui de la ZFE-m . Ce jeu de donn\u00e9es est destin\u00e9 \u00e0 alimenter le portail national transport.data.gouv.fr . Il est structur\u00e9 selon les recommandations de doc.transport.gouv.fr . La source des g\u00e9om\u00e9tries est la BD Topo IGN. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "url_site_information",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_debut": "date_debut",
+      "date_fin": "date_fin",
+      "id": "id",
+      "pl_critair": "pl_critair",
+      "vp_critair": "vp_critair",
+      "vp_horaires": "vp_horaires",
+      "vul_critair": "vul_critair",
+      "vul_horaires": "vul_horaires"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zfevoieexception.1172a8d7",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "ZFE-m - Voies exceptionnelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zfe_voie_exception",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/zfe_voie_exception/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

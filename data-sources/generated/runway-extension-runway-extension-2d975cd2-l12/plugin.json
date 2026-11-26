@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/f0ZQOHXBIeLonX0V/arcgis/rest/services/Runway_Extension/FeatureServer/12/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Runway_Extension' from 'Runway Extension'.",
+  "format": "declarative",
+  "id": "arcgis.2d975cd21b38.l12",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Runway Extension",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2d975cd21b38411c9e6317546667173e",
+    "arcgisLayerId": 12,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2d975cd21b38411c9e6317546667173e",
+    "layerName": "Runway_Extension",
+    "license": "see upstream item/service terms",
+    "modified": 1728041322000,
+    "numViews": 18321,
+    "owner": "kellycotel_corkcc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/f0ZQOHXBIeLonX0V/arcgis/rest/services/Runway_Extension/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

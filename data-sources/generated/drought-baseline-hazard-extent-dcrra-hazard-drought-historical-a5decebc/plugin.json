@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/hazard_drought_historical/FeatureServer/145/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'hazard_drought_historical' from 'Drought (Baseline) - Hazard Extent - DCRRA'. This is the input drought hazard data used for the Drought (Future) layer. It identifies areas where the 50-year return period 12-month Standardized Precipitation Evapotranspiration Index (SPEI) value (1950-2014, median of 25 global climate models assuming SSP5-8.5) exceeds the threshold for extreme drought (SPEI less than -2). ",
+  "format": "declarative",
+  "id": "arcgis.a5decebcd094.l145",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "hazard drought historical",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a5decebcd09441e1bde9597d3de45b1e",
+    "arcgisLayerId": 145,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a5decebcd09441e1bde9597d3de45b1e",
+    "layerName": "hazard_drought_historical",
+    "license": "see upstream item/service terms",
+    "modified": 1771615275000,
+    "numViews": 14367,
+    "owner": "PX.DCRRA.Edit",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/hazard_drought_historical/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

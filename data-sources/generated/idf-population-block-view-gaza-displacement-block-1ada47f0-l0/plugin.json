@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/rOyKR3wfBGYVAyWC/arcgis/rest/services/Gaza_Displacement_Block_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Gaza Displacement Block' from 'IDF Population Block View'.",
+  "format": "declarative",
+  "id": "arcgis.1ada47f0c084.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "IDF Population Block View \u2014 Gaza Displacement Block",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1ada47f0c0844988b0d5fd8fb1785b24",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1ada47f0c0844988b0d5fd8fb1785b24",
+    "layerName": "Gaza Displacement Block",
+    "license": "see upstream item/service terms",
+    "modified": 1774118471000,
+    "numViews": 15834,
+    "owner": "zo@databasesforpalestine.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/rOyKR3wfBGYVAyWC/arcgis/rest/services/Gaza_Displacement_Block_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

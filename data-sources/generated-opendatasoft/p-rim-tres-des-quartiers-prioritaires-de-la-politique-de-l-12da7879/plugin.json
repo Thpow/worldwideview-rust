@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/qp-politiquedelaville-shp/exports/json?limit=5000"
+  },
+  "description": " La loi de programmation pour la Ville et la coh\u00e9sion urbaine du 21 f\u00e9vrier 2014 pr\u00e9voit, dans son article 5, les modalit\u00e9s de r\u00e9forme de la g\u00e9ographie prioritaire de la politique de la ville. Ces p\u00e9rim\u00e8tres viennent se substituer aux zones urbaines sensibles (Zus) et aux quartiers en contrat urbain de coh\u00e9sion sociale (Cucs) \u00e0 compter du 1er janvier 2015. La premi\u00e8re g\u00e9n\u00e9ration de quartiers prioritaires en vigueur du 01 janvier 2015 au 31 d\u00e9cembre 2023 a \u00e9t\u00e9 d\u00e9finie par le d\u00e9cret n\u00b0 2014-1750 du 30 d\u00e9cembre 2014 pour la m\u00e9tropole. Pour s'adapter \u00e0 l'\u00e9volution des territoires, une actualisation de la g\u00e9ographie prioritaire a \u00e9t\u00e9 men\u00e9e dans l'esprit de la loi de programmation pour la ville et la coh\u00e9sion urbaine de 2014. Une nouvelle g\u00e9n\u00e9ration de quartiers prioritaires entre en vigueur au ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "code_qp",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_qp": "code_qp",
+      "fid": "fid",
+      "insee_com": "insee_com",
+      "insee_dep": "insee_dep",
+      "insee_reg": "insee_reg",
+      "lib_dep": "lib_dep",
+      "lib_qp": "lib_qp",
+      "lib_reg": "lib_reg"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.qppolitiquedelavilleshp.12da7879",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tres des quartiers prioritaires de la politique de la ville",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "qp-politiquedelaville-shp",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/qp-politiquedelaville-shp/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

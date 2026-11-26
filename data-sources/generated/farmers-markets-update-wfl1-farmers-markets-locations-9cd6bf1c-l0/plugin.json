@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/HYLRafMc4Ux6DA8c/arcgis/rest/services/Farmers_Markets_Update_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Farmers_Markets_Locations' from 'Farmers Markets Update_WFL1'. updated locations of Farmers Markets in Cobb County as of June 2019, original map by Brad Gordon. Attributes changed to suit food resources",
+  "format": "declarative",
+  "id": "arcgis.9cd6bf1c618b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Farmers Markets Update \u2014 Farmers Markets Locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9cd6bf1c618b43c29e0c03354011cf9c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9cd6bf1c618b43c29e0c03354011cf9c",
+    "layerName": "Farmers_Markets_Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1584732593000,
+    "numViews": 5282,
+    "owner": "CobbCountyCore",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/HYLRafMc4Ux6DA8c/arcgis/rest/services/Farmers_Markets_Update_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

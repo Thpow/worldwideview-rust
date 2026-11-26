@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/7sEZiHncz1HK9dhD/arcgis/rest/services/ABPmer_Solent_Habitat_Map/FeatureServer/256/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Solent Habitat Map (\u00a9 ABPmer)' from 'ABPmer Solent Habitat Map'. A polygon dataset outlining the different habitats within the Solent. This data layer uses data from Joint Nature Conservation Committee, Coastal Channel Observatory, EMODnet, Hampshire and Isle of Wight Wildlife Trust and Environment Agency. Date created: 14/08/2024. Date updated: 16/12/2024. ",
+  "format": "declarative",
+  "id": "arcgis.3fb45b81f2ae.l256",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "ABPmer Solent Habitat Map \u2014 Solent Habitat Map (\u00a9 ABPmer)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3fb45b81f2ae46749c181289e3e82b0d",
+    "arcgisLayerId": 256,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3fb45b81f2ae46749c181289e3e82b0d",
+    "layerName": "Solent Habitat Map (\u00a9 ABPmer)",
+    "license": "see upstream item/service terms",
+    "modified": 1745310887000,
+    "numViews": 5003,
+    "owner": "hannah.gray@abpmer.co.uk_ABPmer",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/7sEZiHncz1HK9dhD/arcgis/rest/services/ABPmer_Solent_Habitat_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

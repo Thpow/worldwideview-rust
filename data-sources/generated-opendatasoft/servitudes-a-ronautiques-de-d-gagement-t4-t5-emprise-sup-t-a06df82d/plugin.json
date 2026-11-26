@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/sup_t5_emprise/exports/json?limit=5000"
+  },
+  "description": "Des servitudes a\u00e9ronautiques de d\u00e9gagement comportant l'interdiction de cr\u00e9er ou l'obligation de supprimer les obstacles susceptibles de constituer un danger pour la circulation a\u00e9rienne ou nuisibles au fonctionnement des dispositifs de s\u00e9curit\u00e9 \u00e9tablis dans l'int\u00e9r\u00eat de la navigation a\u00e9rienne. Un plan de servitudes a\u00e9ronautiques de d\u00e9gagement est \u00e9tabli pour les a\u00e9rodromes et installations suivantes : 1\u00b0 Aux a\u00e9rodromes destin\u00e9s \u00e0 la circulation a\u00e9rienne publique ou cr\u00e9\u00e9s par l'Etat ; 2\u00b0 Dans des conditions fix\u00e9es par voie r\u00e9glementaire \u00e0 certains a\u00e9rodromes non destin\u00e9s \u00e0 la circulation a\u00e9rienne publique et cr\u00e9\u00e9s par une personne autre que l'Etat ainsi qu'aux a\u00e9rodromes situ\u00e9s en territoire \u00e9tranger pour lesquels des zones de d\u00e9gagement doivent \u00eatre \u00e9tablies sur le territoire fran\u00e7ais ; 3",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_gen",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "bd_ext_id": "bd_ext_id",
+      "bd_ext_ref": "bd_ext_ref",
+      "gml_id": "gml_id",
+      "id_sup_t5_emprise": "id_sup_t5_emprise",
+      "millesime": "millesime",
+      "mode_gener": "mode_gener",
+      "nom_gen": "nom_gen",
+      "nom_typgen": "nom_typgen"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.supt5emprise.a06df82d",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Servitudes a\u00e9ronautiques de d\u00e9gagement (T4-T5) - emprise",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sup_t5_emprise",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/sup_t5_emprise/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

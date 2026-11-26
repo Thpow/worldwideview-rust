@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=b09103a0-e178-4edc-9155-d1b86d0cab7f&limit=5000"
+  },
+  "description": "Emergency markers look like a street sign, have three letters and three numbers and have a green background and white text. Emergency markers are spaced at regular intervals within metropolitan Melbourne.Emergency markers enable the exact location of a triple zero (000) caller to be accurately identified. Markers are more than just signs. They are supported by gps co- ordinates and within EST linked to an internal dataset of directional instructions enabling EST operators to provide directional information to police, fire, ambulance and VICSES advising of obstructions such as locked gates, road closures and quickest access points.",
+  "format": "declarative",
+  "id": "ckan-open.australia.28b4974edb",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "000VIC Emergency Markers \u2014 ESTA Emergency Markers August 2022",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "esta-emergency-markers",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/77ec8fb6-ccee-4937-a266-9706899d78f9/resource/b09103a0-e178-4edc-9155-d1b86d0cab7f/download/esta_emergency_markers_20221108.csv",
+    "license": "Creative Commons Attribution Share Alike 4.0 International",
+    "modified": "2022-11-08T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "b09103a0-e178-4edc-9155-d1b86d0cab7f",
+    "resourceName": "ESTA Emergency Markers August 2022",
+    "resourceUrl": "https://data.gov.au/data/dataset/77ec8fb6-ccee-4937-a266-9706899d78f9/resource/b09103a0-e178-4edc-9155-d1b86d0cab7f/download/esta_emergency_markers_20221108.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/wQnFk5ouCfPzTlPw/arcgis/rest/services/Precipitation_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SCAN Sites' from 'Precipitation_WFL1'. This map depicts the percent normal precipitation with the Utah watershed basins. Data was manually input using the values obtained from the NRCS monthly precipitation plotly charts",
+  "format": "declarative",
+  "id": "arcgis.6423d7fcab66.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Precipitation \u2014 SCAN Sites",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6423d7fcab6645f0b5da348ebcf9cfd3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6423d7fcab6645f0b5da348ebcf9cfd3",
+    "layerName": "SCAN Sites",
+    "license": "see upstream item/service terms",
+    "modified": 1791923354000,
+    "numViews": 16916,
+    "owner": "scondon@esri.com_prof_services",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/wQnFk5ouCfPzTlPw/arcgis/rest/services/Precipitation_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

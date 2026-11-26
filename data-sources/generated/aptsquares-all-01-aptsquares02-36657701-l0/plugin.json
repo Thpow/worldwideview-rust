@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/tuNLpt6Wfhd22qmO/arcgis/rest/services/AptSquares_All_01/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AptSquares02' from 'AptSquares_All 01'. third round of data vis with all RTL apt data. Data not final; some cleaning remains. displacement duration cleaned. popups cleaned. ",
+  "format": "declarative",
+  "id": "arcgis.366577013b8d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "AptSquares All 01 \u2014 Apt Squares02",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "366577013b8d4f6abab85044105e9c6b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=366577013b8d4f6abab85044105e9c6b",
+    "layerName": "AptSquares02",
+    "license": "see upstream item/service terms",
+    "modified": 1681211150000,
+    "numViews": 9396,
+    "owner": "hb98_AUB",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/tuNLpt6Wfhd22qmO/arcgis/rest/services/AptSquares_All_01/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

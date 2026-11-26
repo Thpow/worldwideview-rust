@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/72r6-mtgs.json?$limit=5000"
+  },
+  "description": "The annual NYC Volunteers Count report is the City\u2019s largest scan of residents volunteering at organizations across New York City. Organizations, including City agencies, Mayoral offices, and nonprofits, are surveyed to understand how residents volunteer within the city\u2019s infrastructure to strengthen communities at the neighborhood level. All participating organizations are recognized for their contributions in the annual NYC Volunteers Count report.",
+  "format": "declarative",
+  "id": "socrata.72r6mtgs.1d2e4539",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "2019 Volunteers Count Report - Neighborhoods",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "cemetery",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/72r6-mtgs",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "72r6-mtgs",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/council_trees_pt_t1eam/exports/geojson"
+  },
+  "description": "The location of the City of Casey owned Trees, fields will describe the Family, Botanic and Common names, Age, Health, Height, Diameter, etc.",
+  "format": "declarative",
+  "id": "ckan-open.australia.0b49dfd837",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "City of Casey owned Trees \u2014 City of Casey owned Trees Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "city-of-casey-owned-trees",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/council_trees_pt_t1eam",
+    "license": "Other (Open)",
+    "modified": "2026-02-18T07:07:18.784211",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "f029ff8a-b622-59fe-a93d-39c07686f701",
+    "resourceName": "City of Casey owned Trees GEOJSON",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/council_trees_pt_t1eam/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

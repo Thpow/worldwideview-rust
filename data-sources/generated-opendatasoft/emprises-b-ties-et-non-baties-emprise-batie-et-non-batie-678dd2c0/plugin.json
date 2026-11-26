@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/emprise-batie-et-non-batie/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9e vecteur qui permet de diff\u00e9rencier les emprises b\u00e2ties des emprises non b\u00e2ties. Une notice descriptive est disponible en pi\u00e8ce jointe. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "c_nat",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "c_nat": "c_nat",
+      "c_nat_i": "c_nat_i",
+      "c_src": "c_src",
+      "l_nat": "l_nat",
+      "l_nat_i": "l_nat_i",
+      "l_src": "l_src",
+      "objectid": "objectid",
+      "x": "x"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.emprisebatieetnonbatie.678dd2c0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Emprises b\u00e2ties et non baties",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "emprise-batie-et-non-batie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/emprise-batie-et-non-batie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

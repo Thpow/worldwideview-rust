@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://controllerdata.lacity.org/resource/m5ws-fquu.json?$limit=5000"
+  },
+  "description": "This dataset lists the City's proposition HHH projects and their associated costs. These locations are referenced in the 2019 HHH projects report provided by the Office of the Controller. View the full report here: https://lacontroller.org/audits-and-reports/high-cost-of-homeless-housing-hhh/",
+  "format": "declarative",
+  "id": "socrata.m5wsfquu.8b74894b",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "HHH Projects 2019",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "development project",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://controllerdata.lacity.org/d/m5ws-fquu",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "m5ws-fquu",
+    "sourceDomain": "controllerdata.lacity.org",
+    "updateStrategy": "poll"
+  }
+}

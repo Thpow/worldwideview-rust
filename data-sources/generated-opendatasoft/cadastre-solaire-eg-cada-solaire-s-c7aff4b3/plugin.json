@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/eg_cada_solaire_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es pr\u00e9sente sous forme d'objets surfaciques, le cadastre solaire sur le territoire m\u00e9tropolitain. T\u00e9l\u00e9chargement multi-dalles T\u00e9l\u00e9chargement au format GeoTIFF ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "inclinaison": "inclinaison",
+      "irradiation_exploit": "irradiation_exploit",
+      "irradiation_moy": "irradiation_moy",
+      "orientation": "orientation",
+      "surface_exploitable": "surface_exploitable",
+      "surface_toiture": "surface_toiture"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.egcadasolaires.c7aff4b3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Cadastre solaire",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "eg_cada_solaire_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/eg_cada_solaire_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

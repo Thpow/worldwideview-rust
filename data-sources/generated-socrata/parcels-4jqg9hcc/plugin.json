@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.everettwa.gov/resource/4jqg-9hcc.json?$limit=5000"
+  },
+  "description": "This is a data set Created from our ESRI/GIS import.",
+  "format": "declarative",
+  "id": "socrata.4jqg9hcc.2aac8d80",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Parcels",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "parcel",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.everettwa.gov/d/4jqg-9hcc",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "4jqg-9hcc",
+    "sourceDomain": "data.everettwa.gov",
+    "updateStrategy": "poll"
+  }
+}

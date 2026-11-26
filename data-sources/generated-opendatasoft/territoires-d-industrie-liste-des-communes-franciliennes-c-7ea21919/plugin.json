@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/territoires-d-industrie-liste-des-communes-franciliennes-couvertes/exports/json?limit=5000"
+  },
+  "description": " Territoires d'industrie vise \u00e0 apporter, dans et par les territoires, des r\u00e9ponses concr\u00e8tes aux enjeux de soutien \u00e0 l\u2019industrie : d\u00e9veloppement des comp\u00e9tences dans le bassin d\u2019emploi, mobilit\u00e9 des salari\u00e9s, disponibilit\u00e9 du foncier pour s\u2019implanter ou s\u2019agrandir. Le programme est une strat\u00e9gie de reconqu\u00eate industrielle par les territoires. En effet, l\u2019industrie est un vecteur de d\u00e9veloppement et de coh\u00e9sion des territoires. Pour preuve : 70 % de l\u2019emploi industriel se situe en dehors des m\u00e9tropoles, dans les territoires p\u00e9riurbains, ruraux et villes moyennes. En savoir plus sur le programme ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "insee_com",
+    "latitude": "centroid.lat",
+    "longitude": "centroid.lon",
+    "properties": {
+      "id_ti": "id_ti",
+      "insee_com": "insee_com",
+      "lib_com": "lib_com",
+      "lib_ti": "lib_ti"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.territoiresdindustrielistedescommune.7ea21919",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Territoires d'industrie - Liste des communes franciliennes couvertes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "territoires-d-industrie-liste-des-communes-franciliennes-couvertes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "centroid",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/territoires-d-industrie-liste-des-communes-franciliennes-couvertes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

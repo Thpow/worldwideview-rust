@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.ramseycountymn.gov/resource/f8f8-4gy2.json?$limit=5000"
+  },
+  "description": "Community organizations that received funding from the Resiliency Fund. Funding is through the Ramsey County Investment and Support Efforts (RISE) program in 2021. The RISE program was established using funding from the federal government through the Coronavirus Aid, Relief and Economic Security (CARES) Act.",
+  "format": "declarative",
+  "id": "socrata.f8f84gy2.5d0c5fca",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Ramsey County Resiliency Fund Awardees",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "food establishment",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.ramseycountymn.gov/d/f8f8-4gy2",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "f8f8-4gy2",
+    "sourceDomain": "data.ramseycountymn.gov",
+    "updateStrategy": "poll"
+  }
+}

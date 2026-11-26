@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/pi8Rll0S1Iwgkq8o/arcgis/rest/services/UAVFlightPads/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'UAVFlightPads' from 'UAVFlightPads'. City of Pendleton UAV Flight Pads.",
+  "format": "declarative",
+  "id": "arcgis.44e37ad8c3ec.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "UAV Flight Pads",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "44e37ad8c3ec4bc39793fea006eabc79",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=44e37ad8c3ec4bc39793fea006eabc79",
+    "layerName": "UAVFlightPads",
+    "license": "see upstream item/service terms",
+    "modified": 1621613293000,
+    "numViews": 23258,
+    "owner": "Pendleton",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/pi8Rll0S1Iwgkq8o/arcgis/rest/services/UAVFlightPads/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

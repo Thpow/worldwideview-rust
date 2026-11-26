@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/City_of_Austin_Displacement_Risk_Areas_2020/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DisplacementRiskAreas_COA' from 'City of Austin Displacement Risk Areas 2020'. Displacement risk areas calculated using the same methodology as the University of Texas Austin Uprooted report using American Community Survey 2020 5-year estimates data clipped to the City of Austin full purpose jurisdiction. ",
+  "format": "declarative",
+  "id": "arcgis.85bfbf0e5597.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "City of Austin Displacement Risk Areas 2020 \u2014 Displacement Risk Areas COA",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "85bfbf0e55974fbe80b898413c3ad107",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=85bfbf0e55974fbe80b898413c3ad107",
+    "layerName": "DisplacementRiskAreas_COA",
+    "license": "see upstream item/service terms",
+    "modified": 1722878301000,
+    "numViews": 17108,
+    "owner": "hpd_administrator",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/City_of_Austin_Displacement_Risk_Areas_2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

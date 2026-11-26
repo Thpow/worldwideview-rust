@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datacatalog.cookcountyil.gov/resource/2yvh-uwrw.json?$limit=5000"
+  },
+  "description": "The Parcel 2020 feature contains tax parcel polygons for the 2020 property tax assessment at the County. This feature reflects tax parcel polygons as they existed from 1/1/2020 through 12/31/2020. An ESRI Service is available at: https://hub-cookcountyil.opendata.arcgis.com/datasets/577d80fcbf0441a780ecdfd9e1b6b5c2_0/explore",
+  "format": "declarative",
+  "id": "socrata.2yvhuwrw.c1481b13",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "ccgisdata - Parcel 2020",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "parcel",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datacatalog.cookcountyil.gov/d/2yvh-uwrw",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "2yvh-uwrw",
+    "sourceDomain": "datacatalog.cookcountyil.gov",
+    "updateStrategy": "poll"
+  }
+}

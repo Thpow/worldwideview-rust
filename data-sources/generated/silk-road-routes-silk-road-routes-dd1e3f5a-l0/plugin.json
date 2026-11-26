@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/qwNHpxuS3aZU7Xmh/arcgis/rest/services/Silk_Road_Routes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Silk_Road_Routes' from 'Silk Road Routes'. This layer was created by merging three layers named Historic Silk Road Routes, Historic Eurasian Trade Routes and Historic Eurasian Trade Maritime Routes, created by ESRI's Story Maps team.",
+  "format": "declarative",
+  "id": "arcgis.dd1e3f5ac569.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "Silk Road Routes",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dd1e3f5ac5694dddab034fcab3200a59",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dd1e3f5ac5694dddab034fcab3200a59",
+    "layerName": "Silk_Road_Routes",
+    "license": "see upstream item/service terms",
+    "modified": 1645417675000,
+    "numViews": 13968,
+    "owner": "bacho@conncoll.edu_conncoll",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/qwNHpxuS3aZU7Xmh/arcgis/rest/services/Silk_Road_Routes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

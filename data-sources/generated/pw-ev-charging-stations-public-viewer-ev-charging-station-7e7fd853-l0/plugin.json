@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/FjNT4j1knnY5Wsw5/arcgis/rest/services/PW_EV_Charging_Stations_Public_Viewer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EV Charging Station' from 'PW EV Charging Stations Public Viewer'.",
+  "format": "declarative",
+  "id": "arcgis.7e7fd853933e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "PW EV Charging Stations Public Viewer \u2014 EV Charging Station",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7e7fd853933e47a79085f2104609b8f9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7e7fd853933e47a79085f2104609b8f9",
+    "layerName": "EV Charging Station",
+    "license": "see upstream item/service terms",
+    "modified": 1795622809000,
+    "numViews": 11969,
+    "owner": "simmonsm_GigHarbor",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/FjNT4j1knnY5Wsw5/arcgis/rest/services/PW_EV_Charging_Stations_Public_Viewer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

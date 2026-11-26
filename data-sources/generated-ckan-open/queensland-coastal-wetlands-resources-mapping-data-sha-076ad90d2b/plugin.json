@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.imas.utas.edu.au/geoserver/seamap/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=SeamapAus_QLD_coastal_wetlands_1999&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "1:100,000 coastal wetland vegetation mapping for Queensland including mangrove communities, saltpans and saline grasslands. Mapping taken from Landsat TM images with ground truthing. Additional metadata is available for details of techniques and accuracy for each section of coastline. Data Currency for each section of coast: NT border to Flinders River - 1995 SE Gulf of Carpentaria - 1987, 1988, 1991, 1992 Cape York Peninsula - 1986-88, 1991 Cape Trib to Bowling Green Bay - 1997-99 The Burdekin Region - 1991 The Bowen Region - 1994-95 The Whitsunday Region - 1997 Repulse Bay - 1989 Central Qld - 1995, 1997 The Curtis Coast Region - 1997 Round Hill Head to Tin Can Inlet - 1997 Moreton Region - 1995.",
+  "format": "declarative",
+  "id": "ckan-open.australia.076ad90d2b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Queensland Coastal Wetlands Resources Mapping Data \u2014 Shape-zip",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "queensland-coastal-wetlands-resources-mapping-data",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoserver.imas.utas.edu.au/geoserver/seamap/wfs?version=1.0.0&request=GetFeature&typeName=SeamapAus_QLD_coastal_wetlands_1999&outputFormat=SHAPE-ZIP",
+    "license": "notspecified",
+    "modified": "2025-12-20T22:40:31.074266",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "12e8dffe-9fb5-4a8d-98fe-4201743fddb8",
+    "resourceName": "SHAPE-ZIP",
+    "resourceUrl": "https://geoserver.imas.utas.edu.au/geoserver/seamap/wfs?version=1.0.0&request=GetFeature&typeName=SeamapAus_QLD_coastal_wetlands_1999&outputFormat=SHAPE-ZIP",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "SeamapAus_QLD_coastal_wetlands_1999",
+    "wfsVersion": "2.0.0"
+  }
+}

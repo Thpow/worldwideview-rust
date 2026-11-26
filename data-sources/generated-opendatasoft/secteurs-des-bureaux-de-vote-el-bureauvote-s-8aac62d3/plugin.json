@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/el_bureauvote_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Empreinte g\u00e9ographique des secteurs de bureaux de vote sur le territoire de Bordeaux M\u00e9tropole. Il est possible via les WebServices de Bordeaux M\u00e9tropole : d'acc\u00e9der aux bureaux actuels d'acc\u00e9der aux bureaux \u00e0 un instant T pass\u00e9 (gr\u00e2ce au param\u00e8tre backintime du WS GeoJson) Ce jeu de donn\u00e9es peut \u00eatre mis en relation avec Lieux de vote ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "code": "code",
+      "gid": "gid",
+      "insee": "insee",
+      "libelle": "libelle",
+      "mdate": "mdate",
+      "rs_el_lieuvote_p": "rs_el_lieuvote_p"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.elbureauvotes.8aac62d3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Secteurs des Bureaux de vote",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "el_bureauvote_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/el_bureauvote_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/places_de_stationnement_reserve/exports/json?limit=5000"
+  },
+  "description": "Cette couche localise sous la forme de points une \u00e0 plusieurs places de stationnement r\u00e9serv\u00e9 sur Rennes M\u00e9tropole. Sur les voies ou poches de parking sur le territoire de Rennes M\u00e9tropole, cette couche localise les emplacements o\u00f9 le stationnement est interdit \u00e0 l'exception des v\u00e9hicules de certaines cat\u00e9gories d'usagers - Personnes \u00e0 Mobilit\u00e9 R\u00e9duite (PMR) disposant d'une Carte de Mobilit\u00e9 Inclusion ; - Livraison ; - Autopartage ; - Autocars de tourisme ; - Handistar ; - Metro/Bus/S\u00e9curit\u00e9 ; - Motos ; - Poids lourds ; - Police ; - Taxis ; - Transport scolaire ; - S\u00e9curit\u00e9. Certaines places sont mutualis\u00e9es, telles que pour les livraisons. Elles font l'objet de conditions d'horaires. Au del\u00e0 de la plage horaire indiqu\u00e9e, le stationnement y est autoris\u00e9 pour tout autre v\u00e9hicule. Les places",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "categorie": "categorie",
+      "conformite_pmr": "conformite_pmr",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_voie": "id_voie",
+      "nb_places": "nb_places",
+      "non_conformite_pmr": "non_conformite_pmr",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.placesdestationnementreserve.4d8ef576",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Places de stationnement r\u00e9serv\u00e9 sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "places_de_stationnement_reserve",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/places_de_stationnement_reserve/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

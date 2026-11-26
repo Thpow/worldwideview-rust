@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/ci_chantier/exports/json?limit=5000"
+  },
+  "description": " Liste des chantiers sur les villes de Bordeaux et M\u00e9rignac modifiant les conditions de circulation et de stationnement. Ce jeu de donn\u00e9e peut \u00eatre mis en relation avec les actes (champ de jointure : RS_CHANTIER), les emprises (via les actes , champ de jointure : RS_ACT_A ) et les mesures (via les emprises , champ de jointure : RS_EMPRISE_A) associ\u00e9s \u00e0 chacun des chantiers. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "alias_nature_n1": "alias_nature_n1",
+      "alias_nature_n2": "alias_nature_n2",
+      "gid": "gid",
+      "gml_id": "gml_id",
+      "ident": "ident",
+      "localisation": "localisation",
+      "nature_n1": "nature_n1",
+      "nature_n2": "nature_n2"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cichantier.c47411c0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Chantiers sur Bordeaux et M\u00e9rignac modifiant les conditions de circulation et de stationnement",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ci_chantier",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/ci_chantier/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

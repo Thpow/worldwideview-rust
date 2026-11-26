@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/Boston_Jobs_within_30_Min_of_Transit/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Boston_Jobs_within_30_Min_of_Transit' from 'Boston Jobs within 30 Min of Transit'. This 2017 dataset comes from the University of Minnesota Center for Transportation Studies, Accessibility Observatory. It was created using GTFS (General Transit Feed Specification) data for all public transit options, Employment Census Data, OpenStreets Maps, and pedestrian and road networks to calculate the number of jobs accessible within 30 min",
+  "format": "declarative",
+  "id": "arcgis.000aa35dd25c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "Boston Jobs within 30 Min of Transit",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "000aa35dd25c4ae5a46599f2c0628191",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=000aa35dd25c4ae5a46599f2c0628191",
+    "layerName": "Boston_Jobs_within_30_Min_of_Transit",
+    "license": "see upstream item/service terms",
+    "modified": 1645328095000,
+    "numViews": 7384,
+    "owner": "BostonGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/Boston_Jobs_within_30_Min_of_Transit/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

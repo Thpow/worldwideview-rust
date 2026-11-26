@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Z9xwByitYQVMAR7n/arcgis/rest/services/Browns_Ferry_Critical_Infrastructure_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BrownsFerryPlant' from 'Browns Ferry Critical Infrastructure_WFL1'. Critical Infrastructure in Evacuation Sectors of Browns Ferry Nuclear Plant",
+  "format": "declarative",
+  "id": "arcgis.a0ce736b0a95.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Browns Ferry Critical Infrastructure \u2014 Browns Ferry Plant",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a0ce736b0a954675af21a05f5a0f208c",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a0ce736b0a954675af21a05f5a0f208c",
+    "layerName": "BrownsFerryPlant",
+    "license": "see upstream item/service terms",
+    "modified": 1761150330000,
+    "numViews": 5392,
+    "owner": "jeb.hargrove_ALEMA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Z9xwByitYQVMAR7n/arcgis/rest/services/Browns_Ferry_Critical_Infrastructure_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

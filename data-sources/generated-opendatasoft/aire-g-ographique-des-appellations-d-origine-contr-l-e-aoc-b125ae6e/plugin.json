@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/aire-geographique-des-appellations-d-origine-controlee-aoc-protegee-aop-sur-bm/exports/json?limit=5000"
+  },
+  "description": " Ce fichier liste, pour chaque commune de la m\u00e9tropole de Bordeaux, les aires g\u00e9ographiques des appellations d'origine contr\u00f4l\u00e9e (AOC)/prot\u00e9g\u00e9e (AOP) et des indications g\u00e9ographiques prot\u00e9g\u00e9es (IGP) et, pour chaque aire g\u00e9ographique, les produits qui lui sont rattach\u00e9s. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_reg",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "aire_geographique": "aire_geographique",
+      "date_maj": "date_maj",
+      "ida": "ida",
+      "idproduit": "idproduit",
+      "produit": "produit",
+      "reference": "reference",
+      "signe_fr": "signe_fr",
+      "signe_ue": "signe_ue"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.airegeographiquedesappellationsdorig.b125ae6e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Aire g\u00e9ographique des appellations d'origine contr\u00f4l\u00e9e (AOC)/prot\u00e9g\u00e9e (AOP) et IGP sur Bordeaux",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aire-geographique-des-appellations-d-origine-controlee-aoc-protegee-aop-sur-bm",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/aire-geographique-des-appellations-d-origine-controlee-aoc-protegee-aop-sur-bm/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/auto-ecoles-partenaires-du-cheque-permis-de-conduire/exports/json?limit=5000"
+  },
+  "description": " La R\u00e9gion finance le permis B pour les jeunes franciliens en formation ou suivis par une mission locale ou en recherche d'emploi et r\u00e9sidant dans un quartier politique de la ville (QPV) ou en zone rurale. Sans avance de frais pour les b\u00e9n\u00e9ficiaires. Le jeune ou un repr\u00e9sentant de la structure qui l\u2019accompagne d\u00e9pose une demande et joint les justificatifs n\u00e9cessaires. Seules les demandes compl\u00e8tes peuvent \u00eatre \u00e9tudi\u00e9es. Apr\u00e8s v\u00e9rification des pi\u00e8ces, une notification d\u2019accord ou de refus est envoy\u00e9e. L\u2019aide prend la forme d\u2019un \"ch\u00e8que permis de conduire\" de 1.300\u20ac d\u00e9compos\u00e9 en 3 coupons : le 1er d\u2019une valeur de 300\u20ac et les 2 suivants de 500\u20ac. Les coupons sont d\u00e9mat\u00e9rialis\u00e9s, nominatifs, non transmissibles et non monnayables, valables 12 mois. Ils doivent \u00eatre remis \u00e0 l\u2019auto-\u00e9cole choisie. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_partenaire",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "code_postal": "code_postal",
+      "departement": "departement",
+      "email": "email",
+      "nom_partenaire": "nom_partenaire",
+      "numsiret_partenaire": "numsiret_partenaire",
+      "rue": "rue",
+      "telephone": "telephone",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.autoecolespartenairesduchequepermisd.c2b30e31",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Auto-\u00e9coles partenaires du ch\u00e8que permis de conduire",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "auto-ecoles-partenaires-du-cheque-permis-de-conduire",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/auto-ecoles-partenaires-du-cheque-permis-de-conduire/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

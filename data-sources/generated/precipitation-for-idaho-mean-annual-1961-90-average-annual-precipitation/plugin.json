@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/WLhB60Nqwp4NnHz3/arcgis/rest/services/ppt_id_ics/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Average Annual Precipitation' from 'Precipitation for Idaho; Mean Annual (1961-90)'. These data are intended to serve as a reference for mean annual precipitation for Idaho. No responsibility is assumed by Idaho State Climate Services in the use of these data.",
+  "format": "declarative",
+  "id": "arcgis.c72fb71c1969.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Precipitation for Idaho; Mean Annual (1961-90) \u2014 Average Annual Precipitation",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c72fb71c196944b7879b59122c675b3e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c72fb71c196944b7879b59122c675b3e",
+    "layerName": "Average Annual Precipitation",
+    "license": "see upstream item/service terms",
+    "modified": 1609885675000,
+    "numViews": 16880,
+    "owner": "University_of_Idaho_Library",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/WLhB60Nqwp4NnHz3/arcgis/rest/services/ppt_id_ics/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

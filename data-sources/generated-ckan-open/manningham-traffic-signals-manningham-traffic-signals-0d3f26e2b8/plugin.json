@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=b4c59e73-81ef-439c-bdbb-9f0187694136&limit=5000"
+  },
+  "description": "Spatial data showing the location of Council traffic signals within Manningham City Council. Although all due care has been taken to ensure that this data is correct, no warranty is expressed or implied by Manningham City Council in its use.",
+  "format": "declarative",
+  "id": "ckan-open.australia.0d3f26e2b8",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Manningham Traffic Signals",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "manningham-traffic-signals",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/e987cadc-46d5-46b4-b91f-28e72283bbce/resource/b4c59e73-81ef-439c-bdbb-9f0187694136/download/manninghamtrafficsignals.csv",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2017-12-13T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "b4c59e73-81ef-439c-bdbb-9f0187694136",
+    "resourceName": "Manningham Traffic Signals",
+    "resourceUrl": "https://data.gov.au/data/dataset/e987cadc-46d5-46b4-b91f-28e72283bbce/resource/b4c59e73-81ef-439c-bdbb-9f0187694136/download/manninghamtrafficsignals.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

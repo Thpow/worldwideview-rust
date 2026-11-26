@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/stations_comptages_routiers/exports/json?limit=5000"
+  },
+  "description": "Cette couche recense les diff\u00e9rentes stations de comptage (vitesse et/ou d\u00e9bit) sur Rennes M\u00e9tropole. Elle indique les sites o\u00f9 ont \u00e9t\u00e9 pos\u00e9s des compteurs et o\u00f9 des donn\u00e9es sont disponibles. Une station de comptage permet de r\u00e9colter diff\u00e9rentes donn\u00e9es de trafic : comptage automatique vitesse et/ou trafic, comptage directionnel, comptage v\u00e9lo, etc. Les informations attributaires sont les suivantes : - station_uid : identifiant unique - code_rm : code de la station - comm_insee : code INSEE de la commune - type_station : type de station (VL/PL) - type_mesure : type de mesure (code de traitement interne pour diff\u00e9rentier les sens de circulation) - description : pr\u00e9cision sur l'emplacement de la station de comptage - der_date_mesure : date de la derni\u00e8re mesure effectu\u00e9e par la station - nb",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_rm": "code_rm",
+      "comm_insee": "comm_insee",
+      "der_date_mesure": "der_date_mesure",
+      "description": "description",
+      "gml_id": "gml_id",
+      "station_uid": "station_uid",
+      "type_mesure": "type_mesure",
+      "type_station": "type_station"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationscomptagesroutiers.8182553b",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stations de comptages routiers sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stations_comptages_routiers",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/stations_comptages_routiers/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

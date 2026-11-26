@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/signalisation_verticale/exports/json?limit=5000"
+  },
+  "description": " Localisation des supports de la signalisation verticale permanente, et types de panneaux et panonceaux associ\u00e9s. Pour en savoir plus sur la typologie des panneaux de signalisation: cliquez ici Point d'attention : cette donn\u00e9e est issue d'un relev\u00e9 sur plusieurs ann\u00e9es. Des d\u00e9calages peuvent ainsi appara\u00eetre. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id_support",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_releve": "date_releve",
+      "id_sous_troncon": "id_sous_troncon",
+      "id_support": "id_support",
+      "materiau": "materiau",
+      "nb_panneaux": "nb_panneaux",
+      "registre": "registre",
+      "registres_panneaux": "registres_panneaux",
+      "types_panneaux": "types_panneaux"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.signalisationverticale.6a136514",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Signalisation verticale",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "signalisation_verticale",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/signalisation_verticale/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

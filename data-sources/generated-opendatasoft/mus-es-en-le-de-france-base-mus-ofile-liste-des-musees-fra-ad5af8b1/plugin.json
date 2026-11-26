@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/liste_des_musees_franciliens/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense les \u00ab Mus\u00e9es de France \u00bb situ\u00e9s en \u00cele-de-France , au sens du code du patrimoine ( Qu'est-ce qu'un Mus\u00e9e de France ) . Cette appellation, attribu\u00e9e par arr\u00eat\u00e9 du minist\u00e8re de la Culture, garantit la conservation et l'accessibilit\u00e9 des collections au public, la pr\u00e9sence de personnel scientifique et l'existence d'un projet scientifique et culturel. Il s'agit de l'extraction r\u00e9gionale de la base Mus\u00e9ofile , r\u00e9pertoire national des Mus\u00e9es de France (plus de 1 200 mus\u00e9es), produite et tenue \u00e0 jour par le minist\u00e8re de la Culture. Ce que contient chaque fiche Identification : identifiant Mus\u00e9ofile, nom officiel, date de l'arr\u00eat\u00e9 d'attribution de l'appellation ; Localisation et contact : adresse, code postal, commune, d\u00e9partement, coordonn\u00e9es g\u00e9ographiques, site internet",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_officiel",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "departement": "departement",
+      "identifiant": "identifiant",
+      "lieu": "lieu",
+      "nom_officiel": "nom_officiel",
+      "url": "url",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedesmuseesfranciliens.ad5af8b1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Mus\u00e9es en \u00cele-de-France (base Mus\u00e9ofile)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste_des_musees_franciliens",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/liste_des_musees_franciliens/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

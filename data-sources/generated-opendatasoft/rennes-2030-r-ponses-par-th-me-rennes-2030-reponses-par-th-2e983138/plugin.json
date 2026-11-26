@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/rennes-2030-reponses-par-theme/exports/json?limit=5000"
+  },
+  "description": " R\u00e9ponses aux questionnaires propos\u00e9s dans le cadre de l'application \"Balades Urbaines\" pour Rennes 2030. Les donn\u00e9es sont mises \u00e0 jour en temps r\u00e9el. Pour mieux comprendre les donn\u00e9es, vous pouvez t\u00e9l\u00e9charger le questionnaire ci-joint. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "answer_label",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "answer_key": "answer_key",
+      "answer_label": "answer_label",
+      "contribution_id": "contribution_id",
+      "id": "id",
+      "id_user": "id_user",
+      "lat": "lat",
+      "question": "question",
+      "theme": "theme"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.rennes2030reponsespartheme.2e983138",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Rennes 2030 - R\u00e9ponses par th\u00e8me",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "rennes-2030-reponses-par-theme",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/rennes-2030-reponses-par-theme/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

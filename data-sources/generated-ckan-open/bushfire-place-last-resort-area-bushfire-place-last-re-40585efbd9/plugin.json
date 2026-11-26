@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/casey-bushfire-evacuation-sites-copy/exports/geojson"
+  },
+  "description": "The location and boundaries of the Bushfire Places of Last Resort as defined in the Casey Fire Management Plan, in accordance with the Country Fire Authority Act 1958, the Emergency Management Act 1986 and the documented requirements under Emergency Management Victoria. These are last resort locations that people can use to attempt to escape a bushfire when all other options have failed.",
+  "format": "declarative",
+  "id": "ckan-open.australia.40585efbd9",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Bushfire Place Last Resort (area) \u2014 Bushfire Place Last Resort (area) Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bushfire-place-last-resort-area",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/casey-bushfire-evacuation-sites-copy",
+    "license": "Other (Open)",
+    "modified": "2024-11-18T09:35:12.947132",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "aa330212-84eb-562c-a8c0-a063d3656628",
+    "resourceName": "Bushfire Place Last Resort (area) GEOJSON",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/casey-bushfire-evacuation-sites-copy/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

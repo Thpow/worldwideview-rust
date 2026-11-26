@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/plui-de-rennes-metropole-plan-thematique-mixite-sociale/exports/json?limit=5000"
+  },
+  "description": "Cette disposition, d\u00e9nomm\u00e9e \"secteur d'\u00e9quilibre social de l'habitat\", concerne le territoire de la Ville de Rennes. L'article L151-15 du code de l\u2019urbanisme offre la possibilit\u00e9 d'instaurer un dispositif r\u00e9glementaire de \"secteur de mixit\u00e9 sociale\" dans le PLUi. Conform\u00e9ment aux orientations g\u00e9n\u00e9rales du PADD du PLUi et en coh\u00e9rence avec les politiques urbaines et d'habitat de Rennes M\u00e9tropole, des secteurs susceptibles d'\u00e9volution ont \u00e9t\u00e9 identifi\u00e9s sur la ville pour r\u00e9pondre aux objectifs en faveur d'une diversification de l'habitat et de l'\u00e9quilibre de la mixit\u00e9 sociale. Le pr\u00e9sent dispositif r\u00e8glementaire contribue \u00e0 traduire les orientations du PLH dans le PLUi. Le r\u00e8glement du PLUi \"fixe des r\u00e8gles relatives \u00e0 l'usage des sols et la destination des constructions et d\u00e9limite ainsi, d",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "etiquette": "etiquette",
+      "etiquette_angle": "etiquette_angle",
+      "gml_id": "gml_id",
+      "semio": "semio",
+      "semio_categorie": "semio_categorie",
+      "semio_type": "semio_type",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pluiderennesmetropoleplanthematiquem.dd29b86a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PLUi de Rennes M\u00e9tropole \u2014 mixit\u00e9 sociale",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plui-de-rennes-metropole-plan-thematique-mixite-sociale",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/plui-de-rennes-metropole-plan-thematique-mixite-sociale/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

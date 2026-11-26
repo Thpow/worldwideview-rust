@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/l5y3Vt2v5EQrESk5/arcgis/rest/services/Limeria_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Agriculture' from 'Limaria_PMESII_WFL1'. DATE Caucasus: Limaria PMESII",
+  "format": "declarative",
+  "id": "arcgis.72a73bb8db00.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Limaria Pmesii \u2014 Agriculture",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "72a73bb8db0044db83cac597072e19a5",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=72a73bb8db0044db83cac597072e19a5",
+    "layerName": "Agriculture",
+    "license": "see upstream item/service terms",
+    "modified": 1709139917000,
+    "numViews": 17446,
+    "owner": "keith.a.french.ctr_tradoc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/l5y3Vt2v5EQrESk5/arcgis/rest/services/Limeria_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

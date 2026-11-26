@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/39jp-wa43.json?$limit=5000"
+  },
+  "description": "Projects reviewed through the <a href=\"https://www.chicago.gov/city/en/depts/dcd/provdrs/tif.html\" target=\"_blank\">Tax Increment Financing (TIF)</a> Request Review (TRR), from June 2024 through the present. TRR is the process that \u00a0reviews requests for the use of TIF funds--a special funding tool used by the City of Chicago to promote public and private investment across the city--for a variety of projects including public infrastructure projects from the City departments and sister agencies, as well as private-sector housing and economic development projects. TRR is the process that replaced <a href=\"https://data.cityofchicago.org/d/nm3d-wkdd\" target=\"_blank\">TIF Investment Committee (TIC)</a>.\u00a0",
+  "format": "declarative",
+  "id": "socrata.39jpwa43.b7bfd889",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Tax Increment Financing (TIF) Request Review",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "development project",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/39jp-wa43",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "39jp-wa43",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

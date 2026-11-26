@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/Wachusett_WQ_Monitoring_Locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wachusett Water Quality and Hydrologic Monitoring Locations' from 'Wachusett Water Quality and Hydrologic Monitoring Locations'. These points represent water quality and hydrologic monitoring locations in the Wachusett Reservoir Watershed. The monitoring location types include tributary, groundwater, snowpack, precipitation, streamflow, and bacteria transect monitoring locations. Other reservoir sampling stations exist, but are not included in this feature layer.",
+  "format": "declarative",
+  "id": "arcgis.173a4b15aafd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Wachusett Water Quality and Hydrologic Monitoring Locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "173a4b15aafd434a929f4d48bb22e020",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=173a4b15aafd434a929f4d48bb22e020",
+    "layerName": "Wachusett Water Quality and Hydrologic Monitoring Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1768575894000,
+    "numViews": 23539,
+    "owner": "DWSP_caroline.anderson",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/Wachusett_WQ_Monitoring_Locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

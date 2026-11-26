@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/wi7WLMyVGZCRVxCN/arcgis/rest/services/Beaver_Creek_Weather_Stations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BC_Weather_Pumphouse' from 'Beaver_Creek_Weather_Stations'. Beaver Creek Weather Stations",
+  "format": "declarative",
+  "id": "arcgis.f28c6f033835.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Beaver Creek Weather Stations \u2014 BC Weather Pumphouse",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f28c6f0338354d56a8cbe9aa83a5f511",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f28c6f0338354d56a8cbe9aa83a5f511",
+    "layerName": "BC_Weather_Pumphouse",
+    "license": "see upstream item/service terms",
+    "modified": 1598550402000,
+    "numViews": 9112,
+    "owner": "mpkrois",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/wi7WLMyVGZCRVxCN/arcgis/rest/services/Beaver_Creek_Weather_Stations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/espaces_verts/exports/json?limit=5000"
+  },
+  "description": "Cette couche repr\u00e9sente sous forme de polygones les espaces verts situ\u00e9s sur le territoire m\u00e9tropolitain. Elle rassemble plusieurs jeux de donn\u00e9es sur les espaces verts : - les emprises des parcs, jardins et espaces naturels identifi\u00e9s dans la base Sites &amp; Organismes de Rennes M\u00e9tropole - les sites d'interventions de la Direction des Jardins et de la Biodiversit\u00e9 de la Ville de Rennes - les donn\u00e9es issues de la couche de gestion des surfaces d'espaces verts Cette couche couvre tr\u00e8s largement les zones d'espaces verts sur la M\u00e9tropole. Certains attributs permettent d'affiner l'affichage des objets : - la source indique la provenance de l'objet : site pour Sites &amp; Organismes, evsite pour les sites d'intervention de la DJB de la Ville de Rennes et ev_surf pour les surfaces de la couch",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "nom": "nom",
+      "objectid": "objectid",
+      "source": "source",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.espacesverts.fc0d19d6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Espaces verts sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "espaces_verts",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/espaces_verts/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

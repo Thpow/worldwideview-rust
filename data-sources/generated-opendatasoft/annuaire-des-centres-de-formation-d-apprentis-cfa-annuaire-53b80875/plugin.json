@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/annuaire_des_centres_de_formation_d_apprentis_cfa/exports/json?limit=5000"
+  },
+  "description": " Liste des CFA franciliens Description des donn\u00e9es : Type organisme, Code RNE, Nom de l'organisme, Adresse 1, Adresse 2, D\u00e9partement, Code postal, Commune, Num\u00e9ro convention, Date d\u00e9but convention, Date fin convention, Num\u00e9ro dossier, Nom CFA Conventionnel, Nom court CFA Conventionnel, Adresse CFA Conventionnel, Adresse CFA Conventionnel (suite), Code Postal CFA conventionnel, Ville CFA conventionnel, g\u00e9olocalisation (WGS84) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_l_organisme",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse_1": "adresse_1",
+      "adresse_2": "adresse_2",
+      "code_postal": "code_postal",
+      "code_rne": "code_rne",
+      "commune": "commune",
+      "departement": "departement",
+      "nom_de_l_organisme": "nom_de_l_organisme",
+      "type_organisme": "type_organisme"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.annuairedescentresdeformationdappren.53b80875",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Annuaire des centres de formation d'apprentis (CFA)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "annuaire_des_centres_de_formation_d_apprentis_cfa",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/annuaire_des_centres_de_formation_d_apprentis_cfa/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

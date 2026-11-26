@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/19RTQKFnzBtvFuZW/arcgis/rest/services/HPIIRP_Flow_Monitors_Information/FeatureServer/75/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HPIIRP Flow Monitors' from 'HPIIRP Flow Monitors Information'. Project specific flow monitors and sewer install locations - data can be located in RJN Clarity. Note that the fields STATUS and DATE_STATUS for the \"HPIIRP Flow Monitor Sewers\" feature class are updated on an automated basis daily from the Meter point layer. Do not overwrite these fields or they may be adjusted.",
+  "format": "declarative",
+  "id": "arcgis.db5ba646a162.l75",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Hpiirp Flow Monitors Information \u2014 Hpiirp Flow Monitors",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "db5ba646a16248ce832d461c01aa4565",
+    "arcgisLayerId": 75,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=db5ba646a16248ce832d461c01aa4565",
+    "layerName": "HPIIRP Flow Monitors",
+    "license": "see upstream item/service terms",
+    "modified": 1793199411000,
+    "numViews": 16807,
+    "owner": "sallen_hrsdii",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/19RTQKFnzBtvFuZW/arcgis/rest/services/HPIIRP_Flow_Monitors_Information/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

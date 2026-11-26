@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/27cTpg5KhGu0zyjv/arcgis/rest/services/CI_Master_Plan_WFL1/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Graphics Locations' from 'CI Master Plan_WFL1'. Mississippi River Channel Improvement Master Plan",
+  "format": "declarative",
+  "id": "arcgis.6f3ab93654ad.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "CI Master Plan \u2014 Graphics Locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6f3ab93654ad4bb98f85965d5b0579be",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6f3ab93654ad4bb98f85965d5b0579be",
+    "layerName": "Graphics Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1660577840000,
+    "numViews": 8374,
+    "owner": "USACE_MVS_MJH",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/27cTpg5KhGu0zyjv/arcgis/rest/services/CI_Master_Plan_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cambridgema.gov/resource/7g3f-rtpe.json?$limit=5000"
+  },
+  "description": "Street intersections in the City of Cambridge. This dataset contains the complete list of intersections in Cambridge, along with each intersection's geospatial coordinates and relevant administrative boundaries (e.g., Census block, polling district, public safety area). The dataset is sourced from Cambridge's GIS databases. Shapefiles for this data and other Cambridge geospatial data can be found on on the City's GIS Data Dictionary at https://www.cambridgema.gov/GIS/gisdatadictionary",
+  "format": "declarative",
+  "id": "socrata.7g3frtpe.bd1b1d41",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Master Intersections List",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "intersection",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/7g3f-rtpe",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "7g3f-rtpe",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

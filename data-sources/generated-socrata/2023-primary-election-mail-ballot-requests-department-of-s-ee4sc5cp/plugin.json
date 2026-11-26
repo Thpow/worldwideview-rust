@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.pa.gov/resource/ee4s-c5cp.json?$limit=5000"
+  },
+  "description": "This dataset describes a current state of mail ballot requests for the 2023 primary election. It\u2019s a snapshot in time of the current volume of ballot requests across the Commonwealth. The reason some birth dates will display as 1/1/1800 is due to confidentiality reasons of the registered voters. Usually this is for victims of domestic violence.  The following are considered UOCAVA: Application Type CRI - Civilian - Remote/Isolated CVO - Civilian Overseas F - Federal (Unregistered) M - Military MRI - Military - Remote/Isolated V - Veteran BV - Bedridden Veteran BVRI - Bedridden Veteran - Remote/Isolated  We may not have all types in the file for every election.",
+  "format": "declarative",
+  "id": "socrata.ee4sc5cp.92f2ee11",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "2023 Primary Election Mail Ballot Requests Department of State NO Further Updates",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "polling place",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.pa.gov/d/ee4s-c5cp",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ee4s-c5cp",
+    "sourceDomain": "data.pa.gov",
+    "updateStrategy": "poll"
+  }
+}

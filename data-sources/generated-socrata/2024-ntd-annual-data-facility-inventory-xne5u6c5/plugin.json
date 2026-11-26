@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datahub.transportation.gov/resource/xne5-u6c5.json?$limit=5000"
+  },
+  "description": "The Facility Inventory dataset details all facilities supporting public transit service as reported to the National Transit Database (NTD) by each public transit agency in the 2024 report year.  This file is also published at https://www.transit.dot.gov/ntd/ntd-data, under the Product Type of \"Annual Database (Excel).\" Equivalent datasets from 2018 through 2022 can also be found using that link.  If you have any other questions about this table, please contact the NTD Help Desk at NTDHelp@dot.gov.",
+  "format": "declarative",
+  "id": "socrata.xne5u6c5.5161900a",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "2024 NTD Annual Data - Facility Inventory",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "public facility",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.transportation.gov/d/xne5-u6c5",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "xne5-u6c5",
+    "sourceDomain": "datahub.transportation.gov",
+    "updateStrategy": "poll"
+  }
+}

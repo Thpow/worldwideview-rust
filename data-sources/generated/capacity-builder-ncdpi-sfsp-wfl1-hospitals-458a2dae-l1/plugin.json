@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jBUMuPL1Irp5kPy3/arcgis/rest/services/Capacity_Builder_NCDPI_SFSP_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hospitals' from 'Capacity Builder NCDPI SFSP_WFL1'. This map will help NC's SFSP sponsors to understand the level of need in their community, related to child food insecurity.",
+  "format": "declarative",
+  "id": "arcgis.458a2dae76b5.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Capacity Builder NCDPI SFSP \u2014 Hospitals",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "458a2dae76b54d3099ce7d38e978341b",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=458a2dae76b54d3099ce7d38e978341b",
+    "layerName": "Hospitals",
+    "license": "see upstream item/service terms",
+    "modified": 1610667122000,
+    "numViews": 6651,
+    "owner": "jbarkiewicz",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jBUMuPL1Irp5kPy3/arcgis/rest/services/Capacity_Builder_NCDPI_SFSP_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

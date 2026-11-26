@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/geBQ3ULfATqBs2UF/arcgis/rest/services/Join_Features_to_FSDO_Service_Areas_pipeline_fs_2_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FSDO Service Areas view' from 'FSDO Service Areas'. This service presents a spatial join of FAA Flight Standards District Office service areas with associated administrative attributes.",
+  "format": "declarative",
+  "id": "arcgis.461082f36c60.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "FSDO Service Areas \u2014 FSDO Service Areas view",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "461082f36c6049f18d976f6efa0d95e0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=461082f36c6049f18d976f6efa0d95e0",
+    "layerName": "FSDO Service Areas view",
+    "license": "see upstream item/service terms",
+    "modified": 1781705474000,
+    "numViews": 21158,
+    "owner": "Dennis.Nicholas@faa.gov_faagis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/geBQ3ULfATqBs2UF/arcgis/rest/services/Join_Features_to_FSDO_Service_Areas_pipeline_fs_2_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

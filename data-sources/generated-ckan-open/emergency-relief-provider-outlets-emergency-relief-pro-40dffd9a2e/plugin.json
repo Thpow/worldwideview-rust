@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=0e32d958-3796-4dca-8312-489ef7a610f6&limit=5000"
+  },
+  "description": "This data shows Emergency Relief providers funded by the Department of Social Services (DSS). Where an organisation has identified multiple outlets at one outlet address the Department has removed duplicate entries. Emergency Relief services are delivered by community organisations and help people address immediate basic needs by providing financial and/or material support in times of crisis. The type of assistance offered by each organisation varies, however may include one-off assistance such as: * food, transport or chemist vouchers * part-payment of utility account/s * food parcels or clothing * budgeting assistance and/or * referrals to other services that help to address underlying causes of financial crisis. The information has been extracted from data provided to the DSS by the Eme",
+  "format": "declarative",
+  "id": "ckan-open.australia.40dffd9a2e",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Emergency Relief Provider Outlets \u2014 Emergency Relief Provider Outlets October 2016",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "emergency-relief-provider-outlets",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/d667403f-2016-463f-bb0a-3087ae67c57f/resource/0e32d958-3796-4dca-8312-489ef7a610f6/download/emergency-relief-provider-outlets-october-2016.csv",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2016-11-03T22:06:24.376043",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "0e32d958-3796-4dca-8312-489ef7a610f6",
+    "resourceName": "Emergency Relief Provider Outlets October 2016",
+    "resourceUrl": "https://data.gov.au/data/dataset/d667403f-2016-463f-bb0a-3087ae67c57f/resource/0e32d958-3796-4dca-8312-489ef7a610f6/download/emergency-relief-provider-outlets-october-2016.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/pga_polygone/exports/json?limit=5000"
+  },
+  "description": "Cette couche localise l'emprise g\u00e9ographique pr\u00e9cise des plans g\u00e9n\u00e9raux d'alignements (PGA) recens\u00e9s sur Rennes M\u00e9tropole. Les PGA d\u00e9limitent le domaine public routier existant au droit des propri\u00e9t\u00e9s riveraines en grevant parfois des parcelles priv\u00e9es lorsqu\u2019il a \u00e9t\u00e9 d\u00e9clar\u00e9 d\u2019utilit\u00e9 publique pour redresser ou d\u2019\u00e9largir les voies (Code de la voirie routi\u00e8re, art. L112-2). Lorsqu\u2019une parcelle est frapp\u00e9e d\u2019alignement, la servitude d\u2019alignement g\u00e9n\u00e8re l\u2019emprise grev\u00e9e et interdit au propri\u00e9taire de r\u00e9aliser toute construction sur l\u2019emprise grev\u00e9e ou tous travaux sur les parties de b\u00e2timents frapp\u00e9s d\u2019alignement. L'alignement est la d\u00e9termination par l'autorit\u00e9 administrative de la limite du domaine public routier au droit des propri\u00e9t\u00e9s riveraines. Il est fix\u00e9 par un plan d'alignement, soi",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "datedecis": "datedecis",
+      "decis": "decis",
+      "denomination_voie": "denomination_voie",
+      "gml_id": "gml_id",
+      "id_algs_pga_perim": "id_algs_pga_perim",
+      "id_voie": "id_voie",
+      "nom_commune": "nom_commune"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pgapolygone.e8cf4a82",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tres des Plans G\u00e9n\u00e9raux d'Alignement (PGA) sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pga_polygone",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/pga_polygone/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

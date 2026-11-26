@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/za4HjpHWqnA4SFnH/arcgis/rest/services/TTPP_Final_ePlan_Map/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Town Names' from 'TTPP Final ePlan Map'. TTPP Final ePlan Map",
+  "format": "declarative",
+  "id": "arcgis.db8563d9ae9e.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "TTPP Final ePlan Map \u2014 Town Names",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "db8563d9ae9e4e20af6a67874e596677",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=db8563d9ae9e4e20af6a67874e596677",
+    "layerName": "Town Names",
+    "license": "see upstream item/service terms",
+    "modified": 1759996790000,
+    "numViews": 8783,
+    "owner": "conor.mcintosh",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/za4HjpHWqnA4SFnH/arcgis/rest/services/TTPP_Final_ePlan_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

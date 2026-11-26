@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.donneesquebec.ca/recherche/dataset/c5dc2e13-78c5-4eff-9361-a52b003bd69e/resource/b5bd2cb1-cccf-4686-b6db-8fd764082b4e/download/sag_borneincendie.csv"
+  },
+  "description": "All fire hydrants that cover the territory of the city of Saguenay.**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.ccc30280c7",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Fire hydrant (8d1fbc)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "c5dc2e13-78c5-4eff-9361-a52b003bd69e",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.donneesquebec.ca/recherche/dataset/c5dc2e13-78c5-4eff-9361-a52b003bd69e/resource/b5bd2cb1-cccf-4686-b6db-8fd764082b4e/download/sag_borneincendie.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-05-27T19:03:01.876407",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "60d8a2ce-416a-432b-b400-e001c51c0f25",
+    "resourceName": "Fire hydrant",
+    "resourceUrl": "https://www.donneesquebec.ca/recherche/dataset/c5dc2e13-78c5-4eff-9361-a52b003bd69e/resource/b5bd2cb1-cccf-4686-b6db-8fd764082b4e/download/sag_borneincendie.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

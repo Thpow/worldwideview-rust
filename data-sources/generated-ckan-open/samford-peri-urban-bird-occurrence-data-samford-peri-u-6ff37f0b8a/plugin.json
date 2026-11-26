@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://shared.tern.org.au/attachment/da272975-e3b3-4acc-a682-942351ba353d/Samford_Peri-urban_bird_occurrence_data.csv"
+  },
+  "description": "This dataset contains bird occurrence data collected at the Samford Peri-urban site between 2013 - 2017.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.6ff37f0b8a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Samford Peri-Urban Bird Occurrence Data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "samford-peri-urban-bird-occurrence-data",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://shared.tern.org.au/attachment/da272975-e3b3-4acc-a682-942351ba353d/Samford_Peri-urban_bird_occurrence_data.csv",
+    "license": "notspecified",
+    "modified": "2026-06-13T10:04:43.487692",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "19dccc61-f41c-4a3e-a37c-285bcd440269",
+    "resourceName": "Samford_Peri-urban_bird_occurrence_data",
+    "resourceUrl": "https://shared.tern.org.au/attachment/da272975-e3b3-4acc-a682-942351ba353d/Samford_Peri-urban_bird_occurrence_data.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/jD89j6JX786MpRBU/arcgis/rest/services/Ch_18_Vessel_Density_Polygons/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Passenger Vessel Density' from 'Ch 18 Vessel Density Polygons'.  National Marine Planning Framework, web service with the two polygon layers to provide pop-up attribute data for the passenger and cargo vessel tile layers in Chapter 18. Data provided by the Marine Institute, and may also incorporate data from other agencies and bodies.",
+  "format": "declarative",
+  "id": "arcgis.443e1a55a6af.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Ch 18 Vessel Density Polygons \u2014 Passenger Vessel Density",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "443e1a55a6af4efa827bc2bd2979478a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=443e1a55a6af4efa827bc2bd2979478a",
+    "layerName": "Passenger Vessel Density",
+    "license": "see upstream item/service terms",
+    "modified": 1728899696000,
+    "numViews": 11897,
+    "owner": "marineplanningadmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/jD89j6JX786MpRBU/arcgis/rest/services/Ch_18_Vessel_Density_Polygons/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

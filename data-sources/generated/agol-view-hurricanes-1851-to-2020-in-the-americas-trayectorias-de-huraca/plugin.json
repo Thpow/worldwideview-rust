@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/5T5nSi527N4F7luB/arcgis/rest/services/Hurricanes_1851_to_2020_in_the_Americas_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Trayectorias de huracanes NHC-NOAA' from 'AGOL_VIEW_Hurricanes_1851_to_2020_in_the_Americas'. Hurricanes categories 1-5 recorded since 1851 to 2020 in the Americas",
+  "format": "declarative",
+  "id": "arcgis.3d5850e2fa3b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Trayectorias de huracanes NHC-NOAA",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3d5850e2fa3b46318430f40750a0bf37",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3d5850e2fa3b46318430f40750a0bf37",
+    "layerName": "Trayectorias de huracanes NHC-NOAA",
+    "license": "see upstream item/service terms",
+    "modified": 1708020700000,
+    "numViews": 20943,
+    "owner": "er_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/5T5nSi527N4F7luB/arcgis/rest/services/Hurricanes_1851_to_2020_in_the_Americas_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

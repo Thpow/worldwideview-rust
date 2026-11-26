@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/ec_trames_vbt_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente sous forme de surfacique les trames verte, bleue et turquoise sur le territoire de Bordeaux M\u00e9tropole. Les Trames verte et bleue sont des r\u00e9seaux d\u2019espaces naturels terrestres (verte) et aquatiques (bleue) visant \u00e0 pr\u00e9server la biodiversit\u00e9 en reliant les milieux pour permettre aux esp\u00e8ces de circuler et de s\u2019adapter. La Trame turquoise int\u00e8gre, elle, les milieux humides et les cours d\u2019eau intermittents pour renforcer la r\u00e9silience des \u00e9cosyst\u00e8mes face au changement climatique. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "type",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "insee": "insee",
+      "nature": "nature",
+      "sous_trame": "sous_trame",
+      "trame": "trame",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ectramesvbts.ff5539a7",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Trames verte, bleue et turquoise",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ec_trames_vbt_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/ec_trames_vbt_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

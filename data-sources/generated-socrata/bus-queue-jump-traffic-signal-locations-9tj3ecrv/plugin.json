@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.cityofnewyork.us/resource/9tj3-ecrv.json?$limit=5000"
+  },
+  "description": "A queue jump is a dedicated traffic signal treatment that allows buses to travel sooner than general traffic by providing a separate opportunity to move through an intersection before the main queue. It is often paired with a dedicated bus lane and can be considered a specific form of Transit Signal Priority (TSP), where transit vehicles receive preferential treatment at signalized intersections. The queue jump signal allows the bus to proceed ahead of the general traffic queue, helping it bypass congestion and reduce delays. This dataset contains a list of queue jump locations along bus corridors in New York City. For additional information, see: NYC Bus Rapid Transit projects.  Note: The count of enabled intersections is subject to change due to a variety of factors, such as bus stop con",
+  "format": "declarative",
+  "id": "socrata.9tj3ecrv.3988eb3b",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Bus Queue Jump Traffic Signal Locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic signal",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/9tj3-ecrv",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "9tj3-ecrv",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

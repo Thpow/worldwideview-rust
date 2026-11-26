@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/2B26wNHYx3IO9pri/arcgis/rest/services/Lancaster_County_Bus_Routes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BusRoutes' from 'Lancaster County Bus Routes'. Red Rose transit bus routes throughout Lancaster County, Pennsylvania",
+  "format": "declarative",
+  "id": "arcgis.6b1aa859dfd9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Lancaster County Bus Routes",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6b1aa859dfd94bd1982b71d7fa8f381b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6b1aa859dfd94bd1982b71d7fa8f381b",
+    "layerName": "BusRoutes",
+    "license": "see upstream item/service terms",
+    "modified": 1671331400000,
+    "numViews": 4767,
+    "owner": "phlbikeco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/2B26wNHYx3IO9pri/arcgis/rest/services/Lancaster_County_Bus_Routes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/zones-dactivites-rennes-metropole/exports/json?limit=5000"
+  },
+  "description": "Cette donn\u00e9e a \u00e9t\u00e9 \u00e9labor\u00e9e d\u00e8s oct. 2019 pour la constitution d'un observatoire \u00e9conomique m\u00e9tropolitain. L'objectif est d'identifier et de localiser les zones d'activit\u00e9s m\u00e9tropolitaines. Une zone d'activit\u00e9s (ZA) est un p\u00e9rim\u00e8tre op\u00e9rationnel accueillant des activit\u00e9s \u00e9conomiques. Ces p\u00e9rim\u00e8tres sont issus d'une analyse du Sch\u00e9ma d'Am\u00e9nagement \u00c9conomique (SAE) de Rennes M\u00e9tropole de 2017, de l'analyse du zonage du r\u00e8glement graphique du Plan Local Intercommunal (PLUi) de Rennes M\u00e9tropole \u00e9labor\u00e9 en 2019, de la connaissance terrain des services de Rennes M\u00e9tropole. Ces informations permettent de localiser les zones d'activit\u00e9s sur le territoire de Rennes M\u00e9tropole tout en les caract\u00e9risant. Chaque p\u00e9rim\u00e8tre apporte les caract\u00e9ristiques de la zone d'activit\u00e9. La table d'information contie",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_com",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "conso_espace": "conso_espace",
+      "etape": "etape",
+      "gml_id": "gml_id",
+      "idza": "idza",
+      "nom_com": "nom_com",
+      "nomza": "nomza",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonesdactivitesrennesmetropole.289360b4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Localisation et caract\u00e9ristiques des zones d'activit\u00e9s sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zones-dactivites-rennes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/zones-dactivites-rennes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data-melbournewater.opendata.arcgis.com/api/download/v1/items/327d0d7f2403444e81a90be764fa9092/geojson?layers=1"
+  },
+  "description": "Polygons representing natural waterway or channel structure locations (such as sediment ponds, litter traps, weirs, spillways, drop structures) and associated details. Includes description, asset section (for As Constructed drawings) and key attributes. This layer is intended to help identify the location of Melbourne Water's drainage assets for asset management and maintenance purposes.Waterway (Reach) layer created from original FIS 1:50K (Vicmap Hydro) streams data set which included only those waterways within catchments of greater than 60ha. Waterways (Reach) Rectification project undertaken 2001 to 2003 to review and correct the extent of the waterways reach network to ensure a complete data set exists (using the Drainage Metropolis Boundary, 50K data, 1:2500 Drainage Record Plans, D",
+  "format": "declarative",
+  "id": "ckan-open.australia.0d29ef45ec",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Waterway Structures \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "waterway-structures",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data-melbournewater.opendata.arcgis.com/datasets/melbournewater::waterway-structures",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2024-06-12T22:56:52.053142",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "ddc687b6-0fb8-4563-b727-58aec4be25ba",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://data-melbournewater.opendata.arcgis.com/api/download/v1/items/327d0d7f2403444e81a90be764fa9092/geojson?layers=1",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

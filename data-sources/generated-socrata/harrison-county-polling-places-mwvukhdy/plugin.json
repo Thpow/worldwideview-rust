@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.mmcp.ms.gov/resource/mwvu-khdy.json?$limit=5000"
+  },
+  "description": "Harrison County Polling Places updated in 2014 to coincide with the Voting Precincts as a result of the 2010 US Census.",
+  "format": "declarative",
+  "id": "socrata.mwvukhdy.d575b4de",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Harrison County Polling Places",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "polling place",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.mmcp.ms.gov/d/mwvu-khdy",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "mwvu-khdy",
+    "sourceDomain": "data.mmcp.ms.gov",
+    "updateStrategy": "poll"
+  }
+}

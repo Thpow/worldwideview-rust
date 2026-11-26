@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/TuQ8KXxdnKZCJwrs/arcgis/rest/services/EFSEC_Washington_Land_Use_Conflict/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Military Operations - Sensitivity Level 3' from 'EFSEC Washington Land Use Conflict (public)'. EFSEC Washington Land Use Conflict - Public Data Layer. This is a public dataset that is part of client deliverable. It is being used on a public web sites and public AGOL web mapping applications. Primary criteria card layers are visible at all scale. Detailed input data layers are set to appear when zoomed in closer than 1:750,000 due to amount o",
+  "format": "declarative",
+  "id": "arcgis.72f786faa998.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "EFSEC Washington Land Use Conflict (public) \u2014 Military Operations - Sensitivity Level 3",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "72f786faa9984aeb846b23fe8f7a1427",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=72f786faa9984aeb846b23fe8f7a1427",
+    "layerName": "Military Operations - Sensitivity Level 3",
+    "license": "see upstream item/service terms",
+    "modified": 1757955529000,
+    "numViews": 12332,
+    "owner": "Jay.Silavisesrith@wsp.com_wspglobal",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/TuQ8KXxdnKZCJwrs/arcgis/rest/services/EFSEC_Washington_Land_Use_Conflict/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

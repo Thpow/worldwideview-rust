@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/FmxVFcLfGZgh8t6m/arcgis/rest/services/NC_General_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NC Counties' from 'NC_General_Map'. Geospatial data service providing information about NC_General_Map.",
+  "format": "declarative",
+  "id": "arcgis.aeea5d1ff6ea.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "NC General Map \u2014 NC Counties",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aeea5d1ff6ea467c8867a97f816675d7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aeea5d1ff6ea467c8867a97f816675d7",
+    "layerName": "NC Counties",
+    "license": "see upstream item/service terms",
+    "modified": 1781902312000,
+    "numViews": 10790,
+    "owner": "cokoli2@AD.NCCU.EDU_DEEGSNCCU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/FmxVFcLfGZgh8t6m/arcgis/rest/services/NC_General_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

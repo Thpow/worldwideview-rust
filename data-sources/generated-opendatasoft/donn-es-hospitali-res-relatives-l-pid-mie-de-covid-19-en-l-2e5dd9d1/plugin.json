@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/donnees-hospitalieres-relatives-a-lepidemie-de-covid-19-en-france/exports/json?limit=5000"
+  },
+  "description": " Sant\u00e9 publique France a pour mission d'am\u00e9liorer et de prot\u00e9ger la sant\u00e9 des populations. Durant la crise sanitaire li\u00e9e \u00e0 l'\u00e9pid\u00e9mie du COVID-19, Sant\u00e9 publique France se charge de surveiller et comprendre la dynamique de l'\u00e9pid\u00e9mie, d'anticiper les diff\u00e9rents sc\u00e9narii et de mettre en place des actions pour pr\u00e9venir et limiter la transmission de ce virus sur le territoire national. Les donn\u00e9es hospitali\u00e8res quotidiennes relatives \u00e0 l'\u00e9pid\u00e9mie du COVID-19 par d\u00e9partement et sexe du patient : nombre de patients hospitalis\u00e9s, nombre de personnes actuellement en r\u00e9animation ou soins intensifs, nombre cumul\u00e9 de personnes retourn\u00e9es \u00e0 domicile, nombre cumul\u00e9 de personnes d\u00e9c\u00e9d\u00e9es. Pour certains patients, le sexe n'a pas \u00e9t\u00e9 identifi\u00e9 dans la base de donn\u00e9es. Ce qui peut induire un d\u00e9calage ent",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_dep_min",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "countrycode_iso_3166_1_alpha3": "countrycode_iso_3166_1_alpha3",
+      "date": "date",
+      "day_hosp": "day_hosp",
+      "day_intcare": "day_intcare",
+      "dep_code": "dep_code",
+      "reg_code": "reg_code",
+      "tot_death": "tot_death",
+      "tot_out": "tot_out"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.donneeshospitalieresrelativesalepide.2e5dd9d1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Donn\u00e9es hospitali\u00e8res relatives \u00e0 l'\u00e9pid\u00e9mie de COVID-19 en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "donnees-hospitalieres-relatives-a-lepidemie-de-covid-19-en-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/donnees-hospitalieres-relatives-a-lepidemie-de-covid-19-en-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

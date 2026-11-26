@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/quartiers-innovants-ecologiques/exports/json?limit=5000"
+  },
+  "description": " Depuis 2016, la R\u00e9gion accompagne l'am\u00e9nagement de quartiers agr\u00e9ables \u00e0 vivre, qui allient logements, emplois, transports, services et nature. Pour soutenir ces projets d'am\u00e9nagement du territoire, elle a lanc\u00e9 un appel \u00e0 projets ouvert aux collectivit\u00e9s franciliennes . Les projets retenus apportent des r\u00e9ponses positives aux 5 objectifs suivants et font preuve d'innovation sur l'un au moins de ces items : Un quartier qui contribue \u00e0 l'effort r\u00e9gional de logement, en respectant particuli\u00e8rement la d\u00e9lib\u00e9ration dite \u00ab dispositif anti-ghettos \u00bb, Un quartier vivant, s\u00fbr et agr\u00e9able, mixant logements, emplois et services de proximit\u00e9, Un quartier exemplaire en mati\u00e8re de transition \u00e9cologique et \u00e9nerg\u00e9tique, Un quartier qui favorise les mobilit\u00e9s durables, Un quartier pens\u00e9 dans sa globalit\u00e9",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "titre",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "communes": "communes",
+      "departement": "departement",
+      "ndegqie": "ndegqie",
+      "participation_region": "participation_region",
+      "portage": "portage",
+      "projet": "projet",
+      "quartier": "quartier",
+      "titre": "titre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.quartiersinnovantsecologiques.80d5d32b",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Quartiers innovants et \u00e9cologiques",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "quartiers-innovants-ecologiques",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/quartiers-innovants-ecologiques/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

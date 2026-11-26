@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/0Fs3HcaFfvzXvm7w/arcgis/rest/services/USA_Billion_Dollar_Disasters_view/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USA States Disaster Frequency' from 'USA Billion Dollar Disasters'. Event frequency and cost statistics from NOAA for billion dollar disasters from 1980-2021.",
+  "format": "declarative",
+  "id": "arcgis.9408b24fb0b6.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "USA Billion Dollar Disasters \u2014 USA States Disaster Frequency",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9408b24fb0b647be8658130028587533",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9408b24fb0b647be8658130028587533",
+    "layerName": "USA States Disaster Frequency",
+    "license": "see upstream item/service terms",
+    "modified": 1682096192000,
+    "numViews": 10093,
+    "owner": "maps_nationalclimate",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/0Fs3HcaFfvzXvm7w/arcgis/rest/services/USA_Billion_Dollar_Disasters_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/RiZWfy7B1r76pKTz/arcgis/rest/services/tobacco_sensitivity_variables/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tobacco Sensitivity Variables' from 'Tobacco Sensitivity Variables'. Tobacco sensitivity variables",
+  "format": "declarative",
+  "id": "arcgis.b5b2ef3d74f0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tobacco Sensitivity Variables",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b5b2ef3d74f044b6adecb33c046a9bbf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b5b2ef3d74f044b6adecb33c046a9bbf",
+    "layerName": "Tobacco Sensitivity Variables",
+    "license": "see upstream item/service terms",
+    "modified": 1519264545000,
+    "numViews": 5757,
+    "owner": "SCCPHD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/RiZWfy7B1r76pKTz/arcgis/rest/services/tobacco_sensitivity_variables/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

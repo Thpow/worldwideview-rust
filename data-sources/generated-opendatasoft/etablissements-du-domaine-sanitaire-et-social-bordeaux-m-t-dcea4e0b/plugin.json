@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/etablissements-du-domaine-sanitaire-et-social-bordeaux-metropole/exports/json?limit=5000"
+  },
+  "description": " Liste des \u00e9tablissements du domaine sanitaire et social sur le territoire de Bordeaux M\u00e9tropole. Enrichissement Normalisation des syst\u00e8mes de projection des coordonn\u00e9s Ajout de l'epci/commune/r\u00e9gion \u00e0 partir du code INSEE de la commune Vous pouvez retrouver une version historis\u00e9e de la liste des \u00e9tablissements du domaine sanitaire et social depuis 2004 \u00e0 healthref-france-finess-historic ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "dep_name",
+    "latitude": "coord.lat",
+    "longitude": "coord.lon",
+    "properties": {
+      "compldistrib": "compldistrib",
+      "complrs": "complrs",
+      "nofinessej": "nofinessej",
+      "nofinesset": "nofinesset",
+      "numvoie": "numvoie",
+      "rs": "rs",
+      "rslongue": "rslongue",
+      "typvoie": "typvoie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etablissementsdudomainesanitaireetso.dcea4e0b",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Etablissements du domaine sanitaire et social - Bordeaux M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etablissements-du-domaine-sanitaire-et-social-bordeaux-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coord",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/etablissements-du-domaine-sanitaire-et-social-bordeaux-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

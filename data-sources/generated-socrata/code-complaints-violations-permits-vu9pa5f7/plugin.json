@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofgainesville.org/resource/vu9p-a5f7.json?$limit=5000"
+  },
+  "description": "The Code Enforcement Division enforces:  - Housing and Commercial Building Codes (Chapter 13) - Rental Housing Permits (Chapter 14.5) - Nuisance Codes (Chapter 16) - Abandoned Vehicles on private property (Chapter 26) - Land Development Code (Chapter 30) - Graffiti (Chapter 13) This report lists, code complaints, violations and permits.  Data is updated monthly and dates back to  February 2011. Please note that addresses that are listed under the Location field as 0 W 1ST ST are null place-holders and are not accurate addresses.",
+  "format": "declarative",
+  "id": "socrata.vu9pa5f7.67e5265f",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Code Complaints, Violations & Permits",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "code violation",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofgainesville.org/d/vu9p-a5f7",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "vu9p-a5f7",
+    "sourceDomain": "data.cityofgainesville.org",
+    "updateStrategy": "poll"
+  }
+}

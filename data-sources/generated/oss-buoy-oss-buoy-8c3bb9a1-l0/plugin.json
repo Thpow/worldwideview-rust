@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/If7uF4q7Do2KTuHr/arcgis/rest/services/OSS_buoy/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'OSS_buoy' from 'OSS_buoy'. OSS_buoy",
+  "format": "declarative",
+  "id": "arcgis.8c3bb9a166e1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "OSS buoy",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8c3bb9a166e1473bb5878c18b66946c6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8c3bb9a166e1473bb5878c18b66946c6",
+    "layerName": "OSS_buoy",
+    "license": "see upstream item/service terms",
+    "modified": 1656670209000,
+    "numViews": 9918,
+    "owner": "AContreras_IBR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/If7uF4q7Do2KTuHr/arcgis/rest/services/OSS_buoy/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

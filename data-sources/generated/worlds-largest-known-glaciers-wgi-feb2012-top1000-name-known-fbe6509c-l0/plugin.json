@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/T8YQJgvRBuOztSrZ/arcgis/rest/services/Worlds_Largest_Known_Glaciers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'wgi_feb2012_top1000_name_known' from 'Worlds Largest Known Glaciers'. The world's 1000 largest glaciers, which are named and have a known tongue activity.",
+  "format": "declarative",
+  "id": "arcgis.fbe6509c7e14.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Worlds Largest Known Glaciers",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fbe6509c7e144812aecbf9e7f053cbb9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fbe6509c7e144812aecbf9e7f053cbb9",
+    "layerName": "wgi_feb2012_top1000_name_known",
+    "license": "see upstream item/service terms",
+    "modified": 1684873400000,
+    "numViews": 4936,
+    "owner": "anna.kp_macmillan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/T8YQJgvRBuOztSrZ/arcgis/rest/services/Worlds_Largest_Known_Glaciers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

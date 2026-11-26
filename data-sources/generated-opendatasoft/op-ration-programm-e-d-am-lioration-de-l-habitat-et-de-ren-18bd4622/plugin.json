@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/opah_rennes_centre_ancien/exports/json?limit=5000"
+  },
+  "description": "Cette couche recense les diff\u00e9rents p\u00e9rim\u00e8tres des Op\u00e9rations Programm\u00e9es d'Am\u00e9lioration de l'Habitat (OPAH) et de Renouvellement Urbain (RU) de Rennes Centre Ancien depuis 2011. Cette base de donn\u00e9es int\u00e8gre aussi le p\u00e9rim\u00e8tre de l'OPAH \"copropri\u00e9t\u00e9s d\u00e9grad\u00e9es\" de 2007, mais non l'inventaire complet des OPAH recens\u00e9es sur le territoire depuis 1997 (travail en cours / OPAH de 1979 \u00e0 1997 dont l'OPAH \"cages d'escaliers\" de 1997-2002). Trois OPAH-RU \"Rennes centre ancien\" se sont d\u00e9roul\u00e9es : une premi\u00e8re d\u00e8s 2011, puis une seconde reconduite sur le m\u00eame p\u00e9rim\u00e8tre en 2016. Une troisi\u00e8me op\u00e9ration est actuellement en cours sur la p\u00e9riode 2023-2028, avec un p\u00e9rim\u00e8tres l\u00e9g\u00e8rement modifi\u00e9 par rapport au pr\u00e9c\u00e9dant. Ces diff\u00e9rentes OPAH s'attachent \u00e0 la requalification de l'offre d'habitat dans le ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_opah",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "datedecis": "datedecis",
+      "decis": "decis",
+      "etape": "etape",
+      "gml_id": "gml_id",
+      "id_opah": "id_opah",
+      "nom_opah": "nom_opah",
+      "periode": "periode"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.opahrennescentreancien.18bd4622",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Op\u00e9ration Programm\u00e9e d'Am\u00e9lioration de l'Habitat et de Renouvellement Urbain (OPAH-RU)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "opah_rennes_centre_ancien",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/opah_rennes_centre_ancien/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

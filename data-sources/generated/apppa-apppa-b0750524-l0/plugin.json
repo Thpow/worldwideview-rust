@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/rt1leD4Hj3sLGHNL/arcgis/rest/services/APPPA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'APPPA' from 'APPPA'. Show the areas that fall under the jurisdiction of the Aircraft Pilot and Passenger Protection Act (APPPA).",
+  "format": "declarative",
+  "id": "arcgis.b0750524c79d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "APPPA",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b0750524c79d42aabd66aafe8827f592",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b0750524c79d42aabd66aafe8827f592",
+    "layerName": "APPPA",
+    "license": "see upstream item/service terms",
+    "modified": 1614979994000,
+    "numViews": 22073,
+    "owner": "GIS_normanok",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/rt1leD4Hj3sLGHNL/arcgis/rest/services/APPPA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

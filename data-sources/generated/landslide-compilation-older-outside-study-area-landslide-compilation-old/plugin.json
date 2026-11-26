@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/uKh72TYBlxpm42Cm/arcgis/rest/services/Landslide_Compilation_older_outside_Study_Area/FeatureServer/26/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Landslide_Compilation_older_outside_Study_Area' from 'Landslide_Compilation_older_outside_Study_Area'. These data were produced to provide attribute and spatial information on landslides in Washington State. This data is non-regulatory and is intended for informational purposes. It may not be suitable for legal, engineering, forestry, or surveying purposes; but it is intended to assist planners, homeowners, regulators, and others by identifying area",
+  "format": "declarative",
+  "id": "arcgis.bb33e6003e0b.l26",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Landslide Compilation older outside Study Area",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bb33e6003e0b49e19448fb9b3cd75211",
+    "arcgisLayerId": 26,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bb33e6003e0b49e19448fb9b3cd75211",
+    "layerName": "Landslide_Compilation_older_outside_Study_Area",
+    "license": "see upstream item/service terms",
+    "modified": 1753730905000,
+    "numViews": 6325,
+    "owner": "SkamaniaGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/uKh72TYBlxpm42Cm/arcgis/rest/services/Landslide_Compilation_older_outside_Study_Area/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://donnees.montreal.ca/dataset/dd268424-b6c0-49fa-b112-2adbbb01a762/resource/39316ed3-0060-4975-ae82-482919dcc7c3/download/ego_puisard_p.csv"
+  },
+  "description": "An element of the drainage system intended for the collection and delivery of runoff water to the sewer line or ditch. Structure, equipped with a spillway, used to capture runoff and deliver it, as appropriate, to the storm sewer or combined sewer line. The information associated with the geographic data corresponds to the type of sump, date of installation, status, owner, and jurisdiction. __CAUTION__: This data is published annually, so it does not include updates made during the year. For this reason, they should under no circumstances be used for engineering purposes without validation by the City. **This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.3713151621",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Sewer sumps",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "dd268424-b6c0-49fa-b112-2adbbb01a762",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://donnees.montreal.ca/dataset/dd268424-b6c0-49fa-b112-2adbbb01a762/resource/39316ed3-0060-4975-ae82-482919dcc7c3/download/ego_puisard_p.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-11-25T18:43:51.752839",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "85f3b27c-13da-4e1c-a621-ee6d45dd1383",
+    "resourceName": "Sewer sumps",
+    "resourceUrl": "https://donnees.montreal.ca/dataset/dd268424-b6c0-49fa-b112-2adbbb01a762/resource/39316ed3-0060-4975-ae82-482919dcc7c3/download/ego_puisard_p.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

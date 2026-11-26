@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/adresses-du-referentiel-voies-et-adresses-de-rennes-metropole/exports/json?limit=5000"
+  },
+  "description": "L'adresse des habitations est au c\u0153ur du quotidien de bon nombre de services : secours, livraison ou encore fibre optique, mais aussi pour divers applicatifs de gestion. Rennes M\u00e9tropole dispose depuis 2013 d'un R\u00e9f\u00e9rentiel Voies et Adresses (RVA) sur les communes de son territoire. L\u2019adresse est localis\u00e9e sous la forme d\u2019un point avec les pr\u00e9ceptes suivants : - Une adresse appartient \u00e0 une et une seule voie. - Une adresse appartient \u00e0 une et une seule commune. - Une adresse est unique. Dans la mesure du possible, une adresse se situe dans la parcelle cadastrale correspondante et devant l\u2019entr\u00e9e de la parcelle ou du b\u00e2timent concern\u00e9 (quand cette information est connue). A d\u00e9faut de conna\u00eetre l\u2019entr\u00e9e, l\u2019adresse est plac\u00e9e sur la parcelle correspondante et positionn\u00e9e en coh\u00e9rence avec les",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denomination",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_insee": "code_insee",
+      "commune": "commune",
+      "fantoir": "fantoir",
+      "gml_id": "gml_id",
+      "id_adr": "id_adr",
+      "id_voie": "id_voie",
+      "numero": "numero"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.adressesdureferentielvoiesetadresses.44c4a655",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Adresses du r\u00e9f\u00e9rentiel voies et adresses de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "adresses-du-referentiel-voies-et-adresses-de-rennes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/adresses-du-referentiel-voies-et-adresses-de-rennes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

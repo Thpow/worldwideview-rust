@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/Synoptics_Precipitation_Gauges_Last_Hour_Public_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Synoptic_Precip_Gauges' from 'Synoptic Precipitation Gauges - California'. Point locations and metadata for synoptic precipitation gauges, including station identity, location, elevation, status, and precipitation summary values. This data updates every 5 minutes.",
+  "format": "declarative",
+  "id": "arcgis.d165c97e9482.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Synoptic Precipitation Gauges - California \u2014 Synoptic Precip Gauges",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d165c97e9482464795df8bfc0eba6e75",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d165c97e9482464795df8bfc0eba6e75",
+    "layerName": "Synoptic_Precip_Gauges",
+    "license": "see upstream item/service terms",
+    "modified": 1789511815000,
+    "numViews": 7566,
+    "owner": "WFTIIC_DM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/Synoptics_Precipitation_Gauges_Last_Hour_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

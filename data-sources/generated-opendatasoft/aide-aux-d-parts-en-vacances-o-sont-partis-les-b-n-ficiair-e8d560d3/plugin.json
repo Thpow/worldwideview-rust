@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/aide-aux-departs-en-vacances-ou-sont-partis-les-beneficiaires-en-2012-/exports/json?limit=5000"
+  },
+  "description": " Le dispositif Aide aux d\u00e9parts en vacances a pour objectif de faire partir des familles franciliennes une semaine en pension compl\u00e8te en village vacances. La R\u00e9gion vise principalement les familles non partantes pour des raisons \u00e9conomiques et sociales et les familles aux revenus modestes et notamment monoparentales. Il est mis en \u0153uvre par l'Union nationale des associations de tourisme d\u2019\u00cele-de-France (Unat IDF). Le jeu de donn\u00e9es pr\u00e9sente les destinations des familles b\u00e9n\u00e9ficiaires 2012 : type de destination (mer, campagne ou montagne); la ville, le d\u00e9partement et les donn\u00e9es g\u00e9ocod\u00e9es WGS84 (sur la ville) ; informations sur les b\u00e9n\u00e9ficiaires (code postal, nombre d'adultes et d'enfants) Attention, certaines destinations ne figurent pas sur ce jeu car des associations ont choisi pour leu",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "asso_de_famille",
+    "latitude": "lat_lon.lat",
+    "longitude": "lat_lon.lon",
+    "properties": {
+      "asso_de_famille": "asso_de_famille",
+      "asso_gestionnaire": "asso_gestionnaire",
+      "departement_famille": "departement_famille",
+      "nbreadulte": "nbreadulte",
+      "nbreenfants": "nbreenfants",
+      "totalbeneficiaires": "totalbeneficiaires",
+      "type_de_destination": "type_de_destination",
+      "village": "village"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aideauxdepartsenvacancesousontpartis.e8d560d3",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Aide aux d\u00e9parts en vacances \u2014 o\u00f9 sont partis les b\u00e9n\u00e9ficiaires en 2012 ?",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aide-aux-departs-en-vacances-ou-sont-partis-les-beneficiaires-en-2012-",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "lat_lon",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/aide-aux-departs-en-vacances-ou-sont-partis-les-beneficiaires-en-2012-/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

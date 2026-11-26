@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/6DIQcwlPy8knb6sg/arcgis/rest/services/Ocean_Intrusion_5_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Continents_WM' from 'Ocean Intrusion 5_WFL1'. Inundation of land by rising sea level of up to5 meters",
+  "format": "declarative",
+  "id": "arcgis.e0affd9ecd13.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Ocean Intrusion 5 \u2014 Continents WM",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e0affd9ecd134fda86645c50a4f3b4ad",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e0affd9ecd134fda86645c50a4f3b4ad",
+    "layerName": "Continents_WM",
+    "license": "see upstream item/service terms",
+    "modified": 1573838406000,
+    "numViews": 5442,
+    "owner": "Witek",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/6DIQcwlPy8knb6sg/arcgis/rest/services/Ocean_Intrusion_5_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

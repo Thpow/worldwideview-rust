@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/terrasses_axes_reflexion/exports/json?limit=5000"
+  },
+  "description": " L\u2019objectif de ce jeu de donn\u00e9es est d\u2019informer les usagers et les habitants quant aux axes faisant l\u2019objet d\u2019une r\u00e9flexion en vue d'\u00e9volution \u00e0 venir en mati\u00e8re d\u2019occupation temporaire du domaine public. Les donn\u00e9es sont compos\u00e9es d\u2019aplats de couleurs sur les axes concern\u00e9s. Elles sont superpos\u00e9es \u00e0 la carte du jeu de donn\u00e9es des Terrasses autoris\u00e9es en 2022 . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "identifiant",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "identifiant": "identifiant"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.terrassesaxesreflexion.fa40e0f0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les axes en cours de r\u00e9flexion",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "terrasses_axes_reflexion",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/terrasses_axes_reflexion/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datahub.austintexas.gov/resource/cdze-ufp8.json?$limit=5000"
+  },
+  "description": "<a href=\"https://data.austintexas.gov/stories/s/ranj-cccq\" target=\"_blank\">View the City of Austin Open Data Terms of Use</a>  This is a list of Repeat Offender Property violation cases which includes a link to the Austin Build + Connect portal.  Notice of Violation documents can be accessed for each case if issued.    All violations (open and closed) for active ROP properties two years prior to license issuance to present. This captures code violations that met the criteria for the property to be registered in ROP and any violations since the property was registered.  Austin Development Services Data Disclaimer: ---------------------------------------------------------------------------------------------- 1. The data provided are for informational use only and may differ from official dep",
+  "format": "declarative",
+  "id": "socrata.cdzeufp8.2438d350",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Repeat Offender Violation Cases With Notice of Violation Link",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "code violation",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.austintexas.gov/d/cdze-ufp8",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "cdze-ufp8",
+    "sourceDomain": "datahub.austintexas.gov",
+    "updateStrategy": "poll"
+  }
+}

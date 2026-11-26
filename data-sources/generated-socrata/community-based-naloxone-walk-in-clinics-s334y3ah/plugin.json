@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/s334-y3ah.json?$limit=5000"
+  },
+  "description": "Walk-in clinics across Alberta can supply naloxone, a drug that can temporarily reverse a deadly fentanyl overdose and has been proven to save lives.  This listing will be updated monthly or as changes are necessary. For more information call Health Link at 811 or email us at Naloxone.kit@AHS.ca  Data source:  https://www.albertahealthservices.ca/assets/healthinfo/mh/hi-amh-thn-walk-in-clinics.pdf",
+  "format": "declarative",
+  "id": "socrata.s334y3ah.4bc5ccf2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Community Based Naloxone Walk-in Clinics",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "public health clinic",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/s334-y3ah",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "s334-y3ah",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

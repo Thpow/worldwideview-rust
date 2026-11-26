@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/pGfbNJoYypmNq86F/arcgis/rest/services/NWS_SPC_CIG/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CIG_Outlook' from 'Storm Prediction Center - Day 1 -  Conditional Intensity Guidance (CIG)'. NWS Storm Prediction Center Conditional Intensity Guidance (CIG) \u2014 shows how intense severe weather could be if it occurs, covering tornado, wind, and hail hazards across the CONUS. Launched March 3, 2026. Synced hourly.",
+  "format": "declarative",
+  "id": "arcgis.d0d9f82fa325.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Storm Prediction Center - Day 1 - Conditional Intensity Guidance (CIG) \u2014 CIG Outlook",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d0d9f82fa32541efb758952fa80fe435",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d0d9f82fa32541efb758952fa80fe435",
+    "layerName": "CIG_Outlook",
+    "license": "see upstream item/service terms",
+    "modified": 1775486341000,
+    "numViews": 13007,
+    "owner": "ARC_Jeff.Franzen_825009",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/pGfbNJoYypmNq86F/arcgis/rest/services/NWS_SPC_CIG/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

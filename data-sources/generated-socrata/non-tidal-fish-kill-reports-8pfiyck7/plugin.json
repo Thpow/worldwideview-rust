@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.delaware.gov/resource/8pfi-yck7.json?$limit=5000"
+  },
+  "description": "Fish kills in non-tidal waters of the State of Delaware that have been reported to the DNREC Division of Fish and Wildlife.",
+  "format": "declarative",
+  "id": "socrata.8pfiyck7.9d30cfbf",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "Non-tidal Fish Kill Reports",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "fishing",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.delaware.gov/d/8pfi-yck7",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "8pfi-yck7",
+    "sourceDomain": "data.delaware.gov",
+    "updateStrategy": "poll"
+  }
+}

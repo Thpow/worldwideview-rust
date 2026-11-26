@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/inventaire_commerces_2019/exports/json?limit=5000"
+  },
+  "description": "Depuis 1995, l'Audiar suit l'\u00e9volution des cellules commerciales sur le territoire du Pays de Rennes par enqu\u00eate terrain. L\u2019AUDIAR a cr\u00e9\u00e9 une base de points g\u00e9or\u00e9f\u00e9renc\u00e9s de cellules commerciales sur le p\u00e9rim\u00e8tre du Pays de Rennes \u00e0 partir d\u2019enqu\u00eate terrain en 1995 et mise \u00e0 jour en 1998. La donn\u00e9e a \u00e9t\u00e9 mise \u00e0 jour en 2000, 2006, 2011 par des bureaux d\u2019\u00e9tudes au printemps de l'ann\u00e9e. L'inventaire 2014 a \u00e9t\u00e9 g\u00e9n\u00e9r\u00e9 par croisement avec le fichier SIRENE 2014S2, compl\u00e9t\u00e9 par des enqu\u00eates \u00ab terrain \u00bb r\u00e9alis\u00e9es par l\u2019Audiar. Les donn\u00e9es figurant dans ce fichier sont en date du 31/12/2014. Cette information ne doit pas \u00eatre comparer en \u00e9volution avec 2011 et 2019, m\u00e9thode trop diff\u00e9rente. Le recensement 2019 a \u00e9t\u00e9 fait par enqu\u00eate terrain par l'Audiar en f\u00e9v/mars sur la base des inventaires pr\u00e9",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "iris_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "com_id": "com_id",
+      "ens11_v2": "ens11_v2",
+      "gml_id": "gml_id",
+      "grpact11_l": "grpact11_l",
+      "grpact11_m": "grpact11_m",
+      "siret11": "siret11",
+      "xcc48": "xcc48",
+      "ycc48": "ycc48"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.inventairecommerces2019.d618c125",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Inventaire 2019 des commerces du Pays de Rennes \u2014 cellules commerciales",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "inventaire_commerces_2019",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/inventaire_commerces_2019/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

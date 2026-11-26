@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/WA_Yakima_LowerYakima_Web_Discovery/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Area of Interest (2016)' from 'Yakama Nation and Yakima County, Washington - Discovery Area of Interest (2016) - Feature Service'. The Yakama Nation and Yakima County, Washington Discovery Area of Interest Feature Service displays areas of interest resulting from 2016 Discovery.",
+  "format": "declarative",
+  "id": "arcgis.dd6a23ca4fa2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Yakama Nation and Yakima County, Washington - Discovery Area of Interest (2016) - Feature",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dd6a23ca4fa248c58b2fc22b68013d97",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dd6a23ca4fa248c58b2fc22b68013d97",
+    "layerName": "Area of Interest (2016)",
+    "license": "see upstream item/service terms",
+    "modified": 1755879445000,
+    "numViews": 5920,
+    "owner": "FEMA_Region10_Mitigation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/WA_Yakima_LowerYakima_Web_Discovery/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

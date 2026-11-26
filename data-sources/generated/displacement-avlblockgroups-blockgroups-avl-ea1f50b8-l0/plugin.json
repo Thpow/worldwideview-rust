@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/aJ16ENn1AaqdFlqx/arcgis/rest/services/displacement_AVLblockgroups/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'blockgroups_avl' from 'displacement_AVLblockgroups'. Census blockgroups - change in African American only population change from 2010 to 2015 Census",
+  "format": "declarative",
+  "id": "arcgis.ea1f50b8a8ba.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "displacement AV Lblockgroups \u2014 blockgroups avl",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ea1f50b8a8ba496b8341e48aab4f3738",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ea1f50b8a8ba496b8341e48aab4f3738",
+    "layerName": "blockgroups_avl",
+    "license": "see upstream item/service terms",
+    "modified": 1547240582000,
+    "numViews": 9020,
+    "owner": "cmcnamara_avl",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/aJ16ENn1AaqdFlqx/arcgis/rest/services/displacement_AVLblockgroups/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

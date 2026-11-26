@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/qN3V93cYGMKQCOxL/arcgis/rest/services/livestock_local_pivot_nozero/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'livestock_local_pivot_nozero' from 'livestock_local_pivot_nozero'. local livestock data",
+  "format": "declarative",
+  "id": "arcgis.f05786ac9d5d.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "livestock local pivot nozero",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f05786ac9d5d410e9a5fa62249f9d256",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f05786ac9d5d410e9a5fa62249f9d256",
+    "layerName": "livestock_local_pivot_nozero",
+    "license": "see upstream item/service terms",
+    "modified": 1708004440000,
+    "numViews": 4695,
+    "owner": "kao982_Harvard_CGA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/qN3V93cYGMKQCOxL/arcgis/rest/services/livestock_local_pivot_nozero/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

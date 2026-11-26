@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.norfolk.gov/resource/wafq-k26c.json?$limit=5000"
+  },
+  "description": "The Norfolk Department of Public Health's Vector Control Division operates year-round to manage mosquito populations and safeguard residents from mosquito-borne diseases, while enhancing overall quality of life in Norfolk. Their efforts include placing mosquito traps at hundreds of locations across the city. Each morning, Vector Control staff retrieve the traps, analyze them in the lab, and record the number and species of mosquitoes, as well as test for any potential viruses or diseases.  This dataset provides detailed information on mosquito captures, including date, location, trap type, and species. It covers data from 2015 to the present and is updated weekly.",
+  "format": "declarative",
+  "id": "socrata.wafqk26c.5bd8960f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Mosquito Trap Counts",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "species habitat",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.norfolk.gov/d/wafq-k26c",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "wafq-k26c",
+    "sourceDomain": "data.norfolk.gov",
+    "updateStrategy": "poll"
+  }
+}

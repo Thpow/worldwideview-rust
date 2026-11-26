@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/TRY_AGAIN_Export_to_AGOL_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'state_lines' from '% Cropland (Acres Cropland/Acres Land)'. Percent of available county land used for cropland farming in Minnesota, Iowa, Illinois, and Wisconsin.",
+  "format": "declarative",
+  "id": "arcgis.aebfc861477e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "% Cropland (Acres Cropland/Acres Land) \u2014 state lines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aebfc861477e4e0c8eeab49bfd384483",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aebfc861477e4e0c8eeab49bfd384483",
+    "layerName": "state_lines",
+    "license": "see upstream item/service terms",
+    "modified": 1734455586000,
+    "numViews": 17196,
+    "owner": "nicho855_UMN",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/TRY_AGAIN_Export_to_AGOL_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

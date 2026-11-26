@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/6j1KwZfY2fZrfNMR/arcgis/rest/services/Daily_global_solar_radiation_in_Hong_Kong/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GSR' from 'Daily global solar radiation in Hong Kong'. This layer shows Daily global solar radiation in Hong Kong.",
+  "format": "declarative",
+  "id": "arcgis.a9df44a7ac52.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Daily global solar radiation in Hong Kong \u2014 GSR",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a9df44a7ac524e57b3316368ebbec523",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a9df44a7ac524e57b3316368ebbec523",
+    "layerName": "GSR",
+    "license": "see upstream item/service terms",
+    "modified": 1710387243000,
+    "numViews": 4476,
+    "owner": "esrichinahk",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/6j1KwZfY2fZrfNMR/arcgis/rest/services/Daily_global_solar_radiation_in_Hong_Kong/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

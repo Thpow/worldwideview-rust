@@ -1,4 +1,4 @@
-# CPD Blueprint — BPParcelPts
+# CPD Blueprint Map Service — BPParcelPts
 
 WorldWideView Rust data-source package for `arcgis.130c07ccc4f3.l0`.
 

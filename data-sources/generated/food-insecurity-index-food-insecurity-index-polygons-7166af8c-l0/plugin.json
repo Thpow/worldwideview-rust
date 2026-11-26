@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/BnY3izA2Kwu6jVHq/arcgis/rest/services/Food_Insecurity_Index/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Food_Insecurity_Index_polygons' from 'Food Insecurity Index'.",
+  "format": "declarative",
+  "id": "arcgis.7166af8c2579.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Food Insecurity Index \u2014 Food Insecurity Index polygons",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7166af8c257945c2aff039f42f853c0e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7166af8c257945c2aff039f42f853c0e",
+    "layerName": "Food_Insecurity_Index_polygons",
+    "license": "see upstream item/service terms",
+    "modified": 1737743034000,
+    "numViews": 5726,
+    "owner": "Julia_Gerdes",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/BnY3izA2Kwu6jVHq/arcgis/rest/services/Food_Insecurity_Index/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

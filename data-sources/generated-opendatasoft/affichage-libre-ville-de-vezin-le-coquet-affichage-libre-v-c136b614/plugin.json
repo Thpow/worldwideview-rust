@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/affichage-libre-ville-de-vezinlecoquet/exports/json?limit=5000"
+  },
+  "description": " Liste des emplacements des panneaux d'affichage libre sur la Ville de Vezin le Coquet ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "commune",
+    "latitude": "geom.lat",
+    "longitude": "geom.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "commune": "commune",
+      "coordonnees_geo": "coordonnees_geo",
+      "latitude": "latitude",
+      "lieux": "lieux",
+      "longitude": "longitude",
+      "quartier": "quartier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.affichagelibrevilledevezinlecoquet.c136b614",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Affichage libre- Ville de Vezin Le Coquet",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "affichage-libre-ville-de-vezinlecoquet",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/affichage-libre-ville-de-vezinlecoquet/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

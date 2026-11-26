@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/w7dJgIekDm8Jv8Bj/arcgis/rest/services/BCAD_and_Adjacent_Property_Information_Map/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Roadway Ownership' from 'BCAD and Adjacent Property Information Map'. On this application you will be able to view all parcels BCAD has a property interest, including currently owned and disposed properties, easements, leases, license agreements, etc. Each parcel with a BCAD property interest is assigned an individual number in order to track BCAD\u2019s interest. Also available on this application is limited information ",
+  "format": "declarative",
+  "id": "arcgis.c8c99a52b2c7.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "BCAD and Adjacent Property Information Map \u2014 Roadway Ownership",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c8c99a52b2c74b87ab04476f4321255f",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c8c99a52b2c74b87ab04476f4321255f",
+    "layerName": "Roadway Ownership",
+    "license": "see upstream item/service terms",
+    "modified": 1794787251000,
+    "numViews": 12998,
+    "owner": "hdesrosiers_FLL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/w7dJgIekDm8Jv8Bj/arcgis/rest/services/BCAD_and_Adjacent_Property_Information_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/aide_regionale_introduction_produits_biologiques_restaurants_scolaires_2012-2013/exports/json?limit=5000"
+  },
+  "description": "L\u2019objectif de l\u2019aide est d\u2019assurer une prise en charge d\u2019une partie du surco\u00fbt li\u00e9 \u00e0 l\u2019introduction des produits bio et d\u2019en favoriser le d\u00e9veloppement.Description des champs :Dotation brute : valeur calcul\u00e9e suivant le bar\u00e8me annuel sans prise en compte du reliquat.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_etablissement",
+    "latitude": "lat_lon.lat",
+    "longitude": "lat_lon.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune": "commune",
+      "cp": "cp",
+      "dotation_brute": "dotation_brute",
+      "dpt": "dpt",
+      "nom_etablissement": "nom_etablissement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aideregionaleintroductionproduitsbio.6afb0fdb",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Introduction de produits bio au sein des restaurants scolaires 2012-2013",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aide_regionale_introduction_produits_biologiques_restaurants_scolaires_2012-2013",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "lat_lon",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/aide_regionale_introduction_produits_biologiques_restaurants_scolaires_2012-2013/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

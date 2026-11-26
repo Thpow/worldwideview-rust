@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/p_zoneurba_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Le Code de l'urbanisme d\u00e9finit quatre types de zones (R.123-5 \u00e0 8) : les zones urbaines (U), les zones \u00e0 urbaniser (AU), les zones agricoles (A) et les zones naturelles et foresti\u00e8res (N). A chaque zone est attach\u00e9 un r\u00e8glement. Le r\u00e8glement peut fixer des r\u00e8gles diff\u00e9rentes, selon que la destination des constructions concerne l'habitation, l'h\u00e9bergement h\u00f4telier, les bureaux, le commerce, l'artisanat, l'industrie, l'exploitation agricole ou foresti\u00e8re ou la fonction d'entrep\u00f4t. Ces cat\u00e9gories sont limitatives (art R.123-9). Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG T\u00e9l\u00e9chargement du PLU au format CNIG 2017 T\u00e9l\u00e9chargement au format Geopackage (GPKG) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomfic",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "ident": "ident",
+      "libelle": "libelle",
+      "libelong": "libelong",
+      "nomfic": "nomfic",
+      "typezone": "typezone",
+      "urlfic": "urlfic"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pzoneurbas.1422dacd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Zone du document d'urbanisme (PLUi)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "p_zoneurba_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/p_zoneurba_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

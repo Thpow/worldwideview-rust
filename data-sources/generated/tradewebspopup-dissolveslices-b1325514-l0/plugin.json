@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/n8kgWFr4EwFGg3zA/arcgis/rest/services/TradeWebsPopUp/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DissolveSlices' from 'TradeWebsPopUp'. Trade Webs Pop Up",
+  "format": "declarative",
+  "id": "arcgis.b13255140fb6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Trade Webs Pop Up \u2014 Dissolve Slices",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b13255140fb64a25af90747bbcc9b778",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b13255140fb64a25af90747bbcc9b778",
+    "layerName": "DissolveSlices",
+    "license": "see upstream item/service terms",
+    "modified": 1691595302000,
+    "numViews": 17006,
+    "owner": "GIS@MWCOG",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/n8kgWFr4EwFGg3zA/arcgis/rest/services/TradeWebsPopUp/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

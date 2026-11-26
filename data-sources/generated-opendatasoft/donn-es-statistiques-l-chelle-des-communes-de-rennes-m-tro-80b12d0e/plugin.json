@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/donnee_statistique_commune_rennes_metropole/exports/json?limit=5000"
+  },
+  "description": "Cette couche repr\u00e9sente les contours des communes de Rennes M\u00e9tropole renseign\u00e9es de plusieurs statistiques d\u00e9crites ci-dessous : =&gt; pop_1968 : Population l\u00e9gale de 1968 (Insee) =&gt; pop_1975 : Population l\u00e9gale de 1975 (Insee) =&gt; pop_1982 : Population l\u00e9gale de 1982 (Insee) =&gt; pop_1990 : Population l\u00e9gale de 1990 (Insee) =&gt; pop_1999 : Population l\u00e9gale de 1999 (Insee) =&gt; pop_2009 : Population l\u00e9gale de 2009 (Insee) =&gt; pop_2014 : Population l\u00e9gale de 2014 (Insee) =&gt; pop_2020 : Population l\u00e9gale de 2020 (Insee) =&gt; pop_2021 : Population l\u00e9gale de 2021 (Insee) =&gt; pop_estim_2023 : Estimations de population au 1er janvier 2023 (Insee) =&gt; pop_proj_2030 : Projections de population \u00e0 l'horizon 2030 (Audiar) =&gt; pop_proj_2040 : Projections de population \u00e0 l'horizon ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "nom_commune": "nom_commune",
+      "pop_1968": "pop_1968",
+      "pop_1975": "pop_1975",
+      "pop_1982": "pop_1982",
+      "pop_1990": "pop_1990",
+      "pop_1999": "pop_1999"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.donneestatistiquecommunerennesmetrop.80b12d0e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Donn\u00e9es statistiques \u00e0 l'\u00e9chelle des communes de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "donnee_statistique_commune_rennes_metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/donnee_statistique_commune_rennes_metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

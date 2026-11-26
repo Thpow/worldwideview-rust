@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/TJruJkDTg7aeRw3Z/arcgis/rest/services/CO_Drought_Plan_Sector_Risk/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CO_Drought_Plan_Sector_Risk' from 'CO Drought Plan Sector Risk'.",
+  "format": "declarative",
+  "id": "arcgis.84cb1f79276e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CO Drought Plan Sector Risk",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "84cb1f79276e4ef083f93214ba068a1f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=84cb1f79276e4ef083f93214ba068a1f",
+    "layerName": "CO_Drought_Plan_Sector_Risk",
+    "license": "see upstream item/service terms",
+    "modified": 1551460575000,
+    "numViews": 10388,
+    "owner": "rspies",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/TJruJkDTg7aeRw3Z/arcgis/rest/services/CO_Drought_Plan_Sector_Risk/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

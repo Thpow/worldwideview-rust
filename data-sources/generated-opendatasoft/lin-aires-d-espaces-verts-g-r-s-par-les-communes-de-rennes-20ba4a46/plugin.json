@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/lineaire_espace_vert/exports/json?limit=5000"
+  },
+  "description": "Cette couche de donn\u00e9es repr\u00e9sente les \u00e9l\u00e9ments lin\u00e9aires d'espaces verts tels que les haies, les cheminements, les cl\u00f4tures, ... Chaque commune de la m\u00e9tropole g\u00e8re sa donn\u00e9e sur son territoire. Le service DTIG de Rennes M\u00e9tropole en assure la gestion technique. Les informations attributaires principales pour un espace sont : - son code de gestion diff\u00e9renci\u00e9e - son type d'espace ou d'accompagnement suivant la nomenclature AITF - sa qualification de permier niveau et de second niveau - l'entit\u00e9 gestionnaire en charge de son entretien - son mode de gestion, ou autrement dit, la m\u00e9thode d'entretien employ\u00e9e pour g\u00e9rer l'espace ainsi que diverses dates : dernier entretien, prochain entretien Ces donn\u00e9es sont mises \u00e0 jour par les services techniques de chaque commune via des outils mis \u00e0 leur",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_gestion": "code_gestion",
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_gestion": "id_gestion",
+      "secteur": "secteur",
+      "type_espace": "type_espace",
+      "type_evert": "type_evert"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lineaireespacevert.20ba4a46",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Lin\u00e9aires d'espaces verts g\u00e9r\u00e9s par les communes de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lineaire_espace_vert",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/lineaire_espace_vert/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

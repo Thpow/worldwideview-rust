@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/to_perim_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Bordeaux M\u00e9tropole r\u00e9alise de nombreux plans topographiques sur son territoire. Ce jeu de donn\u00e9es centralise l'ensemble des p\u00e9rim\u00e8tres des levers topographiques des territoires couverts par un lever. Les donn\u00e9es attributaires renseignent sur la date du lever, le type de plan (implantation, alignement...), son auteur, sa disponibilit\u00e9 et ses r\u00e9f\u00e9rences d'archivage. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle1",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "dat_lev": "dat_lev",
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "ident": "ident",
+      "libelle1": "libelle1",
+      "libelle2": "libelle2",
+      "libelle3": "libelle3",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.toperims.46e90158",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tres des levers topos",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "to_perim_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/to_perim_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

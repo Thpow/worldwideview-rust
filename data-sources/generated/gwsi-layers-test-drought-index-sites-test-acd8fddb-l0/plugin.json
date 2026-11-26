@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/C34zQ7veRS0V1t04/arcgis/rest/services/GWSI_Layers_TEST/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Drought_Index_Sites_TEST' from 'GWSI_Layers_TEST'. For use in the test version of the GWSI Web Application. ",
+  "format": "declarative",
+  "id": "arcgis.acd8fddb62b5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "GWSI Layers TEST \u2014 Drought Index Sites TEST",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "acd8fddb62b54aa984aac5a346d06870",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=acd8fddb62b54aa984aac5a346d06870",
+    "layerName": "Drought_Index_Sites_TEST",
+    "license": "see upstream item/service terms",
+    "modified": 1791396107000,
+    "numViews": 13956,
+    "owner": "gis_svc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/C34zQ7veRS0V1t04/arcgis/rest/services/GWSI_Layers_TEST/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

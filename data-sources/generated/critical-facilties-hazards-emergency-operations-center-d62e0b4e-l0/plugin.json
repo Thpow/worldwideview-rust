@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/EaEIzTgSTIYutToR/arcgis/rest/services/critical_facilties_hazards/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Emergency Operations Center' from 'critical_facilties_hazards'. Critical facilities and hazards used for the Salt Lake County HMP update and associated StoryMap. Data is only guaranteed to be accurate to the time that the HMP maps were printed.",
+  "format": "declarative",
+  "id": "arcgis.d62e0b4eea99.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "critical facilties hazards \u2014 Emergency Operations Center",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d62e0b4eea994a53866fedf73ebda70c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d62e0b4eea994a53866fedf73ebda70c",
+    "layerName": "Emergency Operations Center",
+    "license": "see upstream item/service terms",
+    "modified": 1753218702000,
+    "numViews": 6680,
+    "owner": "smailloux_ufa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/EaEIzTgSTIYutToR/arcgis/rest/services/critical_facilties_hazards/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

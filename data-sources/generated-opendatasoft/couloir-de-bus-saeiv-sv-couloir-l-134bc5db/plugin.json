@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/sv_couloir_l/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Le r\u00e9seau de transports urbains de la M\u00e9tropole Bordelaise (TBM) est le r\u00e9seau de transports collectifs (tramway, bus, navettes fluviales et v\u00e9los en libre-service) de Bordeaux M\u00e9tropole. Un d\u00e9l\u00e9gataire de service public met en oeuvre les d\u00e9cisions de La M\u00e9tropole et exploite ce r\u00e9seau. Ce jeu de donn\u00e9es est compos\u00e9 d'objets lin\u00e9aires repr\u00e9sentant l\u2019emplacement d\u2019un couloir de bus. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "type_separateur",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "contresens": "contresens",
+      "gid": "gid",
+      "largeur_separateur": "largeur_separateur",
+      "mise_service": "mise_service",
+      "revetement_spec": "revetement_spec",
+      "type_couloir": "type_couloir",
+      "type_separateur": "type_separateur",
+      "velos": "velos"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.svcouloirl.134bc5db",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Couloir de bus SAEIV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sv_couloir_l",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/sv_couloir_l/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

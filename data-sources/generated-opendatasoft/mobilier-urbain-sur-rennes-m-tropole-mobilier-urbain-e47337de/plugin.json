@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/mobilier_urbain/exports/json?limit=5000"
+  },
+  "description": "Cette couche de donn\u00e9es repr\u00e9sente le mobilier situ\u00e9 dans l'espace public, quel que soit le gestionnaire. Chaque commune de la m\u00e9tropole g\u00e8re sa donn\u00e9e sur son territoire. Le service SDTIG de Rennes M\u00e9tropole en assure la gestion technique. Cette couche localise les types de mobilier suivant : - Aire de feu de camp - Banc - Barbecue collectifs - Corbeille - Fontaine - Jardini\u00e8re - Parking v\u00e9lo - Passerelle - Sanisette - Table de pique-nique - Totem canin et canisite Parmi les autres donn\u00e9es attributaires figurent la fabricant, la mati\u00e8re (bois, composite, m\u00e9tal,...), l'entit\u00e9 gestionnaire en charge de son entretien et diverses dates de gestion (pose, dernier entretien, prochain entretien). Ces donn\u00e9es sont mises \u00e0 jour par les services techniques de chaque commune via des outils mis \u00e0 leur",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "fabricant": "fabricant",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_gestion": "id_gestion",
+      "modele": "modele",
+      "secteur": "secteur",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.mobilierurbain.e47337de",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Mobilier urbain sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mobilier_urbain",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/mobilier_urbain/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

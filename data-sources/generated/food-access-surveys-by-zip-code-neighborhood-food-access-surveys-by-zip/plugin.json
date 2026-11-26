@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/Food_Access_Surveys_by_Zip_Code_Neighborhood/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Food Access Surveys by Zip Code Neighborhood' from 'Food Access Surveys by Zip Code Neighborhood'. Food Insecurity, Access, Assistance and Needs Assessment Tab: Food Access Survey I and Survey II with 95% Confidence Interval . 2015, 2017, & 2019 data combined. Source: BPHC, BRFSS. ",
+  "format": "declarative",
+  "id": "arcgis.6d9369d4fd7d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Food Access Surveys by Zip Code Neighborhood",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6d9369d4fd7d43ea949559ad73a440d5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6d9369d4fd7d43ea949559ad73a440d5",
+    "layerName": "Food Access Surveys by Zip Code Neighborhood",
+    "license": "see upstream item/service terms",
+    "modified": 1643906445000,
+    "numViews": 12688,
+    "owner": "153797_boston",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/Food_Access_Surveys_by_Zip_Code_Neighborhood/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

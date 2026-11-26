@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gisagoegle.state.mi.us/arcgis/rest/services/EGLE/MREMPOpenData/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MREMP Commercial Nuclear Power Plants' from 'Michigan Radiation Environmental Monitoring Program '. The Michigan Radiation Environmental Monitoring Program (MREMP) has been collecting and analyzing environmental samples around facilities that emit or could emit significant quantities of radioactive material effluents since 1958. MREMP is operated pursuant to MCL 333.13518. Facilities that have been determined to fit the criteria for this program ",
+  "format": "declarative",
+  "id": "arcgis.cc18db1169b7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Michigan Radiation Environmental Monitoring Program \u2014 MREMP Commercial Nuclear Power Plants",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cc18db1169b74c4bb5b1df416dc98b62",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cc18db1169b74c4bb5b1df416dc98b62",
+    "layerName": "MREMP Commercial Nuclear Power Plants",
+    "license": "see upstream item/service terms",
+    "modified": 1793638712000,
+    "numViews": 4413,
+    "owner": "EgleAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://gisagoegle.state.mi.us/arcgis/rest/services/EGLE/MREMPOpenData/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/gens_du_voyage/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es illustre les dispositifs d'accueil des gens du voyage. La couche repr\u00e9sentant les dispositifs d'accueil est une couche de contours \u00e9gale au p\u00e9rim\u00e8tre de l'aire d'accueil g\u00e9r\u00e9e par le service Gens du Voyage. Consulter la fiche de m\u00e9tadonn\u00e9es ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_aire",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "coordonnee_gps_x": "coordonnee_gps_x",
+      "coordonnee_gps_y": "coordonnee_gps_y",
+      "etat": "etat",
+      "fonction_accueil": "fonction_accueil",
+      "id_accueil": "id_accueil",
+      "nb_places": "nb_places",
+      "nom_aire": "nom_aire",
+      "observations": "observations"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.gensduvoyage.da8d2311",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Gens du voyage",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "gens_du_voyage",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/gens_du_voyage/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

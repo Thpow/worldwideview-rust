@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/surface_3d/exports/json?limit=5000"
+  },
+  "description": "Cette couche de surfaces renseign\u00e9es d'une information en altitude (Z) combin\u00e9e avec un Mod\u00e8le Num\u00e9rique de Terrain (MNT) est utilis\u00e9e pour am\u00e9liorer la repr\u00e9sentation du sol dans le cadre d'exploitations 3D mises en \u0153uvre sur le territoire de Rennes M\u00e9tropole. Cette couche est \u00e0 combiner avec la couche des Lignes de rupture de pente en 3D sur Rennes M\u00e9tropole (uuid : 0c5751d6-ea8f-4f6a-a4bd-5cca2e3ce476). Elle repr\u00e9sente les surfaces 3D de certains \u00e9l\u00e9ments du sol notamment : - Le tablier des ponts ; - L'emprise des escaliers ; - Les surfaces d'eau saisies \u00e0 la limite entre eau et sol. La surface d'eau est horizontale renseign\u00e9e d'un Z qui correspond \u00e0 l'altitude moyenne des points du mod\u00e8le num\u00e9rique de terrain sur la zone Pr\u00e9cision des surfaces 3D : - EMQ XY ~ 20 cm - EMQ Z ~ 30 cm Le s",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "description": "description",
+      "gml_id": "gml_id",
+      "tid": "tid",
+      "type_objet": "type_objet"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.surface3d.72ee3a48",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Surfaces 3D sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "surface_3d",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/surface_3d/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

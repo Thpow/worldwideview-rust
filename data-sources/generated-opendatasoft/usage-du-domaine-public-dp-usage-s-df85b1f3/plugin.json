@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/dp_usage_s/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es repr\u00e9sente sous forme d'objets surfaciques le domaine public non cadastr\u00e9 relatif \u00e0 l'emprise des voies publiques d\u00e9coup\u00e9 par nature d'usage (chauss\u00e9e, annexe de voirie, etc...). Pour chaque objet un indice de qualit\u00e9 est propos\u00e9. Ce jeu de donn\u00e9es peut-\u00eatre mis en relation avec les Emprises du Domaine Public . Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "gid": "gid",
+      "ident_voie": "ident_voie",
+      "ilot": "ilot",
+      "mdate": "mdate",
+      "nature": "nature",
+      "ratio_usage_bordure": "ratio_usage_bordure",
+      "tcsp": "tcsp"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dpusages.df85b1f3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Usage du domaine public",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dp_usage_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/dp_usage_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

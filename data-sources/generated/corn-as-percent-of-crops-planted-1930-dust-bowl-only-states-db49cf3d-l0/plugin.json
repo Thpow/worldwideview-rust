@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/yL7v93RXrxlqkeDx/arcgis/rest/services/Cunfer_DustBowlData/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'states' from 'Corn as percent of crops planted (1930) [Dust Bowl only]'. Data for crops planted in counties of the dust bowl region from 1880 to 1945.Data from G. Cunfer",
+  "format": "declarative",
+  "id": "arcgis.db49cf3d9e91.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Corn as percent of crops planted (1930) [Dust Bowl only] \u2014 states",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "db49cf3d9e914598bb4651c72afc1c17",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=db49cf3d9e914598bb4651c72afc1c17",
+    "layerName": "states",
+    "license": "see upstream item/service terms",
+    "modified": 1702049388000,
+    "numViews": 19159,
+    "owner": "BucknellGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/yL7v93RXrxlqkeDx/arcgis/rest/services/Cunfer_DustBowlData/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.arcgis.com/datasets/3dec17433aac449782a5a2f395da7885_0.geojson"
+  },
+  "description": "Point layer that shows the locations of gates and other barriers (to roads and trails) that are managed by Parks Canada. Data is not necessarily complete - updates will occur weekly.",
+  "format": "declarative",
+  "id": "ckan-open.canada.7d6d7ae144",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Gates ( )",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "6543a8fb-3507-4db9-8a99-05d02911f31c",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.arcgis.com/datasets/3dec17433aac449782a5a2f395da7885_0.geojson",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-07-17T20:31:16.591749",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "d531d276-de50-47b4-bc14-567c725867e6",
+    "resourceName": "Gates (Deprecated)",
+    "resourceUrl": "https://opendata.arcgis.com/datasets/3dec17433aac449782a5a2f395da7885_0.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

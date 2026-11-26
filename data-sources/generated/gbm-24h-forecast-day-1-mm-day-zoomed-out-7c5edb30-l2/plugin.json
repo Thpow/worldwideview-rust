@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/1PLR1qtZvQQT7GKG/arcgis/rest/services/GBM_24h/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Forecast Day 1 (mm/day) Zoomed Out' from 'GBM_24h'. Merged Satellite Precipitation",
+  "format": "declarative",
+  "id": "arcgis.7c5edb301b5d.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "GBM 24h \u2014 Forecast Day 1 (mm/day) Zoomed Out",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7c5edb301b5d41c1b18a6514b816c852",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7c5edb301b5d41c1b18a6514b816c852",
+    "layerName": "Forecast Day 1 (mm/day) Zoomed Out",
+    "license": "see upstream item/service terms",
+    "modified": 1462256227000,
+    "numViews": 14251,
+    "owner": "jenniferb",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/1PLR1qtZvQQT7GKG/arcgis/rest/services/GBM_24h/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

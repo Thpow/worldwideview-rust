@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/synthese-des-zonages-plui-de-rennes-metropole-au-31122019/exports/json?limit=5000"
+  },
+  "description": "Il s'agit d'une synth\u00e8se des zonages du Plan Local d'Urbanisme Intercommunal (PLUi) de Rennes M\u00e9tropole au 31/12/2019. Elle est issue du PLUi opposable, en date du 31/12/2019, et saisi sur SIG par Rennes M\u00e9tropole. Description des attributs disponibles : Pour l'attribut \"typezone\" (Type Zone Simplifi\u00e9) - codification disponible : U - Urbanis\u00e9 AUs - A urbaniser bloqu\u00e9 A - Agricole N - Naturel Nh - Naturel constructible (Art. R123-8 Alin\u00e9a 3 du Code de l\u2019urbanisme) Nd - Naturel avec transfert de COS AUc - A Urbaniser alternatif Pour l'attribut \"destdomi\" (Vocation Dominante) - codification disponible : 0 - Sans objet ou encore non d\u00e9finie dans le r\u00e8glement 1 - Habitat 2 - Activit\u00e9 3 - Destination mixte 4 - Loisirs et tourisme 5 - Equipement 7 - Activit\u00e9 agricole 8 - Espace naturel 9 - Espace",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "datvalid": "datvalid",
+      "destdomi": "destdomi",
+      "gml_id": "gml_id",
+      "id_docurba": "id_docurba",
+      "libelle": "libelle",
+      "libelong": "libelong",
+      "objectid": "objectid",
+      "typezone": "typezone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.synthesedeszonagespluiderennesmetrop.bf3adbd2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Synth\u00e8se des zonages PLUi de Rennes M\u00e9tropole (d\u00e9cembre 2019)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "synthese-des-zonages-plui-de-rennes-metropole-au-31122019",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/synthese-des-zonages-plui-de-rennes-metropole-au-31122019/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

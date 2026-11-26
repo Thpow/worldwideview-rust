@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/cartes-postales/exports/json?limit=5000"
+  },
+  "description": " Cartes postales d'\u00e9poque (1900-1944) consacr\u00e9es au territoire des Hauts-de-Seine conserv\u00e9es aux Archives d\u00e9partementales. Les Archives d\u00e9partementales des Hauts-de-Seine conservent une importante collection de cartes postales constitu\u00e9e essentiellement \u00e0 partir d\u2019acquisitions. Ce fonds de pr\u00e8s de 10 500 cartes postales, illustrant les paysages urbains et champ\u00eatres des 36 communes des Hauts-de-Seine ainsi que les diff\u00e9rents modes de locomotion \u00e0 travers le temps, se compose de 3 sous-s\u00e9ries : 9 Fi, Cartes postales anciennes (1900-1944), 10 Fi, Cartes postales post\u00e9rieures \u00e0 la Seconde Guerre mondiale (1945 \u00e0 nos jours) 12 Fi 2, Collection Lapie (1950-1955). Ces cartes postales, class\u00e9es par communes et par th\u00e8mes, \u00e9voquent le pass\u00e9 de nos 36 communes : sc\u00e8nes de rues, march\u00e9s anim\u00e9s, prom",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "identifiant",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "date": "date",
+      "identifiant": "identifiant",
+      "theme_1": "theme_1",
+      "theme_2": "theme_2",
+      "theme_3": "theme_3",
+      "themes": "themes",
+      "titre": "titre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cartespostales.7fb0dbcb",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cartes postales (Hauts-de-Seine)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cartes-postales",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/cartes-postales/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

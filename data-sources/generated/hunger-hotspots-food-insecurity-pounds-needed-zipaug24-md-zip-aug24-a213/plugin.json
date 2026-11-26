@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/z5rKj2pMbYQAvHJ4/arcgis/rest/services/MD_Zip_AUG24_all/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MD_Zip_AUG24' from 'Hunger Hotspots: Food Insecurity Pounds Needed_ZipAug24'.",
+  "format": "declarative",
+  "id": "arcgis.a213314d1e03.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Hunger Hotspots \u2014 MD Zip AUG24",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a213314d1e034a959cb15d00ad732c2f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a213314d1e034a959cb15d00ad732c2f",
+    "layerName": "MD_Zip_AUG24",
+    "license": "see upstream item/service terms",
+    "modified": 1725755381000,
+    "numViews": 17062,
+    "owner": "Hawk2.0",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/z5rKj2pMbYQAvHJ4/arcgis/rest/services/MD_Zip_AUG24_all/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

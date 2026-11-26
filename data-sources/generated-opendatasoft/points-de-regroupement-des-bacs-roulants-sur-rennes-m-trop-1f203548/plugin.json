@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/points-regroupement-bacs-roulants/exports/json?limit=5000"
+  },
+  "description": "Points localisant les points de regroupement (PR) des bacs roulants permettant la collecte des d\u00e9chets m\u00e9nagers. L'usager ne dispose pas ici de bacs en propre. Il doit d\u00e9poser ses d\u00e9chets dans les bacs mis \u00e0 disposition au point de regroupement. Le site de regroupement peut contenir des bacs de diff\u00e9rents flux : verre (VE), ordures m\u00e9nag\u00e8res (OM) ou collecte s\u00e9lective (CS). Ces bacs peuvent \u00eatre de taille diff\u00e9rente. Ce site correspond g\u00e9n\u00e9ralement \u00e0 des entr\u00e9es d'impasse ou des regroupements d'habitation en habitat dense.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_complete",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse_complete": "adresse_complete",
+      "code_insee": "code_insee",
+      "domaine": "domaine",
+      "flux_mm": "flux_mm",
+      "flux_om": "flux_om",
+      "gml_id": "gml_id",
+      "id_pr": "id_pr",
+      "nb_flux": "nb_flux"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointsregroupementbacsroulants.1f203548",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Points de regroupement des bacs roulants sur Rennes M\u00e9tropole (PR)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "points-regroupement-bacs-roulants",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/points-regroupement-bacs-roulants/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/GE4Idg9FL97XBa3P/arcgis/rest/services/DarkSkySimplifiedVector/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1500"
+  },
+  "description": "ArcGIS FeatureServer layer 'DarkSkyAug2016' from 'OC Light Pollution Levels'. Light Pollution in Oakland County",
+  "format": "declarative",
+  "id": "arcgis.200d2c28f73a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "OC Light Pollution Levels \u2014 Dark Sky Aug2016",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "200d2c28f73a4a38a738482f1a8809f2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=200d2c28f73a4a38a738482f1a8809f2",
+    "layerName": "DarkSkyAug2016",
+    "license": "see upstream item/service terms",
+    "modified": 1602710485000,
+    "numViews": 20064,
+    "owner": "OCAGOAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/GE4Idg9FL97XBa3P/arcgis/rest/services/DarkSkySimplifiedVector/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

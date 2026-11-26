@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/localisation-des-sites-de-fouille-archeologiques-de-linrap/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es pr\u00e9sente les localisations g\u00e9ographiques d\u2019une s\u00e9lection d\u2019op\u00e9rations de fouilles arch\u00e9ologiques pr\u00e9ventives men\u00e9es sur le territoire francilien par l\u2019Inrap (Institut national de recherches arch\u00e9ologiques pr\u00e9ventives). Structure des donn\u00e9es :&nbsp; g\u00e9olocalisation (WGS84),&nbsp; d\u00e9partement, commune,&nbsp; nom du site, dates de d\u00e9but et fin,&nbsp; p\u00e9riode(s), th\u00e8me(s) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_site",
+    "latitude": "coordonnee_wgs84.lat",
+    "longitude": "coordonnee_wgs84.lon",
+    "properties": {
+      "commune": "commune",
+      "date_debut": "date_debut",
+      "date_fin": "date_fin",
+      "departement": "departement",
+      "nom_du_site": "nom_du_site",
+      "periode_s": "periode_s",
+      "theme_s": "theme_s",
+      "type_d_intervention": "type_d_intervention"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.localisationdessitesdefouillearcheol.5bd6114f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Localisation des sites de fouille arch\u00e9ologiques de l'Inrap",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "localisation-des-sites-de-fouille-archeologiques-de-linrap",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnee_wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/localisation-des-sites-de-fouille-archeologiques-de-linrap/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

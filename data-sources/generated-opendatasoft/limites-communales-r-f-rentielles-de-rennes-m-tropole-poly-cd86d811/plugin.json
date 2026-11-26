@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/limites-communales-referentielles-de-rennes-metropole-polygones/exports/json?limit=5000"
+  },
+  "description": "Il s'agit d'une des deux couches de r\u00e9f\u00e9rence des limites communales de Rennes M\u00e9tropole. Cette couche de polygones est d\u00e9riv\u00e9e de la couche cadastrale des limites communales (version 2013). Sur les secteurs o\u00f9 le plan cadastral pr\u00e9sentait des probl\u00e8mes g\u00e9om\u00e9triques (superposition de parcelles, trous...), celui-ci a \u00e9t\u00e9 corrig\u00e9 par des traitements topologiques en privil\u00e9giant une des deux limites possibles. Cette particularit\u00e9 ne concerne que les communes de Rennes M\u00e9tropole mais l'emprise de la couche concerne les communes p\u00e9riph\u00e9riques qui elles n'ont pas subi ce traitement sp\u00e9cifique. Les communes sont renseign\u00e9es par leur code Insee et leur code postal (plusieurs sur la commune de Rennes). La couche a fait l'objet d'une mise \u00e0 jour en 2022 en lien avec la mise en production de la Repr\u00e9",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "code_postal": "code_postal",
+      "commune_agglo": "commune_agglo",
+      "gml_id": "gml_id",
+      "nom": "nom",
+      "objectid": "objectid",
+      "x_centrbrg": "x_centrbrg",
+      "y_centrbrg": "y_centrbrg"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.limitescommunalesreferentiellesderen.cd86d811",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Limites communales r\u00e9f\u00e9rentielles de Rennes M\u00e9tropole (polygones)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "limites-communales-referentielles-de-rennes-metropole-polygones",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/limites-communales-referentielles-de-rennes-metropole-polygones/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.data.act.gov.au/resource/cz2x-tuqb.json?$limit=5000"
+  },
+  "description": "This dataset presents data collected as part of Pedal Power Cordon counts which are performed annually.  Details relating to the methodology used in the collection of data at each location is described in PDF documents which are accessible in the attached files of the dataset.   Data collection times of the columns are as follows: AM: 07:00 to 10:00 PM: 16:00 to 19:00 Total: Sum of AM and PM counts    Note:  Data prior to 2015 is excluded due to the use of different survey sites and collection methodology. Data for site G14 is only available for 2017 and 2018, and no methodology details are currently available for this location.",
+  "format": "declarative",
+  "id": "socrata.cz2xtuqb.d97da249",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Pedestrian & Cycling Cordon Counts",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "pedestrian",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.data.act.gov.au/d/cz2x-tuqb",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "cz2x-tuqb",
+    "sourceDomain": "www.data.act.gov.au",
+    "updateStrategy": "poll"
+  }
+}

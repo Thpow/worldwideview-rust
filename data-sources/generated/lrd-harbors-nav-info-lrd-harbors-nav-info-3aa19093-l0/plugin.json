@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/4FvO6ibkYSAYISJc/arcgis/rest/services/LRD_Harbors_NAV_INFO/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LRD_Harbors_NAV_INFO' from 'LRD_Harbors_NAV_INFO'. Harbor and channel information for U.S. Army Corps of Engineers Great Lakes District",
+  "format": "declarative",
+  "id": "arcgis.3aa19093fb08.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "LRD Harbors NAV INFO",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3aa19093fb084866a76aebf155535b59",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3aa19093fb084866a76aebf155535b59",
+    "layerName": "LRD_Harbors_NAV_INFO",
+    "license": "see upstream item/service terms",
+    "modified": 1738004477000,
+    "numViews": 14543,
+    "owner": "LRBUSACE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/4FvO6ibkYSAYISJc/arcgis/rest/services/LRD_Harbors_NAV_INFO/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/DRQySz3VhPgOv7Bo/arcgis/rest/services/Glaciers_Over_Time/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '2015 Glacier' from 'Glaciers Over Time'. Glacier National Park (Montana) time series of glacier footprint over time. Data courtesy USGS: https://www.usgs.gov/data/glacier-margin-time-series-1966-1998-2005-2015-named-glaciers-glacier-national-park-mt-usa. Also this data from Little Ice Age: https://www.sciencebase.gov/catalog/item/5b1564ebe4b092d9651e1cee",
+  "format": "declarative",
+  "id": "arcgis.7bfcf0455eff.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Glaciers Over Time \u2014 2015 Glacier",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7bfcf0455eff4fdcb22ecadd4237c5f4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7bfcf0455eff4fdcb22ecadd4237c5f4",
+    "layerName": "2015 Glacier",
+    "license": "see upstream item/service terms",
+    "modified": 1689184576000,
+    "numViews": 6160,
+    "owner": "CN0401@mt.gov_MTDNRC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/DRQySz3VhPgOv7Bo/arcgis/rest/services/Glaciers_Over_Time/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/s047i49VH0D2nqIM/arcgis/rest/services/WA_WindFarm_Search/FeatureServer/267/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WA_WindFarm_Search' from 'WA_WindFarm_Search'. This ellipsoid polygon delineates the area where you can search for a wind farm.",
+  "format": "declarative",
+  "id": "arcgis.2900a998122a.l267",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "WA WindFarm Search",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2900a998122a4d80b5b9d55ce13d7f65",
+    "arcgisLayerId": 267,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2900a998122a4d80b5b9d55ce13d7f65",
+    "layerName": "WA_WindFarm_Search",
+    "license": "see upstream item/service terms",
+    "modified": 1716950902000,
+    "numViews": 4555,
+    "owner": "mike@enhar.com.au",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/s047i49VH0D2nqIM/arcgis/rest/services/WA_WindFarm_Search/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

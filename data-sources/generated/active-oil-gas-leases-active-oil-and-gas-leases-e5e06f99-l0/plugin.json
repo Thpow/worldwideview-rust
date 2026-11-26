@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Active_Oil_Gas_Leases/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Active Oil and Gas Leases' from 'Active Oil Gas Leases'. Feb 2020. Oil and gas leases",
+  "format": "declarative",
+  "id": "arcgis.e5e06f993385.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Active Oil Gas Leases \u2014 Active Oil and Gas Leases",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e5e06f9933854a0d830f2cbdfe88a309",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e5e06f9933854a0d830f2cbdfe88a309",
+    "layerName": "Active Oil and Gas Leases",
+    "license": "see upstream item/service terms",
+    "modified": 1590503964000,
+    "numViews": 10302,
+    "owner": "mconway",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Active_Oil_Gas_Leases/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

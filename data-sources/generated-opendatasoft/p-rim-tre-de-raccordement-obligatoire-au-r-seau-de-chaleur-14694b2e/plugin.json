@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/eg_raccordement_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es comprend, \u00e0 l'\u00e9chelle de Bordeaux M\u00e9tropole, les p\u00e9rim\u00e8tres au sein desquels le raccordement au r\u00e9seau de chaleur urbain est obligatoire. Certaines d\u00e9rogations sont envisageables sous conditions tr\u00e8s strictes, et s'\u00e9valuent au cas par cas. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "classement": "classement",
+      "deliberation": "deliberation",
+      "geom_err": "geom_err",
+      "gestionnaire": "gestionnaire",
+      "gid": "gid",
+      "libelle": "libelle",
+      "nature": "nature"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.egraccordements.14694b2e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tre de raccordement obligatoire au r\u00e9seau de chaleur urbain",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "eg_raccordement_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/eg_raccordement_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

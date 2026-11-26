@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.imas.utas.edu.au/geoserver/seamap/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=SeamapAus_NAT_CoastalWaterways_geomorphic&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This record describes a single aggregated dataset of the geomorphic habitat environment (facies) for Australia's 7 states and territories: New South Wales, Victoria, Tasmania, Queensland, Northern Territory, South Australia, Western Australia. The classification system contains 12 easily identifiable and representative environments: Barrier/back-barrier, Bedrock, Central Basin, Channel, Coral, Flood- and Ebb-tide Delta, Fluvial (bay-head) Delta, Intertidal Flats, Mangrove, Rocky Reef, Saltmarsh/Saltflat, Tidal Sand Banks (and Unassigned). These types represent habitats found across all coastal systems in Australia. For the New South Wales region, 134 coastal waterways are described. Most of the estuaries of New South Wales are under intense land use pressure with approximately 80% of the S",
+  "format": "declarative",
+  "id": "ckan-open.australia.137c6bc0d5",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Australian Coastal Waterways geomorphic habitat mapping (national aggregated product)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "australian-coastal-waterways-geomorphic-habitat-mapping-national-aggregated-product",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoserver.imas.utas.edu.au/geoserver/seamap/wfs?version=1.0.0&request=GetFeature&typeName=SeamapAus_NAT_CoastalWaterways_geomorphic&outputFormat=SHAPE-ZIP",
+    "license": "notspecified",
+    "modified": "2025-06-23T09:43:49.809357",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "283506f0-3934-48a7-b77f-34a42fb7a014",
+    "resourceName": "SHAPE-ZIP",
+    "resourceUrl": "https://geoserver.imas.utas.edu.au/geoserver/seamap/wfs?version=1.0.0&request=GetFeature&typeName=SeamapAus_NAT_CoastalWaterways_geomorphic&outputFormat=SHAPE-ZIP",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "SeamapAus_NAT_CoastalWaterways_geomorphic",
+    "wfsVersion": "2.0.0"
+  }
+}

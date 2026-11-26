@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/SbxFMy5nFd6wmwCw/arcgis/rest/services/Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Virginia Power Transmission Lines' from 'Electrical Power Transmission Lines - Virginia'. This feature layer depicts electric power transmission lines clipped to Virginia Boundary. Source data from Homeland Infrastructure Foundation-Level Data (HIFLD). ",
+  "format": "declarative",
+  "id": "arcgis.e299d26453bc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Electrical Power Transmission Lines - Virginia \u2014 Virginia Power Transmission Lines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e299d26453bc4a7e99260f72df854ff0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e299d26453bc4a7e99260f72df854ff0",
+    "layerName": "Virginia Power Transmission Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1729112114000,
+    "numViews": 16426,
+    "owner": "april.nimary_VADEQ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/SbxFMy5nFd6wmwCw/arcgis/rest/services/Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

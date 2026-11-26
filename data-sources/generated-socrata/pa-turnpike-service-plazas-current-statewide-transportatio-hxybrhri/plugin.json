@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.pa.gov/resource/hxyb-rhri.json?$limit=5000"
+  },
+  "description": "Location of the Service Plazas or Rest Areas that have different services available besides only restrooms along the Pennsylvania Turnpikes Routes 76 and 476. Going East, West and Both Directions.",
+  "format": "declarative",
+  "id": "socrata.hxybrhri.d0ffddc6",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "PA Turnpike Service Plazas Current Statewide Transportation",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "transportation",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.pa.gov/d/hxyb-rhri",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "hxyb-rhri",
+    "sourceDomain": "data.pa.gov",
+    "updateStrategy": "poll"
+  }
+}

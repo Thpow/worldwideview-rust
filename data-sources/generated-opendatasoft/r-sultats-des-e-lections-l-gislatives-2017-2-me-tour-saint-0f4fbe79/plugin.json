@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/resultats-des-elections-legislatives-2017-2eme-tour-saint-jacques-de-la-lande/exports/json?limit=5000"
+  },
+  "description": " R\u00e9sultats d\u00e9taill\u00e9s pour Saint-Jacques de la Lande pour le deuxi\u00e8me tour des \u00e9lections l\u00e9gislatives de 2017, par bureau de vote, au format CSV. A la fin du fichier, des totaux sont effectu\u00e9s par canton, et par lieu de vote. Information : li : lieu vi : ville Attention : les lieux de votes peuvent varier d'une \u00e9lection \u00e0 l'autre, ainsi que le d\u00e9coupage des cantons et circonscriptions. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_election",
+    "latitude": "coordonnees_geo.lat",
+    "longitude": "coordonnees_geo.lon",
+    "properties": {
+      "adresse_lieu": "adresse_lieu",
+      "code_election": "code_election",
+      "date_election": "date_election",
+      "niveau_detail": "niveau_detail",
+      "nom_election": "nom_election",
+      "nom_lieu": "nom_lieu",
+      "numero_du_bureau_de_vote": "numero_du_bureau_de_vote",
+      "numero_tour": "numero_tour"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.resultatsdeselectionslegislatives201.0f4fbe79",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9sultats des \u00e9lections l\u00e9gislatives 2017 - 2\u00e8me tour - Saint-Jacques de la Lande",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "resultats-des-elections-legislatives-2017-2eme-tour-saint-jacques-de-la-lande",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geo",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/resultats-des-elections-legislatives-2017-2eme-tour-saint-jacques-de-la-lande/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

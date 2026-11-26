@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qchgHH9IIeiivY5M/arcgis/rest/services/Climate_Vulnerabilities_for_Rota_and_Tinian_CNMI/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Rota_Tinian_ClimateEvents' from 'Climate Vulnerabilities for Rota and Tinian CNMI'. This dataset contains 28 features that correspond to areas impacted by historic climate extremes on the islands of Rota and Tinian, CNMI. The data was created as part of the Climate Vulnerability Assessment for Rota and Tinian (2015 ClimateCNMI.net)",
+  "format": "declarative",
+  "id": "arcgis.00e6fd92c1c7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Climate Vulnerabilities for Rota and Tinian CNMI \u2014 Rota Tinian Climate Events",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "00e6fd92c1c746759a047a462e030b07",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=00e6fd92c1c746759a047a462e030b07",
+    "layerName": "Rota_Tinian_ClimateEvents",
+    "license": "see upstream item/service terms",
+    "modified": 1459475082000,
+    "numViews": 5524,
+    "owner": "CRMOGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qchgHH9IIeiivY5M/arcgis/rest/services/Climate_Vulnerabilities_for_Rota_and_Tinian_CNMI/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

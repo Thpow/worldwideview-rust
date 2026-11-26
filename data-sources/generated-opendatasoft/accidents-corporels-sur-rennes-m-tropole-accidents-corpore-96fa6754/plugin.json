@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/accidents_corporels/exports/json?limit=5000"
+  },
+  "description": "Cette couche de donn\u00e9es localise les accidents corporels de la circulation sur le territoire de Rennes M\u00e9tropole. Voir la g\u00e9n\u00e9alogie pour comprendre comment cette couche est constitu\u00e9e. La validit\u00e9 des exploitations statistiques qui peuvent \u00eatre faites \u00e0 partir de cette base d\u00e9pend des modes de v\u00e9rifications propres dans le domaine d\u2019application de la s\u00e9curit\u00e9 routi\u00e8re et notamment d\u2019une connaissance pr\u00e9cise des d\u00e9finitions aff\u00e9rentes \u00e0 chaque variable utilis\u00e9e. Pour toute exploitation, il est important de prendre notamment connaissance de la structure de la fiche BAAC ainsi que du guide d\u2019utilisation de la codification du bulletin d\u2019analyse des accidents corporels de la circulation. D\u00e9finitions du fichier national des donn\u00e9es BAAC (Bulletins d\u2019Analyse des Accidents Corporels de la circula",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomv",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "accident": "accident",
+      "code_insee": "code_insee",
+      "date": "date",
+      "gml_id": "gml_id",
+      "heure": "heure",
+      "jsem": "jsem",
+      "objectid": "objectid",
+      "unite_pv": "unite_pv"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.accidentscorporels.96fa6754",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "opendatasoft"
+  ],
+  "name": "Accidents corporels sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "accidents_corporels",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/accidents_corporels/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/DzCDf9ACTMZgB0Wd/arcgis/rest/services/AAIR_Sensor_Placement_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GRS915' from 'AAIR Sensor Placement_WFL1'. Feature layer covering Michigan for the Detroit AAIR Drone Dome project.",
+  "format": "declarative",
+  "id": "arcgis.99d3a24b0f14.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "AAIR Sensor Placement \u2014 Grs915",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "99d3a24b0f144744a48b99d3c914c014",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=99d3a24b0f144744a48b99d3c914c014",
+    "layerName": "GRS915",
+    "license": "see upstream item/service terms",
+    "modified": 1795616918000,
+    "numViews": 14108,
+    "owner": "jacob.hogue_ASL_PROD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/DzCDf9ACTMZgB0Wd/arcgis/rest/services/AAIR_Sensor_Placement_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

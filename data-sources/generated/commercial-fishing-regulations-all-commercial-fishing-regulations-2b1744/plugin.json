@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geospatial.mpi.govt.nz/portal/rest/services/MARINE/CommercialFishing/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'All Commercial Fishing Regulations' from 'Commercial Fishing Regulations'. Commercial Fishing Regulations represent Commercial Fishing prohibitions and restrictions within New Zealand\u2019s Exclusive Economic Zone (EEZ) as per New Zealand Commercial Fishing Regulations legislation for the purpose of Fisheries management.",
+  "format": "declarative",
+  "id": "arcgis.2b174402400c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "All Commercial Fishing Regulations",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2b174402400c4bcd9afd2c86ee93efb9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2b174402400c4bcd9afd2c86ee93efb9",
+    "layerName": "All Commercial Fishing Regulations",
+    "license": "see upstream item/service terms",
+    "modified": 1792035489000,
+    "numViews": 9612,
+    "owner": "MPIGeospatialManagement",
+    "packageVersion": 1,
+    "serviceUrl": "https://geospatial.mpi.govt.nz/portal/rest/services/MARINE/CommercialFishing/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

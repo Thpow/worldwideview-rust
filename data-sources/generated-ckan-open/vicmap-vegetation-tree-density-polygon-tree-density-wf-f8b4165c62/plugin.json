@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Atree_density&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The Vicmap Vegetation Tree Extent dataset was generalised to 2m pixels and then clustering rules were applied to group the data into three density classes (Dense, Medium, Sparse). This classification was a pixel by pixel assessment where a pixel was allocated a density classification based on neighbouring pixels. The raster dataset was then converted to vector. The process of grouping tree cover into density classes simplifies the representation of trees and reduces the complexity of the vector dataset. It is a effective way of representing tree cover. The original raw 20cm raster dataset is maintained as a separate dataset, Vicmap Vegetation Tree Extent.",
+  "format": "declarative",
+  "id": "ckan-open.australia.f8b4165c62",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Vicmap Vegetation - Tree Density Polygon \u2014 TREE Density WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "vicmap-vegetation-tree-density-polygon",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-07-22T07:16:37.369972",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "b66f0d53-311a-46bb-a69d-ef2a322bd338",
+    "resourceName": "TREE_DENSITY WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "open-data-platform:tree_density",
+    "wfsVersion": "2.0.0"
+  }
+}

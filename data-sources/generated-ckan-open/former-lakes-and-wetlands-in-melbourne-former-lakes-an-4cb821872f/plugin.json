@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/former-lakes-and-wetlands-in-melbourne/exports/geojson"
+  },
+  "description": "This shapefile delineates historic water bodies including wetlands, the old Yarra River and Moonee Ponds Creek alignments and lakes (presumably seasonal and generally estuarine). The polygons are digitised from the 1855 map \"Melbourne and its Suburbs\" compiled by James Kearney, draughtsman ; engraved by David Tulloch and James D. Brown. http://handle.slv.vic.gov.au/10381/89107",
+  "format": "declarative",
+  "id": "ckan-open.australia.4cb821872f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Former lakes and wetlands in Melbourne",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "former-lakes-and-wetlands-in-melbourne1",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/former-lakes-and-wetlands-in-melbourne/exports/geojson",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-10-01T14:33:23.124380",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "ba441e7f-19b5-43f3-ace9-2263097d9be9",
+    "resourceName": "Former lakes and wetlands in Melbourne",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/former-lakes-and-wetlands-in-melbourne/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

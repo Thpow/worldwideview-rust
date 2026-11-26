@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/emprise_digue_dt_dict/exports/json?limit=5000"
+  },
+  "description": "Cette couche de lignes a \u00e9t\u00e9 cr\u00e9\u00e9e en s\u00e9lectionnant des objets lin\u00e9aires du R\u00e9f\u00e9rentiel Topographique \u00e0 Grande Echelle (RTGE) de Rennes M\u00e9tropole repr\u00e9sentant les digues g\u00e9r\u00e9es par le service Direction de la Voirie Gestion Trafic S\u00e9curit\u00e9 (DV GTS). Attention, cette couche n'a pas vocation \u00e0 repr\u00e9senter les digues de fa\u00e7on pr\u00e9cise d'un point de vue g\u00e9ographique.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "id_digue": "id_digue",
+      "nom_commune": "nom_commune",
+      "systeme_endiguement": "systeme_endiguement",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.emprisediguedtdict.ba9672bb",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "opendatasoft"
+  ],
+  "name": "Lin\u00e9aire des digues g\u00e9r\u00e9es par Rennes M\u00e9tropole pour l'instruction des DT-DICT",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "emprise_digue_dt_dict",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/emprise_digue_dt_dict/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/bor_ccas_equipements/exports/json?limit=5000"
+  },
+  "description": " Equipements du CCAS de Bordeaux ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_equipement",
+    "latitude": "point_geographique.lat",
+    "longitude": "point_geographique.lon",
+    "properties": {
+      "adr_numero": "adr_numero",
+      "code_equipement": "code_equipement",
+      "code_postal": "code_postal",
+      "collectivite": "collectivite",
+      "commune": "commune",
+      "nom_equipement": "nom_equipement",
+      "nom_voie": "nom_voie",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.borccasequipements.e3d0f58a",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Equipements du CCAS de Bordeaux",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bor_ccas_equipements",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geographique",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/bor_ccas_equipements/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

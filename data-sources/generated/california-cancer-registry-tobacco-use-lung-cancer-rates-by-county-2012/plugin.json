@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/J9jeXlOE0ttzzuBr/arcgis/rest/services/CA_counties_2010_smokingHistory_lungCancer/FeatureServer/48/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CA_counties_2010_vars' from 'California Cancer Registry Tobacco Use & Lung Cancer Rates by County (2012-2021)'. California Cancer Registry county level data for the time periods 2012-2021 and 2017-2021 on smoking history and lung cancer incidence and mortality. Source: CCR (https://www.ccrcal.org/learn-about-ccr/)",
+  "format": "declarative",
+  "id": "arcgis.ca29049de3d4.l48",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CA counties 2010 vars",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ca29049de3d44c2ea9e0caaa423b473a",
+    "arcgisLayerId": 48,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ca29049de3d44c2ea9e0caaa423b473a",
+    "layerName": "CA_counties_2010_vars",
+    "license": "see upstream item/service terms",
+    "modified": 1761931975000,
+    "numViews": 22799,
+    "owner": "lisa.douangchai_cancer",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/J9jeXlOE0ttzzuBr/arcgis/rest/services/CA_counties_2010_smokingHistory_lungCancer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

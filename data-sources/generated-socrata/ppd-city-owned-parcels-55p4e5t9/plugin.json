@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.winnipeg.ca/resource/55p4-e5t9.json?$limit=5000"
+  },
+  "description": "City Owned Paracel that fall under the jurisdiction of the Property, Planning and Development (PPD) Department.  This data is frequently updated based on land acquisitions and sales for the PPD Department  The zoning information has been prepared for the convenience of the user. The City of Winnipeg expressly disclaims any responsibility for errors or omissions. The information does not include any caveats, agreements or encumbrances that may be registered against the land. For more information on zoning, contact Zoning and Permits at ppd-permit@winnipeg.ca (204-986-5140)",
+  "format": "declarative",
+  "id": "socrata.55p4e5t9.9823b49e",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "PPD City Owned Parcels",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "parcel",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.winnipeg.ca/d/55p4-e5t9",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "55p4-e5t9",
+    "sourceDomain": "data.winnipeg.ca",
+    "updateStrategy": "poll"
+  }
+}

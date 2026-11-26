@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/tree-canopies-2019/exports/geojson"
+  },
+  "description": "This dataset contains spatial polygons which represent tree canopy areas across the City of Melbourne. It can be easily mapped using the geometry column. Tree canopy polygons have been derived by ArborCarbon from high-resolution airborne multispectral imagery. ArborCarbon collected this imagery using the ArborCam, a unique 11-band airborne multispectral camera system optimized for the accurate detection of vegetation and subtle changes in vegetation condition. The high-resolution airborne imagery datasets were geometrically corrected and orthorectified using the City of Melbourne\u2019s publicly available 2018 aerial imagery and a Digital Terrain Model supplied by the City. A Digital Surface Model was generated from the acquired imagery for the full extent of the City, enabling the stratificati",
+  "format": "declarative",
+  "id": "ckan-open.australia.620d7f96d6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Tree canopies 2019 \u2014 Tree canopies 2019 Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "tree-canopies-2019",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/tree-canopies-2019",
+    "license": "Other (Open)",
+    "modified": "2024-02-07T21:54:21.226880",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "6157a5f3-358a-449a-b7dc-eeb4d5f5a4d3",
+    "resourceName": "Tree canopies 2019 GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/tree-canopies-2019/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

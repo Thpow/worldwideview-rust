@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/route_grande_circulation/exports/json?limit=5000"
+  },
+  "description": "Extrait de l'Article L110-3 du Code de la Route : \"les routes \u00e0 grande circulation, quelle que soit leur appartenance domaniale, sont les routes qui permettent d'assurer la continuit\u00e9 des itin\u00e9raires principaux et, notamment, le d\u00e9lestage du trafic, la circulation des transports exceptionnels, des convois et des transports militaires et la desserte \u00e9conomique du territoire, et justifient, \u00e0 ce titre, des r\u00e8gles particuli\u00e8res en mati\u00e8re de police de la circulation. La liste des routes \u00e0 grande circulation est fix\u00e9e par d\u00e9cret, apr\u00e8s avis des collectivit\u00e9s et des groupements propri\u00e9taires des voies (d\u00e9cret n\u00b0 2010-578 du 31 mai 2010 fixant la liste des routes \u00e0 grande circulation)\".",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "id": "id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.routegrandecirculation.3b007802",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Routes \u00e0 Grande Circulation (RGC) sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "route_grande_circulation",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/route_grande_circulation/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

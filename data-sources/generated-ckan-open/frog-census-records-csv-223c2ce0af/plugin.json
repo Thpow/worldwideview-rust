@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data-melbournewater.opendata.arcgis.com/api/download/v1/items/07e011c3e36f4b0aa8023d096d5a50a8/csv?layers=0"
+  },
+  "description": "This dataset is a compilation of Frog Census records (citizen science program) and the preceding Frog Watch program for the Port Phillip and Westernport CMA Region. These presence-only records collected in an ad-hoc manner are combined with regional frog records form the Victorian Biodiversity Atlas (VBA) and results of Melbourne Water commissioned surveys for frogs. The latter data are largely targeting threatened species of frog. NOTE: Whilst every effort has been taken in collecting, validating and providing the attached data, Melbourne Water Corporation makes no representations or guarantees as to the accuracy or completeness of this data. Any person or group that uses this data does so at its own risk and should make their own assessment and investigations as to the suitability and/or",
+  "fieldMapping": {
+    "id": "OBJECTID",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "timestamp": "Date"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.223c2ce0af",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Frog Census Records \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "frog-census-records1",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data-melbournewater.opendata.arcgis.com/api/download/v1/items/07e011c3e36f4b0aa8023d096d5a50a8/csv?layers=0",
+    "license": "Other",
+    "modified": "2026-06-25T10:33:00.446220",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "1f8ff955-da7c-4b48-8664-cc841a21be8c",
+    "resourceName": "CSV",
+    "resourceUrl": "https://data-melbournewater.opendata.arcgis.com/api/download/v1/items/07e011c3e36f4b0aa8023d096d5a50a8/csv?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

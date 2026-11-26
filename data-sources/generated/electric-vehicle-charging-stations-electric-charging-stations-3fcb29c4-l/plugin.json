@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/EV_Charging/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Electric_Charging_Stations' from 'Electric Vehicle Charging Stations'. EV charging stations in Broward County",
+  "format": "declarative",
+  "id": "arcgis.3fcb29c47223.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Electric Vehicle Charging Stations \u2014 Electric Charging Stations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3fcb29c472234341bcc6a76196175408",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3fcb29c472234341bcc6a76196175408",
+    "layerName": "Electric_Charging_Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1787586046000,
+    "numViews": 8317,
+    "owner": "resilience_BCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/EV_Charging/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

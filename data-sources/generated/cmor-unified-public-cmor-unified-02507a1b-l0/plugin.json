@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/0OTVzJS4K09zlixn/arcgis/rest/services/CMOR_Unified_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CMOR_Unified' from 'CMOR_Unified_public'. Condition Monitoring Observer Reports on Drought (CMOR-Drought) is a nation-wide service provided by the National Drought Mitigation Center (NDMC), based at the University of Nebraska. CMOR includes photos and reports of drought-related conditions and impacts within the U.S., Puerto Rico, and the U.S. Virgin Islands. For more information visit: go.",
+  "format": "declarative",
+  "id": "arcgis.02507a1b7728.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "CMOR Unified public \u2014 CMOR Unified",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "02507a1b772848b5b11c304e502ddab2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=02507a1b772848b5b11c304e502ddab2",
+    "layerName": "CMOR_Unified",
+    "license": "see upstream item/service terms",
+    "modified": 1765560323000,
+    "numViews": 18580,
+    "owner": "SurveyPublisher-NDMC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/0OTVzJS4K09zlixn/arcgis/rest/services/CMOR_Unified_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

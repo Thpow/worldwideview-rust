@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/useezpolygon/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'useezpolygon' from 'U.S. EEZ Boundary - west coast'. Maritime limits and boundaries of the United States. Shapefile includes: 12nm territorial sea, 24nm contiguous zone, 200nm exclusive economic zone, adjacent international boundaries, and the US/Canada international boundary (on land and through the Great Lakes). (Version 4.1, 9/10/2013)",
+  "format": "declarative",
+  "id": "arcgis.dd089ef1a427.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "U.S. EEZ Boundary - west coast \u2014 useezpolygon",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dd089ef1a4274b5dbe2f230a6ccdd87f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dd089ef1a4274b5dbe2f230a6ccdd87f",
+    "layerName": "useezpolygon",
+    "license": "see upstream item/service terms",
+    "modified": 1668624355000,
+    "numViews": 16907,
+    "owner": "jrudebusch@usgs.gov_USGS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/useezpolygon/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

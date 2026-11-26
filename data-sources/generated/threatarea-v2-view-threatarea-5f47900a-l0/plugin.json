@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/3foZbDxfCo9kcPwP/arcgis/rest/services/threatarea_v2_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'threatarea' from 'threatarea_v2_view'. Tropical cyclone threat areas (sourced from the Bureau of Meterology). This layer is available in the Australian Tree Crop Map: Severe Weather App, for full functionality please launch the app here: https://experience.arcgis.com/experience/d05d3a711d32406c8295b4f864c6bc34/",
+  "format": "declarative",
+  "id": "arcgis.5f47900a8ebd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "threatarea view \u2014 threatarea",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5f47900a8ebd436da524f2c5aac32a22",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5f47900a8ebd436da524f2c5aac32a22",
+    "layerName": "threatarea",
+    "license": "see upstream item/service terms",
+    "modified": 1777500558000,
+    "numViews": 14511,
+    "owner": "AARSC_UNE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/3foZbDxfCo9kcPwP/arcgis/rest/services/threatarea_v2_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

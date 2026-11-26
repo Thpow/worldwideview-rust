@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/r8z6f1eNwEcppkVd/arcgis/rest/services/Verde_River_Watershed/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Spring Reported' from 'Verde River Watershed'. Springs in the Verde River watershed reported by the Springs Stewardship Institute. Sensitive data are not included.",
+  "format": "declarative",
+  "id": "arcgis.5864142f56d7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Verde River Watershed \u2014 Spring Reported",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5864142f56d7441da3d37e2e234608ef",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5864142f56d7441da3d37e2e234608ef",
+    "layerName": "Spring Reported",
+    "license": "see upstream item/service terms",
+    "modified": 1677721851000,
+    "numViews": 10765,
+    "owner": "springstewardship",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/r8z6f1eNwEcppkVd/arcgis/rest/services/Verde_River_Watershed/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

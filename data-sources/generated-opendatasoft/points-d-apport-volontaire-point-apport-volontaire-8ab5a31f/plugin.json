@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/point_apport_volontaire/exports/json?limit=5000"
+  },
+  "description": " Les PAV (points d\u2019apport volontaire) correspondent aux conteneurs dans lesquels les usagers d\u00e9posent leurs d\u00e9chets recyclables (verre, tri et carton) ou encore leurs TLC (textiles, linge de maison et chaussures). Ce parc de contenants est g\u00e9r\u00e9 (placement, vidange et entretien) par le service Collecte et Valorisation des D\u00e9chets de l'Eurom\u00e9tropole de Strasbourg. Les conteneurs sont r\u00e9partis dans les communes sur l\u2019espace public. Les conteneurs sont caract\u00e9ris\u00e9s par le type de d\u00e9chets collect\u00e9s (tri, verre, carton et TLC). Le grand public et les agents de l'Eurom\u00e9tropole ont acc\u00e8s \u00e0 la localisation des PAV en place sur le domaine public. Seuls les agents en charge de la collecte et valorisation des d\u00e9chets ont acc\u00e8s \u00e0 tous les PAV qu'ils soient sur le domaine public ou priv\u00e9, retir\u00e9, en pro",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "num_emplacement",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "flux": "flux",
+      "localisation": "localisation",
+      "num_emplacement": "num_emplacement",
+      "quartier": "quartier",
+      "statut": "statut",
+      "type_entite": "type_entite",
+      "volume": "volume"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointapportvolontaire.8ab5a31f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Points d'apport volontaire",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "point_apport_volontaire",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/point_apport_volontaire/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

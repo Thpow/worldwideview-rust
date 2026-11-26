@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/chFtbDhOWTyv6vVj/arcgis/rest/services/Airfield_Base/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Buildings' from 'Airfield Base'. Airfield base map with existing and future layers",
+  "format": "declarative",
+  "id": "arcgis.955a017274ff.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Airfield Base \u2014 Buildings",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "955a017274ff433f9564b9d13dd94a90",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=955a017274ff433f9564b9d13dd94a90",
+    "layerName": "Buildings",
+    "license": "see upstream item/service terms",
+    "modified": 1637536774000,
+    "numViews": 18013,
+    "owner": "chelsea.seiterweatherford_dia",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/chFtbDhOWTyv6vVj/arcgis/rest/services/Airfield_Base/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

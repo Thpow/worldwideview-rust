@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/zae_plae_2024/exports/json?limit=5000"
+  },
+  "description": "Programme Local de l'Am\u00e9nagement Economique (PLAE) 2024. Donn\u00e9e des cartes des zones d'activit\u00e9s du document cadre adopt\u00e9 par Rennes M\u00e9tropole le 26/09/2024. Le PLAE vise un d\u00e9veloppement des entreprises sur le territoire au regard de la transition \u00e9cologique et de la pr\u00e9servation du foncier en limitant l'\u00e9talement urbain. Un diagnostic a permis d'\u00e9tablir que 65 ha. doivent \u00eatre produits au cours des dix prochaines ann\u00e9es. 60% de cette surface sera issue du renouvellement et de la densification des zones d'activit\u00e9s \u00e9conomiques existantes. La cr\u00e9ation de nouvelles zones sera ainsi limit\u00e9e. Il s'agit de revoir les fa\u00e7ons d'occuper l\u2019espace, plus dense et de le reconfigurer \u00e0 de nouvelles pratiques (r\u00e9habiliter les b\u00e2timents, changements d'usages, mise en commun d'\u00e9quipements et services\u2026). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_com",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "etape": "etape",
+      "etat": "etat",
+      "gml_id": "gml_id",
+      "idza": "idza",
+      "nom_com": "nom_com",
+      "nomza": "nomza",
+      "vocation": "vocation"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zaeplae2024.88610113",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Zones d'activit\u00e9s du Programme Local de l'Am\u00e9nagement Economique (PLAE) 2024 de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zae_plae_2024",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/zae_plae_2024/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

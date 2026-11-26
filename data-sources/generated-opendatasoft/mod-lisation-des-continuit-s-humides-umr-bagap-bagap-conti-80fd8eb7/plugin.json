@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/bagap_continuite_ecologique_humide/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones repr\u00e9sente un indice de d\u00e9placement calcul\u00e9 \u00e0 partir des volumes de d\u00e9placement \u00e0 l'aide d'un d\u00e9placement maximal de 250m pour l'expression de continuit\u00e9s \u00e9cologiques humides. La mod\u00e9lisation des continuit\u00e9s \u00e9cologiques permet d\u2019identifier et de qualifier finement les corridors \u00e9cologiques, et constitue un outil int\u00e9ressant pour la caract\u00e9risation de la trame verte et bleue \u00e0 l\u2019\u00e9chelle locale. Des travaux d\u2019analyse cartographique ont \u00e9t\u00e9 men\u00e9s par l\u2019UMR BAGAP de l\u2019INRAE pour Rennes M\u00e9tropole, au service de la connaissance du territoire et dans l\u2019optique d\u2019alimenter la strat\u00e9gie biodiversit\u00e9 et eau m\u00e9tropolitaine. Ils ont donn\u00e9 lieu \u00e0 la production de deux outils cartographiques : l\u2019analyse des continuit\u00e9s bois\u00e9es et humides, et le grain bocager. La mod\u00e9lisation de",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "dn": "dn",
+      "gml_id": "gml_id",
+      "id": "id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bagapcontinuiteecologiquehumide.80fd8eb7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Mod\u00e9lisation des continuit\u00e9s humides (UMR BAGAP)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bagap_continuite_ecologique_humide",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/bagap_continuite_ecologique_humide/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/quartiers_elus_2026/exports/json?limit=5000"
+  },
+  "description": " Cette carte pr\u00e9sente les p\u00e9rim\u00e8tres g\u00e9ographiques et les noms des 13 \u00e9lus.es adjoints.es de quartier de la Ville de Strasbourg. Les jeux complets des plans sont t\u00e9l\u00e9chargeables depuis l'onglet Export au niveau des Exports alternatifs. Voir en 3D ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "district_code": "district_code",
+      "nom": "nom",
+      "nom_elu": "nom_elu"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.quartierselus2026.563d9283",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tres des 13 adjoints.es de quartiers de la Ville de Strasbourg",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "quartiers_elus_2026",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/quartiers_elus_2026/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

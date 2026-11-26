@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/M6zu9I5Mi62A0yQO/arcgis/rest/services/SADC_Incidents/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Outbreaks' from 'SADC_Incidents'. zz",
+  "format": "declarative",
+  "id": "arcgis.66781b662266.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "SADC Incidents \u2014 Outbreaks",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "66781b662266469faad1dd5f0f5491cb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=66781b662266469faad1dd5f0f5491cb",
+    "layerName": "Outbreaks",
+    "license": "see upstream item/service terms",
+    "modified": 1783500546000,
+    "numViews": 22521,
+    "owner": "mkitsi_GovBW",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/M6zu9I5Mi62A0yQO/arcgis/rest/services/SADC_Incidents/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/base-des-zones-demploi/exports/json?limit=5000"
+  },
+  "description": " [Situation au 1er janvier 2026] Une zone d'emploi est un espace g\u00e9ographique \u00e0 l'int\u00e9rieur duquel la plupart des actifs r\u00e9sident et travaillent, et dans lequel les \u00e9tablissements peuvent trouver l'essentiel de la main d'\u0153uvre n\u00e9cessaire pour occuper les emplois offerts. Le d\u00e9coupage en zones d'emploi constitue une partition du territoire adapt\u00e9e aux \u00e9tudes locales sur le march\u00e9 du travail. Il sert de r\u00e9f\u00e9rence pour la diffusion des taux de ch\u00f4mage localis\u00e9s et des estimations d'emplois. Le zonage d\u00e9finit aussi des territoires pertinents pour les diagnostics locaux et peut guider la d\u00e9limitation de territoires pour la mise en \u0153uvre des politiques territoriales initi\u00e9es par les pouvoirs publics ou les acteurs locaux. Ce zonage est d\u00e9fini \u00e0 la fois pour la France m\u00e9tropolitaine et les DOM. L",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "codgeo",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codgeo": "codgeo",
+      "dep": "dep",
+      "libgeo": "libgeo",
+      "libze2020": "libze2020",
+      "reg": "reg",
+      "ze2020": "ze2020"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.basedeszonesdemploi.fff6fe15",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Base des zones d'emploi (composition communale)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "base-des-zones-demploi",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/base-des-zones-demploi/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/nom_voies_breton/exports/json?limit=5000"
+  },
+  "description": "Ya d\u2019ar brezhoneg (en breton Oui \u00e0 la langue bretonne) est une campagne men\u00e9e par l\u2019Office public de la langue bretonne visant \u00e0 promouvoir et d\u00e9velopper l\u2019usage de la langue bretonne dans la vie quotidienne des habitants de la Bretagne historique, dans le monde associatif, professionnel ou des collectivit\u00e9s territoriales. Les communes signataires de la charte Ya d'ar Brezhoneg des collectivit\u00e9s doivent remplir un contrat d'objectifs choisis parmi une liste de quarante actions. L'une d'entre elle est la d\u00e9nomination des voies bilingue breton-fran\u00e7ais, visant \u00e0 mettre en place des plaques de rues sur l'ensemble du territoire.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denom_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "denom_br": "denom_br",
+      "denom_fr": "denom_fr",
+      "gml_id": "gml_id",
+      "id_voie": "id_voie",
+      "intitule_br": "intitule_br",
+      "intitule_fr": "intitule_fr"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.nomvoiesbreton.c0151dea",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Noms de voies en breton sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "nom_voies_breton",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/nom_voies_breton/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/maisons-du-velo-ile-de-france-mobilites/exports/json?limit=5000"
+  },
+  "description": " Une Maison du V\u00e9lo est un local physique qui assure une forte visibilit\u00e9 et un acc\u00e8s simplifi\u00e9 \u00e0 une large gamme de services v\u00e9los. Ces espaces ont \u00e9t\u00e9 imagin\u00e9 comme des lieux de vie, conviviaux et inclusifs, o\u00f9 chacun pourra trouver des conseils, des formations et des services adapt\u00e9s \u00e0 ses besoins, qu\u2019il soit r\u00e9ticent ou cycliste exp\u00e9riment\u00e9. Dans chaque Maison du V\u00e9lo vous trouverez : Des services v\u00e9lo disponibles toute l\u2019ann\u00e9e : un relais d\u2019information, des accompagnements personnalis\u00e9s pour les professionnels et personnes \u00e0 besoins sp\u00e9cifiques, essais, location (courte et longue dur\u00e9e), r\u00e9paration des V\u00e9ligo et des v\u00e9los personnels en auto-r\u00e9paration. Des rendez-vous ponctuels \u00e0 ne pas manquer anim\u00e9s par les acteurs locaux associatifs comme professionnels : r\u00e9paration des v\u00e9los perso",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_site",
+    "latitude": "pointgeo.lat",
+    "longitude": "pointgeo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_insee": "code_insee",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "date": "date",
+      "departement": "departement",
+      "identifiant": "identifiant",
+      "nom_du_site": "nom_du_site"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.maisonsduveloiledefrancemobilites.a69a0810",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Maisons du v\u00e9lo \u00cele-de-France Mobilit\u00e9s et Points de location V\u00e9ligo Location",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "maisons-du-velo-ile-de-france-mobilites",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "pointgeo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/maisons-du-velo-ile-de-france-mobilites/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

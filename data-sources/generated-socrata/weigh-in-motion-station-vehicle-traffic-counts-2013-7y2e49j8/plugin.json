@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.ny.gov/resource/7y2e-49j8.json?$limit=5000"
+  },
+  "description": "This data set is a list of daily vehicle counts, in each direction, taken at the weigh-in-motion (WIM) stations operated by the New York State Department of Transportation (NYSDOT) during the 2013 calendar year.  Daily totals by direction are provided, as well as totals in each of 13 vehicle-type classes, and latitude-longitude locations of each station.",
+  "format": "declarative",
+  "id": "socrata.7y2e49j8.d7271ec6",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Weigh-In-Motion Station Vehicle Traffic Counts \u2014 2013",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "electric vehicle charging station",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.ny.gov/d/7y2e-49j8",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "7y2e-49j8",
+    "sourceDomain": "data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

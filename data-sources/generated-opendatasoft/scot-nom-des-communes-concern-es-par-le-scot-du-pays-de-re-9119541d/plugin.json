@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/scot-nom-des-communes-concernees-par-le-scot-du-pays-de-rennes/exports/json?limit=5000"
+  },
+  "description": "La couche de points permet d'afficher sur le Document d'Orientations et d'Objectifs du SCoT du Pays de Rennes le nom des communes composant ce dernier. Cette donn\u00e9e est \u00e0 utiliser avec les autres couches constituant le SCoT du Pays de Rennes. Elle est \u00e0 consulter \u00e0 l'\u00e9chelle du 1:50000\u00e8me.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomcom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codgeo": "codgeo",
+      "gml_id": "gml_id",
+      "nomcom": "nomcom",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.scotnomdescommunesconcerneesparlesco.9119541d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "SCoT - Nom des communes concern\u00e9es par le SCoT du Pays de Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "scot-nom-des-communes-concernees-par-le-scot-du-pays-de-rennes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/scot-nom-des-communes-concernees-par-le-scot-du-pays-de-rennes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

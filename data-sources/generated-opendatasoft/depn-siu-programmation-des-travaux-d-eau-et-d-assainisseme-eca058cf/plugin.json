@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/dmepn_sicep_programme/exports/json?limit=5000"
+  },
+  "description": " Cette carte repr\u00e9sente la programmation des travaux d\u2019eau et d\u2019assainissement (travaux en cours ou \u00e0 venir) sous l\u2019autorit\u00e9 du Service Ing\u00e9nierie Urbaine avec un descriptif sommaire d\u2019information. Attention : L\u2019emprise des travaux est fournie \u00e0 titre indicative et ne saurait engager la responsabilit\u00e9 de l\u2019auteur. Les emprises peuvent \u00e9voluer en fonction des besoins et n\u00e9cessit\u00e9s de r\u00e9alisation. L\u2019utilisation des donn\u00e9es est soumise \u00e0 autorisation. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "designation_operation",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "coordination_travaux": "coordination_travaux",
+      "designation_operation": "designation_operation",
+      "entreprise": "entreprise",
+      "fichetimestamp": "fichetimestamp",
+      "maitre_oeuvre": "maitre_oeuvre",
+      "montant": "montant",
+      "num_emprise": "num_emprise",
+      "surveillant_travaux": "surveillant_travaux"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dmepnsicepprogramme.eca058cf",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "DEPN \u2013 SIU \u2013 Programmation des travaux d\u2019eau et d\u2019assainissement",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dmepn_sicep_programme",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/dmepn_sicep_programme/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

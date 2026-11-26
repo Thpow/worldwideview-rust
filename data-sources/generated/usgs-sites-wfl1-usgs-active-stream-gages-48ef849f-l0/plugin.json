@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/0EOqWPtpCmgQr2ay/arcgis/rest/services/USGS_Sites_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USGS Active Stream Gages' from 'USGS Sites_WFL1'. stream gage sites, snow survey sites, groundwater wells, weather stations",
+  "format": "declarative",
+  "id": "arcgis.48ef849fc7f8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "USGS Sites \u2014 USGS Active Stream Gages",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "48ef849fc7f845dfa8feaf05856e04b9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=48ef849fc7f845dfa8feaf05856e04b9",
+    "layerName": "USGS Active Stream Gages",
+    "license": "see upstream item/service terms",
+    "modified": 1607642093000,
+    "numViews": 20472,
+    "owner": "coagis_org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/0EOqWPtpCmgQr2ay/arcgis/rest/services/USGS_Sites_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

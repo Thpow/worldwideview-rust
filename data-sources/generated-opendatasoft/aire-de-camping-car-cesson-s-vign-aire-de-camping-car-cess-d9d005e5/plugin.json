@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/aire-de-camping-car-cesson-sevigne/exports/json?limit=5000"
+  },
+  "description": " Localisation de l'aire de camping car situ\u00e9e \u00e0 Cesson-S\u00e9vign\u00e9. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_insee": "code_insee",
+      "commune": "commune",
+      "emplacements": "emplacements",
+      "equipement": "equipement",
+      "prix": "prix",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.airedecampingcarcessonsevigne.d9d005e5",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Aire de camping car - Cesson-S\u00e9vign\u00e9",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aire-de-camping-car-cesson-sevigne",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/aire-de-camping-car-cesson-sevigne/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

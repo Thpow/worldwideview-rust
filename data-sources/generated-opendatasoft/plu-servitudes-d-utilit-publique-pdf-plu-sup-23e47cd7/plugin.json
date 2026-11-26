@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/plu_sup/exports/json?limit=5000"
+  },
+  "description": " Cette carte permet de consulter le PLU de l'Eurom\u00e9tropole. Les documents opposables sont consultables sous forme de planches PDF . Plan Local d'Urbanisme (PLU) de l\u2019Eurom\u00e9tropole approuv\u00e9 en Conseil d\u2019Eurom\u00e9tropole du 6 f\u00e9vrier 2026. Mise \u00e0 jour n\u00b02 des annexes du 1er octobre 2026. Le PLU est le projet de territoire de l\u2019Eurom\u00e9tropole de Strasbourg \u00e0 l\u2019horizon 2030. Il est aussi un outil r\u00e9glementaire qui fixe les r\u00e8gles de la vocation du sol. Plus d'information sur strasbourg.eu ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "echelle": "echelle",
+      "num_planche": "num_planche",
+      "taille_mo": "taille_mo",
+      "url_pdf": "url_pdf"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.plusup.23e47cd7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PLU - Servitudes d'utilit\u00e9 publique (PDF)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plu_sup",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/plu_sup/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

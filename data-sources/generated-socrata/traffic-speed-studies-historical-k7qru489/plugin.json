@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.cambridgema.gov/resource/k7qr-u489.json?$limit=5000"
+  },
+  "description": "The Traffic, Parking &Transportation department has conducted over 600 speed studies since 1987. Some locations have been studied more than once. The speed of each passing vehicle is recorded by radar for an hour each in the morning rush hour, evening rush hour, and midday. From these results, we find the 85th percentile speed for each one-hour period. The 85th percentile speed describes a speed that 85% of drivers are traveling slower than (and 15% of people are driving faster than). Traffic engineers use 85th percentile speed for most traffic safety analyses and design standards. In this dataset, the speed reported is the highest 85th percentile speed for all three one-hour periods studied.",
+  "format": "declarative",
+  "id": "socrata.k7qru489.7e4428dd",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Traffic Speed Studies (Historical)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic crash",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/k7qr-u489",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "k7qr-u489",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

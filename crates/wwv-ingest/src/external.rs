@@ -2,7 +2,9 @@ use crate::support::{
     parse_auto_csv, parse_csv_records, parse_json_bytes, BytesParser, CsvRecordMapping, HttpSource,
     JsonRecordMapping,
 };
-use crate::xml_feeds::{parse_gdacs_rss, parse_ndbc_stations, parse_unesco_world_heritage};
+use crate::xml_feeds::{
+    parse_gdacs_rss, parse_georss, parse_ndbc_stations, parse_unesco_world_heritage,
+};
 use crate::{EntitySource, IngestError};
 use serde_json::Value;
 use std::fs;
@@ -94,15 +96,20 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
         }));
     }
 
-    if matches!(format.as_str(), "gdacs-rss" | "ndbc-xml" | "unesco-xml") {
+    if matches!(
+        format.as_str(),
+        "gdacs-rss" | "georss" | "ndbc-xml" | "unesco-xml"
+    ) {
         return Ok(Arc::new(move |bytes| {
-            let text = std::str::from_utf8(bytes).map_err(|err| {
-                IngestError::Malformed(format!("XML payload is not UTF-8: {err}"))
-            })?;
+            let text = match std::str::from_utf8(bytes) {
+                Ok(text) => text.to_owned(),
+                Err(_) => bytes.iter().map(|byte| *byte as char).collect(),
+            };
             Ok(match format.as_str() {
-                "gdacs-rss" => parse_gdacs_rss(text, &plugin_id, limit),
-                "ndbc-xml" => parse_ndbc_stations(text, &plugin_id, limit),
-                "unesco-xml" => parse_unesco_world_heritage(text, &plugin_id, limit),
+                "gdacs-rss" => parse_gdacs_rss(&text, &plugin_id, limit),
+                "georss" => parse_georss(&text, &plugin_id, limit),
+                "ndbc-xml" => parse_ndbc_stations(&text, &plugin_id, limit),
+                "unesco-xml" => parse_unesco_world_heritage(&text, &plugin_id, limit),
                 _ => vec![],
             })
         }));
@@ -370,8 +377,8 @@ mod tests {
             );
         }
         assert!(
-            loaded.len() >= 10_000,
-            "expected generated ArcGIS catalog to remain at 10000+ packages, got {}",
+            loaded.len() >= 16_000,
+            "expected generated ArcGIS catalog to remain at 16000+ packages, got {}",
             loaded.len()
         );
     }
@@ -398,8 +405,8 @@ mod tests {
             );
         }
         assert!(
-            loaded.len() >= 650,
-            "expected generated Socrata catalog to remain at 650+ packages, got {}",
+            loaded.len() >= 1_300,
+            "expected generated Socrata catalog to remain at 1300+ packages, got {}",
             loaded.len()
         );
     }
@@ -451,8 +458,8 @@ mod tests {
             );
         }
         assert!(
-            loaded.len() >= 900,
-            "expected generated OpenDataSoft catalog to remain at 900+ packages, got {}",
+            loaded.len() >= 2_000,
+            "expected generated OpenDataSoft catalog to remain at 2000+ packages, got {}",
             loaded.len()
         );
     }
@@ -487,6 +494,33 @@ mod tests {
     }
 
     #[test]
+    fn generated_ckan_open_packages_have_unique_valid_manifests() {
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../data-sources/generated-ckan-open");
+        if !root.exists() {
+            return;
+        }
+        let loaded = load_external_sources(&root);
+        let mut ids = std::collections::HashSet::new();
+        for source in &loaded {
+            assert!(ids.insert(source.source.manifest().id.clone()));
+            let format = &source
+                .source
+                .manifest()
+                .data_source
+                .as_ref()
+                .unwrap()
+                .format;
+            assert!(matches!(format.as_str(), "json" | "geojson" | "csv"));
+        }
+        assert!(
+            loaded.len() >= 750,
+            "expected generated CKAN open-resource catalog to remain at 750+ packages, got {}",
+            loaded.len()
+        );
+    }
+
+    #[test]
     fn all_source_packages_have_proper_names_and_semantic_visualizations() {
         let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data-sources");
         if !root.exists() {
@@ -495,7 +529,7 @@ mod tests {
         let mut files = Vec::new();
         visit_manifest_files(&root, 0, &mut files);
         assert!(
-            files.len() >= 14_100,
+            files.len() >= 20_500,
             "expected the integrated catalog to remain present, got {} packages",
             files.len()
         );
@@ -503,6 +537,13 @@ mod tests {
         for file in files {
             let text = fs::read_to_string(&file).expect("manifest should be readable");
             let raw: Value = serde_json::from_str(&text).expect("manifest should be valid JSON");
+            let trust = raw.get("trust").and_then(Value::as_str).unwrap_or("");
+            assert!(
+                matches!(trust, "built-in" | "verified" | "unverified"),
+                "{} uses unsupported trust tier {}",
+                file.display(),
+                trust
+            );
             let manifest: PluginManifest =
                 serde_json::from_value(raw).expect("manifest should match the schema");
             let normalized_name: String = manifest

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.ramseycountymn.gov/resource/rqqk-4y8k.json?$limit=5000"
+  },
+  "description": "Ramsey County conducts special permit archery hunts each fall in partnership with the Metro Bowhunters Resource Base. This dataset shares archery harvest totals. The annual hunts have been conducted since 2000. All participating hunters attend a pre-hunt orientation, agree to special hunt rules and pass an archery safety class and shooting proficiency test. Archers may keep their deer or donate the venison to local food shelves. During the hunts, entire parks or portions of a park may be closed.  Archery hunting is the county's preferred method of deer population control.",
+  "format": "declarative",
+  "id": "socrata.rqqk4y8k.236c3a88",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Archery Hunt Totals",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "shootings",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.ramseycountymn.gov/d/rqqk-4y8k",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "rqqk-4y8k",
+    "sourceDomain": "data.ramseycountymn.gov",
+    "updateStrategy": "poll"
+  }
+}

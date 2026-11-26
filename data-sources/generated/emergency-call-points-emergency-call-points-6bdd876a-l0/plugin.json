@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/UllQKGys70oP8aVa/arcgis/rest/services/Emergency_Call_Points/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Emergency Call Points' from 'Emergency Call Points'. Emergency Call Point Locations For Public Website Map",
+  "format": "declarative",
+  "id": "arcgis.6bdd876add6a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Emergency Call Points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6bdd876add6a457c97c0ceb1aebfaaa7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6bdd876add6a457c97c0ceb1aebfaaa7",
+    "layerName": "Emergency Call Points",
+    "license": "see upstream item/service terms",
+    "modified": 1786454598000,
+    "numViews": 4651,
+    "owner": "sam.cooke@warwickdc.gov.uk_Warwickdc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/UllQKGys70oP8aVa/arcgis/rest/services/Emergency_Call_Points/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

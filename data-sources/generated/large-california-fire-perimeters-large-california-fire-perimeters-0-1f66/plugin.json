@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/Large_California_Fire_Perimeters/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Large_California_Fire_Perimeters_0' from 'Large California Fire Perimeters'. This layer is used for the ArcGIS API for JavaScript \"Watch for changes - reactiveUtils\" sample: https://developers.arcgis.com/javascript/latest/sample-code/watch-for-changes/",
+  "format": "declarative",
+  "id": "arcgis.1f662ee0a422.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Large California Fire Perimeters \u2014 Large California Fire Perimeters 0",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1f662ee0a422415d86db135a3b7204f0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1f662ee0a422415d86db135a3b7204f0",
+    "layerName": "Large_California_Fire_Perimeters_0",
+    "license": "see upstream item/service terms",
+    "modified": 1647389685000,
+    "numViews": 24021,
+    "owner": "jsapi_team",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/Large_California_Fire_Perimeters/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

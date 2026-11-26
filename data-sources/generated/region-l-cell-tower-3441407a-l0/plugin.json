@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/EFYIRUToGCsM2IHN/arcgis/rest/services/Region_L/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cell Tower' from 'Region_L'. Upper Coastal Plain, Region L",
+  "format": "declarative",
+  "id": "arcgis.3441407ab96f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Region L \u2014 Cell Tower",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3441407ab96f4efab52965075a83781c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3441407ab96f4efab52965075a83781c",
+    "layerName": "Cell Tower",
+    "license": "see upstream item/service terms",
+    "modified": 1649420897000,
+    "numViews": 5427,
+    "owner": "SWalter_KLF",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/EFYIRUToGCsM2IHN/arcgis/rest/services/Region_L/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

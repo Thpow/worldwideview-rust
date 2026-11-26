@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/z1F5K3NhPAd5urkg/arcgis/rest/services/Smoke_Control_Zones_Updated/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Smoke_Control_Zones_Updated' from 'Smoke_Control_Zones_Updated'. Smoke Control Zones For Armagh City Banbridge Craigavon Borough Council",
+  "format": "declarative",
+  "id": "arcgis.bd491de8486a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Smoke Control Zones Updated",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bd491de8486a4a81914f0198468ae66d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bd491de8486a4a81914f0198468ae66d",
+    "layerName": "Smoke_Control_Zones_Updated",
+    "license": "see upstream item/service terms",
+    "modified": 1614603029000,
+    "numViews": 8142,
+    "owner": "E_Wilson",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/z1F5K3NhPAd5urkg/arcgis/rest/services/Smoke_Control_Zones_Updated/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

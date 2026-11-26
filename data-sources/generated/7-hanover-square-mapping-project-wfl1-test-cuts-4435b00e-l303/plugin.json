@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Oos4pNA2538iVFA1/arcgis/rest/services/7_Hanover_Square_Mapping_Project_WFL1/FeatureServer/303/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Test Cuts' from '7 Hanover Square Mapping Project_WFL1'. SHAARC data aggregated by excavation test cut.",
+  "format": "declarative",
+  "id": "arcgis.4435b00ebb1a.l303",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "7 Hanover Square Mapping Project \u2014 Test Cuts",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4435b00ebb1a4b948499e8268ae53d31",
+    "arcgisLayerId": 303,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4435b00ebb1a4b948499e8268ae53d31",
+    "layerName": "Test Cuts",
+    "license": "see upstream item/service terms",
+    "modified": 1688235615000,
+    "numViews": 6393,
+    "owner": "LPC_AR_Staff",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Oos4pNA2538iVFA1/arcgis/rest/services/7_Hanover_Square_Mapping_Project_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

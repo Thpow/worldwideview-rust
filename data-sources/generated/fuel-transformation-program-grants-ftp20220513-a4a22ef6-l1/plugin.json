@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/FNjlrOFR0aGJ71Tg/arcgis/rest/services/Fuel_Transformation_Program_Grants_Public/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FTP20220513' from 'Fuel Transformation Program Grants'. The Fuel Transformation Program (FTP) provides grant funding for the replacement of qualifying diesel vehicles, vessels, and equipment with new, cleaner versions that have low to no emissions. Grants to support this transition are made available through Michigan's $64.8 million allocation of Volkswagen settlement funds. This data shows the complete",
+  "format": "declarative",
+  "id": "arcgis.a4a22ef65635.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Fuel Transformation Program Grants",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a4a22ef6563540e5b8ef01f8886a4998",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a4a22ef6563540e5b8ef01f8886a4998",
+    "layerName": "FTP20220513",
+    "license": "see upstream item/service terms",
+    "modified": 1793638676000,
+    "numViews": 11267,
+    "owner": "EgleAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/FNjlrOFR0aGJ71Tg/arcgis/rest/services/Fuel_Transformation_Program_Grants_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/eg_equipement_photovoltaique_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente le type d'ouvrages publics, appartenant \u00e0 Bordeaux M\u00e9tropole ou aux communes de la m\u00e9tropole, qui sont couverts de panneaux photovolta\u00efques. Les donn\u00e9es attributaires de ces \u00e9quipements donnent des informations techniques sur les installations et l'\u00e9tat d'avancement des projets des futures installations \u00e0 partir du d\u00e9p\u00f4t de PC ou de la signature de l'AMI. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "cdate": "cdate",
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "insee": "insee",
+      "libelle": "libelle",
+      "mdate": "mdate",
+      "surf_projet": "surf_projet"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.egequipementphotovoltaiques.2cb0bbcf",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Equipements photovolta\u00efques",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "eg_equipement_photovoltaique_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/eg_equipement_photovoltaique_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

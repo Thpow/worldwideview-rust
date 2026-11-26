@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/vieillissement/exports/json?limit=5000"
+  },
+  "description": "Le PLH 2023-2028 et le PLUi, en appui de la d\u00e9marche M\u00e9tropole Amie des Ain\u00e9s, visent \u00e0 r\u00e9pondre \u00e0 la probl\u00e9matique du vieillissement de la population m\u00e9tropolitaine. Ceci en accentuant notamment l'offre de logements adapt\u00e9s, essentiellement de T2 et de T3, \u00e0 r\u00e9aliser de mani\u00e8re pr\u00e9f\u00e9rentielle dans des secteurs favorables identifi\u00e9s \u00e0 proximit\u00e9 des commodit\u00e9s et services du quotidien. Ces secteurs ont aussi \u00e9t\u00e9 d\u00e9finis pour que les espaces publics et ext\u00e9rieurs am\u00e9liorent progressivement les conditions de leur \"marchabilit\u00e9\" (sol, mobilier urbain, \u00e9clairage, s\u00e9curit\u00e9\u2026). La notion de logements adapt\u00e9s renvoie \u00e0 un r\u00e9f\u00e9rentiel qui dispose de recommandations techniques \u00e0 l'int\u00e9rieur des logements, dans les parties communes et aux abords ext\u00e9rieurs imm\u00e9diats des immeubles. Chaque commune a ain",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "etape": "etape",
+      "gml_id": "gml_id",
+      "id_vieillissement": "id_vieillissement",
+      "nom": "nom",
+      "nom_commune": "nom_commune",
+      "num": "num",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.vieillissement.005314e5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Secteurs favorables au vieillissement sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "vieillissement",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/vieillissement/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

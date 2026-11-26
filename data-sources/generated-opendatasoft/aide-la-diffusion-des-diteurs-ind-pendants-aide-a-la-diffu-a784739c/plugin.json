@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/aide-a-la-diffusion-des-editeurs-independants/exports/json?limit=5000"
+  },
+  "description": " L'aide vise \u00e0 accompagner les actions favorisant la diffusion des \u00e9diteurs ind\u00e9pendants, port\u00e9es par des \u00e9diteurs, diffuseurs, associations, biblioth\u00e8ques, etc. L\u2019aide r\u00e9gionale est fix\u00e9e \u00e0 un taux maximum de 50 % de la d\u00e9pense subventionnable HT, dans la limite d\u2019un plafond de 15 000 \u20ac. Sont concern\u00e9s les \u00e9diteurs ind\u00e9pendants franciliens professionnels, engag\u00e9s dans une d\u00e9marche respectueuse de la cha\u00eene du livre, qui font de l\u2019\u00e9dition leur activit\u00e9 principale. Ce jeu de donn\u00e9es r\u00e9pertorie les aides de 2007 \u00e0 2013. Ann\u00e9e, dossier, nom et type de b\u00e9n\u00e9ficiaire, date de la commission d'attribution, montant vot\u00e9, adresse administrative (au moment du vote), g\u00e9olocalisation au format WGS84 ( \u00e0 titre indicatif car certaines de ces maisons d'\u00e9dition ont pu d\u00e9m\u00e9nager ; par ailleurs les \u00c9ditions ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "beneficiaire_nom",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "beneficiaire_nom": "beneficiaire_nom",
+      "commission": "commission",
+      "dossier_libelle": "dossier_libelle",
+      "exercice_de_la_premiere_decision": "exercice_de_la_premiere_decision",
+      "famille_de_procedure_du_dossier": "famille_de_procedure_du_dossier",
+      "montant_vote": "montant_vote",
+      "objet_du_dossier": "objet_du_dossier",
+      "type_de_tiers": "type_de_tiers"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aidealadiffusiondesediteursindependa.a784739c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Aide \u00e0 la diffusion des \u00e9diteurs ind\u00e9pendants",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aide-a-la-diffusion-des-editeurs-independants",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/aide-a-la-diffusion-des-editeurs-independants/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Palm_Beach_County_Mooring_Buoy_Sites/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Mooring Buoy Sites' from 'Palm Beach County Mooring Buoy Sites'. Mooring buoy sites maintained by Palm Beach County for public use",
+  "format": "declarative",
+  "id": "arcgis.f2e0a3102512.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Palm Beach County Mooring Buoy Sites",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f2e0a310251249e89149d4a5845095c0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f2e0a310251249e89149d4a5845095c0",
+    "layerName": "Mooring Buoy Sites",
+    "license": "see upstream item/service terms",
+    "modified": 1778597863000,
+    "numViews": 5356,
+    "owner": "PBC_ERM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/Palm_Beach_County_Mooring_Buoy_Sites/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

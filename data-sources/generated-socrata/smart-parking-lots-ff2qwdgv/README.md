@@ -1,4 +1,4 @@
-# Smart Parking Lots
+# Smart Parking Lots (www.data.act.gov.au)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 
@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://www.data.act.gov.au/d/ff2q-wdgv
 - Portal domain: `www.data.act.gov.au`
 - Resource ID: `ff2q-wdgv`
-- Discovery term: `park`
+- Discovery term: `traffic sensor`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

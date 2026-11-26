@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datahub.moretonbay.qld.gov.au/api/download/v1/items/f8aac3b08a86474aaf3a4762c1661908/geojson?layers=0"
+  },
+  "description": "Moreton Bay Regional Council Libraries can be used as a place of refuge during a disaster event. Evacuation centres and places of refuge - Moreton Bay Regional Council ",
+  "format": "declarative",
+  "id": "ckan-open.australia.e8dd41ebd3",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Moreton Bay Regional Council - Places of Refuge (Open) \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "moreton-bay-regional-council-places-of-refuge-open",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://datahub.moretonbay.qld.gov.au/api/download/v1/items/f8aac3b08a86474aaf3a4762c1661908/geojson?layers=0",
+    "license": "Other",
+    "modified": "2026-06-25T01:01:50.847887",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "8f535b70-915a-4773-87ce-b0ab7f999231",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://datahub.moretonbay.qld.gov.au/api/download/v1/items/f8aac3b08a86474aaf3a4762c1661908/geojson?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

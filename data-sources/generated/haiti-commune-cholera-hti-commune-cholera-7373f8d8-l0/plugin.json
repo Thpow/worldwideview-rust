@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/MFFJOIIWq14qbgCA/arcgis/rest/services/Haiti_Commune_Cholera/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HTI_Commune_Cholera' from 'Haiti_Commune_Cholera'. Cholera Data Extracted from the Department of Health via the Sitrep Reports for the outbreak starting in 2022",
+  "format": "declarative",
+  "id": "arcgis.7373f8d8632c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Haiti Commune Cholera \u2014 HTI Commune Cholera",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7373f8d8632c4959a4c21da35e14b2b0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7373f8d8632c4959a4c21da35e14b2b0",
+    "layerName": "HTI_Commune_Cholera",
+    "license": "see upstream item/service terms",
+    "modified": 1671119633000,
+    "numViews": 15237,
+    "owner": "wwbsparrow",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/MFFJOIIWq14qbgCA/arcgis/rest/services/Haiti_Commune_Cholera/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

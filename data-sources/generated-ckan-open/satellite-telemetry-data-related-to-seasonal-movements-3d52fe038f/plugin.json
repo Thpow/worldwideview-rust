@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/b8e9bec4-7568-4666-8175-1e069bc1ffca/attachments/Lesage_suivi_telemetrique_phoques_communs_donnees_Satellite_tracking_harbour_seals_data.csv"
+  },
+  "description": "The initial objective of this dataset was to study the seasonal movement patterns of harbour seals (Phoca vitulina) in the St. Lawrence Estuary and Sable Island. This study was part of a larger program that studied the foraging behavior of the species. Ten harbour seals were captured using gillnets from 1994 to 1998 at three sites in the St. Lawrence Estuary (Bic, n=1 individual; \u00eele Blanche, n=1; M\u00e9tis-sur-Mer, n=5) and one site on Sable Island (n=3 individuals). The individuals were equipped with a satellite-linked time-depth recorder (Type3.10, Wildlife Computers) equipped with an Argos tag and placed on the back of the neck. For most individuals, satellite tracking began in September and continued until the following spring. Seasonal dive patterns for these same individuals are availab",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "lat",
+    "longitude": "lon",
+    "timestamp": "date"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.3d52fe038f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Satellite telemetry data related to seasonal movements of harbour seals (Phoca vitulina) from",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "b8e9bec4-7568-4666-8175-1e069bc1ffca",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/b8e9bec4-7568-4666-8175-1e069bc1ffca/attachments/Lesage_suivi_telemetrique_phoques_communs_donnees_Satellite_tracking_harbour_seals_data.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-05-28T13:30:53.199870",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "cf23f526-4486-4a2d-9480-4126006e1536",
+    "resourceName": "Satellite tracking harbour seals data",
+    "resourceUrl": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/b8e9bec4-7568-4666-8175-1e069bc1ffca/attachments/Lesage_suivi_telemetrique_phoques_communs_donnees_Satellite_tracking_harbour_seals_data.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

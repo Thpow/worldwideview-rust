@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/dim_domaines_d_interet_majeur_labellises_soutien-recherche/exports/json?limit=5000"
+  },
+  "description": " Les DIM sont des r\u00e9seaux scientifiques pluridisciplinaires, cr\u00e9\u00e9s \u00e0 l\u2019initiative de la R\u00e9gion. Ils ont pour objectif de f\u00e9d\u00e9rer des \u00e9quipes de recherche franciliennes autour de th\u00e9matiques partag\u00e9es. Une fois le r\u00e9seau constitu\u00e9 et labellis\u00e9 par le conseil r\u00e9gional, il \u00e9tablit chaque ann\u00e9e un programme de recherche pluriannuel pour lequel il b\u00e9n\u00e9ficie de financements (allocations de recherche, manifestations scientifiques, \u00e9quipement de laboratoire, \u2026) . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_dim",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "cp": "cp",
+      "nom_du_dim": "nom_du_dim",
+      "nom_du_reseau": "nom_du_reseau",
+      "organisme_gestionnaire": "organisme_gestionnaire",
+      "organisme_porteur": "organisme_porteur",
+      "titre_des_projets_recus": "titre_des_projets_recus",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dimdomainesdinteretmajeurlabellisess.96074e59",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "DIM - Domaines d\u2019int\u00e9r\u00eat majeur labellis\u00e9s - Soutien \u00e0 la recherche",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dim_domaines_d_interet_majeur_labellises_soutien-recherche",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/dim_domaines_d_interet_majeur_labellises_soutien-recherche/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

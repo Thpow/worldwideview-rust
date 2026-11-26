@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.datos.gov.co/resource/nsdj-ep2p.json?$limit=5000"
+  },
+  "description": "Puentes registrados sobre La Red Vial Nacional",
+  "format": "declarative",
+  "id": "socrata.nsdjep2p.b9f14276",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Puentes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "culvert",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.datos.gov.co/d/nsdj-ep2p",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "nsdj-ep2p",
+    "sourceDomain": "www.datos.gov.co",
+    "updateStrategy": "poll"
+  }
+}

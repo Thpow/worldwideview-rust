@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofgainesville.org/resource/78uv-94ar.json?$limit=5000"
+  },
+  "description": "Non-emergency requests like pothole repairs or damaged street signs can be reported through the Web: www.myGNV.org or app.  iPhone Users: https://apps.apple.com/us/app/mygnv/id1011272233 Android Users: https://play.google.com/store/apps/details?id=com.citysourced.gainesvillefl or online (http://www.cityofgainesville.org/openGNV/311GNV.aspx). ***Disclaimer: The data reflected on this page is through 06/18/2021. We have updated our MyGNV app. We are working to get the data uploaded from the new platform. We appreciate your patience",
+  "format": "declarative",
+  "id": "socrata.78uv94ar.e03b190a",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "311 Service Requests (myGNV)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "311 service request",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofgainesville.org/d/78uv-94ar",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "78uv-94ar",
+    "sourceDomain": "data.cityofgainesville.org",
+    "updateStrategy": "poll"
+  }
+}

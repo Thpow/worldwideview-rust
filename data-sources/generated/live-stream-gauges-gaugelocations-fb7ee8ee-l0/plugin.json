@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/KOo4Jz7pYsnV49c8/arcgis/rest/services/Live_Stream_Gauges/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GaugeLocations' from 'Live Stream Gauges'. This map layer links to the Napa County real-time rainfall and river-stream data network. https://napa.onerain.com/",
+  "format": "declarative",
+  "id": "arcgis.fb7ee8eed8bf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Live Stream Gauges \u2014 Gauge Locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fb7ee8eed8bf44509b632b051056c4c5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fb7ee8eed8bf44509b632b051056c4c5",
+    "layerName": "GaugeLocations",
+    "license": "see upstream item/service terms",
+    "modified": 1702318225000,
+    "numViews": 5957,
+    "owner": "msnyder_infolsce",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/KOo4Jz7pYsnV49c8/arcgis/rest/services/Live_Stream_Gauges/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

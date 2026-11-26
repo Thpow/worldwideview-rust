@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/ateliers-d-autoreparation-de-velo/exports/json?limit=5000"
+  },
+  "description": " Export OpenStreetMap des ateliers d'autor\u00e9paration de v\u00e9lo dans l'Eurom\u00e9tropole de Strasbourg. Ce jeu de donn\u00e9es est collaboratif, il est possible de corriger ou compl\u00e9ter son contenu directement dans OpenStreetMap avec un outil d'\u00e9dition th\u00e9matique comme MapComplete - Cyclofix . Les occurrences dont l'attribut \"id\" est vide sont issues d'une mise \u00e0 jour compl\u00e9mentaire. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "contact_phone": "contact_phone",
+      "contact_website": "contact_website",
+      "email": "email",
+      "id": "id",
+      "name": "name",
+      "opening_hours": "opening_hours",
+      "phone": "phone",
+      "website": "website"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ateliersdautoreparationdevelo.e421d62a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Ateliers d'autor\u00e9paration de v\u00e9lo",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ateliers-d-autoreparation-de-velo",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/ateliers-d-autoreparation-de-velo/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

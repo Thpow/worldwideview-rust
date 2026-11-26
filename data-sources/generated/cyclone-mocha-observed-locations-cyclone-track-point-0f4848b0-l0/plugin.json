@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/cNDCgk1JvyCTzUa8/arcgis/rest/services/Cyclone_Track_Point/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cyclone_Track_Point' from 'Cyclone Mocha Observed Locations'. Tropical Cyclone MOCHA-23 can have a high humanitarian impact based on the maximum sustained wind speed, exposed population and vulnerability. Data Source: https://www.gdacs.org , https://www.metoc.navy.mil/jtwc/jtwc.html ",
+  "format": "declarative",
+  "id": "arcgis.0f4848b0a1eb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Cyclone Mocha Observed Locations \u2014 Cyclone Track Point",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0f4848b0a1eb4c10a98e0a9f65658048",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0f4848b0a1eb4c10a98e0a9f65658048",
+    "layerName": "Cyclone_Track_Point",
+    "license": "see upstream item/service terms",
+    "modified": 1684234276000,
+    "numViews": 22888,
+    "owner": "mimuwebgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/cNDCgk1JvyCTzUa8/arcgis/rest/services/Cyclone_Track_Point/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

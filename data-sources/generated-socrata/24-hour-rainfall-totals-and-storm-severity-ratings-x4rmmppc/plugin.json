@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/x4rm-mppc.json?$limit=5000"
+  },
+  "description": "Rainfall is measured to assess storms and their effects on flooding and sewer performance and design.  Rainfall location color icons indicate rainfall totals and maximum storm rating during the past 24 hours. Data is sent once 2mm is accumulated in each gauge, so timing will vary.  Website is updated every 15 minutes. Higher storm ratings and rainfall totals may have occurred if a storm lasts more than 24h. Storm ratings and rainfall are based on data at the gauge location only - nearby areas may experience differing conditions due to variability of rainstorms.  Rainfall is measured between May and October; snowfall is not measured.",
+  "format": "declarative",
+  "id": "socrata.x4rmmppc.ccac7e41",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "24 Hour Rainfall Totals and Storm Severity Ratings",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "drainage",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/x4rm-mppc",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "x4rm-mppc",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

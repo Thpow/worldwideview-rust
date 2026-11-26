@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/CId9zss9qRBKDjB0/arcgis/rest/services/IDA_Proposed_Existing_WFL1/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ProposedImprovements_mask' from 'IDA_Proposed_Existing_WFL1'. 240045",
+  "format": "declarative",
+  "id": "arcgis.6ff15a0a4188.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "IDA Proposed Existing \u2014 Proposed Improvements mask",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6ff15a0a41884c5bac0deb4ad7728653",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6ff15a0a41884c5bac0deb4ad7728653",
+    "layerName": "ProposedImprovements_mask",
+    "license": "see upstream item/service terms",
+    "modified": 1792429848000,
+    "numViews": 12280,
+    "owner": "scalabrese_ardurra",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/CId9zss9qRBKDjB0/arcgis/rest/services/IDA_Proposed_Existing_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

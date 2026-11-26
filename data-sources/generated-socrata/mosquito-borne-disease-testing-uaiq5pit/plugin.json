@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.norfolk.gov/resource/uaiq-5pit.json?$limit=5000"
+  },
+  "description": "The Norfolk Department of Public Health's Vector Control Division operates year-round to manage mosquito populations and safeguard residents from mosquito-borne diseases, while enhancing overall quality of life in Norfolk. Their efforts include placing mosquito traps at hundreds of locations across the city. Each morning, Vector Control staff retrieve the traps, analyze them in the lab, and record the number and species of mosquitoes, as well as test for any potential viruses or diseases.  This dataset provides the results of arboviral testing for the presence of the West Nile Virus or Eastern Equine Encephalitis genetic material in those mosquitos as well as detailed information including collection date, location, trap type, and species. It covers data from 2020 to the present.",
+  "format": "declarative",
+  "id": "socrata.uaiq5pit.148b1c1e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Mosquito-borne Disease Testing",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "mosquito",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.norfolk.gov/d/uaiq-5pit",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "uaiq-5pit",
+    "sourceDomain": "data.norfolk.gov",
+    "updateStrategy": "poll"
+  }
+}

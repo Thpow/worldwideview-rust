@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/nuit-musees-idf-2025/exports/json?limit=5000"
+  },
+  "description": " La 21\u1d49 \u00e9dition de la Nuit europ\u00e9enne des mus\u00e9es, organis\u00e9e par le minist\u00e8re de la Culture, se d\u00e9roule le samedi 17 mai 2025. Lors de cette soir\u00e9e exceptionnelle, les mus\u00e9es invitent, d\u00e8s la fin de la journ\u00e9e, \u00e0 porter un regard neuf sur leurs collections et expositions temporaires. D\u00e8s le plus jeune \u00e2ge, le public peut d\u00e9couvrir autrement les \u00e9tablissements culturels gr\u00e2ce \u00e0 des parcours originaux, des visites cont\u00e9es, des animations en plein air, du spectacle vivant, de la musique, des ateliers artistiques, des projections et autres festivit\u00e9s. Le jeu de donn\u00e9es liste uniquement les \u00e9v\u00e9nements qui se d\u00e9roulent en \u00cele-de-France. L'int\u00e9gralit\u00e9 de la programmation est accessible sur www.nuitdesmusees.fr ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "location_name",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "daterange": "daterange",
+      "description": "description",
+      "featured": "featured",
+      "longdescription": "longdescription",
+      "slug": "slug",
+      "timezone": "timezone",
+      "title": "title",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.nuitmuseesidf2025.0db5ea45",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Nuit europ\u00e9enne des mus\u00e9es 2025 en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "nuit-musees-idf-2025",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/nuit-musees-idf-2025/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

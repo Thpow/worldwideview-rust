@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/referentiel_batiment/exports/json?limit=5000"
+  },
+  "description": "Cette couche contient les polygones des b\u00e2timents du r\u00e9f\u00e9rentiel b\u00e2timentaire de Rennes M\u00e9tropole. Il s'agit d'une couche de donn\u00e9es r\u00e9f\u00e9rentielle pour la collectivit\u00e9. Elle est notamment utilis\u00e9e pour repr\u00e9senter les b\u00e2timents sur la plupart des supports cartographiques et fonds de plan utilis\u00e9s par la collectivit\u00e9. Parmi les autres identifiants d\u00e9crivant cette couche : - batimentid : Identifiant unique du b\u00e2timent (UUID) ; - code_insee : Code Insee de la commune o\u00f9 se situe le b\u00e2timent ; - date_creation : Date de cr\u00e9ation du polygone du b\u00e2timent (par d\u00e9faut 01/09/2021 correspondant \u00e0 la date de saisie initiale en 2D/3D du b\u00e2timent) ; - type : Type d'ouvrage (B\u00e2timent ou Dalle - une dalle est un ouvrage permettant l'acc\u00e8s \u00e0 des b\u00e2timents contigus) ; - texture : Le b\u00e2timent est textur\u00e9 (1 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "batimentid": "batimentid",
+      "code_insee": "code_insee",
+      "date_creation": "date_creation",
+      "gml_id": "gml_id",
+      "texture": "texture",
+      "type": "type",
+      "z_max": "z_max",
+      "z_min": "z_min"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.referentielbatiment.43a8768d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9f\u00e9rentiel b\u00e2timent sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "referentiel_batiment",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/referentiel_batiment/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

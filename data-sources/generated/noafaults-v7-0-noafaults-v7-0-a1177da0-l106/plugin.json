@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/nevghp4ANXYEmvD4/arcgis/rest/services/NOAFaults_v7_0/FeatureServer/106/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NOAFaults v7.0' from 'NOAFaults v7.0'. NOAFaults v7.0 : The NOAFAULTs database of active faults. A digital database of fault geometry and addional attributes (fault slip, past seismicity etc) primarily to support seismicity monitoring at the National Observatory of Athens (NOA). Copyright @NOA2025",
+  "format": "declarative",
+  "id": "arcgis.a1177da0d8f3.l106",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polyline"
+  ],
+  "name": "NOAFaults (254797)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a1177da0d8f34a7792ebc2cef06eb831",
+    "arcgisLayerId": 106,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a1177da0d8f34a7792ebc2cef06eb831",
+    "layerName": "NOAFaults v7.0",
+    "license": "see upstream item/service terms",
+    "modified": 1753960469000,
+    "numViews": 6333,
+    "owner": "aganas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/nevghp4ANXYEmvD4/arcgis/rest/services/NOAFaults_v7_0/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/hPGyuBCaFm583AVs/arcgis/rest/services/BuildingFootprintVGIN2025/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ZonalBuildingElevation2025' from 'Building Footprints VGIN2025'. Building Footprints of Essex County from the Virginia Geographic Information Network Flight Year 2025",
+  "format": "declarative",
+  "id": "arcgis.2505faa04d08.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Building Footprints VGIN2025 \u2014 Zonal Building Elevation2025",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2505faa04d084dc08487e0365054e814",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2505faa04d084dc08487e0365054e814",
+    "layerName": "ZonalBuildingElevation2025",
+    "license": "see upstream item/service terms",
+    "modified": 1791571343000,
+    "numViews": 22648,
+    "owner": "susanne.joy",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/hPGyuBCaFm583AVs/arcgis/rest/services/BuildingFootprintVGIN2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

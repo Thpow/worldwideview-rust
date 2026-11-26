@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/u6Nvh8zpOQRNNRJi/arcgis/rest/services/GCLMPO_MTP_2055_Updated/FeatureServer/192/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MTP2055_Transit' from 'GCLMPO MTP 2055 Updated'. 2055 MTP Updated April 2026",
+  "format": "declarative",
+  "id": "arcgis.e52d2036f16f.l192",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Gclmpo MTP 2055 Updated \u2014 MTP2055 Transit",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e52d2036f16f42d39c7c9244ff017289",
+    "arcgisLayerId": 192,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e52d2036f16f42d39c7c9244ff017289",
+    "layerName": "MTP2055_Transit",
+    "license": "see upstream item/service terms",
+    "modified": 1775058040000,
+    "numViews": 9498,
+    "owner": "GCLMPO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/u6Nvh8zpOQRNNRJi/arcgis/rest/services/GCLMPO_MTP_2055_Updated/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

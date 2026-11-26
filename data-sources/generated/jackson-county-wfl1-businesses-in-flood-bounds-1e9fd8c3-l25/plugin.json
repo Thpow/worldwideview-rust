@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/KUeKSLlMUcWvuPRM/arcgis/rest/services/Jackson_County_WFL1/FeatureServer/25/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Businesses in flood bounds' from 'Jackson County_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.1e9fd8c353e7.l25",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Jackson County \u2014 Businesses in flood bounds",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1e9fd8c353e740caaf75dbdc31e98ffe",
+    "arcgisLayerId": 25,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1e9fd8c353e740caaf75dbdc31e98ffe",
+    "layerName": "Businesses in flood bounds",
+    "license": "see upstream item/service terms",
+    "modified": 1728316616000,
+    "numViews": 24257,
+    "owner": "tang.tif_ENVR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/KUeKSLlMUcWvuPRM/arcgis/rest/services/Jackson_County_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/Topography_Northwest_DC/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NW_DC_2022_TopoLine' from 'Topography Northwest DC - 2022'. 0.6 meter contours from lidar flown in a single lift on January 24, 2022, and a short re-flight on January 26, 2022. This data is used for the planning and management of Washington, D.C. by local government agencies.",
+  "format": "declarative",
+  "id": "arcgis.b28ebf22ee1b.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "Topography Northwest DC - 2022 \u2014 NW DC 2022 TopoLine",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b28ebf22ee1b4664aacdb63432708ab3",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b28ebf22ee1b4664aacdb63432708ab3",
+    "layerName": "NW_DC_2022_TopoLine",
+    "license": "see upstream item/service terms",
+    "modified": 1730144750000,
+    "numViews": 18151,
+    "owner": "DCGISopendata",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/Topography_Northwest_DC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

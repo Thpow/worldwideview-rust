@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/FOAjZu7OcdPEtbC0/arcgis/rest/services/HPAB_AGI_PhaseII_Case_Cities_Incidence/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WTP Intake' from 'IJC HPAB AGI Phase II: Case Cities Incidence'. This map shows the incidence of acute gastrointestinal illnesses from four cities that draw their raw water from a Great Lake.",
+  "format": "declarative",
+  "id": "arcgis.b32b90a94757.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "IJC HPAB AGI Phase II \u2014 WTP Intake",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b32b90a947574a50a04d09bed459a2aa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b32b90a947574a50a04d09bed459a2aa",
+    "layerName": "WTP Intake",
+    "license": "see upstream item/service terms",
+    "modified": 1586187220000,
+    "numViews": 8610,
+    "owner": "IJC_Authoritative",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/FOAjZu7OcdPEtbC0/arcgis/rest/services/HPAB_AGI_PhaseII_Case_Cities_Incidence/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

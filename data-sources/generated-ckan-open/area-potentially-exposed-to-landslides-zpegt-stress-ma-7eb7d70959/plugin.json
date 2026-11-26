@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ws.mapserver.transports.gouv.qc.ca/swtq?service=wfs&version=2.0.0&request=getfeature&typename=ms:zpegt_cgt_l&outfile=ZPEGT_l&srsname=EPSG:4326&outputformat=geojson"
+  },
+  "description": "This map locates the parts of the territory where the standards relating to landslides, prescribed by the Government of Quebec, must apply. Landslide stress areas include, in addition to the embankment, protective bands at its top and base, where various interventions must be regulated. These areas are intended to be integrated into the MRC land use and development plan for land use planning and land use control, in accordance with the requirements of the Land Use Planning Act (A-19.1, art.5).**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "format": "declarative",
+  "id": "ckan-open.canada.7eb7d70959",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Area potentially exposed to landslides (ZPEGT) - Stress map \u2014 Area potentially exposed to",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "e6c7f203-3673-485f-83de-f72d9c46b988",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ws.mapserver.transports.gouv.qc.ca/swtq?service=wfs&version=2.0.0&request=getfeature&typename=ms:zpegt_cgt_l&outfile=ZPEGT_l&srsname=EPSG:4326&outputformat=geojson",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-11-25T19:04:37.250330",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "c5bbc9b5-ca9d-4b3f-bcb7-cab909af1a72",
+    "resourceName": "Area potentially exposed to landslides - Stress map - Linear",
+    "resourceUrl": "https://ws.mapserver.transports.gouv.qc.ca/swtq?service=wfs&version=2.0.0&request=getfeature&typename=ms:zpegt_cgt_l&outfile=ZPEGT_l&srsname=EPSG:4326&outputformat=geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

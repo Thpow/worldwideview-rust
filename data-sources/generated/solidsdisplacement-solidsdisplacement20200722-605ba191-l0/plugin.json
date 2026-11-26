@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/0sHiTyKr3p44oPQh/arcgis/rest/services/SolidsDisplacement/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SolidsDisplacement20200722' from 'SolidsDisplacement'. solids displacement pump",
+  "format": "declarative",
+  "id": "arcgis.605ba19169c9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Solids Displacement",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "605ba19169c94a97bedca6c80bd39a5b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=605ba19169c94a97bedca6c80bd39a5b",
+    "layerName": "SolidsDisplacement20200722",
+    "license": "see upstream item/service terms",
+    "modified": 1794312768000,
+    "numViews": 10262,
+    "owner": "aforrest@tcrsd.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/0sHiTyKr3p44oPQh/arcgis/rest/services/SolidsDisplacement/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

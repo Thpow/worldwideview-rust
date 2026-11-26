@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.wa.gov/d/mihd-6b5x
 - Portal domain: `data.wa.gov`
 - Resource ID: `mihd-6b5x`
-- Discovery term: `harbor`
+- Discovery term: `library`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

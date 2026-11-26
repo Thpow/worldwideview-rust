@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.data.act.gov.au/api/v3/views/vfff-rg6q/query.geojson?accessType=DOWNLOAD"
+  },
+  "description": "This point dataset shows the locations of Traffic Signal Sites in the Australian Capital Territory. These assets are either owned or managed by City Services, City and Environment Directorate (CED). Assets managed and / or owned privately, by other ACT Government Directorates or by the Federal Government may not be included.Attributes include location description, suburb, ownership, maintained by, asset sub type (Cross, Part Time, Pedestrian, Tee) and commissioning, connection, modification and replacement dates.These assets are captured and maintained in the asset database through the works as executed (WAE) handover process or field audits.For additional information, please see the relevant municipal infrastructure standard (https://www.cityservices.act.gov.au/plan-and-build/standards-co",
+  "format": "declarative",
+  "id": "ckan-open.australia.93cfc6b560",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "ACTGOV Traffic Signal Site Assets (australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "vfff-rg6q",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.act.gov.au/api/v3/views/vfff-rg6q/query.geojson?accessType=DOWNLOAD",
+    "license": "notspecified",
+    "modified": "2026-09-30T16:46:47.650146",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "d465f2a5-8ce7-43fd-bf41-3fbbf27f6f1d",
+    "resourceName": "ACTGOV Traffic Signal Site Assets",
+    "resourceUrl": "https://www.data.act.gov.au/api/v3/views/vfff-rg6q/query.geojson?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

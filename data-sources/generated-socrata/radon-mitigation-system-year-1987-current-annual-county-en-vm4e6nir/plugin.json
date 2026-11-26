@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.pa.gov/resource/vm4e-6nir.json?$limit=5000"
+  },
+  "description": "The radon mitigation database keeps track of when mitigation has occurred at locations and of the levels of radiation reduction achieved.  The data derived in the State of Pennsylvania is published and searchable online on the www.pa.gov website. This data will be updated annually for the prior calendar year in the first Quarter of the following year.",
+  "format": "declarative",
+  "id": "socrata.vm4e6nir.5504de82",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Radon Mitigation System Year 1987 - Current Annual County Environmental Protection",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "municipal building",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.pa.gov/d/vm4e-6nir",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "vm4e-6nir",
+    "sourceDomain": "data.pa.gov",
+    "updateStrategy": "poll"
+  }
+}

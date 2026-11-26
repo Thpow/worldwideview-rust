@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.cityofchicago.org/d/r5kz-chrr
 - Portal domain: `data.cityofchicago.org`
 - Resource ID: `r5kz-chrr`
-- Discovery term: `business license`
+- Discovery term: `neighborhood`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

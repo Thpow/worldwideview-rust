@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/perimetres-des-45-sous-quartiers-de-la-ville-de-rennes/exports/json?limit=5000"
+  },
+  "description": "Cette couche indique les p\u00e9rim\u00e8tres des 45 sous-quartiers de la Ville de Rennes et leur d\u00e9nomination.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomsquart",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "nmsquart": "nmsquart",
+      "nomsquart": "nomsquart",
+      "nuquart": "nuquart",
+      "nusquart": "nusquart",
+      "objectid": "objectid",
+      "perimetre_geo": "perimetre_geo"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.perimetresdes45sousquartiersdelavill.992b4f30",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tres des 45 sous-quartiers de Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "perimetres-des-45-sous-quartiers-de-la-ville-de-rennes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/perimetres-des-45-sous-quartiers-de-la-ville-de-rennes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/cadastre-sections/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones contient les sections du plan cadastral. La section est l'unit\u00e9 de d\u00e9coupage cadastral. C'est une partie du territoire communal d\u00e9termin\u00e9e dans le but de faciliter l'\u00e9tablissement, la consultation et la tenue des documents cadastraux. Son p\u00e9rim\u00e8tre est constitu\u00e9 dans la mesure du possible par des limites pr\u00e9sentant un caract\u00e8re suffisant de stabilit\u00e9 (ex : routes, chemins, cours d'eau, foss\u00e9s, etc.). Suivant les cas, la section comporte une ou plusieurs feuilles parcellaires : - les plans \u00ab renouvel\u00e9s \u00bb ou \u00ab refaits \u00bb comportent des sections \u00e0 feuille unique ; - les plans r\u00e9nov\u00e9s par voie de \"mise \u00e0 jour\" peuvent, en revanche, comporter des sections repr\u00e9sent\u00e9es sur plusieurs feuilles. En effet, lorsque ce proc\u00e9d\u00e9 de r\u00e9novation a \u00e9t\u00e9 retenu, le d\u00e9coupage utilis\u00e9 p",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "gml_id": "gml_id",
+      "lot": "lot",
+      "ogc_fid": "ogc_fid",
+      "section": "section",
+      "section_txt": "section_txt"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cadastresections.a2e5d0ca",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cadastre \u2014 Sections",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cadastre-sections",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/cadastre-sections/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.dallasopendata.com/resource/9qet-qt9e.json?$limit=5000"
+  },
+  "description": "The Dallas Development Code requires that \"Except for single family and duplex uses, a person shall not use or change the use of a building, a portion of a building, or land without obtaining a certificate of occupancy from the building official.\"  A new CO is needed for: \u2022The first use of land or a building  \u2022A change of use of land or a building   \u2022A change of tenant on an existing CO, or   \u2022An existing use increases or decreases floor area",
+  "format": "declarative",
+  "id": "socrata.9qetqt9e.d0a96e96",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Building Inspection Certificates Of Occupancy",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "land use",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.dallasopendata.com/d/9qet-qt9e",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "9qet-qt9e",
+    "sourceDomain": "www.dallasopendata.com",
+    "updateStrategy": "poll"
+  }
+}

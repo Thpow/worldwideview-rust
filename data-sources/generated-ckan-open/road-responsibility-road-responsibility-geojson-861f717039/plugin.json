@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/road-responsibility/exports/geojson"
+  },
+  "description": "This dataset provides information about road classification across the City of Casey. This includes state managed freeways, highways, and arterial roads. The dataset also includes council managed collector and local roads. ",
+  "format": "declarative",
+  "id": "ckan-open.australia.861f717039",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Road Responsibility \u2014 Road Responsibility Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "road-responsibility",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/road-responsibility",
+    "license": "Other (Open)",
+    "modified": "2026-09-10T00:36:08.276944",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "bf51bbeb-16a5-5fa8-ba99-cb2619a598fa",
+    "resourceName": "Road Responsibility GEOJSON",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/road-responsibility/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

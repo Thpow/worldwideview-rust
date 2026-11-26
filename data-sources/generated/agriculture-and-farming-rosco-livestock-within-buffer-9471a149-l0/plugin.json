@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/HUP9nOAGSEOUUsmE/arcgis/rest/services/Agriculture_and_Farming/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Rosco_Livestock_within_buffer' from 'Agriculture_and_Farming'. This grouped layer holds several layers on the agriculture and farming of Co. Roscommon with a 10km buffer. ",
+  "format": "declarative",
+  "id": "arcgis.9471a149d81b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Agriculture and Farming \u2014 Rosco Livestock within buffer",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9471a149d81b42afbd076ac2932b6f04",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9471a149d81b42afbd076ac2932b6f04",
+    "layerName": "Rosco_Livestock_within_buffer",
+    "license": "see upstream item/service terms",
+    "modified": 1706106164000,
+    "numViews": 9494,
+    "owner": "dominic.robinson_UCDIreland",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/HUP9nOAGSEOUUsmE/arcgis/rest/services/Agriculture_and_Farming/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

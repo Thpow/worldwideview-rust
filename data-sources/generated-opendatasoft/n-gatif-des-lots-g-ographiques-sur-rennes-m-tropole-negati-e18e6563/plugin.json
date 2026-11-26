@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/negatif-des-ilots-geographiques-sur-rennes-metropole/exports/json?limit=5000"
+  },
+  "description": "Cette couche contient l'emprise inverse des ilots g\u00e9ographiques constitu\u00e9s sur le territoire de Rennes M\u00e9tropole. Plus d'info sur les \u00eelots g\u00e9ographiques en consultant la m\u00e9tadonn\u00e9e suivante : https://portail.sig.rennesmetropole.fr/geonetwork/srv/fre/catalog.search#/metadata/187ce493-e778-4adc-ac46-556464164899 Les polygones repr\u00e9sent\u00e9s dans cette couche ont vocation \u00e0 repr\u00e9senter l'emprise de la chauss\u00e9e ou des espaces publics non b\u00e2tis (\u00e0 l'inverse des p\u00e2t\u00e9s de maison). Selon le territoire, la constitution, la mise \u00e0 jour des donn\u00e9es et la pr\u00e9cision est diff\u00e9rente (voir la g\u00e9n\u00e9alogie de la couche). La couche est d\u00e9crite par les champs suivants : - commune_agglo : Pr\u00e9cise si l'emprise concern\u00e9e se situe sur Rennes M\u00e9tropole (1 = oui / 0 = non) - code_insee : Code Insee de la commune o\u00f9 se",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "commune_agglo": "commune_agglo",
+      "gml_id": "gml_id",
+      "objectid": "objectid",
+      "secteur": "secteur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.negatifdesilotsgeographiquessurrenne.e18e6563",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "N\u00e9gatif des \u00eelots g\u00e9ographiques sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "negatif-des-ilots-geographiques-sur-rennes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/negatif-des-ilots-geographiques-sur-rennes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

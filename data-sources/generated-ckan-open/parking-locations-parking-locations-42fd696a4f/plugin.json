@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.data.act.gov.au/api/v3/views/wvsd-jxgc/export.csv?accessType=DOWNLOAD"
+  },
+  "description": "This map displays the operating area and parking locations for the ACT Government Bike Share trial. Bicycles can be ridden outside the trial zone area, however once a bicycle has been stationary outside the trail zone for an extended duration the bicycle will be relocated back to within the trial zone.",
+  "fieldMapping": {
+    "id": "ID",
+    "latitude": "y",
+    "longitude": "x"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.42fd696a4f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Parking Locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "wvsd-jxgc",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.act.gov.au/api/v3/views/wvsd-jxgc/export.csv?accessType=DOWNLOAD",
+    "license": "Other",
+    "modified": "2026-09-30T16:48:11.622111",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "29e130dd-2c96-44e4-9244-9282d1278c37",
+    "resourceName": "Parking_Locations",
+    "resourceUrl": "https://www.data.act.gov.au/api/v3/views/wvsd-jxgc/export.csv?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

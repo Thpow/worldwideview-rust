@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/3Sj1fiIDvQtFfbvg/arcgis/rest/services/Online_Treatment_Map_2025/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Statewide_Treatments_2Km_Buffer_2025' from 'Online_Treatment_Map_2025'. Current 2025 treatment areas used to create the online map for the NCDA Spongy Moth page. Create new layers and replace this layer each year used in Aerial Hazard Survey 2025 map. This can be removed once new layers are added during the treatment planning season.",
+  "format": "declarative",
+  "id": "arcgis.5bd9c9143fc7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Online Treatment Map 2025 \u2014 Statewide Treatments 2Km Buffer 2025",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5bd9c9143fc74a63b2ec05a4df19f20d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5bd9c9143fc74a63b2ec05a4df19f20d",
+    "layerName": "Statewide_Treatments_2Km_Buffer_2025",
+    "license": "see upstream item/service terms",
+    "modified": 1791885955000,
+    "numViews": 6368,
+    "owner": "horvel_ncagr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/3Sj1fiIDvQtFfbvg/arcgis/rest/services/Online_Treatment_Map_2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

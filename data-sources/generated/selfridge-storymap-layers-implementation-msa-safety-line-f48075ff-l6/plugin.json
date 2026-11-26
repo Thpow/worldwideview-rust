@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/pgpW6qJ4VMq85bSI/arcgis/rest/services/Selfridge_StoryMap_Layers_Implementation/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MSA_safety_line' from 'Selfridge_StoryMap_Layers_Implementation'. Selfridge CUS implementation plan layers.",
+  "format": "declarative",
+  "id": "arcgis.f48075ff2b78.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "Selfridge StoryMap Layers Implementation \u2014 MSA safety line",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f48075ff2b784ef19eb1c76e9b3ba893",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f48075ff2b784ef19eb1c76e9b3ba893",
+    "layerName": "MSA_safety_line",
+    "license": "see upstream item/service terms",
+    "modified": 1647877316000,
+    "numViews": 8863,
+    "owner": "MatrixGeneral",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/pgpW6qJ4VMq85bSI/arcgis/rest/services/Selfridge_StoryMap_Layers_Implementation/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

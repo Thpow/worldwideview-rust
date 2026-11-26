@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/IraXXoIZz6j0jWVn/arcgis/rest/services/Drone_spray_area_2024/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Layer_1' from 'Drone spray area 2024'.",
+  "format": "declarative",
+  "id": "arcgis.53c807643980.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Drone spray area 2024 \u2014 Layer 1",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "53c80764398046e7b59885756776ee7c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=53c80764398046e7b59885756776ee7c",
+    "layerName": "Layer_1",
+    "license": "see upstream item/service terms",
+    "modified": 1737060891000,
+    "numViews": 8579,
+    "owner": "myeager_ESRI",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/IraXXoIZz6j0jWVn/arcgis/rest/services/Drone_spray_area_2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

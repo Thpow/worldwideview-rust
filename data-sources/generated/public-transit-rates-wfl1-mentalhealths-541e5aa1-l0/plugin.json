@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/QI0dObYawrKkuwDp/arcgis/rest/services/Public_Transit_Rates_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'mentalhealthS' from 'Public Transit Rates_WFL1'. This map shows the flow of public transit and where the systems are located in conjunction with hotels for refugees in the Niagara Falls area.",
+  "format": "declarative",
+  "id": "arcgis.541e5aa1d0cd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Public Transit Rates \u2014 mentalhealth S",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "541e5aa1d0cd4731ba205ed2b77b5ca4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=541e5aa1d0cd4731ba205ed2b77b5ca4",
+    "layerName": "mentalhealthS",
+    "license": "see upstream item/service terms",
+    "modified": 1677866550000,
+    "numViews": 6180,
+    "owner": "wacheleva",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/QI0dObYawrKkuwDp/arcgis/rest/services/Public_Transit_Rates_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/HRDPS_Forecasted_Accumulated_Precipitation_24_hrs_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HRDPS_Forecasted_Accumulated_Precipitation___24___48_hrs' from 'HRDPS Forecasted Accumulated Precipitation 24 hrs view'. This polygon layer showcases ultra-fine (2.5 km) short-range precipitation forecasts from the High Resolution Deterministic Prediction System (HRDPS), a convection-permitting model by Environment and Climate Change Canada. It identifies local-scale rainfall or snowfall patterns up to 48 hours, supporting urban flood forecasting, severe weather resp",
+  "format": "declarative",
+  "id": "arcgis.b2bc2de3d630.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "HRDPS Forecasted Accumulated Precipitation 24 hrs view \u2014 HRDPS Forecasted Accumulated",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b2bc2de3d6304baab4b65196144ac25c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b2bc2de3d6304baab4b65196144ac25c",
+    "layerName": "HRDPS_Forecasted_Accumulated_Precipitation___24___48_hrs",
+    "license": "see upstream item/service terms",
+    "modified": 1750098771000,
+    "numViews": 8083,
+    "owner": "Manitoba_Government",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/HRDPS_Forecasted_Accumulated_Precipitation_24_hrs_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

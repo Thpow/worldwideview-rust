@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/7tj7rgpq1fcYCLtB/arcgis/rest/services/MAP_FOR_STORYMAP/FeatureServer/50/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Oil & Gas Wells' from 'MAP FOR STORYMAP'. This is for Storymap",
+  "format": "declarative",
+  "id": "arcgis.ff2f579cdd15.l50",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "MAP FOR Storymap \u2014 Oil & Gas Wells",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ff2f579cdd154d128d882ed6af3cf7d4",
+    "arcgisLayerId": 50,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ff2f579cdd154d128d882ed6af3cf7d4",
+    "layerName": "Oil & Gas Wells",
+    "license": "see upstream item/service terms",
+    "modified": 1682011791000,
+    "numViews": 21200,
+    "owner": "russell.milk@oldscollege.ca_OldsCollege",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/7tj7rgpq1fcYCLtB/arcgis/rest/services/MAP_FOR_STORYMAP/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

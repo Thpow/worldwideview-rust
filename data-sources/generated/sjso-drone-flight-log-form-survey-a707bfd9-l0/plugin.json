@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/lVmP381gejdfJl8i/arcgis/rest/services/survey123_7517e49e1ab94b47930390baf96386ff/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'SJSO Drone Flight Log Form'.",
+  "format": "declarative",
+  "id": "arcgis.a707bfd9b7bd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "SJSO Drone Flight Log Form \u2014 survey",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a707bfd9b7bd409380bd4adc7d063422",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a707bfd9b7bd409380bd4adc7d063422",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1779819170000,
+    "numViews": 9520,
+    "owner": "mvigil@sjso.org_SJSO_E911",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/lVmP381gejdfJl8i/arcgis/rest/services/survey123_7517e49e1ab94b47930390baf96386ff/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

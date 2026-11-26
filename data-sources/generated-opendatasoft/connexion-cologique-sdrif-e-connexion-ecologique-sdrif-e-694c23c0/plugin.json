@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/connexion-ecologique-sdrif-e/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9e surfacique du poste de l\u00e9gende \"Maintenir les connexions \u00e9cologiques d'int\u00e9r\u00eat r\u00e9gional\" . Les connexions \u00e9cologiques d\u2019int\u00e9r\u00eat r\u00e9gional sont les espaces assurant le lien entre les diff\u00e9rentes composantes de la trame verte et bleue (sous-trames arbor\u00e9es, herbac\u00e9es, calcicoles et humides). Voir la carte Placer la nature au c\u0153ur du d\u00e9veloppement r\u00e9gional Processus de cr\u00e9ation de la donn\u00e9e Saisie des connexions \u00e9cologiques \u00e0 partir des continuit\u00e9s du SRCE . Limite(s) d'utilisation Les donn\u00e9es des cartes r\u00e9glementaires du SDRIF-E sont pr\u00e9vues pour \u00eatre exploit\u00e9es au 1:150000 Le SDRIF-E : \u00cele-de-France objectif 2040 Le Sch\u00e9ma directeur de la R\u00e9gion \u00cele-de-France d\u00e9termine l\u2019am\u00e9nagement du territoire d\u2019ici \u00e0 2040 pour les 12 millions de Franciliens. Apr\u00e8s une concertation sans pr\u00e9c\u00e9dent ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "objectid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "lib_sstra": "lib_sstra",
+      "objectid": "objectid",
+      "sstraarbo": "sstraarbo",
+      "sstracalc": "sstracalc",
+      "sstraherb": "sstraherb",
+      "sstrahumi": "sstrahumi"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.connexionecologiquesdrife.694c23c0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Connexion \u00e9cologique - SDRIF-E",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "connexion-ecologique-sdrif-e",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/connexion-ecologique-sdrif-e/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

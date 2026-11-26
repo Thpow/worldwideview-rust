@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gnb.socrata.com/api/views/vc6s-v9py/rows.csv?accessType=DOWNLOAD"
+  },
+  "description": "A List of all hospitals in New Brunswick operated by Vitalit\u00e9 Health Network",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.0ad39dc4b9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Hospitals in New Brunswick Operated by Vitalit\u00e9 Health Network \u2014 Hospitals in New Brunswick",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "2202b9aa-08ce-cb6b-110d-dedbcef637e4",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gnb.socrata.com/api/views/vc6s-v9py/rows.csv?accessType=DOWNLOAD",
+    "license": "Open Government Licence - New Brunswick",
+    "modified": "2026-11-25T15:31:35.822988",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "8548f0c8-40c8-4e4f-b45e-672eeafb59cb",
+    "resourceName": "Hospitals in New Brunswick Operated by Vitalit\u00e9 Health Network (CSV)",
+    "resourceUrl": "https://gnb.socrata.com/api/views/vc6s-v9py/rows.csv?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

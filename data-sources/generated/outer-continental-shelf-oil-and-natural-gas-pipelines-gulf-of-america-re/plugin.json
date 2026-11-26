@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/Oil_And_Natural_Gas_Pipelines_Gulf_2024Q4/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'OCS_Oil_Gas_Pipelines' from 'Outer Continental Shelf Oil and Natural Gas Pipelines - Gulf of America Region'. This feature layer, utilizing National Geospatial Data Asset (NGDA) data from the Bureau of Safety and Environmental Enforcement, displays oil and natural gas pipelines in the Gulf of America Region's Outer Continental Shelf waters. This layer is checked weekly for updates. ",
+  "format": "declarative",
+  "id": "arcgis.d09356f9ecbe.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Outer Continental Shelf Oil and Natural Gas Pipelines - Gulf of America Region \u2014 OCS Oil Gas",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d09356f9ecbe40b1ba9de7a820733746",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d09356f9ecbe40b1ba9de7a820733746",
+    "layerName": "OCS_Oil_Gas_Pipelines",
+    "license": "see upstream item/service terms",
+    "modified": 1790541308000,
+    "numViews": 16837,
+    "owner": "Esri_US_Federal_Data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/Oil_And_Natural_Gas_Pipelines_Gulf_2024Q4/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

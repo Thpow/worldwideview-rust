@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/r4A0V7UzH9fcLVvv/arcgis/rest/services/TEST2_Alaska_DOTPF_Avalanche_Form_VIEW/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Alaska_DOTPF_Avalanche_Form' from 'Alaska DOTPF Avalanche Form PUBLIC VIEW'.",
+  "format": "declarative",
+  "id": "arcgis.0d4e2aabe310.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Alaska DOTPF Avalanche Form Public VIEW \u2014 Alaska DOTPF Avalanche Form",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0d4e2aabe31042ec87007d062273a95c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0d4e2aabe31042ec87007d062273a95c",
+    "layerName": "Alaska_DOTPF_Avalanche_Form",
+    "license": "see upstream item/service terms",
+    "modified": 1732572549000,
+    "numViews": 14990,
+    "owner": "AKDOT_AVALANCHE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/r4A0V7UzH9fcLVvv/arcgis/rest/services/TEST2_Alaska_DOTPF_Avalanche_Form_VIEW/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

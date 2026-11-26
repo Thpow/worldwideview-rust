@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/LD8LGc05Tkd3FQoz/arcgis/rest/services/Mass_waste_disposal_sites/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Mass_waste_disposal_sites' from 'Mass_waste_disposal_sites'. Locations where CT waste is shipped 2022",
+  "format": "declarative",
+  "id": "arcgis.95e2b41c9f8d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Mass waste disposal sites",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "95e2b41c9f8d4d47b22bf2a651d8def3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=95e2b41c9f8d4d47b22bf2a651d8def3",
+    "layerName": "Mass_waste_disposal_sites",
+    "license": "see upstream item/service terms",
+    "modified": 1667239232000,
+    "numViews": 19436,
+    "owner": "NVCOG1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/LD8LGc05Tkd3FQoz/arcgis/rest/services/Mass_waste_disposal_sites/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

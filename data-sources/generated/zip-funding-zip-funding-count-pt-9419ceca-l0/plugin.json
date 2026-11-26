@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/Zip_Funding/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Zip_Funding_Count_pt' from 'Zip_Funding'. The Zip_Funding dataset contains aggregated funding data by ZIP Code within Austin and Travis County, Texas. It is designed to illustrate the geographic distribution of public health funding allocations, identify areas impacted by budget changes, and support strategic planning and advocacy efforts. Each record represents a ZIP Code Tabulation Area ",
+  "format": "declarative",
+  "id": "arcgis.9419ceca15cc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Zip Funding \u2014 Zip Funding Count pt",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9419ceca15cc4a69b4ee8f7c4a79ca08",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9419ceca15cc4a69b4ee8f7c4a79ca08",
+    "layerName": "Zip_Funding_Count_pt",
+    "license": "see upstream item/service terms",
+    "modified": 1759512485000,
+    "numViews": 13152,
+    "owner": "APH_Administrator",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/Zip_Funding/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

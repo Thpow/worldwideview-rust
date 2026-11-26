@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/Smoking/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Health_Smoking' from 'Smoking'. This layer represents the % of the population that are smokers. The act of smoking might have a higher risk of infection from COVID-19 due to increased contact of hands to mouth and transmission of the virus from hands to mucus membranes in the mouth. Individuals who share smoking products also have an increased risk of person to person transmissio",
+  "format": "declarative",
+  "id": "arcgis.ff0204df036f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Health Smoking",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ff0204df036f48289b8dcd694bcc0c37",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ff0204df036f48289b8dcd694bcc0c37",
+    "layerName": "Health_Smoking",
+    "license": "see upstream item/service terms",
+    "modified": 1656008534000,
+    "numViews": 21566,
+    "owner": "SustainabilityOffice_cor",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/Smoking/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

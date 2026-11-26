@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ZSYwjtv8RKVhkXIL/arcgis/rest/services/Streamology_AF/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MW_Asset_Framework_v7' from 'Streamology Waterway Asset Framework'. Waterway Asset Framework data produced by Streamology",
+  "format": "declarative",
+  "id": "arcgis.3692389b8223.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Streamology Waterway Asset Framework \u2014 MW Asset Framework",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3692389b822341678f4219335a6e2e18",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3692389b822341678f4219335a6e2e18",
+    "layerName": "MW_Asset_Framework_v7",
+    "license": "see upstream item/service terms",
+    "modified": 1670155933000,
+    "numViews": 14999,
+    "owner": "MWCESRIAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ZSYwjtv8RKVhkXIL/arcgis/rest/services/Streamology_AF/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

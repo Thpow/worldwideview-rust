@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/7r2Wl09a1Apy459r/arcgis/rest/services/FCSE_ServiceArea_PhaseII_Fieldwork/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wet Weather' from 'FCSE_ServiceArea_PhaseII_Fieldwork'. Franklin County Department of Sanitary Engineering service area CCTV, wet weather, flow monitoring, smoke and dye test dates",
+  "format": "declarative",
+  "id": "arcgis.f2ffec839bfb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "FCSE ServiceArea PhaseII Fieldwork \u2014 Wet Weather",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f2ffec839bfb4046b1cdfc75d62c86bf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f2ffec839bfb4046b1cdfc75d62c86bf",
+    "layerName": "Wet Weather",
+    "license": "see upstream item/service terms",
+    "modified": 1725551524000,
+    "numViews": 23359,
+    "owner": "rjstowe_fca0",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/7r2Wl09a1Apy459r/arcgis/rest/services/FCSE_ServiceArea_PhaseII_Fieldwork/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

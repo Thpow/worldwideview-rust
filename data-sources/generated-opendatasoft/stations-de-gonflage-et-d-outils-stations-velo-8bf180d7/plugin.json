@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/stations_velo/exports/json?limit=5000"
+  },
+  "description": " Stations de gonflage et station \"outils\" mises \u00e0 disposition des cyclistes. Le positionnement a \u00e9t\u00e9 fait au mieux selon les indications du fichier et n'es tpas issu d'un lev\u00e9 terrain. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_arret",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "nom_arret": "nom_arret",
+      "pompe_velo": "pompe_velo",
+      "remarque": "remarque",
+      "type": "type",
+      "ubs": "ubs"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationsvelo.8bf180d7",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stations de gonflage et d'outils",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stations_velo",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/stations_velo/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

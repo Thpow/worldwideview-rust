@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/liste-des-stations-bp-conventionnees-2015-geo/exports/json?limit=5000"
+  },
+  "description": " Liste et localisation des stations BP conventionn\u00e9es pour le dispositif ch\u00e8que tranSport (le ch\u00e8que tranSport est une participation financi\u00e8re pour aider les dirigeants et autres b\u00e9n\u00e9voles \u00e0 transporter les jeunes sportifs \u00e2g\u00e9s de 13 \u00e0 18 ans lors de comp\u00e9titions officielles en \u00cele-de-France). Pour plus d'informations, cliquez sur le lien suivant : ch\u00e8que tranSport ). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_la_station",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "complement_d_adresse": "complement_d_adresse",
+      "cp": "cp",
+      "departement": "departement",
+      "nom_de_la_station": "nom_de_la_station",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedesstationsbpconventionnees2015.d4ec33b4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Dispositif \"ch\u00e8que tranSport\" \u2014 stations conventionn\u00e9es 2015",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-stations-bp-conventionnees-2015-geo",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/liste-des-stations-bp-conventionnees-2015-geo/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.pa.gov/resource/sdrz-sgcq.json?$limit=5000"
+  },
+  "description": "PALS Sales Outlets for Game Commissions. Places to buy Licenses for hunting and fishing. There are certain exceptions. Please see <a href=\"https://www.pgc.pa.gov/HuntTrap/LicensesandPermits/Pages/default.aspx\">Hunting Licenses Exceptions website </a> for more information.",
+  "format": "declarative",
+  "id": "socrata.sdrzsgcq.15adf964",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "Game Commission Hunting Agents",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "boat",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.pa.gov/d/sdrz-sgcq",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "sdrz-sgcq",
+    "sourceDomain": "data.pa.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://controllerdata.lacity.org/resource/fcnf-7we4.json?$limit=5000"
+  },
+  "description": "Socrata open dataset fcnf-7we4.",
+  "format": "declarative",
+  "id": "socrata.fcnf7we4.a3c0e619",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "LAPD-Arrests-2022",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "arrests",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://controllerdata.lacity.org/d/fcnf-7we4",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "fcnf-7we4",
+    "sourceDomain": "controllerdata.lacity.org",
+    "updateStrategy": "poll"
+  }
+}

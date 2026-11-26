@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/FKwcDz27wRAj4HUT/arcgis/rest/services/Afghanistan_Conflict_Locations_2017_to_2020/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'conflict_data_afg_XY' from 'Afghanistan Conflict Locations 2017 to 2020'. Locations of reported conflict in Afghanistan from 2020 to 2017. Locations only, does not include details of conflict type. Conflict locations derived from publicly available ACLED data downloaded from Humanitarian Data Exchange.",
+  "format": "declarative",
+  "id": "arcgis.07da562f1eb3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "conflict data afg XY",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "07da562f1eb34261868286ea85aaf8a9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=07da562f1eb34261868286ea85aaf8a9",
+    "layerName": "conflict_data_afg_XY",
+    "license": "see upstream item/service terms",
+    "modified": 1607226226000,
+    "numViews": 4671,
+    "owner": "ahostetler_clarku",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/FKwcDz27wRAj4HUT/arcgis/rest/services/Afghanistan_Conflict_Locations_2017_to_2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

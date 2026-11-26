@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://publiccontent-gis-psba-qld-gov-au.s3.ap-southeast-2.amazonaws.com/content/Feeds/StormFloodCycloneWarnings/StormWarnings.json"
+  },
+  "description": "Mapping data for the locations of Australian Warning System Storm, Flood and Cyclone Warnings by Queensland Fire and Emergency Services (QFES). The information is updated every 30 minutes. Points represent the general area of the warning. The CAPAU (XML) format file also include areas of the warning. (QFES was renamed QFD 01/07/2024)",
+  "format": "declarative",
+  "id": "ckan-open.australia.3b9c67f802",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Storm Flood and Cyclone Warnings for Queensland \u2014 storm-flood-and-cyclone-warnings-geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "storm-flood-and-cyclone-warnings-capau-xml",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://publiccontent-gis-psba-qld-gov-au.s3.ap-southeast-2.amazonaws.com/content/Feeds/StormFloodCycloneWarnings/StormWarnings_capau.xml",
+    "license": "cc-by-4",
+    "modified": "2024-02-06T04:11:50.720645",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "790db08f-4b5c-4e15-8aab-f08770ca0723",
+    "resourceName": "storm-flood-and-cyclone-warnings-geojson",
+    "resourceUrl": "https://publiccontent-gis-psba-qld-gov-au.s3.ap-southeast-2.amazonaws.com/content/Feeds/StormFloodCycloneWarnings/StormWarnings.json",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

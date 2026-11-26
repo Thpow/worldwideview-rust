@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.canada.ca/data/api/action/datastore_search?resource_id=2086cc8d-df15-4044-82b5-509227768571&limit=5000"
+  },
+  "description": "This dataset identifies the location and area burned for fires within the current Prince Albert National Park boundary. All fires over 2 ha from 1930--2017 are included and fires under 2 ha are included opportunistically. Multiple sources are used to gather information about each fire. If area burned estimates differ across sources, the most accurate available source is generally used as the final estimate (in order of preference: LANDSAT, Aerial/Orthophotography, Time-Since-Fire Map, Operational Fire Map, Fire Report). Historically, fire was supressed in this area leading to reduction of grasslands and dominance of continuous, mature forest on the landscape. Management actions seek to restore fire in the Aspen Parkland (40 year cycle) and the Mixedwood Boreal (100 year cycle), and both na",
+  "format": "declarative",
+  "id": "ckan-open.canada.145f2651c7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Forest Area Burned - Prince Albert \u2014 Area Burned - Prince Albert - Data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "2d60830b-ee2e-4fb5-8c6c-f241f6bf76ba",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.canada.ca/data/dataset/2d60830b-ee2e-4fb5-8c6c-f241f6bf76ba/resource/2086cc8d-df15-4044-82b5-509227768571/download/prince_albert_np_forest_grasslands_area_burned_1930-2024_data.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2025-01-09T15:33:42.341120",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "2086cc8d-df15-4044-82b5-509227768571",
+    "resourceName": "Area Burned - Prince Albert - Data",
+    "resourceUrl": "https://open.canada.ca/data/dataset/2d60830b-ee2e-4fb5-8c6c-f241f6bf76ba/resource/2086cc8d-df15-4044-82b5-509227768571/download/prince_albert_np_forest_grasslands_area_burned_1930-2024_data.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

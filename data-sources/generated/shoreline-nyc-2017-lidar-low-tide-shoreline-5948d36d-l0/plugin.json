@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/toXrrFSpKBY8ezFk/arcgis/rest/services/Shoreline/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NYC_2017_LiDAR_Low_Tide_Shoreline' from 'Shoreline'. Provide support for high resolution terrain elevation data from the New York City Topobathymetric LiDAR dataset.",
+  "format": "declarative",
+  "id": "arcgis.5948d36d50d3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "NYC 2017 LiDAR Low Tide Shoreline",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5948d36d50d3474dad1fe1282c6bc18f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5948d36d50d3474dad1fe1282c6bc18f",
+    "layerName": "NYC_2017_LiDAR_Low_Tide_Shoreline",
+    "license": "see upstream item/service terms",
+    "modified": 1605653707000,
+    "numViews": 19861,
+    "owner": "mohammedrahman",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/toXrrFSpKBY8ezFk/arcgis/rest/services/Shoreline/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/r7t1P5pnkoOLRdhr/arcgis/rest/services/PGRD_WFL1/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tsunami_PuntoEncuentro_shp_Tsunami_PuntoEncuentro' from 'PGRD_WFL1'. Producto dise\u00f1ado para el evento del GORE \u00d1uble",
+  "format": "declarative",
+  "id": "arcgis.0a61f9af49f2.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "PGRD \u2014 Tsunami Punto Encuentro shp Tsunami Punto Encuentro",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0a61f9af49f244889f2e96b2d8d1d31d",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0a61f9af49f244889f2e96b2d8d1d31d",
+    "layerName": "Tsunami_PuntoEncuentro_shp_Tsunami_PuntoEncuentro",
+    "license": "see upstream item/service terms",
+    "modified": 1764080610000,
+    "numViews": 23347,
+    "owner": "jsoto_esrichile",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/r7t1P5pnkoOLRdhr/arcgis/rest/services/PGRD_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

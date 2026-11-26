@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/met_vegetation_urbaine/exports/json?limit=5000"
+  },
+  "description": " Ce jeu pr\u00e9sente, \u00e0 la maille hexagonal de 250 m\u00e8tres, un ensemble d'indicateurs sur la v\u00e9g\u00e9talisation urbaine du territoire de Bordeaux M\u00e9tropole. Ces indicateurs ont \u00e9t\u00e9 calcul\u00e9s gr\u00e2ce \u00e0 la d\u00e9tection automatis\u00e9e de diff\u00e9rentes classes de v\u00e9g\u00e9tation \u00e0 partir d'images satellites Pl\u00e9iades N\u00e9o du territoire. Ils permettent aujourd'hui de diff\u00e9rencier plusieurs types d'information : La part de toute la classe v\u00e9g\u00e9tation La part de la classe canop\u00e9e (arbor\u00e9 et arbustif) La part de la classe herbac\u00e9e La part d'espace ouvert v\u00e9g\u00e9talis\u00e9 (incluant les parcs et jardins et les autres espaces ouverts au public) La part des surfaces artificialis\u00e9es ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "a_artif": "a_artif",
+      "a_veg": "a_veg",
+      "area_m2": "area_m2",
+      "gid": "gid",
+      "insee": "insee",
+      "nom": "nom",
+      "p_artif": "p_artif",
+      "p_veg": "p_veg"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.metvegetationurbaine.ee940bba",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "V\u00e9g\u00e9tation urbaine de Bordeaux M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "met_vegetation_urbaine",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/met_vegetation_urbaine/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

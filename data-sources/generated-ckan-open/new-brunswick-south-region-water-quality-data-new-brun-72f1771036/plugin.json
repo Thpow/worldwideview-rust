@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gnb.socrata.com/api/views/qc3b-krry/rows.csv?accessType=DOWNLOAD"
+  },
+  "description": "Oceanographic data from stationary moorings deployed as part of the New Brunswick Coastal Monitoring Program. This Program is a collaboration between the Department of Agriculture, Aquaculture, and Fisheries (DAAF), the Centre for Marine Applied Research (CMAR), Fisheries and Oceans Canada Gulf Region, and several third party field contractors. Usage Considerations: The Coastal Monitoring Program provides high resolution ocean data from around the coast of New Brunswick. Temperature, dissolved oxygen, salinity, and pH data is collected using sensors deployed on stationary moorings. A typical mooring consists of a line anchored to the sea floor and suspended by a sub-surface buoy, with sensors attached at various depths. Sensors are deployed for several months, and data are measured every 1",
+  "fieldMapping": {
+    "id": "id",
+    "label": "station",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.72f1771036",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "New Brunswick South Region Water Quality Data \u2014 New Brunswick South Region Water Quality Data (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "5df62ce7-c511-41fc-a861-939109d98cdf",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gnb.socrata.com/api/views/qc3b-krry/rows.csv?accessType=DOWNLOAD",
+    "license": "Open Government Licence - New Brunswick",
+    "modified": "2026-11-25T15:00:54.915061",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "8088ffce-fa81-423e-af5c-400231717a5b",
+    "resourceName": "New Brunswick South Region Water Quality Data (CSV)",
+    "resourceUrl": "https://gnb.socrata.com/api/views/qc3b-krry/rows.csv?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

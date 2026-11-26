@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/czCXlxn6hYtK4vdg/arcgis/rest/services/Youth_Ed_Map_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Town' from 'Youth Ed Map Data'. Youth Education Map Data",
+  "format": "declarative",
+  "id": "arcgis.9021cd250e23.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Youth Ed Map Data \u2014 Town",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9021cd250e23461982fe53f8bcb0f97e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9021cd250e23461982fe53f8bcb0f97e",
+    "layerName": "Town",
+    "license": "see upstream item/service terms",
+    "modified": 1669070821000,
+    "numViews": 16493,
+    "owner": "jjorda@denverwater.org_DW",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/czCXlxn6hYtK4vdg/arcgis/rest/services/Youth_Ed_Map_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

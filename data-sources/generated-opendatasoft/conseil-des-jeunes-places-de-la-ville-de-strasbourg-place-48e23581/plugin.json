@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/place_stg/exports/json?limit=5000"
+  },
+  "description": " Le Conseil des jeunes souhaite recueillir l\u2019avis des jeunes pour de futurs am\u00e9nagements et projets de v\u00e9g\u00e9talisation de places publiques \u00e0 Strasbourg. Ce jeu de donn\u00e9es est destin\u00e9 \u00e0 proposer une cartographie support pour le questionnaire en ligne ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_rue_typo",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "mnemo_rue": "mnemo_rue",
+      "nom_commune": "nom_commune",
+      "nom_quartier": "nom_quartier",
+      "nom_rue_typo": "nom_rue_typo"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.placestg.48e23581",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Conseil des jeunes - Places de la Ville de Strasbourg",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "place_stg",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/place_stg/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

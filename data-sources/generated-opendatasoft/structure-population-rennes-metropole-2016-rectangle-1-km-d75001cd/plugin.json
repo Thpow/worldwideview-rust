@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/structure-population-francaise-2016-rectangle-1-km/exports/json?limit=5000"
+  },
+  "description": " Les donn\u00e9es fournies ici proviennent d'une exploitation sp\u00e9cifique des fichiers fiscaux visant \u00e0 attribuer \u00e0 chaque m\u00e9nage une position g\u00e9ographique pr\u00e9cise. Les estimations se pr\u00e9sentent sous forme d'un jeu de donn\u00e9e carroy\u00e9e \u00e0 1 km. Le fichier, publi\u00e9 initialement par l'INSEE en D\u00e9cembre 2016, se base sur les d\u00e9clarations fiscales des m\u00e9nages au 31 D\u00e9cembre 2010. Le jeu de donn\u00e9es suivant pr\u00e9sente les m\u00eame donn\u00e9es concernant la population \u00e0 la maille 200 m. Les donn\u00e9es carroy\u00e9es de population sont coh\u00e9rentes avec les donn\u00e9es diffus\u00e9es par la source \u00ab revenus fiscaux localis\u00e9s \u00bb, mais elles ne peuvent fournir qu'une vision partielle de la population, rappelons que par rapport au recensement : les populations non r\u00e9f\u00e9renc\u00e9es \u00e0 la taxe d'habitation ne sont pas pr\u00e9sentes : personnes sans do",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "idk",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "idk": "idk",
+      "men": "men",
+      "men_occ5": "men_occ5",
+      "men_surf": "men_surf",
+      "rect_m_i_1": "rect_m_i_1",
+      "rect_m_m_3": "rect_m_m_3",
+      "rect_m_m_4": "rect_m_m_4",
+      "rect_m_m_5": "rect_m_m_5"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.structurepopulationfrancaise2016rect.d75001cd",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Structure Population Rennes Metropole 2016 - rectangle 1 km",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "structure-population-francaise-2016-rectangle-1-km",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/structure-population-francaise-2016-rectangle-1-km/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

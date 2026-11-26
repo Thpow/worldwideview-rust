@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Hazard_Exposure_Select_North_American_Rail_Network_Lines/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BETA - Hazard Exposure: Select North American Rail Network Lines' from 'BETA - Hazard Exposure: Select North American Rail Network Lines'. BETA - Hazard Exposure: Select North American Rail Network Lines provides a nationally consistent overview of transportation infrastructure and assets with geographic exposure to natural hazards based on historic occurrence and modeled likelihood. This geospatial dataset enables decision-makers and practitioners to prioritize critical infrastructur",
+  "format": "declarative",
+  "id": "arcgis.34c23e96c9f7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "BETA - Hazard Exposure \u2014 Select North American Rail Net",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "34c23e96c9f740c094c1f0890c107d42",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=34c23e96c9f740c094c1f0890c107d42",
+    "layerName": "BETA - Hazard Exposure: Select North American Rail Network Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1761149020000,
+    "numViews": 7823,
+    "owner": "USDOT_BTS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Hazard_Exposure_Select_North_American_Rail_Network_Lines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

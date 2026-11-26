@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/qN3V93cYGMKQCOxL/arcgis/rest/services/Regions/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'livestock_regions' from 'Regions'. Regions of the Russian Empire, mid-19th century",
+  "format": "declarative",
+  "id": "arcgis.2d2d87a5dc86.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "livestock regions",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2d2d87a5dc86498abd29f1d0a5534dcf",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2d2d87a5dc86498abd29f1d0a5534dcf",
+    "layerName": "livestock_regions",
+    "license": "see upstream item/service terms",
+    "modified": 1707793453000,
+    "numViews": 12460,
+    "owner": "kao982_Harvard_CGA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/qN3V93cYGMKQCOxL/arcgis/rest/services/Regions/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

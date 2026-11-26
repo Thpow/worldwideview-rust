@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/programme_immobilier/exports/json?limit=5000"
+  },
+  "description": "Cette couche de points localise les programmes immobiliers sur Rennes M\u00e9tropole. Par \"programme immobilier\" on entend : - Appartement en cours / en projet ; - Maisons individuelles ou individuelles-group\u00e9es en cours / en projet ; - Les terrains \u00e0 b\u00e2tir en cours / en projet. La couche recense tous les programmes ind\u00e9pendamment du type de financement : libre, location-accession aid\u00e9e, location-accession non-aid\u00e9e, accession \u00e0 co\u00fbt ma\u00eetris\u00e9, PLS investisseur. Parmi les attributs : - id_sig = identifiant unique du programme pour le SIG ; - ident = Aucune information sur cet attribut ; - num_prog = Identifiant unique du programme ; - nom_prog = Nom commercial du programme immobilier ; - forme urbaine = Indique le type de construction / forme urbaine des b\u00e2timents ; - num_plaquet = Num\u00e9ro appara",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_prog",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "gml_id": "gml_id",
+      "id_sig": "id_sig",
+      "ident": "ident",
+      "nom_prog": "nom_prog",
+      "num_plaquette": "num_plaquette",
+      "objectid": "objectid",
+      "publication": "publication"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.programmeimmobilier.fb07e163",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Programmes immobiliers sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "programme_immobilier",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/programme_immobilier/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

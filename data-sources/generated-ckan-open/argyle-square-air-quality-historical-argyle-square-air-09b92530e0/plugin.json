@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/argyle-square-air-quality/exports/geojson"
+  },
+  "description": "This dataset contains microclimate readings from microclimate sensors located in Argyle square during a pilot (removed). The data is updated every 30 minutes and can be used to determine variations in microclimate changes throughout the day. This data includes: \u00b7 Average Sound Pressure Level \u00b7 Carbon Monoxide (CO) \u00b7 Relative Humidity \u00b7 Battery Level / Internal Battery \u00b7 Nitrogen Dioxide (NO\u2082) \u00b7 Ozone (O\u2083) \u00b7 Particulate Sensor Error \u00b7 Particulate Sensor Version \u00b7 Peak Sound Pressure Level \u00b7 Particulate Matter 1.0 \u00b7 Particulate Matter 10 \u00b7 Particulate Matter 2.5 \u00b7 Air Temperature Note this dataset may not contain a reading every hour as the sensor device might not have a reading for each value. There may be some situations where no readings are reported. ",
+  "format": "declarative",
+  "id": "ckan-open.australia.09b92530e0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Argyle Square Air Quality (Historical)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "argyle-square-air-quality-historical",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/argyle-square-air-quality/exports/geojson",
+    "license": "Other",
+    "modified": "2026-10-01T14:29:43.050161",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "e5174306-7d57-4ab8-959c-6169e6b1bdba",
+    "resourceName": "Argyle Square Air Quality (Historical)",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/argyle-square-air-quality/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Atlhpf089cGUuFTD/arcgis/rest/services/Employment_Lands_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RDEK Annotation' from 'Employment Lands Inventory Layers'. Employment lands inventory layers for the Regional District of the East Kootenays (RDEK). Focusing on 4 major 'bucket' zones including: Agriculture, Commercial, Industrial (Light and Heavy) and Mixed Use areas. These buckets include a variety of zones from each municipality/district sorted into these over arching categories. All other zones are wit",
+  "format": "declarative",
+  "id": "arcgis.a949debbba81.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Employment Lands Inventory Layers \u2014 RDEK Annotation",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a949debbba8144c38e8f666f08402f2f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a949debbba8144c38e8f666f08402f2f",
+    "layerName": "RDEK Annotation",
+    "license": "see upstream item/service terms",
+    "modified": 1625262048000,
+    "numViews": 7529,
+    "owner": "karaperehudoff1_Selkirk",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Atlhpf089cGUuFTD/arcgis/rest/services/Employment_Lands_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

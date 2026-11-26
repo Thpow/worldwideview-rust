@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/dataset/66f2f149-f822-4077-b8a9-15fa0990bf58/resource/81fbc12d-2d0d-41b4-af04-e62fd1b5a482/download/accessibleparking.json"
+  },
+  "description": "Parking bay locations for accessible parking permit holders",
+  "format": "declarative",
+  "id": "ckan-open.australia.a68480c35f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Accessible Parking",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "accessible-parking",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/66f2f149-f822-4077-b8a9-15fa0990bf58/resource/81fbc12d-2d0d-41b4-af04-e62fd1b5a482/download/accessibleparking.json",
+    "license": "Creative Commons Attribution 2.5 Australia",
+    "modified": "2022-08-01T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "81fbc12d-2d0d-41b4-af04-e62fd1b5a482",
+    "resourceName": "AccessibleParking",
+    "resourceUrl": "https://data.gov.au/data/dataset/66f2f149-f822-4077-b8a9-15fa0990bf58/resource/81fbc12d-2d0d-41b4-af04-e62fd1b5a482/download/accessibleparking.json",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

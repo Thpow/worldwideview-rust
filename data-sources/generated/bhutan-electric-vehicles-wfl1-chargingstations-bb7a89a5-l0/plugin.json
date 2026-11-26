@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/mt4kvYhNXSa5AqLG/arcgis/rest/services/Bhutan_Electric_Vehicles_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ChargingStations' from 'Bhutan Electric Vehicles_WFL1'. An analysis of the feasibility of electric vehicles in Bhutan",
+  "format": "declarative",
+  "id": "arcgis.bb7a89a55c7e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Bhutan Electric Vehicles \u2014 Charging Stations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bb7a89a55c7e4cc99acb4393d4307ccc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bb7a89a55c7e4cc99acb4393d4307ccc",
+    "layerName": "ChargingStations",
+    "license": "see upstream item/service terms",
+    "modified": 1567578427000,
+    "numViews": 9375,
+    "owner": "sapaterson@ucdavis.edu_ucdavis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/mt4kvYhNXSa5AqLG/arcgis/rest/services/Bhutan_Electric_Vehicles_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

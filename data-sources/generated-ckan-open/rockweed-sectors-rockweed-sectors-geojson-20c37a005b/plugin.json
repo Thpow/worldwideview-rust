@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gnb.socrata.com/api/geospatial/5v9t-9bxn?method=export&format=GeoJSON"
+  },
+  "description": "Ascophyllum nodosum, locally known as rockweed, is harvested in the Bay of Fundy and is managed by limiting harvest within sectors and through area closures. Closed areas are closed year-round and include: exclusion areas for management, research, conservation, transportation or security purposes; study sites that are set aside for study purposes; and long-term reference areas that are control sites for potential experiments linked to rockweed and its associated biota. Special rockweed management areas have a delayed opening (July 1st) to conserve seabird populations and avoid harvesting during their breeding season. Only the sectors southwest of the Saint John Harbour are actively harvested.",
+  "format": "declarative",
+  "id": "ckan-open.canada.20c37a005b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Rockweed Sectors \u2014 Rockweed Sectors (Geojson)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "009ba67a-86ea-58ff-ce3c-3f2b08bab3ee",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gnb.socrata.com/api/geospatial/5v9t-9bxn?method=export&format=GeoJSON",
+    "license": "Open Government Licence - New Brunswick",
+    "modified": "2026-03-25T14:31:04.995473",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "2a13489b-8abf-4cf6-abdd-fd1c7c41c825",
+    "resourceName": "Rockweed Sectors (Geojson)",
+    "resourceUrl": "https://gnb.socrata.com/api/geospatial/5v9t-9bxn?method=export&format=GeoJSON",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

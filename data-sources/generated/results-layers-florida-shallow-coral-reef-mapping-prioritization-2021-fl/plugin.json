@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/CRCP_Prioritization___Florida_Results_WFL1/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Florida_point_cells_immediate_need' from 'Results Layers - Florida Shallow Coral Reef Mapping Prioritization (2021)'. Feature layer containing preliminary results from the 2021 Florida Coral Reef Mapping Prioritization project. This data is provided to the public as a service to help identify areas of potential mapping needs. The study region for this effort spans the Florida Reef Tract from Martin County to the Dry Tortugas, in water depths 0-40 meters..",
+  "format": "declarative",
+  "id": "arcgis.0d5b08affc2f.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Results Layers - Florida Shallow Coral Reef Mapping Prioritization (2021) \u2014 Florida point cells",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0d5b08affc2f4952bbe03c53a59d20ae",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0d5b08affc2f4952bbe03c53a59d20ae",
+    "layerName": "Florida_point_cells_immediate_need",
+    "license": "see upstream item/service terms",
+    "modified": 1666293495000,
+    "numViews": 16589,
+    "owner": "jennifer.kraus_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/CRCP_Prioritization___Florida_Results_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

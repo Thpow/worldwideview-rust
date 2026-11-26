@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.kcmo.org/resource/gqy2-yvmn.json?$limit=5000"
+  },
+  "description": "This dataset contains KCPD crime reports for all years since 2015. This data is then cleaned to remove duplicate reports (`Report_No`) while maintaining pertinent information of those involved (suspects, victims, arrestees, and deceased). Additional context regarding the nature of the crime being reported is also added.   Columns in which DataKC have not been provided a clear definition on their meanings have been omitted from the original source. Once clarity can be provided on these columns, they will be added back in. Data is updated at the end of each year.",
+  "format": "declarative",
+  "id": "socrata.gqy2yvmn.b38f7667",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "KCPD Reported Crime Data (since 2015)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "crime",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.kcmo.org/d/gqy2-yvmn",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "gqy2-yvmn",
+    "sourceDomain": "data.kcmo.org",
+    "updateStrategy": "poll"
+  }
+}

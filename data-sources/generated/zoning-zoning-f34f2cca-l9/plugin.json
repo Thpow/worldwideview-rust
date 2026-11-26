@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/h4X8jlnwCsd4eCZt/arcgis/rest/services/ZoningOnline/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Zoning' from 'Zoning'. City of Seward Zoning Map which includes the following zones: Rural Residential (RR), Single Family Residential (R1), Two Family Residential (R2), Multi-Family Residential (R3), Urban Residential (UR), Office Residential (OR), Harbor Commercial (HC), Auto Commercial (AC), Central Business District (CBD), Industrial (I), Institutional (INS), Park (P",
+  "format": "declarative",
+  "id": "arcgis.f34f2ccaa47a.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Zoning (SewardGIS)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f34f2ccaa47a476ca8d8c4d65aff9718",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f34f2ccaa47a476ca8d8c4d65aff9718",
+    "layerName": "Zoning",
+    "license": "see upstream item/service terms",
+    "modified": 1773968006000,
+    "numViews": 19728,
+    "owner": "SewardGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/h4X8jlnwCsd4eCZt/arcgis/rest/services/ZoningOnline/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

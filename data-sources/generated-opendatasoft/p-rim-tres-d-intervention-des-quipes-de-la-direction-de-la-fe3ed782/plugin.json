@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/perimetre_intervention_equipe_dvpf/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones r\u00e9partit le territoire communal de la Ville de Rennes entre les \u00e9quipes de la Direction de la Voirie Propret\u00e9 et F\u00eates charg\u00e9es de la propret\u00e9 des voies publiques.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_equipe",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "id_equipe": "id_equipe",
+      "mini_balayeuse": "mini_balayeuse",
+      "nom_equipe": "nom_equipe",
+      "num_equipe": "num_equipe"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.perimetreinterventionequipedvpf.fe3ed782",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tres d'intervention des \u00e9quipes de la Direction de la Voirie en charge de la propret\u00e9 des",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "perimetre_intervention_equipe_dvpf",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/perimetre_intervention_equipe_dvpf/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

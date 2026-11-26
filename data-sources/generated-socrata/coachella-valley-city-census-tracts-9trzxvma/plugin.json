@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://usc.data.socrata.com/resource/9trz-xvma.json?$limit=5000"
+  },
+  "description": "Socrata open dataset 9trz-xvma.",
+  "format": "declarative",
+  "id": "socrata.9trzxvma.964053a2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Coachella Valley City Census Tracts",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "census tract",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://usc.data.socrata.com/d/9trz-xvma",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "9trz-xvma",
+    "sourceDomain": "usc.data.socrata.com",
+    "updateStrategy": "poll"
+  }
+}

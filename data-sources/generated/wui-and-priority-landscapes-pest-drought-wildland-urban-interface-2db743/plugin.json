@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/rQvDDp7SSwA0WG12/arcgis/rest/services/Existing_Conditions_WUI_and_Pest_Drought_Simple/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wildland Urban Interface' from 'WUI and Priority Landscapes-- Pest & Drought'. Feature layer that contains multiple datasets: Wildland Urban interface and Priority landscape: Pest & Drought areas. Both data layers developed and produced by CALFIRE FRAP. ",
+  "format": "declarative",
+  "id": "arcgis.2db743900a5c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "WUI and Priority Landscapes-- Pest & Drought \u2014 Wildland Urban Interface",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2db743900a5c43fcb81c31f00baac010",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2db743900a5c43fcb81c31f00baac010",
+    "layerName": "Wildland Urban Interface",
+    "license": "see upstream item/service terms",
+    "modified": 1625590180000,
+    "numViews": 12492,
+    "owner": "benweise",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/rQvDDp7SSwA0WG12/arcgis/rest/services/Existing_Conditions_WUI_and_Pest_Drought_Simple/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

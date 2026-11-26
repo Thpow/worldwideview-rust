@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/AKR_Glacier_Change_in_Alaska_DebrisFreeAreas_LYR/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '2020 Debris Free Area' from 'AKR_DebrisFreeAreas'. This dataset shows the debris-free areas in glacier covered areas across the state of Alaska from 1985 to 2020. These data were derived from a time series of Landsat data, supplemented with elevation data from the Alaska 5 m IfSAR digital elevation model (DEM). The spatial extent of the elevation data and the project objectives focused the study ar",
+  "format": "declarative",
+  "id": "arcgis.5c67da384304.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "AKR Debris Free Areas \u2014 2020 Debris Free Area",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5c67da3843044a7680a1e84164c62dc1",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5c67da3843044a7680a1e84164c62dc1",
+    "layerName": "2020 Debris Free Area",
+    "license": "see upstream item/service terms",
+    "modified": 1749755950000,
+    "numViews": 21570,
+    "owner": "mebyrne@nps.gov_nps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/AKR_Glacier_Change_in_Alaska_DebrisFreeAreas_LYR/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

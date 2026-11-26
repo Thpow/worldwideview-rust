@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/LT1iWT50Endhh6TU/arcgis/rest/services/StormIntel/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Storm_Polygons_20250711_2141z' from 'Storm Intel'. The Baron Storm Intel service identifies the likely threats from a thunderstorm, its direction, and the likely arrival time of impacts up to 60 minutes in advance.",
+  "format": "declarative",
+  "id": "arcgis.b0621e3416af.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Storm Intel",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b0621e3416af41cc9e20575ae1d9a978",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b0621e3416af41cc9e20575ae1d9a978",
+    "layerName": "Storm_Polygons_20250711_2141z",
+    "license": "see upstream item/service terms",
+    "modified": 1786687121000,
+    "numViews": 6575,
+    "owner": "jeffhuffman",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/LT1iWT50Endhh6TU/arcgis/rest/services/StormIntel/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

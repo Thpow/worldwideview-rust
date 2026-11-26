@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/ro1YSszf0yJVjKnV/arcgis/rest/services/Outbreaks_WAHIS/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Outbreaks_WAHIS' from 'Outbreaks WAHIS'.",
+  "format": "declarative",
+  "id": "arcgis.e776471550dc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Outbreaks WAHIS",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e776471550dc48dfa0fd8f3194950b84",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e776471550dc48dfa0fd8f3194950b84",
+    "layerName": "Outbreaks_WAHIS",
+    "license": "see upstream item/service terms",
+    "modified": 1765176448000,
+    "numViews": 9569,
+    "owner": "ktsoup27_elgodimitra",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/ro1YSszf0yJVjKnV/arcgis/rest/services/Outbreaks_WAHIS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

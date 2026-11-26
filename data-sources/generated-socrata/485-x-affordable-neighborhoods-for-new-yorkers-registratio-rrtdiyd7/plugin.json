@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/rrtd-iyd7.json?$limit=5000"
+  },
+  "description": "On April 20th, 2024, New York State enacted New York State Real Property Tax Law Section 485-x. This legislation requires prospective applicants for 485-x tax exemption benefits to file an agency-supplied online form with HPD. Information submitted to the agency via this form:  (i) states an intention to file for such benefits under the provisions of this section,  (ii) includes the commencement date, and (iii) establishes the intended number of total dwelling units and, if applicable, restricted units. This form also includes information on prospective applicants including, but not limited to, applicant information, the reported number of dwelling units, restricted units anticipated to be included in the building, reported commencement dates, and reported anticipated completion dates.   T",
+  "format": "declarative",
+  "id": "socrata.rrtdiyd7.efd94da7",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "485-x Affordable Neighborhoods for New Yorkers \u2014 Registrations of Prospective Applicants for",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "affordable housing",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/rrtd-iyd7",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "rrtd-iyd7",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

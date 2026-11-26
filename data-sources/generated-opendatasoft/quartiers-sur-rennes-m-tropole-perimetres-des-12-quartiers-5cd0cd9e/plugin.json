@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/perimetres-des-12-quartiers-de-la-ville-de-rennes/exports/json?limit=5000"
+  },
+  "description": "Cette couche a pour vocation de contenir les p\u00e9rim\u00e8tres des quartiers des communes de Rennes M\u00e9tropole. En date de f\u00e9vrier 2025, seuls les quartiers de Rennes et de Saint-Gr\u00e9goire y sont pr\u00e9sents. Parmi les attributs : - matricule : Identifiant du quartier - nuquart : Num\u00e9ro du quartier - nmquart : Nom du quartier en majuscule - numnom : Concat\u00e9nation du num\u00e9ro de quartier et du nom du quartier - nom : Nom du quartier en minuscule - code_insee : Code Insee de la commune - nom_elu : nom de l'\u00e9lu de quartier",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "numnom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "matricule": "matricule",
+      "nmquart": "nmquart",
+      "nom": "nom",
+      "numnom": "numnom",
+      "nuquart": "nuquart",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.perimetresdes12quartiersdelavilleder.5cd0cd9e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Quartiers sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "perimetres-des-12-quartiers-de-la-ville-de-rennes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/perimetres-des-12-quartiers-de-la-ville-de-rennes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

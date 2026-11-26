@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=f8e44598-0f72-4c2a-a74c-a41c4f350526&limit=5000"
+  },
+  "description": "Water quality parameters that are measured by field teams at various sampling points within the Murray-Darling Basin on discrete dates as part of the CEWH's Flow-MER program. Includes measures of: * discharge * ecosystem respiration * gross primary productivity * water velocity * chlorophyll a * total nitrogen * nitrate and nitrite * ammonium * total phosphorus * filterable reactive phosphorus * dissolved organic carbon The CEWH\u2019s Flow-MER program examines the contribution of Commonwealth environmental water to the environmental objectives of the Basin Plan 2012 (Basin Plan) and is assisting the CEWH to demonstrate environmental outcomes and adaptively manage the water holdings. Monitoring and evaluation is focused in seven Selected Areas: the Junction of the Warrego and Darling rivers, Gw",
+  "format": "declarative",
+  "id": "ckan-open.australia.f1023214c4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Flow-MER Water Quality Measurements",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "flow-mer-water-quality",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/3f5f4c52-b1a9-4744-9d1e-2e88f790c78c/resource/f8e44598-0f72-4c2a-a74c-a41c4f350526/download/flow-mer_water_quality_2014-2023.csv",
+    "license": "Creative Commons Attribution Share Alike 4.0 International",
+    "modified": "2024-10-06T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "f8e44598-0f72-4c2a-a74c-a41c4f350526",
+    "resourceName": "Flow-MER Water Quality Discrete Measurements 2014-2023",
+    "resourceUrl": "https://data.gov.au/data/dataset/3f5f4c52-b1a9-4744-9d1e-2e88f790c78c/resource/f8e44598-0f72-4c2a-a74c-a41c4f350526/download/flow-mer_water_quality_2014-2023.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,4 +1,4 @@
-# Infrastructure Projects Public — Infrastructure Projects
+# Infrastructure Projects Public — Infrastructure Projects (cbouse@bendoregon.gov bendoregon)
 
 WorldWideView Rust data-source package for `arcgis.4138d27ad61b.l25`.
 

@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.data.act.gov.au/api/v3/views/brcf-dtw2/export.csv?accessType=DOWNLOAD"
+  },
+  "description": "ACT ESA incidents, 2004 2007. Incident locations have been generalised to the centroid of the suburb in which they fall. This is one of a suite of datasets showing ACT ESA incidents between 2004 and 2016. Note that due to difference in the data export and upload process, incident counts may differ from those shown in the ESA annual report.",
+  "fieldMapping": {
+    "id": "OBJECTID",
+    "latitude": "Y",
+    "longitude": "X"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.8a85d1bca0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "ACT ESA incidents, 2004 2007",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "brcf-dtw2",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.act.gov.au/api/v3/views/brcf-dtw2/export.csv?accessType=DOWNLOAD",
+    "license": "Other",
+    "modified": "2026-09-30T16:26:36.321302",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "969ce238-c989-4470-9acd-433d39df72c5",
+    "resourceName": "layer_0",
+    "resourceUrl": "https://www.data.act.gov.au/api/v3/views/brcf-dtw2/export.csv?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

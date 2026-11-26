@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/L4H4rU26VyhEF588/arcgis/rest/services/ZPR/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ZPR_ZONES' from 'DRM - Feature Layer - Zones de p\u00eache r\u00e9glement\u00e9e (ZPR)'. D\u00e9limitation des Zones de p\u00eache r\u00e9glement\u00e9e (ZPR) en Polyn\u00e9sie Fran\u00e7aise. Donn\u00e9es ouvertes.",
+  "format": "declarative",
+  "id": "arcgis.c5de6ad7ca0a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "DRM - - Zones de p\u00eache r\u00e9glement\u00e9e (ZPR) \u2014 ZPR ZONES",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c5de6ad7ca0a4dd5bb2e878ce141fe2c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c5de6ad7ca0a4dd5bb2e878ce141fe2c",
+    "layerName": "ZPR_ZONES",
+    "license": "see upstream item/service terms",
+    "modified": 1775072248000,
+    "numViews": 20107,
+    "owner": "pascal.correia_polynesie",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/L4H4rU26VyhEF588/arcgis/rest/services/ZPR/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

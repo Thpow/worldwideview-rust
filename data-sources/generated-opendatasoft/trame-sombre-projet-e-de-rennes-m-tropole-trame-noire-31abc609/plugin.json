@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/trame_noire/exports/json?limit=5000"
+  },
+  "description": "La \"Trame Sombre projet\u00e9e\" identifie de mani\u00e8re graphique l'ambiance nocturne cibl\u00e9e \u00e0 terme sur la M\u00e9tropole. Cet objectif sera atteint par la mise en \u0153uvre du sch\u00e9ma directeur pr\u00e9sent dans le SCAL (Sch\u00e9ma de Coh\u00e9rence d'Am\u00e9nagement Lumi\u00e8re) et d\u00e9finissant diff\u00e9rents niveaux d'enjeux li\u00e9 \u00e0 l'\u00e9clairage public. Les zonages de la trame sombre permettent de d\u00e9finir des r\u00e8gles de construction de l'\u00e9clairage (niveau d'\u00e9clairement en lux, temp\u00e9rature de couleur en Kelvin) tout en limitant les nuisances sur la biodiversit\u00e9 et en pr\u00e9servant / restaurant la qualit\u00e9 de la nuit. La Trame Sombre inclut diff\u00e9rents niveaux d\u2019attention comme la \"Trame Noire\" (continuit\u00e9s \u00e9cologique de la TVB), la \"Trame Noire de vigilance accrue\" (r\u00e9servoirs de biodiversit\u00e9 identifi\u00e9s au SRADDET ( Sch\u00e9ma R\u00e9gional d'Am\u00e9na",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "etude": "etude",
+      "gml_id": "gml_id",
+      "hors_rm": "hors_rm",
+      "id_trame_noire": "id_trame_noire",
+      "nature": "nature"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tramenoire.31abc609",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Trame sombre projet\u00e9e de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "trame_noire",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/trame_noire/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

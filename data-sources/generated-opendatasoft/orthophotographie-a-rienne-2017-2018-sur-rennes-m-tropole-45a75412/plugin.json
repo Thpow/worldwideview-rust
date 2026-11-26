@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/orthophotographie-2017-2018/exports/json?limit=5000"
+  },
+  "description": " Il s'agit d'une vue a\u00e9riennes verticales orthorectifi\u00e9es du territoire de Rennes M\u00e9tropole. L'orthorectification consiste \u00e0 d\u00e9former l'image afin de corriger les d\u00e9formations inh\u00e9rentes au relief. Si les b\u00e2timents ne sont pas orthorectifi\u00e9s (des d\u00e9vers peuvent masquer l'environnement imm\u00e9diat des b\u00e2timents haut), c'est le cas pour les ouvrages d\u2019art ou les superstructures li\u00e9s \u00e0 la voirie. vous trouverez une description plus compl\u00e8te d'une orthophotographie dans un document annex\u00e9 \u00e0 la m\u00e9tadonn\u00e9e. - Projection utilis\u00e9e pour l'acquisition des donn\u00e9es : Lambert 93 / IGN69 - Livrables livr\u00e9s en RGF93-CC48 - Classe de pr\u00e9cision planim\u00e9trique des donn\u00e9es : 20 cm (2 pixels) - R\u00e9solution native : 10 cm - Recouvrement : 80%-80% sur une bande Est-Ouest couvrant l'ensemble de Rennes et 65%-65% sur ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "tuile",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee_pva": "annee_pva",
+      "tuile": "tuile",
+      "url": "url",
+      "xmax": "xmax",
+      "xmin": "xmin",
+      "ymax": "ymax",
+      "ymin": "ymin"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.orthophotographie20172018.45a75412",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Orthophotographie a\u00e9rienne 2017-2018 sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "orthophotographie-2017-2018",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/orthophotographie-2017-2018/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

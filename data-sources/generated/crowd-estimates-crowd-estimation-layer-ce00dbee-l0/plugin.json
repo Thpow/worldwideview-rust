@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/fGahaSQSAcHXfi8G/arcgis/rest/services/Crowd_Estimates/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Crowd Estimation Layer' from 'Crowd Estimates'. Layer configured to support crowd estimations using the Jacobs Method. For pre-planning activities associated with sporting events, special events, protests, or other situations where citizens gather in open spaces.",
+  "format": "declarative",
+  "id": "arcgis.ce00dbee9058.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Crowd Estimates \u2014 Crowd Estimation Layer",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ce00dbee9058459d8f91b9f049cbd476",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ce00dbee9058459d8f91b9f049cbd476",
+    "layerName": "Crowd Estimation Layer",
+    "license": "see upstream item/service terms",
+    "modified": 1544637442000,
+    "numViews": 10399,
+    "owner": "AdminModelLE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/fGahaSQSAcHXfi8G/arcgis/rest/services/Crowd_Estimates/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

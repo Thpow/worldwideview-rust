@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoportal.gov.mb.ca/api/download/v1/items/f06087b70fe34b44bcb44a164d8c4ccc/geojson?layers=0"
+  },
+  "description": "This polygon layer reflects short-range (up to 84 hours) accumulated precipitation forecasts from the Regional Deterministic Prediction System (RDPS), a high-resolution (~10 km) weather model developed by Environment and Climate Change Canada (ECCC). It supports flood forecasting, hydrological modeling, and operational planning by providing refined, near-real-time precipitation guidance for Canada and surrounding areas. Short-Range Forecasts: RDPS runs multiple times per day, offering precipitation outlooks for days 0\u20133.5 with updates every six hours. High Resolution: At ~10 km, RDPS captures critical mesoscale phenomena like localized downpours, lake-effect snow, and terrain-driven precipitation. Hydrological Utility: Especially valuable for sub-basin-level flood risk assessment and water",
+  "format": "declarative",
+  "id": "ckan-open.canada.8f5613fa5f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "RDPS Forecasted Accumulated Precipitation - 84 hrs \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "d9d924bf-8aa2-f9e3-0304-99d0bc731252",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoportal.gov.mb.ca/api/download/v1/items/f06087b70fe34b44bcb44a164d8c4ccc/geojson?layers=0",
+    "license": "OpenMB Information and Data Use License",
+    "modified": "2025-09-10T14:31:36.519979",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "660ef348-64db-41d0-b630-9b71568906e0",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://geoportal.gov.mb.ca/api/download/v1/items/f06087b70fe34b44bcb44a164d8c4ccc/geojson?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

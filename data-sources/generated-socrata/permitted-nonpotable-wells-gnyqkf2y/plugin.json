@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/gnyq-kf2y.json?$limit=5000"
+  },
+  "description": "A permit is required to install, drill, replace or operate a nonpotable water well in New York City used to supply water to any buildings or affiliated structures. This dataset contains a list of current permits for nonpotable water wells located in New York City.  All nonpotable water wells located in New York City need a permit to operate. Data is collected to track permit information of currently permitted nonpotable wells in New York City.   Data is collected online through the permitting web application.   Each record represents a permit record for all currently permitted nonpotable wells in New York City.   This data can be used to verify the location and permit expiration date of currently permitted nonpotable wells in New York City.",
+  "format": "declarative",
+  "id": "socrata.gnyqkf2y.1c02b3cb",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Permitted Nonpotable Wells",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "well",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/gnyq-kf2y",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "gnyq-kf2y",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

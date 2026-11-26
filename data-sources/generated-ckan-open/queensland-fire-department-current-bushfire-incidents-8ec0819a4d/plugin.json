@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://publiccontent-gis-psba-qld-gov-au.s3.amazonaws.com/content/Feeds/BushfireCurrentIncidents/bushfireAlert.json"
+  },
+  "description": "Vegetation fire and permitted burn incidents from Queensland Fire and Rescue (QFRS). The information is updated every 30 minutes. The points represent the general area of the fire, not its current location or spread. (QFES was renamed QFD 01/07/2024)",
+  "format": "declarative",
+  "id": "ckan-open.australia.8ec0819a4d",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Queensland Fire Department current bushfire incidents \u2014 Bushfire incidents (JSON)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "queensland-fire-and-rescue-current-bushfire-incidents",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://publiccontent-gis-psba-qld-gov-au.s3.amazonaws.com/content/Feeds/BushfireCurrentIncidents/bushfireAlert.json",
+    "license": "cc-by-4",
+    "modified": "2022-04-10T23:35:56.368061",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "0b2a4ad3-e82b-4096-b800-7c3ebcdd0078",
+    "resourceName": "Bushfire incidents (JSON)",
+    "resourceUrl": "https://publiccontent-gis-psba-qld-gov-au.s3.amazonaws.com/content/Feeds/BushfireCurrentIncidents/bushfireAlert.json",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

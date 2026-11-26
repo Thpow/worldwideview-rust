@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/0HvWfm6i99NZFHqu/arcgis/rest/services/Ex_Typhoon_Halong_Overview_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Anchorage' from 'Ex_Typhoon Halong Overview_WFL1'. Overview map showing the locations impacted by Ex-Typhoon Halong which cause flooding in Alaska in 10 October 2025.",
+  "format": "declarative",
+  "id": "arcgis.faf5e1027772.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Ex Typhoon Halong Overview \u2014 Anchorage",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "faf5e102777241df888e911275ba0b29",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=faf5e102777241df888e911275ba0b29",
+    "layerName": "Anchorage",
+    "license": "see upstream item/service terms",
+    "modified": 1760891485000,
+    "numViews": 4587,
+    "owner": "jayaram.reddi_TeamRubiconUsa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/0HvWfm6i99NZFHqu/arcgis/rest/services/Ex_Typhoon_Halong_Overview_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/journees-europeennes-du-patrimoine-2026-en-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense l'ensemble des \u00e9v\u00e9nements programm\u00e9s en \u00cele-de-France dans le cadre de la 43 e \u00e9dition des Journ\u00e9es europ\u00e9ennes du patrimoine, qui se tient les samedi 19 et dimanche 20 septembre 2026. Une ouverture anticip\u00e9e est propos\u00e9e le vendredi 18 septembre aux publics scolaires, dans le cadre de l'op\u00e9ration \u00ab Levez les yeux ! \u00bb. Cette \u00e9dition est plac\u00e9e sous deux th\u00e9matiques nationales : le patrimoine de la photographie, \u00e0 l'occasion du bicentenaire de la photographie port\u00e9 par le minist\u00e8re de la Culture, et le patrimoine en p\u00e9ril, qui interroge les modes de conservation et de transmission face au changement climatique, \u00e0 l'\u00e9volution des usages, aux conflits et \u00e0 la pression touristique. Des milliers de sites, dont de nombreux lieux habituellement ferm\u00e9s au public, ouvrent",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "location_name",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "accessibilite": "accessibilite",
+      "daterange": "daterange",
+      "description": "description",
+      "longdescription": "longdescription",
+      "past": "past",
+      "slug": "slug",
+      "title": "title",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.journeeseuropeennesdupatrimoine2026e.e8cac38a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Journ\u00e9es europ\u00e9ennes du patrimoine 2026 en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "journees-europeennes-du-patrimoine-2026-en-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/journees-europeennes-du-patrimoine-2026-en-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

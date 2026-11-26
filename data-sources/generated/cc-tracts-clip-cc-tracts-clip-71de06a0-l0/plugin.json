@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/pgpW6qJ4VMq85bSI/arcgis/rest/services/CC_Tracts_Clip/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CC_Tracts_Clip' from 'CC_Tracts_Clip'. This layer contains census tract boundaries clipped to the boundary of Commerce City. It includes supplemental data from the American Community Survey (ACS) for selected economic, demographic, and housing occupancy metrics used to evaluate displacement risk. This layer was developed by Matrix Design Group from April-September 2025 as part of Commer",
+  "format": "declarative",
+  "id": "arcgis.71de06a0bb30.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CC Tracts Clip",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "71de06a0bb304b8887cf363c9db647b7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=71de06a0bb304b8887cf363c9db647b7",
+    "layerName": "CC_Tracts_Clip",
+    "license": "see upstream item/service terms",
+    "modified": 1756420757000,
+    "numViews": 7530,
+    "owner": "MatrixGeneral",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/pgpW6qJ4VMq85bSI/arcgis/rest/services/CC_Tracts_Clip/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

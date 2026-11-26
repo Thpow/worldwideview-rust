@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/dataset/d6f30634-a6a8-45b5-808e-210036f25044/resource/eecc311c-2e5b-4bec-8d0a-ae5f1956dffe/download/bcriverflowtimingvolumetrends.csv"
+  },
+  "description": "This tabular dataset is the result of an analysis supporting the indicator 'Change in Timing and Volume of River Flow in BC' published in [Indicators of Climate Change for British Columbia (2015-16 Update)](http://www2.gov.bc.ca/assets/download/216DBDF5B9504E6B9B29D8E6C0CD2849) and on [Environmental Reporting BC](http://www.env.gov.bc.ca/soe/indicators/climate-change/rivers.html). The analysis used river flow monitoring data for B.C. available from the [the Environment and Climate Change Canada HYDAT Database](https://www.canada.ca/en/environment-climate-change/services/water-overview/quantity/monitoring/survey/data-products-services/explorer.html). The results dataset includes station name, station ID, location coordinates, hydrological metadata, estimates and significance of long-term ch",
+  "fieldMapping": {
+    "id": "id",
+    "label": "station",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.f7ec9ce110",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Indicator Summary Data \u2014 Trends in BC Riverflow Tim",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "d6f30634-a6a8-45b5-808e-210036f25044",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/d6f30634-a6a8-45b5-808e-210036f25044/resource/eecc311c-2e5b-4bec-8d0a-ae5f1956dffe/download/bcriverflowtimingvolumetrends.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2026-04-17T15:36:57.514532",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "b674f7db-a054-430e-a430-45f208696ed0",
+    "resourceName": "Summary: Trends in BC Riverflow Timing & Volume",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/d6f30634-a6a8-45b5-808e-210036f25044/resource/eecc311c-2e5b-4bec-8d0a-ae5f1956dffe/download/bcriverflowtimingvolumetrends.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

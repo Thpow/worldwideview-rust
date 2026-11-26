@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/bWPjFyq029ChCGur/arcgis/rest/services/NEVI_3_Needed_Locations_November_3_2025/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NEVI_3_Needed_Locations_November_3_2025' from 'NEVI 3 Needed Locations (November 3 2025)'. This layer displays the Needed Locations for Round 3 of California's NEVI Funding Program. A Needed Location is a section of a corridor segment where an EV charging station is needed to satisfy build-out of the Alternative Fuel Corridor. Users can click on a corridor segment to see the start and end points of the Needed Location. A pop-up window wi",
+  "format": "declarative",
+  "id": "arcgis.79032146a18d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "NEVI 3 Needed Locations (November 3 2025)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "79032146a18d449abd76a668980bfcfe",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=79032146a18d449abd76a668980bfcfe",
+    "layerName": "NEVI_3_Needed_Locations_November_3_2025",
+    "license": "see upstream item/service terms",
+    "modified": 1786576543000,
+    "numViews": 21031,
+    "owner": "BGallagh_CAEnergy",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/bWPjFyq029ChCGur/arcgis/rest/services/NEVI_3_Needed_Locations_November_3_2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

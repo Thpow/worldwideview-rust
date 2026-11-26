@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gnb.socrata.com/api/geospatial/9bqr-479n?method=export&format=GeoJSON"
+  },
+  "description": "A List of all hospitals in New Brunswick operated by Horizon Health Network",
+  "format": "declarative",
+  "id": "ckan-open.canada.060f01ed12",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Hospitals in New Brunswick Operated by Horizon Health Network \u2014 Hospitals in New Brunswick",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "b5b08492-542a-811d-fdaf-3357fd01e5b4",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gnb.socrata.com/api/geospatial/9bqr-479n?method=export&format=GeoJSON",
+    "license": "Open Government Licence - New Brunswick",
+    "modified": "2026-11-18T15:31:49.138566",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "2a4ec9d4-7319-41f5-a21a-261f56ac2e65",
+    "resourceName": "Hospitals in New Brunswick Operated by Horizon Health Network (Geojson)",
+    "resourceUrl": "https://gnb.socrata.com/api/geospatial/9bqr-479n?method=export&format=GeoJSON",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

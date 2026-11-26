@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.imas.utas.edu.au/geoserver/NESP/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=Coastal_restoration_projects_database&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Climate change and population growth are accelerating the need for diverse solutions to coastal protection. Traditionally, shorelines are armoured with conventional \"hard\" or \"grey\" engineering structures such as seawalls which are non-adaptive and come with significant economic, environmental and social costs. While hard structures have a place in coastal protection, alternative 'living shorelines' methods harness natural ecosystems to reduce coastal erosion and flooding and provide co-benefits such as carbon sequestration. They may consist of dunes, wetlands and biogenic reefs: either alone (\u2018soft approach\u2019) or in combination with hard structures (\u2018hybrid approach\u2019). The Living Shorelines Australia project (https://livingshorelines.com.au) compiled a database of nature-based (\"soft\" or \"",
+  "format": "declarative",
+  "id": "ckan-open.australia.da739370d5",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Living Shorelines Australia database \u2014 a national inventory of nature-based coastal protection (australia)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "living-shorelines-australia-database-a-national-inventory-of-nature-based-coastal-protection-10",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoserver.imas.utas.edu.au/geoserver/NESP/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Coastal_restoration_projects_database&outputFormat=CSV",
+    "license": "notspecified",
+    "modified": "2026-06-04T19:37:58.878129",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "6942b745-480c-4a0b-9f7a-7ef3d3597f4a",
+    "resourceName": "DATA ACCESS - Living Shorelines Project Database [CSV]",
+    "resourceUrl": "https://geoserver.imas.utas.edu.au/geoserver/NESP/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Coastal_restoration_projects_database&outputFormat=CSV",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "Coastal_restoration_projects_database",
+    "wfsVersion": "2.0.0"
+  }
+}

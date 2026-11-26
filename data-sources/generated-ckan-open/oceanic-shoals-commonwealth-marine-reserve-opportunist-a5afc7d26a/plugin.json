@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.imas.utas.edu.au/geoserver/NESP/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=NESP%3ANESP_D1_OceanicShoals_OpportunisticMegafauna&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Opportunistic visual surveys were conducted in transit to, and within, the Oceanic Shoals Commonwealth Marine Reserve (CMR) in the Timor Sea during September and October 2012 onboard the RV Solander. This resource comprises species lists and estimated counts of marine mammals, sea snakes, seabirds, sea turtles and other large wildlife encountered during the voyage. The Oceanic Shoals Commonwealth Marine Reserve survey was undertaken as an activity within the Australian Government's National Environmental Research Program Marine Biodiversity Hub and was the key component of Research Theme 4 - Regional Biodiversity Discovery to Support Marine Bioregional Plans. Hub partners involved in the survey included the Australian Institute of Marine Science, Geoscience Australia, the University of Wes",
+  "format": "declarative",
+  "id": "ckan-open.australia.a5afc7d26a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Oceanic Shoals Commonwealth Marine Reserve - Opportunistic visual surveys of marine megafauna (australia)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "oceanic-shoals-commonwealth-marine-reserve-opportunistic-visual-surveys-of-marine-megafauna",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoserver.imas.utas.edu.au/geoserver/NESP/wfs",
+    "license": "notspecified",
+    "modified": "2026-06-05T01:29:45.781157",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "2a246c98-4feb-46a7-912c-c6c097d08422",
+    "resourceName": "NESP_D1_OceanicShoals_OpportunisticMegafauna",
+    "resourceUrl": "https://geoserver.imas.utas.edu.au/geoserver/NESP/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "NESP:NESP_D1_OceanicShoals_OpportunisticMegafauna",
+    "wfsVersion": "2.0.0"
+  }
+}

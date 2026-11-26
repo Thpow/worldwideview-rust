@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/cc7nIINtrZ67dyVJ/arcgis/rest/services/Cyclone_Harold_SolomonIslands/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SB00009_BBB_SecurityPOIs' from 'Cyclone Harold - Solomon Islands - WWHGD Datasets'. Cyclone Harold data sources gathered by the World Wide Human Geography Data Working Group (WWHGD).",
+  "format": "declarative",
+  "id": "arcgis.39acb061490d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Cyclone Harold - Solomon Islands - WWHGD Datasets \u2014 SB00009 BBB Security PO Is",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "39acb061490d4641a34d62a594cd12b9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=39acb061490d4641a34d62a594cd12b9",
+    "layerName": "SB00009_BBB_SecurityPOIs",
+    "license": "see upstream item/service terms",
+    "modified": 1587667774000,
+    "numViews": 15225,
+    "owner": "WWHGD_nga",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/cc7nIINtrZ67dyVJ/arcgis/rest/services/Cyclone_Harold_SolomonIslands/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

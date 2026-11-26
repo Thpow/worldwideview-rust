@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ug7Y0GY6kYE0tf0p/arcgis/rest/services/Water_Atlas_MDC_for_Coral_Gables_WFL1/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WNodeNotNetCG' from 'Water Atlas MDC for Coral Gables_WFL1'. Assorted layers from MDC ITD for water nodes and lines (as builts)",
+  "format": "declarative",
+  "id": "arcgis.42d096d15ae5.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Water Atlas MDC for Coral Gables \u2014 W Node Not Net CG",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "42d096d15ae5435d9010366a814815b6",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=42d096d15ae5435d9010366a814815b6",
+    "layerName": "WNodeNotNetCG",
+    "license": "see upstream item/service terms",
+    "modified": 1685458829000,
+    "numViews": 19883,
+    "owner": "mhebert",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ug7Y0GY6kYE0tf0p/arcgis/rest/services/Water_Atlas_MDC_for_Coral_Gables_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

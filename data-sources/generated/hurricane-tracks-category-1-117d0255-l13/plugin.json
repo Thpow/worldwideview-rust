@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/Fr1St8uKGFocXUEL/arcgis/rest/services/Hurricane_Tracks/FeatureServer/13/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Category 1' from 'Hurricane Tracks'. The major constraint in improving scientific understanding of the observed trends and variability of tropical cyclone activity has been a lack of accurate, quality controlled best track data for all tropical cyclone basins globally. Recently, the NOAA National Climatic Data Center developed the International Best Track Archive for Climate Stewardsh",
+  "format": "declarative",
+  "id": "arcgis.117d0255fd80.l13",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Hurricane Tracks \u2014 Category 1",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "117d0255fd80443a8747a05bb634915a",
+    "arcgisLayerId": 13,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=117d0255fd80443a8747a05bb634915a",
+    "layerName": "Category 1",
+    "license": "see upstream item/service terms",
+    "modified": 1772145024000,
+    "numViews": 13448,
+    "owner": "SkidawayGeology",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/Fr1St8uKGFocXUEL/arcgis/rest/services/Hurricane_Tracks/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

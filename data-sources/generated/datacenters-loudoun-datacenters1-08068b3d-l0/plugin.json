@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/mTaShYKffyWc5uRb/arcgis/rest/services/DataCenters_Loudoun/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DataCenters1' from 'DataCenters_Loudoun'. Data Centers in Loudoun County",
+  "format": "declarative",
+  "id": "arcgis.08068b3d5df9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "DataCenters Loudoun \u2014 Data Centers1",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "08068b3d5df944dd857ac14f48fce37a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=08068b3d5df944dd857ac14f48fce37a",
+    "layerName": "DataCenters1",
+    "license": "see upstream item/service terms",
+    "modified": 1626721182000,
+    "numViews": 5618,
+    "owner": "watsun31",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/mTaShYKffyWc5uRb/arcgis/rest/services/DataCenters_Loudoun/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/I88u8wDux7Kis2GZ/arcgis/rest/services/FSPA_Villa_Scene_WFL1/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Trails' from 'FSPA Villa Scene_WFL1'. This layer provides a broad overview of the FSPA Villa property, highlighting key land use zones, natural features, and built environments to support stewardship planning and community engagement.",
+  "format": "declarative",
+  "id": "arcgis.ac468ad86502.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "FSPA Villa Scene \u2014 Trails",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ac468ad865024058bbb52f528664691a",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ac468ad865024058bbb52f528664691a",
+    "layerName": "Trails",
+    "license": "see upstream item/service terms",
+    "modified": 1754397462000,
+    "numViews": 15357,
+    "owner": "burhansm2",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/I88u8wDux7Kis2GZ/arcgis/rest/services/FSPA_Villa_Scene_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

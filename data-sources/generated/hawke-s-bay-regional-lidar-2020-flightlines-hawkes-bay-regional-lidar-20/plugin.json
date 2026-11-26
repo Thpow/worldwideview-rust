@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/hWByVnSkh6ElzHkf/arcgis/rest/services/Hawkes_Bay_Regional_LiDAR_2020_Flightlines/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hawkes Bay Regional LiDAR 2020 Flightlines' from 'Hawke's Bay Regional LiDAR 2020 Flightlines'. This layer shows the actual tracks that the aircraft flew when collecting data for the Hawke's Bay Regional LiDAR 2020 Project.",
+  "format": "declarative",
+  "id": "arcgis.926157da6a59.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "Hawke's Bay Regional LiDAR 2020 Flightlines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "926157da6a59464eada7b94b3c8bc554",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=926157da6a59464eada7b94b3c8bc554",
+    "layerName": "Hawkes Bay Regional LiDAR 2020 Flightlines",
+    "license": "see upstream item/service terms",
+    "modified": 1678920149000,
+    "numViews": 7145,
+    "owner": "HBRC_Data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/hWByVnSkh6ElzHkf/arcgis/rest/services/Hawkes_Bay_Regional_LiDAR_2020_Flightlines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

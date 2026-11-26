@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ycIuRaoIC4UuCDAS/arcgis/rest/services/Brazil_Fires_2010_vs_2020_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Brazil_Fires_2010' from 'Brazil Fires 2010 vs 2020_WFL1'. This map contains two layers, showing the instances of fire outbreaks in 2010 and 2020 respectively. The data is from the Global Fire Atlas. ",
+  "format": "declarative",
+  "id": "arcgis.869724c89881.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Brazil Fires 2010",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "869724c898814e609dac9804ffd52beb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=869724c898814e609dac9804ffd52beb",
+    "layerName": "Brazil_Fires_2010",
+    "license": "see upstream item/service terms",
+    "modified": 1616011213000,
+    "numViews": 12480,
+    "owner": "ulrichs_UNC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ycIuRaoIC4UuCDAS/arcgis/rest/services/Brazil_Fires_2010_vs_2020_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

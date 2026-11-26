@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/natura-2000-zone-de-protection-speciale/exports/json?limit=5000"
+  },
+  "description": " Les zones de protection sp\u00e9ciale (ZPS) sont cr\u00e9\u00e9es en application de la directive europ\u00e9enne 79/409/CEE1 (plus connue sous le nom Directive Oiseaux) relative \u00e0 la conservation des oiseaux sauvages. La d\u00e9termination de ces zones de protection sp\u00e9ciale s\u2019appuie sur l\u2019inventaire scientifique des ZICO (zones importantes pour la conservation des oiseaux). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_site",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_site": "code_site",
+      "nom_site": "nom_site",
+      "source": "source",
+      "source_web": "source_web"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.natura2000zonedeprotectionspeciale.6d2d6543",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Natura 2000 - Zone de protection sp\u00e9ciale",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "natura-2000-zone-de-protection-speciale",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/natura-2000-zone-de-protection-speciale/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

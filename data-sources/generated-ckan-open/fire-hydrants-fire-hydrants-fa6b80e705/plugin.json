@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.donneesquebec.ca/recherche/dataset/c6085f69-652f-4f33-9b0a-89b24d90ccff/resource/aacc1986-a057-44a1-a348-043a3ca32287/download/bornes-incendie.csv"
+  },
+  "description": "Location of fire hydrants on the territory of the City of Repentigny.**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "fieldMapping": {
+    "id": "ID",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.fa6b80e705",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Fire hydrants (b0c04d)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "c6085f69-652f-4f33-9b0a-89b24d90ccff",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.donneesquebec.ca/recherche/dataset/c6085f69-652f-4f33-9b0a-89b24d90ccff/resource/aacc1986-a057-44a1-a348-043a3ca32287/download/bornes-incendie.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-05-27T19:09:04.074899",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "792e4cc2-b0cb-465e-9cd0-7b7b2bfb1871",
+    "resourceName": "Fire hydrants",
+    "resourceUrl": "https://www.donneesquebec.ca/recherche/dataset/c6085f69-652f-4f33-9b0a-89b24d90ccff/resource/aacc1986-a057-44a1-a348-043a3ca32287/download/bornes-incendie.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

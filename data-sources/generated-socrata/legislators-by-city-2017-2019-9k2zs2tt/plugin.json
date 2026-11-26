@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.orcities.org/resource/9k2z-s2tt.json?$limit=5000"
+  },
+  "description": "The list of Legislators by city for the 2017-19 legislative session.",
+  "format": "declarative",
+  "id": "socrata.9k2zs2tt.2d3a4967",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "Legislators by City 2017-2019",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "beach",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.orcities.org/d/9k2z-s2tt",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "9k2z-s2tt",
+    "sourceDomain": "data.orcities.org",
+    "updateStrategy": "poll"
+  }
+}

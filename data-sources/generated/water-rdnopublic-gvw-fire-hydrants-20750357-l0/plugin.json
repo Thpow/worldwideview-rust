@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/04wUduAOPwyQh4Za/arcgis/rest/services/Water_RDNOPublic/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GVW Fire Hydrants' from 'Water_RDNOPublic'. Water Utility data for the water network. The features captured include pipes, valves, PRV's, Pumps and Reservoirs.",
+  "format": "declarative",
+  "id": "arcgis.2075035799f3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Water RDNOPublic \u2014 GVW Fire Hydrants",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2075035799f3460aa8811cdaec037685",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2075035799f3460aa8811cdaec037685",
+    "layerName": "GVW Fire Hydrants",
+    "license": "see upstream item/service terms",
+    "modified": 1694716361000,
+    "numViews": 15350,
+    "owner": "RDNO_AGOL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/04wUduAOPwyQh4Za/arcgis/rest/services/Water_RDNOPublic/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

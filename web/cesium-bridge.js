@@ -11,6 +11,7 @@ const labelRendered = new Map();
 const dotIconCache = new Map();
 const colorCache = new Map();
 const DEFAULT_BILLBOARD_SCALE = 0.7;
+let selectionTrail = null;
 let selectedKey = null;
 let hoveredKey = null;
 let frameCount = 0;
@@ -336,7 +337,47 @@ function upsertPrimitive(row) {
   }
 }
 
+
+function renderSelectionTrail(entity, behavior, key) {
+  if (!viewer || viewer.isDestroyed()) return;
+  if (selectionTrail) {
+    viewer.entities.remove(selectionTrail);
+    selectionTrail = null;
+  }
+  if (!entity || !behavior?.showTrail || entity.heading === undefined) return;
+  const duration = behavior.trailDurationSec ?? 60;
+  const step = behavior.trailStepSec ?? 5;
+  const color = behavior.trailColor || "#00fff7";
+  const altitude = (entity.altitude || 0) + 10;
+  const speed = entity.speed ?? 200;
+  const headingRad = Cesium.Math.toRadians(entity.heading);
+  const positions = [];
+  for (let t = duration; t >= 0; t -= step) {
+    const dist = speed * t;
+    const dLat = -Math.cos(headingRad) * dist / 111320;
+    const dLon = -Math.sin(headingRad) * dist / (111320 * Math.cos(Cesium.Math.toRadians(entity.latitude)));
+    positions.push(Cesium.Cartesian3.fromDegrees(entity.longitude + dLon, entity.latitude + dLat, altitude));
+  }
+  const item = rendered.get(key || keyFor(entity));
+  if (item?.posRef) positions.push(Cesium.Cartesian3.clone(item.posRef));
+  selectionTrail = viewer.entities.add({
+    polyline: {
+      positions,
+      width: 2,
+      material: new Cesium.PolylineDashMaterialProperty({
+        color: Cesium.Color.fromCssColorString(color).withAlpha(0.6),
+        dashLength: 16,
+      }),
+      depthFailMaterial: new Cesium.PolylineDashMaterialProperty({
+        color: Cesium.Color.fromCssColorString(color).withAlpha(0.2),
+        dashLength: 16,
+      }),
+    },
+  });
+}
+
 window.WwvCesiumBridge = {
+  renderSelectionTrail,
   initGlobe() {
     if (viewer) return;
     viewer = new Cesium.Viewer("cesiumContainer", {

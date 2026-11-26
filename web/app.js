@@ -222,6 +222,13 @@ window.WwvPluginRuntime = {
     }
   },
 
+  getSelectionBehavior(pluginId, entity) {
+    const managed = this.plugins.get(pluginId);
+    const plugin = managed?.instance || managed;
+    if (!plugin || typeof plugin.getSelectionBehavior !== "function") return null;
+    return plugin.getSelectionBehavior(entity) || null;
+  },
+
   getFilterDefinitions(pluginId) {
     const managed = this.plugins.get(pluginId);
     if (!managed || typeof managed.instance.getFilterDefinitions !== "function") return [];

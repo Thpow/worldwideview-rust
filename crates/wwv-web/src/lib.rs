@@ -40,6 +40,8 @@ extern "C" {
     fn clear_entities();
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = setHighlight)]
     fn set_highlight(selected: &str, hovered: &str);
+    #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = renderSelectionTrail)]
+    fn render_selection_trail(entity: JsValue, behavior: JsValue, key: &str);
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = flyTo)]
     fn fly_to(lat: f64, lng: f64, alt: f64, heading: f64, pitch: f64, duration: f64);
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = invokePluginTool)]
@@ -52,6 +54,8 @@ extern "C" {
     fn render_plugin_entity(plugin_id: &str, entity: JsValue) -> JsValue;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = getFilterDefinitions)]
     fn plugin_filter_definitions(plugin_id: &str) -> JsValue;
+    #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = getSelectionBehavior)]
+    fn plugin_selection_behavior(plugin_id: &str, entity: JsValue) -> JsValue;
     #[wasm_bindgen(js_namespace = WwvPluginStreamClient, js_name = subscribe)]
     fn subscribe_plugin_stream(plugin_id: &str, url: &str);
     #[wasm_bindgen(js_namespace = WwvPluginStreamClient, js_name = unsubscribe)]
@@ -1374,6 +1378,15 @@ fn apply_globe_command(state: Rc<RefCell<FrontendState>>, command: &Value) {
     }
 }
 
+fn stream_layer_enabled(state: &Rc<RefCell<FrontendState>>, layer: &str) -> bool {
+    state
+        .borrow()
+        .store
+        .layers
+        .get(layer)
+        .is_some_and(|layer_state| layer_state.enabled)
+}
+
 fn apply_stream_event(state: Rc<RefCell<FrontendState>>, event: Value) {
     let event_type = event
         .get("type")
@@ -1381,9 +1394,18 @@ fn apply_stream_event(state: Rc<RefCell<FrontendState>>, event: Value) {
         .unwrap_or_default();
     match event_type {
         "ready" => {
-            state
-                .borrow_mut()
-                .replace_all(entities_from_value(event.get("entities")));
+            let mut entities = entities_from_value(event.get("entities"));
+            {
+                let borrowed = state.borrow();
+                entities.retain(|entity| {
+                    borrowed
+                        .store
+                        .layers
+                        .get(&entity.plugin_id)
+                        .is_none_or(|layer| layer.enabled)
+                });
+            }
+            state.borrow_mut().replace_all(entities);
             sync(&state);
         }
         "snapshot" => {
@@ -1392,7 +1414,7 @@ fn apply_stream_event(state: Rc<RefCell<FrontendState>>, event: Value) {
                 .or_else(|| event.get("layerId"))
                 .and_then(Value::as_str)
                 .unwrap_or_default();
-            if !layer.is_empty() {
+            if !layer.is_empty() && stream_layer_enabled(&state, layer) {
                 state
                     .borrow_mut()
                     .replace_layer(layer, entities_from_value(event.get("entities")));
@@ -1402,8 +1424,10 @@ fn apply_stream_event(state: Rc<RefCell<FrontendState>>, event: Value) {
         "upsert" => {
             if let Some(row) = event.get("entity") {
                 if let Ok(entity) = serde_json::from_value::<GeoEntity>(row.clone()) {
-                    state.borrow_mut().upsert(entity);
-                    sync(&state);
+                    if stream_layer_enabled(&state, &entity.plugin_id) {
+                        state.borrow_mut().upsert(entity);
+                        sync(&state);
+                    }
                 }
             }
         }
@@ -1681,14 +1705,27 @@ pub fn select_entity(key: String) {
             state.borrow_mut().store.set_selected_entity(selected);
         }
         sync(&state);
-        let selected_key = state
-            .borrow()
-            .store
-            .selected_entity
+        let selected = state.borrow().store.selected_entity.clone();
+        let selected_key = selected
             .as_ref()
             .map(FrontendState::key)
             .unwrap_or_default();
         set_highlight(&selected_key, "");
+        if let Some(entity) = selected {
+            let entity_js = entity_to_js(&entity);
+            let behavior = if state
+                .borrow()
+                .dynamic_plugins
+                .contains_key(&entity.plugin_id)
+            {
+                plugin_selection_behavior(&entity.plugin_id, entity_to_js(&entity))
+            } else {
+                JsValue::NULL
+            };
+            render_selection_trail(entity_js, behavior, &selected_key);
+        } else {
+            render_selection_trail(JsValue::NULL, JsValue::NULL, "");
+        }
     });
 }
 

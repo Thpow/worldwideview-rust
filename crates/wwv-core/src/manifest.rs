@@ -42,16 +42,32 @@ pub enum PluginCategory {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct DataSourceAuth {
+    /// `"header"` or `"query"`, matching the upstream wire contract.
+    #[serde(rename = "type")]
+    pub auth_type: String,
+    pub key: String,
+    #[serde(rename = "envVar")]
+    pub env_var: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct DataSourceConfig {
     pub url: String,
     #[serde(default = "default_method")]
     pub method: String,
+    /// Polling interval in milliseconds. This is not seconds: upstream
+    /// `DeclarativePlugin.getPollingInterval()` returns this value directly.
     #[serde(rename = "pollInterval", default = "default_poll_interval")]
-    pub poll_interval_seconds: u64,
+    pub poll_interval_ms: u64,
     #[serde(default = "default_format")]
     pub format: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub auth: Option<DataSourceAuth>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub headers: Option<BTreeMap<String, String>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub body: Option<Map<String, Value>>,
     #[serde(rename = "arrayPath", default, skip_serializing_if = "Option::is_none")]
     pub array_path: Option<String>,
     #[serde(rename = "streamUrl", default, skip_serializing_if = "Option::is_none")]
@@ -62,7 +78,7 @@ fn default_method() -> String {
     "GET".into()
 }
 fn default_poll_interval() -> u64 {
-    60
+    30_000
 }
 fn default_format() -> String {
     "json".into()
@@ -95,6 +111,22 @@ pub struct RenderingConfig {
     pub color: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub icon: Option<String>,
+    #[serde(rename = "sizeField", default, skip_serializing_if = "Option::is_none")]
+    pub size_field: Option<String>,
+    #[serde(
+        rename = "labelField",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub label_field: Option<String>,
+    #[serde(rename = "modelUrl", default, skip_serializing_if = "Option::is_none")]
+    pub model_url: Option<String>,
+    #[serde(
+        rename = "minZoomLevel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub min_zoom_level: Option<u32>,
     #[serde(rename = "clusterEnabled", default)]
     pub cluster_enabled: bool,
     #[serde(
@@ -128,6 +160,17 @@ pub struct LocalDataSourceDeclaration {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct PluginCompatibility {
+    pub worldwideview: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct PluginRequirements {
+    #[serde(rename = "envVars", default)]
+    pub env_vars: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PluginManifest {
     pub id: String,
     pub name: String,
@@ -143,6 +186,10 @@ pub struct PluginManifest {
     pub category: PluginCategory,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub icon: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub compatibility: Option<PluginCompatibility>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub requires: Option<PluginRequirements>,
     #[serde(
         rename = "dataSource",
         default,
@@ -249,6 +296,8 @@ mod tests {
             capabilities: vec!["data:own".into()],
             category: PluginCategory::NaturalDisaster,
             icon: None,
+            compatibility: None,
+            requires: None,
             data_source: None,
             field_mapping: None,
             data_file: None,

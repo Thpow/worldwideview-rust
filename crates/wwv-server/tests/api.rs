@@ -17,6 +17,8 @@ fn test_state() -> AppState {
         capabilities: vec!["data:own".into()],
         category: PluginCategory::NaturalDisaster,
         icon: None,
+        compatibility: None,
+        requires: None,
         data_source: None,
         field_mapping: None,
         data_file: None,

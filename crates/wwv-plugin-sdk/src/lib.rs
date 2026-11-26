@@ -4,14 +4,21 @@
 //! plugins. Declarative plugins can run with no custom code; executable plugins
 //! implement [`DataPlugin`] and are hosted behind capability checks.
 
+pub mod auth;
+pub mod declarative;
 pub mod loaders;
+pub mod types;
 
 use async_trait::async_trait;
-use wwv_core::{GeoEntity, PluginManifest};
+use wwv_core::GeoEntity;
 
+pub use auth::*;
+pub use declarative::DeclarativePlugin;
+pub use types::*;
 pub use wwv_core::{
-    DataSourceConfig, FieldMapping, LocalDataSourceDeclaration, McpToolDeclaration, PluginCategory,
-    PluginFormat, PluginType, RenderingConfig, TrustTier,
+    DataSourceAuth, DataSourceConfig, FieldMapping, LocalDataSourceDeclaration, McpToolDeclaration,
+    PluginCategory, PluginCompatibility, PluginFormat, PluginManifest, PluginRequirements,
+    PluginType, RenderingConfig, TrustTier,
 };
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -123,6 +130,8 @@ mod tests {
             capabilities: vec![],
             category: wwv_core::PluginCategory::Custom,
             icon: None,
+            compatibility: None,
+            requires: None,
             data_source: None,
             field_mapping: None,
             data_file: None,

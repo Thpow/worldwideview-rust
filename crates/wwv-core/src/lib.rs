@@ -8,8 +8,9 @@ pub mod validation;
 pub use bus::{DataBus, LayerEvent};
 pub use entity::{GeoEntity, GeoPosition};
 pub use manifest::{
-    DataSourceConfig, FieldMapping, LocalDataSourceDeclaration, McpToolDeclaration, PluginCategory,
-    PluginFormat, PluginManifest, PluginType, RenderingConfig, TrustTier,
+    DataSourceAuth, DataSourceConfig, FieldMapping, LocalDataSourceDeclaration, McpToolDeclaration,
+    PluginCategory, PluginCompatibility, PluginFormat, PluginManifest, PluginRequirements,
+    PluginType, RenderingConfig, TrustTier,
 };
 pub use spatial::{haversine_meters, BoundingBox};
 pub use store::{EntityStore, EntitySummary};

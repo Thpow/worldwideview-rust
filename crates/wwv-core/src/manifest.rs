@@ -2,31 +2,120 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use std::collections::BTreeMap;
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
+/// Plugin format wire value. Unknown values are preserved so validation can
+/// report them instead of losing the untrusted input during deserialization.
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum PluginFormat {
     Declarative,
     Static,
     Bundle,
+    Other(String),
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "kebab-case")]
+impl PluginFormat {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Declarative => "declarative",
+            Self::Static => "static",
+            Self::Bundle => "bundle",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl Serialize for PluginFormat {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> Deserialize<'de> for PluginFormat {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let value = String::deserialize(deserializer)?;
+        Ok(match value.as_str() {
+            "declarative" => Self::Declarative,
+            "static" => Self::Static,
+            "bundle" => Self::Bundle,
+            _ => Self::Other(value),
+        })
+    }
+}
+
+/// Plugin type wire value, preserving unknown values for validation.
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum PluginType {
     DataLayer,
     Extension,
+    Other(String),
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "kebab-case")]
+impl PluginType {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::DataLayer => "data-layer",
+            Self::Extension => "extension",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl Serialize for PluginType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> Deserialize<'de> for PluginType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let value = String::deserialize(deserializer)?;
+        Ok(match value.as_str() {
+            "data-layer" => Self::DataLayer,
+            "extension" => Self::Extension,
+            _ => Self::Other(value),
+        })
+    }
+}
+
+/// Trust tier wire value, preserving unknown values for validation.
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum TrustTier {
     BuiltIn,
     Verified,
     Unverified,
+    Other(String),
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "kebab-case")]
+impl TrustTier {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::BuiltIn => "built-in",
+            Self::Verified => "verified",
+            Self::Unverified => "unverified",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl Serialize for TrustTier {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> Deserialize<'de> for TrustTier {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let value = String::deserialize(deserializer)?;
+        Ok(match value.as_str() {
+            "built-in" => Self::BuiltIn,
+            "verified" => Self::Verified,
+            "unverified" => Self::Unverified,
+            _ => Self::Other(value),
+        })
+    }
+}
+
+/// Upstream categories are a fixed list plus arbitrary custom strings.
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum PluginCategory {
     Aviation,
     Maritime,
@@ -39,6 +128,52 @@ pub enum PluginCategory {
     Economic,
     Intelligence,
     Custom,
+    Other(String),
+}
+
+impl PluginCategory {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Aviation => "aviation",
+            Self::Maritime => "maritime",
+            Self::Military => "military",
+            Self::Conflict => "conflict",
+            Self::NaturalDisaster => "natural-disaster",
+            Self::Infrastructure => "infrastructure",
+            Self::Space => "space",
+            Self::Cyber => "cyber",
+            Self::Economic => "economic",
+            Self::Intelligence => "intelligence",
+            Self::Custom => "custom",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl Serialize for PluginCategory {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> Deserialize<'de> for PluginCategory {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let value = String::deserialize(deserializer)?;
+        Ok(match value.as_str() {
+            "aviation" => Self::Aviation,
+            "maritime" => Self::Maritime,
+            "military" => Self::Military,
+            "conflict" => Self::Conflict,
+            "natural-disaster" => Self::NaturalDisaster,
+            "infrastructure" => Self::Infrastructure,
+            "space" => Self::Space,
+            "cyber" => Self::Cyber,
+            "economic" => Self::Economic,
+            "intelligence" => Self::Intelligence,
+            "custom" => Self::Custom,
+            _ => Self::Other(value),
+        })
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

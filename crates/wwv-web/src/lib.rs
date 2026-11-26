@@ -219,6 +219,7 @@ struct FrontendState {
     personal_key_revoke_confirm: Option<String>,
     service_key_needs_reload: bool,
     floating_drag: Option<(String, bool, f64, f64)>,
+    floating_stream_playing: BTreeSet<String>,
 }
 
 impl FrontendState {
@@ -3839,18 +3840,28 @@ fn render_floating_streams(state: &FrontendState) {
         let cleaned_url = clean_stream_url(&stream.stream_url);
         let content = if stream.stream_type.as_deref() == Some("image") && !is_hls_url(&cleaned_url) {
             format!(r#"<div class="pannable-view" data-pannable="true"><div class="pannable-view__content"><img src="{}" alt="{}" draggable="false" data-image-stream="true" /></div><div class="pannable-view__zoom hidden">1.0×</div><button class="pannable-view__reset hidden" type="button" title="Reset zoom">↺</button></div>"#, escape_html(&proxied_stream_url(&cleaned_url)), escape_html(&stream.label))
-        } else if stream.is_iframe || is_known_video_platform(&cleaned_url) {
-            let embed = youtube_embed_url(&cleaned_url);
-            let (src, sandbox) = if major_video_platform(&embed) {
-                (embed, "")
-            } else {
-                (proxied_iframe_url(&embed), r#" sandbox="allow-scripts allow-presentation""#)
-            };
-            format!(r#"<iframe src="{}" title="{}"{} allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>"#, escape_html(&src), escape_html(&stream.label), sandbox)
-        } else if is_hls_url(&cleaned_url) {
-            format!(r#"<video src="{}" data-hls-src="{}" title="{}" controls autoplay muted playsinline></video>"#, escape_html(&proxied_stream_url(&cleaned_url)), escape_html(&proxied_stream_url(&cleaned_url)), escape_html(&stream.label))
         } else {
-            format!(r#"<video src="{}" title="{}" controls autoplay muted></video>"#, escape_html(&proxied_stream_url(&cleaned_url)), escape_html(&stream.label))
+            let media = if stream.is_iframe || is_known_video_platform(&cleaned_url) {
+                let embed = youtube_embed_url(&cleaned_url);
+                let (src, sandbox) = if major_video_platform(&embed) {
+                    (embed, "")
+                } else {
+                    (proxied_iframe_url(&embed), r#" sandbox="allow-scripts allow-presentation""#)
+                };
+                format!(r#"<iframe src="{}" title="{}"{} allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>"#, escape_html(&src), escape_html(&stream.label), sandbox)
+            } else if is_hls_url(&cleaned_url) {
+                format!(r#"<video src="{}" data-hls-src="{}" title="{}" controls autoplay muted playsinline></video>"#, escape_html(&proxied_stream_url(&cleaned_url)), escape_html(&proxied_stream_url(&cleaned_url)), escape_html(&stream.label))
+            } else {
+                format!(r#"<div class="pannable-view" data-pannable="true"><div class="pannable-view__content"><img src="{}" alt="{}" draggable="false" data-image-stream="true" /></div><div class="pannable-view__zoom hidden">1.0×</div><button class="pannable-view__reset hidden" type="button" title="Reset zoom">↺</button></div>"#, escape_html(&proxied_stream_url(&cleaned_url)), escape_html(&stream.label))
+            };
+            if !state.floating_stream_playing.contains(&stream.id) {
+                format!(r#"<button class="camera-stream__preview" data-play-stream="{}" type="button" title="Play stream"><span class="camera-stream__play">▶</span></button>"#, escape_html(&stream.id))
+            } else {
+                format!(
+                    r#"<div class="camera-stream__playing">{media}<div class="camera-stream__loading" data-loading-stream="{}"><span class="camera-stream__spinner"></span><span>Connecting</span></div><div class="camera-stream__error hidden" data-error-stream="{}"><span>⚠</span><p>Stream integration failed: The provider may have blocked embedding this video or the source is unavailable.</p><button data-stop-stream="{}" type="button">Reset Stream</button></div><div class="camera-stream__controls"><a href="{}" target="_blank" rel="noopener noreferrer" title="Open in new tab">↗</a><button data-stop-stream="{}" type="button" title="Stop Stream">■</button></div></div>"#,
+                    escape_html(&stream.id), escape_html(&stream.id), escape_html(&stream.id), escape_html(&cleaned_url), escape_html(&stream.id), media=media
+                )
+            }
         };
         format!(
             r#"<div class="floating-window" data-stream-window="{id}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"><div class="floating-window__header" data-stream-header="{id}"><span class="floating-window__title">{label}</span><button class="floating-window__close" data-close-stream="{id}" type="button">×</button></div><div class="floating-window__body">{content}</div><div class="floating-window__resize" data-resize-stream="{id}"></div></div>"#,
@@ -4074,6 +4085,20 @@ fn wire_floating_streams(state: &Rc<RefCell<FrontendState>>) {
                 let Ok(element) = target.dyn_into::<web_sys::Element>() else {
                     return;
                 };
+                if let Ok(Some(button)) = element.closest("[data-play-stream]") {
+                    if let Some(id) = button.get_attribute("data-play-stream") {
+                        click_state.borrow_mut().floating_stream_playing.insert(id);
+                        render_floating_streams(&click_state.borrow());
+                    }
+                    return;
+                }
+                if let Ok(Some(button)) = element.closest("[data-stop-stream]") {
+                    if let Some(id) = button.get_attribute("data-stop-stream") {
+                        click_state.borrow_mut().floating_stream_playing.remove(&id);
+                        render_floating_streams(&click_state.borrow());
+                    }
+                    return;
+                }
                 let Ok(Some(button)) = element.closest("[data-close-stream]") else {
                     return;
                 };
@@ -4081,6 +4106,7 @@ fn wire_floating_streams(state: &Rc<RefCell<FrontendState>>) {
                     return;
                 };
                 click_state.borrow_mut().store.remove_floating_stream(&id);
+                click_state.borrow_mut().floating_stream_playing.remove(&id);
                 render_floating_streams(&click_state.borrow());
             });
         if let Some(element) = root.dyn_ref::<web_sys::HtmlElement>() {

@@ -553,6 +553,25 @@ import init, {
   feedbackAddScreenshot,
 } from "/wasm/wwv-web.js";
 
+// Camera stream media lifecycle bridge. Error events do not bubble, so these
+// capture-phase listeners update the Rust-generated overlay in place.
+function wwvStreamContainer(target) {
+  return target?.closest?.(".camera-stream__playing");
+}
+for (const type of ["canplay", "load"]) {
+  document.addEventListener(type, (event) => {
+    const container = wwvStreamContainer(event.target);
+    if (!container || !/^(VIDEO|IMG|IFRAME)$/.test(event.target.tagName)) return;
+    container.querySelector("[data-loading-stream]")?.classList.add("hidden");
+  }, true);
+}
+document.addEventListener("error", (event) => {
+  const container = wwvStreamContainer(event.target);
+  if (!container || !/^(VIDEO|IMG|IFRAME)$/.test(event.target.tagName)) return;
+  container.querySelector("[data-loading-stream]")?.classList.add("hidden");
+  container.querySelector("[data-error-stream]")?.classList.remove("hidden");
+}, true);
+
 init()
   .then(() => {
     window.WwvWasmBridge = {

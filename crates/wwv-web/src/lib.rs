@@ -97,6 +97,7 @@ struct FrontendState {
     alert_rules: Vec<Value>,
     alert_last_fired: BTreeMap<String, i64>,
     alert_toasts: Vec<Value>,
+    last_playback_fetch_ms: i64,
 }
 
 impl FrontendState {
@@ -434,6 +435,27 @@ fn render_timeline(state: &FrontendState) {
     set_text("timelineEnd", &format_time(state.store.time_range.end));
 }
 
+fn refresh_enabled_dynamic_plugins(state: &Rc<RefCell<FrontendState>>) {
+    let ids = {
+        let borrowed = state.borrow();
+        borrowed
+            .dynamic_plugins
+            .keys()
+            .filter(|id| {
+                borrowed
+                    .store
+                    .layers
+                    .get(*id)
+                    .is_some_and(|layer| layer.enabled)
+            })
+            .cloned()
+            .collect::<Vec<_>>()
+    };
+    for id in ids {
+        trigger_dynamic_plugin_fetch(state.clone(), id);
+    }
+}
+
 fn schedule_timeline_tick(state: Rc<RefCell<FrontendState>>) {
     let tick_state = state.clone();
     let closure = Closure::<dyn FnMut()>::once(move || {
@@ -453,6 +475,24 @@ fn schedule_timeline_tick(state: Rc<RefCell<FrontendState>>) {
                 borrowed.store.current_time = chrono::Utc::now();
                 borrowed.store.playback_time = borrowed.store.current_time.timestamp_millis();
             }
+        }
+        let should_refresh = {
+            let mut borrowed = tick_state.borrow_mut();
+            let current_ms = borrowed.store.current_time.timestamp_millis();
+            if borrowed.store.is_playback_mode
+                && timeline_sync::should_refresh_for_time_change(
+                    borrowed.last_playback_fetch_ms,
+                    current_ms,
+                )
+            {
+                borrowed.last_playback_fetch_ms = current_ms;
+                true
+            } else {
+                false
+            }
+        };
+        if should_refresh {
+            refresh_enabled_dynamic_plugins(&tick_state);
         }
         render_timeline(&tick_state.borrow());
         schedule_timeline_tick(tick_state.clone());

@@ -360,6 +360,27 @@ window.WwvPluginRuntime = {
   },
 };
 
+
+window.WwvCaptureFeedbackScreenshot = async function captureFeedbackScreenshot() {
+  if (!navigator.mediaDevices?.getDisplayMedia) return;
+  try {
+    const stream = await navigator.mediaDevices.getDisplayMedia({ video: { preferCurrentTab: true } });
+    const video = document.createElement("video");
+    video.srcObject = stream;
+    await video.play();
+    await new Promise((resolve) => { video.onloadedmetadata = resolve; });
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d")?.drawImage(video, 0, 0, canvas.width, canvas.height);
+    stream.getTracks().forEach((track) => track.stop());
+    window.WwvWasmBridge?.feedbackAddScreenshot?.(canvas.toDataURL("image/jpeg", 0.9));
+  } catch (error) {
+    console.warn("[feedback] screen capture failed or was cancelled", error);
+  }
+};
+
 import init, {
   selectEntity,
   updateCamera,
@@ -375,6 +396,7 @@ import init, {
   setMapFallback,
   hoverEntity,
   agentAction,
+  feedbackAddScreenshot,
 } from "/wasm/wwv-web.js";
 
 init()
@@ -394,6 +416,7 @@ init()
         setMapFallback,
         hoverEntity,
         agentAction,
+        feedbackAddScreenshot,
       };
       if (window.WWV_AGENT_BUS_ENABLED === true && typeof EventSource !== "undefined") {
         const es = new EventSource("/api/agent/stream", { withCredentials: true }); // agent-bus-subscriber

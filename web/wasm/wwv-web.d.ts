@@ -5,6 +5,8 @@ export function agentAction(action: any): void;
 
 export function currentTimeMillis(): number;
 
+export function feedbackAddScreenshot(data_url: string): void;
+
 export function globeReady(): void;
 
 export function hoverEntity(key: string, x: number, y: number): void;
@@ -37,6 +39,7 @@ export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly agentAction: (a: any) => void;
     readonly currentTimeMillis: () => number;
+    readonly feedbackAddScreenshot: (a: number, b: number) => void;
     readonly globeReady: () => void;
     readonly hoverEntity: (a: number, b: number, c: number, d: number) => void;
     readonly isPlaybackMode: () => number;
@@ -50,12 +53,12 @@ export interface InitOutput {
     readonly updateCamera: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
     readonly updateFps: (a: number) => void;
     readonly updateSeederHealth: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_1909: (a: number, b: number, c: number, d: any) => void;
-    readonly __wasm_bindgen_func_elem_391: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_391_17: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_391_18: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_391_19: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_396: (a: number, b: number) => void;
+    readonly __wasm_bindgen_func_elem_1945: (a: number, b: number, c: number, d: any) => void;
+    readonly __wasm_bindgen_func_elem_398: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_398_18: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_398_19: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_398_20: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_403: (a: number, b: number) => void;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_export3: (a: number, b: number, c: number) => void;

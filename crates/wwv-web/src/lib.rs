@@ -190,6 +190,9 @@ struct FrontendState {
     updating_plugin: Option<String>,
     plugin_needs_reload: bool,
     active_config_tab: String,
+    feedback_open: bool,
+    feedback_screenshots: Vec<String>,
+    feedback_submitting: bool,
     floating_drag: Option<(String, bool, f64, f64)>,
 }
 
@@ -3464,6 +3467,293 @@ fn numeric_input_value(id: &str) -> Option<u64> {
         .and_then(|input| input.value().parse::<u64>().ok())
 }
 
+fn render_feedback(state: &FrontendState) {
+    if let Some(overlay) = document().get_element_by_id("feedbackOverlay") {
+        overlay
+            .class_list()
+            .toggle_with_force("hidden", !state.feedback_open)
+            .ok();
+    }
+    if let Some(previews) = document().get_element_by_id("feedbackPreviews") {
+        previews.set_inner_html(&state.feedback_screenshots.iter().enumerate().map(|(index,src)|format!(r#"<div class="feedback-preview"><img src="{}" alt="Screenshot {}"/><button type="button" data-feedback-remove="{}">×</button></div>"#,escape_html(src),index+1,index)).collect::<String>());
+    }
+    let description_len = document()
+        .get_element_by_id("feedbackDescription")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlTextAreaElement>().ok())
+        .map(|input| input.value().len())
+        .unwrap_or(0);
+    if let Some(count) = document().get_element_by_id("feedbackCharCount") {
+        count.set_text_content(Some(&format!("{description_len}/50")));
+        count
+            .class_list()
+            .toggle_with_force("valid", description_len >= 10)
+            .ok();
+    }
+    if let Some(button) = document()
+        .get_element_by_id("feedbackSubmit")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlButtonElement>().ok())
+    {
+        button.set_disabled(description_len < 10 || state.feedback_submitting);
+        button.set_text_content(if state.feedback_submitting {
+            Some("Submitting…")
+        } else {
+            Some("Submit Feedback")
+        });
+    }
+}
+
+fn feedback_value(id: &str) -> String {
+    document()
+        .get_element_by_id(id)
+        .and_then(|e| e.dyn_into::<web_sys::HtmlTextAreaElement>().ok())
+        .map(|input| input.value())
+        .or_else(|| {
+            document()
+                .get_element_by_id(id)
+                .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+                .map(|input| input.value())
+        })
+        .unwrap_or_default()
+}
+
+fn wire_feedback(state: &Rc<RefCell<FrontendState>>) {
+    if let Some(open) = document()
+        .get_element_by_id("openFeedback")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let click_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            {
+                let mut borrowed = click_state.borrow_mut();
+                borrowed.feedback_open = true;
+                render_feedback(&borrowed);
+            }
+            if let Some(input) = document()
+                .get_element_by_id("feedbackEmail")
+                .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+            {
+                if input.value().is_empty() {
+                    if let Some(saved) = web_sys::window()
+                        .and_then(|w| w.local_storage().ok().flatten())
+                        .and_then(|storage| storage.get_item("wwv_feedback_email").ok().flatten())
+                    {
+                        input.set_value(&saved);
+                    }
+                }
+            }
+        });
+        open.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Some(close) = document()
+        .get_element_by_id("feedbackClose")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let click_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            let mut borrowed = click_state.borrow_mut();
+            borrowed.feedback_open = false;
+            render_feedback(&borrowed);
+        });
+        close.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Some(input) = document()
+        .get_element_by_id("feedbackDescription")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlTextAreaElement>().ok())
+    {
+        let input_state = state.clone();
+        let oninput = Closure::<dyn FnMut()>::new(move || {
+            render_feedback(&input_state.borrow());
+        });
+        input.set_oninput(Some(oninput.as_ref().unchecked_ref()));
+        oninput.forget();
+    }
+    if let Some(input) = document()
+        .get_element_by_id("feedbackEmail")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+    {
+        let oninput = Closure::<dyn FnMut()>::new(move || {
+            if let Some(storage) = web_sys::window().and_then(|w| w.local_storage().ok().flatten())
+            {
+                let value = feedback_value("feedbackEmail");
+                let _ = storage.set_item("wwv_feedback_email", &value);
+            }
+        });
+        input.set_oninput(Some(oninput.as_ref().unchecked_ref()));
+        oninput.forget();
+    }
+    if let Some(upload) = document()
+        .get_element_by_id("feedbackUpload")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            if let Some(input) = document()
+                .get_element_by_id("feedbackFileInput")
+                .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+            {
+                input.click();
+            }
+        });
+        upload.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Some(capture) = document()
+        .get_element_by_id("feedbackScreenshot")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            let _ = js_sys::eval(
+                "window.WwvCaptureFeedbackScreenshot && window.WwvCaptureFeedbackScreenshot()",
+            );
+        });
+        capture.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Some(file_input) = document()
+        .get_element_by_id("feedbackFileInput")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+    {
+        let file_state = state.clone();
+        let onchange = Closure::<dyn FnMut()>::new(move || {
+            let Some(input) = document()
+                .get_element_by_id("feedbackFileInput")
+                .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+            else {
+                return;
+            };
+            let Some(files) = input.files() else { return };
+            for index in 0..files.length() {
+                if let Some(file) = files.get(index) {
+                    let reader = match web_sys::FileReader::new() {
+                        Ok(reader) => reader,
+                        Err(_) => continue,
+                    };
+                    let read_state = file_state.clone();
+                    let reader_for_load = reader.clone();
+                    let onload = Closure::<dyn FnMut()>::once(move || {
+                        if let Ok(result) = reader_for_load.result() {
+                            if let Some(url) = result.as_string() {
+                                let mut borrowed = read_state.borrow_mut();
+                                borrowed.feedback_screenshots.push(url);
+                                render_feedback(&borrowed);
+                            }
+                        }
+                    });
+                    reader.set_onload(Some(onload.as_ref().unchecked_ref()));
+                    let _ = reader.read_as_data_url(&file);
+                    onload.forget();
+                }
+            }
+            input.set_value("");
+        });
+        file_input.set_onchange(Some(onchange.as_ref().unchecked_ref()));
+        onchange.forget();
+    }
+    if let Some(previews) = document().get_element_by_id("feedbackPreviews") {
+        let click_state = state.clone();
+        let onclick =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                let Some(target) = event.target() else { return };
+                let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+                    return;
+                };
+                let Ok(Some(button)) = element.closest("[data-feedback-remove]") else {
+                    return;
+                };
+                let Some(index) = button
+                    .get_attribute("data-feedback-remove")
+                    .and_then(|v| v.parse::<usize>().ok())
+                else {
+                    return;
+                };
+                let mut borrowed = click_state.borrow_mut();
+                if index < borrowed.feedback_screenshots.len() {
+                    borrowed.feedback_screenshots.remove(index);
+                }
+                render_feedback(&borrowed);
+            });
+        let _ =
+            previews.add_event_listener_with_callback("click", onclick.as_ref().unchecked_ref());
+        onclick.forget();
+    }
+    if let Some(submit) = document()
+        .get_element_by_id("feedbackSubmit")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let submit_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            let description = feedback_value("feedbackDescription");
+            if description.len() < 10 {
+                return;
+            }
+            let steps = feedback_value("feedbackSteps");
+            let email = feedback_value("feedbackEmail");
+            let feedback_type = document()
+                .query_selector("input[name='feedbackType']:checked")
+                .ok()
+                .flatten()
+                .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+                .map(|input| input.value())
+                .unwrap_or_else(|| "Bug Report".into());
+            let attach_logs = document()
+                .get_element_by_id("feedbackAttachLogs")
+                .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+                .is_some_and(|input| input.checked());
+            let (screenshots, request_state) = {
+                {
+                    let mut borrowed = submit_state.borrow_mut();
+                    borrowed.feedback_submitting = true;
+                    render_feedback(&borrowed);
+                    (borrowed.feedback_screenshots.clone(), submit_state.clone())
+                }
+            };
+            spawn_local(async move {
+                let result=post_json("/api/feedback",serde_json::json!({"type":feedback_type,"description":description,"steps":steps,"attachLogs":attach_logs,"email":email,"screenshots":screenshots,"timestamp":chrono::Utc::now().to_rfc3339()})).await;
+                let mut borrowed = request_state.borrow_mut();
+                borrowed.feedback_submitting = false;
+                if result.is_ok() {
+                    borrowed.feedback_screenshots.clear();
+                    borrowed.feedback_open = false;
+                    if let Some(input) = document()
+                        .get_element_by_id("feedbackDescription")
+                        .and_then(|e| e.dyn_into::<web_sys::HtmlTextAreaElement>().ok())
+                    {
+                        input.set_value("");
+                    }
+                    if let Some(input) = document()
+                        .get_element_by_id("feedbackSteps")
+                        .and_then(|e| e.dyn_into::<web_sys::HtmlTextAreaElement>().ok())
+                    {
+                        input.set_value("");
+                    }
+                    if let Some(error) = document().get_element_by_id("feedbackError") {
+                        error.set_text_content(None);
+                    }
+                } else if let Some(error) = document().get_element_by_id("feedbackError") {
+                    error.set_text_content(Some(
+                        "Failed to submit feedback. Please try again later.",
+                    ));
+                }
+                render_feedback(&borrowed);
+            });
+        });
+        submit.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+}
+
+#[wasm_bindgen(js_name = feedbackAddScreenshot)]
+pub fn feedback_add_screenshot(data_url: String) {
+    APP_STATE.with(|slot| {
+        if let Some(state) = slot.borrow().as_ref() {
+            let mut borrowed = state.borrow_mut();
+            borrowed.feedback_screenshots.push(data_url);
+            render_feedback(&borrowed);
+        }
+    });
+}
+
 fn wire_data_config_panel(state: &Rc<RefCell<FrontendState>>) {
     for (id, tab) in [
         ("configTabIntel", "intel"),
@@ -6142,6 +6432,7 @@ pub fn start() {
     wire_layer_search(&state);
     wire_plugin_management(&state);
     wire_data_config_panel(&state);
+    wire_feedback(&state);
     wire_floating_streams(&state);
     set_config_tab("intel");
     let plugins_state = state.clone();

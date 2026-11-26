@@ -16,6 +16,7 @@ use wwv_core::GeoEntity;
 
 pub mod budget;
 pub mod filters;
+pub mod globe_command;
 pub mod playback;
 pub mod state;
 pub mod ws_protocol;

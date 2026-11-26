@@ -35,6 +35,7 @@
         <div class="panel-tabs" role="tablist">
           <button id="tabLayers" class="panel-tab panel-tab--active" type="button" title="Data Layers">Layers</button>
           <button id="tabImagery" class="panel-tab" type="button" title="Imagery">Imagery</button>
+          <button id="tabFavorites" class="panel-tab" type="button" title="Favorites">Favorites</button>
         </div>
         <div id="layersTab" class="sidebar-tab">
           <div class="panel-header">
@@ -52,6 +53,7 @@
             <strong id="entityCount">0</strong>
           </div>
         </div>
+        <div id="favoritesTab" class="sidebar-tab hidden"><div id="favoritesList" class="favorites-list"></div></div>
         <div id="imageryTab" class="sidebar-tab hidden">
           <div class="imagery-picker">
             <div class="imagery-picker__title">View Mode</div>
@@ -127,7 +129,7 @@
       <aside id="detailsPanel" class="hud details hidden" aria-label="Selected entity details">
         <div class="panel-header">
           <p class="eyebrow">Entity intel</p>
-          <button id="detailsClose" type="button">Close</button>
+          <span><button id="favoriteToggle" type="button" title="Toggle favorite">☆</button><button id="detailsClose" type="button">Close</button></span>
         </div>
         <pre id="detailsContent"></pre>
       </aside>
@@ -138,7 +140,7 @@
       </footer>
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
-    <script src="/cesium-bridge.js?v=0.68.0"></script>
-    <script type="module" src="/app.js?v=0.68.0"></script>
+    <script src="/cesium-bridge.js?v=0.69.0"></script>
+    <script type="module" src="/app.js?v=0.69.0"></script>
   </body>
 </html>

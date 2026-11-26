@@ -201,3 +201,17 @@ body:not(.boot-header) .topbar,body:not(.boot-sidebar) .panel,body:not(.boot-tim
 .gfx-toggle--on{border-color:#00fff7;background:rgba(0,255,247,.15)}
 .gfx-toggle--on:after{left:18px;background:#00fff7}
 .gfx-reset{width:100%;height:32px;margin-top:4px}
+.favorites-list{overflow-y:auto;min-height:0;padding-bottom:8px}
+.favorite-empty{padding:14px;color:#91a4b8;font-size:12px;font-style:italic;text-align:center}
+.favorite-group-title{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#91a4b8;margin:10px 4px 6px}
+.favorite-group-title--inaccessible{color:#ff6680}
+.favorite-item{display:flex;align-items:center;gap:8px;padding:8px;margin:0 0 6px;background:#101923;border:1px solid #2b3b4c;border-radius:8px;cursor:pointer}
+.favorite-item--inaccessible{opacity:.6;cursor:default}
+.favorite-item__icon{color:#00fff7;width:18px;text-align:center}
+.favorite-item__info{flex:1;min-width:0}
+.favorite-item__name{font-size:12px;color:#d7e3ef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favorite-item--inaccessible .favorite-item__name{text-decoration:line-through}
+.favorite-item__plugin{font-size:10px;color:#91a4b8}
+.favorite-item__remove{background:transparent;border:0;color:#91a4b8;cursor:pointer;padding:4px}
+.favorite-item__remove:hover{color:#ff6680}
+#favoriteToggle{background:transparent;border:0;color:#ffcc00;font-size:18px;cursor:pointer;margin-right:8px}

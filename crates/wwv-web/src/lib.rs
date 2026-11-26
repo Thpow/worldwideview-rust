@@ -1656,6 +1656,14 @@ Properties
         properties
     );
     set_text("detailsContent", &details);
+    if let Some(button) = document().get_element_by_id("favoriteToggle") {
+        let favored = state
+            .store
+            .favorites
+            .iter()
+            .any(|favorite| favorite.id == entity.id && favorite.plugin_id == entity.plugin_id);
+        button.set_text_content(Some(if favored { "★" } else { "☆" }));
+    }
 }
 
 fn escape_html(value: &str) -> String {
@@ -2101,6 +2109,7 @@ fn render_filter_panel(state: &FrontendState) {
 fn render_ui(state: &FrontendState) {
     set_text("entityCount", &state.entity_count().to_string());
     render_details(state);
+    render_favorites(state);
     if let Some(stack) = document().get_element_by_id("alertToastStack") {
         stack.set_inner_html("");
         for toast in &state.alert_toasts {
@@ -3618,17 +3627,19 @@ fn refresh_map_config_ui(state: &FrontendState) {
 }
 
 fn set_sidebar_tab(tab: &str) {
-    let layers = tab == "layers";
-    for (id, visible) in [("layersTab", layers), ("imageryTab", !layers)] {
-        if let Some(element) = document().get_element_by_id(id) {
+    for (panel_id, button_id, name) in [
+        ("layersTab", "tabLayers", "layers"),
+        ("imageryTab", "tabImagery", "imagery"),
+        ("favoritesTab", "tabFavorites", "favorites"),
+    ] {
+        let active = tab == name;
+        if let Some(element) = document().get_element_by_id(panel_id) {
             element
                 .class_list()
-                .toggle_with_force("hidden", !visible)
+                .toggle_with_force("hidden", !active)
                 .ok();
         }
-    }
-    for (id, active) in [("tabLayers", layers), ("tabImagery", !layers)] {
-        if let Some(element) = document().get_element_by_id(id) {
+        if let Some(element) = document().get_element_by_id(button_id) {
             element
                 .class_list()
                 .toggle_with_force("panel-tab--active", active)
@@ -3638,7 +3649,11 @@ fn set_sidebar_tab(tab: &str) {
 }
 
 fn wire_imagery_panel(state: &Rc<RefCell<FrontendState>>) {
-    for (id, tab) in [("tabLayers", "layers"), ("tabImagery", "imagery")] {
+    for (id, tab) in [
+        ("tabLayers", "layers"),
+        ("tabImagery", "imagery"),
+        ("tabFavorites", "favorites"),
+    ] {
         if let Some(button) = document().get_element_by_id(id) {
             let onclick = Closure::<dyn FnMut()>::new(move || set_sidebar_tab(tab));
             if let Some(element) = button.dyn_ref::<web_sys::HtmlElement>() {
@@ -3777,6 +3792,205 @@ pub fn set_map_fallback(layer: String) {
             });
         }
     });
+}
+
+fn favorite_key(entity: &GeoEntity) -> (String, String) {
+    (entity.id.clone(), entity.plugin_id.clone())
+}
+
+fn render_favorites(state: &FrontendState) {
+    let Some(list) = document().get_element_by_id("favoritesList") else {
+        return;
+    };
+    if state.store.favorites.is_empty() {
+        list.set_inner_html(r#"<div class="favorite-empty">No favorite items yet. Select an entity and click the star icon to add it here.</div>"#);
+        return;
+    }
+    let mut accessible = String::new();
+    let mut inaccessible = String::new();
+    for favorite in &state.store.favorites {
+        let entity_exists = state
+            .store
+            .entities_by_plugin
+            .get(&favorite.plugin_id)
+            .is_some_and(|entities| entities.iter().any(|entity| entity.id == favorite.id));
+        let layer_enabled = state
+            .store
+            .layers
+            .get(&favorite.plugin_id)
+            .is_some_and(|layer| layer.enabled);
+        let available = entity_exists && layer_enabled;
+        let html = format!(
+            r#"<div class="favorite-item{fav_class}" data-favorite-id="{id}" data-favorite-plugin="{plugin}"><span class="favorite-item__icon">◆</span><div class="favorite-item__info"><div class="favorite-item__name">{label}</div><div class="favorite-item__plugin">{plugin_name}{suffix}</div></div><button class="favorite-item__remove" data-remove-favorite="{id}" type="button" title="Remove from favorites">×</button></div>"#,
+            fav_class = if available {
+                ""
+            } else {
+                " favorite-item--inaccessible"
+            },
+            id = escape_html(&favorite.id),
+            plugin = escape_html(&favorite.plugin_id),
+            label = escape_html(&favorite.label),
+            plugin_name = escape_html(&favorite.plugin_name),
+            suffix = if available {
+                ""
+            } else {
+                " (Layer Disabled or Item Lost)"
+            },
+        );
+        if available {
+            accessible.push_str(&html);
+        } else {
+            inaccessible.push_str(&html);
+        }
+    }
+    let mut output = String::new();
+    if !accessible.is_empty() {
+        output.push_str(r#"<div class="favorite-group-title">Accessible</div>"#);
+        output.push_str(&accessible);
+    }
+    if !inaccessible.is_empty() {
+        output.push_str(r#"<div class="favorite-group-title favorite-group-title--inaccessible">Inaccessible</div>"#);
+        output.push_str(&inaccessible);
+    }
+    list.set_inner_html(&output);
+}
+
+async fn refresh_favorites(state: Rc<RefCell<FrontendState>>) {
+    let Ok(value) = fetch_json("/api/user/favorites").await else {
+        return;
+    };
+    let Some(rows) = value.as_array() else { return };
+    let mut favorites = Vec::new();
+    for row in rows {
+        let Some(entity_id) = row.get("entityId").and_then(Value::as_str) else {
+            continue;
+        };
+        let Some(plugin_id) = row.get("pluginId").and_then(Value::as_str) else {
+            continue;
+        };
+        favorites.push(state::FavoriteItem {
+            id: entity_id.to_owned(),
+            plugin_id: plugin_id.to_owned(),
+            label: row
+                .get("label")
+                .and_then(Value::as_str)
+                .unwrap_or(entity_id)
+                .to_owned(),
+            plugin_name: row
+                .get("pluginName")
+                .and_then(Value::as_str)
+                .unwrap_or(plugin_id)
+                .to_owned(),
+            icon: None,
+            last_seen: 0,
+        });
+    }
+    state.borrow_mut().store.favorites = favorites;
+    render_favorites(&state.borrow());
+    render_details(&state.borrow());
+}
+
+fn remove_favorite(state: Rc<RefCell<FrontendState>>, entity_id: String) {
+    state.borrow_mut().store.remove_favorite(&entity_id);
+    render_favorites(&state.borrow());
+    render_details(&state.borrow());
+    spawn_local(async move {
+        let _ = delete_json(&format!("/api/user/favorites?entityId={entity_id}")).await;
+    });
+}
+
+fn wire_favorites(state: &Rc<RefCell<FrontendState>>) {
+    if let Some(list) = document().get_element_by_id("favoritesList") {
+        let click_state = state.clone();
+        let onclick =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                let Some(target) = event.target() else { return };
+                let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+                    return;
+                };
+                if let Ok(Some(remove)) = element.closest("[data-remove-favorite]") {
+                    event.stop_propagation();
+                    if let Some(id) = remove.get_attribute("data-remove-favorite") {
+                        remove_favorite(click_state.clone(), id);
+                    }
+                    return;
+                }
+                let Ok(Some(item)) = element.closest("[data-favorite-id]") else {
+                    return;
+                };
+                let (Some(id), Some(plugin_id)) = (
+                    item.get_attribute("data-favorite-id"),
+                    item.get_attribute("data-favorite-plugin"),
+                ) else {
+                    return;
+                };
+                let entity = click_state
+                    .borrow()
+                    .store
+                    .entities_by_plugin
+                    .get(&plugin_id)
+                    .and_then(|entities| entities.iter().find(|entity| entity.id == id).cloned());
+                if let Some(entity) = entity {
+                    click_state
+                        .borrow_mut()
+                        .store
+                        .set_selected_entity(Some(entity));
+                    sync(&click_state);
+                }
+            });
+        if let Some(element) = list.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
+    if let Some(button) = document().get_element_by_id("favoriteToggle") {
+        let click_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            let Some(entity) = click_state.borrow().store.selected_entity.clone() else {
+                return;
+            };
+            let exists =
+                click_state.borrow().store.favorites.iter().any(|favorite| {
+                    favorite.id == entity.id && favorite.plugin_id == entity.plugin_id
+                });
+            if exists {
+                remove_favorite(click_state.clone(), entity.id.clone());
+                return;
+            }
+            let plugin_name = click_state
+                .borrow()
+                .layer_names
+                .get(&entity.plugin_id)
+                .cloned()
+                .unwrap_or_else(|| entity.plugin_id.clone());
+            let added = click_state.borrow_mut().store.add_favorite(
+                &entity,
+                &plugin_name,
+                None,
+                chrono::Utc::now().timestamp_millis(),
+            );
+            if added {
+                render_favorites(&click_state.borrow());
+                render_details(&click_state.borrow());
+                let refresh_state = click_state.clone();
+                spawn_local(async move {
+                    let body = json!({
+                        "entityId": entity.id,
+                        "pluginId": entity.plugin_id,
+                        "label": entity.label.unwrap_or_else(|| entity.id.clone()),
+                        "pluginName": plugin_name,
+                    });
+                    if post_json("/api/user/favorites", body).await.is_ok() {
+                        refresh_favorites(refresh_state).await;
+                    }
+                });
+            }
+        });
+        if let Some(element) = button.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
 }
 
 fn render_source_catalog(state: &FrontendState) {
@@ -4516,6 +4730,9 @@ pub fn start() {
     load_persisted_map_config(&mut state.borrow_mut());
     APP_STATE.with(|slot| *slot.borrow_mut() = Some(state.clone()));
     wire_imagery_panel(&state);
+    wire_favorites(&state);
+    let favorites_state = state.clone();
+    spawn_local(async move { refresh_favorites(favorites_state).await });
     refresh_map_config_ui(&state.borrow());
     let initial_map_config = state.borrow().store.map_config.clone();
     apply_current_map_config(&initial_map_config);

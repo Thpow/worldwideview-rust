@@ -2,6 +2,7 @@ use crate::alert_routes::alert_router;
 use crate::auth_routes::{auth_router, authenticate_request};
 use crate::marketplace_routes::marketplace_router;
 use crate::proxy::{earthquake_feed, iss_position, iss_positions, iss_tle};
+use crate::public_data_routes::public_data_router;
 use crate::state::{AppState, GlobeCommand};
 use crate::user_routes::user_router;
 use crate::ws::stream_events;
@@ -23,6 +24,7 @@ pub fn router(state: AppState) -> Router {
         .merge(user_router())
         .merge(alert_router())
         .merge(marketplace_router())
+        .merge(public_data_router())
         .merge(
             Router::new()
                 .route("/api/health", get(health))

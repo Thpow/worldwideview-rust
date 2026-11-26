@@ -4,8 +4,9 @@ use axum::extract::State;
 use axum::response::IntoResponse;
 use futures_util::StreamExt;
 use serde_json::json;
+use std::collections::HashSet;
 use tokio::sync::broadcast::error::RecvError;
-use tracing::{debug, warn};
+use tracing::debug;
 
 pub async fn stream_events(
     ws: WebSocketUpgrade,
@@ -27,20 +28,54 @@ async fn handle_socket(mut socket: WebSocket, state: AppState) {
     {
         return;
     }
+    let plugins: Vec<String> = state.store.summary().layers.keys().cloned().collect();
+    let welcome = json!({"type":"welcome","plugins":plugins});
+    if socket
+        .send(Message::Text(welcome.to_string().into()))
+        .await
+        .is_err()
+    {
+        return;
+    }
 
     let mut receiver = state.bus.subscribe();
+    let mut subscriptions = HashSet::<String>::new();
     loop {
         tokio::select! {
             event = receiver.recv() => {
                 match event {
                     Ok(event) => {
-                        match serde_json::to_string(&event) {
-                            Ok(payload) => {
-                                if socket.send(Message::Text(payload.into())).await.is_err() {
-                                    break;
+                        let payload = if subscriptions.is_empty() {
+                            serde_json::to_string(&event).ok()
+                        } else {
+                            let layer = match &event {
+                                wwv_core::LayerEvent::Snapshot { layer_id, .. }
+                                | wwv_core::LayerEvent::Remove { layer_id, .. }
+                                | wwv_core::LayerEvent::Error { layer_id, .. } => Some(layer_id.clone()),
+                                wwv_core::LayerEvent::Upsert { entity, .. } => Some(entity.plugin_id.clone()),
+                                wwv_core::LayerEvent::GlobeCommand { .. } => None,
+                            };
+                            layer.filter(|layer| subscriptions.contains(layer)).and_then(|layer| {
+                                if matches!(event, wwv_core::LayerEvent::Error { .. }) {
+                                    Some(json!({
+                                        "type":"status",
+                                        "pluginId":layer,
+                                        "status":"error",
+                                    }).to_string())
+                                } else {
+                                    Some(json!({
+                                        "type":"data",
+                                        "pluginId":layer,
+                                        "payload":state.store.layer_entities(&layer),
+                                        "fetchedAt":chrono::Utc::now().to_rfc3339(),
+                                    }).to_string())
                                 }
+                            })
+                        };
+                        if let Some(payload) = payload {
+                            if socket.send(Message::Text(payload.into())).await.is_err() {
+                                break;
                             }
-                            Err(err) => warn!(error = %err, "failed to serialize stream event"),
                         }
                     }
                     Err(RecvError::Lagged(skipped)) => {
@@ -56,6 +91,30 @@ async fn handle_socket(mut socket: WebSocket, state: AppState) {
                     Some(Ok(Message::Ping(bytes))) => {
                         if socket.send(Message::Pong(bytes)).await.is_err() {
                             break;
+                        }
+                    }
+                    Some(Ok(Message::Text(text))) => {
+                        if let Ok(message) = serde_json::from_str::<serde_json::Value>(&text) {
+                            let action = message.get("action").and_then(serde_json::Value::as_str).unwrap_or_default();
+                            let plugin_id = message.get("pluginId").and_then(serde_json::Value::as_str).unwrap_or_default().replace('_', "-");
+                            if !plugin_id.is_empty() && action == "subscribe" {
+                                subscriptions.insert(plugin_id.clone());
+                                let frame = if state.store.has_layer(&plugin_id) {
+                                    json!({
+                                        "type":"data",
+                                        "pluginId":plugin_id,
+                                        "payload":state.store.layer_entities(&plugin_id),
+                                        "fetchedAt":chrono::Utc::now().to_rfc3339(),
+                                    })
+                                } else {
+                                    json!({"type":"status","pluginId":plugin_id,"status":"error"})
+                                };
+                                if socket.send(Message::Text(frame.to_string().into())).await.is_err() {
+                                    break;
+                                }
+                            } else if !plugin_id.is_empty() && action == "unsubscribe" {
+                                subscriptions.remove(&plugin_id);
+                            }
                         }
                     }
                     Some(Ok(_)) => {}

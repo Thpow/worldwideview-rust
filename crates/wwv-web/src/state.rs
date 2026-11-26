@@ -408,6 +408,13 @@ impl AppStore {
             .entity_count = count;
     }
 
+    pub fn set_layer_fetched_at(&mut self, plugin_id: &str, fetched_at: Option<String>) {
+        self.layers
+            .entry(plugin_id.to_owned())
+            .or_default()
+            .fetched_at = fetched_at;
+    }
+
     pub fn set_layer_enabled(&mut self, plugin_id: &str, enabled: bool) {
         self.layers.entry(plugin_id.to_owned()).or_default().enabled = enabled;
     }

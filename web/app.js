@@ -1,3 +1,76 @@
+window.WwvPluginStreamClient = {
+  engines: new Map(),
+  normalizePluginId(id) { return String(id).replace(/_/g, "-"); },
+  engine(pluginUrl) {
+    const key = pluginUrl;
+    if (!this.engines.has(key)) {
+      this.engines.set(key, { ws: null, subscriptions: new Set(), reconnectAttempts: 0, reconnectTimer: null });
+    }
+    return this.engines.get(key);
+  },
+  connect(url) {
+    const engine = this.engines.get(url);
+    if (!engine || (engine.ws && engine.ws.readyState <= WebSocket.OPEN)) return;
+    const ws = new WebSocket(url);
+    engine.ws = ws;
+    ws.onopen = () => {
+      engine.reconnectAttempts = 0;
+      for (const pluginId of engine.subscriptions) this.send(engine, { action: "subscribe", pluginId });
+    };
+    ws.onmessage = (event) => {
+      try { this.handleFrame(JSON.parse(event.data)); } catch (error) { console.error("plugin stream frame failed", error); }
+    };
+    ws.onclose = () => {
+      if (engine.ws === ws) engine.ws = null;
+      if (!engine.subscriptions.size) return;
+      const delay = Math.min(5000 * Math.pow(2, engine.reconnectAttempts++), 60000) + Math.random() * 4000;
+      clearTimeout(engine.reconnectTimer);
+      engine.reconnectTimer = setTimeout(() => this.connect(url), delay);
+    };
+    ws.onerror = () => {};
+  },
+  send(engine, message) {
+    if (engine.ws?.readyState === WebSocket.OPEN) engine.ws.send(JSON.stringify(message));
+  },
+  subscribe(pluginId, url) {
+    if (!url) return;
+    const engine = this.engine(url);
+    engine.subscriptions.add(pluginId);
+    this.connect(url);
+    this.send(engine, { action: "subscribe", pluginId });
+  },
+  unsubscribe(pluginId, url) {
+    const engine = this.engines.get(url);
+    if (!engine) return;
+    engine.subscriptions.delete(pluginId);
+    this.send(engine, { action: "unsubscribe", pluginId });
+    if (!engine.subscriptions.size) {
+      clearTimeout(engine.reconnectTimer);
+      engine.ws?.close();
+      this.engines.delete(url);
+    }
+  },
+  handleFrame(frame) {
+    if (frame.type !== "data" || !frame.pluginId || frame.payload === undefined) return;
+    const pluginId = this.normalizePluginId(frame.pluginId);
+    const managed = window.WwvPluginRuntime?.plugins?.get(pluginId);
+    const plugin = managed?.instance || managed;
+    if (!Array.isArray(frame.payload) && typeof frame.payload?.fetchedAt === "string") {
+      window.WwvWasmBridge?.setLayerFetchedAt?.(pluginId, frame.payload.fetchedAt);
+    }
+    let entities = frame.payload;
+    const existing = window.WwvWasmBridge?.layerEntitiesJson?.(pluginId) || [];
+    if (plugin && typeof plugin.mapWebsocketPayload === "function") {
+      entities = plugin.mapWebsocketPayload(frame.payload, existing);
+    } else if (!Array.isArray(frame.payload)) {
+      console.warn(`stream payload for ${pluginId} requires mapWebsocketPayload`);
+      return;
+    }
+    entities = window.WwvPluginRuntime._normalizeEntities(entities);
+    window.WwvWasmBridge?.pluginDataUpdate?.(pluginId, entities);
+  },
+};
+
 window.WwvPluginRuntime = {
   plugins: new Map(),
 
@@ -39,6 +112,17 @@ window.WwvPluginRuntime = {
       if (candidate && typeof candidate === "object" && typeof candidate.initialize === "function") return candidate;
     }
     throw new Error(`Failed to load valid WorldPlugin from bundle: ${entry}`);
+  },
+
+  _resolveStreamUrl(plugin, manifest) {
+    const explicit = (typeof plugin.getServerConfig === "function" && plugin.getServerConfig()?.streamUrl)
+      || manifest?.dataSource?.streamUrl
+      || manifest?.streamUrl;
+    const fallback = `${window.location.protocol === "https:" ? "wss:" : "ws:"}//${window.location.host}/api/stream`;
+    const raw = explicit || fallback;
+    if (/^https:\/\//.test(raw)) return raw.replace(/^https:\/\//, "wss://");
+    if (/^http:\/\//.test(raw)) return raw.replace(/^http:\/\//, "ws://");
+    return raw;
   },
 
   _context(plugin, manifest) {
@@ -95,6 +179,7 @@ window.WwvPluginRuntime = {
       id: instance.id,
       name: instance.name || manifest.name || instance.id,
       pollingInterval: typeof instance.getPollingInterval === "function" ? instance.getPollingInterval() : 30000,
+      streamUrl: this._resolveStreamUrl(instance, manifest),
     };
   },
 

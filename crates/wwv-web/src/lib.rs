@@ -51,6 +51,10 @@ extern "C" {
     fn render_plugin_entity(plugin_id: &str, entity: JsValue) -> JsValue;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = getFilterDefinitions)]
     fn plugin_filter_definitions(plugin_id: &str) -> JsValue;
+    #[wasm_bindgen(js_namespace = WwvPluginStreamClient, js_name = subscribe)]
+    fn subscribe_plugin_stream(plugin_id: &str, url: &str);
+    #[wasm_bindgen(js_namespace = WwvPluginStreamClient, js_name = unsubscribe)]
+    fn unsubscribe_plugin_stream(plugin_id: &str, url: &str);
     #[wasm_bindgen(js_namespace = console)]
     fn warn(value: &str);
 }
@@ -67,6 +71,12 @@ struct ManifestSummary {
     mcp_capabilities: Vec<String>,
 }
 
+#[derive(Debug, Clone, Default)]
+struct DynamicPluginMeta {
+    polling_interval_ms: u32,
+    stream_url: Option<String>,
+}
+
 #[derive(Default)]
 struct FrontendState {
     store: AppStore,
@@ -74,7 +84,7 @@ struct FrontendState {
     layer_renderings: BTreeMap<String, RenderingConfig>,
     filter_definitions: BTreeMap<String, Vec<FilterDefinition>>,
     catalog_manifests: BTreeMap<String, ManifestSummary>,
-    dynamic_plugins: BTreeMap<String, u32>,
+    dynamic_plugins: BTreeMap<String, DynamicPluginMeta>,
 }
 
 impl FrontendState {
@@ -797,6 +807,29 @@ fn time_range_js(state: &FrontendState) -> JsValue {
     .unwrap_or(JsValue::NULL)
 }
 
+fn sync_dynamic_plugin_stream(state: &Rc<RefCell<FrontendState>>, plugin_id: &str) {
+    let (stream_url, active) = {
+        let borrowed = state.borrow();
+        let meta = borrowed.dynamic_plugins.get(plugin_id);
+        (
+            meta.and_then(|meta| meta.stream_url.clone()),
+            borrowed
+                .store
+                .layers
+                .get(plugin_id)
+                .is_some_and(|layer| layer.enabled),
+        )
+    };
+    let Some(url) = stream_url else {
+        return;
+    };
+    if active {
+        subscribe_plugin_stream(plugin_id, &url);
+    } else {
+        unsubscribe_plugin_stream(plugin_id, &url);
+    }
+}
+
 fn trigger_dynamic_plugin_fetch(state: Rc<RefCell<FrontendState>>, plugin_id: String) {
     if !state.borrow().dynamic_plugins.contains_key(&plugin_id) {
         return;
@@ -915,15 +948,24 @@ async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
             .and_then(Value::as_u64)
             .unwrap_or(30_000)
             .clamp(1_000, 3_600_000) as u32;
+        let stream_url = meta
+            .get("streamUrl")
+            .and_then(Value::as_str)
+            .filter(|value| !value.is_empty())
+            .map(str::to_owned);
         let definitions = serde_wasm_bindgen::from_value::<Vec<FilterDefinition>>(
             plugin_filter_definitions(&plugin_id),
         )
         .unwrap_or_default();
         {
             let mut borrowed = state.borrow_mut();
-            borrowed
-                .dynamic_plugins
-                .insert(plugin_id.clone(), interval_ms);
+            borrowed.dynamic_plugins.insert(
+                plugin_id.clone(),
+                DynamicPluginMeta {
+                    polling_interval_ms: interval_ms,
+                    stream_url,
+                },
+            );
             borrowed.store.init_layer(&plugin_id, false);
             borrowed
                 .layer_names
@@ -942,7 +984,13 @@ async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
                 .catalog_manifests
                 .insert(plugin_id.clone(), summary.clone());
         }
-        schedule_dynamic_plugin_fetch(state.clone(), plugin_id, interval_ms);
+        let scheduled_interval_ms = state
+            .borrow()
+            .dynamic_plugins
+            .get(&plugin_id)
+            .map(|meta| meta.polling_interval_ms)
+            .unwrap_or(interval_ms);
+        schedule_dynamic_plugin_fetch(state.clone(), plugin_id, scheduled_interval_ms);
         loaded_any = true;
     }
     if loaded_any {
@@ -1145,6 +1193,7 @@ fn apply_globe_command(state: Rc<RefCell<FrontendState>>, command: &Value) {
                             .is_some_and(|layer| layer.enabled)
                     });
                 state.borrow_mut().store.set_layer_active(layer, enabled);
+                sync_dynamic_plugin_stream(&state, layer);
                 if enabled {
                     trigger_dynamic_plugin_fetch(state.clone(), layer.to_owned());
                 }
@@ -1468,6 +1517,39 @@ pub fn plugin_error(plugin_id: String, message: String) {
     warn(&format!("plugin {plugin_id} error: {message}"));
 }
 
+#[wasm_bindgen(js_name = setLayerFetchedAt)]
+pub fn set_layer_fetched_at(plugin_id: &str, fetched_at: &str) {
+    APP_STATE.with(|slot| {
+        if let Some(state) = slot.borrow().as_ref() {
+            let value = (!fetched_at.is_empty()).then(|| fetched_at.to_owned());
+            state
+                .borrow_mut()
+                .store
+                .set_layer_fetched_at(plugin_id, value);
+        }
+    });
+}
+
+#[wasm_bindgen(js_name = layerEntitiesJson)]
+pub fn layer_entities_json(plugin_id: &str) -> JsValue {
+    let rows = APP_STATE.with(|slot| {
+        slot.borrow()
+            .as_ref()
+            .map(|state| {
+                state
+                    .borrow()
+                    .store
+                    .entities_by_plugin
+                    .get(plugin_id)
+                    .cloned()
+                    .unwrap_or_default()
+            })
+            .unwrap_or_default()
+    });
+    rows.serialize(&serde_wasm_bindgen::Serializer::json_compatible())
+        .unwrap_or(JsValue::NULL)
+}
+
 #[wasm_bindgen(js_name = isPlaybackMode)]
 pub fn is_playback_mode() -> bool {
     APP_STATE.with(|slot| {
@@ -1567,6 +1649,7 @@ pub fn start() {
                     .borrow_mut()
                     .store
                     .set_layer_active(&plugin_id, !enabled);
+                sync_dynamic_plugin_stream(&click_state, &plugin_id);
                 if !enabled {
                     trigger_dynamic_plugin_fetch(click_state.clone(), plugin_id.clone());
                 }

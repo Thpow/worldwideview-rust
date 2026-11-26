@@ -5,11 +5,15 @@ export function currentTimeMillis(): number;
 
 export function isPlaybackMode(): boolean;
 
+export function layerEntitiesJson(plugin_id: string): any;
+
 export function pluginDataUpdate(plugin_id: string, entities: any): void;
 
 export function pluginError(plugin_id: string, message: string): void;
 
 export function selectEntity(key: string): void;
+
+export function setLayerFetchedAt(plugin_id: string, fetched_at: string): void;
 
 export function start(): void;
 
@@ -21,15 +25,17 @@ export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly currentTimeMillis: () => number;
     readonly isPlaybackMode: () => number;
+    readonly layerEntitiesJson: (a: number, b: number) => any;
     readonly pluginDataUpdate: (a: number, b: number, c: any) => void;
     readonly pluginError: (a: number, b: number, c: number, d: number) => void;
     readonly selectEntity: (a: number, b: number) => void;
+    readonly setLayerFetchedAt: (a: number, b: number, c: number, d: number) => void;
     readonly start: () => void;
     readonly updateCamera: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
-    readonly __wasm_bindgen_func_elem_1120: (a: number, b: number, c: number, d: any) => void;
-    readonly __wasm_bindgen_func_elem_237: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_237_9: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_240: (a: number, b: number) => void;
+    readonly __wasm_bindgen_func_elem_1131: (a: number, b: number, c: number, d: any) => void;
+    readonly __wasm_bindgen_func_elem_239: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_239_11: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_242: (a: number, b: number) => void;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_export3: (a: number, b: number, c: number) => void;

@@ -10,7 +10,7 @@ use crate::state::AppState;
 use crate::user_routes::user_router;
 use crate::ws::stream_events;
 use axum::extract::{Query, State};
-use axum::http::{HeaderMap, StatusCode};
+use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
 use axum::response::sse::{Event, KeepAlive, Sse};
 use axum::response::Json;
 use axum::routing::{get, post};
@@ -19,7 +19,9 @@ use chrono::Utc;
 use futures_util::StreamExt;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
+use tower::Layer as _;
 use tower_http::services::ServeDir;
+use tower_http::set_header::SetResponseHeaderLayer;
 use tower_http::trace::TraceLayer;
 use wwv_core::{BoundingBox, EntitySummary, GeoEntity, PluginManifest};
 
@@ -60,7 +62,13 @@ pub fn router(state: AppState) -> Router {
                 .route("/api/mcp/results", post(write_mcp_result))
                 .route("/api/stream", get(stream_events))
                 .route("/api/globe/commands/stream", get(stream_globe_commands))
-                .fallback_service(ServeDir::new("web"))
+                .fallback_service(
+                    SetResponseHeaderLayer::overriding(
+                        header::CACHE_CONTROL,
+                        HeaderValue::from_static("no-cache"),
+                    )
+                    .layer(ServeDir::new("web")),
+                )
                 .layer(TraceLayer::new_for_http()),
         )
         .with_state(state)

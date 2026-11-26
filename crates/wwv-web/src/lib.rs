@@ -3365,6 +3365,14 @@ fn wire_marketplace_focus_sync(state: &Rc<RefCell<FrontendState>>) {
 }
 
 async fn refresh_layers(state: Rc<RefCell<FrontendState>>) {
+    let active_source_ids = fetch_json("/api/data-sources/catalog")
+        .await
+        .ok()
+        .and_then(|catalog| catalog.get("activeIds").and_then(Value::as_array).cloned())
+        .unwrap_or_default()
+        .into_iter()
+        .filter_map(|id| id.as_str().map(str::to_owned))
+        .collect::<std::collections::BTreeSet<_>>();
     match fetch_json("/api/layers").await {
         Ok(Value::Array(rows)) => {
             let manifests = rows
@@ -3373,15 +3381,19 @@ async fn refresh_layers(state: Rc<RefCell<FrontendState>>) {
                 .collect::<Vec<_>>();
             for manifest in &manifests {
                 let mut borrowed = state.borrow_mut();
-                borrowed.store.init_layer(&manifest.id, true);
-                if let Some(rendering) = manifest.rendering.clone() {
+                let native_or_active = matches!(manifest.id.as_str(), "earthquakes" | "iss")
+                    || active_source_ids.contains(&manifest.id);
+                if native_or_active {
+                    borrowed.store.init_layer(&manifest.id, true);
+                    if let Some(rendering) = manifest.rendering.clone() {
+                        borrowed
+                            .layer_renderings
+                            .insert(manifest.id.clone(), rendering);
+                    }
                     borrowed
-                        .layer_renderings
-                        .insert(manifest.id.clone(), rendering);
+                        .layer_names
+                        .insert(manifest.id.clone(), manifest.name.clone());
                 }
-                borrowed
-                    .layer_names
-                    .insert(manifest.id.clone(), manifest.name.clone());
                 borrowed
                     .catalog_manifests
                     .insert(manifest.id.clone(), manifest.clone());

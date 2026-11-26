@@ -6,6 +6,7 @@ let viewer = null;
 let points = null;
 let billboards = null;
 let labels = null;
+let polylines = null;
 const rendered = new Map();
 const labelRendered = new Map();
 const dotIconCache = new Map();
@@ -82,11 +83,17 @@ function removePrimitive(key) {
     labels.remove(label);
     labelRendered.delete(key);
   }
+  if (item.polylinePrimitive) {
+    polylines?.remove(item.polylinePrimitive);
+    item.polylinePrimitive = undefined;
+    item.trailPositions = undefined;
+  }
 }
 
 function applyPrimitiveHighlight(item, key) {
   if (!item || !item.primitive) return;
   const selected = key === selectedKey;
+  item.lastHighlightState = selected ? "selected" : key === hoveredKey ? "hovered" : undefined;
   const hovered = key === hoveredKey;
   if (item.kind === "billboard") {
     item.primitive.scale = selected ? item.baseScale * 1.4 : hovered ? item.baseScale * 1.2 : item.baseScale;
@@ -476,6 +483,84 @@ function handleEntityClick(key) {
   viewer?.scene?.requestRender?.();
 }
 
+
+function updateTrailRendering() {
+  if (!viewer || viewer.isDestroyed() || !polylines) return;
+  const now = Date.now();
+  if (now - (updateTrailRendering.lastUpdateTime || 0) < 250) return;
+  updateTrailRendering.lastUpdateTime = now;
+  const maxDistSq = 250000000000;
+  const cameraPos = viewer.camera.position;
+  for (const item of rendered.values()) {
+    const history = item.entity?.properties?.history;
+    const trailOpts = item.options?.trailOptions;
+    if (Array.isArray(history) && history.length > 0 && trailOpts) {
+      const isSelected = item.lastHighlightState === "selected";
+      const isHovered = item.lastHighlightState === "hovered";
+      const shouldHighlight = isSelected || isHovered;
+      const distSq = item.posRef ? Cesium.Cartesian3.distanceSquared(cameraPos, item.posRef) : Number.POSITIVE_INFINITY;
+      const isClose = distSq < maxDistSq;
+      if ((isClose || shouldHighlight) && item.posRef) {
+        const tipCartographic = Cesium.Cartographic.fromCartesian(item.posRef);
+        const altOffset = (item.entity.altitude || 0) + 10;
+        const latestHistoryTs = history[history.length - 1]?.ts || 0;
+        if (!item.trailPositions || item._lastHistoryTs !== latestHistoryTs) {
+          try {
+            item.trailPositions = history.map((point) => Cesium.Cartesian3.fromDegrees(
+              point.lon || point.longitude || 0,
+              point.lat || point.latitude || 0,
+              altOffset,
+              Cesium.Ellipsoid.WGS84,
+            ));
+            if (tipCartographic) {
+              item.trailPositions.push(Cesium.Cartesian3.fromRadians(tipCartographic.longitude, tipCartographic.latitude, altOffset, Cesium.Ellipsoid.WGS84));
+            } else {
+              item.trailPositions.push(Cesium.Cartesian3.clone(item.posRef));
+            }
+            item._lastHistoryTs = latestHistoryTs;
+          } catch (error) {
+            console.warn("[trail-rendering] invalid history formatting", error);
+            continue;
+          }
+        } else if (item.trailPositions.length > 0) {
+          if (tipCartographic) {
+            item.trailPositions[item.trailPositions.length - 1] = Cesium.Cartesian3.fromRadians(tipCartographic.longitude, tipCartographic.latitude, altOffset, Cesium.Ellipsoid.WGS84);
+          } else {
+            item.trailPositions[item.trailPositions.length - 1] = Cesium.Cartesian3.clone(item.posRef);
+          }
+        }
+        if (item.polylinePrimitive) item.polylinePrimitive.positions = item.trailPositions;
+        if (!item.polylinePrimitive) {
+          const baseColor = cachedColor(trailOpts.color || item.options.color || "#0ef");
+          let material;
+          if (trailOpts.dashPattern === "dashed") material = Cesium.Material.fromType("PolylineDash", { color: baseColor });
+          else if (trailOpts.opacityFade) material = Cesium.Material.fromType("PolylineGlow", { color: baseColor, glowPower: 0.1, taperPower: 1.0 });
+          else material = Cesium.Material.fromType("Color", { color: baseColor.withAlpha(0.7) });
+          item.polylinePrimitive = polylines.add({
+            positions: item.trailPositions,
+            width: trailOpts.width || 2,
+            material,
+            distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 500000),
+          });
+        }
+        if (item.polylinePrimitive) {
+          const targetWidth = shouldHighlight ? (trailOpts.width || 2) * 2.5 : (trailOpts.width || 1);
+          if (item.polylinePrimitive.width !== targetWidth) item.polylinePrimitive.width = targetWidth;
+          if (shouldHighlight) item.polylinePrimitive.distanceDisplayCondition = undefined;
+          else item.polylinePrimitive.distanceDisplayCondition = new Cesium.DistanceDisplayCondition(0, 500000);
+        }
+      } else if (item.polylinePrimitive) {
+        polylines.remove(item.polylinePrimitive);
+        item.polylinePrimitive = undefined;
+      }
+    } else if (item.polylinePrimitive) {
+      polylines.remove(item.polylinePrimitive);
+      item.polylinePrimitive = undefined;
+      item.trailPositions = undefined;
+    }
+  }
+}
+
 function reportCamera() {
   if (!viewer || !window.WwvWasmBridge?.updateCamera) return;
   const cartographic = viewer.camera.positionCartographic;
@@ -801,6 +886,7 @@ window.WwvCesiumBridge = {
     points = viewer.scene.primitives.add(new Cesium.PointPrimitiveCollection());
     billboards = viewer.scene.primitives.add(new Cesium.BillboardCollection({ scene: viewer.scene }));
     labels = viewer.scene.primitives.add(new Cesium.LabelCollection({ scene: viewer.scene }));
+    polylines = viewer.scene.primitives.add(new Cesium.PolylineCollection());
     viewer.camera.setView({ destination: Cesium.Cartesian3.fromDegrees(0, 20, 10_000_000), orientation: { heading: 0, pitch: Cesium.Math.toRadians(-85), roll: 0 } });
     viewer.camera.percentageChanged = 0.005;
     viewer.camera.changed.addEventListener(reportCamera);
@@ -831,7 +917,7 @@ window.WwvCesiumBridge = {
         fpsLastTime = now;
       }
     });
-    viewer.scene.preRender.addEventListener(() => { updateEntityAnimation(); updateHorizonCulling(); if (tickStackAnimation()) viewer.scene.requestRender(); });
+    viewer.scene.preRender.addEventListener(() => { updateEntityAnimation(); updateHorizonCulling(); updateTrailRendering(); if (tickStackAnimation()) viewer.scene.requestRender(); });
     viewer.camera.moveEnd.addEventListener(() => { rebuildStacks(false); reportCamera(); });
     setTimeout(reportCamera, 1000);
     const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);

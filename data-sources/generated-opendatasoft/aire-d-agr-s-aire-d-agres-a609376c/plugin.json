@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/aire_d_agres/exports/json?limit=5000"
+  },
+  "description": " Cette donn\u00e9e localise les diff\u00e9rentes aires d'agr\u00e8s li\u00e9es \u00e0 des parcours Vitaboucle. Chaque aire d'agr\u00e8s comporte des informations sur : - la localisation de l'aire - le nom de l'aire - la ou les Vitaboucle \u00e0 laquelle ou auxquelles l'aire est rattach\u00e9e - le nom de la commune sur laquelle l'aire se trouve - sa composition (\u00eelots d'agr\u00e8s ou agr\u00e8s isol\u00e9s) - son \u00e9tat g\u00e9n\u00e9ral - remarques \u00e9ventuelles - une ou 2 photos de l'aire Cette donn\u00e9e permet d'assurer un suivi d'information sur l'\u00e9tat des agr\u00e8s et de rendre disponible les informations quant \u00e0 une \u00e9ventuelle r\u00e9paration et/ou remplacement des agr\u00e8s mis \u00e0 disposition. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_aire",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "descriptif": "descriptif",
+      "etat": "etat",
+      "id_aire": "id_aire",
+      "nom_aire": "nom_aire",
+      "nom_voie": "nom_voie",
+      "remarque": "remarque"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.airedagres.a609376c",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Aire d'agr\u00e8s",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aire_d_agres",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/aire_d_agres/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

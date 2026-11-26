@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/dataviz-election-2024-lieux-de-vote/exports/json?limit=5000"
+  },
+  "description": " Lieux de vote associ\u00e9s aux bureaux valident pour l'\u00e9lection europ\u00e9enne de 2024. Jeu d\u00e9di\u00e9 aux dataviz des \u00e9lections 2024 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_init",
+    "latitude": "geo_point_2d_init.lat",
+    "longitude": "geo_point_2d_init.lon",
+    "properties": {
+      "adresse_init": "adresse_init",
+      "bureau": "bureau",
+      "bureaux_init": "bureaux_init",
+      "code_circo": "code_circo",
+      "lieu_de_vote": "lieu_de_vote"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.datavizelection2024lieuxdevote.cd44de06",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Dataviz Election 2024 - Lieux de vote",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dataviz-election-2024-lieux-de-vote",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d_init",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/dataviz-election-2024-lieux-de-vote/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

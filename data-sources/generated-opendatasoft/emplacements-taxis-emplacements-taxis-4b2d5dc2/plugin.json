@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/emplacements-taxis/exports/json?limit=5000"
+  },
+  "description": "Localisation des stations de taxis",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "lib_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "coord_x": "coord_x",
+      "coord_y": "coord_y",
+      "lib_voie": "lib_voie",
+      "nb_places": "nb_places",
+      "no": "no",
+      "suffixe": "suffixe"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.emplacementstaxis.4b2d5dc2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Emplacements taxis",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "emplacements-taxis",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/emplacements-taxis/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/contrat-plan-inter-regional-lot0/exports/json?limit=5000"
+  },
+  "description": " En 1969 a d\u2019abord \u00e9t\u00e9 cr\u00e9\u00e9e l'Association pour l'am\u00e9nagement de la Vall\u00e9e du Lot, qui regroupait pr\u00e8s de 600 communes de la vall\u00e9e. Les 5 D\u00e9partements concern\u00e9s (dont la Loz\u00e8re) ont ensuite cr\u00e9\u00e9 l\u2019Entente Interd\u00e9partementale de la Vall\u00e9e du Lot. La R\u00e9gion Occitanie est impliqu\u00e9e dans le cadre d\u2019un contrat interr\u00e9gional pour la Vall\u00e9e du Lot depuis 2000. La convention 2007-2013 a \u00e9t\u00e9 sign\u00e9e le 12 f\u00e9vrier 2008. P\u00e9rim\u00e8tre d'intervention : 3 R\u00e9gions partenaires : Occitanie, Nouvelle-Aquitaine, Auvergne-Rh\u00f4ne-Alpes ; 5 D\u00e9partements : Loz\u00e8re, Lot, Lot-et-Garonne, Aveyron, Cantal. Territoires d'Occitanie \u00e9ligibles : Une centaine de communes loz\u00e9riennes situ\u00e9es sur le bassin versant du Lot. Plus d'informations sur le CPIER 2015-2020 : http://www.occitanie.developpement-durable.gouv.fr... ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "cpier_lot",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cpier_lot": "cpier_lot",
+      "cpier_lot_pour": "cpier_lot_pour",
+      "id": "id",
+      "nb_commune": "nb_commune",
+      "perimetre": "perimetre",
+      "pop_dr": "pop_dr",
+      "st_area_shape": "st_area_shape",
+      "surface": "surface"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.contratplaninterregionallot0.3e07e5ce",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Contrat Plan Inter R\u00e9gional LOT",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "contrat-plan-inter-regional-lot0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/contrat-plan-inter-regional-lot0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

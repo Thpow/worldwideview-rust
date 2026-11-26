@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/equip-sport-loisir-socio-infra-2014/exports/json?limit=5000"
+  },
+  "description": " La base d\u00e9nombre les \u00e9quipements dans le domaine du sport, des loisirs et de la culture au niveau infracommunal (IRIS) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_iris",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "bassin_de_natation": "bassin_de_natation",
+      "code_commune": "code_commune",
+      "code_iris": "code_iris",
+      "departement": "departement",
+      "libelle_de_commune": "libelle_de_commune",
+      "libelle_de_l_iris": "libelle_de_l_iris",
+      "region": "region",
+      "region2016": "region2016"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.equipsportloisirsocioinfra2014.42db847e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Equipement sport, loisir par communes 2014 - IRIS",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "equip-sport-loisir-socio-infra-2014",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/equip-sport-loisir-socio-infra-2014/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

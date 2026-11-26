@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/agenda-des-manifestations-culturelles-so-toulouse/exports/json?limit=5000"
+  },
+  "description": " Agenda des manifestations culturelles, des \u00e9v\u00e9nements, spectacles, festivals, expositions, animations, etc. de la ville de Toulouse et des villes alentours. Les mises \u00e0 jours sont quotidiennes. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_generique",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "date_debut": "date_debut",
+      "date_fin": "date_fin",
+      "descriptif_court": "descriptif_court",
+      "descriptif_long": "descriptif_long",
+      "horaires": "horaires",
+      "identifiant": "identifiant",
+      "nom_de_la_manifestation": "nom_de_la_manifestation",
+      "nom_generique": "nom_generique"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.agendadesmanifestationsculturellesso.bd614c57",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Agenda des manifestations culturelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "agenda-des-manifestations-culturelles-so-toulouse",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/agenda-des-manifestations-culturelles-so-toulouse/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

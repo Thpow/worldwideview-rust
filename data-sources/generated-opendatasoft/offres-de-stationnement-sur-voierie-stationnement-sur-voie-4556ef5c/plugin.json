@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/stationnement-sur-voierie/exports/json?limit=5000"
+  },
+  "description": " Localisation de l'ensemble des offres de stationnement existantes (voitures particuli\u00e8res, PMR, v\u00e9lo, deux-roues motoris\u00e9s, autopartage, \u00e9lectromobilit\u00e9...) sur la voirie, \u00e0 l'\u00e9chelle du segment de voie. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "zone_libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "gml_id": "gml_id",
+      "id_seg_ges": "id_seg_ges",
+      "infobulle": "infobulle",
+      "infobulle2": "infobulle2",
+      "motdir": "motdir",
+      "num_zone": "num_zone",
+      "total_empl_specifique": "total_empl_specifique"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationnementsurvoierie.4556ef5c",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Offres de stationnement sur voierie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stationnement-sur-voierie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/stationnement-sur-voierie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

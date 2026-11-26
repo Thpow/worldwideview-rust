@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/recensement-population-2011-grands-quartiers-activite/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9es du recensement de la population 2011 \u00e0 l'\u00e9chelle des grands quartiers sur le th\u00e8me Activit\u00e9 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "grd_quart",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "dep": "dep",
+      "grd_quart": "grd_quart",
+      "libcom": "libcom",
+      "libgq": "libgq",
+      "p11_pop1564": "p11_pop1564",
+      "reg": "reg",
+      "uu2010": "uu2010"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.recensementpopulation2011grandsquart.1756acc1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Recensement population 2011 - Grands quartiers - Activit\u00e9",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "recensement-population-2011-grands-quartiers-activite",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/recensement-population-2011-grands-quartiers-activite/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

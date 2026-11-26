@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/agendas-participatif-des-sorties-en-occitanie/exports/json?limit=5000"
+  },
+  "description": " Retrouvez tous les rendez-vous des agendas participatifs de la R\u00e9gion Occitanie. Dans cet agenda sont regroup\u00e9s les \u00e9v\u00e8nements des agendas th\u00e9matiques suivants : Agenda / Mes sorties Agenda des Maisons de la R\u00e9gion Agenda du parlement de la montagne Agenda maritime Joli mois de l'Europe Manifestations litt\u00e9raires R\u00e9gion \u00e0 \u00e9nergie positive Agenda des artistes Vous pouvez proposer vos \u00e9v\u00e8nements \u00e0 l'adresse : www.laregion.fr/Proposer-un-evenement ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "date": "date",
+      "date_fin": "date_fin",
+      "description": "description",
+      "thematique": "thematique",
+      "titre": "titre",
+      "type": "type",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.agendasparticipatifdessortiesenoccit.30e8eac0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Agendas participatifs des sorties en Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "agendas-participatif-des-sorties-en-occitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/agendas-participatif-des-sorties-en-occitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/zones-de-rencontre/exports/json?limit=5000"
+  },
+  "description": "Localisation des zones de rencontre. Une zone de rencontre est une section ou un ensemble de sections de voies en agglom\u00e9ration constituant une zone affect\u00e9e \u00e0 la circulation de tous les usagers. Dans cette zone, les pi\u00e9tons sont autoris\u00e9s \u00e0 circuler sur la chauss\u00e9e sans y stationner et b\u00e9n\u00e9ficient de la priorit\u00e9 sur les v\u00e9hicules. La vitesse des v\u00e9hicules y est limit\u00e9e \u00e0 20 km/h. Toutes les chauss\u00e9es sont \u00e0 double sens pour les cyclistes, sauf dispositions diff\u00e9rentes prises par l\u2019autorit\u00e9 investie du pouvoir de police. Les entr\u00e9es et sorties de cette zone sont annonc\u00e9es par une signalisation et l\u2019ensemble de la zone est am\u00e9nag\u00e9e de fa\u00e7on coh\u00e9rente avec la limitation de vitesse applicable.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "infobulle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "codsti": "codsti",
+      "commune": "commune",
+      "infobulle": "infobulle",
+      "longueur": "longueur",
+      "motdir": "motdir",
+      "street": "street",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonesderencontre.2102d5ac",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Zones de rencontre - Toulouse",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zones-de-rencontre",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/zones-de-rencontre/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

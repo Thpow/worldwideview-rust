@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/osm-france-charging-station/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es g\u00e9olocalise les bornes de recharge pour v\u00e9hicules \u00e9lectriques (IRVE) en France. Les champs de ce jeu de donn\u00e9es respectent le sch\u00e9ma des bornes de recharge du r\u00e9f\u00e9rentiel des donn\u00e9es publiques de schema.data.gouv.fr . Il peut \u00eatre consid\u00e9r\u00e9 comme compl\u00e9mentaire du dataset IRVE . Il se base sur les donn\u00e9es OpenStreetMap, qui sont ensuite compil\u00e9es et trait\u00e9es par Opendatasoft. Il est mis \u00e0 jour de mani\u00e8re mensuel afin de r\u00e9cup\u00e9rer les \u00e9l\u00e9ments OpenStreetMap les plus r\u00e9cents. Les champs pr\u00e9fix\u00e9s avec 'meta_' sont des informations suppl\u00e9mentaires produites par ODS. On y trouve des donn\u00e9es relatives \u00e0 l'historique des \u00e9l\u00e9ments ainsi qu'\u00e0 leurs divisions administratives. Les autres champs sont bas\u00e9s sur l'impl\u00e9mentation de Geodatamine . Tags Les tags OSM utilis\u00e9s pour extrair",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "meta_name_com",
+    "latitude": "meta_geo_point.lat",
+    "longitude": "meta_geo_point.lon",
+    "properties": {
+      "contact_amenageur": "contact_amenageur",
+      "contact_operateur": "contact_operateur",
+      "id_station_itinerance": "id_station_itinerance",
+      "nom_amenageur": "nom_amenageur",
+      "nom_enseigne": "nom_enseigne",
+      "nom_operateur": "nom_operateur",
+      "siren_amenageur": "siren_amenageur",
+      "telephone_operateur": "telephone_operateur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.osmfrancechargingstation.7a34fac7",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stations de recharge pour v\u00e9hicule \u00e9lectrique - France - donn\u00e9es OSM",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "osm-france-charging-station",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "meta_geo_point",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/osm-france-charging-station/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/lignes_de_bus/exports/json?limit=5000"
+  },
+  "description": " Ces donn\u00e9es repr\u00e9sentent le trac\u00e9 des lignes de bus 2020 circulant sur le territoire de l'Eurom\u00e9tropole. Elle prend en compte les lignes de la Compagnie des Transports Strasbourgeois (CTS), mais \u00e9galement les lignes inter-urbaines et scolaires. La g\u00e9om\u00e9trie est celle du filaire de circulation de l'Eurom\u00e9tropole (base de donn\u00e9e relationnelle en place dans le SIG m\u00e9tropolitain). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_court_ligne",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "couleur": "couleur",
+      "id_ligne": "id_ligne",
+      "nature": "nature",
+      "nom_court_itineraire": "nom_court_itineraire",
+      "nom_court_ligne": "nom_court_ligne",
+      "nom_long_itineraire": "nom_long_itineraire",
+      "nom_long_ligne": "nom_long_ligne",
+      "type_ligne": "type_ligne"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lignesdebus.0f2c667c",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Lignes de bus 2020",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lignes_de_bus",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/lignes_de_bus/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

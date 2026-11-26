@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/schema-regional-de-coherence-ecologique-trame-bleue-cours-deau-surface/exports/json?limit=5000"
+  },
+  "description": " Cours d\u2019eau et espaces de mobilit\u00e9 associ\u00e9s retenus comme \u00e9l\u00e9ments de trame verte et bleue r\u00e9gionale. Couches fournies en janvier 2015 par la DREAL LR sous le nom \"N_SRCE_COURS_EAU_S_R91\" et \"N_SRCE_COURS_EAU_L_R91\". ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_departement",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "classe1": "classe1",
+      "classe2": "classe2",
+      "id": "id",
+      "id_ceau": "id_ceau",
+      "id_massedo": "id_massedo",
+      "id_srce": "id_srce",
+      "obj_assi": "obj_assi",
+      "type_ceau": "type_ceau"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.schemaregionaldecoherenceecologiquet.0407964d",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Sch\u00e9ma R\u00e9gional de Coh\u00e9rence Ecologique - Trame bleue, cours d'eau \u2013 surface",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "schema-regional-de-coherence-ecologique-trame-bleue-cours-deau-surface",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/schema-regional-de-coherence-ecologique-trame-bleue-cours-deau-surface/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

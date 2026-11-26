@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/zones-de-revitalisation-rurale-zrr/exports/json?limit=5000"
+  },
+  "description": " Cr\u00e9\u00e9es par la Loi d\u2019orientation pour l\u2019am\u00e9nagement et le d\u00e9veloppement du territoire du 4 f\u00e9vrier 1995, les zones de revitalisation rurale (ZRR) regroupent des territoires ruraux qui rencontrent des difficult\u00e9s particuli\u00e8res : faible densit\u00e9 d\u00e9mographique, handicap structurel sur le plan socio-\u00e9conomique. Le classement en ZRR permet aux entreprises de ces territoires de b\u00e9n\u00e9ficier d\u2019avantages fiscaux cons\u00e9quents, notamment lors de leur cr\u00e9ation. La loi relative au d\u00e9veloppement des territoires ruraux (Loi 2005-157) a accru les dispositifs fiscaux et incit\u00e9 \u00e0 des regroupements intercommunaux pour que les actions men\u00e9es dans les communes en ZRR soient plus efficaces. Ce jeu de donn\u00e9es pr\u00e9sente le classement au niveau national (arr\u00eat\u00e9 du 16 mars 2017) et en R\u00e9gion Occitanie (arr\u00eat\u00e9 modificat",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "zrr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "id": "id",
+      "nb_commune": "nb_commune",
+      "perimetre": "perimetre",
+      "pop_dr": "pop_dr",
+      "st_area_shape": "st_area_shape",
+      "st_perimeter_shape": "st_perimeter_shape",
+      "surface": "surface",
+      "zrr": "zrr"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonesderevitalisationruralezrr.67bc7ce0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Zones de Revitalisation Rurale (ZRR)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zones-de-revitalisation-rurale-zrr",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/zones-de-revitalisation-rurale-zrr/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/ut_cms_str/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es d\u00e9crit les secteurs d\u2019intervention des centres m\u00e9dico-sociaux charg\u00e9s de la mise en \u0153uvre de la politique sociale sur le p\u00e9rim\u00e8tre de la ville de Strasbourg (politique volontariste ou par d\u00e9l\u00e9gation de la CEA). Elle permet d\u2019associer l\u2019adresse d\u2019un habitant \u00e0 une structure, facilitant ainsi le travail d\u2019orientation ou de r\u00e9orientation effectu\u00e9 par les secr\u00e9taires m\u00e9dico-sociales en poste \u00e0 la Direction Solidarit\u00e9s Sant\u00e9 Jeunesse et permettant aux habitants de trouver rapidement par eux-m\u00eames l\u2019adresse de la structure dont ils d\u00e9pendent. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_cms",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "nom_cms": "nom_cms",
+      "nom_territoire": "nom_territoire",
+      "nom_utams": "nom_utams",
+      "num_tel": "num_tel"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.utcmsstr.4fdf392f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les unit\u00e9s territoriales des centres m\u00e9dico-sociaux de Strasbourg",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ut_cms_str",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/ut_cms_str/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

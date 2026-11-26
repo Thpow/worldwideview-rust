@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/arbres-urbains/exports/json?limit=5000"
+  },
+  "description": " Sp\u00e9cification des attributs li\u00e9s aux arbres urbains dans le cadre d'un inventaire du patrimoine arbor\u00e9 de Toulouse M\u00e9tropole. Les dimensions \u00e9gales \u00e0 0 correspondent \u00e0 la premi\u00e8re it\u00e9ration du recensement. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "famille",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cultivar_variete": "cultivar_variete",
+      "espece": "espece",
+      "famille": "famille",
+      "genre": "genre",
+      "id": "id",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "stade_dev": "stade_dev"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arbresurbains.bff43976",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Arbres urbains",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arbres-urbains",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/arbres-urbains/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

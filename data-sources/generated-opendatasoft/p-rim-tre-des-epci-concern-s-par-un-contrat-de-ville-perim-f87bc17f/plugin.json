@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/perimetre-des-epci-concernes-par-un-contrat-de-ville/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es pr\u00e9sente les p\u00e9rim\u00e8tre des EPCI de la R\u00e9gion Occitanie concern\u00e9s par un contrat de ville. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_epci",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_dep": "code_dep",
+      "code_epci": "code_epci",
+      "code_region": "code_region",
+      "id": "id",
+      "nation": "nation",
+      "nom_dep": "nom_dep",
+      "nom_epci": "nom_epci",
+      "nom_region": "nom_region"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.perimetredesepciconcernesparuncontra.f87bc17f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tre des EPCI concern\u00e9s par un contrat de ville",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "perimetre-des-epci-concernes-par-un-contrat-de-ville",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/perimetre-des-epci-concernes-par-un-contrat-de-ville/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

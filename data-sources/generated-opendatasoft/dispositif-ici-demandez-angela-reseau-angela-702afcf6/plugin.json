@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/reseau-angela/exports/json?limit=5000"
+  },
+  "description": " R\u00e9seau de lieux s\u00fbrs du dispositif Angela dans lesquels toute personne peut se r\u00e9fugier si elle est suivie ou harcel\u00e9e dans la rue. Ces lieux sont identifiables par un autocollant appos\u00e9 sur leur vitrine. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voies",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "categorie": "categorie",
+      "code_insee": "code_insee",
+      "commune": "commune",
+      "date_crea": "date_crea",
+      "nom": "nom",
+      "nom_voies": "nom_voies",
+      "num_voies": "num_voies",
+      "quartier": "quartier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.reseauangela.702afcf6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Dispositif \u2014 Ici, demandez Angela",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "reseau-angela",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/reseau-angela/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

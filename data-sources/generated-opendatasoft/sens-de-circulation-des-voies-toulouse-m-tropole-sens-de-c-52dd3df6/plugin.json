@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/sens-de-circulation/exports/json?limit=5000"
+  },
+  "description": " Sens de circulation des voies ou portion de voie en sens unique (sens du vecteur) sur le territoire de Toulouse M\u00e9tropole ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "street",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "commune": "commune",
+      "id_seg_ges": "id_seg_ges",
+      "id_seg_obs": "id_seg_obs",
+      "longueur": "longueur",
+      "motdir": "motdir",
+      "nrivoli": "nrivoli",
+      "street": "street"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sensdecirculation.52dd3df6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "\u200bSens de circulation des voies - Toulouse M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sens-de-circulation",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/sens-de-circulation/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

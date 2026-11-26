@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_stationnement-deux-roues-motorises-ville-nantes/exports/json?limit=5000"
+  },
+  "description": " Zones de stationnement r\u00e9serv\u00e9es aux deux-roues motoris\u00e9s et nombre d'emplacements r\u00e9serv\u00e9s aux deux roues sur la ville de Nantes La rubrique ci-contre vous rappelle les informations de la ville de Nantes sur le stationnement moto : comment faire pour stationner sa moto ou son scooter en centre-ville ? . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_pole": "code_pole",
+      "commentaire": "commentaire",
+      "commune": "commune",
+      "gid": "gid",
+      "nombre_place": "nombre_place",
+      "observation": "observation",
+      "pole_gestion": "pole_gestion",
+      "quartier": "quartier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404stationnementdeuxrouesmotor.7b002db0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stationnement deux-roues motoris\u00e9s Naolib de la ville de Nantes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_stationnement-deux-roues-motorises-ville-nantes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_stationnement-deux-roues-motorises-ville-nantes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

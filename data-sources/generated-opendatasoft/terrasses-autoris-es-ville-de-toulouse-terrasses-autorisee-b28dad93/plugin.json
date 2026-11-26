@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/terrasses-autorisees-ville-de-toulouse/exports/json?limit=5000"
+  },
+  "description": " Liste des autorisations d\u2019occupation du domaine public d\u00e9livr\u00e9es aux commerces de la Ville de Toulouse. Nota : Le jeu a \u00e9t\u00e9 modifi\u00e9 en juillet 2020 pour permettre d'acc\u00e9der aux extensions dues au COVID. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "bister": "bister",
+      "code_int": "code_int",
+      "complement_adresse": "complement_adresse",
+      "domaine_activite": "domaine_activite",
+      "etablissement": "etablissement",
+      "nom_voie": "nom_voie",
+      "numero_voie": "numero_voie",
+      "type_voie": "type_voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.terrassesautoriseesvilledetoulouse.b28dad93",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Terrasses autoris\u00e9es - Ville de Toulouse",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "terrasses-autorisees-ville-de-toulouse",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/terrasses-autorisees-ville-de-toulouse/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

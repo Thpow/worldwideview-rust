@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/localisation-des-gares-et-haltes-ferroviaires-doccitanie/exports/json?limit=5000"
+  },
+  "description": " Cette couche g\u00e9ographique repr\u00e9sente les gares et haltes ferroviaires d'Occitanie. Elle a \u00e9t\u00e9 g\u00e9n\u00e9r\u00e9e \u00e0 partir de la base ROUTE 500\u00ae. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nature",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codeuic": "codeuic",
+      "dep": "dep",
+      "id_rte500": "id_rte500",
+      "nature": "nature",
+      "objectid": "objectid",
+      "region": "region",
+      "toponyme": "toponyme",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.localisationdesgaresethaltesferrovia.e775d482",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Gares et haltes ferroviaires d'Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "localisation-des-gares-et-haltes-ferroviaires-doccitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/localisation-des-gares-et-haltes-ferroviaires-doccitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

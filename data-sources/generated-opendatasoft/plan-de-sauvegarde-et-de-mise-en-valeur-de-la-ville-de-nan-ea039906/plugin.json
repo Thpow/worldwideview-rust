@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_psmv-grille-numerique/exports/json?limit=5000"
+  },
+  "description": " Grille utilis\u00e9e pour la production des plans du PSMV Voir les explications d'utilisation dans la fiche parente : Plan de Sauvegarde et de Mise en Valeur de la ville de Nantes ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "url_psmv",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "objectid": "objectid",
+      "shape_area": "shape_area",
+      "url_psmv": "url_psmv"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404psmvgrillenumerique.ea039906",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Plan de sauvegarde et de mise en valeur de la ville de Nantes - Grille num\u00e9rique",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_psmv-grille-numerique",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_psmv-grille-numerique/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

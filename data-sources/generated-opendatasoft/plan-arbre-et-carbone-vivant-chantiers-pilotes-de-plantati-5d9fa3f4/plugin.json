@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/plan-arbre-et-carbone-vivant-chantiers-pilotes-de-plantation-en-occitanie/exports/json?limit=5000"
+  },
+  "description": " Des exemples d\u00e9taill\u00e9s de chantiers de plantation d'arbres et de haies champ\u00eatres en Occitanie Ce jeu de donn\u00e9es pr\u00e9sente des descriptifs d\u00e9taill\u00e9s de quelques chantiers de plantation pilote r\u00e9alis\u00e9s dans le cadre du Plan Arbre et carbone vivant : probl\u00e9matique, objectifs, partenaires... Le descriptif est accompagn\u00e9 d'une photo de la plantation ou du chantier participatif de plantation. La R\u00e9gion Occitanie s\u2019engage dans un \u00ab Plan Arbre et carbone vivant \u00bb pour att\u00e9nuer le changement climatique et restaurer la biodiversit\u00e9. Objectif : Planter 231 000 arbres chaque ann\u00e9e en Occitanie, gr\u00e2ce aux actions locales et \u00e0 l\u2019implication de chacun. Comment ? La R\u00e9gion soutient la plantation d\u2019arbres locaux en ville et dans les campagnes. Qui ? Citoyens , collectivit\u00e9s territoriales , entreprises , t",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_l_operateur",
+    "latitude": "coordonnees_gps_wgs84_de_la_plantation.lat",
+    "longitude": "coordonnees_gps_wgs84_de_la_plantation.lon",
+    "properties": {
+      "commune_du_projet_nom_departement": "commune_du_projet_nom_departement",
+      "nom_de_l_operateur": "nom_de_l_operateur",
+      "nombre_d_arbres_et_d_arbustes_plantes": "nombre_d_arbres_et_d_arbustes_plantes",
+      "presence_de_vegetal_local": "presence_de_vegetal_local",
+      "presentation_du_projet": "presentation_du_projet",
+      "problematique_et_enjeux_du_projet": "problematique_et_enjeux_du_projet",
+      "type_de_plantation": "type_de_plantation",
+      "type_de_planteur": "type_de_planteur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.planarbreetcarbonevivantchantierspil.5d9fa3f4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Plan Arbre et carbone vivant \u2014 chantiers pilotes de plantation en Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plan-arbre-et-carbone-vivant-chantiers-pilotes-de-plantation-en-occitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_gps_wgs84_de_la_plantation",
+    "homepage": "https://data.laregion.fr/explore/dataset/plan-arbre-et-carbone-vivant-chantiers-pilotes-de-plantation-en-occitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

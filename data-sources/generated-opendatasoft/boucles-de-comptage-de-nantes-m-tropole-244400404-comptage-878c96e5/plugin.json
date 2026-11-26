@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_comptages-velo-nantes-metropole-boucles-comptage/exports/json?limit=5000"
+  },
+  "description": "Boucles de comptage v\u00e9lo de Nantes M\u00e9tropole Le jeu liste les boucles de comptage v\u00e9lo en service de Nantes M\u00e9tropole, et pr\u00e9sente leur g\u00e9olocalisation. Les donn\u00e9es de comptage sont \u00e9galement disponibles sur le jeu de donn\u00e9es Comptages v\u00e9lo de Nantes M\u00e9tropole , except\u00e9 pour les compteurs \u00e0 relev\u00e9 manuel (cf. champs Observations). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geolocalisation.lat",
+    "longitude": "geolocalisation.lon",
+    "properties": {
+      "boucle_num": "boucle_num",
+      "libelle": "libelle",
+      "observations": "observations"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404comptagesvelonantesmetropol.878c96e5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Boucles de comptage de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_comptages-velo-nantes-metropole-boucles-comptage",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_comptages-velo-nantes-metropole-boucles-comptage/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

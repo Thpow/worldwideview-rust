@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/lieux_piscines/exports/json?limit=5000"
+  },
+  "description": " Piscines de l'Eurom\u00e9tropole de Strasbourg depuis le flux des fiches lieux . Ce jeu de donn\u00e9es peut \u00eatre utilis\u00e9 conjointement avec https://data.strasbourg.eu/explore/dataset/frequentation-en-temps-reel-des-piscines/ qui fournit la fr\u00e9quentation en temps r\u00e9el des piscines ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "accessfordeaf": "accessfordeaf",
+      "accessfordeficient": "accessfordeficient",
+      "accessforelder": "accessforelder",
+      "description": "description",
+      "exceptionalschedule": "exceptionalschedule",
+      "friendlyurl": "friendlyurl",
+      "mail": "mail",
+      "name": "name"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lieuxpiscines.022750a2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Lieux - Piscines",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lieux_piscines",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/lieux_piscines/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

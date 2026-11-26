@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/reseau-tiers-lieux-occitanie/exports/json?limit=5000"
+  },
+  "description": " Sont list\u00e9s les membres du r\u00e9seau Tiers Lieux Occitanie, et qui couvre 3 types d\u2019activit\u00e9s : ETC : Espace de travail collaboratif, FAB : Fablab, EMN : Espace de m\u00e9diation num\u00e9rique. Pour int\u00e9grer ce r\u00e9seau, il faut \u00eatre aux choix : Laur\u00e9at de l\u2019AAP FabR\u00e9gion, lanc\u00e9 annuellement depuis 2016 (concerne uniquement les Fablabs), Laur\u00e9at de l\u2019AAP Labellisation Tiers lieux Occitanie, lanc\u00e9 annuellement depuis 2018 (concerne les ETC, Fablab hors AAP FabR\u00e9gion, EMN). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_ban.lat",
+    "longitude": "geo_ban.lon",
+    "properties": {
+      "adresse": "adresse",
+      "categorie": "categorie",
+      "code_postal": "code_postal",
+      "departement": "departement",
+      "nature_juridique": "nature_juridique",
+      "nb": "nb",
+      "projet": "projet",
+      "structure": "structure"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.reseautierslieuxoccitanie.d804dc08",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9seau tiers lieux Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "reseau-tiers-lieux-occitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_ban",
+    "homepage": "https://data.laregion.fr/explore/dataset/reseau-tiers-lieux-occitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

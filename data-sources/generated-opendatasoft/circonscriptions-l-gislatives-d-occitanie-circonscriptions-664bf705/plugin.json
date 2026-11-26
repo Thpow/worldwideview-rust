@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/circonscriptions-electorales-doccitanie/exports/json?limit=5000"
+  },
+  "description": " Les circonscriptions l\u00e9gislatives sont le cadre territorial d'\u00e9lection de chaque d\u00e9put\u00e9 \u00e0 l'Assembl\u00e9e nationale. Donn\u00e9es Insee filtr\u00e9 sur les circonscriptions de la r\u00e9gion Occitanie. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomdepartement",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codecirconscription": "codecirconscription",
+      "codedepartement": "codedepartement",
+      "geo_point": "geo_point",
+      "nomcirconscription": "nomcirconscription",
+      "nomdepartement": "nomdepartement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.circonscriptionselectoralesdoccitani.664bf705",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Circonscriptions l\u00e9gislatives d'Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "circonscriptions-electorales-doccitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/circonscriptions-electorales-doccitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

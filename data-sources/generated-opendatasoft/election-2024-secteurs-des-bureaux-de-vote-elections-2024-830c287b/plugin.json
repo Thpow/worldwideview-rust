@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/elections-2024-bureaux-de-vote/exports/json?limit=5000"
+  },
+  "description": " Sectionnement des bureaux de vote en cours Emprises des secteurs g\u00e9ographiques auxquelles sont rattach\u00e9s les \u00e9lecteurs d\u2019un bureau de vote. Le sectionnement 2024 comprend 277 secteurs. Avertissement : Conf orm\u00e9ment \u00e0 l\u2019article R 40-1 du code \u00e9lectoral, les r\u00e9sultats du bureau de vote \u00e0 caract\u00e8re d\u00e9rogatoire sont disponibles dans l\u2019Open-data au bureau 001A Capitole - \u2013 Salle des Commissions (B.v. d\u00e9rogatoire). Les r\u00e9sultats du vote des personnes d\u00e9tenues ne sont pas comptabilis\u00e9s par la Ville de Toulouse (Cf. site du minist\u00e8re de l\u2019Int\u00e9rieur). Le bureau 001A Capitole \u2013 Salle des Commissions (B.v. d\u00e9rogatoire) destin\u00e9 \u00e0 enregistrer les r\u00e9sultats du bureau de vote \u00e0 caract\u00e8re d\u00e9rogatoire n'a pas d'emprise su r le terrain. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "nom": "nom",
+      "uniq_bdv": "uniq_bdv"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.elections2024bureauxdevote.830c287b",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Election 2024 - Secteurs des bureaux de vote",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "elections-2024-bureaux-de-vote",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/elections-2024-bureaux-de-vote/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

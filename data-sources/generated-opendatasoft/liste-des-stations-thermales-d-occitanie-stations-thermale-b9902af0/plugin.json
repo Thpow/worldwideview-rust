@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/stations-thermales-2017/exports/json?limit=5000"
+  },
+  "description": " Liste des stations thermales d'Occitanie. Ce fichier contient la liste des stations thermales d'Occitanie ainsi que : les sp\u00e9cialit\u00e9s de chaque stations, le nombre de curistes assur\u00e9s sociaux pour les ann\u00e9es 2017 \u00e0 2019. (FREQUENTATION_20XX) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_comm",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "frequ_2017": "frequ_2017",
+      "frequ_2018": "frequ_2018",
+      "frequ_2019": "frequ_2019",
+      "insee_comm": "insee_comm",
+      "nom_comm": "nom_comm",
+      "special": "special",
+      "stations_t": "stations_t",
+      "statut": "statut"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationsthermales2017.b9902af0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Liste des stations thermales d'Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stations-thermales-2017",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/stations-thermales-2017/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

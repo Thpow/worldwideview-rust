@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/capacites-et-classement-des-hebergements-touristiques-en-occitanie/exports/json?limit=5000"
+  },
+  "description": " Capacit\u00e9s touristiques des communes d'Occitanie en 2020. Jeu Insee filtr\u00e9 sur l'Occitanie. Le champ porte sur les h\u00f4tels de tourisme, class\u00e9s ou pas, de plus de 5 chambres et sur les campings de plus de 10 emplacements, class\u00e9s ou pas, y compris les campings r\u00e9sidentiels. Il porte \u00e9galement sur les autres h\u00e9bergements collectifs touristiques. Les statistiques sur l'offre d'h\u00e9bergements sont \u00e9tablies en relation avec les comit\u00e9s r\u00e9gionaux de tourisme (CRT) et la direction g\u00e9n\u00e9rale des entreprises (DGE). Elles sont propos\u00e9es au niveau communal pour la France (hors Mayotte). Les statistiques concernant l'h\u00f4tellerie de plein air portent sur les campings offrant des emplacements \u00e0 la client\u00e8le de passage destin\u00e9s aux touristes n'y \u00e9lisant pas domicile ainsi que sur les campings proposant des e",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "dep_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codgeo": "codgeo",
+      "dep_name": "dep_name",
+      "departement": "departement",
+      "hotels_classes_1_etoile_en_2020": "hotels_classes_1_etoile_en_2020",
+      "hotels_en_2020": "hotels_en_2020",
+      "hotels_non_classes_en_2020": "hotels_non_classes_en_2020",
+      "libelle_commune_ou_arm": "libelle_commune_ou_arm",
+      "region": "region"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.capacitesetclassementdeshebergements.bae5c248",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "\u200bCapacit\u00e9s et classement des h\u00e9bergements touristiques en Occitanie en 2020",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "capacites-et-classement-des-hebergements-touristiques-en-occitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/capacites-et-classement-des-hebergements-touristiques-en-occitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

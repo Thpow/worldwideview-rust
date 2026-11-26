@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/en_inond_papi/exports/json?limit=5000"
+  },
+  "description": " Le Programme d'Actions et de Pr\u00e9vention des Inondations (PAPI) est un dispositif contribuant au renforcement de la pr\u00e9vention des risques d\u2019inondation par la mise en \u0153uvre d\u2019une gestion int\u00e9gr\u00e9e des inondations. Les d\u00e9lib\u00e9rations et lettres d\u2019intentions relatives aux dispositifs sont consultable sur les sites des structures porteuses : Eurom\u00e9tropole de Strasbourg, Syndicat Mixte Bassin Bruche Mossig, SDEA. Les actions d\u2019un PAPI s\u2019inscrivent sur 7 axes : 1 Connaissance et conscience du risque 2 Surveillance et pr\u00e9vision 3 Alerte et gestion de crise 4 Prise en compte dans les documents d\u2019urbanisme 5 R\u00e9duction de la vuln\u00e9rabilit\u00e9 6 Ralentissement des \u00e9coulements 7 Gestion des ouvrages hydrauliques. Certains PAPI ajoutent un axe : 8 Qualit\u00e9 des milieux. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "identifiant": "identifiant",
+      "nom": "nom",
+      "source": "source",
+      "stade_avancement": "stade_avancement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.eninondpapi.614304db",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "opendatasoft"
+  ],
+  "name": "Programme d'actions et de pr\u00e9vention des inondations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "en_inond_papi",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/en_inond_papi/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

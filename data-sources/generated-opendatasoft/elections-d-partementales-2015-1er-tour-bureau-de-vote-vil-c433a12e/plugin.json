@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/elections-departementales-2015-1er-tour-bureau-de-vote-ville-de-toulouse-cartogr/exports/json?limit=5000"
+  },
+  "description": " Ces donn\u00e9es, relatives au premier tour des \u00e9lections d\u00e9partementales de 2015, pour Toulouse, ont \u00e9t\u00e9 produites par le service SIG de Toulouse Metropole. Elles se basent sur les donn\u00e9es du service \u00e9lections et permettent une repr\u00e9sentation cartographique. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "binome_en_tete",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "bvote15": "bvote15",
+      "canton": "canton",
+      "circonscription": "circonscription",
+      "commune": "commune",
+      "lieu_vote": "lieu_vote",
+      "participation_11h30": "participation_11h30",
+      "participation_16h30": "participation_16h30",
+      "participation_18h00": "participation_18h00"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.electionsdepartementales20151ertourb.c433a12e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Elections d\u00e9partementales 2015 - 1er tour - bureau de vote - Ville de Toulouse (Cartographie)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "elections-departementales-2015-1er-tour-bureau-de-vote-ville-de-toulouse-cartogr",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/elections-departementales-2015-1er-tour-bureau-de-vote-ville-de-toulouse-cartogr/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

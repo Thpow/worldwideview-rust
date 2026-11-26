@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/aire_urbaine_2010_en_occitanie/exports/json?limit=5000"
+  },
+  "description": " Une aire urbaine ou \"grande aire urbaine\" est un ensemble de communes, d'un seul tenant et sans enclave, constitu\u00e9 par un p\u00f4le urbain (unit\u00e9 urbaine) de plus de 10 000 emplois, et par des communes rurales ou unit\u00e9s urbaines (couronne p\u00e9riurbaine) dont au moins 40 % de la population r\u00e9sidente ayant un emploi travaille dans le p\u00f4le ou dans des communes attir\u00e9es par celui-ci. Le zonage en aires urbaines 2010 distingue \u00e9galement : les \"moyennes aires\", ensemble de communes, d'un seul tenant et sans enclave, constitu\u00e9 par un p\u00f4le (unit\u00e9 urbaine) de 5 000 \u00e0 10 000 emplois, et par des communes rurales ou unit\u00e9s urbaines dont au moins 40 % de la population r\u00e9sidente ayant un emploi travaille dans le p\u00f4le ou dans des communes attir\u00e9es par celui-ci. les \"petites aires\", ensemble de communes, d'un s",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libau2010",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "au2010": "au2010",
+      "insee_dep": "insee_dep",
+      "insee_reg": "insee_reg",
+      "lib2010": "lib2010",
+      "libau2010": "libau2010",
+      "objectid": "objectid",
+      "population": "population",
+      "superficie": "superficie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aireurbaine2010enoccitanie.6907c8b4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Aire urbaine 1999 et 2010 en Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aire_urbaine_2010_en_occitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/aire_urbaine_2010_en_occitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

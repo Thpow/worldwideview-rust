@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_defibrillateurs-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " D\u00e9fibrillateurs de Nantes M\u00e9tropole Ce jeu de donn\u00e9es recense l\u2019ensemble des D\u00e9fibrillateurs Automatis\u00e9s Externes (DAE) install\u00e9s sur le territoire de Nantes M\u00e9tropole. Il fournit des informations pr\u00e9cises sur la localisation des dispositifs, afin de faciliter leur identification et leur acc\u00e8s en cas d'urgence. Chaque enregistrement contient notamment : Le nom ou l'identifiant du site o\u00f9 se trouve le d\u00e9fibrillateur L\u2019adresse postale compl\u00e8te Les coordonn\u00e9es g\u00e9ographiques (latitude et longitude) Des informations compl\u00e9mentaires telles que les modalit\u00e9s d\u2019acc\u00e8s, les particularit\u00e9s d\u2019installation et les jours/heures d'accessibilit\u00e9 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adr_num": "adr_num",
+      "adr_voie": "adr_voie",
+      "com_cp": "com_cp",
+      "com_insee": "com_insee",
+      "com_nom": "com_nom",
+      "gid": "gid",
+      "id_adr": "id_adr",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404defibrillateursnantesmetrop.b4ab9a59",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9fibrillateurs de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_defibrillateurs-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_defibrillateurs-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

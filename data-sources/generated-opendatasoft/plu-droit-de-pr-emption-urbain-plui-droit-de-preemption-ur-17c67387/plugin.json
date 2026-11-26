@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/plui_droit_de_preemption_urbain/exports/json?limit=5000"
+  },
+  "description": " Cette carte permet de consulter le PLU de l'Eurom\u00e9tropole. Les documents opposables sont consultables sous forme de planches PDF . Plan Local d'Urbanisme (PLU) de l\u2019Eurom\u00e9tropole approuv\u00e9 en Conseil d\u2019Eurom\u00e9tropole du 6 f\u00e9vrier 2026. &lt; Mise \u00e0 jour n\u00b02 des annexes du 1er octobre 2026. Le PLU est le projet de territoire de l\u2019Eurom\u00e9tropole de Strasbourg \u00e0 l\u2019horizon 2030. Il est aussi un outil r\u00e9glementaire qui fixe les r\u00e8gles de la vocation du sol. Plus d'information sur strasbourg.eu ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "sous_type",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "num_unique": "num_unique",
+      "sous_type": "sous_type",
+      "surf_m2": "surf_m2",
+      "trig_comm": "trig_comm",
+      "type_information": "type_information"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pluidroitdepreemptionurbain.17c67387",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PLU - Droit de pr\u00e9emption urbain",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plui_droit_de_preemption_urbain",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/plui_droit_de_preemption_urbain/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

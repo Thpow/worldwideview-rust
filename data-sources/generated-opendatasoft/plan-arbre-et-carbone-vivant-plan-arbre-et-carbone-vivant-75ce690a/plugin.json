@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/plan-arbre-et-carbone-vivant/exports/json?limit=5000"
+  },
+  "description": " Les chantiers de plantation d'arbres et de haies champ\u00eatres en Occitanie La R\u00e9gion Occitanie s\u2019engage dans un \u00ab Plan Arbre et carbone vivant \u00bb pour att\u00e9nuer le changement climatique et restaurer la biodiversit\u00e9. Objectif : Planter 231 000 arbres chaque ann\u00e9e en Occitanie, gr\u00e2ce aux actions locales et \u00e0 l\u2019implication de chacun. Comment ? La R\u00e9gion soutient la plantation d\u2019arbres locaux en ville et dans les campagnes. Qui ? Citoyens , collectivit\u00e9s territoriales , entreprises , tout le monde peut b\u00e9n\u00e9ficier des programmes de plantation anim\u00e9s par les associations ou structures d\u00e9partementales pour l\u2019arbre et la haie champ\u00eatres . Ces op\u00e9rateurs accompagnent chaque personne/structure dans son projet de plantation. En savoir plus : https://www.laregion.fr/Plan-Arbre-et-Carbone-Vivant Consultez",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_com",
+    "latitude": "code_geo_insee_point.lat",
+    "longitude": "code_geo_insee_point.lon",
+    "properties": {
+      "annee": "annee",
+      "code_departement": "code_departement",
+      "compositio": "compositio",
+      "insee": "insee",
+      "nb_plants": "nb_plants",
+      "nom_com": "nom_com",
+      "saison": "saison",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.planarbreetcarbonevivant.75ce690a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Plan Arbre et carbone vivant",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plan-arbre-et-carbone-vivant",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "code_geo_insee_point",
+    "homepage": "https://data.laregion.fr/explore/dataset/plan-arbre-et-carbone-vivant/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

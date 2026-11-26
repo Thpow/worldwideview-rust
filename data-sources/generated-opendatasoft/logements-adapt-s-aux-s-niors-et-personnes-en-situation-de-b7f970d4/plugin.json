@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/logements_seniors/exports/json?limit=5000"
+  },
+  "description": " Descriptif des diff\u00e9rentes formes d'habitat repr\u00e9sent\u00e9es L\u2019habitat interg\u00e9n\u00e9rationnel : Diff\u00e9rentes g\u00e9n\u00e9rations cohabitent au sein d\u2019un m\u00eame ensemble r\u00e9sidentiel : jeunes, personnes \u00e2g\u00e9es, personnes handicap\u00e9es, familles. Chaque locataire dispose de son logement, adapt\u00e9 \u00e0 ses besoins. Des espaces communs utilisables par tous (lingerie, salle commune, cuisine, voire jardin\u2026) permettent aux habitants de se rencontrer, avec l\u2019accompagnement d\u2019une personne en charge de la gestion du lieu et de l\u2019animation de la vie sociale. Sur le territoire de l\u2019Eurom\u00e9tropole de Strasbourg, la majorit\u00e9 de ces logements sont des logements aid\u00e9s, sociaux. Il vous faut donc d\u00e9poser pr\u00e9alablement une demande de logement social et r\u00e9pondre aux crit\u00e8res pour pouvoir acc\u00e9der \u00e0 ces logements. Les r\u00e9sidences seniors ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_la_residence",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "contact_telephonique": "contact_telephonique",
+      "gestionnaire": "gestionnaire",
+      "nature_du_logement": "nature_du_logement",
+      "nom_commune": "nom_commune",
+      "nom_de_la_residence": "nom_de_la_residence",
+      "nom_de_voie": "nom_de_voie",
+      "numero_rue": "numero_rue",
+      "public_beneficiaire": "public_beneficiaire"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.logementsseniors.b7f970d4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Logements adapt\u00e9s aux s\u00e9niors et personnes en situation de handicap",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "logements_seniors",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/logements_seniors/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

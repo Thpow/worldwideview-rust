@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/ma_demande_logement/exports/json?limit=5000"
+  },
+  "description": " Pour toute information ou conseil sur la demande de logement social (pi\u00e8ces administratives \u00e0 fournir, choix de quartier...) ou aide \u00e0 l\u2019enregistrement, vous pouvez \u00eatre re\u00e7u dans l\u2019un des nombreux lieux d\u2019accueil du r\u00e9seau \u00ab Ma demande de logement social de l\u2019Eurom\u00e9tropole de Strasbourg \u00bb. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse_precision": "adresse_precision",
+      "complement_adresse": "complement_adresse",
+      "id_reponse": "id_reponse",
+      "nom": "nom",
+      "numero": "numero",
+      "presentation_resume": "presentation_resume",
+      "publics_accueillis": "publics_accueillis",
+      "rue": "rue"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.mademandelogement.d691b849",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9seau Ma demande de logement social",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ma_demande_logement",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/ma_demande_logement/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

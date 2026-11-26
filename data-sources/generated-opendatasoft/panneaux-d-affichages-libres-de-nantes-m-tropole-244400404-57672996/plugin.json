@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_panneaux-affichage-libre-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Inventaire des panneaux d\u2019affichage libre mis \u00e0 disposition par Nantes M\u00e9tropole. Il s'agit de panneaux mis \u00e0 disposition des citoyens pour assurer la libert\u00e9 d\u2019opinion et de r\u00e9pondre aux besoins des associations. Ils permettent l'affichage d\u2019opinion et la communication relative aux activit\u00e9s des associations sans but lucratif. Leur utilisation est encadr\u00e9e par le code de l'environnement. Information : le mod\u00e8le de donn\u00e9es a \u00e9volu\u00e9 depuis le 16/07/2026. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "complement_adresse": "complement_adresse",
+      "id_inventaire_nm": "id_inventaire_nm",
+      "nom_voie": "nom_voie",
+      "pole": "pole",
+      "quartier": "quartier",
+      "ral": "ral",
+      "statut": "statut"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404panneauxaffichagelibrenante.57672996",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Panneaux d'affichages libres de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_panneaux-affichage-libre-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_panneaux-affichage-libre-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

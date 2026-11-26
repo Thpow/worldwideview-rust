@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/lycees-occitanie/exports/json?limit=5000"
+  },
+  "description": " Liste des lyc\u00e9es de la R\u00e9gion Occitanie avec leurs coordonn\u00e9es, la pr\u00e9sence d'un internat, le type de gestion du restaurant scolaire, l'implication dans les dispositifs Occitanie dans mon assiette et Label num\u00e9rique, les donn\u00e9es Carte Jeune R\u00e9gion et loRdi. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "lib_type_nom_lycee",
+    "latitude": "centroid.lat",
+    "longitude": "centroid.lon",
+    "properties": {
+      "adr2": "adr2",
+      "adresse1": "adresse1",
+      "code_departement": "code_departement",
+      "codeetab": "codeetab",
+      "denomination_lycee": "denomination_lycee",
+      "departement": "departement",
+      "lib_type_nom_lycee": "lib_type_nom_lycee",
+      "type_lycee": "type_lycee"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lyceesoccitanie.7a9f83bf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Lyc\u00e9es d'Occitanie ann\u00e9e scolaire 2025-2026",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lycees-occitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "centroid",
+    "homepage": "https://data.laregion.fr/explore/dataset/lycees-occitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

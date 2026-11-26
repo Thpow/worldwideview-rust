@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/poles-dechanges-multimodaux-ferroviaire-en-occitanie/exports/json?limit=5000"
+  },
+  "description": " Cette couche g\u00e9ographique repr\u00e9sente les p\u00f4les d'\u00e9changes multimodaux (PEM) ferroviaires de la r\u00e9gion Occitanie. Elle a \u00e9t\u00e9 g\u00e9n\u00e9r\u00e9e \u00e0 partir de la base ROUTE 500\u00ae. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "toponyme",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "classifica": "classifica",
+      "codeuic": "codeuic",
+      "dep": "dep",
+      "objectid": "objectid",
+      "region": "region",
+      "statut": "statut",
+      "toponyme": "toponyme",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.polesdechangesmultimodauxferroviaire.a73688cb",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "P\u00f4les d'\u00e9changes multimodaux (PEM) ferroviaires en Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "poles-dechanges-multimodaux-ferroviaire-en-occitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/poles-dechanges-multimodaux-ferroviaire-en-occitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/equipements-sportifs-et-lieux-de-pratiques-en-region-occitanie/exports/json?limit=5000"
+  },
+  "description": " Data ES - Recensement des \u00e9quipements sportifs et lieux de pratique, filtr\u00e9 sur le code de la r\u00e9gion Occitanie (reg_code = \"76\"). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "new_name",
+    "latitude": "equip_coordonnees.lat",
+    "longitude": "equip_coordonnees.lon",
+    "properties": {
+      "equip_maj_date": "equip_maj_date",
+      "equip_numero": "equip_numero",
+      "inst_adresse": "inst_adresse",
+      "inst_cp": "inst_cp",
+      "inst_enqu_date": "inst_enqu_date",
+      "inst_nom": "inst_nom",
+      "inst_numero": "inst_numero",
+      "inst_siret": "inst_siret"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.equipementssportifsetlieuxdepratique.43c68fa4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Equipements sportifs et lieux de pratiques en r\u00e9gion Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "equipements-sportifs-et-lieux-de-pratiques-en-region-occitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "equip_coordonnees",
+    "homepage": "https://data.laregion.fr/explore/dataset/equipements-sportifs-et-lieux-de-pratiques-en-region-occitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

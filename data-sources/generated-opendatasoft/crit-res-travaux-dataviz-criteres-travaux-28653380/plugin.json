@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/criteres-travaux/exports/json?limit=5000"
+  },
+  "description": "OpenDataSoft geospatial dataset.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "annee_arrete": "annee_arrete",
+      "cause_travaux": "cause_travaux",
+      "critere_d_occupation": "critere_d_occupation",
+      "date_de_debut": "date_de_debut",
+      "entreprise": "entreprise",
+      "num_arrete": "num_arrete",
+      "type_arrete": "type_arrete",
+      "url_arrete": "url_arrete"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.criterestravaux.28653380",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Crit\u00e8res travaux - Dataviz",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "criteres-travaux",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/criteres-travaux/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

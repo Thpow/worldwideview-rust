@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/nouveaux-territoires-de-l-art/exports/json?limit=5000"
+  },
+  "description": "Localisation des Nouveaux Territoires de l'Art sur la commune de Toulouse et ses environs",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "eq_nom_equipement",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "eq_gestionnaire": "eq_gestionnaire",
+      "eq_nom_equipement": "eq_nom_equipement",
+      "eq_secteur": "eq_secteur",
+      "eq_telephone": "eq_telephone",
+      "eq_ville": "eq_ville",
+      "id_secteur_postal": "id_secteur_postal",
+      "lib_off": "lib_off",
+      "numero": "numero"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.nouveauxterritoiresdelart.9d813bf9",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Nouveaux territoires de l'Art - Toulouse M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "nouveaux-territoires-de-l-art",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/nouveaux-territoires-de-l-art/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

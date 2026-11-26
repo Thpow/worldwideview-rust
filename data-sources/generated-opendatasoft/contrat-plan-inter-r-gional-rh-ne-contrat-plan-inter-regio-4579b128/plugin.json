@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/contrat-plan-inter-regional-rhone0/exports/json?limit=5000"
+  },
+  "description": " Le Plan Rh\u00f4ne est un projet global de d\u00e9veloppement durable sur le fleuve et sa vall\u00e9e. Il rassemble l\u2019\u00c9tat, le Comit\u00e9 de Bassin Rh\u00f4ne M\u00e9diterran\u00e9e, les R\u00e9gions Occitanie, Provence-Alpes-C\u00f4te-d\u2019Azur, Auvergne-Rh\u00f4ne-Alpes, Bourgogne et Franche-Comt\u00e9, ainsi que la Compagnie Nationale du Rh\u00f4ne (CNR). Le contrat de projets interr\u00e9gional Etat - R\u00e9gion (CPIER) Plan Rh\u00f4ne vise \u00e0 accompagner la mise en \u0153uvre du Plan Rh\u00f4ne sur la p\u00e9riode 2007/2013. Il est compos\u00e9 de six volets th\u00e9matiques : Culture et patrimoine, Inondation, Qualit\u00e9 des eaux - Biodiversit\u00e9, Energie, Transport fluvial, Tourisme. Crit\u00e8re g\u00e9ographique : diff\u00e9rents p\u00e9rim\u00e8tres d'intervention existent, ils sont d\u00e9finis dans chacun des volets th\u00e9matiques du CPIER. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "cpier_plan_rhone",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cpier_plan_rhone": "cpier_plan_rhone",
+      "id": "id",
+      "nb_commune": "nb_commune",
+      "perimetre": "perimetre",
+      "pop_dr": "pop_dr",
+      "st_area_shape": "st_area_shape",
+      "st_perimeter_shape": "st_perimeter_shape",
+      "surface": "surface"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.contratplaninterregionalrhone0.4579b128",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Contrat Plan Inter R\u00e9gional Rh\u00f4ne",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "contrat-plan-inter-regional-rhone0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/contrat-plan-inter-regional-rhone0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

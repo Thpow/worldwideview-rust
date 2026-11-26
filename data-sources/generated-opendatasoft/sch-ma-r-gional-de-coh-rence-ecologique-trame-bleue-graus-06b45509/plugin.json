@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/schema-regional-de-coherence-ecologique-trame-bleue-graus/exports/json?limit=5000"
+  },
+  "description": " Lin\u00e9aires des Graus de la Trame Bleue du Sch\u00e9ma R\u00e9gional de Coh\u00e9rence Ecologique en Languedoc-Rousillon. Couche fournie en janvier 2015 par la DREAL LR sous le nom \"Grau_R91\". Peu d'information disponible, cette couche \u00e9tant sp\u00e9cifique \u00e0 l'ancienne R\u00e9gion Languedoc-Roussillon par rapport aux autres SRCE. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "communes": "communes",
+      "dpt": "dpt",
+      "id": "id",
+      "lagunes": "lagunes",
+      "nom": "nom",
+      "objectid": "objectid",
+      "obstacles": "obstacles",
+      "repgest": "repgest"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.schemaregionaldecoherenceecologiquet.06b45509",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Sch\u00e9ma R\u00e9gional de Coh\u00e9rence Ecologique - Trame bleue, Graus",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "schema-regional-de-coherence-ecologique-trame-bleue-graus",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/schema-regional-de-coherence-ecologique-trame-bleue-graus/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/comptages-pietons-2006-2019/exports/json?limit=5000"
+  },
+  "description": " Les comptages \"historique\" des flux pi\u00e9tons, de 2006 \u00e0 2019, r\u00e9alis\u00e9s en mars ou d\u00e9but avril (hors vacances scolaires). Pour chaque point de comptage, les r\u00e9sultats sont pr\u00e9sent\u00e9s tous sens confondus et rapport\u00e9s \u00e0 une moyenne horaire. Les comptages sont r\u00e9alis\u00e9s mardi ou jeudi uniquement sur 3 tranches horaires et le samedi sur 2 tranches (midi et soir) : \u2022 P\u00e9riode du matin : 7h30 \u00e0 9h00 \u2022 P\u00e9riode du midi : 11h30 \u00e0 12h30 \u2022 P\u00e9riode du soir : 16h30 \u00e0 18h30 Attention, tous les points ne sont pas compt\u00e9s chaque ann\u00e9e. Nous attirons l\u2019attention sur le fait que ces comptages d\u00e9nombrent des flux de pi\u00e9tons et en aucun cas des d\u00e9placements ou le nombre de pi\u00e9tons (au sens de personnes distinctes). En effet, certains pi\u00e9tons peuvent \u00eatre compt\u00e9s plusieurs fois successivement ou \u00e0 contrario certai",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "annee": "annee",
+      "comptage": "comptage",
+      "jours": "jours",
+      "moment_dans_la_journee": "moment_dans_la_journee",
+      "transposee": "transposee"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.comptagespietons20062019.ad10f034",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Comptage pi\u00e9tons - 2006 / 2019",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "comptages-pietons-2006-2019",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/comptages-pietons-2006-2019/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

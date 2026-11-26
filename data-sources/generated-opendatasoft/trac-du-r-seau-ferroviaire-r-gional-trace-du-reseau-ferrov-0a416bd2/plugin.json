@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/trace-du-reseau-ferroviaire-regional/exports/json?limit=5000"
+  },
+  "description": " cette couche g\u00e9ographique repr\u00e9sente le r\u00e9seau ferroviaire de la r\u00e9gion Occitanie. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_tronc",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "ligne1": "ligne1",
+      "ligne2": "ligne2",
+      "ligne3": "ligne3",
+      "nb_voie": "nb_voie",
+      "nom_tronc": "nom_tronc",
+      "objectid": "objectid",
+      "ref_tronc": "ref_tronc",
+      "type_voie": "type_voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tracedureseauferroviaireregional.0a416bd2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Trac\u00e9 du r\u00e9seau ferroviaire r\u00e9gional",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "trace-du-reseau-ferroviaire-regional",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/trace-du-reseau-ferroviaire-regional/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

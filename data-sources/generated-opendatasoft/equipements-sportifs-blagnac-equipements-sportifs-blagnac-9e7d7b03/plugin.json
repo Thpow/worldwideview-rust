@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/equipements-sportifs-blagnac/exports/json?limit=5000"
+  },
+  "description": " Localisation des \u00e9quipements et complexes sportifs de Blagnac ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_equipement",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "acces": "acces",
+      "clubs_referents": "clubs_referents",
+      "competence": "competence",
+      "id": "id",
+      "nom_equipement": "nom_equipement",
+      "sports_pratiques": "sports_pratiques",
+      "type_equipement": "type_equipement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.equipementssportifsblagnac.9e7d7b03",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Equipements Sportifs Blagnac",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "equipements-sportifs-blagnac",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/equipements-sportifs-blagnac/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

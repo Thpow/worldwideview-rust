@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/schema-regional-de-coherence-ecologique-trame-verte-corridors-ecologiques/exports/json?limit=5000"
+  },
+  "description": " Corridors \u00e9cologiques assurant des connexions entre des r\u00e9servoirs de biodiversit\u00e9 du SRCE Languedoc-Roussillon. Couche fournie en novembre 2014 par la DREAL Occitanie sous le nom \"N_SRCE_CORRIDORS_S_R91\". Plus de m\u00e9tadonn\u00e9es ici http://geostandards.developpement-durable.gouv.fr/... Note : Afin d'identifier les sous-trames r\u00e9gionales, il convient de se reporter au champ \"MILMAJ_REG\" ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_corr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "id_corr": "id_corr",
+      "id_srce": "id_srce",
+      "milaso_nat": "milaso_nat",
+      "milmaj_nat": "milmaj_nat",
+      "milmaj_reg": "milmaj_reg",
+      "nom_corr": "nom_corr",
+      "obj_ass": "obj_ass",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.schemaregionaldecoherenceecologiquet.fb68b88e",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Sch\u00e9ma R\u00e9gional de Coh\u00e9rence Ecologique - Trame verte, corridors \u00e9cologiques",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "schema-regional-de-coherence-ecologique-trame-verte-corridors-ecologiques",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/schema-regional-de-coherence-ecologique-trame-verte-corridors-ecologiques/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

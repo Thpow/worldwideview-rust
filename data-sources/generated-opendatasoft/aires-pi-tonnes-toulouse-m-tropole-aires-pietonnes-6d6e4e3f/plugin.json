@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/aires-pietonnes/exports/json?limit=5000"
+  },
+  "description": "Localisation des aires pi\u00e9tonnes. Une aire pi\u00e9tonne est une section ou un ensemble de sections de voies en agglom\u00e9ration, hors routes \u00e0 grande circulation, constituant une zone affect\u00e9e \u00e0 la circulation des pi\u00e9tons de fa\u00e7on temporaire ou permanente. Dans cette zone, sous r\u00e9serve des dispositions de l'article R. 431-9, seuls les v\u00e9hicules n\u00e9cessaires \u00e0 la desserte interne de la zone sont autoris\u00e9s \u00e0 circuler \u00e0 l'allure du pas et les pi\u00e9tons sont prioritaires sur ceux-ci. Les entr\u00e9es et sorties de cette zone sont annonc\u00e9es par une signalisation.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "street",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "codsti": "codsti",
+      "commune": "commune",
+      "id_seg_ges": "id_seg_ges",
+      "motdir": "motdir",
+      "nrivoli": "nrivoli",
+      "pole": "pole",
+      "street": "street"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.airespietonnes.6d6e4e3f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Aires pi\u00e9tonnes - Toulouse M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aires-pietonnes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/aires-pietonnes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

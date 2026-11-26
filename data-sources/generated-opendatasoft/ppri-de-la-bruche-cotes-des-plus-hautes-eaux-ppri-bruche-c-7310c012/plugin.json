@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/ppri_bruche_cphe/exports/json?limit=5000"
+  },
+  "description": " C otes des P lus H autes E aux (CPHE) du P lan de P r\u00e9vention des R isques d\u2019 i nondation (PPRi) de la Bruche. Les donn\u00e9es sont limit\u00e9es \u00e0 celles concernant les communes de l'Eurom\u00e9tropole de Strasbourg. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "cphe",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cphe": "cphe"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ppribruchecphe.7310c012",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "opendatasoft"
+  ],
+  "name": "PPRi de la Bruche - Cotes des plus hautes eaux",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ppri_bruche_cphe",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/ppri_bruche_cphe/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

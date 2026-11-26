@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/raster_ponts_2025/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es correspond au raster d'\u00e9l\u00e9vation des Ponts (ouvrages d'art) pr\u00e9sents sur le territoire de l'Eurom\u00e9tropole de Strasbourg. Les donn\u00e9es correspondent \u00e0 la diff\u00e9rence d'altim\u00e9trie entre niveau circulable de l'ouvrage et le sol. Les m\u00e9tadonn\u00e9es sont consultables via ce lien . Les donn\u00e9es peuvent \u00eatre t\u00e9l\u00e9charg\u00e9es au format TIF COG (Cloud Optimized GeoTIFF). Le fichier COG disponible sur notre serveur peut aussi \u00eatre consomm\u00e9 directement, sans t\u00e9l\u00e9chargement, sous forme de flux depuis les applications compatibles. Le LIDAR 2025 a \u00e9t\u00e9 subventionn\u00e9 par l\u2019union europ\u00e9enne dans le cadre du fonds europ\u00e9en FEDER. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "url_cog",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "url_cog": "url_cog"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.rasterponts2025.1f5e364d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Raster PONTS \u2013 Mill\u00e9sime 2025",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "raster_ponts_2025",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/raster_ponts_2025/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

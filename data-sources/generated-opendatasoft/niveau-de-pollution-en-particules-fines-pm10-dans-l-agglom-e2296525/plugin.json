@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/323266205_niveau-pollution-particules-fines-pm10-agglomeration-nantaise/exports/json?limit=5000"
+  },
+  "description": " Niveaux moyens annuels de pollution par les particules fines PM10 enregistr\u00e9s sur les stations de mesure de l'agglom\u00e9ration nantaise de 2007 \u00e0 2017 LES PARTICULES FINES Origines : les particules fines proviennent principalement des combustions (combustibles fossiles, notamment gazole, d\u00e9chets, etc), de certaines activit\u00e9s industrielles (cimenteries, silos c\u00e9r\u00e9aliers, etc), et de l'agriculture (\u00e9levage et \u00e9pandage d'engrais). PM10 = particules dont le diam\u00e8tre est inf\u00e9rieur \u00e0 10\u00b5m. \u00c9volutions temporelles : en agglom\u00e9ration urbaine, la pollution particulaire est plus forte en hiver qu'en \u00e9t\u00e9. L'influence combin\u00e9e des \u00e9missions particulaires des chauffages et de conditions dispersives souvent r\u00e9duites en hiver, explique cette fluctuation saisonni\u00e8re. R\u00e9partition g\u00e9ographique : la pollution p",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_station",
+    "latitude": "position_wgs84.lat",
+    "longitude": "position_wgs84.lon",
+    "properties": {
+      "annee": "annee",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "moy_annuelle": "moy_annuelle",
+      "nom_station": "nom_station",
+      "objectif_qualite_moy_annuelle": "objectif_qualite_moy_annuelle",
+      "typo": "typo",
+      "valeur_limite_moy_annuelle": "valeur_limite_moy_annuelle"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.323266205niveaupollutionparticulesfi.e2296525",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Niveau de pollution en particules fines PM10 dans l'agglom\u00e9ration nantaise de 2007 \u00e0 2017",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "323266205_niveau-pollution-particules-fines-pm10-agglomeration-nantaise",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position_wgs84",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/323266205_niveau-pollution-particules-fines-pm10-agglomeration-nantaise/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

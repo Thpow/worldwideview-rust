@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/aires-et-poches-de-stationnement/exports/json?limit=5000"
+  },
+  "description": " Localisation des aires et des poches de stationnement de surface int\u00e9grant l'ensemble des offres de stationnement existantes (voitures particuli\u00e8res, PMR, v\u00e9lo, deux-roues motoris\u00e9s, autopartage, \u00e9lectromobilit\u00e9...). Une aire ou poche de stationnement est une offre de stationnement de surface situ\u00e9e hors voirie et ne disposant pas de contr\u00f4le d'acc\u00e8s. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "zone_libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "gml_id": "gml_id",
+      "id": "id",
+      "infobulle": "infobulle",
+      "infobulle2": "infobulle2",
+      "insee": "insee",
+      "motdir": "motdir",
+      "total_empl_specifique": "total_empl_specifique"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.airesetpochesdestationnement.08cf2304",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Aires et poches de stationnement",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aires-et-poches-de-stationnement",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/aires-et-poches-de-stationnement/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

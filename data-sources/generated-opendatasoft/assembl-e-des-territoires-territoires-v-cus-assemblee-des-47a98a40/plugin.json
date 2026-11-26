@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/assemblee-des-territoires-territoires-vecus/exports/json?limit=5000"
+  },
+  "description": " Grands bassins de vie v\u00e9cus ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "territoire",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "count_inse": "count_inse",
+      "objectid": "objectid",
+      "sum_pop_ca": "sum_pop_ca",
+      "sum_pop_dg": "sum_pop_dg",
+      "sum_pop_mu": "sum_pop_mu",
+      "sum_pop_to": "sum_pop_to",
+      "sum_superf": "sum_superf",
+      "territoire": "territoire"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.assembleedesterritoiresterritoiresve.47a98a40",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Assembl\u00e9e des Territoires - Territoires v\u00e9cus",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "assemblee-des-territoires-territoires-vecus",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/assemblee-des-territoires-territoires-vecus/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

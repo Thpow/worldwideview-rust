@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_panneau-double-sens-cyclable-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Panneau double sens cyclable sur le territoire de Nantes M\u00e9tropole Localisation des panneaux de double sens cyclable. Ce panneau indique l\u2019entr\u00e9e dans une rue \u00e0 double sens cyclable et indique que des cyclistes peuvent arriver en face. Un double-sens cyclable (DSC) est une voie de circulation \u00e0 double sens dont l\u2019un est r\u00e9serv\u00e9 aux cyclistes. Les conducteurs de v\u00e9hicules motoris\u00e9s y sont autoris\u00e9s \u00e0 circuler dans un seul sens, les cyclistes dans les deux sens. Ce type d\u2019am\u00e9nagement est couramment (mais improprement) appel\u00e9 \u00ab contre-sens cyclable \u00bb. La donn\u00e9e est issue d\u2019un inventaire complet r\u00e9alis\u00e9 en 2020 et 2021. L\u2019inventaire a \u00e9t\u00e9 r\u00e9alis\u00e9 sur les espaces ouverts \u00e0 la circulation publique.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "angle": "angle",
+      "classe_retroreflexion": "classe_retroreflexion",
+      "commune": "commune",
+      "dimension_panneau": "dimension_panneau",
+      "gid": "gid",
+      "pole_gestion": "pole_gestion",
+      "quartier": "quartier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404panneaudoublesenscyclablena.55d7d310",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Panneaux double sens cyclable de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_panneau-double-sens-cyclable-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_panneau-double-sens-cyclable-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

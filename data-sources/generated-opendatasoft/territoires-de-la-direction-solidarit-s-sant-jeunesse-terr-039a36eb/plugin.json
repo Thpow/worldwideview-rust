@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/territoires_dssj/exports/json?limit=5000"
+  },
+  "description": " Le d\u00e9coupage du territoire en 5 secteurs est mis en place pour une utilisation par la Direction Solidarit\u00e9s Sant\u00e9 Jeunesse (DSSJ). Ces secteurs r\u00e9pondent tant \u00e0 des besoins de gestion (orientation des usagers par exemple) qu\u2019\u00e0 des besoins statistiques. Ils sont construits par assemblage d\u2019IRIS, m\u00eame si la correspondance avec ceux-ci n\u2019est pas parfaite : le trac\u00e9 a \u00e9t\u00e9 l\u00e9g\u00e8rement modifi\u00e9 de sorte \u00e0 s\u2019adapter \u00e0 la r\u00e9alit\u00e9 de terrain des intervenants socio-\u00e9ducatifs. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "territoire",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "territoire": "territoire"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.territoiresdssj.039a36eb",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Territoires de la direction Solidarit\u00e9s, Sant\u00e9, Jeunesse",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "territoires_dssj",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/territoires_dssj/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

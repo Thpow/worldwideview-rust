@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/tad_zone/exports/json?limit=5000"
+  },
+  "description": " Repr\u00e9sentation cartographique des zones des arr\u00eats desservis par les TAD (Transport A la Demande) du r\u00e9seau de transport en commun de Tiss\u00e9o en service et donn\u00e9es attributaires associ\u00e9es. Chaque TAD est accessible sans r\u00e9servation via un ou deux arr\u00eats de d\u00e9part li\u00e9(s) aux modes lourds (m\u00e9tro, tramway, train) selon des heures d\u00e9finies. La desserte des arr\u00eats du TAD vers les terminus de rabattement des modes lourds (m\u00e9tro, tramway, train) se fait sur r\u00e9servation. L'itin\u00e9raire est d\u00e9fini par le conducteur en fonction de l'ensemble des r\u00e9servations. Le TAD 106 ne fonctionne qu'en soir\u00e9e \u00e0 partir de 21h30. L'emprise g\u00e9om\u00e9trique du TAD est repr\u00e9sent\u00e9e par une enveloppe convexe englobant une zone de 500 m\u00e8tres autour des arr\u00eats physiques de TAD. Chaque zone de TAD regroupe tous les arr\u00eats d'un ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_expl",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arret_dep": "arret_dep",
+      "code_expl": "code_expl",
+      "commune": "commune",
+      "couleur": "couleur",
+      "id_tad": "id_tad",
+      "nom_expl": "nom_expl",
+      "r": "r",
+      "tad": "tad"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tadzone.973e6a7a",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Tisseo - TAD zonaux",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "tad_zone",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/tad_zone/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

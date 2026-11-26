@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/resultats-du-premier-tour-des-elections-legislatives-2022-version-detaillee/exports/json?limit=5000"
+  },
+  "description": " R\u00e9sultat aux \u00e9lections l\u00e9gislatives de 2022 pour les circonscriptions 1, 2 et 3 du Bas-Rhin. Les donn\u00e9es sont issues des d\u00e9comptes des bureaux de vote et fiables \u00e0 100%. Une ligne du tableau correspond au r\u00e9sultat d'un candidat sur un bureau de vote. Le jeu de donn\u00e9es int\u00e8gre la cartographie des secteurs de vote. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cod_bureau": "cod_bureau",
+      "cod_canton": "cod_canton",
+      "cod_circons": "cod_circons",
+      "cod_commune": "cod_commune",
+      "cod_lib_bureau": "cod_lib_bureau",
+      "cod_lieu": "cod_lieu",
+      "cod_parti": "cod_parti",
+      "cod_postal": "cod_postal"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.resultatsdupremiertourdeselectionsle.2d7187b1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9sultats du premier tour des \u00e9lections l\u00e9gislatives 2022- version d\u00e9taill\u00e9e",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "resultats-du-premier-tour-des-elections-legislatives-2022-version-detaillee",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/resultats-du-premier-tour-des-elections-legislatives-2022-version-detaillee/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

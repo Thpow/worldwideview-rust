@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/observation-meteorologique-historiques-france-synop/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9es d'observations issues des messages internationaux d\u2019observation en surface (SYNOP) circulant sur le syst\u00e8me mondial de t\u00e9l\u00e9communication (SMT) de l\u2019Organisation M\u00e9t\u00e9orologique Mondiale (OMM). Param\u00e8tres atmosph\u00e9riques mesur\u00e9s (temp\u00e9rature, humidit\u00e9, direction et force du vent, pression atmosph\u00e9rique, hauteur de pr\u00e9cipitations) ou observ\u00e9s (temps sensible, description des nuages, visibilit\u00e9) depuis la surface terrestre. Selon instrumentation et sp\u00e9cificit\u00e9s locales, d'autres param\u00e8tres peuvent \u00eatre disponibles (hauteur de neige, \u00e9tat du sol, etc.) Les donn\u00e9es de M\u00e9t\u00e9o France ont \u00e9t\u00e9 filtr\u00e9es sur la station m\u00e9t\u00e9o Toulouse Blagnac. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "cod_tend": "cod_tend",
+      "date": "date",
+      "dd": "dd",
+      "ff": "ff",
+      "numer_sta": "numer_sta",
+      "pmer": "pmer",
+      "t": "t",
+      "tend": "tend"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.observationmeteorologiquehistoriques.fa070870",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Observations m\u00e9t\u00e9orologiques historiques France (SYNOP)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "observation-meteorologique-historiques-france-synop",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/observation-meteorologique-historiques-france-synop/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

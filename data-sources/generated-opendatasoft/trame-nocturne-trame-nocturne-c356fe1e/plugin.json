@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/trame_nocturne/exports/json?limit=5000"
+  },
+  "description": " La trame nocturne peut \u00eatre d\u00e9finie comme un ensemble connect\u00e9 de r\u00e9servoirs de biodiversit\u00e9 et de corridors \u00e9cologiques pour diff\u00e9rents milieux, dont l\u2019identification tient compte d\u2019un niveau d\u2019obscurit\u00e9 suffisant pour la biodiversit\u00e9 nocturne. Les enjeux sont : - environnementaux li\u00e9s aux impacts de la lumi\u00e8re artificielle sur la biodiversit\u00e9 - spatiaux avec le maintien et la restauration de zones d\u2019obscurit\u00e9 - \u00e9nerg\u00e9tiques en r\u00e9duisant les consommations d\u2019\u00e9lectricit\u00e9 - urbains et de d\u00e9placement tels que la s\u00e9curit\u00e9 urbaine, les d\u00e9placements actifs, - de sant\u00e9 li\u00e9s aux impacts de la lumi\u00e8re artificielle sur la sant\u00e9 de l\u2019\u00eatre humain - d\u2019information et de communication aussi bien interne qu\u2019externe Les leviers d\u2019action sont : - La quantit\u00e9 de lumi\u00e8re artificielle - La qualit\u00e9 de lumi\u00e8re ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "identifiant",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "identifiant": "identifiant",
+      "niveau": "niveau",
+      "surface": "surface"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tramenocturne.c356fe1e",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Trame nocturne",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "trame_nocturne",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/trame_nocturne/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

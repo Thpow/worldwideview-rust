@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/intention-dachats-plan-btp/exports/json?limit=5000"
+  },
+  "description": " Intention d'achat plan BTP de la r\u00e9gion Occitanie. D'autres informations sur le site institutionnel : https://www.laregion.fr/PlanBTP ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "departement_d_execution",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "besoins_identifies": "besoins_identifies",
+      "code_dep": "code_dep",
+      "competences_recherchees": "competences_recherchees",
+      "date_de_lancement_de_consultation_envisagee": "date_de_lancement_de_consultation_envisagee",
+      "departement_d_execution": "departement_d_execution",
+      "montant_estime_eur_ht": "montant_estime_eur_ht",
+      "observations": "observations"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.intentiondachatsplanbtp.9634aee8",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Programmation des achats, plan BTP 1er trimestre 2026",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "intention-dachats-plan-btp",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/intention-dachats-plan-btp/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

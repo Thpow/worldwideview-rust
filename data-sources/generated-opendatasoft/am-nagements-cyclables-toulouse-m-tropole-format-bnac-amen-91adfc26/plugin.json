@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/amenagements_cyclables/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es pr\u00e9sente les am\u00e9nagements cyclables sur le territoire de Toulouse M\u00e9tropole. Il est structur\u00e9 selon un sch\u00e9ma permettant de mod\u00e9liser et de d\u00e9crire les am\u00e9nagements cyclables \u00e0 l\u2019\u00e9chelle nationale : la Base Nationale des Am\u00e9nagements Cyclables (BNAC Il remplace le jeu \"r\u00e9seau cyclable et vert\" qui a \u00e9t\u00e9 d\u00e9sactiv\u00e9 en septembre 2026. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_loc",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_com_d": "code_com_d",
+      "code_com_g": "code_com_g",
+      "d_service": "d_service",
+      "date_maj": "date_maj",
+      "id_local": "id_local",
+      "nom_loc": "nom_loc",
+      "reseau_loc": "reseau_loc",
+      "statut": "statut"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.amenagementscyclables.91adfc26",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Am\u00e9nagements cyclables Toulouse M\u00e9tropole - Format BNAC",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "amenagements_cyclables",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/amenagements_cyclables/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

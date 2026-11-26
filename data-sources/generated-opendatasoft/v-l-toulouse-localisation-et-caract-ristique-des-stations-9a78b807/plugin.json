@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/velotoulouse-localisation-et-caracteristique-des-stations/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es pr\u00e9sentant les caract\u00e9ristiques et la localisation des stations V\u00e9l\u00d4Toulouse. Pour en savoir plus sur V\u00e9l\u00d4Toulouse . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geopoint.lat",
+    "longitude": "geopoint.lon",
+    "properties": {
+      "address": "address",
+      "capacity": "capacity",
+      "last_updated": "last_updated",
+      "lat": "lat",
+      "name": "name",
+      "rental_methods": "rental_methods",
+      "station_id": "station_id",
+      "version": "version"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.velotoulouselocalisationetcaracteris.9a78b807",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "V\u00e9l\u00d4Toulouse - Localisation et caract\u00e9ristique des stations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "velotoulouse-localisation-et-caracteristique-des-stations",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geopoint",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/velotoulouse-localisation-et-caracteristique-des-stations/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

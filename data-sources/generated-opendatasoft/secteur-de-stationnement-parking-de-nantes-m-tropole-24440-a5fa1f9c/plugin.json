@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_secteur-stationnement-parking-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Secteur de stationnement parking de Nantes M\u00e9tropole Secteurs permettant d'identifier les secteurs de stationnement r\u00e9sidents, pour le stationnement en parking. Ces secteurs permettent aux r\u00e9sidents la prise d'un abonnement afin de profiter d'un tarif pr\u00e9f\u00e9rentiel pour une place de stationnement dans un parking (P+R ou parking \u00e0 contr\u00f4le d'acc\u00e8s) de leur secteur. En fonction du lieu d'habitation: un r\u00e9sident peut \u00eatre concern\u00e9 par plusieurs secteurs et donc choisir parmi plusieurs parkings pour le stationnement de son v\u00e9hicule. Lien vers le site institutionnel Information : le mod\u00e8le de donn\u00e9es a \u00e9volu\u00e9 depuis le 09/07/2026. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_secteur",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_effective_maj": "date_effective_maj",
+      "libelle_gestion": "libelle_gestion",
+      "nom_secteur": "nom_secteur",
+      "operateur": "operateur",
+      "type_gestion": "type_gestion"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404secteurstationnementparking.a5fa1f9c",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Secteur de stationnement parking de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_secteur-stationnement-parking-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_secteur-stationnement-parking-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/fete-de-la-musique-2019/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es comprend le programme officiel de la f\u00eate de la musique du 21 juin 2019 \u00e0 Strasbourg. Il permet de : consulter la programmation officielle en fonction du lieu et par horaire d\u2019avoir une pr\u00e9sentation d'un groupe avec un lien d\u2019\u00e9coute. localiser les sc\u00e8nes des concerts officiels de Strasbourg Exemple de r\u00e9utilisation : https://play.google.com/store/apps/details?id=org.android.fetemusique&amp;hl=fr Informations pratiques : Ouverture des toilettes publiques jusqu\u2019\u00e0 00h30 : Place Kl\u00e9ber Place du Ch\u00e2teau Barrage Vauban Postes Croix Rouge situ\u00e9s, du vendredi 21 juin 2019 \u00e0 partir 17h30 jusqu'au samedi 22 juin 2019 \u00e0 01h00, sur : Place Kl\u00e9ber Place Gutenberg Place Grimmeissen Un poste de secours principal place St Pierre le Jeune Parvis de la m\u00e9diath\u00e8que Malraux sur la presqu'\u00eel",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_groupe",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "categorie_de_la_scene": "categorie_de_la_scene",
+      "description": "description",
+      "heure_de_debut": "heure_de_debut",
+      "heure_de_fin": "heure_de_fin",
+      "liend_ecoute_et_du_site": "liend_ecoute_et_du_site",
+      "lieu": "lieu",
+      "nom_du_groupe": "nom_du_groupe",
+      "style": "style"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fetedelamusique2019.ffbed82a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "F\u00eate de la musique 2019 - programme",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fete-de-la-musique-2019",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/fete-de-la-musique-2019/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

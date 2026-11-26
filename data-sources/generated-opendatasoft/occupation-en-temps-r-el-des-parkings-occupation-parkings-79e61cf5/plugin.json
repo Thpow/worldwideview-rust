@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/occupation-parkings-temps-reel/exports/json?limit=5000"
+  },
+  "description": " Nombre de places disponibles dans les parkings ouvrag\u00e9s de l'Eurom\u00e9tropole. Les donn\u00e9es sont rafraichies toutes les 3 minutes. Ce jeu de donn\u00e9es peut \u00eatre utilis\u00e9 conjointement avec le jeu de donn\u00e9es https://data.strasbourg.eu/explore/dataset/parkings qui d\u00e9crit en d\u00e9tail chaque parking (position, horaires,...) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_parking",
+    "latitude": "position.lat",
+    "longitude": "position.lon",
+    "properties": {
+      "couleur_occup": "couleur_occup",
+      "etat_descriptif": "etat_descriptif",
+      "idsurfs": "idsurfs",
+      "infoappli": "infoappli",
+      "infousager": "infousager",
+      "nom_parking": "nom_parking",
+      "realtimestatus": "realtimestatus",
+      "taux_occup": "taux_occup"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.occupationparkingstempsreel.79e61cf5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Occupation en temps r\u00e9el des parkings",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "occupation-parkings-temps-reel",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/occupation-parkings-temps-reel/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

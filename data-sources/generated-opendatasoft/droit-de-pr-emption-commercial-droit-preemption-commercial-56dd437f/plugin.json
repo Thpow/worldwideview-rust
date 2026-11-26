@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/droit_preemption_commercial/exports/json?limit=5000"
+  },
+  "description": " Cette carte permet de consulter les secteurs soumis au Droit de Pr\u00e9emption Urbain Commercial et Artisanal d\u00e9finit par la Ville de Strasbourg et approuv\u00e9 lors du Conseil Municipal du 25 septembre 2023. Sont repr\u00e9sent\u00e9s le contour des p\u00e9rim\u00e8tres et des parcelles concern\u00e9s par ce dispositif. Ce Droit de Pr\u00e9emption Urbain Commercial et Artisanal offre la possibilit\u00e9 \u00e0 la Ville de Strasbourg, en cas de transaction commerciale, d\u2019exercer la pr\u00e9emption de fonds de commerces, de baux commerciaux et de terrain \u00e0 vocation commercial. Ceci dans le but de pr\u00e9server la diversit\u00e9 commerciale et de redynamiser le commerce de proximit\u00e9. Vous pourrez retrouver plus d\u2019informations du les d\u00e9marches \u00e0 suivre en cas de cession d\u2019un bien \u00e0 partir du lien suivant : https://www.strasbourg.eu/demarches-profession",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.droitpreemptioncommercial.56dd437f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Droit de pr\u00e9emption commercial",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "droit_preemption_commercial",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/droit_preemption_commercial/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/arrets-du-reseau-lio/exports/json?limit=5000"
+  },
+  "description": " Arr\u00eats de cars des lignes interurbaines d'Occitanie ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "stop_name",
+    "latitude": "stop_coordinates.lat",
+    "longitude": "stop_coordinates.lon",
+    "properties": {
+      "location_type": "location_type",
+      "parent_station": "parent_station",
+      "stop_code": "stop_code",
+      "stop_desc": "stop_desc",
+      "stop_id": "stop_id",
+      "stop_name": "stop_name",
+      "stop_url": "stop_url",
+      "zone_id": "zone_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arretsdureseaulio.d019e9fd",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Arr\u00eats de cars du r\u00e9seau liO",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arrets-du-reseau-lio",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "stop_coordinates",
+    "homepage": "https://data.laregion.fr/explore/dataset/arrets-du-reseau-lio/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

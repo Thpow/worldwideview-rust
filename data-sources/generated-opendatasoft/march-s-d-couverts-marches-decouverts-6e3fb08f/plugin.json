@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/marches-decouverts/exports/json?limit=5000"
+  },
+  "description": " March\u00e9 d\u00e9couvert alimentaire ou sp\u00e9cialis\u00e9 - Emprise du march\u00e9 d\u00e9couvert englobant l\u2019ensemble des \u00e9tals et installations des commer\u00e7ants non s\u00e9dentaires sur l\u2019espace public. Un march\u00e9 de plein vent ou d\u00e9couvert est compos\u00e9 en majorit\u00e9 de commer\u00e7ants non s\u00e9dentaires, alimentaires ou non, auxquels s\u2019ajoutent des producteurs locaux. On distingue les march\u00e9s : \u00b7 Alimentaire : \u00e0 dominance alimentaire; \u00b7 Sp\u00e9cialis\u00e9 : bio (produits biologiques qu\u2019ils soient alimentaires ou non), fleurs, timbres, oiseaux, puces Contraintes g\u00e9ographiques et topologiques : Un march\u00e9 est constitu\u00e9 de une \u00e0 plusieurs emprises. Documents source : plans et listes des march\u00e9s d\u00e9couverts et des puces - actualit\u00e9 2024 Constitution : Saisie des emprises en s'appuyant sur les \u00e9l\u00e9ments du plan de voirie (1/200) de type \u00eelots",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_court",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "ardt": "ardt",
+      "id_marche": "id_marche",
+      "jours_tenue": "jours_tenue",
+      "localisation": "localisation",
+      "lundi": "lundi",
+      "nom_court": "nom_court",
+      "nom_long": "nom_long",
+      "produit": "produit"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.marchesdecouverts.6e3fb08f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "March\u00e9s d\u00e9couverts",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "marches-decouverts",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/marches-decouverts/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

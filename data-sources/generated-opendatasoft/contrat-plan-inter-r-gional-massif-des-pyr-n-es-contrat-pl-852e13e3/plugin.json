@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/contrat-plan-inter-regional-massif-des-pyrenees/exports/json?limit=5000"
+  },
+  "description": " Convention Interr\u00e9gionale pour le d\u00e9veloppement du Massif des Pyr\u00e9n\u00e9es, pour la p\u00e9riode 2007/2013. P\u00e9rim\u00e8tre d'intervention : 2 R\u00e9gions : Occitanie, Nouvelle-Aquitaine. Territoires Occitanie \u00e9ligibles : D\u00e9partements des Pyr\u00e9n\u00e9es-Orientales et pour le d\u00e9partement de l\u2019Aude, les Corbi\u00e8res et la Haute Vall\u00e9e de l\u2019Aude (environ 350 communes). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "cpier_massif_pyrenees",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cpier_massif_pyrenees": "cpier_massif_pyrenees",
+      "id": "id",
+      "nb_commune": "nb_commune",
+      "perimetre": "perimetre",
+      "pop_dr": "pop_dr",
+      "st_area_shape": "st_area_shape",
+      "st_perimeter_shape": "st_perimeter_shape",
+      "surface": "surface"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.contratplaninterregionalmassifdespyr.852e13e3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Contrat Plan inter-R\u00e9gional Massif des Pyr\u00e9n\u00e9es",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "contrat-plan-inter-regional-massif-des-pyrenees",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/contrat-plan-inter-regional-massif-des-pyrenees/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

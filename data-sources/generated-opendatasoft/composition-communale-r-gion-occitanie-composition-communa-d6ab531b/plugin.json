@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/composition-communale-region-occitanie/exports/json?limit=5000"
+  },
+  "description": " Composition communale. G\u00e9ographie au 01/01/2024 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "geo_point",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "aav2020": "aav2020",
+      "cateaav": "cateaav",
+      "codgeo": "codgeo",
+      "dep": "dep",
+      "geo_point": "geo_point",
+      "libaav2020": "libaav2020",
+      "libgeo": "libgeo",
+      "reg": "reg"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.compositioncommunaleregionoccitanie.d6ab531b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Composition communale r\u00e9gion Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "composition-communale-region-occitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/composition-communale-region-occitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

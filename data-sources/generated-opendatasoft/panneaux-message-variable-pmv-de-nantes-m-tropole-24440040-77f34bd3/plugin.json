@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_panneaux-message-variable-pmv-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " G\u00e9o-localisation des Panneaux \u00e0 Message Variable (PMV) de Nantes M\u00e9tropole Ces panneaux permettent l'affichage d'informations de temps de parcours sur une s\u00e9rie d'itin\u00e9raires de r\u00e9f\u00e9rence. Avertissement : les donn\u00e9es publi\u00e9es dans ce jeu ne sont plus actualis\u00e9es. Elles doivent donc \u00eatre consid\u00e9r\u00e9es comme obsol\u00e8tes. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "sens",
+    "latitude": "location.lat",
+    "longitude": "location.lon",
+    "properties": {
+      "id_court": "id_court",
+      "indic_temps_parcours": "indic_temps_parcours",
+      "lat_wgs84": "lat_wgs84",
+      "long_wgs84": "long_wgs84",
+      "numero": "numero",
+      "sens": "sens"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404panneauxmessagevariablepmvn.77f34bd3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Panneaux \u00e0 Message Variable (PMV) de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_panneaux-message-variable-pmv-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_panneaux-message-variable-pmv-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/9121_bassin_scolaire/exports/json?limit=5000"
+  },
+  "description": " P\u00e9rim\u00e8tres des bassins scolaires sur le territoire de la ville de Toulouse. Le bassin scolaire est un territoire privil\u00e9gi\u00e9 de la solidarit\u00e9 entre \u00e9coles. La cr\u00e9ation des 28 Bassins scolaires maternelles et \u00e9l\u00e9mentaires a \u00e9t\u00e9 officialis\u00e9e par le vote du Conseil Municipal en date du 12/12/2014. Chaque Bassin, est compos\u00e9 de 2,3,4 ou plusieurs groupes scolaires, sachant que l'\u00e9cole maternelle est obligatoirement dans le m\u00eame Bassin Scolaire que son \u00e9cole \u00e9l\u00e9mentaire de rattachement. A chaque adresse correspond une \u00e9cole de rattachement, la carte scolaire reste la priorit\u00e9. Le Bassin Scolaire est donc le territoire privil\u00e9gi\u00e9 de la solidarit\u00e9 entre \u00e9coles ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_bassin_scolaire",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "ecoles_du_bassin_scolaire": "ecoles_du_bassin_scolaire",
+      "id_bassin_scolaire": "id_bassin_scolaire",
+      "nom_bassin_scolaire": "nom_bassin_scolaire",
+      "numero_bassin_scolaire": "numero_bassin_scolaire",
+      "territoire_education": "territoire_education"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.9121bassinscolaire.24484c89",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Bassin Scolaire \u2013 Ville de Toulouse",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "9121_bassin_scolaire",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/9121_bassin_scolaire/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

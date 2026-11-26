@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/atlas_flore_commune/exports/json?limit=5000"
+  },
+  "description": " Plus d'informations sur la page open data d\u00e9di\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_com",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "insee": "insee",
+      "ndk2flor": "ndk2flor",
+      "nek2flor": "nek2flor",
+      "nepk2flor": "nepk2flor",
+      "nom_com": "nom_com",
+      "paliers_nbdatak2": "paliers_nbdatak2",
+      "paliers_nbesk2": "paliers_nbesk2",
+      "surf_km2": "surf_km2"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.atlasflorecommune.05f79e7a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Atlas de la biodiversit\u00e9 \u2014 cartographie de la flore par commune et par km2",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "atlas_flore_commune",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/atlas_flore_commune/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

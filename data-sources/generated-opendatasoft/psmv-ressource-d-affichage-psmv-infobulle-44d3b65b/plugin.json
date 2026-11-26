@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/psmv_infobulle/exports/json?limit=5000"
+  },
+  "description": " Strasbourg est dot\u00e9 d\u2019un Plan de sauvegarde et de mise en valeur, approuv\u00e9 par arr\u00eat\u00e9 pr\u00e9fectoral du 7 juillet 2023 qui couvre la totalit\u00e9 du Site patrimonial remarquable. Il remplace l\u2019ancien PSMV de 1985 et l\u2019a \u00e9tendu essentiellement au Nord de la Grande-Ile, au c\u0153ur de la Neustadt, partie sur laquelle s\u2019appliquait pr\u00e9c\u00e9demment le Plan local d\u2019Urbanisme (PLU) de l\u2019Eurom\u00e9tropole de Strasbourg. Ces deux documents ne sont donc plus opposables aux demandes d\u2019autorisation d\u2019urbanisme (Permis de construire, de d\u00e9molir, d\u2019am\u00e9nager, d\u00e9claration pr\u00e9alable, certificat d\u2019urbanisme \u2026) sur le p\u00e9rim\u00e8tre du PSMV Ce jeu de donn\u00e9es est destin\u00e9 \u00e0 l'affichage des infobulles sur la carte interactive du PSMV . Les donn\u00e9es vectorielles compl\u00e8tes du PSMV sont t\u00e9l\u00e9chargeables ici . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "descr": "descr",
+      "libelle": "libelle",
+      "source": "source",
+      "stype": "stype",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.psmvinfobulle.44d3b65b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PSMV - Ressource d'affichage",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "psmv_infobulle",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/psmv_infobulle/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

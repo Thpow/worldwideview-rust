@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/equipements-sportifs/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es regroupe l'ensemble des \u00e9quipements sportifs sur le territoire de la commune de Toulouse. Il remplace les anciens jeux : piscines, patinoires, tennis, boulodromes etc ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_installation",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "famille_equipement": "famille_equipement",
+      "gml_id": "gml_id",
+      "infobulle": "infobulle",
+      "nom_equipement": "nom_equipement",
+      "nom_installation": "nom_installation",
+      "oid": "oid",
+      "type_equipement": "type_equipement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.equipementssportifs.78e1ff74",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Equipements sportifs",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "equipements-sportifs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/equipements-sportifs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

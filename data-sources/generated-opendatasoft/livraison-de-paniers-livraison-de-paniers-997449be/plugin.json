@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/livraison_de_paniers/exports/json?limit=5000"
+  },
+  "description": " Liste des points de livraison de paniers fournie la Chambre d'agriculture d'Alsace. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_de_distribution",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse_de_distribution": "adresse_de_distribution",
+      "agriculture_biologique": "agriculture_biologique",
+      "commune_de_distribution": "commune_de_distribution",
+      "date_maj": "date_maj",
+      "exploitation": "exploitation",
+      "formules": "formules",
+      "produits": "produits",
+      "site_web": "site_web"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.livraisondepaniers.997449be",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Livraison de paniers",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "livraison_de_paniers",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/livraison_de_paniers/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

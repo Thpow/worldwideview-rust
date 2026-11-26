@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_decheteries-ecopoints-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Localisation et caract\u00e9ristiques des d\u00e9ch\u00e8teries-\u00e9copoints de Nantes M\u00e9tropole Attention : Le mod\u00e8le de donn\u00e9es a \u00e9volu\u00e9 le 07/10/2022. Pour t\u00e9l\u00e9charger les donn\u00e9es au pr\u00e9c\u00e9dent format, vous pouvez les retrouver en export alternatif. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "bois": "bois",
+      "carton": "carton",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "identifiant": "identifiant",
+      "nom": "nom",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404decheteriesecopointsnantesm.dc9cf135",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9ch\u00e8teries-\u00e9copoints de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_decheteries-ecopoints-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_decheteries-ecopoints-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

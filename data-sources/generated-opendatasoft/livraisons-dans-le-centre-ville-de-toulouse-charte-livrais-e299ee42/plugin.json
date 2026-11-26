@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/livraisons-dans-le-centre-ville-de-toulouse/exports/json?limit=5000"
+  },
+  "description": " Une nouvelle r\u00e9glementation a \u00e9t\u00e9 vot\u00e9e en mars 2024 \u00e0 la suite de plusieurs concertations avec les partenaires. Elle est effective depuis le 21 novembre 2024. Elle a pour but de : favoriser l\u2019approvisionnement des commerces, des bureaux et des industries de Toulouse, r\u00e9duire la pollution et le bruit, limiter l\u2019occupation de l\u2019espace public, am\u00e9liorer la s\u00e9curit\u00e9 des conducteurs-livreurs, des commer\u00e7ants, des habitants... Les trois objectifs : Donner plus de lisibilit\u00e9 \u00e0 la r\u00e9glementation des livraisons en centre-ville pour \u00eatre comprise, contr\u00f4l\u00e9e et respect\u00e9e Dynamiser le centre-ville en favorisant son approvisionnement tout en r\u00e9duisant les nuisances (qualit\u00e9 de l\u2019air, niveau de bruit, congestion de circulation) Informer sur les am\u00e9nagements en cours et en projet du centre-ville. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "disque_livraison": "disque_livraison",
+      "duree_livraison": "duree_livraison",
+      "gml_id": "gml_id",
+      "id": "id",
+      "interdictions": "interdictions",
+      "oid": "oid",
+      "vehicules_thermiques": "vehicules_thermiques"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.livraisonsdanslecentrevilledetoulous.e299ee42",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Livraisons dans le centre ville de Toulouse - charte",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "livraisons-dans-le-centre-ville-de-toulouse",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/livraisons-dans-le-centre-ville-de-toulouse/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

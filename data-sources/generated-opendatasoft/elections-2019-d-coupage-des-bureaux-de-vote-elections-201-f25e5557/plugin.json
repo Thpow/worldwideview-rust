@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/elections-2019-decoupage-des-bureaux-de-vote/exports/json?limit=5000"
+  },
+  "description": " P\u00e9rim\u00e8tre de chacun des bureaux de vote de la ville de Toulouse selon l\u2019arr\u00eat\u00e9 pr\u00e9fectoral du 30 ao\u00fbt 2018 (entr\u00e9e en vigueur fix\u00e9e au 1 er mars 2019). Les donn\u00e9es associent le lieu et le num\u00e9ro de chaque bureau. Aucune modification du d\u00e9coupage \u00e9lectoral n\u2019est intervenue en 2019. Modification du lieu de vote pour les bureaux 147 et 148 : ils sont transf\u00e9r\u00e9s de l\u2019\u00e9cole Littr\u00e9 vers l\u2019\u00e9cole \u00e9l\u00e9mentaire Fleurance situ\u00e9e 4 rue Anne Josephe Theroigne de Mericourt. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "bureau": "bureau",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.elections2019decoupagedesbureauxdevo.f25e5557",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Elections 2019 - d\u00e9coupage des bureaux de vote",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "elections-2019-decoupage-des-bureaux-de-vote",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/elections-2019-decoupage-des-bureaux-de-vote/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

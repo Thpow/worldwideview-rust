@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/oiseaux-pointage-2021-2022/exports/json?limit=5000"
+  },
+  "description": " Dans le cadre des travaux d\u2019extension, la R\u00e9gion Occitanie a confi\u00e9 au bureau d\u2019\u00e9tudes Ecomed le suivi des esp\u00e8ces d\u2019oiseaux au large du port de Port-La Nouvelle. Ces suivis doivent permettre de mieux conna\u00eetre les esp\u00e8ces pr\u00e9sentes et ainsi mieux appr\u00e9hender leurs comportements. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_scient",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commentair": "commentair",
+      "compartime": "compartime",
+      "comporteme": "comporteme",
+      "effectif_p": "effectif_p",
+      "enjeu": "enjeu",
+      "estimation": "estimation",
+      "nom_scient": "nom_scient",
+      "nom_vernac": "nom_vernac"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.oiseauxpointage20212022.414d9c6e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "PLN- Suivi avifaune marine et c\u00f4ti\u00e8re 2021-2022",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "oiseaux-pointage-2021-2022",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/oiseaux-pointage-2021-2022/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

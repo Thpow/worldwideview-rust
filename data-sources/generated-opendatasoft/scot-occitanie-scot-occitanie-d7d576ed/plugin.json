@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/scot-occitanie/exports/json?limit=5000"
+  },
+  "description": " Le SCoT est un document de planification permettant aux collectivit\u00e9s locales de mettre en coh\u00e9rence et coordonner les politiques men\u00e9es en mati\u00e8re d\u2019urbanisme, d\u2019habitat, de d\u00e9veloppement \u00e9conomique, de d\u00e9placements et d\u2019implantations commerciales...\u00e0 une \u00e9chelle intercommunale. Les p\u00e9rim\u00e8tres de cette base correspondent aux structures porteuses de SCoT (Les p\u00e9rim\u00e8tres des documents SCoT en vigueur peuvent \u00eatre diff\u00e9rents dans le cas o\u00f9 les communes ont int\u00e9gr\u00e9es ou quitt\u00e9es la structure apr\u00e8s l'approbation du document). Le SCoT constitue un document de planification strat\u00e9gique, la R\u00e9gion effectue un suivi des p\u00e9rim\u00e8tres des SCoT dans le cadre de l'accompagnement qu'elle a mis en place depuis de nombreuses ann\u00e9es en lien avec la DREAL et les Territoires. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_dep",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_dep": "code_dep",
+      "code_region": "code_region",
+      "id": "id",
+      "nation": "nation",
+      "nom_dep": "nom_dep",
+      "nom_region": "nom_region",
+      "pop_dr": "pop_dr",
+      "scot": "scot"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.scotoccitanie.d7d576ed",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Scot Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "scot-occitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/scot-occitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

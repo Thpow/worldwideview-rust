@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/tia_iti/exports/json?limit=5000"
+  },
+  "description": " Repr\u00e9sentation cartographique de la liste ordonn\u00e9e des tron\u00e7ons inter-arr\u00eats tout mode (bus, Lin\u00e9o, m\u00e9tro, tramway, t\u00e9l\u00e9ph\u00e9rique, scolaire) de chaque itin\u00e9raire du r\u00e9seau de transport en commun de Tiss\u00e9o en service et donn\u00e9es attributaires associ\u00e9es. Un tron\u00e7on inter-arr\u00eat relie un arr\u00eat physique de d\u00e9part \u00e0 un arr\u00eat physique d'arriv\u00e9e sur un itin\u00e9raire. La g\u00e9om\u00e9trie des tron\u00e7ons de bus, de Lin\u00e9o et celle des dessertes scolaires est cal\u00e9e sur le r\u00e9f\u00e9rentiel de voirie. La g\u00e9om\u00e9trie des tron\u00e7ons de m\u00e9tro est cal\u00e9e sur les plans d'infrastructures et correspondent \u00e0 l'entre deux voies. La g\u00e9om\u00e9trie des tron\u00e7ons de tramway est cal\u00e9e sur les plans d'infrastructure et l'orthophoto Toulouse M\u00e9tropole 2022 et correspondent aux deux voies. La g\u00e9om\u00e9trie des tron\u00e7ons de t\u00e9l\u00e9ph\u00e9rique est cal\u00e9e sur les",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_expl",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_expl": "code_expl",
+      "id_ligne": "id_ligne",
+      "ligne": "ligne",
+      "mode": "mode",
+      "nom_expl": "nom_expl",
+      "nom_iti": "nom_iti",
+      "nom_ligne": "nom_ligne",
+      "pty": "pty"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tiaiti.f40bc932",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Tisseo - Tron\u00e7ons inter-arr\u00eats par itin\u00e9raire",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "tia_iti",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/tia_iti/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

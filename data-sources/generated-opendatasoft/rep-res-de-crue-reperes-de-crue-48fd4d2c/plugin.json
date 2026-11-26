@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/reperes-de-crue/exports/json?limit=5000"
+  },
+  "description": "Localisation des rep\u00e8res de la crue historique de 1875 sur la commune de Toulouse.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "photo_prioritaire_nom_fichier",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "altitude_repere_phec_m_ngf": "altitude_repere_phec_m_ngf",
+      "hauteur_eau_base_sol": "hauteur_eau_base_sol",
+      "image1": "image1",
+      "image2": "image2",
+      "loc_approximative": "loc_approximative",
+      "num_repere": "num_repere",
+      "x_historique_lambert_93": "x_historique_lambert_93",
+      "y_historique_lambert_93": "y_historique_lambert_93"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.reperesdecrue.48fd4d2c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Rep\u00e8res de crue",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "reperes-de-crue",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/reperes-de-crue/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

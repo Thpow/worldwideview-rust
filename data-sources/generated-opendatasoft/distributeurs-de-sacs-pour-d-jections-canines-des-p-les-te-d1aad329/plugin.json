@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/distributeurs-de-sacs-pour-dejections-canines-poles/exports/json?limit=5000"
+  },
+  "description": " Distributeurs de sacs pour d\u00e9jections canines g\u00e9r\u00e9s par la direction des p\u00f4les territoriaux. Un projet informatique, actuellement en cours, vise \u00e0 mutualiser cette gestion avec celle des distributeurs de d\u00e9jections canines des espaces verts. Il permettra \u00e0 terme de faire na\u00eetre, un jeu unifi\u00e9. Dans cette attente, vous trouverez dans la \"Vue personnalis\u00e9e\", l'ensemble des informations li\u00e9es aux distributeurs de sacs pour d\u00e9jections canines. Attention cependant \u00e0 la diff\u00e9rence de nature de ces donn\u00e9es. Le jeu des espaces verts liste les distributeurs par espaces verts, le jeu des p\u00f4les territoriaux g\u00e9olocalise les distributeurs. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune": "commune",
+      "entite_gestionnaire": "entite_gestionnaire",
+      "fournisseur_ref_gestion": "fournisseur_ref_gestion",
+      "modif_terrain": "modif_terrain",
+      "precision_localisation": "precision_localisation",
+      "quartier_dl": "quartier_dl",
+      "type_mobilier": "type_mobilier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.distributeursdesacspourdejectionscan.d1aad329",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Distributeurs de sacs pour d\u00e9jections canines des p\u00f4les territoriaux - Toulouse",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "distributeurs-de-sacs-pour-dejections-canines-poles",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/distributeurs-de-sacs-pour-dejections-canines-poles/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

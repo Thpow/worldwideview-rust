@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/geographie-des-usagers-inscrits-a-la-bibliotheque-de-toulouse-par-code-quartier/exports/json?limit=5000"
+  },
+  "description": " Depuis 2013, r\u00e9partition g\u00e9ographique des usagers inscrits dans toutes les biblioth\u00e8ques du r\u00e9seau de la Biblioth\u00e8que de Toulouse (BMVR), par code quartier. Est indiqu\u00e9 le nombre d'usagers inscrits, habitant le quartier concern\u00e9. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle_des_grands_quartiers",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "anc": "anc",
+      "annee": "annee",
+      "bon": "bon",
+      "bus": "bus",
+      "cabanis": "cabanis",
+      "code_quartier": "code_quartier",
+      "libelle_des_grands_quartiers": "libelle_des_grands_quartiers",
+      "nbre_total_d_inscrits": "nbre_total_d_inscrits"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.geographiedesusagersinscritsalabibli.cb39dca2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "G\u00e9ographie des usagers inscrits \u00e0 la Biblioth\u00e8que de Toulouse par code quartier",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "geographie-des-usagers-inscrits-a-la-bibliotheque-de-toulouse-par-code-quartier",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/geographie-des-usagers-inscrits-a-la-bibliotheque-de-toulouse-par-code-quartier/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

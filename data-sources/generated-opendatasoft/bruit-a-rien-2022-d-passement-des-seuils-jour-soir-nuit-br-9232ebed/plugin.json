@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/bruit_aero_c_ld_2022/exports/json?limit=5000"
+  },
+  "description": " Carte de type C indiquant les zones o\u00f9 les valeurs limites r\u00e9glementaires pour le bruit a\u00e9rien pour l'indicateur Lden (jour, soir, nuit) sont sup\u00e9rieurs \u00e0 55 dB(A). Mill\u00e9sime 2022 Une information compl\u00e8te sur le bruit est disponible sur les pages d\u00e9di\u00e9es de strasbourg.eu ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "millesime",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "carte": "carte",
+      "color_data": "color_data",
+      "millesime": "millesime",
+      "periode": "periode",
+      "source": "source",
+      "valeur": "valeur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bruitaerocld2022.9232ebed",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Bruit a\u00e9rien 2022 - D\u00e9passement des seuils (jour, soir, nuit)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bruit_aero_c_ld_2022",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/bruit_aero_c_ld_2022/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/agenda-d-occitanie-musees/exports/json?limit=5000"
+  },
+  "description": "Informations sur les Mus\u00e9es de France par le biais du site Occitanie Mus\u00e9es ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_lieu",
+    "latitude": "geo_2d.lat",
+    "longitude": "geo_2d.lon",
+    "properties": {
+      "a_propos": "a_propos",
+      "date_debut": "date_debut",
+      "date_fin": "date_fin",
+      "horaire_1_debut": "horaire_1_debut",
+      "identifiant": "identifiant",
+      "site_web_de_l_evenement": "site_web_de_l_evenement",
+      "theme": "theme",
+      "titre": "titre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.agendadoccitaniemusees.87f16bec",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Agenda d'Occitanie Mus\u00e9es",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "agenda-d-occitanie-musees",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/agenda-d-occitanie-musees/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/infrastructures-de-covoiturage-en-occitanie-v2/exports/json?limit=5000"
+  },
+  "description": " Les infrastructures de covoiturage en Occitanie ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_lieu",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "ad_lieu": "ad_lieu",
+      "com_lieu": "com_lieu",
+      "id_local": "id_local",
+      "insee": "insee",
+      "nom_lieu": "nom_lieu",
+      "objectid": "objectid",
+      "xlong": "xlong",
+      "ylat": "ylat"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.infrastructuresdecovoiturageenoccita.f770a890",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Infrastructures de covoiturage en Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "infrastructures-de-covoiturage-en-occitanie-v2",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/infrastructures-de-covoiturage-en-occitanie-v2/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

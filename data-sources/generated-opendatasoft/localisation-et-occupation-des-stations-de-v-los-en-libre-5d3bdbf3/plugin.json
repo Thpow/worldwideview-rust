@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/stations-velhop/exports/json?limit=5000"
+  },
+  "description": " Liste des stations de v\u00e9los en libre-service Velhop avec leur localisation et la disponibilit\u00e9 des v\u00e9los en temps r\u00e9el. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "na",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "av": "av",
+      "fr": "fr",
+      "id": "id",
+      "lat": "lat",
+      "lon": "lon",
+      "na": "na",
+      "num_docks_available": "num_docks_available",
+      "to": "to"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationsvelhop.5d3bdbf3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Localisation et occupation des stations de v\u00e9los en libre-service Velhop",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stations-velhop",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/stations-velhop/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

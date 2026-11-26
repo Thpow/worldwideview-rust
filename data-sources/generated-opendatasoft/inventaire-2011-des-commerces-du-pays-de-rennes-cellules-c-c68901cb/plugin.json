@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/inventaire_commerce_2011/exports/json?limit=5000"
+  },
+  "description": "Inventaire des cellules commerciales localis\u00e9s sur les 66 communes du Pays de Rennes. Une cellule commerciale ou un commerce correspond \u00e0 un local pouvant recevoir du public. Cet inventaire a \u00e9t\u00e9 r\u00e9alis\u00e9 en 2011, sur la base des donn\u00e9es de l'inventaire 2006 corrig\u00e9es et amend\u00e9es. Suite \u00e0 la disponibilit\u00e9 de l'inventaire 2014, les informations sur l'adresse postale de cet inventaire ont \u00e9t\u00e9 mise \u00e0 jour afin de b\u00e9n\u00e9ficier du travail de v\u00e9rification r\u00e9alis\u00e9 en 2014 sur ces informations. Certains attributs permettent de conna\u00eetre l'\u00e9volution des cellules commerciales entre 2006 et 2011 (stabilit\u00e9, suppression, cr\u00e9ation). Parmi les attributs disponibles : idcellcomm = Identifiant unique d'une cellule commerciale idsite = Identifiant du site commercial de rattachement.. Le local est consid\u00e9r\u00e9 co",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "c_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "a_num": "a_num",
+      "a_voie": "a_voie",
+      "adresse": "adresse",
+      "c_insee": "c_insee",
+      "c_nom": "c_nom",
+      "gml_id": "gml_id",
+      "idcellcomm": "idcellcomm",
+      "idsite": "idsite"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.inventairecommerce2011.c68901cb",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Inventaire 2011 des commerces du Pays de Rennes \u2014 cellules commerciales",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "inventaire_commerce_2011",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/inventaire_commerce_2011/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

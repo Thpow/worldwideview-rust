@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/resultats-du-second-tour-des-elections-municipales-2026-version-detaillee/exports/json?limit=5000"
+  },
+  "description": " R\u00e9sultat du second tour des \u00e9lections municipales de 2026. Les donn\u00e9es sont issues des d\u00e9comptes des bureaux de vote et fiables \u00e0 100%. Une ligne du tableau correspond au r\u00e9sultat d'un candidat sur un bureau de vote. Le jeu de donn\u00e9es int\u00e8gre la cartographie des secteurs de vote. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "millesime",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cod_bureau": "cod_bureau",
+      "cod_circons": "cod_circons",
+      "cod_lib_bureau": "cod_lib_bureau",
+      "cod_scrutin": "cod_scrutin",
+      "lib_adr1": "lib_adr1",
+      "lib_bureau": "lib_bureau",
+      "millesime": "millesime",
+      "num_tour": "num_tour"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.resultatsdusecondtourdeselectionsmun.e217d505",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9sultats du second tour des \u00e9lections municipales 2026 - version d\u00e9taill\u00e9e",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "resultats-du-second-tour-des-elections-municipales-2026-version-detaillee",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/resultats-du-second-tour-des-elections-municipales-2026-version-detaillee/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

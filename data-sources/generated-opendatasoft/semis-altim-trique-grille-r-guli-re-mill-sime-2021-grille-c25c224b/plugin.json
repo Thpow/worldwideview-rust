@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/grille_reguliere_2021/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es correspond \u00e0 une grille r\u00e9guli\u00e8re de points altim\u00e9triques (pas de grille = 10m). Les points sont issus du relev\u00e9 lidar 2021. Les m\u00e9tadonn\u00e9es sont consultables via ce lien . Les donn\u00e9es peuvent \u00eatre t\u00e9l\u00e9charg\u00e9es au format shapefile. Le LIDAR 2021 a \u00e9t\u00e9 subventionn\u00e9 par l\u2019union europ\u00e9enne dans le cadre du fonds europ\u00e9en FEDER. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "url_grille",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "url_grille": "url_grille"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.grillereguliere2021.c25c224b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Semis altim\u00e9trique (grille r\u00e9guli\u00e8re) \u2013 Mill\u00e9sime 2021",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "grille_reguliere_2021",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/grille_reguliere_2021/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

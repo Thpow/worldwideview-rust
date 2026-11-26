@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/qpv_2024-2030/exports/json?limit=5000"
+  },
+  "description": " Le d\u00e9cret du 28/12/2023 fixe la nouvelle liste des Quartiers prioritaires de la Politique de la Ville (QPV) en France m\u00e9tropolitaine, applicable au 1er janvier 2024 sous r\u00e9serve de la signature d'un Contrat de ville \"Quartiers 2030\". Il s'agit de 21 QPV sur 6 communes d\u00e9finis pour le territoire de l'Eurom\u00e9tropole de Strasbourg pour la p\u00e9riode 2024-2030. L'\u00e9laboration partenariale de la convention cadre du Contrat de ville est en cours. A noter : les p\u00e9rim\u00e8tres de QPV 2024-2030 remplacent les p\u00e9rim\u00e8tres de la pr\u00e9c\u00e9dente p\u00e9riode 2015-2023. N\u00e9anmoins, m\u00eame apr\u00e8s signature de la convention cadre du nouveau Contrat de ville, l'ann\u00e9e 2024 sera une ann\u00e9e de transition pour l'application de certaines mesures ou outils de la Politique de la ville ; d'autres part le zonage des anciens QPV pourra co",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_qp",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_qp": "code_qp",
+      "commune_qp": "commune_qp",
+      "nom_qp": "nom_qp",
+      "npnru": "npnru",
+      "situation": "situation"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.qpv20242030.2ee7fc46",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Quartiers prioritaires de la politique de la ville 2024-2030",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "qpv_2024-2030",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/qpv_2024-2030/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

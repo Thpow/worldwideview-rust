@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/recensement-population-2019-grands-quartiers-population/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9es du recensement de la population 2019 \u00e0 l'\u00e9chelle des grands quartiers sur le th\u00e8me Population. Pour information le mod\u00e8le de donn\u00e9es est d\u00e9crit dans la pi\u00e8ce jointe. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "grd_quart",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "dep": "dep",
+      "grd_quart": "grd_quart",
+      "lib_grd_quart": "lib_grd_quart",
+      "p19_pop": "p19_pop",
+      "p19_pop0002": "p19_pop0002",
+      "reg": "reg",
+      "uu2020": "uu2020"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.recensementpopulation2019grandsquart.c53f0a94",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Recensement population 2019 - Grands quartiers - Population",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "recensement-population-2019-grands-quartiers-population",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/recensement-population-2019-grands-quartiers-population/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

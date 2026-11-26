@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/base_arcade_oeuvres_musees/exports/json?limit=5000"
+  },
+  "description": " Les Archives nationales conservent un vaste ensemble de dossiers produits par le bureau des travaux d\u2019art, mus\u00e9es et expositions (consultables principalement dans la sous-s\u00e9rie F/21, sur le site de Pierrefitte-sur-Seine ). Ces documents correspondent aux dossiers de commande ou d'achat d'\u0153uvres d'art (peintures, sculptures, objets d'art, estampes\u2026) par l'\u00c9tat, leur distribution dans les mus\u00e9es et dans les \u00e9difices publics (mairies, \u00e9glises etc.), les albums de photographies des \u0153uvres achet\u00e9es, principalement aux salons de 1864 \u00e0 1901, et les cahiers d'enregistrement des d\u00e9p\u00f4ts de l'\u00c9tat dans les mus\u00e9es. Le jeu de donn\u00e9es mis ici \u00e0 disposition provient de la base Arcade , initi\u00e9e d\u00e8s 1973 et plus largement d\u00e9velopp\u00e9e dans les ann\u00e9es 1990. Cette base a connu de nombreuses \u00e9volutions, en te",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denomination",
+    "latitude": "georef.lat",
+    "longitude": "georef.lon",
+    "properties": {
+      "denomination": "denomination",
+      "departement": "departement",
+      "edifice_d_affectation": "edifice_d_affectation",
+      "genre_auteur": "genre_auteur",
+      "nom_auteur": "nom_auteur",
+      "prenom_auteur": "prenom_auteur",
+      "theme_represente": "theme_represente",
+      "titre": "titre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.basearcadeoeuvresmusees.3d1db7f9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "base Arcade oeuvres musees",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "base_arcade_oeuvres_musees",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "georef",
+    "homepage": "https://data.laregion.fr/explore/dataset/base_arcade_oeuvres_musees/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

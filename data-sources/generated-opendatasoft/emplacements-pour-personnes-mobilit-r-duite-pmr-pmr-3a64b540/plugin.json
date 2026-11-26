@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/pmr/exports/json?limit=5000"
+  },
+  "description": " Localisation des emplacements de stationnement Personnes \u00e0 Mobilit\u00e9 R\u00e9duite (PMR). Ces emplacements sont r\u00e9serv\u00e9s aux v\u00e9hicules ayant appos\u00e9s derri\u00e8re leur pare brise une Carte Mobilit\u00e9 Inclusion (CMI), mention stationnement, ou une carte de stationnement PMR ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "lib_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "coord_x": "coord_x",
+      "coord_y": "coord_y",
+      "lib_voie": "lib_voie",
+      "nb_places": "nb_places",
+      "no": "no",
+      "suffixe": "suffixe"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pmr.3a64b540",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Emplacements pour Personnes \u00e0 Mobilit\u00e9 R\u00e9duite (PMR)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pmr",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/pmr/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/arret_logique/exports/json?limit=5000"
+  },
+  "description": " Repr\u00e9sentation cartographique des arr\u00eats logiques tout mode (bus, Lin\u00e9o, TAD, m\u00e9tro, tramway, t\u00e9l\u00e9ph\u00e9rique, scolaire) du r\u00e9seau de transport en commun de Tiss\u00e9o en service et donn\u00e9es attributaires associ\u00e9es. L'arr\u00eat logique est une repr\u00e9sentation ponctuelle, correspondant au barycentre des arr\u00eats physiques de m\u00eame nom et de m\u00eame mode. Toutefois, les arr\u00eats physiques dont le mode est bus, Lin\u00e9o, scolaire, TAD constituent un seul arr\u00eat logique. L'arr\u00eat logique est snapp\u00e9 sur l'itin\u00e9raire, sauf pour le tramway o\u00f9 il est positionn\u00e9 entre les deux voies. Ce r\u00e9seau correspond au r\u00e9seau planifi\u00e9, tel que d\u00e9fini dans Hastus, solution logicielle de gestion du transport public. Il n\u2019est pas le reflet du r\u00e9seau en temps r\u00e9el qui, lui, \u00e9volue constamment pour tenir compte des contraintes de circulati",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_expl",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_expl": "code_expl",
+      "code_log": "code_log",
+      "conc_arret": "conc_arret",
+      "conc_ligne": "conc_ligne",
+      "nom_expl": "nom_expl",
+      "nom_log": "nom_log",
+      "x_log": "x_log",
+      "y_log": "y_log"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arretlogique.f33fa09f",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Tisseo - Arr\u00eats logiques",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arret_logique",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/arret_logique/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

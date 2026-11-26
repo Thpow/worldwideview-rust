@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/base-adresse-locale/exports/json?limit=5000"
+  },
+  "description": " La Base Adresse Nationale ( BAN ) est la base de donn\u00e9es de r\u00e9f\u00e9rence des adresses officiellement reconnues par l\u2019Administration. La compl\u00e9tude de cette base permet que les services soient d\u00e9livr\u00e9s au bon endroit. Cette base nationale est construite par l\u2019addition des Bases Adresses Locales (BAL) produites par les communes ou, par d\u00e9l\u00e9gation, par leur EPCI. La BAL de Toulouse M\u00e9tropole est structur\u00e9e en conformit\u00e9 avec le mod\u00e8le national de la BAN. Elle contient l\u2019ensemble des adresses postales des communes membres de Toulouse M\u00e9tropole. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "voie_nom",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "cle_interop": "cle_interop",
+      "commune_nom": "commune_nom",
+      "long": "long",
+      "numero": "numero",
+      "suffixe": "suffixe",
+      "voie_nom": "voie_nom",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.baseadresselocale.f62fd86c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Base Adresse Locale (data.toulouse-metropole.fr)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "base-adresse-locale",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/base-adresse-locale/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/accidents_corporels_cumul_en_intersection/exports/json?limit=5000"
+  },
+  "description": "Cette donn\u00e9e regroupe les accidents en intersection sur une p\u00e9riode de 5 ans. Il a \u00e9t\u00e9 d\u00e9cid\u00e9 de regrouper les accidents \u00e0 l'intersection la plus proche si celle-ci est \u00e0 moins de 30 m\u00e8tres, sinon l'accident est g\u00e9olocalis\u00e9 \u00e0 son emplacement initial. Pour plus d'informations sur la constitution de cette couche, consulter la rubrique g\u00e9n\u00e9alogie. Lors de la visualisation des cumuls d'accidents, il faut savoir que l'ann\u00e9e visible sur l'outil Timeline correspond \u00e0 l'ann\u00e9e de fin de la p\u00e9riode. Par exemple, si l'outil affiche l'ann\u00e9e 2018, alors les accidents concern\u00e9s par un regroupement sont ceux allant de l'ann\u00e9e 2014 \u00e0 2018. Les attributs pr\u00e9sents d\u00e9crivent la p\u00e9riode \u00e9tudi\u00e9e, le nombre d'accidents, le nombre de bless\u00e9s, de bless\u00e9s non hospitalis\u00e9s et le nombre de tu\u00e9s.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee_debut": "annee_debut",
+      "annee_fin": "annee_fin",
+      "gml_id": "gml_id",
+      "id": "id",
+      "nb_accident": "nb_accident",
+      "nb_bh": "nb_bh",
+      "nb_bnh": "nb_bnh",
+      "nb_tue": "nb_tue"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.accidentscorporelscumulenintersectio.ebe0e7a2",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "opendatasoft"
+  ],
+  "name": "Cumul sur 5 ans des accidents corporels en intersection",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "accidents_corporels_cumul_en_intersection",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/accidents_corporels_cumul_en_intersection/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

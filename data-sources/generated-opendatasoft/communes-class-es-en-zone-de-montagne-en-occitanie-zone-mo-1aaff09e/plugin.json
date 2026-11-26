@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/zone-montagne-occitanie/exports/json?limit=5000"
+  },
+  "description": "Le classement des communes en zone de montagne repose sur les dispositions du r\u00e8glement n\u00b01257/1999 du Conseil du 17 mai 1999 concernant le soutien au d\u00e9veloppement rural et plus particuli\u00e8rement sur son article 18 pour la montagne, et la directive 76/401/CEE du Conseil du 6 avril 1976 (d\u00e9termination pr\u00e9cise des crit\u00e8res pour le classement en France en zone de montagne). La zone de montagne est d\u00e9finie, par l'article 18 du r\u00e8glement 1257/99, comme se caract\u00e9risant par des handicaps li\u00e9s \u00e0 l\u2019altitude, \u00e0 la pente, et/ou au climat, qui ont pour effet de restreindre de fa\u00e7on cons\u00e9quente les possibilit\u00e9s d\u2019utilisation des terres et d\u2019augmenter de mani\u00e8re g\u00e9n\u00e9rale le co\u00fbt de tous les travaux. Cette liste de communes zones de montagne sert notamment au calcul de la dotation globale de fonctionnem",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_comm",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "id_rte500": "id_rte500",
+      "insee_comm": "insee_comm",
+      "insee_dep": "insee_dep",
+      "nom_comm": "nom_comm",
+      "objectid": "objectid",
+      "objectid_1": "objectid_1",
+      "statut": "statut",
+      "superficie": "superficie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonemontagneoccitanie.1aaff09e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Communes class\u00e9es en zone de montagne en Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zone-montagne-occitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/zone-montagne-occitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_giratoires-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Localisation des giratoires sur le territoire de Nantes M\u00e9tropole Localisation des giratoires. On trouve dans les attributs un renseignement sur la pr\u00e9sence ou non d\u2019un marquage d\u2019am\u00e9nagement cyclable. La donn\u00e9e est issue d\u2019un inventaire complet r\u00e9alis\u00e9 en 2020 et 2021. L\u2019inventaire a \u00e9t\u00e9 r\u00e9alis\u00e9 sur les espaces ouverts \u00e0 la circulation publique.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "amenagement_cycle": "amenagement_cycle",
+      "arrete": "arrete",
+      "commune": "commune",
+      "franchissable": "franchissable",
+      "gid": "gid",
+      "pole_gestion": "pole_gestion",
+      "quartier": "quartier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404giratoiresnantesmetropole.788d590f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Giratoires de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_giratoires-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_giratoires-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

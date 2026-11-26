@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/accidentologie0/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9es issues de l\u2019application nationale TRAxy (syst\u00e8me d\u2019information de l\u2019observatoire national interminist\u00e9riel \u00e0 la s\u00e9curit\u00e9 routi\u00e8re (ONISR)) Pour chaque accident corporel (soit un accident survenu sur une voie ouverte \u00e0 la circulation publique, impliquant au moins un v\u00e9hicule et ayant fait au moins une victime ayant n\u00e9cessit\u00e9 des soins), des saisies d\u2019information d\u00e9crivant l\u2019accident sont effectu\u00e9es par l\u2019unit\u00e9 des forces de l\u2019ordre (police, gendarmerie, etc.) qui est intervenue sur le lieu de l\u2019accident. Ces saisies sont rassembl\u00e9es dans une fiche intitul\u00e9e bulletin d\u2019analyse des accidents corporels. L\u2019ensemble de ces fiches constitue le fichier national des accidents corporels de la circulation dit \u00ab Fichier BAAC \u00bb administr\u00e9 par l\u2019Observatoire national interminist\u00e9riel de la s\u00e9cu",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_arrondissement",
+    "latitude": "coordonnes.lat",
+    "longitude": "coordonnes.lon",
+    "properties": {
+      "age": "age",
+      "annee": "annee",
+      "categorie": "categorie",
+      "com_arm_code": "com_arm_code",
+      "gravite": "gravite",
+      "idusager": "idusager",
+      "pv": "pv",
+      "victime_type": "victime_type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.accidentologie0.829e13b0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "opendatasoft"
+  ],
+  "name": "Accidentologie \u2014 base victimes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "accidentologie0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnes",
+    "homepage": "https://opendata.paris.fr/explore/dataset/accidentologie0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

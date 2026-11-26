@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/stationnement_velo_securise_gare/exports/json?limit=5000"
+  },
+  "description": " Stationnement v\u00e9lo s\u00e9curis\u00e9 dans les gares et haltes ferroviaires d'Occitanie ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_gare",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "box_indiv": "box_indiv",
+      "codeuic": "codeuic",
+      "date_maj": "date_maj",
+      "dep": "dep",
+      "lom": "lom",
+      "nom_gare": "nom_gare",
+      "region": "region",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationnementvelosecurisegare.4e334e39",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Stationnement v\u00e9lo s\u00e9curis\u00e9 en gare",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stationnement_velo_securise_gare",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/stationnement_velo_securise_gare/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

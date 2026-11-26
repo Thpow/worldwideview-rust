@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/d82b8650-3096-11ea-858f-a37e71869ad9-version-1/exports/json?limit=5000"
+  },
+  "description": " Localisation des radars p\u00e9dagogiques situ\u00e9s sur le territoire de la commune de Toulouse. Ces radars sont des outils d\u2019information et de rappel \u00e0 la r\u00e8gle dans un souci d\u2019am\u00e9lioration des conditions de s\u00e9curit\u00e9 routi\u00e8re. Ils n\u2019ont pas vocation \u00e0 apporter une quelconque sanction. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_insee": "code_insee",
+      "commune": "commune",
+      "debut_comptage": "debut_comptage",
+      "id": "id",
+      "lib_off": "lib_off",
+      "mot_dir": "mot_dir",
+      "sens_circulation": "sens_circulation"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.d82b8650309611ea858fa37e71869ad9vers.33105787",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Localisation des radars p\u00e9dagogiques",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "d82b8650-3096-11ea-858f-a37e71869ad9-version-1",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/d82b8650-3096-11ea-858f-a37e71869ad9-version-1/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_pataugeoires-nantes/exports/json?limit=5000"
+  },
+  "description": " Localisation des Pataugeoires de la ville de Nantes \u00c0 Nantes, 17 pataugeoires et trois aires de jeux d'eau sont ouvertes gratuitement \u00e0 la baignade dans les parcs et jardins et sur l\u2019espace public. Ces oasis de fra\u00eecheur, pl\u00e9biscit\u00e9es par les enfants, sont accessibles tout l'\u00e9t\u00e9 du 3 juin jusqu\u2019au 8 septembre. Pour plus d'informations vous pouvez consulter : https://metropole.nantes.fr/pataugeoires ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "designation": "designation",
+      "proprietaire": "proprietaire"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404pataugeoiresnantes.d33e62ad",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Pataugeoires de la ville de Nantes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_pataugeoires-nantes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_pataugeoires-nantes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

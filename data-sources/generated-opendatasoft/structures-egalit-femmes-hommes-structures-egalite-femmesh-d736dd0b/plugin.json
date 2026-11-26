@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/structures-egalite-femmeshommes/exports/json?limit=5000"
+  },
+  "description": " R\u00e9f\u00e9rentiel des structures toulousaines oeuvrant pour l'\u00e9galit\u00e9 femmes-hommes et pour les droits des femmes, par quartier. L'ensemble des structures ont ete renseign\u00e9, incluant celles ne recevant pas du public, auquel cas les champs relatifs a l.adresse sont NA. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geopoint.lat",
+    "longitude": "geopoint.lon",
+    "properties": {
+      "accueil": "accueil",
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "complement_d_adresse": "complement_d_adresse",
+      "ndeg_de_telephone": "ndeg_de_telephone",
+      "nom": "nom",
+      "sect": "sect"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.structuresegalitefemmeshommes.d736dd0b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Structures egalit\u00e9 femmes/hommes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "structures-egalite-femmeshommes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geopoint",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/structures-egalite-femmeshommes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

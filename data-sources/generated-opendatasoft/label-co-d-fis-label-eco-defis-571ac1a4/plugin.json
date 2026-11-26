@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/label_eco_defis/exports/json?limit=5000"
+  },
+  "description": " Ce label s\u2019adresse aux artisans et aux artisans-commer\u00e7ants qui souhaitent s\u2019engager et agir pour l\u2019environnement. Il vise la mise en place d\u2019actions concr\u00e8tes par les professionnels afin de limiter l\u2019impact environnemental de leurs activit\u00e9s. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_artisan",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "activites": "activites",
+      "commune": "commune",
+      "lien_photo": "lien_photo",
+      "metiers": "metiers",
+      "nom_artisan": "nom_artisan",
+      "rubrique": "rubrique",
+      "site_web": "site_web",
+      "temoignage": "temoignage"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.labelecodefis.571ac1a4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Label \u00e9co-d\u00e9fis",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "label_eco_defis",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/label_eco_defis/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

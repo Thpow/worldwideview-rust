@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/agriculture-registre-parcellaire-graphique-2016/exports/json?limit=5000"
+  },
+  "description": " Le registre parcellaire graphique (RPG) est une base de donn\u00e9es g\u00e9ographiques servant de r\u00e9f\u00e9rence \u00e0 l'instruction des aides de la politique agricole commune (PAC). Ce jeu de donn\u00e9es reprend les parcelles d\u00e9clar\u00e9es au titre sur le territoire de l'Eurom\u00e9tropole de Strasbourg pour la campagne 2016. Les donn\u00e9es indiquent pour chaque parcelle la culture principale et les \u00e9ventuelles cultures secondaires ou tertiaires. Le producteur de la donn\u00e9e source est l'Institut National de l'Information G\u00e9ographique et Foresti\u00e8re. Plus d'information \u00e0 partir du site data.gouv.fr ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id_parcel",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cde_cultu": "cde_cultu",
+      "code_group": "code_group",
+      "culture_d1": "culture_d1",
+      "culture_d2": "culture_d2",
+      "id_parcel": "id_parcel",
+      "lib_cul_d1": "lib_cul_d1",
+      "lib_cul_d2": "lib_cul_d2",
+      "lib_cultu": "lib_cultu"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.agricultureregistreparcellairegraphi.2f374244",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Agriculture - Registre parcellaire graphique 2016",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "agriculture-registre-parcellaire-graphique-2016",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/agriculture-registre-parcellaire-graphique-2016/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/perimetre_zfem/exports/json?limit=5000"
+  },
+  "description": " Il s\u2019agit d\u2019une zone g\u00e9ographique dans laquelle les v\u00e9hicules les plus polluants ne pourront plus circuler. Cette mesure demand\u00e9e par l\u2019\u00c9tat, en cons\u00e9quence de sa condamnation par la Cour Europ\u00e9enne, est impos\u00e9e \u00e0 toutes les grandes m\u00e9tropoles de France. Depuis le 1er mars 2022, Toulouse M\u00e9tropole dispose d\u2019une Zone \u00e0 Faibles \u00c9missions mobilit\u00e9 (ZFEm), c\u2019est-\u00e0-dire d\u2019un p\u00e9rim\u00e8tre au sein duquel la circulation des v\u00e9hicules les plus polluants sera progressivement restreinte. La zone comprend l\u2019int\u00e9rieur du p\u00e9riph\u00e9rique de Toulouse, dont une partie de la rocade Ouest et de la route d\u2019Auch, ainsi qu\u2019une petite partie de Colomiers et de Tournefeuille.\u00bb ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "url_site_information",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_debut": "date_debut",
+      "date_fin_init": "date_fin_init",
+      "id": "id",
+      "pl_critair": "pl_critair",
+      "vp_critair": "vp_critair",
+      "vp_horaires": "vp_horaires",
+      "vul_critair": "vul_critair",
+      "vul_horaires": "vul_horaires"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.perimetrezfem.be605d52",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tre Zone \u00e0 Faibles Emissions mobilit\u00e9 (ZFEm)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "perimetre_zfem",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/perimetre_zfem/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

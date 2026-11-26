@@ -1,4 +1,4 @@
-# 2019 Belgian MSP - Coastal protection experiments zone — bmsp coastal protection experiment zone (europa)
+# 2019 Belgian MSP - Coastal protection experiments zone — bmsp coastal protection experiment
 
 WorldWideView data-source package generated from a data.europa.eu distribution.
 

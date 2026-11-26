@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/entreprises_affiliees_fabrique_en_occitanie/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense les artisans et entreprises affili\u00e9s \u00e0 la marque r\u00e9gionale Fabriqu\u00e9 en Occitanie qui, depuis 2023, r\u00e9f\u00e9rence des milliers de produits dans tous les domaines de la vie quotidienne, en particulier : mode &amp; accessoires ; beaut\u00e9, bien-\u00eatre ; loisirs et mobilit\u00e9s ; maison, d\u00e9coration et artisanat d\u2019art. Vous trouverez la pr\u00e9sentation des produits en vous rendant sur le site https://www.fabrique-en-occitanie.fr/ Le jeu de donn\u00e9es suivant liste les produits r\u00e9f\u00e9renc\u00e9s https://data.laregion.fr/explore/dataset/produits_references_fabrique_en_occitanie/information/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commercial",
+    "latitude": "coordonnees_geographiques.lat",
+    "longitude": "coordonnees_geographiques.lon",
+    "properties": {
+      "adresse": "adresse",
+      "cedex_bp": "cedex_bp",
+      "code_postal": "code_postal",
+      "facebook": "facebook",
+      "nom_commercial": "nom_commercial",
+      "siret": "siret",
+      "site_web": "site_web",
+      "villecommune": "villecommune"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.entreprisesaffilieesfabriqueenoccita.c48c89f4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Artisans et entreprises affili\u00e9s \u00e0 la marque \"Fabriqu\u00e9 en Occitanie\"",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "entreprises_affiliees_fabrique_en_occitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geographiques",
+    "homepage": "https://data.laregion.fr/explore/dataset/entreprises_affiliees_fabrique_en_occitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

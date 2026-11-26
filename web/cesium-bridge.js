@@ -13,6 +13,10 @@ const colorCache = new Map();
 const DEFAULT_BILLBOARD_SCALE = 0.7;
 let selectedKey = null;
 let hoveredKey = null;
+let frameCount = 0;
+const R_WGS84_MIN = 6356752.0;
+const R2 = R_WGS84_MIN * R_WGS84_MIN;
+const STATIC_HORIZON_INTERVAL = 30;
 
 function cachedColor(css, fallback = Cesium.Color.CYAN) {
   if (!css) return fallback;
@@ -123,6 +127,27 @@ function applyPrimitiveHighlight(item, key) {
 function refreshHighlights() {
   for (const [key, item] of rendered.entries()) applyPrimitiveHighlight(item, key);
   if (viewer) viewer.scene.requestRender();
+}
+
+
+function updateHorizonCulling() {
+  if (!viewer || viewer.isDestroyed()) return;
+  frameCount += 1;
+  const cameraPosition = viewer.camera.positionWC;
+  const staticPass = frameCount % STATIC_HORIZON_INTERVAL === 0;
+  for (const [key, item] of rendered.entries()) {
+    const dynamic = (item.entity?.speed || 0) > 0;
+    if (!dynamic && !staticPass) continue;
+    const primitive = item.primitive;
+    if (!primitive || primitive.isDestroyed?.()) continue;
+    const shouldCull = !item.options?.disableManualHorizonCulling
+      || primitive.disableDepthTestDistance === Number.POSITIVE_INFINITY;
+    if (!shouldCull) continue;
+    const occluded = Cesium.Cartesian3.dot(primitive.position, cameraPosition) <= R2;
+    if (primitive.show !== !occluded) primitive.show = !occluded;
+    const label = labelRendered.get(key);
+    if (label) label.show = !occluded && (key === selectedKey || key === hoveredKey);
+  }
 }
 
 function pickedKey(picked) {
@@ -252,6 +277,7 @@ window.WwvCesiumBridge = {
     billboards = viewer.scene.primitives.add(new Cesium.BillboardCollection({ scene: viewer.scene }));
     labels = viewer.scene.primitives.add(new Cesium.LabelCollection({ scene: viewer.scene }));
     viewer.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(-30, 25, 18_000_000), duration: 0 });
+    viewer.scene.preRender.addEventListener(updateHorizonCulling);
     const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
     handler.setInputAction((movement) => {
       const key = pickedKey(viewer.scene.pick(movement.position));

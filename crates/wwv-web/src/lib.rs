@@ -193,6 +193,10 @@ struct FrontendState {
     feedback_open: bool,
     feedback_screenshots: Vec<String>,
     feedback_submitting: bool,
+    service_key_status: BTreeMap<String, String>,
+    service_key_errors: BTreeMap<String, String>,
+    service_key_generation: BTreeMap<String, u64>,
+    service_key_needs_reload: bool,
     floating_drag: Option<(String, bool, f64, f64)>,
 }
 
@@ -2794,11 +2798,37 @@ fn sync(state: &Rc<RefCell<FrontendState>>) {
     schedule_debounced_globe_state_sync(state);
 }
 
+fn apply_user_key_headers(headers: &web_sys::Headers) {
+    let Some(storage) = web_sys::window().and_then(|window| window.local_storage().ok().flatten())
+    else {
+        return;
+    };
+    for (storage_key, header_name) in [
+        ("wwv_key_google_maps", "X-User-Google-Key"),
+        ("wwv_key_nasa_firms", "X-User-Firms-Key"),
+    ] {
+        if let Some(value) = storage
+            .get_item(storage_key)
+            .ok()
+            .flatten()
+            .filter(|value| value.len() >= 20)
+        {
+            headers.set(header_name, &value).ok();
+        }
+    }
+}
+
 async fn fetch_json(url: &str) -> Result<Value, String> {
     let window = web_sys::window().ok_or("missing window")?;
-    let response_value = wasm_bindgen_futures::JsFuture::from(window.fetch_with_str(url))
-        .await
-        .map_err(|_| "fetch failed".to_string())?;
+    let headers = web_sys::Headers::new().map_err(|_| "headers unavailable")?;
+    apply_user_key_headers(&headers);
+    let init = web_sys::RequestInit::new();
+    init.set_method("GET");
+    init.set_headers(&headers);
+    let response_value =
+        wasm_bindgen_futures::JsFuture::from(window.fetch_with_str_and_init(url, &init))
+            .await
+            .map_err(|_| "fetch failed".to_string())?;
     let response: web_sys::Response = response_value.dyn_into().map_err(|_| "invalid response")?;
     let json_promise = response.json().map_err(|_| "json unavailable")?;
     let value = wasm_bindgen_futures::JsFuture::from(json_promise)
@@ -2812,6 +2842,7 @@ async fn post_json(url: &str, body: Value) -> Result<Value, String> {
     headers
         .set("Content-Type", "application/json")
         .map_err(|_| "header rejected")?;
+    apply_user_key_headers(&headers);
     let init = web_sys::RequestInit::new();
     init.set_method("POST");
     init.set_headers(&headers);
@@ -2843,6 +2874,7 @@ async fn patch_json(url: &str, body: Value) -> Result<Value, String> {
     headers
         .set("Content-Type", "application/json")
         .map_err(|_| "header rejected")?;
+    apply_user_key_headers(&headers);
     let init = web_sys::RequestInit::new();
     init.set_method("PATCH");
     init.set_headers(&headers);
@@ -2872,8 +2904,11 @@ async fn patch_json(url: &str, body: Value) -> Result<Value, String> {
 }
 
 async fn delete_json(url: &str) -> Result<Value, String> {
+    let headers = web_sys::Headers::new().map_err(|_| "headers unavailable")?;
+    apply_user_key_headers(&headers);
     let init = web_sys::RequestInit::new();
     init.set_method("DELETE");
+    init.set_headers(&headers);
     let response_value = wasm_bindgen_futures::JsFuture::from(
         web_sys::window()
             .ok_or("missing window")?
@@ -4943,6 +4978,7 @@ fn set_sidebar_tab(tab: &str) {
         ("favoritesTab", "tabFavorites", "favorites"),
         ("importTab", "tabImport", "import"),
         ("pluginsTab", "tabPlugins", "plugins"),
+        ("keysTab", "tabKeys", "keys"),
     ] {
         let active = tab == name;
         if let Some(element) = document().get_element_by_id(panel_id) {
@@ -4960,6 +4996,279 @@ fn set_sidebar_tab(tab: &str) {
     }
 }
 
+const SERVICE_KEY_DEFINITIONS: [(&str, &str); 2] = [
+    ("google_maps", "wwv_key_google_maps"),
+    ("nasa_firms", "wwv_key_nasa_firms"),
+];
+
+fn local_storage() -> Option<web_sys::Storage> {
+    web_sys::window()?.local_storage().ok()?
+}
+
+fn service_key_input(service: &str) -> Option<web_sys::HtmlInputElement> {
+    document()
+        .get_element_by_id(&format!("key-{service}"))
+        .and_then(|element| element.dyn_into::<web_sys::HtmlInputElement>().ok())
+}
+
+fn render_service_keys(state: &FrontendState) {
+    for (service, _) in SERVICE_KEY_DEFINITIONS {
+        let status = state
+            .service_key_status
+            .get(service)
+            .map(String::as_str)
+            .unwrap_or("idle");
+        let error = state.service_key_errors.get(service);
+        if let Some(element) = document()
+            .query_selector(&format!("[data-key-status='{service}']"))
+            .ok()
+            .flatten()
+        {
+            let text = match status {
+                "verifying" => "Verifying…".into(),
+                "valid" => "Key verified ✓".into(),
+                "invalid" => error.cloned().unwrap_or_else(|| "Invalid key".into()),
+                _ => error.cloned().unwrap_or_default(),
+            };
+            element.set_text_content(Some(&text));
+            element
+                .class_list()
+                .toggle_with_force("valid", status == "valid")
+                .ok();
+            element
+                .class_list()
+                .toggle_with_force("invalid", status == "invalid")
+                .ok();
+        }
+        if let Some(input) = service_key_input(service) {
+            let border = match status {
+                "valid" => "1px solid rgba(34,197,94,.5)",
+                "invalid" => "1px solid rgba(239,68,68,.5)",
+                _ => "",
+            };
+            if !border.is_empty() {
+                input.style().set_property("border", border).ok();
+            } else {
+                input.style().remove_property("border").ok();
+            }
+        }
+    }
+    if let Some(notice) = document().get_element_by_id("keysReloadNotice") {
+        notice
+            .class_list()
+            .toggle_with_force("hidden", !state.service_key_needs_reload)
+            .ok();
+    }
+}
+
+fn verify_service_key(state: Rc<RefCell<FrontendState>>, service: String) {
+    let Some(input) = service_key_input(&service) else {
+        return;
+    };
+    let key = input.value();
+    if key.len() < 20 {
+        return;
+    }
+    {
+        let mut borrowed = state.borrow_mut();
+        borrowed
+            .service_key_status
+            .insert(service.clone(), "verifying".into());
+        borrowed.service_key_errors.remove(&service);
+        render_service_keys(&borrowed);
+    }
+    spawn_local(async move {
+        let result = post_json(
+            "/api/keys/verify",
+            serde_json::json!({"service":service,"key":key}),
+        )
+        .await;
+        let mut borrowed = state.borrow_mut();
+        match result {
+            Ok(value) if value.get("valid").and_then(Value::as_bool) == Some(true) => {
+                borrowed
+                    .service_key_status
+                    .insert(service.clone(), "valid".into());
+                borrowed.service_key_errors.remove(&service);
+                if service == "google_maps" {
+                    borrowed.service_key_needs_reload = true;
+                }
+            }
+            Ok(value) => {
+                borrowed
+                    .service_key_status
+                    .insert(service.clone(), "invalid".into());
+                borrowed.service_key_errors.insert(
+                    service.clone(),
+                    value
+                        .get("error")
+                        .and_then(Value::as_str)
+                        .unwrap_or("Invalid key")
+                        .into(),
+                );
+            }
+            Err(error) => {
+                borrowed
+                    .service_key_status
+                    .insert(service.clone(), "invalid".into());
+                borrowed.service_key_errors.insert(service.clone(), error);
+            }
+        }
+        render_service_keys(&borrowed);
+    });
+}
+
+fn schedule_service_key_verify(state: Rc<RefCell<FrontendState>>, service: String) {
+    let generation = {
+        let mut borrowed = state.borrow_mut();
+        let generation = borrowed
+            .service_key_generation
+            .get(&service)
+            .copied()
+            .unwrap_or(0)
+            + 1;
+        borrowed
+            .service_key_generation
+            .insert(service.clone(), generation);
+        generation
+    };
+    let closure = Closure::<dyn FnMut()>::once(move || {
+        let current = state
+            .borrow()
+            .service_key_generation
+            .get(&service)
+            .copied()
+            .unwrap_or(0);
+        if current == generation {
+            verify_service_key(state, service);
+        }
+    });
+    let _ = web_sys::window()
+        .expect("window")
+        .set_timeout_with_callback_and_timeout_and_arguments_0(
+            closure.as_ref().unchecked_ref(),
+            800,
+        );
+    closure.forget();
+}
+
+fn wire_service_keys(state: &Rc<RefCell<FrontendState>>) {
+    if let Some(storage) = local_storage() {
+        for (service, storage_key) in SERVICE_KEY_DEFINITIONS {
+            if let Some(input) = service_key_input(service) {
+                input.set_value(
+                    &storage
+                        .get_item(storage_key)
+                        .ok()
+                        .flatten()
+                        .unwrap_or_default(),
+                );
+            }
+        }
+    }
+    for (service, storage_key) in SERVICE_KEY_DEFINITIONS {
+        if let Some(input) = service_key_input(service) {
+            let input_state = state.clone();
+            let service_name = service.to_owned();
+            let storage_key = storage_key.to_owned();
+            let oninput = Closure::<dyn FnMut()>::new(move || {
+                let Some(input) = service_key_input(&service_name) else {
+                    return;
+                };
+                let value = input.value();
+                if let Some(storage) = local_storage() {
+                    if value.is_empty() {
+                        storage.remove_item(&storage_key).ok();
+                    } else {
+                        storage.set_item(&storage_key, &value).ok();
+                    }
+                }
+                {
+                    let mut borrowed = input_state.borrow_mut();
+                    borrowed
+                        .service_key_status
+                        .insert(service_name.clone(), "idle".into());
+                    borrowed.service_key_errors.remove(&service_name);
+                    render_service_keys(&borrowed);
+                }
+                if value.len() >= 20 {
+                    schedule_service_key_verify(input_state.clone(), service_name.clone());
+                }
+            });
+            input.set_oninput(Some(oninput.as_ref().unchecked_ref()));
+            oninput.forget();
+            if input.value().len() >= 20 {
+                verify_service_key(state.clone(), service.to_owned());
+            }
+        }
+    }
+    if let Some(panel) = document().get_element_by_id("keysTab") {
+        let click_state = state.clone();
+        let onclick =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                let Some(target) = event.target() else { return };
+                let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+                    return;
+                };
+                if let Ok(Some(button)) = element.closest("[data-key-visible]") {
+                    let Some(service) = button.get_attribute("data-key-visible") else {
+                        return;
+                    };
+                    if let Some(input) = service_key_input(&service) {
+                        let visible = input.type_() == "text";
+                        input.set_type(if visible { "password" } else { "text" });
+                        button.set_text_content(Some(if visible { "Show" } else { "Hide" }));
+                    }
+                    return;
+                }
+                if let Ok(Some(button)) = element.closest("[data-key-verify]") {
+                    if let Some(service) = button.get_attribute("data-key-verify") {
+                        verify_service_key(click_state.clone(), service);
+                    }
+                }
+            });
+        let _ = panel.add_event_listener_with_callback("click", onclick.as_ref().unchecked_ref());
+        onclick.forget();
+    }
+    if let Some(button) = document()
+        .get_element_by_id("keysClearAll")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let clear_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            if let Some(storage) = local_storage() {
+                for (_, key) in SERVICE_KEY_DEFINITIONS {
+                    storage.remove_item(key).ok();
+                }
+            }
+            for (service, _) in SERVICE_KEY_DEFINITIONS {
+                if let Some(input) = service_key_input(service) {
+                    input.set_value("");
+                }
+            }
+            let mut borrowed = clear_state.borrow_mut();
+            borrowed.service_key_status.clear();
+            borrowed.service_key_errors.clear();
+            render_service_keys(&borrowed);
+        });
+        button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Some(button) = document()
+        .get_element_by_id("keysReloadButton")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            if let Some(window) = web_sys::window() {
+                window.location().reload().ok();
+            }
+        });
+        button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    render_service_keys(&state.borrow());
+}
+
 fn wire_imagery_panel(state: &Rc<RefCell<FrontendState>>) {
     for (id, tab) in [
         ("tabLayers", "layers"),
@@ -4967,6 +5276,7 @@ fn wire_imagery_panel(state: &Rc<RefCell<FrontendState>>) {
         ("tabFavorites", "favorites"),
         ("tabImport", "import"),
         ("tabPlugins", "plugins"),
+        ("tabKeys", "keys"),
     ] {
         if let Some(button) = document().get_element_by_id(id) {
             let onclick = Closure::<dyn FnMut()>::new(move || set_sidebar_tab(tab));
@@ -6149,6 +6459,7 @@ async fn push_globe_state(state: Rc<RefCell<FrontendState>>, session_id: String)
         return;
     };
     let _ = headers.set("Content-Type", "application/json");
+    apply_user_key_headers(&headers);
     let init = web_sys::RequestInit::new();
     init.set_method("POST");
     init.set_headers(&headers);
@@ -6433,6 +6744,7 @@ pub fn start() {
     wire_plugin_management(&state);
     wire_data_config_panel(&state);
     wire_feedback(&state);
+    wire_service_keys(&state);
     wire_floating_streams(&state);
     set_config_tab("intel");
     let plugins_state = state.clone();

@@ -38,6 +38,7 @@
           <button id="tabFavorites" class="panel-tab" type="button" title="Favorites">Favorites</button>
           <button id="tabImport" class="panel-tab" type="button" title="Import">Import</button>
           <button id="tabPlugins" class="panel-tab" type="button" title="Plugins">Plugins</button>
+          <button id="tabKeys" class="panel-tab" type="button" title="API Keys">Keys</button>
         </div>
         <div id="layersTab" class="sidebar-tab">
           <div class="panel-header">
@@ -53,6 +54,14 @@
         </div>
         <div id="favoritesTab" class="sidebar-tab hidden"><div id="favoritesList" class="favorites-list"></div></div>
         <div id="pluginsTab" class="sidebar-tab hidden"><div id="pluginList" class="plugin-list"></div></div>
+        <div id="keysTab" class="sidebar-tab hidden">
+          <div class="keys-section"><div class="keys-title">Service Keys</div><div class="keys-help">Optional — if set, your key is used instead of the shared default. Keys are stored only in your browser.</div>
+            <div class="key-row" data-key-service="google_maps"><label>Google Maps API Key</label><div class="key-input-row"><input id="key-google_maps" type="password" placeholder="AIza..." autocomplete="new-password" /><button type="button" data-key-visible="google_maps">Show</button><button type="button" data-key-verify="google_maps">Verify</button></div><div class="key-status" data-key-status="google_maps"></div></div>
+            <div class="key-row" data-key-service="nasa_firms"><label>NASA FIRMS API Key</label><div class="key-input-row"><input id="key-nasa_firms" type="password" placeholder="Enter your FIRMS MAP_KEY" autocomplete="new-password" /><button type="button" data-key-visible="nasa_firms">Show</button><button type="button" data-key-verify="nasa_firms">Verify</button></div><div class="key-status" data-key-status="nasa_firms"></div></div>
+            <div id="keysReloadNotice" class="keys-reload hidden"><span>Google Maps key updated. Reload required.</span><button id="keysReloadButton" type="button">Reload</button></div>
+            <button id="keysClearAll" class="keys-clear" type="button">Clear All Keys</button>
+          </div>
+        </div>
         <div id="importTab" class="sidebar-tab hidden"><button id="openGeojsonImport" class="geojson-btn geojson-btn--primary" type="button">+ Import GeoJSON</button><div id="importedLayerList" class="geojson-layer-list"></div></div>
         <div id="imageryTab" class="sidebar-tab hidden">
           <div class="imagery-picker">
@@ -176,8 +185,8 @@
       </footer>
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
-    <script src="/cesium-bridge.js?v=0.93.0"></script>
+    <script src="/cesium-bridge.js?v=0.94.0"></script>
     <script src="/api/public-config.js"></script>
-    <script type="module" src="/app.js?v=0.93.0"></script>
+    <script type="module" src="/app.js?v=0.94.0"></script>
   </body>
 </html>

@@ -5,7 +5,7 @@
 //! live in Rust. JavaScript is limited to a narrow Cesium bridge.
 
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
+use serde_json::{json, Value};
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::rc::Rc;
@@ -149,6 +149,7 @@ struct FrontendState {
     layer_renderings: BTreeMap<String, RenderingConfig>,
     filter_definitions: BTreeMap<String, Vec<FilterDefinition>>,
     catalog_manifests: BTreeMap<String, ManifestSummary>,
+    inactive_source_ids: std::collections::BTreeSet<String>,
     dynamic_plugins: BTreeMap<String, DynamicPluginMeta>,
     alert_rules: Vec<Value>,
     alert_definitions: BTreeMap<String, Vec<AlertFieldDefinition>>,
@@ -3391,21 +3392,44 @@ fn wire_marketplace_focus_sync(state: &Rc<RefCell<FrontendState>>) {
     onfocus.forget();
 }
 
+fn render_source_catalog(state: &FrontendState) {
+    let Some(select) = document().get_element_by_id("sourceCatalogSelect") else {
+        return;
+    };
+    let mut html = String::from("<option value=\"\">Activate a data source…</option>");
+    for id in &state.inactive_source_ids {
+        let Some(manifest) = state.catalog_manifests.get(id) else {
+            continue;
+        };
+        html.push_str(&format!(
+            "<option value=\"{}\">{}</option>",
+            escape_html(id),
+            escape_html(&manifest.name)
+        ));
+    }
+    select.set_inner_html(&html);
+}
+
 async fn refresh_layers(state: Rc<RefCell<FrontendState>>) {
-    let active_source_ids = fetch_json("/api/data-sources/catalog")
-        .await
-        .ok()
-        .and_then(|catalog| catalog.get("activeIds").and_then(Value::as_array).cloned())
-        .unwrap_or_default()
-        .into_iter()
-        .filter_map(|id| id.as_str().map(str::to_owned))
-        .collect::<std::collections::BTreeSet<_>>();
+    let catalog = fetch_json("/api/data-sources/catalog").await.ok();
+    let catalog_ids = |name: &str| {
+        catalog
+            .as_ref()
+            .and_then(|catalog| catalog.get(name).and_then(Value::as_array).cloned())
+            .unwrap_or_default()
+            .into_iter()
+            .filter_map(|id| id.as_str().map(str::to_owned))
+            .collect::<std::collections::BTreeSet<_>>()
+    };
+    let active_source_ids = catalog_ids("activeIds");
+    let inactive_source_ids = catalog_ids("inactiveIds");
     match fetch_json("/api/layers").await {
         Ok(Value::Array(rows)) => {
             let manifests = rows
                 .into_iter()
                 .filter_map(|row| serde_json::from_value::<ManifestSummary>(row).ok())
                 .collect::<Vec<_>>();
+            state.borrow_mut().inactive_source_ids = inactive_source_ids;
             for manifest in &manifests {
                 let mut borrowed = state.borrow_mut();
                 let native_or_active = matches!(manifest.id.as_str(), "earthquakes" | "iss")
@@ -3425,6 +3449,7 @@ async fn refresh_layers(state: Rc<RefCell<FrontendState>>) {
                     .catalog_manifests
                     .insert(manifest.id.clone(), manifest.clone());
             }
+            render_source_catalog(&state.borrow());
             publish_state_catalog(state.clone()).await;
             sync(&state);
         }
@@ -4160,6 +4185,38 @@ pub fn start() {
                 sync(&click_state);
             });
         if let Some(element) = list.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
+
+    if let Some(button) = document().get_element_by_id("sourceActivateButton") {
+        let activate_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            let Some(select) = document().get_element_by_id("sourceCatalogSelect") else {
+                return;
+            };
+            let Some(select) = select.dyn_ref::<web_sys::HtmlSelectElement>() else {
+                return;
+            };
+            let source_id = select.value();
+            if source_id.is_empty() {
+                return;
+            }
+            let activation_state = activate_state.clone();
+            spawn_local(async move {
+                match post_json(
+                    &format!("/api/data-sources/{source_id}/activate"),
+                    json!({}),
+                )
+                .await
+                {
+                    Ok(_) => refresh_layers(activation_state).await,
+                    Err(err) => warn(&format!("source activation failed: {err}")),
+                }
+            });
+        });
+        if let Some(element) = button.dyn_ref::<web_sys::HtmlElement>() {
             element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
         }
         onclick.forget();

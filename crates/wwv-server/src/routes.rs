@@ -9,7 +9,7 @@ use crate::public_data_routes::public_data_router;
 use crate::state::AppState;
 use crate::user_routes::user_router;
 use crate::ws::stream_events;
-use axum::extract::{Query, State};
+use axum::extract::{Path, Query, State};
 use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
 use axum::response::sse::{Event, KeepAlive, Sse};
 use axum::response::Json;
@@ -24,6 +24,10 @@ use tower_http::services::ServeDir;
 use tower_http::set_header::SetResponseHeaderLayer;
 use tower_http::trace::TraceLayer;
 use wwv_core::{BoundingBox, EntitySummary, GeoEntity, PluginManifest};
+use wwv_ingest::{
+    external_source_roots, load_external_sources, spawn_source_polling, EntitySource,
+    SourceRegistration,
+};
 
 pub fn router(state: AppState) -> Router {
     Router::new()
@@ -42,6 +46,10 @@ pub fn router(state: AppState) -> Router {
                 .route("/api/layers", get(layers))
                 .route("/api/plugins/manifests", get(layers))
                 .route("/api/data-sources/catalog", get(data_source_catalog))
+                .route(
+                    "/api/data-sources/{id}/activate",
+                    post(activate_data_source),
+                )
                 .route("/api/entities/summary", get(entity_summary))
                 .route("/api/v1/entities/search", get(search_entities))
                 .route("/api/v1/entities/region", get(region_entities))
@@ -100,7 +108,103 @@ async fn entity_summary(State(state): State<AppState>) -> Json<EntitySummary> {
 }
 
 async fn data_source_catalog(State(state): State<AppState>) -> Json<Value> {
-    Json(state.data_source_catalog.as_ref().clone())
+    let mut catalog = state.data_source_catalog.as_ref().clone();
+    let activated: Vec<String> = state
+        .activated_source_ids
+        .read()
+        .expect("activated sources poisoned")
+        .iter()
+        .cloned()
+        .collect();
+    if !activated.is_empty() {
+        if let Some(active) = catalog.get_mut("activeIds").and_then(Value::as_array_mut) {
+            for id in &activated {
+                if !active.iter().any(|existing| existing.as_str() == Some(id)) {
+                    active.push(json!(id));
+                }
+            }
+        }
+        if let Some(inactive) = catalog.get_mut("inactiveIds").and_then(Value::as_array_mut) {
+            inactive.retain(|id| {
+                id.as_str()
+                    .is_none_or(|id| !activated.contains(&id.to_owned()))
+            });
+        }
+        if let Some(object) = catalog.as_object_mut() {
+            let active_count = object
+                .get("activeIds")
+                .and_then(Value::as_array)
+                .map_or(0, Vec::len);
+            let inactive_count = object
+                .get("inactiveIds")
+                .and_then(Value::as_array)
+                .map_or(0, Vec::len);
+            object.insert("activeCount".into(), json!(active_count));
+            object.insert("inactiveCount".into(), json!(inactive_count));
+        }
+    }
+    Json(catalog)
+}
+
+async fn activate_data_source(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Path(source_id): Path<String>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    if authenticate_request(&state, &headers).await.is_none() {
+        return Err(api_error(
+            StatusCode::UNAUTHORIZED,
+            "Authentication required",
+        ));
+    }
+    if state
+        .data_source_catalog
+        .get("activeIds")
+        .and_then(Value::as_array)
+        .is_some_and(|ids| ids.iter().any(|id| id.as_str() == Some(&source_id)))
+    {
+        return Ok(Json(json!({"status":"active","pluginId":source_id})));
+    }
+    if state
+        .data_source_catalog
+        .get("disabledIds")
+        .and_then(Value::as_array)
+        .is_some_and(|ids| ids.iter().any(|id| id.as_str() == Some(&source_id)))
+    {
+        return Err(api_error(StatusCode::CONFLICT, "Data source is disabled"));
+    }
+    {
+        let mut activated = state
+            .activated_source_ids
+            .write()
+            .expect("activated sources poisoned");
+        if !activated.insert(source_id.clone()) {
+            return Ok(Json(json!({"status":"active","pluginId":source_id})));
+        }
+    }
+    let external = external_source_roots()
+        .iter()
+        .flat_map(|root| load_external_sources(root))
+        .find(|source| source.source.manifest().id == source_id);
+    let Some(external) = external else {
+        state
+            .activated_source_ids
+            .write()
+            .expect("activated sources poisoned")
+            .remove(&source_id);
+        return Err(api_error(StatusCode::NOT_FOUND, "Data source not found"));
+    };
+    spawn_source_polling(
+        SourceRegistration {
+            source: external.source,
+            interval: external.interval,
+            enabled: true,
+        },
+        state.store.clone(),
+        state.bus.clone(),
+        std::sync::Arc::new(tokio::sync::Semaphore::new(1)),
+    );
+    Ok(Json(json!({"status":"activating","pluginId":source_id})))
 }
 
 #[derive(Debug, Serialize)]

@@ -13,7 +13,7 @@ pub use external::{
     ExternalRegistrationReport, ExternalSource,
 };
 pub use iss::IssPositionSource;
-pub use scheduler::{IngestScheduler, SourceRegistration};
+pub use scheduler::{spawn_source_polling, IngestScheduler, SourceRegistration};
 pub use support::HttpSource;
 pub use usgs::UsgsEarthquakeSource;
 

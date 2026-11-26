@@ -1,6 +1,6 @@
 use chrono::Utc;
 use serde_json::Value;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, RwLock};
 use std::time::Instant;
 use wwv_core::{DataBus, EntityStore, LayerEvent, PluginManifest, SeederHealth};
@@ -23,6 +23,7 @@ pub struct AppState {
     pub bus: DataBus,
     pub manifests: Arc<Vec<PluginManifest>>,
     pub data_source_catalog: Arc<Value>,
+    pub activated_source_ids: Arc<RwLock<HashSet<String>>>,
     pub commands: Arc<RwLock<Vec<Value>>>,
     pub globe_states: Arc<RwLock<HashMap<(String, String), GlobeSessionState>>>,
     pub command_queues: Arc<RwLock<HashMap<(String, String), Vec<QueuedGlobeCommand>>>>,
@@ -46,6 +47,7 @@ impl AppState {
             bus: DataBus::default(),
             manifests: Arc::new(manifests),
             data_source_catalog: Arc::new(Value::Null),
+            activated_source_ids: Arc::new(RwLock::new(HashSet::new())),
             commands: Arc::new(RwLock::new(vec![])),
             globe_states: Arc::new(RwLock::new(HashMap::new())),
             command_queues: Arc::new(RwLock::new(HashMap::new())),

@@ -118,21 +118,17 @@ def main():
         directory = OUT / slug
         directory.mkdir(parents=True, exist_ok=True)
         (directory / "plugin.json").write_text(json.dumps(source, indent=2, sort_keys=True) + "\n")
-        readme = f"""# {source['name']}
-
-    WorldWideView Rust data-source package for `{source['id']}`.
-
-    {source['description']}
-
-    - Upstream: {source['x-wwv-source']['homepage']}
-    - Runtime contract: `plugin.json`
-    - Format adapter: `{source['dataSource']['format']}`
-    - Poll interval: {source['dataSource']['pollInterval']} ms
-
-    This directory is deliberately repo-ready. To use it as a standalone private repository, copy or split this directory into a repository, clone that repository under a WorldWideView Rust `data-sources/` directory (or another directory listed in `WWV_DATA_SOURCE_DIRS`), and restart `wwv-server`. The Rust ingestion runtime validates the manifest, applies the format adapter, polls the upstream source, normalizes entities into the upstream `GeoEntity` contract, indexes them, and streams them to the globe.
-
-    No credentials are committed here. Keyed sources declare required environment variables in `plugin.json`.
-    """
+        readme = (
+            f"# {source['name']}\n\n"
+            f"WorldWideView Rust data-source package for `{source['id']}`.\n\n"
+            f"{source['description']}\n\n"
+            f"- Upstream: {source['x-wwv-source']['homepage']}\n"
+            f"- Runtime contract: `plugin.json`\n"
+            f"- Format adapter: `{source['dataSource']['format']}`\n"
+            f"- Poll interval: {source['dataSource']['pollInterval']} ms\n\n"
+            "This directory is deliberately repo-ready. To use it as a standalone private repository, copy or split this directory into a repository, clone that repository under a WorldWideView Rust `data-sources/` directory (or another directory listed in `WWV_DATA_SOURCE_DIRS`), and restart `wwv-server`. The Rust ingestion runtime validates the manifest, applies the format adapter, polls the upstream source, normalizes entities into the upstream `GeoEntity` contract, indexes them, and streams them to the globe.\n\n"
+            "No credentials are committed here. Keyed sources declare required environment variables in `plugin.json`.\n"
+        )
         (directory / "README.md").write_text(readme)
 
     index = {

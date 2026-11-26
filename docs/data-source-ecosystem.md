@@ -47,6 +47,10 @@ WWV_INGEST_CONCURRENCY=8
 
 Default activation is `core` because `all` may mean 1000+ independent network feeds. Generated and community sources are fully integrated and discoverable in the manifest catalog, but polling is opt-in so operators control bandwidth, rate limits, memory, and entity budgets. `WWV_ENABLED_SOURCES` can activate individual generated/community sources without enabling a whole profile.
 
+## Runtime catalog state
+
+`GET /api/data-sources/catalog` returns the configured source roots/profile plus `activeIds`, `inactiveIds`, `disabledIds`, and counts. Inactive IDs are still present in `/api/plugins/manifests` for discovery; only active IDs are polled.
+
 ## Repository-per-source layout
 
 A source repository contains at minimum:

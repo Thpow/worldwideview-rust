@@ -10,7 +10,7 @@ use wwv_core::{GeoEntity, PluginManifest};
 
 pub use external::{
     external_source_roots, load_external_sources, load_source_package, register_external_sources,
-    ExternalSource,
+    ExternalRegistrationReport, ExternalSource,
 };
 pub use iss::IssPositionSource;
 pub use scheduler::{IngestScheduler, SourceRegistration};

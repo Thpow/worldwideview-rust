@@ -252,13 +252,23 @@ pub fn external_source_roots() -> Vec<PathBuf> {
         .collect()
 }
 
+#[derive(Debug, Clone, Default)]
+pub struct ExternalRegistrationReport {
+    pub total_discovered: usize,
+    pub active_ids: Vec<String>,
+    pub inactive_ids: Vec<String>,
+    pub disabled_ids: Vec<String>,
+}
+
 /// Register external source packages with environment-driven activation controls.
 ///
 /// `WWV_DATA_SOURCE_PROFILE` is `core` by default: first-party curated packages
 /// under `data-sources/core`. Use `generated`, `all`, or comma-separated profiles.
 /// `WWV_ENABLED_SOURCES` and `WWV_DISABLED_SOURCES` accept comma-separated plugin ids
 /// and override profile inclusion/exclusion.
-pub fn register_external_sources(scheduler: &mut crate::IngestScheduler) -> usize {
+pub fn register_external_sources(
+    scheduler: &mut crate::IngestScheduler,
+) -> ExternalRegistrationReport {
     let profile_raw = std::env::var("WWV_DATA_SOURCE_PROFILE").unwrap_or_else(|_| "core".into());
     let profiles: Vec<&str> = profile_raw.split(',').map(str::trim).collect();
     let explicit_enabled = std::env::var("WWV_ENABLED_SOURCES").ok().map(|raw| {
@@ -279,21 +289,27 @@ pub fn register_external_sources(scheduler: &mut crate::IngestScheduler) -> usiz
         })
         .unwrap_or_default();
 
-    let mut count = 0;
+    let mut report = ExternalRegistrationReport::default();
     for root in external_source_roots() {
         for external in load_external_sources(&root) {
             let id = external.source.manifest().id.clone();
+            report.total_discovered += 1;
             if disabled.iter().any(|disabled_id| disabled_id == &id) {
+                report.disabled_ids.push(id);
                 continue;
             }
             let path = external.package_path.to_string_lossy();
             let profile_match = profiles.iter().any(|profile| {
                 *profile == "all"
-                    || (*profile == "core" && path.contains("/core/"))
-                    || (*profile == "generated" && path.contains("/generated/"))
-                    || (*profile == "community" && path.contains("/community/"))
-                    || (!matches!(*profile, "core" | "generated" | "community")
-                        && path.contains(&format!("/{profile}/")))
+                    || path.split('/').any(|component| {
+                        component == *profile
+                            || component
+                                .strip_prefix(profile)
+                                .is_some_and(|suffix| suffix.starts_with('-'))
+                            || component
+                                .strip_prefix("generated-")
+                                .is_some_and(|suffix| suffix == *profile)
+                    })
             });
             let explicit_match = explicit_enabled
                 .as_ref()
@@ -305,11 +321,13 @@ pub fn register_external_sources(scheduler: &mut crate::IngestScheduler) -> usiz
                 enabled: active,
             });
             if active {
-                count += 1;
+                report.active_ids.push(id);
+            } else {
+                report.inactive_ids.push(id);
             }
         }
     }
-    count
+    report
 }
 
 #[cfg(test)]

@@ -3,6 +3,7 @@ pub mod entity;
 pub mod manifest;
 pub mod spatial;
 pub mod store;
+pub mod validation;
 
 pub use bus::{DataBus, LayerEvent};
 pub use entity::{GeoEntity, GeoPosition};
@@ -12,3 +13,4 @@ pub use manifest::{
 };
 pub use spatial::{haversine_meters, BoundingBox};
 pub use store::{EntityStore, EntitySummary};
+pub use validation::{validate_manifest_value, ValidationResult};

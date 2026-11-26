@@ -31,12 +31,19 @@
           <strong id="entityCount">0</strong>
         </div>
       </aside>
+      <aside id="detailsPanel" class="hud details hidden" aria-label="Selected entity details">
+        <div class="panel-header">
+          <p class="eyebrow">Entity intel</p>
+          <button id="detailsClose" type="button">Close</button>
+        </div>
+        <pre id="detailsContent"></pre>
+      </aside>
       <footer class="hud attribution">
         Rust/WASM app · Rust API · CesiumJS interop · Natural Earth II imagery
       </footer>
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
     <script src="/cesium-bridge.js"></script>
-    <script type="module" src="/app.js"></script>
+    <script type="module" src="/app.js?v=0.26.0"></script>
   </body>
 </html>

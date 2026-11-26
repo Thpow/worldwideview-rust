@@ -1,17 +1,20 @@
 /* tslint:disable */
 /* eslint-disable */
 
+export function selectEntity(key: string): void;
+
 export function start(): void;
 
 export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
 
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
+    readonly selectEntity: (a: number, b: number) => void;
     readonly start: () => void;
-    readonly __wasm_bindgen_func_elem_690: (a: number, b: number, c: number, d: any) => void;
-    readonly __wasm_bindgen_func_elem_153: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_153_3: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_156: (a: number, b: number) => void;
+    readonly __wasm_bindgen_func_elem_717: (a: number, b: number, c: number, d: any) => void;
+    readonly __wasm_bindgen_func_elem_159: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_159_4: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_162: (a: number, b: number) => void;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_export3: (a: number, b: number, c: number) => void;

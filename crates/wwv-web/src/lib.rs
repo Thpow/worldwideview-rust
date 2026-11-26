@@ -36,6 +36,8 @@ extern "C" {
     fn remove_entity(key: &str);
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = clearEntities)]
     fn clear_entities();
+    #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = setHighlight)]
+    fn set_highlight(selected: &str, hovered: &str);
     #[wasm_bindgen(js_namespace = console)]
     fn warn(value: &str);
 }
@@ -157,6 +159,10 @@ impl FrontendState {
     }
 }
 
+thread_local! {
+    static APP_STATE: RefCell<Option<Rc<RefCell<FrontendState>>>> = const { RefCell::new(None) };
+}
+
 fn document() -> web_sys::Document {
     web_sys::window()
         .expect("window")
@@ -225,8 +231,66 @@ fn render_entities(state: &FrontendState) {
     sync_entities(value);
 }
 
+fn render_details(state: &FrontendState) {
+    let Some(panel) = document().get_element_by_id("detailsPanel") else {
+        return;
+    };
+    let classes = panel.class_list();
+    let Some(entity) = state.store.selected_entity.as_ref() else {
+        let _ = classes.add_1("hidden");
+        set_text("detailsContent", "");
+        return;
+    };
+    let _ = classes.remove_1("hidden");
+    let properties =
+        serde_json::to_string_pretty(&entity.properties).unwrap_or_else(|_| "{}".into());
+    let details = format!(
+        "{}
+
+Plugin
+{}
+
+Entity ID
+{}
+
+Position
+lat {:.5} · lon {:.5}
+alt {}
+
+Motion
+heading {} · speed {}
+
+Timestamp
+{}
+
+Properties
+{}",
+        entity.label.as_deref().unwrap_or("Unnamed entity"),
+        entity.plugin_id,
+        entity.id,
+        entity.latitude,
+        entity.longitude,
+        entity
+            .altitude
+            .map(|value| format!("{value:.0} m"))
+            .unwrap_or_else(|| "—".into()),
+        entity
+            .heading
+            .map(|value| format!("{value:.1}°"))
+            .unwrap_or_else(|| "—".into()),
+        entity
+            .speed
+            .map(|value| format!("{value:.1}"))
+            .unwrap_or_else(|| "—".into()),
+        entity.timestamp.to_rfc3339(),
+        properties
+    );
+    set_text("detailsContent", &details);
+}
+
 fn render_ui(state: &FrontendState) {
     set_text("entityCount", &state.entity_count().to_string());
+    render_details(state);
     let Some(list) = document().get_element_by_id("layerList") else {
         return;
     };
@@ -438,10 +502,42 @@ fn connect(state: Rc<RefCell<FrontendState>>) {
     Box::leak(Box::new(socket));
 }
 
+#[wasm_bindgen(js_name = selectEntity)]
+pub fn select_entity(key: String) {
+    APP_STATE.with(|slot| {
+        let Some(state) = slot.borrow().as_ref().cloned() else {
+            return;
+        };
+        if key.is_empty() {
+            state.borrow_mut().store.set_selected_entity(None);
+        } else {
+            let selected = {
+                let borrowed = state.borrow();
+                borrowed
+                    .entities()
+                    .into_iter()
+                    .find(|entity| FrontendState::key(entity) == key)
+                    .cloned()
+            };
+            state.borrow_mut().store.set_selected_entity(selected);
+        }
+        sync(&state);
+        let selected_key = state
+            .borrow()
+            .store
+            .selected_entity
+            .as_ref()
+            .map(FrontendState::key)
+            .unwrap_or_default();
+        set_highlight(&selected_key, "");
+    });
+}
+
 #[wasm_bindgen(start)]
 pub fn start() {
     init_globe();
     let state = Rc::new(RefCell::new(FrontendState::default()));
+    APP_STATE.with(|slot| *slot.borrow_mut() = Some(state.clone()));
     let refresh_state = state.clone();
     spawn_local(async move { refresh_layers(refresh_state).await });
     if let Some(button) = document().get_element_by_id("refreshButton") {
@@ -488,6 +584,17 @@ pub fn start() {
                 sync(&click_state);
             });
         if let Some(element) = list.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
+    if let Some(button) = document().get_element_by_id("detailsClose") {
+        let click_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            select_entity(String::new());
+            sync(&click_state);
+        });
+        if let Some(element) = button.dyn_ref::<web_sys::HtmlElement>() {
             element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
         }
         onclick.forget();

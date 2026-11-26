@@ -75,10 +75,30 @@ button:hover { background: rgba(255,255,255,0.14); }
 .layer-toggle.active { color: var(--cyan); border-color: rgba(34, 211, 238, 0.45); background: rgba(34, 211, 238, 0.12); }
 .summary { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); }
 .summary strong { color: var(--text); font: 20px ui-monospace, monospace; }
+
+.details {
+  top: 104px;
+  right: 18px;
+  width: 340px;
+  max-height: calc(100vh - 150px);
+  padding: 16px;
+  overflow: auto;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+.details.hidden { opacity: 0; pointer-events: none; transform: translateX(12px); }
+.details pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text);
+  font: 11px/1.55 ui-monospace, monospace;
+}
+
 .attribution { right: 18px; bottom: 14px; padding: 8px 10px; color: var(--muted); font-size: 11px; }
 
 .cesium-viewer-bottom { display: none !important; }
 @media (max-width: 720px) {
   .panel { width: calc(100vw - 36px); max-height: 38vh; top: auto; bottom: 46px; }
+  .details { width: calc(100vw - 36px); max-height: 38vh; top: auto; bottom: 46px; }
   .attribution { display: none; }
 }

@@ -11,6 +11,8 @@ const labelRendered = new Map();
 const dotIconCache = new Map();
 const colorCache = new Map();
 const DEFAULT_BILLBOARD_SCALE = 0.7;
+let selectedKey = null;
+let hoveredKey = null;
 
 function cachedColor(css, fallback = Cesium.Color.CYAN) {
   if (!css) return fallback;
@@ -67,8 +69,70 @@ function removePrimitive(key) {
   }
 }
 
+function applyPrimitiveHighlight(item, key) {
+  if (!item || !item.primitive) return;
+  const selected = key === selectedKey;
+  const hovered = key === hoveredKey;
+  if (item.kind === "billboard") {
+    item.primitive.scale = selected ? item.baseScale * 1.4 : hovered ? item.baseScale * 1.2 : item.baseScale;
+    item.primitive.color = selected
+      ? Cesium.Color.fromCssColorString("#00fff7")
+      : hovered
+        ? Cesium.Color.YELLOW
+        : item.baseColor;
+  } else {
+    item.primitive.pixelSize = selected ? item.baseSize * 2.0 : hovered ? item.baseSize * 1.5 : item.baseSize;
+    item.primitive.outlineWidth = selected ? 3 : hovered ? 2 : item.baseOutlineWidth;
+    item.primitive.outlineColor = selected
+      ? Cesium.Color.fromCssColorString("#00fff7")
+      : hovered
+        ? Cesium.Color.YELLOW
+        : item.baseOutlineColor;
+    item.primitive.color = selected
+      ? Cesium.Color.fromCssColorString("#00fff7")
+      : hovered
+        ? Cesium.Color.YELLOW
+        : item.baseColor;
+  }
+
+  const showLabel = selected || hovered;
+  let label = labelRendered.get(key);
+  if (showLabel && !label && item.options?.labelText) {
+    label = labels.add({
+      position: item.primitive.position,
+      text: item.options.labelText,
+      font: item.options.labelFont || "12px Inter, sans-serif",
+      fillColor: selected ? Cesium.Color.fromCssColorString("#00fff7") : Cesium.Color.WHITE,
+      outlineColor: Cesium.Color.BLACK,
+      outlineWidth: 2,
+      verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+      pixelOffset: new Cesium.Cartesian2(0, -12),
+      show: true,
+      id: { wwvKey: key, wwvEntity: item.entity },
+      disableDepthTestDistance: Number.POSITIVE_INFINITY,
+      translucencyByDistance: new Cesium.NearFarScalar(1e3, 1.0, 5e5, 0.0),
+    });
+    labelRendered.set(key, label);
+  }
+  if (label) {
+    label.show = showLabel;
+    label.fillColor = selected ? Cesium.Color.fromCssColorString("#00fff7") : Cesium.Color.WHITE;
+  }
+}
+
+function refreshHighlights() {
+  for (const [key, item] of rendered.entries()) applyPrimitiveHighlight(item, key);
+  if (viewer) viewer.scene.requestRender();
+}
+
+function pickedKey(picked) {
+  const id = picked?.primitive?.id ?? picked?.id;
+  return id && typeof id.wwvKey === "string" ? id.wwvKey : null;
+}
+
 function upsertPrimitive(row) {
   const entity = row.entity;
+  if (!entity || !Number.isFinite(entity.latitude) || !Number.isFinite(entity.longitude)) return;
   const key = row.key || keyFor(entity);
   const options = effectiveOptions(row.render);
   const color = cachedColor(options.color);
@@ -119,7 +183,18 @@ function upsertPrimitive(row) {
           outlineColor: outline,
           outlineWidth: options.outlineWidth || 1,
         });
-    item = { primitive, kind };
+    item = {
+      primitive,
+      kind,
+      baseColor: options._isAutoSVG ? Cesium.Color.WHITE : color,
+      baseOutlineColor: outline,
+      baseScale: options.iconScale ?? DEFAULT_BILLBOARD_SCALE,
+      baseSize: options.size || defaultPointSize(),
+      baseOutlineWidth: options.outlineWidth || 1,
+      autoSvg: Boolean(options._isAutoSVG),
+      entity,
+      options,
+    };
     rendered.set(key, item);
   } else {
     const primitive = item.primitive;
@@ -139,31 +214,17 @@ function upsertPrimitive(row) {
     }
   }
 
-  const existingLabel = labelRendered.get(key);
-  if (options.labelText) {
-    const labelOptions = {
-      position,
-      text: options.labelText,
-      font: options.labelFont || "12px Inter, sans-serif",
-      fillColor: Cesium.Color.WHITE,
-      outlineColor: Cesium.Color.BLACK,
-      outlineWidth: 2,
-      verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-      pixelOffset: new Cesium.Cartesian2(0, -12),
-      show: true,
-      id: { wwvKey: key, wwvEntity: entity },
-      disableDepthTestDistance: options.disableDepthTestDistance ?? Number.POSITIVE_INFINITY,
-      translucencyByDistance: new Cesium.NearFarScalar(1e3, 1.0, 5e5, 0.0),
-      distanceDisplayCondition: ddc,
-    };
-    if (existingLabel) {
-      existingLabel.position = position;
-      existingLabel.text = options.labelText;
-    } else {
-      labelRendered.set(key, labels.add(labelOptions));
-    }
-  } else if (existingLabel) {
-    labels.remove(existingLabel);
+  item.entity = entity;
+  item.options = options;
+  const activeLabel = labelRendered.get(key);
+  if (activeLabel) {
+    activeLabel.position = position;
+    activeLabel.text = options.labelText || "";
+  }
+  applyPrimitiveHighlight(item, key);
+
+  if (!options.labelText && activeLabel) {
+    labels.remove(activeLabel);
     labelRendered.delete(key);
   }
 }
@@ -191,6 +252,22 @@ window.WwvCesiumBridge = {
     billboards = viewer.scene.primitives.add(new Cesium.BillboardCollection({ scene: viewer.scene }));
     labels = viewer.scene.primitives.add(new Cesium.LabelCollection({ scene: viewer.scene }));
     viewer.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(-30, 25, 18_000_000), duration: 0 });
+    const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+    handler.setInputAction((movement) => {
+      const key = pickedKey(viewer.scene.pick(movement.position));
+      window.WwvWasmBridge?.selectEntity?.(key || "");
+    }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+    let lastHover = 0;
+    handler.setInputAction((movement) => {
+      const now = performance.now();
+      if (now - lastHover < 80) return;
+      lastHover = now;
+      const key = pickedKey(viewer.scene.pick(movement.endPosition));
+      if (key !== hoveredKey) {
+        hoveredKey = key;
+        refreshHighlights();
+      }
+    }, Cesium.ScreenSpaceEventType.MOUSE_MOVE);
   },
   syncEntities(rows) {
     if (!viewer || !Array.isArray(rows)) return;
@@ -209,6 +286,11 @@ window.WwvCesiumBridge = {
     if (!viewer) return;
     upsertPrimitive(row);
     viewer.scene.requestRender();
+  },
+  setHighlight(nextSelectedKey, nextHoveredKey) {
+    selectedKey = nextSelectedKey || null;
+    hoveredKey = nextHoveredKey || null;
+    refreshHighlights();
   },
   removeEntity(key) {
     if (!viewer) return;

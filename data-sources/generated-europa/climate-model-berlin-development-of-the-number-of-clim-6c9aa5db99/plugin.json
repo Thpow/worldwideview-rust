@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_klimawandel_2015?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_klimawandel_2015%3Ac_hitz_anz_2011_2040&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Number and distribution of climatological characteristics for two periods in the future (2011-2040, 2041-2070) and the increase in the number of days compared to the present state (1981-2010), calculated as averages per area of the block map 1 : 5,000 (ISU5, spatial reference environmental atlas 2010), processing status December 2015.",
+  "format": "declarative",
+  "id": "europa.6c9aa5db99",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Climate model Berlin \u2014 Development of the number of climatological reference days in the future",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "351bf577-468f-3f6f-9be0-077c3ad51d7b",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/351bf577-468f-3f6f-9be0-077c3ad51d7b",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-04T05:13:13.763299",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "6338c06d-03e4-4509-91e9-17e9fb12e22c",
+    "resourceName": "Download service - Climate model Berlin: Development of the number of climatological days in the future 2015 (Environmental Atlas) (WFS)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_klimawandel_2015?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

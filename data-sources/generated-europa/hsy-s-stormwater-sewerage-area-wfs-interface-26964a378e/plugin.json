@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://kartta.hsy.fi/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=asuminen_ja_maankaytto%3Aaloitetut_asunnot_mal_2012_15&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The data contains information on the extent of HSY's stormwater drainage area at the property level. The \u200bHulevesi sewerage area is based on Section 17a of the Water Supply Act. The property located in the Hulevesi sewerage area must be connected to HSY's stormwater sewer network and HSY must provide the property with stormwater sewerage services. The data also includes areas covered by mixed sewerage (mixed sewerage area) and the extension areas of the stormwater sewerage area. The data is from 2025. The material can also be viewed in [HSY's open data map service](https://kartta.hsy.fi/?zoomLevel=3&coord=25489138.978273768_6679220.6001028465&mapLayers=27+100+raster,884+100+vh_hulevesiviemaroity_alue,888+100+vh_hva_extension areas_2v,885+100+vh_hva_sekaviemarting area,887+100+vh_hva_sekavi",
+  "format": "declarative",
+  "id": "europa.26964a378e",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "HSY\u2019s stormwater sewerage area \u2014 WFS interface",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "open-data-finland",
+    "country": "fi",
+    "datasetId": "a98f13f7-aff2-4d37-ac67-472d88920c4d",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.hsy.fi/vesi-ja-viemarit/huleveden-viemarointialue/",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "66e3e45b-0729-4545-9b29-79a0fe40559f",
+    "resourceName": "WFS interface",
+    "resourceUrl": "https://kartta.hsy.fi/geoserver/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

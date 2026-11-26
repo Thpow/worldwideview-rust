@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_flurabstand_2020?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_flurabstand_2020%3Ab_hauptgrundwasserleiter_gespannt_2020&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Depth of groundwater below the terrain surface - distance between corridors, in scale-dependent accuracy, differentiated, distance between corridors at low groundwater levels",
+  "format": "declarative",
+  "id": "europa.b0d6d00e78",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Groundwater Spacing 2020 (Environmental Atlas)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "68a2e251-ec7a-411d-a631-5fd6fa575e1d",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/service/68a2e251-ec7a-411d-a631-5fd6fa575e1d",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "189c350f-bd6d-46f2-815e-62e82bfc6779",
+    "resourceName": "Groundwater Spacing 2020 (Environmental Atlas)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_flurabstand_2020?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://drive.emodnet-geology.eu/geoserver/bgs/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=bgs%3APG_Palaeo_Wetlands&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Areas of relict wetland. Where known the type of wetland is included e.g. salt marsh, tidal flat, peat bog, supra tidal zone, swamp, other. Chronological information is presented as calendar age BP. Confidence is defined as follows: 1. High: Sampled feature with good age and palaeoenvironmental control. 2. Sampled feature with poor or none age and palaeoenvironmental control. 3. Constructed by remote sensing data only. 4. Low: Reasonable without any direct evidence.",
+  "format": "declarative",
+  "id": "europa.c6ecb9d3f8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Submerged Wetland - Polygons \u2014 PG Palaeo Wetlands",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "geology-cz",
+    "country": "EUROPE",
+    "datasetId": "6720f33e-50c4-4cf8-b0ec-66800a010855",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/6720f33e-50c4-4cf8-b0ec-66800a010855",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "f31a1260-3caa-4da2-befd-e30b72205152",
+    "resourceName": "bgs:PG_Palaeo_Wetlands",
+    "resourceUrl": "https://drive.emodnet-geology.eu/geoserver/bgs/wfs?",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

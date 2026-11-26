@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/explore/v2.1/catalog/datasets/trambus-station-site/exports/geojson"
+  },
+  "description": "This layer of lines represents the pedestrian route between a planned trambus station and a selection of sites of interest. The 'version' attribute identifies the version of the searchable data. Revisions are indeed possible at any time.",
+  "format": "declarative",
+  "id": "europa.55da9e1906",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Rennes M\u00e9tropole trambus project \u2014 trambus-station-site.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-rennesmetropole-fr-explore-dataset-trambus-station-site-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/trambus-station-site/",
+    "license": "http://opendatacommons.org/licenses/odbl/summary/",
+    "modified": "2024-05-31T00:00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "839effcb-d9fa-44c3-9b81-a2b0b16c94dc",
+    "resourceName": "trambus-station-site.geojson",
+    "resourceUrl": "https://data.rennesmetropole.fr/api/explore/v2.1/catalog/datasets/trambus-station-site/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

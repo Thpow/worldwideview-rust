@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://wuerzburg.opendatasoft.com/api/v2/catalog/datasets/satellitenbeobachtung-rathausplatz/exports/geojson"
+  },
+  "description": "The land surface temperature reflects the thermal state of the earth's surface, which is primarily influenced by solar radiation, and can be quantified by remote sensing methods. In this case, it was determined by evaluating satellite data from the Landsat 9 and Sentinel 2 platforms using the Urbansens downscaling algorithm.The data set provided represents the measured values of the weekly overflights of the satellites and their recorded LST values (land surface temperature) at Rathausplatz in W\u00fcrzburg.The associated kmz file can be downloaded from the attached attachments. Terms of use and liability: The content provided in this dataset represents a service provided by the City of W\u00fcrzburg in cooperation with UrbanSens and serves as general information about the relevant topics. We strive",
+  "format": "declarative",
+  "id": "europa.7794d1f084",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Satellite observation City Hall Square \u2014 geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "satellitenbeobachtung-rathausplatz-wuerzburg",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://wuerzburg.opendatasoft.com/explore/dataset/satellitenbeobachtung-rathausplatz/",
+    "license": "http://dcat-ap.de/def/licenses/dl-by-de/2.0",
+    "modified": "2023-09-18T06:08:33Z",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "b26d98ad-297f-4433-bd0d-5dfa12a28fa6",
+    "resourceName": "geojson",
+    "resourceUrl": "https://wuerzburg.opendatasoft.com/api/v2/catalog/datasets/satellitenbeobachtung-rathausplatz/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

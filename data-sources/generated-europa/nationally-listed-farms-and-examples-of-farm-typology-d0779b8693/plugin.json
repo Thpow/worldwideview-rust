@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.rce.geovoorziening.nl/landschapsatlas/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=landschapsatlas%3Aboerderijtypen&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The dataset 'National Monumental Farms' contains more than 6,600 farms that are protected as national monuments. It is the main building of the (former) agricultural company. Sometimes these are farms that are part of a estate complex. The map is based on the Register of Monuments managed by the Cultural Heritage Agency of the Netherlands. For the selection, various data from the register were used, such as the original function, the description or information about the monument complex. 62 of these farms have been selected as a typical example for a farm type for a particular region or region. These farms are listed in the separate dataset/service 'Farm types'. In addition to the above information from the Monumentenregister, links to photos from the RCE Beeldbank and to articles in the R",
+  "format": "declarative",
+  "id": "europa.d0779b8693",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Nationally listed farms (and examples of farm typology) (europa)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dataportaal-van-de-nederlandse-overheid",
+    "country": "nl",
+    "datasetId": "82942-rijksmonumentale-boerderijen-en-voorbeelden-boerderijentypologie-",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/82942-rijksmonumentale-boerderijen-en-voorbeelden-boerderijentypologie-",
+    "license": "http://creativecommons.org/licenses/by/4.0/deed.nl",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "f920072b-b2a9-4492-8ec0-49620280f75d",
+    "resourceName": "Nationally listed farms (and examples of farm typology)",
+    "resourceUrl": "https://services.rce.geovoorziening.nl/landschapsatlas/wfs?request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.smartdublin.ie/dataset/6cffbd43-6c57-4e15-b8bd-031449624e48/resource/4b63f90d-a823-4fe7-8751-e7cd124377e2/download/ev-charging-points-dlr.geojson"
+  },
+  "description": "Location of the EV (Electric Vehicle) charging points in DLR county. This data was collected by Compass in a survey undertaken in 2019 and may be missing charging points that have been installed since then. Certain restrictions may apply as some equipment may be on private property/or for customers only. For more information on EV Charging Points in DLR: https://www.dlrcoco.ie/travel-transport/parking/electric-vehicle-charging-points",
+  "format": "declarative",
+  "id": "europa.ab15fe1f63",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Public EV Charging Points DLR",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "6cffbd43-6c57-4e15-b8bd-031449624e48",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.smartdublin.ie/dataset/public-ev-charging-points-dlr",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2026-09-22T08:23:38",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "8f2727be-2114-487c-bdee-57ccd76301e5",
+    "resourceName": "Public EV Charging Points DLR",
+    "resourceUrl": "https://data.smartdublin.ie/dataset/6cffbd43-6c57-4e15-b8bd-031449624e48/resource/4b63f90d-a823-4fe7-8751-e7cd124377e2/download/ev-charging-points-dlr.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

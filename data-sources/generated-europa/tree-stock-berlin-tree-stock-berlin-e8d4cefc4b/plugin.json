@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/baumbestand?service=WFS&version=2.0.0&request=GetFeature&typeNames=baumbestand%3Aanlagenbaeume&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The data includes street trees and some of the trees in green spaces.",
+  "format": "declarative",
+  "id": "europa.e8d4cefc4b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Tree stock Berlin",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "3368004a-d596-336a-8fdf-c4391f3313dd~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/3368004a-d596-336a-8fdf-c4391f3313dd~~1",
+    "license": "see upstream terms",
+    "modified": "2026-04-09",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "5bd1eca4-6aaf-4d44-bce9-98d89427b113",
+    "resourceName": "Tree stock Berlin",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/baumbestand?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

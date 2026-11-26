@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_flaechennutzung_2015?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_flaechennutzung_2015%3Ab_ua_gruen_freiflaechenbestand_2015&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Land use (state of play June 2016) based on block card 1 : 5,000 (ISU5, spatial reference environmental atlas 2015).",
+  "format": "declarative",
+  "id": "europa.07a866284d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Land use 2015 (environmental atlas) \u2014 Download Service - Land Use 2015 (Environmental Atlas)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "84bb3be6-0fb6-4187-89dc-ce8a600a7c40",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/84bb3be6-0fb6-4187-89dc-ce8a600a7c40",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-04T10:30:26.298615",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "78552986-2436-43ac-be22-29b5a2d7e935",
+    "resourceName": "Download Service - Land Use 2015 (Environmental Atlas) (WFS)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_flaechennutzung_2015?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://serviziogc.regione.fvg.it/geoserver/HABIT_BIOT/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=HABIT_BIOT%3AZONEUMIDE&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The monitoring of aquatic bird populations is an indispensable tool for obtaining the information necessary for the development of sound policies for the conservation of bird populations and their habitats.The objectives of the winter censuses of waterbirds, coordinated in Italy by the National Institute for Environmental Protection and Research (hereinafter referred to as \u2018ISPRA\u2019), are:- to establish annually the size of the populations present in January; identify variations in the size and distribution of populations;- determine the importance at international and national level of the various sites;- contribute significantly to local, national and international efforts to conserve aquatic birds and their habitats.The results of these censuses also feed into the Wetlands International d",
+  "format": "declarative",
+  "id": "europa.256795e207",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Wetlands I.W.C. \u2014 download",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "rndt",
+    "country": "it",
+    "datasetId": "r_friuve-m6901-cc-i9403",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/r_friuve-m6901-cc-i9403",
+    "license": "see upstream terms",
+    "modified": "2017-08-04",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "bf5c51ab-f5b2-4d67-8a65-ffb0caa3c9dc",
+    "resourceName": "download",
+    "resourceUrl": "https://serviziogc.regione.fvg.it/geoserver/HABIT_BIOT/wfs?request=GetCapabilities&service=wfs&version=2.0.0",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

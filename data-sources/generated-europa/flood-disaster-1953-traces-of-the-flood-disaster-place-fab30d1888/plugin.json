@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geodata.zuid-holland.nl/geoserver/cultuur/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=cultuur%3AWATERSNOODRAMP_1953_GO_PLAATSNAMEN&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "In 2015, the heritage line GO commissioned Tauw to turn the relics, commemorative signs, gift homes and other objects, etc., into a GIS map \u2018Tracing the flood disaster\u2019. This map is accessible - and can be viewed by the public - on the Heritage Lines website of Erfgoedhuis: https://www.geschiedenisvanzuidholland.nl/stories/tracks-of-the-water disaster On the same page more information is available about the disaster on the island.",
+  "format": "declarative",
+  "id": "europa.fab30d1888",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Flood disaster 1953 \u2014 Watersnoodramp 1953 GO Plaatsnamen",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "ngr-nl",
+    "country": "nl",
+    "datasetId": "5d419e41-e66a-460b-bd54-7572249e8337",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://geoservices.zuid-holland.nl/arcgis/rest/services/Cultuur/Cultuurhistorie_Watersnoodramp_1953/MapServer",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "d795490e-b781-46ed-b4aa-7a8c2f348af5",
+    "resourceName": "WATERSNOODRAMP_1953_GO_PLAATSNAMEN",
+    "resourceUrl": "https://geodata.zuid-holland.nl/geoserver/cultuur/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

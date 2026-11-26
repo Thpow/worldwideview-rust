@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/priority-river-habitat-rivers-england/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-39c267c0-5014-4e34-85f8-2318c4c74787%3APriority_River_Habitat_Rivers_England&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "\"One of the two datasets that make up the Priority River Habitat Map. Consists of rivers and streams that exhibit a high degree of naturalness. The naturalness classification used to map priority river habitat is based on recent work to review the river SSSI series. It evaluates four main components of habitat integrity: hydrological, physical, physico-chemical (water quality) and biological. An additional classification of the naturalness of headwaters (defined as streams with a catchment area of <10km2 to coincide with WFD typology boundaries) uses land cover data as a surrogate for direct information on river habitat condition (information which is generally lacking on headwaters). Streams and rivers operating under natural processes, free from anthropogenic impact and with a characteri",
+  "format": "declarative",
+  "id": "europa.e763b48957",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Priority River Habitat - Rivers \u2014 priority river habitat rivers england WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "priority-river-habitat-rivers",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/priority-river-habitat-rivers",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "9aaa6d01-215c-4d15-8ef6-00c0b14314b3",
+    "resourceName": "priority_river_habitat_rivers_england_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/priority-river-habitat-rivers-england/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

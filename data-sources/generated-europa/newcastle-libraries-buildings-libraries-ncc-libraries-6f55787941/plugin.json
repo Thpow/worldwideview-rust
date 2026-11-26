@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datamillnorth.org/download/vq68d/a433cc16-aa77-4325-a17c-7bc79eb07fc7/libraries_ncc-libraries-current_csv.csv"
+  },
+  "description": " Location of current Newcastle City Council libraries along with number of public access computers and Wi-Fi provision. Notes: Locations are given in longitude and latitude. ",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "europa.6f55787941",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Newcastle Libraries buildings \u2014 libraries ncc-libraries-current",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "newcastle-libraries-buildings",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/newcastle-libraries-buildings",
+    "license": "see upstream terms",
+    "modified": "2016-04-05T16:17:20.000Z",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "d60e5edf-083b-4e20-b859-e33db15a2ec2",
+    "resourceName": "libraries_ncc-libraries-current",
+    "resourceUrl": "https://datamillnorth.org/download/vq68d/a433cc16-aa77-4325-a17c-7bc79eb07fc7/libraries_ncc-libraries-current_csv.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

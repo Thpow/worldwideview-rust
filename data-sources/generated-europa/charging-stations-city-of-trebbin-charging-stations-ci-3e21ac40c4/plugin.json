@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.geoportal-trebbin.de/isk/treb_ladestationen?service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Aladestationen&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Representations of locations of charging stations for electric vehicles.",
+  "format": "declarative",
+  "id": "europa.3e21ac40c4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Charging stations - City of Trebbin \u2014 Charging stations - City of Trebbin (WFS)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "e31055e4-b358-44e7-9e03-ccab47280db1~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/e31055e4-b358-44e7-9e03-ccab47280db1~~1",
+    "license": "http://dcat-ap.de/def/licenses/dl-by-de/2.0",
+    "modified": "2026-08-21T10:45:39",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "17deef69-8bf7-49bb-96ec-1815e310b22d",
+    "resourceName": "Charging stations - City of Trebbin (WFS)",
+    "resourceUrl": "https://www.geoportal-trebbin.de/isk/treb_ladestationen?REQUEST=GetCapabilities&SERVICE=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

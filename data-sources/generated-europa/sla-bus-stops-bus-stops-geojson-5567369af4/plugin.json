@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://saint-louis-agglo.opendatasoft.com/api/explore/v2.1/catalog/datasets/arrets-de-bus/exports/geojson"
+  },
+  "description": "Location of the bus stops present in the territory of Saint-Louis Agglom\u00e9ration as well as the stops of the urban network \u201cDistribus\u201d in the neighbouring territories that are served by the public transport service of Saint-Louis Agglom\u00e9ration. Stops in the territory of SLA may be served by: \\- the network Distribus of the agglomeration \\- the intercity lines of the Grand-Est Region \\- the TER buses of the SNCF (Further information: Not taken into account stops serving only school transport) Data referees: Marion Perez \u2013 Open Data Service \u2013 03.89.70.46.67 Catherine Chea \u2013 Transport service \u2013 03.89.70.21.27",
+  "format": "declarative",
+  "id": "europa.5567369af4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "SLA \u2013 Bus stops \u2014 bus stops.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-saint-louis-agglo-opendatasoft-com-explore-dataset-arrets-de-bus-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://saint-louis-agglo.opendatasoft.com/explore/dataset/arrets-de-bus/",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2026-09-03T12:48:37.596",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "67a93a3f-28b3-47f4-9ca8-0ae87255de24",
+    "resourceName": "bus stops.geojson",
+    "resourceUrl": "https://saint-louis-agglo.opendatasoft.com/api/explore/v2.1/catalog/datasets/arrets-de-bus/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

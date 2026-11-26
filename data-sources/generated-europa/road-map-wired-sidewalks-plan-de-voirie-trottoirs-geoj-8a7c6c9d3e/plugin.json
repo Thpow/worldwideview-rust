@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/plan-de-voirie-trottoirs/exports/geojson"
+  },
+  "description": "Curbs of sidewalks, stairs and slopes, curbs, beacon bases, docks. **The Road Map of Paris:** **** The Paris Road Plan (PVP) is intended for the technical instruction of projects on the public highway, in accordance with the road regulations in force. Each object in the public space is represented by a symbol referenced in the topographic graphic charter. The original planimetric coordinate system of the PVP is the Lambert I-54 (City of Paris), re-projected into RGF93.CC49 and RGF93 \u2013 Lambert 93 (WKID 2154) into the City\u2019s information system and then into the WGS84 Web Mercator Auxiliary Sphere (WKID 3857) international coordinate system. For this reason, the data presented here cannot be the subject of topographical work. Updates to the Roadmap are now established directly in the legal co",
+  "format": "declarative",
+  "id": "europa.8a7c6c9d3e",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Road map \u2013 Wired sidewalks \u2014 plan-de-voirie-trottoirs.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-opendata-paris-fr-explore-dataset-plan-de-voirie-trottoirs-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://opendata.paris.fr/explore/dataset/plan-de-voirie-trottoirs/",
+    "license": "http://opendatacommons.org/licenses/odbl/summary/",
+    "modified": "2026-11-11T07:38:01",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "e187d19e-f034-474e-bca3-fe623b64d785",
+    "resourceName": "plan-de-voirie-trottoirs.geojson",
+    "resourceUrl": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/plan-de-voirie-trottoirs/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

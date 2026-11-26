@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/games_map_road_events_fr/exports/geojson"
+  },
+  "description": "Geodata - List of Paris 2024 road events (EN)",
+  "format": "declarative",
+  "id": "europa.43a435f31b",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Games Map - Road Events (EN) \u2014 games map road events en.geojson (europa)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-education-gouv-fr-explore-dataset-games_map_road_events_fr-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.education.gouv.fr/explore/dataset/games_map_road_events_fr/",
+    "license": "see upstream terms",
+    "modified": "2024-10-03T22:10:03",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "89fb6b7e-da2b-4ddf-b652-87e8068029d9",
+    "resourceName": "games_map_road_events_en.geojson",
+    "resourceUrl": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/games_map_road_events_fr/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

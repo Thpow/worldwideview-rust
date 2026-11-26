@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://static-content.sodertalje.se/opendata/Bryggor_friluftsliv.csv"
+  },
+  "description": "Outdoor recreation jetties within S\u00f6dert\u00e4lje municipality that are accessible jetties to the public.",
+  "fieldMapping": {
+    "id": "id",
+    "label": "name",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "updated"
+  },
+  "format": "declarative",
+  "id": "europa.e938c3cd4a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Public outdoor recreation jetties \u2014 Outdoor recreation jetties CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "oppnadata",
+    "country": "se",
+    "datasetId": "https-catalog-sodertalje-se-store-14-resource-107",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/https-catalog-sodertalje-se-store-14-resource-107",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "modified": "2025-08-27",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "31d1c1c6-f536-43fa-9a0b-a58f6c0933f2",
+    "resourceName": "Outdoor recreation jetties CSV",
+    "resourceUrl": "https://static-content.sodertalje.se/opendata/Bryggor_friluftsliv.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/rivers-and-sea-1in30-defended-flood-risk-extents-present-day/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-56fb30ae-f20d-490a-9149-a94f3e640261%3ARivers_1in30_Sea_1in30_defended_extents&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This dataset shows the extent of land at risk of flooding to a defined annual exceedance probability (AEP) or chance of flooding each year. This dataset represents the following scenario: \u25cf Defended: 3.3% AEP (1 in 30) Rivers/Sea Defended products take into account the presence of flood defences and assume that they operate in the way they were intended (or designed) to function. This does not include any asset failure (or removal) scenarios. This dataset is designed to only give an indication of flood risk to an area of land and are not suitable for showing whether an individual property is at risk of flooding. This is because we cannot know all the details about each property. Information on flood depth, speed or volume of flow is not included. Users of these datasets should always check",
+  "format": "declarative",
+  "id": "europa.095284111d",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Rivers and Sea 3.3% defended flood risk extents - present day \u2014 Rivers And Sea1in30 Defended",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "rivers-and-sea-3-3-defended-flood-risk-extents-present-day",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/rivers-and-sea-3-3-defended-flood-risk-extents-present-day",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "de05b205-429b-49de-ba16-6fddacfcc9f7",
+    "resourceName": "RiversAndSea1in30DefendedFloodRiskExtentsPresentDay_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/rivers-and-sea-1in30-defended-flood-risk-extents-present-day/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

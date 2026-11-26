@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://broker-yoda.dit.upm.es/ngsi-ld/v1/entities/urn:ngsi-ld:WeatherObserved:0076-1"
+  },
+  "description": "Climatology of the BARCELONA/AIRPORT station following the WeatherObserved model of NGSI-LD. Information developed using, among others, that obtained from the State Meteorological Agency.",
+  "format": "declarative",
+  "id": "europa.0a7aff7211",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-json"
+  ],
+  "name": "barcelona Airport 0076 \u2014 0076-1",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "yoda",
+    "country": "es",
+    "datasetId": "8ff395b9-ea8a-485e-aa3c-ba97f0a80e9f",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://yoda.dit.upm.es/",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-15T00:00:00.646643",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "c95c23d2-88cb-4405-862f-fd2401d5ff00",
+    "resourceName": "urn:ngsi-ld:WeatherObserved:0076-1",
+    "resourceUrl": "https://broker-yoda.dit.upm.es/ngsi-ld/v1/entities/urn:ngsi-ld:WeatherObserved:0076-1",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

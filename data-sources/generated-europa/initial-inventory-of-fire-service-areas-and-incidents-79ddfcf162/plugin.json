@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.dov.vlaanderen.be/geoserver/pfas/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=pfas_vbo&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Initial overview of fire brigade (practice) areas and incidents that were inventoried by municipalities, emergency response zones and provinces in response to the PFAS problem.",
+  "format": "declarative",
+  "id": "europa.79ddfcf162",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Initial Inventory of Fire Service Areas and Incidents (PFAS) \u2014 pfas vbo (europa)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-be",
+    "country": "be",
+    "datasetId": "a9bfbfe5-bb92-41b7-afed-597e49126251",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.vlaanderen.be/DataCatalogRecord/8de9fead-8e41-4886-8d5b-ae51d41d4d25",
+    "license": "http://data.vlaanderen.be/id/licentie/modellicentie-gratis-hergebruik/v1.0",
+    "modified": "2026-11-22",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "d55a3276-15dd-4aee-a7f8-13320a48dc2a",
+    "resourceName": "pfas:pfas_vbo",
+    "resourceUrl": "https://www.dov.vlaanderen.be/geoserver/pfas/wfs?SERVICE=WFS&version=2.0.0&request=GetFeature&count=1&typeName=pfas_vbo",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

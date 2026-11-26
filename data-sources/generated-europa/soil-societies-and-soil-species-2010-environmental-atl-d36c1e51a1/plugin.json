@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_bodenarten_2010?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_bodenarten_2010%3Abodenarten2010&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Soil Societies and Soil Types of Unsealed Soils, Concept Map determined from Soil Studies and Use Types based on Block Map 1 : 5,000 (ISU5, spatial reference environmental atlas 2010), processing status November 2012.",
+  "format": "declarative",
+  "id": "europa.d36c1e51a1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Soil Societies and Soil Species 2010 (Environmental Atlas)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "c5f49c12-58de-3af3-9e7b-0a67fdd10fd5~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/c5f49c12-58de-3af3-9e7b-0a67fdd10fd5~~1",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "5308cfdc-77a6-41d6-a4ab-9ad800f3e013",
+    "resourceName": "Soil Societies and Soil Species 2010 (Environmental Atlas)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_bodenarten_2010?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

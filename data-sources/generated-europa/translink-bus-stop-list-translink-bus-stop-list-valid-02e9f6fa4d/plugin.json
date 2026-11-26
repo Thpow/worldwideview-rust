@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://admin.opendatani.gov.uk/dataset/495c6964-e8d2-4bf1-9942-8d950b3a0ceb/resource/fe217aa6-b015-4a2e-99e3-a8e7230b707a/download/translink-bus-stop-list.csv"
+  },
+  "description": "This data contains a list of all Metro and Ulsterbus Bus Stops across Northern Ireland. It includes all real and virtual bus stops. Updated 12th November 2026",
+  "fieldMapping": {
+    "id": "id",
+    "label": "Stop_Name",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "europa.02e9f6fa4d",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Translink Bus Stop List \u2014 Translink Bus Stop List valid as of 29th Nov 2017",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "translink-bus-stop-list",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/translink-bus-stop-list",
+    "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "0af01827-4440-4f63-9deb-33b9bbca9eae",
+    "resourceName": "Translink Bus Stop List valid as of 29th Nov 2017",
+    "resourceUrl": "https://admin.opendatani.gov.uk/dataset/495c6964-e8d2-4bf1-9942-8d950b3a0ceb/resource/fe217aa6-b015-4a2e-99e3-a8e7230b707a/download/translink-bus-stop-list.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

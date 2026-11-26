@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api.datenplattform.heidelberg.de/ckan/or/environment/main/boschung/v2/entities?limit=50&api-key=bb2c90b8-1713-440f-bfa8-d1a3445da631"
+  },
+  "description": " Here you will find the current and past measurements of the Boschung environmental sensors in the Heidelberg city area. The measuring stations detect at three locations in the urban area, measuring parameters at the level of the ground surface, primarily for the identification of tire smoothness on road surfaces. Measurements: Temperature (degree Celsius), rel. humidity (%), Precipitation (mm), Wind speed (M/s), Wind direction (degrees), atmospheric pressure (hPa), Dew point (degree Celsius) Measurement interval: 1 min; Locations: Rodelweg 69117 _5, Borderyard Route 69123 _24, B37 69118 _23, Return point HBW 69118 _6 Data model: https://github.com/smart-data-models/dataModel.Weather/blob/master/WeatherObserved/doc/spec_DE.md",
+  "format": "declarative",
+  "id": "europa.74116d6e90",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-json"
+  ],
+  "name": "Weather stations of the city of Heidelberg (Boschung) \u2014 Real-time data API (ORION- ) as JSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "16386644-0bfc-4ff3-927f-a915937f49fd",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://ckan.datenplattform.heidelberg.de/de/dataset/environment_main_boschung",
+    "license": "Creative Commons CC0 1.0 Universal",
+    "modified": "2025-05-12T14:05:04.450331",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "d447ae73-3102-45cd-80db-be855559cd6c",
+    "resourceName": "Real-time data API (ORION-V2) as JSON",
+    "resourceUrl": "https://api.datenplattform.heidelberg.de/ckan/or/environment/main/boschung/v2/entities?limit=50&api-key=bb2c90b8-1713-440f-bfa8-d1a3445da631",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

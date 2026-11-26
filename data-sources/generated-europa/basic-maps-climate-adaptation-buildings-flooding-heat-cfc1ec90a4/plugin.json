@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geodata.zuid-holland.nl/geoserver/klimaat/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=klimaat%3APANDEN_WATEROVERLAST_HITTE_GROEN&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "These basic maps contain information about flooding, heat and biodiversity for each building in the Province of Zuid-Holland. They are used to feed citizen portals for climate adaptation developed by Atelier GroenBlauw. The sources for the category values per property are: Heat: Heat stress map climate atlas South Holland Water pollution: Vulnerability of buildings during extreme precipitation climate atlas Zuid-Holland Biodiversity (Green): Atlas of Natural Capital",
+  "format": "declarative",
+  "id": "europa.cfc1ec90a4",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Basic maps climate adaptation buildings - flooding, heat and biodiversity (2022) \u2014 Basic maps",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dataportaal-van-de-nederlandse-overheid",
+    "country": "nl",
+    "datasetId": "42033-basiskaarten-klimaatadaptatie-panden-wateroverlast-hitte-en-biodiversiteit",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/42033-basiskaarten-klimaatadaptatie-panden-wateroverlast-hitte-en-biodiversiteit",
+    "license": "http://creativecommons.org/publicdomain/mark/1.0/deed.nl",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "275b212b-617c-4917-beea-dba4b88568e2",
+    "resourceName": "Basic maps climate adaptation buildings - flooding, heat and biodiversity (2022)",
+    "resourceUrl": "https://geodata.zuid-holland.nl/geoserver/klimaat/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

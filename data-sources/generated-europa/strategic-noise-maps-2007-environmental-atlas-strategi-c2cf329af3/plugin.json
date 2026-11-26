@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_stratlaerm_2007?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_stratlaerm_2007%3Ada_bewerteteshauptstrassennetz2007&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "For the first time, the Strategic Noise Maps provide information on the noise exposure of residential buildings and their inhabitants in the impact area of main noise sources.",
+  "format": "declarative",
+  "id": "europa.c2cf329af3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Strategic noise maps 2007 (environmental atlas)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "0f053a77-bfce-3de9-a625-d4f5cfdd7b67~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/0f053a77-bfce-3de9-a625-d4f5cfdd7b67~~1",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "5a4013a2-5e9d-4404-9160-caa5d7cc4f70",
+    "resourceName": "Strategic noise maps 2007 (environmental atlas)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_stratlaerm_2007?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

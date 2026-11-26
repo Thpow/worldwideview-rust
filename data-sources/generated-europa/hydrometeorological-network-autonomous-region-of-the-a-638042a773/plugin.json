@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://visualizador-idea.ambiente.azores.gov.pt/postgresql/idea/public/sria/cgi-bin/qgis_mapserv.fcgi?service=WFS&version=1.1.0&request=GetFeature&typeName=aguascosteiras_azo&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=25"
+  },
+  "description": "This information allows the monitoring of the hydrological cycle of the Azores archipelago through a network of udometric, meteorological and hydrometric stations. This dataset is part of the High Value/HVD Datasets identified in accordance with Implementing Regulation (EU) 2023/138 of Directive (EU) 2019/1024 on open data and the re-use of public sector information.",
+  "format": "declarative",
+  "id": "europa.638042a773",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Hydrometeorological Network - Autonomous Region of the Azores (RAA) \u2014 IDE.A Geographical Viewer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dados-gov-pt",
+    "country": "pt",
+    "datasetId": "653b211ddb92f840a51529d9",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://dados.gov.pt/datasets/rede-hidrometeorologica-regiao-autonoma-dos-acores-raa",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2026-09-29T05:30:03.234",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "16500f7b-e31d-4596-9ecb-8ec3d17cd1c1",
+    "resourceName": "IDE.A Geographical Viewer \u2013 WFS Regional Water Information System Service",
+    "resourceUrl": "https://visualizador-idea.ambiente.azores.gov.pt/postgresql/idea/public/sria/cgi-bin/qgis_mapserv.fcgi?request=GetCapabilities&service=WFS&version=1.0.0",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

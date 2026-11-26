@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://kartta.hel.fi/ws/geoserver/avoindata/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=avoindata%3AAjoneuvoliikenne_liikennemaarat_viiva&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "Value environments of public areas invented by the City of Helsinki's Urban Environment Division. These are historically or culturally significant sites or represent urban construction art, design ideals or works of well-known designers of a particular era in an exemplary way. Street, park, bridge and market places. Three levels of maintenance and basic refurbishment. Most sites classified as valuable environments do not have formal protection. The material can be downloaded in several different formats, including JSON, KML, CSV, Esri Shape and XML. The available formats can always be found in the outputFormat of the [GetCapabilities query] (https://kartta.hel.fi/ws/geoserver/avoindata/wfs?request=GetCapabilities) section of the service. More information and instructions from the [WFS Sear",
+  "format": "declarative",
+  "id": "europa.9dca995f62",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Helsingfors allm\u00e4nna omr\u00e5dens v\u00e4rdefulla milj\u00f6n \u2014 WFS gr\u00e4nssnitt",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "open-data-finland",
+    "country": "fi",
+    "datasetId": "40f9e695-8dce-483b-9595-3c11905c163c",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://kartta.hel.fi/paikkatietohakemisto/pth/?id=207",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "f0db57d1-8f58-48e5-9585-fc5d6cd954f3",
+    "resourceName": "WFS gr\u00e4nssnitt",
+    "resourceUrl": "https://kartta.hel.fi/ws/geoserver/avoindata/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

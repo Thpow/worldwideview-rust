@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.datasud.fr/geoserver/conseil-departemental-des-alpes-de-haute-provence/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=conseil-departemental-des-alpes-de-haute-provence%3Acd04_pdipr.zip&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "To manage hiking, equestrian and mountain biking routes, the Department of Alpes de Haute Provence set up a Departmental Plan of Walking and Hiking Routes (PDIPR) in 1994. This plan represents a linear line of 6 600 km of trails laid out and marked out throughout the department. The CD04_pdipr.zip file presents the entire PDIPR network of the Alpes de Haute Provence (more than 6,600 km of sections). Hiking routes are promoted on the website [rando-alpes-haute-provence.fr] (https://www.rando-alpes-haute-provence.fr/ informations/les-routes-de-randonnee/) (free software GEOTREK).",
+  "format": "declarative",
+  "id": "europa.1387e40974",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Departmental Plan of Walking and Hiking Routes of the Alpes de Haute Provence",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "66fa99e733b5afe2d5679c5c",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.datasud.fr/explorer/fr/jeux-de-donnees/plan-departemental-des-itineraires-promenade-et-randonnee-des-alpes-haute-provence-1-2",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2024-09-30T00:00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "2fe7bd80-b4fb-409b-bd8a-07a79ca75ac9",
+    "resourceName": "conseil-d\u00e9partemental-des-alpes-de-haute-provence:cd04_pdipr.zip",
+    "resourceUrl": "https://www.datasud.fr/geoserver/conseil-departemental-des-alpes-de-haute-provence/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=conseil-departemental-des-alpes-de-haute-provence:cd04_pdipr.zip&maxFeatures=50&outputFormat=application/json",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

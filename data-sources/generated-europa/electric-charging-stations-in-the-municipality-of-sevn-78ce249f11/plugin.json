@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://podatki.gov.si/dataset/eb7ea388-22e2-4126-937a-175b8d0ee4c8/resource/9f708fc6-56cf-407e-a4bb-b936c350f18a/download/elektropolnilnicevobinisevnica.csv"
+  },
+  "description": "The database contains information on the location, ownership and operation regime of charging stations for electric vehicles in the municipality of Sevnica.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "LAT",
+    "longitude": "LON"
+  },
+  "format": "declarative",
+  "id": "europa.78ce249f11",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Electric charging stations in the municipality of Sevnica",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "odprti-podatki-slovenije",
+    "country": "si",
+    "datasetId": "elektro-polnilnice-v-obcini-sevnica",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/elektro-polnilnice-v-obcini-sevnica",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "a30d77b4-d533-4579-a0c2-353cbb726522",
+    "resourceName": "https://podatki.gov.si/dataset/eb7ea388-22e2-4126-937a-175b8d0ee4c8/resource/9f708fc6-56cf-407e-a4bb-b936c350f18a/download/elektropolnilnicevobinisevnica.csv",
+    "resourceUrl": "https://podatki.gov.si/dataset/eb7ea388-22e2-4126-937a-175b8d0ee4c8/resource/9f708fc6-56cf-407e-a4bb-b936c350f18a/download/elektropolnilnicevobinisevnica.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

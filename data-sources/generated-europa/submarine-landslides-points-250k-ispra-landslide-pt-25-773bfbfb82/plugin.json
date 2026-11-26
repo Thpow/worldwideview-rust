@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://drive.emodnet-geology.eu/geoserver/ispra/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ispra%3Alandslide_pt_250k&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Submarine landslides, detected on the seabed, outcropping or buried, mapped by various national and regional mapping projects and recovered in the literature. Points represent landslide areas smaller than 60 hectares. (for larger areas, see submarine landslides polygons layer) Note: blank areas do not necessarily correspond to no occurrence.",
+  "format": "declarative",
+  "id": "europa.773bfbfb82",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Submarine Landslides Points (250k) \u2014 landslide pt 250k",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "geology-cz",
+    "country": "EUROPE",
+    "datasetId": "c1c743d4084071dcdbc7860b6d7567f4f8291ee5",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/c1c743d4084071dcdbc7860b6d7567f4f8291ee5",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2025-09-04",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "6c297f39-0575-4865-9790-e80f510f7cd6",
+    "resourceName": "ispra:landslide_pt_250k",
+    "resourceUrl": "https://drive.emodnet-geology.eu/geoserver/ispra/wfs?",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

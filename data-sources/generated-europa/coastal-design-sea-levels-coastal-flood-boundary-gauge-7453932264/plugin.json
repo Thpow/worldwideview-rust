@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/coastal-design-sea-levels-coastal-flood-boundary-gauge-data/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-850f860f-d465-11e4-9ed3-f0def148f590%3ACoastal_Design_Sea_Levels_Coastal_Flood_Boundary_Gauge_Data&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "This metadata record is for AfA product AfA 010. Gauge Data is part of Coastal Design/Extreme Sea Levels,a GIS dataset and supporting information providing design / extreme sea level and typical surge information around the coastline of the UK, including England, Wales, Scotland, Northern Ireland, Isle of Man and Jersey. The information is relevant under present day (year 2018) conditions and does not account for future changes due to climate change, such as sea level rise. This is a specialist dataset which informs on work commenced around the coast ranging from coastal flood modelling, scheme design, strategic planning and flood risk assessments. Gauge Data is a point shapefile dataset showing locations where gauge data was used in the analysis of extreme sea levels or validation of extr",
+  "format": "declarative",
+  "id": "europa.7453932264",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Coastal Design Sea Levels - Coastal Flood Boundary Gauge Data (2018) \u2014 Coastal Flood Boundary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "coastal-design-sea-levels-coastal-flood-boundary-gauge-data-2018",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/coastal-design-sea-levels-coastal-flood-boundary-gauge-data-2018",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "8630c407-10a1-4b34-9d1f-bf81d6173fff",
+    "resourceName": "CoastalFloodBoundaryGaugeData_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/coastal-design-sea-levels-coastal-flood-boundary-gauge-data/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://geodata.zuid-holland.nl/geoserver/klimaat/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=klimaat%3AWATEROVERLAST_GEHINDERD_VERKEER_PROVINCIALE_WEGEN&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "This map layer shows hindered shipping traffic as a result of a downpour.",
+  "format": "declarative",
+  "id": "europa.78b7c09804",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Waterlogging - Hinder shipping traffic provincial waterways (2018) \u2014 Waterlogging - Hinder",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dataportaal-van-de-nederlandse-overheid",
+    "country": "nl",
+    "datasetId": "34817-klimaatatlas-thema-wateroverlast-hinder-scheepvaartverkeer-provinciale-vaarwegen",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/34817-klimaatatlas-thema-wateroverlast-hinder-scheepvaartverkeer-provinciale-vaarwegen",
+    "license": "http://creativecommons.org/publicdomain/mark/1.0/deed.nl",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "a952361f-879c-4533-83ca-03e8f53a8d12",
+    "resourceName": "Waterlogging - Hinder shipping traffic provincial waterways (2018)",
+    "resourceUrl": "https://geodata.zuid-holland.nl/geoserver/klimaat/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

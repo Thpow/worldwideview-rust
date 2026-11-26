@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://sbb.opendatasoft.com/api/v2/catalog/datasets/billetautomat/exports/geojson"
+  },
+  "description": "Locations of SBB ticket machines. In addition to rail tickets, other products can be purchased at SBB ticket machines.These include: - prepay credit for mobile phones- prepay credit for paysafe- purchase of Bitcoin[http://www.sbb.ch/bahnhof-services/am-bahnhof/dienste-am-bahnhof/billettautomat.html](http://www.sbb.ch/bahnhof-services/am-bahnhof/dienste-am-bahnhof/billettautomat.html)",
+  "format": "declarative",
+  "id": "europa.7d429f5404",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Stop \u2014 geojson (21e26a)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "opendata-swiss",
+    "country": "ch",
+    "datasetId": "billetautomat-schweizerische-bundesbahnen-sbb",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://sbb.opendatasoft.com/explore/dataset/billetautomat/",
+    "license": "http://dcat-ap.ch/vocabulary/licenses/terms_by",
+    "modified": "2026-11-24T07:02:22+00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "0326044d-deec-46e7-a646-03f32833a54e",
+    "resourceName": "geojson",
+    "resourceUrl": "https://sbb.opendatasoft.com/api/v2/catalog/datasets/billetautomat/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

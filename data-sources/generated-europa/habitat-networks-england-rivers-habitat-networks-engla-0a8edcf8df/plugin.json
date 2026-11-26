@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/habitat-network-individual-england-rivers/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-5d6619cb-0aa3-401f-ab90-90798bcdb186%3AHabitat_Networks_Individual_England_Rivers&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This is the record for Rivers which forms a part of the Habitat Networks (Individual) (England) dataset (link below). The habitat network maps seek to apply the best evidence and principles and to use the best available nationally consistent spatial data. The habitat network maps are developed around 4 distinct habitat components sets and include 4 distinct network zones where action may be undertaken to build greater ecological resilience. The different elements of the maps are described below: Habitat Components; \u2022 The location of existing patches of a specific habitat for which the network is developed. This is termed the \u2018Primary habitat\u2019 e.g. lowland heathland. The main baseline data used for this is the Priority Habitat Inventories (PHIv2.2). \u2022 The location of additional habitat that",
+  "format": "declarative",
+  "id": "europa.0a8edcf8df",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Habitat Networks (England) - Rivers \u2014 Habitat Networks (England) - Rivers WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "habitat-networks-england-rivers",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/habitat-networks-england-rivers",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "9b7d43f9-4065-4aa7-adc9-e1db77167697",
+    "resourceName": "Habitat Networks (England) - Rivers WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/habitat-network-individual-england-rivers/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

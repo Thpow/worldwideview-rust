@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.crete.gov.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=civilpro%3Acopernicus_emsr480_aoi04_voleones_observed_event_r1v1&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "\u03a7\u03ac\u03c1\u03c4\u03b7\u03c2 \u03a0\u03bb\u03b7\u03bc\u03bc\u03cd\u03c1\u03b1\u03c2 13-11-2020 - \u0392\u03c9\u03bb\u03b5\u03ce\u03bd\u03b5\u03c2 \u03a1\u03b5\u03b8\u03cd\u03bc\u03bd\u03bf\u03c5 - \u0394\u03b5\u03b4\u03bf\u03bc\u03ad\u03bd\u03b1 \u03a0\u03b5\u03c1\u03b9\u03c3\u03c4\u03b1\u03c4\u03b9\u03ba\u03bf\u03cd (\u039a\u0391\u03a4\u0391\u039b\u039f\u0393\u039f\u03a3 \u0395\u039d\u0395\u03a1\u0393\u039f\u03a0\u039f\u0399\u0397\u03a3\u0395\u03a9\u039d \u03a4\u039f\u03a5 \u03a0\u03a1\u039f\u0393\u03a1\u0391\u039c\u039c\u0391\u03a4\u039f\u03a3 COPERNICUS-EMS/MAPPING)",
+  "format": "declarative",
+  "id": "europa.ae654020d8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "copernicus",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-gr",
+    "country": "gr",
+    "datasetId": "gis-perifereia-kritis-wms-civilpro-copernicus_emsr480_aoi04_voleones_observed_event_r1v1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.gov.gr/dataset/gis-perifereia-kritis-wms-civilpro-copernicus_emsr480_aoi04_voleones_observed_event_r1v1",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-26T11:49:17.408675",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "f8cff60c-c0ca-437a-95ba-1c25fef44160",
+    "resourceName": "WFS capabilities document - civilpro:copernicus_emsr480_aoi04_voleones_observed_event_r1v1",
+    "resourceUrl": "https://gis.crete.gov.gr/geoserver/wfs?service=WFS&request=GetCapabilities&version=2.0.0",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

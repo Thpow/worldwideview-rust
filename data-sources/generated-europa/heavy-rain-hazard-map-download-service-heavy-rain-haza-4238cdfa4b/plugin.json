@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_srgk?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_srgk%3Aca_fliessgeschwindigkeit_aussergewoehnlich&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The heavy rain hazard map shows the spatial extent of floods, the flood depths and the flow velocity of a flood under various heavy rain scenarios (rare, extraordinary and extreme event). In Berlin, the heavy rain hazard map is carried out on the basis of a coupled 1D channel network and a 2D surface runoff model (1D/2D coupled model), taking into account current data of the topography, the soil, the buildings, the sealing and the sewer network in the calculation. All information is provided without guarantee for its accuracy. In no case shall liability be assumed for damages resulting from the use of retrieved information.",
+  "format": "declarative",
+  "id": "europa.4238cdfa4b",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Heavy rain hazard map \u2014 Download Service - Heavy Rain Hazard Map (WFS)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "41028a9c-0d6e-4a7d-9bfd-0ddf9df834de",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/41028a9c-0d6e-4a7d-9bfd-0ddf9df834de",
+    "license": "http://dcat-ap.de/def/licenses/cc-by/4.0",
+    "modified": "2026-11-13T09:08:11.789407",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "d27d1cf8-a65b-4879-976d-be400793faf5",
+    "resourceName": "Download Service - Heavy Rain Hazard Map (WFS)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_srgk?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

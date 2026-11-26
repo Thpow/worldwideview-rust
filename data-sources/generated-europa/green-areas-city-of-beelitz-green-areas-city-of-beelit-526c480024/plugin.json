@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.geoportal-beelitz.de/isk/beel_gruenflaechen?service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Agruenflaechen&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The illustration shows the municipal green areas. They can be found as parks, green spaces or as sports fields and serve largely for recreation. ",
+  "format": "declarative",
+  "id": "europa.526c480024",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Green areas - City of Beelitz \u2014 Green areas - City of Beelitz (WFS)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "2621b93a-2d07-485e-91db-8623663e332e",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/2621b93a-2d07-485e-91db-8623663e332e",
+    "license": "http://dcat-ap.de/def/licenses/dl-by-de/2.0",
+    "modified": "2025-10-27T14:53:46",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "f2ad906f-431f-4ef5-b52e-bc074d0ae268",
+    "resourceName": "Green areas - City of Beelitz (WFS)",
+    "resourceUrl": "https://www.geoportal-beelitz.de/isk/beel_gruenflaechen?REQUEST=GetCapabilities&SERVICE=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

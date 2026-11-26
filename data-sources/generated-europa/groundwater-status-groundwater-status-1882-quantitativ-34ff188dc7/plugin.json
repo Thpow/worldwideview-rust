@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://download.data.public.lu/resources/groundwater-status/20200325-152810/groundwater-status-1882-quantitative-status-0.geojson"
+  },
+  "description": "- Chemical and quantitative status of groundwater bodies, river basin districts - Data sources: SPW-DGO3-DEE 2013; MDDI - Water Management Administration 2015; MUEFF 2015; GDI-SL 2015; Water agencies RM-SN-RMC 2015. Harmonization: IGEAT 2018",
+  "format": "declarative",
+  "id": "europa.34ff188dc7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Groundwater status \u2014 groundwater-status-1882-quantitative-status-0.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "la-plateforme-de-donnees-luxembourgeoise",
+    "country": "lu",
+    "datasetId": "groundwater-status",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/groundwater-status",
+    "license": "cc-by",
+    "modified": "2020-03-25T15:28:10+00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "fcb2158b-ebdd-44b7-bcac-e567fae96c5c",
+    "resourceName": "groundwater-status-1882-quantitative-status-0.geojson",
+    "resourceUrl": "https://download.data.public.lu/resources/groundwater-status/20200325-152810/groundwater-status-1882-quantitative-status-0.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

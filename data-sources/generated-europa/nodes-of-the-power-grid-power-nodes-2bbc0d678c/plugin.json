@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoservices3.civis.bz.it/geoserver/gvcc-Infrastructures/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=gvcc-Infrastructures%3APower-Nodes&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Power grid nodes (wells, transformers, connectors, poles and nodes)",
+  "format": "declarative",
+  "id": "europa.2bbc0d678c",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Nodes of the power grid \u2014 Power-Nodes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dati-gov-it",
+    "country": "it",
+    "datasetId": "ccbosc-infrastructures-power-nodes",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.civis.bz.it/dataset/nodi-della-rete-elettrica#",
+    "license": "Creative Commons CC0 1.0 Universal",
+    "modified": "2022-01-11T08:00:12.707816",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "309d4062-3432-40bd-b9af-e7ece431ddff",
+    "resourceName": "Power-Nodes",
+    "resourceUrl": "https://geoservices3.civis.bz.it/geoserver/gvcc-Infrastructures/ows?Service=WFS&Request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

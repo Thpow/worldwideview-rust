@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/explore/v2.1/catalog/datasets/conso_chaleur_urbain_vdr_rm/exports/geojson"
+  },
+  "description": "This layer indicates the location and characteristics of district heating substations (South and North-East Networks) supplying buildings in the City of Rennes and Rennes M\u00e9tropole. Among the attributes: \\- _ contractsubscribed: Structure holding the supply contract \\ \u2013 local authority: Community concerned by the meter \\- network: Heat network supplying the connection (SUD or NORD-EST) \\ \u2013 reference: Heat substation reference (provided by the heat system operator) \\- _desservi building: Name of the site served by the connection \\- address: Counter address \\- Commune: Commune \\- number: Name of the heat substation (provided by the heat system operator) \\- prod _ecs: Presence of domestic hot water production in the substation (YES or NO) \\- p_max _subscribed _kw: Maximum subscribed power (kW",
+  "format": "declarative",
+  "id": "europa.02464e403b",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "District heating substations in buildings in Rennes, Ville and M\u00e9tropole \u2014 heater urban vdr",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-rennesmetropole-fr-explore-dataset-conso_chaleur_urbain_vdr_rm-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/conso_chaleur_urbain_vdr_rm/",
+    "license": "http://opendatacommons.org/licenses/odbl/summary/",
+    "modified": "2025-02-05T00:00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "01e49720-aac2-4b98-aa10-3d6c170fd21f",
+    "resourceName": "_heater _urban _vdr _rm.geojson",
+    "resourceUrl": "https://data.rennesmetropole.fr/api/explore/v2.1/catalog/datasets/conso_chaleur_urbain_vdr_rm/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.grandlyon.com/geoserver/metropole-de-lyon/ows?SERVICE=WFS&VERSION=2.0.0&request=GetFeature&typename=metropole-de-lyon:evg_esp_veg.evgstratarborue_latest&outputFormat=application/json&SRSNAME=EPSG:4326"
+  },
+  "description": "Cutting of the wooded stratum of streets, abandoned and uncadastralized spaces, merged with the alignment trees.",
+  "format": "declarative",
+  "id": "europa.84bf90606a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Wooded stratum of the streets of the Metropolis of Lyon \u2014 Tree lattice",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "611621e4a647d01b04db35ad",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.data.gouv.fr/datasets/strate-arboree-des-rues-de-la-metropole-de-lyon",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2026-05-19T22:09:38.717",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "c50c5b72-bf23-4bb5-b446-94e73453855b",
+    "resourceName": "Tree lattice",
+    "resourceUrl": "https://data.grandlyon.com/geoserver/metropole-de-lyon/ows?SERVICE=WFS&VERSION=2.0.0&request=GetFeature&typename=metropole-de-lyon:evg_esp_veg.evgstratarborue_latest&outputFormat=application/json&SRSNAME=EPSG:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

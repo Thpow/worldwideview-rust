@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_luftqualitaet_ind_so2_1989_2004?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_luftqualitaet_ind_so2_1989_2004%3Aind_so2_1989&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Emission values SO2",
+  "format": "declarative",
+  "id": "europa.6a9629e91e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Download Service - Long-term Develo (europa)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "a52b3e15-3be0-356e-9bfd-fc5a541b3791",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/a52b3e15-3be0-356e-9bfd-fc5a541b3791",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-04T13:03:01.705951",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "71e377ad-5a26-469c-bef1-7c81833b9743",
+    "resourceName": "Download Service - Long-term Development Air Quality SO2 Emissions Industry 1989 to 2005 (Environmental Atlas) (WFS)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_luftqualitaet_ind_so2_1989_2004?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

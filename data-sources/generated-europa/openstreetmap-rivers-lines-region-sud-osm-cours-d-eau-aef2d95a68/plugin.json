@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.datasud.fr/geoserver/region-sud/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=region-sud%3Aosm-cours-d-eau-lignes&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "This dataset provides daily extraction of OpenStreetMap data flows relating to rivers and waterways in the territories of Provence-Alpes-C\u00f4te d\u2019Azur, Occitanie, Auvergne-Rh\u00f4ne-Alpes and border regions in Italy: Liguria, Piedmont, Aosta Valley. The extracted data relate to the mapping elements associated with OpenStreetMap\u2019s **waterway** key, which describes rivers, canals, streams, channels, ditches, and other types of natural or artificial waterways. The specifications followed are those described in the OpenStreetMap documentation: [\ud83d\udd17 wiki.openstreetmap.org/wiki/EN:Key:waterway](https://wiki.openstreetmap.org/wiki/EN:Key:waterway) The data is processed and extracted using the Lua script available on DataSud\u2019s GitLab repository: [\ud83d\uddc3/2008/ datasud.lua](https://gitlab.datasud.fr/_publics pro",
+  "format": "declarative",
+  "id": "europa.aef2d95a68",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Open Street Map \u2014 osm-cours-d-eau-lignes (europa)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "683f8d7a55cba033dc2f179f",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.datasud.fr/explorer/fr/jeux-de-donnees/openstreetmap-cours-d-eau-lignes",
+    "license": "http://opendatacommons.org/licenses/odbl/summary/",
+    "modified": "2026-10-07T00:00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "2000b806-d0d9-45de-9f07-9f4d19f62026",
+    "resourceName": "region-sud:osm-cours-d-eau-lignes",
+    "resourceUrl": "https://www.datasud.fr/geoserver/region-sud/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=region-sud:osm-cours-d-eau-lignes&maxFeatures=50&outputFormat=application/json",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

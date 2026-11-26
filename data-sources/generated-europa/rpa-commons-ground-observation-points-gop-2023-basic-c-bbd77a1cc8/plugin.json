@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/commons-gop-basic/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-d02a02f3-a8c3-4486-8066-00e398f93aaf%3ARPA_Commons_Ground_Observation_Points_GOP_2023_Basic&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The RPA Commons GOP is a simple point dataset, that marks the location of observations made by surveyors in a sample of parcels and records the land cover according to set criteria. It has been maintained by RPA Geospatial Services since 2015. RPA currently collects ground observation data from the following source: \u2022 Common land parcels eligible for the Control with Remote Sensing (CwRS) element of the Basic Payment Scheme (BPS), and that fall within zones selected for monitoring claims. The locations and size of these zones vary from year to year. The field surveys for are carried out on RPA\u2019s behalf by Cyient Europe Ltd. They have been acquired for both Control with Remote Sensing (CwRS) and for Commons Eligibility Mapping programmes that have been completed during the year. The points ",
+  "format": "declarative",
+  "id": "europa.bbd77a1cc8",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "RPA Commons Ground Observation Points (GOP) 2023 - Basic \u2014 Commons Ground Observation",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "rpa-commons-ground-observation-points-gop-2023-basic",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/rpa-commons-ground-observation-points-gop-2023-basic",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "e86206b5-e22f-4ca0-b542-cf04d4e05cf4",
+    "resourceName": "CommonsGroundObservationPoints2023Basic_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/commons-gop-basic/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

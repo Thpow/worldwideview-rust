@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://opendata.isere.fr/api/explore/v2.1/catalog/datasets/allocation-mensuelle-am-et-secours-durgence-su-en-isere-par-commune/exports/geojson"
+  },
+  "description": "Number of beneficiaries of the monthly allowance and number of emergency relief beneficiaries per municipality per year since 2015. The Monthly Allowance is a financial aid paid as part of a preventive framework to remedy a temporary insufficiency of family resources when the child\u2019s health, safety and maintenance so require. Emergency Relief is an emergency financial assistance, to respond to a difficulty when the child\u2019s health, safety, maintenance or education require it. The urgent payment must be justified. All values between 1 and 5 are statistical confidentiality and are therefore not disseminated. \\- When the value of the cell corresponds to 0: the municipality has no beneficiary of the scheme \\- When the value of the cell is empty: the municipality has a number of beneficiaries le",
+  "format": "declarative",
+  "id": "europa.067608de68",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Monthly Allowance (MA) and Emergency Relief (SU) in Is\u00e8re by municipality \u2014 monthly",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-opendata-isere-fr-explore-dataset-allocation-mensuelle-am-et-secours-durgence-su-en-isere-par-commune-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://opendata.isere.fr/explore/dataset/allocation-mensuelle-am-et-secours-durgence-su-en-isere-par-commune/",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2023-08-21T14:17:33",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "2b628893-a617-4192-991a-0dff778c258b",
+    "resourceName": "monthly allowance-am-and-emergency-relief-su-en-isere-by-commune.geojson",
+    "resourceUrl": "https://opendata.isere.fr/api/explore/v2.1/catalog/datasets/allocation-mensuelle-am-et-secours-durgence-su-en-isere-par-commune/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

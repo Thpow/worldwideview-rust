@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.lillemetropole.fr/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=mel_limite_administrative%3Acommune_population&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Municipal and metropolitan population for three vintages (2006, 2015 and 2020) based on the municipal population values made available to INSEE. Production of this data as part of the development of the application Nature et Eau en M\u00e9tropole. MEL territories: European metropolis of Lille. GEMET - INSPIRE themes, version 1.0: . Categories: Administration, public action. Administration, Public action: Municipalities. Administration, Public action: Population. Administration, Public action: INSEE.",
+  "format": "declarative",
+  "id": "europa.b527c4f202",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Populations of municipalities and MEL \u2014 commune population (europa)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "1106c6dc-a5ec-4eb8-a4e0-9cc813a2aeda~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.lillemetropole.fr/catalogue/dataset/1106c6dc-a5ec-4eb8-a4e0-9cc813a2aeda",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "c4ca6965-bb83-4696-a664-3f24a0dbcfbe",
+    "resourceName": "mel_limite_administrative:commune_population",
+    "resourceUrl": "https://data.lillemetropole.fr/geoserver/ows",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

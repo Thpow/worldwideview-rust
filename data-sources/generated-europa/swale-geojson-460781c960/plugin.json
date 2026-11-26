@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data-sdublincoco.opendata.arcgis.com/api/download/v1/items/5e97c2100dcb42f09d882e33e14a6769/geojson?layers=2"
+  },
+  "description": " This dataset contains polygons of South Dublin County Council owned Sustainable Urban Drainage (SUDs) features. This dataset is generated from as built drawings when an estate/development becomes taken in charge by the council. For more detailed information on SUDs: https://www.sdcc.ie/en/services/environment/environmental-health/water-services/sustainable-drainage-systems/ ",
+  "format": "declarative",
+  "id": "europa.460781c960",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Swale \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "841508bc-9efd-4f9c-9586-a09b5028398c",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.smartdublin.ie/dataset/swale1",
+    "license": "see upstream terms",
+    "modified": "2026-11-25T12:03:28",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "3850056b-a082-4a35-94f5-ee0973836c82",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://data-sdublincoco.opendata.arcgis.com/api/download/v1/items/5e97c2100dcb42f09d882e33e14a6769/geojson?layers=2",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

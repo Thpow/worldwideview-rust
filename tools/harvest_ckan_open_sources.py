@@ -435,7 +435,9 @@ def validate_csv(candidate):
         return None
     text = raw.decode("utf-8-sig", "ignore")
     try:
-        reader = csv.reader(io.StringIO(text))
+        first_line = text.splitlines()[0] if text.splitlines() else ""
+        delimiter = ";" if first_line.count(";") > first_line.count(",") else "\t" if first_line.count("\t") > first_line.count(",") else ","
+        reader = csv.reader(io.StringIO(text), delimiter=delimiter)
         headers = next(reader)
     except Exception:
         return None

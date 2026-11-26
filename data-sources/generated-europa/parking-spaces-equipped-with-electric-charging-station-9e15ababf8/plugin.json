@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.comune.bologna.it/api/v2/catalog/datasets/colonnine-elettriche/exports/geojson"
+  },
+  "description": "Location of charging stations for electric vehicles in the city of Bologna",
+  "format": "declarative",
+  "id": "europa.9e15ababf8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Parking spaces equipped with electric charging stations \u2014 geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dati-gov-it",
+    "country": "it",
+    "datasetId": "c_a944-colonnine-elettriche",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://opendata.comune.bologna.it/explore/dataset/colonnine-elettriche#",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2025-07-28T10:06:19.879Z",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "5980f3a7-6757-4c09-8bee-ebac4648ad21",
+    "resourceName": "geojson",
+    "resourceUrl": "https://opendata.comune.bologna.it/api/v2/catalog/datasets/colonnine-elettriche/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

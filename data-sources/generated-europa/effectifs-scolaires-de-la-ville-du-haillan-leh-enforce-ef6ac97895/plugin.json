@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datahub.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets/leh_effectifs_scolaires/exports/geojson"
+  },
+  "description": "Evolution des effectifs scolaires : > depuis l'ann\u00e9e scolaire 1994/1995 par \u00e9tablissement : nombre de classes et nombre total d'\u00e9l\u00e8ves > \u00e0 partir de l'ann\u00e9e scolaire 2015/2016 par \u00e9tablissement : nombre de classes, nombre d'\u00e9l\u00e8ves par niveau et nombre total d'\u00e9l\u00e8ves Donn\u00e9es produites par le service affaires scolaires de la ville du Haillan.",
+  "format": "declarative",
+  "id": "europa.ef6ac97895",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Effectifs scolaires de la ville du Haillan \u2014 leh enforcements scolaires.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-datahub-bordeaux-metropole-fr-explore-dataset-leh_effectifs_scolaires-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://datahub.bordeaux-metropole.fr/explore/dataset/leh_effectifs_scolaires/",
+    "license": "https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf",
+    "modified": "2023-07-10T14:33:46",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "ddc4969e-43c1-457b-a2aa-34938ab8c5bd",
+    "resourceName": "leh_enforcements_scolaires.geojson",
+    "resourceUrl": "https://datahub.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets/leh_effectifs_scolaires/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

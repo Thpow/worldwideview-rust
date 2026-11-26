@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoservices1.civis.bz.it/geoserver/p_bz-Geology/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=p_bz-Geology%3AIdroGEO-Landslides-Events-Linear&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "Projekt IFFI: Gleitungsrichtung der Massenbewegung",
+  "format": "declarative",
+  "id": "europa.1ee074956c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Lineare Massenbewegung \u2014 Idro GEO-Landslides-Events-Linear",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "rndt",
+    "country": "it",
+    "datasetId": "p_bz-geology-idrogeo-landslides-events-linear",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/p_bz-geology-idrogeo-landslides-events-linear",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "de9040cb-2c2a-4c92-9a26-fc479501c671",
+    "resourceName": "IdroGEO-Landslides-Events-Linear",
+    "resourceUrl": "https://geoservices1.civis.bz.it/geoserver/p_bz-Geology/ows?service=WFS&version=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

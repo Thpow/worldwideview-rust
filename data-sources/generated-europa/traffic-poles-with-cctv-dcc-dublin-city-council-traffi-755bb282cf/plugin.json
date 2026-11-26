@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.smartdublin.ie/dataset/776b91ac-9822-454b-b9d8-16ae393981b3/resource/ab4056ef-fee9-478b-a16c-5b0fa0dac371/download/dcc_trafficcctv_30112022.csv"
+  },
+  "description": "Location of 241 CCTV traffic poles within Dublin City Council administrative area. This dataset contains Road_1, Latitude and Longitude values. ",
+  "fieldMapping": {
+    "id": "ID",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "europa.755bb282cf",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Traffic Poles with CCTV DCC \u2014 Dublin City Council Traffic Poles with CCTV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "776b91ac-9822-454b-b9d8-16ae393981b3",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.smartdublin.ie/dataset/dublin-city-council-traffic-poles-with-cctv",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2026-09-22T08:33:13",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "fd251041-3030-4997-b229-b412ea90eba7",
+    "resourceName": "Dublin City Council Traffic Poles with CCTV",
+    "resourceUrl": "https://data.smartdublin.ie/dataset/776b91ac-9822-454b-b9d8-16ae393981b3/resource/ab4056ef-fee9-478b-a16c-5b0fa0dac371/download/dcc_trafficcctv_30112022.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

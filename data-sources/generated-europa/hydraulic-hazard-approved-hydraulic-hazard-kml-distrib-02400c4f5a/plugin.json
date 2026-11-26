@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "kml",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://sit.comune.arezzo.it/metarepo2/api/datasets/pericolosita_idraulica_app/resources/463/KML"
+  },
+  "description": "Areas with hydraulic hazards according to the territorial planning tools in force in terms of protection against hydrogeological risk (PGRA, Regional Law 53/R \u2013 2011, Regional Law 41 \u2013 2018). ",
+  "format": "declarative",
+  "id": "europa.02400c4f5a",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-kml"
+  ],
+  "name": "Hydraulic Hazard - Approved \u2014 Hydraulic Hazard KML Distribution - Approved",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dati-gov-it",
+    "country": "it",
+    "datasetId": "c_a390-pericolosita_idraulica_app-1",
+    "formatKind": "kml",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://maps.comune.arezzo.itopen/datasets/pericolosita_idraulica_app#",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-11T02:23:14.903893",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "7697d536-63c1-42c4-8c8c-ccf150b29c1a",
+    "resourceName": "Hydraulic Hazard KML Distribution - Approved",
+    "resourceUrl": "https://sit.comune.arezzo.it/metarepo2/api/datasets/pericolosita_idraulica_app/resources/463/KML",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

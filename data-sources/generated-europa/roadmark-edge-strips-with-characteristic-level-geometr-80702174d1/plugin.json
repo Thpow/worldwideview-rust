@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geo.rijkswaterstaat.nl/services/ogc/gdr/weggeg/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=weggeg%3Akantstroken_kenmerk&outputFormat=json&srsName=EPSG%3A4326&maxFeatures=100"
+  },
+  "description": "Side strips: Side strips outside the main runway shall mean: all lanes and strips parallel to the main runway, not physically separated and intended for traffic to and from the main runway. (e.g. Flight and rush hour)",
+  "format": "declarative",
+  "id": "europa.80702174d1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Roadmark edge strips with characteristic-level geometry (RWS) \u2014 kantstroken kenmerk GML 3.2",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "ngr-nl",
+    "country": "nl",
+    "datasetId": "f06df23d-999a-4f3d-8025-ea524afbf1e1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://geo.rijkswaterstaat.nl/arcgis/rest/services/GDR/weggeg/FeatureServer",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.nl",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "f1760534-cc00-43eb-ba60-a682f40a8448",
+    "resourceName": "kantstroken_kenmerk GML 3.2 download",
+    "resourceUrl": "https://geo.rijkswaterstaat.nl/services/ogc/gdr/weggeg/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&OUTPUTFORMAT=application%2Fgml%2Bxml%3B%20version%3D3.2&TYPENAMES=kantstroken_kenmerk",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://data.jncc.gov.uk/data/cba6de77-1176-4486-8bea-0e56b580f39e-1990-NRA-Portsmouth-Harbour-survey.csv"
+  },
+  "description": "The 1990 Rivers Survey includes a quality classification of estuaries to provide a simple assessment of estuarine quality based on dissolved oxygen, aesthetic criteria, and simple biological observations. In an attempt to satisfy the requirements for the biological part of the classification, the sampling was carried out by the NRA Southern Region and samples passed on to Southampton University for infaunal and sediment analysis. Two 0.1m2 surface area grab samples were taken from each site, and sieved through a 1mm screen. Each sample was preserved in 5-8% saline formaldehyde solution. Duplicate samples were taken for particle size and chemical analysis.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "europa.698aea0892",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Habitat point records from 1990 NRA Portsmouth Harbour survey",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "habitat-point-records-from-1990-nra-portsmouth-harbour-survey",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/habitat-point-records-from-1990-nra-portsmouth-harbour-survey",
+    "license": "http://reference.data.gov.uk/id/open-government-licence",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "95a00875-5275-4e9b-9177-039c5d6d17dc",
+    "resourceName": "1990-NRA-Portsmouth-Harbour-survey.csv",
+    "resourceUrl": "http://data.jncc.gov.uk/data/cba6de77-1176-4486-8bea-0e56b580f39e-1990-NRA-Portsmouth-Harbour-survey.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

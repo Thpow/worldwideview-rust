@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.natt.is/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=jardfraedi%3Afjorumork_svaedi_nedansjavar&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "A geospatial data layer (polygons) showing the potential extent of the Late Glacial Marine Limits, based on the data layer Raised shoreline (lines) and Surveyed altitude (point). Marine Limits vary across the country, reflecting differences in glacier positions at the end of the last glaciation and the preservation of raised shorelines. The map viewer displays two types of visualisation: an overall overview of Late Glacial Marine Limits (shown in a single colour) and Marine Limits classified according to difference in surveyed altitude (shown by using a colour scale). There is a data gap along the South coast, between Markarflj\u00f3t and J\u00f6kuls\u00e1rl\u00f3n, where no evidence of raised shorelines has yet been identified.",
+  "format": "declarative",
+  "id": "europa.8ea19fc6c2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Raised shorelines \u2013 Late Glacial Marine Limits \u2014 fjorumork svaedi nedansjavar",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "geoportal-is",
+    "country": "is",
+    "datasetId": "2c988938-de1c-4376-b003-24d214b6e382~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://gis.natt.is/geoserver/wms",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "792240d8-f464-466a-be0e-5a04a4c967c6",
+    "resourceName": "jardfraedi:fjorumork_svaedi_nedansjavar",
+    "resourceUrl": "https://gis.natt.is/geoserver/wfs?service=WFS&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

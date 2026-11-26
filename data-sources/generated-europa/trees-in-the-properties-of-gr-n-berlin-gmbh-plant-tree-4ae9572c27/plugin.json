@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/baumbestand_gruen_berlin?service=WFS&version=2.0.0&request=GetFeature&typeNames=baumbestand_gruen_berlin%3Aanlagenbaum_gruenberlin&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Representation of the trees in the properties of Gr\u00fcn Berlin GmbH and a part of the trees in the street space in the immediate vicinity of these properties. The data source for the plant tree stock of the state-owned Gr\u00fcn Berlin GmbH in the Geoportal is the tree cadastre of the Green Area Information and Management System (GRIS) of Gr\u00fcn Berlin ? outside the stock of GRIS Berlin, in which the trees and green areas that are under the responsibility of Gr\u00fcn Berlin GmbH are managed. In the tree cadastre of Gr\u00fcn Berlin, about 25,000 active trees are recorded with their data.",
+  "format": "declarative",
+  "id": "europa.4ae9572c27",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Trees in the properties of Gr\u00fcn Berlin GmbH (plant trees)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "558eed2a-2d05-4447-a580-e26e7dccd48a",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/service/558eed2a-2d05-4447-a580-e26e7dccd48a",
+    "license": "see upstream terms",
+    "modified": "2023-11-29",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "f3206cb2-86be-4a25-8531-0b45c67e707e",
+    "resourceName": "Trees in the properties of Gr\u00fcn Berlin GmbH (plant trees)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/baumbestand_gruen_berlin?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

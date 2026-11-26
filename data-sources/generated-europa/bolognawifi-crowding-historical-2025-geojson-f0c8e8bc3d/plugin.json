@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.comune.bologna.it/api/v2/catalog/datasets/bolognawifi_affollamento_storico_completo_2025/exports/geojson"
+  },
+  "description": "(HISTORICAL 2025)Time-crowding data in areas with public WiFi, where crowding means how many devices are present in the area every hour of the day",
+  "format": "declarative",
+  "id": "europa.f0c8e8bc3d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "BolognaWifi - Crowding (Historical 2025) \u2014 geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dati-gov-it",
+    "country": "it",
+    "datasetId": "c_a944-bolognawifi_affollamento_storico_completo_2025",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://opendata.comune.bologna.it/explore/dataset/bolognawifi_affollamento_storico_completo_2025#",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2025-12-31T11:46:49Z",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "60b11292-b887-46a0-9921-e4902a393b28",
+    "resourceName": "geojson",
+    "resourceUrl": "https://opendata.comune.bologna.it/api/v2/catalog/datasets/bolognawifi_affollamento_storico_completo_2025/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

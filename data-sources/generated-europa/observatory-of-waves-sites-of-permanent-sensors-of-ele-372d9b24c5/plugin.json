@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.tours-metropole.fr/api/explore/v2.1/catalog/datasets/obso-sites-des-capteurs-de-mesures-tmvl/exports/geojson"
+  },
+  "description": "List of 5 sites of permanent sensors of electromagnetic field measurements in the territory Tours M\u00e9tropole Val-de-Loire",
+  "format": "declarative",
+  "id": "europa.372d9b24c5",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Observatory of waves \u2013 Sites of permanent sensors of electromagnetic measurements (CEM) \u2013 Tours (europa)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-tours-metropole-fr-explore-dataset-obso-sites-des-capteurs-de-mesures-tmvl-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.tours-metropole.fr/explore/dataset/obso-sites-des-capteurs-de-mesures-tmvl/",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2025-10-24T08:07:09",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "eada7e34-4397-4e48-89e0-c677dca68313",
+    "resourceName": "obso-sites-of-measurement-sensors-tmvl.geojson",
+    "resourceUrl": "https://data.tours-metropole.fr/api/explore/v2.1/catalog/datasets/obso-sites-des-capteurs-de-mesures-tmvl/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

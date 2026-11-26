@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://daten.stadt.sg.ch/api/v2/catalog/datasets/erreichbarkeitsanalyse-bahnhof-haggen-stadt-stgallen/exports/geojson"
+  },
+  "description": "Geomatics and surveying carried out an accessibility analysis of Haggen station for pedestrians. The dataset shows the walking time up to 30 minutes in 5-minute increments.",
+  "format": "declarative",
+  "id": "europa.582abfa5a5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Accessibility analysis Haggen station, city of St.Gallen \u2014 geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "opendata-swiss",
+    "country": "ch",
+    "datasetId": "erreichbarkeitsanalyse-bahnhof-haggen-stadt-stgallen-stadt-st-gallen",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://daten.stadt.sg.ch/explore/dataset/erreichbarkeitsanalyse-bahnhof-haggen-stadt-stgallen/",
+    "license": "http://dcat-ap.ch/vocabulary/licenses/terms_by",
+    "modified": "2021-11-02T20:58:16Z",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "d2b3303a-ada3-4642-9c86-c3a2583f0a2b",
+    "resourceName": "geojson",
+    "resourceUrl": "https://daten.stadt.sg.ch/api/v2/catalog/datasets/erreichbarkeitsanalyse-bahnhof-haggen-stadt-stgallen/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

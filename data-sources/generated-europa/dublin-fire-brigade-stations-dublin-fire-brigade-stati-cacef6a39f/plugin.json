@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.smartdublin.ie/dataset/32c58199-d1da-4676-b9c5-35c01d4748a3/resource/121e57fe-1f0f-40b6-b8c6-579713fc901c/download/dublin-fire-brigade-stations-2025.csv"
+  },
+  "description": "This dataset provides the information of Dublin Fire Brigade stations across the Dublin region. It includes key fields such as Station ID, Station Name, ITM and Irish Grid coordinates (X and Y), address, Eircode, call sign, and latitude and longitude. If you would like further information about Dublin Fire Brigade station, please feel free to contact us at fire@dublincity.ie or call 01 222 4000.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "europa.cacef6a39f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Dublin Fire Brigade Stations \u2014 Dublin Fire Brigade Stations 2025",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "32c58199-d1da-4676-b9c5-35c01d4748a3",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.smartdublin.ie/dataset/dublin-fire-brigade-stations-dublin-region",
+    "license": "see upstream terms",
+    "modified": "2026-10-23T01:18:19",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "77a6f799-9340-4869-a411-6db9042d82d7",
+    "resourceName": "Dublin Fire Brigade Stations 2025",
+    "resourceUrl": "https://data.smartdublin.ie/dataset/32c58199-d1da-4676-b9c5-35c01d4748a3/resource/121e57fe-1f0f-40b6-b8c6-579713fc901c/download/dublin-fire-brigade-stations-2025.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

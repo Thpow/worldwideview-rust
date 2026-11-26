@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "kml",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://sit.comune.arezzo.it/metarepo2/api/datasets/fattibilita_ambiti_i_pericolosita_frana_pai/resources/619/KML"
+  },
+  "description": "The dataset represents the areas with landslide hazards (PAI) falling within the framework of the union of the areas of hydraulic, seismic and geological feasibility, distinguishing between the areas inside and outside the aforementioned areas.",
+  "format": "declarative",
+  "id": "europa.0016e7600d",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-kml"
+  ],
+  "name": "Areas with landslide hazards (PAI) within or adjacent to the areas concerned by the analysis of",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dati-gov-it",
+    "country": "it",
+    "datasetId": "c_a390-fattibilita_ambiti_i_pericolosita_frana_pai-1",
+    "formatKind": "kml",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://maps.comune.arezzo.itopen/datasets/fattibilita_ambiti_i_pericolosita_frana_pai#",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-11T02:30:12.828712",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "9d275d47-7686-46d9-b1df-298b05c68483",
+    "resourceName": "KML distribution of areas with landslide hazards (PAI) within or adjacent to the areas concerned by the analysis of the feasibility of the interventions",
+    "resourceUrl": "https://sit.comune.arezzo.it/metarepo2/api/datasets/fattibilita_ambiti_i_pericolosita_frana_pai/resources/619/KML",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

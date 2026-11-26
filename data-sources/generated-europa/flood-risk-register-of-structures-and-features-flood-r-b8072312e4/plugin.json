@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.leicester.gov.uk/api/explore/v2.1/catalog/datasets/flood-risk-register-of-structures-and-features/exports/geojson"
+  },
+  "description": " This dataset is a register of structures and features that are considered to have a significant effect on flooding in Leicester. ",
+  "format": "declarative",
+  "id": "europa.b8072312e4",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Flood Risk - register of structures and features",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "flood-risk-register-of-structures-and-features1",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/flood-risk-register-of-structures-and-features1",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "0077abac-b7d0-4c8b-99d3-04c84861c407",
+    "resourceName": "flood-risk-register-of-structures-and-features.geojson",
+    "resourceUrl": "https://data.leicester.gov.uk/api/explore/v2.1/catalog/datasets/flood-risk-register-of-structures-and-features/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

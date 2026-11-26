@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_luftguetemessnetz?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_luftguetemessnetz%3Aa_mc_aktuell&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Display of all stations and measured values of the BLUME, RUBIS and passive collector measuring networks since 1975 as well as selected long-term operated Berlin climate stations",
+  "format": "declarative",
+  "id": "europa.5554120bb8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Air quality \u2013 Berlin Air Quality Monitoring Network (Environmental Atlas) \u2014 Download service",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "c0b8517a-8a9f-3b3b-997e-3fb4d4ee61bc",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/c0b8517a-8a9f-3b3b-997e-3fb4d4ee61bc",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-04T14:26:59.251075",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "46b282f6-ff24-47f3-8b56-1204c1e39008",
+    "resourceName": "Download service - Air quality - Berlin Air Quality Monitoring Network (Environmental Atlas) (WFS)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_luftguetemessnetz?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

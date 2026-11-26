@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.lutskrada.gov.ua/dataset/88d568fd-65d3-4837-ad84-e7f33eb73ff0/resource/4b01b2fe-6f17-4ef1-8bd7-a00f899bcd00/download/stations.csv"
+  },
+  "description": "Data on charging stations for electric vehicles, in particular: location of stations, their technical characteristics located on the territory of the Lutsk city territorial community",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "lat",
+    "longitude": "lon"
+  },
+  "format": "declarative",
+  "id": "europa.dd328d7984",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Location data of charging stations for electric transport \u2014 stations.csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ua",
+    "country": "ua",
+    "datasetId": "88d568fd-65d3-4837-ad84-e7f33eb73ff0",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/88d568fd-65d3-4837-ad84-e7f33eb73ff0",
+    "license": "see upstream terms",
+    "modified": "2026-08-26T13:08:18.337122",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "a066ed5c-3ed2-4385-b161-4c5465400cb4",
+    "resourceName": "stations.csv",
+    "resourceUrl": "https://data.lutskrada.gov.ua/dataset/88d568fd-65d3-4837-ad84-e7f33eb73ff0/resource/4b01b2fe-6f17-4ef1-8bd7-a00f899bcd00/download/stations.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

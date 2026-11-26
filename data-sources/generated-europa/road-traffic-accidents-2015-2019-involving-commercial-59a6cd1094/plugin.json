@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://download.data.public.lu/resources/road-traffic-accidents-2015-2019-involving-commercial-transport-vehicles/20200928-145520/road-traffic-accidents-2015-2019-involving-commercial-transport-vehicles-2006-road-safety-2015-2019-trucks-0.geojson"
+  },
+  "description": "Share of road traffic accidents involving injury with commercial passenger and goods transport vehicles (2015-2019) - Source: Sub-Working Group on Road Safety of the Summit of the Greater Region 2020 - Base map: \u00a9 ACT Luxembourg 2017, IGN France 2017, GeoBasis-DE / BKG 2017, NGI-Belgium 2017",
+  "format": "declarative",
+  "id": "europa.59a6cd1094",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Road traffic accidents 2015-2019 involving commercial transport vehicles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "la-plateforme-de-donnees-luxembourgeoise",
+    "country": "lu",
+    "datasetId": "road-traffic-accidents-2015-2019-involving-commercial-transport-vehicles",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/road-traffic-accidents-2015-2019-involving-commercial-transport-vehicles",
+    "license": "cc-by",
+    "modified": "2020-09-28T14:55:20+00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "b830594a-adb3-4bee-80cd-cce577bd116b",
+    "resourceName": "road-traffic-accidents-2015-2019-involving-commercial-transport-vehicles-2006-road-safety-2015-2019-trucks-0.geojson",
+    "resourceUrl": "https://download.data.public.lu/resources/road-traffic-accidents-2015-2019-involving-commercial-transport-vehicles/20200928-145520/road-traffic-accidents-2015-2019-involving-commercial-transport-vehicles-2006-road-safety-2015-2019-trucks-0.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

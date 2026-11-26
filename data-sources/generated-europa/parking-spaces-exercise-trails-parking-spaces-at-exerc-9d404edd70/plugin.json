@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://static-content.sodertalje.se/opendata/parkering_vid_motionsspar.json"
+  },
+  "description": "Data of parking spaces in connection with exercise trails in S\u00f6dert\u00e4lje municipality. Data of names of exercise trails, website and coordinates in WGS84 format.",
+  "format": "declarative",
+  "id": "europa.9d404edd70",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-json"
+  ],
+  "name": "Parking spaces exercise trails \u2014 Parking spaces at exercise trails GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "oppnadata",
+    "country": "se",
+    "datasetId": "https-catalog-sodertalje-se-store-13-resource-128",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/https-catalog-sodertalje-se-store-13-resource-128",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "modified": "2025-09-10",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "52f8e0dd-528c-4567-bd75-b21ac05ccdc7",
+    "resourceName": "Parking spaces at exercise trails GeoJSON",
+    "resourceUrl": "https://static-content.sodertalje.se/opendata/parkering_vid_motionsspar.json",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

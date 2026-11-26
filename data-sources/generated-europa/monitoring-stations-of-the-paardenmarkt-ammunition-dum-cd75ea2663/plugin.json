@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://spatial.naturalsciences.be/geoserver/od_nature/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=od_nature%3Amonitoring_stations&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "This dataset describes the location of the samples gathered for the Scientific research program DGL-JW (2021-15) managed bu the FPS Environment. Sampling started in 2004 and lasted until 2021.",
+  "format": "declarative",
+  "id": "europa.cd75ea2663",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Monitoring stations of the Paardenmarkt ammunition dumping site \u2014 monitoring stations DG (fb97e9)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-be",
+    "country": "be",
+    "datasetId": "bmdc-be-dataset-2620",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://doi.org/10.24417/bmdc.be:dataset:2620",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2021-11-18",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "1e449d14-0ce0-4777-b2dd-8ecf25a2e460",
+    "resourceName": "od_nature:monitoring_stations_DG_Environment",
+    "resourceUrl": "https://spatial.naturalsciences.be/geoserver/od_nature/ows?version=2.0.0&service=WFS&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

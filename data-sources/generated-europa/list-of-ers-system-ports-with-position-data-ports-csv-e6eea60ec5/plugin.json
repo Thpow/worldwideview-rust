@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://static.data.gouv.fr/resources/liste-des-ports-du-systeme-ers-avec-donnees-de-position/20260824-151008/ports.csv"
+  },
+  "description": "The system **[ERS](https://ec.europa.eu/fisheries/cfp/control/technologies/ers_en)** (Electronic Reporting and Recording System) deployed in Europe allows fishermen to fulfil their reporting obligations from their **electronic fishing log**. This system includes a **list of ports** from which fishermen can board or land. In this list, available on the [Master Data Register of CIRCABC](https://circabc.europa.eu/faces/jsp/extension/wai/navigation/container.jsp) the geographic coordinates of the ports are incomplete and are given with an accuracy of one minute of angle, which is rather inaccuracy. To improve the completeness and accuracy of position data for these ports, **coordinates were geocoded using the [locationiq] API(https://locationiq.com/).** NB: The position of each point correspon",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "europa.e6eea60ec5",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "List of ERS system ports with position data \u2014 ports.csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "6059e5d28e0833ba3e385aa3",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.data.gouv.fr/datasets/liste-des-ports-du-systeme-ers-avec-donnees-de-position",
+    "license": "https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf",
+    "modified": "2026-08-24T15:10:09.471",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "aa6b768c-3041-43fb-912f-9b048f1f7dc8",
+    "resourceName": "ports.csv",
+    "resourceUrl": "https://static.data.gouv.fr/resources/liste-des-ports-du-systeme-ers-avec-donnees-de-position/20260824-151008/ports.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

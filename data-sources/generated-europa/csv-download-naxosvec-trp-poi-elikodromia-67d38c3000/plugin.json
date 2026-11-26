@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://naxos.getmap.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=naxosvec%3Atrp_poi_elikodromia&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "\u03a3\u03b7\u03bc\u03b5\u03b9\u03b1\u03ba\u03cc \u03c3\u03cd\u03bd\u03bf\u03bb\u03bf \u03b4\u03b5\u03b4\u03bf\u03bc\u03ad\u03bd\u03c9\u03bd \u03c0\u03bf\u03c5 \u03c0\u03b5\u03c1\u03b9\u03bb\u03b1\u03bc\u03b2\u03ac\u03bd\u03b5\u03b9 \u03c4\u03b1 \u03b5\u03bb\u03b9\u03ba\u03bf\u03b4\u03c1\u03cc\u03bc\u03b9\u03b1 \u0394. \u039d\u03ac\u03be\u03bf\u03c5 \u03ba\u03b1\u03b9 \u039c\u03b9\u03ba\u03c1\u03ce\u03bd \u039a\u03c5\u03ba\u03bb\u03ac\u03b4\u03c9\u03bd",
+  "format": "declarative",
+  "id": "europa.67d38c3000",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "\u0395\u03bb\u03b9\u03ba\u03bf\u03b4\u03c1\u03cc\u03bc\u03b9\u03b1 \u2014 trp poi elikodromia",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-gr",
+    "country": "gr",
+    "datasetId": "gis-naxos-mikres-kyklades-wms-naxosvec-trp_poi_elikodromia",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.gov.gr/dataset/gis-naxos-mikres-kyklades-wms-naxosvec-trp_poi_elikodromia",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-26T11:25:59.581863",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "caf7484f-c278-475c-b63b-0662214b356f",
+    "resourceName": "CSV download - naxosvec:trp_poi_elikodromia",
+    "resourceUrl": "https://naxos.getmap.gr/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=naxosvec%3Atrp_poi_elikodromia&outputFormat=csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

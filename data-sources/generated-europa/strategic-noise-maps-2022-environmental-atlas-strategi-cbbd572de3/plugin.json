@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.berlin.de/services/wfs/ua_stratlaerm_2022?service=WFS&version=2.0.0&request=GetFeature&typeNames=ua_stratlaerm_2022%3Ada_autobahn2022&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "The Strategic Noise Maps 2022 provide information on the exposure of major sources of noise. They are a continuation of the Strategic Noise Maps 2017.",
+  "format": "declarative",
+  "id": "europa.cbbd572de3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Strategic noise maps 2022 (Environmental Atlas)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "767addc0-284c-44dc-8f29-819fab5f9d23",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/service/767addc0-284c-44dc-8f29-819fab5f9d23",
+    "license": "see upstream terms",
+    "modified": "2024-01-23",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "754fa67f-c463-423c-a022-96f32dbef0cd",
+    "resourceName": "Strategic noise maps 2022 (Environmental Atlas)",
+    "resourceUrl": "https://gdi.berlin.de/services/wfs/ua_stratlaerm_2022?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.camden.gov.uk/api/v3/views/uaqp-e3mc/export.csv?accessType=DOWNLOAD"
+  },
+  "description": "This dataset contains road collisions in Camden dating back to 2005. Data is provided by TfL (Transport for London) on an annual basis in three parts \u2013 this is the attendant part, casualties and vehicles are available on the open data platform as separate datasets and they can all be joined together using the Reference column. If joined, where multiple attendants/casualties/vehicles exists for one Accident Reference there will be multiple records for the same accident. To avoid anomalies it is suggested any data analysis undertaken should use three years of data.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "timestamp": "Time"
+  },
+  "format": "declarative",
+  "id": "europa.f1b8ebe660",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Road Collision Attendants In Camden",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "road-collision-attendants-in-camden",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/road-collision-attendants-in-camden",
+    "license": "see upstream terms",
+    "modified": "2024-06-27",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "fd20dcda-222e-46c7-9d8d-b2e9ee14115f",
+    "resourceName": "Road Collision Attendants In Camden",
+    "resourceUrl": "https://opendata.camden.gov.uk/api/v3/views/uaqp-e3mc/export.csv?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

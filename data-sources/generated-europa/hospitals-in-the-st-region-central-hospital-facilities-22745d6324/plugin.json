@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://drive.portabo.eu/s/3zA7lEJSbEzvllV/download"
+  },
+  "description": "List of hospital facilities in the \u00dast\u00ed nad Labem Region. Contains a list of hospitals and hospitals with follow-up care, including coordinates. These are current healthcare delivery locations. The data source is the Ministry of Health.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Lat",
+    "longitude": "Lng"
+  },
+  "format": "declarative",
+  "id": "europa.22745d6324",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Hospitals in the \u00dast\u00ed Region \u2014 Central Hospital Facilities \u00dast\u00ed region",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "nkod-opendata-cz",
+    "country": "cz",
+    "datasetId": "https-lkod-admin-api-portabo-cz-lod-catalog-5be2306e-fb57-4366-a062-25256f83b43b",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/https-lkod-admin-api-portabo-cz-lod-catalog-5be2306e-fb57-4366-a062-25256f83b43b",
+    "license": "https://data.gov.cz/zdroj/datov\u00e9-sady/70892156/30ab2def975fb76e6e0efefeefc4b365/distribuce/8bcd8bdfb7c726b415e7c13b61046df6/podm\u00ednky-u\u017eit\u00ed",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "93de01de-f9f8-489e-bf05-51347d917ed5",
+    "resourceName": "Central Hospital Facilities \u00dast\u00ed region",
+    "resourceUrl": "https://drive.portabo.eu/s/3zA7lEJSbEzvllV/download",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

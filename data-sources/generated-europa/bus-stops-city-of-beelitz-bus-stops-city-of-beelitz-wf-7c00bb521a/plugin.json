@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.geoportal-beelitz.de/isk/beel_bushaltestellen?service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Abushaltestellen&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Presentation of the bus stops with factual information about the respective bus lines as well as equipment and condition of the bus stop facilities. ",
+  "format": "declarative",
+  "id": "europa.7c00bb521a",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Bus stops - City of Beelitz \u2014 Bus stops - City of Beelitz (WFS)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "70d84515-250b-4090-a3c5-33f515f1f252",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/70d84515-250b-4090-a3c5-33f515f1f252",
+    "license": "http://dcat-ap.de/def/licenses/dl-by-de/2.0",
+    "modified": "2025-10-27T14:53:44",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "4c20ee24-ff14-44f8-b012-858821b15646",
+    "resourceName": "Bus stops - City of Beelitz (WFS)",
+    "resourceUrl": "https://www.geoportal-beelitz.de/isk/beel_bushaltestellen?REQUEST=GetCapabilities&SERVICE=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

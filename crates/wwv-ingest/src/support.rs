@@ -425,12 +425,38 @@ fn csv_value(raw: &str) -> Value {
     Value::String(trimmed.to_owned())
 }
 
+fn sniff_csv_delimiter(bytes: &[u8]) -> u8 {
+    let sample = bytes
+        .iter()
+        .take(8192)
+        .position(|byte| *byte == b'\n')
+        .map(|end| &bytes[..end.min(8192)])
+        .unwrap_or(&bytes[..bytes.len().min(8192)]);
+    let comma = sample.iter().filter(|byte| **byte == b',').count();
+    let semicolon = sample.iter().filter(|byte| **byte == b';').count();
+    let tab = sample.iter().filter(|byte| **byte == b'\t').count();
+    if semicolon > comma && semicolon >= tab {
+        b';'
+    } else if tab > comma && tab > semicolon {
+        b'\t'
+    } else {
+        b','
+    }
+}
+
+fn csv_reader(bytes: &[u8]) -> csv::Reader<&[u8]> {
+    csv::ReaderBuilder::new()
+        .delimiter(sniff_csv_delimiter(bytes))
+        .from_reader(bytes)
+}
+
 pub fn parse_csv_records(
     bytes: &[u8],
     mapping: &CsvRecordMapping,
     plugin_id: &str,
 ) -> Result<Vec<GeoEntity>, IngestError> {
-    let mut reader = csv::Reader::from_reader(bytes);
+    let normalized_text = String::from_utf8_lossy(bytes);
+    let mut reader = csv_reader(normalized_text.as_bytes());
     let headers = reader
         .headers()
         .map_err(|err| IngestError::Malformed(err.to_string()))?
@@ -753,7 +779,8 @@ pub fn parse_auto_csv(
     plugin_id: &str,
     limit: usize,
 ) -> Result<Vec<GeoEntity>, IngestError> {
-    let mut reader = csv::Reader::from_reader(bytes);
+    let normalized_text = String::from_utf8_lossy(bytes);
+    let mut reader = csv_reader(normalized_text.as_bytes());
     let headers = reader
         .headers()
         .map_err(|err| IngestError::Malformed(err.to_string()))?
@@ -907,5 +934,14 @@ mod tests {
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].label.as_deref(), Some("Test"));
         assert_eq!(entities[0].altitude, Some(100.0));
+    }
+
+    #[test]
+    fn auto_csv_detects_semicolon_coordinate_headers() {
+        let csv = b"id;name;latitude;longitude\n1;Test;10.5;-20.25\n";
+        let entities = parse_auto_csv(csv, "test.csv", 10).unwrap();
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].latitude, 10.5);
+        assert_eq!(entities[0].longitude, -20.25);
     }
 }

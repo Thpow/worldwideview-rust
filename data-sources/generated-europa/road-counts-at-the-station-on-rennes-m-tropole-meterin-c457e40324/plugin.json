@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/explore/v2.1/catalog/datasets/comptages-routiers-station/exports/geojson"
+  },
+  "description": "This layer of data, available only on the geographic data portal, allows you to consult statistics from road counting stations on Rennes M\u00e9tropole. /!\\ These data have a \u201ctime\u201d component that makes it difficult to operate outside the Rennes M\u00e9tropole Geographic Data Portal. These statistical data are created from raw data (traffic and speeds) collected in a business database managed by the Roads Directorate, Traffic and Safety Management Department. These raw data come from various sources: \\- automatic stations positioned on major axes (SIREDO network) \\- annual campaigns programmed on representative points \\- ad hoc campaigns programmed as part of traffic studies \\- ad hoc measures on the service network (often at the request of the inhabitants) The different indicators calculated and av",
+  "format": "declarative",
+  "id": "europa.c457e40324",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Road counts at the station on Rennes M\u00e9tropole \u2014 metering-road-station.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-rennesmetropole-fr-explore-dataset-comptages-routiers-station-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/comptages-routiers-station/",
+    "license": "http://opendatacommons.org/licenses/odbl/summary/",
+    "modified": "2021-09-14T00:00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "97dfaf6c-7185-418c-9986-41970d69be75",
+    "resourceName": "metering-road-station.geojson",
+    "resourceUrl": "https://data.rennesmetropole.fr/api/explore/v2.1/catalog/datasets/comptages-routiers-station/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

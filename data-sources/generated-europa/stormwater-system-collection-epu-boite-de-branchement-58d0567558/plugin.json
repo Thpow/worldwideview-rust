@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://static.data.gouv.fr/resources/reseau-deaux-pluviales-collecte/20241107-134029/epu-boite-de-branchement.json"
+  },
+  "description": "Stormwater system in the territory of the Grand Annecy, These data identify and geolocalise water networks and structures, regardless of their status (public/private) and their manager (Grand Annecy, Communes, Department, private owners, etc.). Attention, The data in our possession is not exhaustive and may be unreliable, or even erroneous, as it comes from the work of aggregating historical data (from municipalities and former EPCI). They are given as an indication and cannot be opposed to the Grand Annecy.",
+  "format": "declarative",
+  "id": "europa.58d0567558",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-json"
+  ],
+  "name": "Stormwater system \u2014 collection \u2014 epu-boite-de-branchement.json",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "611a2eebcade4b5f944ad3cc",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.data.gouv.fr/datasets/reseau-deaux-pluviales-collecte",
+    "license": "see upstream terms",
+    "modified": "2024-11-07T13:40:32.296",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "4d12a282-f737-446d-b8ee-fe84488ca875",
+    "resourceName": "epu-boite-de-branchement.json",
+    "resourceUrl": "https://static.data.gouv.fr/resources/reseau-deaux-pluviales-collecte/20241107-134029/epu-boite-de-branchement.json",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

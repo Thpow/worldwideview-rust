@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://inspire.gios.gov.pl/wss/monit-air-radioactive/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ef_promjon_p%3AEnvironmentalMonitoringFacility&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The spatial dataset concerns the monitoring of early detection of radioactive contamination, which is carried out as part of the ionizing radiation monitoring subsystem of the State Environmental Monitoring. The goal of monitoring is 24-hour measurements of gamma radiation and radioactivity of air aerosols and total precipitation in the network of early detection of radioactive contamination of the Institute of Meteorology and Water Management - PIB for the assessment of the radiation situation in Poland. The network for early detection of radioactive contamination of the Institute of Meteorology and Water Management - PIB includes 9 measuring stations and is part of the country's radiation situation assessment system, coordinated by the President of the National Atomic Energy Agency. The ",
+  "format": "declarative",
+  "id": "europa.2f9273f377",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "The State Environmental Monitoring - The ionizing radiation monitoring - Detection of",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "geoportal-pl",
+    "country": "pl",
+    "datasetId": "0517f379-aaf6-46e1-875a-85d7a9d45baf",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/0517f379-aaf6-46e1-875a-85d7a9d45baf",
+    "license": "http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply",
+    "modified": "2024-10-24",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "a7952197-60a5-483e-9bcf-437483e6099d",
+    "resourceName": "INSPIRE download service for harmonized spatial dataset \u201cThe State Environmental Monitoring - The ionizing radiation monitoring - Detection of radioactive contamination\u201d (WFS)\n                      \n                      \n                        INSPIRE Harmonized Spatial Data Set Download Service \"\ufeffNational Environmental Monitoring - \ufeff\ufeffMonitoring of ionizing radiation - Detection of radioactive contamination\" (WFS)",
+    "resourceUrl": "https://inspire.gios.gov.pl/wss/monit-air-radioactive/wfs?REQUEST=GetCapabilities&SERVICE=wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

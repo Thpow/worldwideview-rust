@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datamillnorth.org/download/2lqog/69818bbb-9a84-4f09-85ff-bd92842cc698/WiFi%20locations%20April%202020.csv"
+  },
+  "description": " A dataset to show the locations of council buildings and areas that have free public access WIFI. The dataset provides the locations that are currently live and the dates of when existing buildings are planned to go live. Additional Information The dataset will be updated at the end of October and again at the end of April. ",
+  "fieldMapping": {
+    "id": "id",
+    "label": "Name",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "europa.acc9174ed3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Public access free WiFi",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "public-access-free-wifi",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/public-access-free-wifi",
+    "license": "see upstream terms",
+    "modified": "2023-07-24T08:21:31.142Z",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "f2770ced-4139-4e95-bfde-2f74f473ca14",
+    "resourceName": "16/04/2020",
+    "resourceUrl": "https://datamillnorth.org/download/2lqog/69818bbb-9a84-4f09-85ff-bd92842cc698/WiFi%20locations%20April%202020.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

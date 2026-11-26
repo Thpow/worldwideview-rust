@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.lfrz.gv.at/api/geodata/i000501/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=i000501%3Amessstellen_nlv&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Data transmitted online are of great importance for run-off forecasting and flood warning. The data provide an Austria-wide overview of the current situation on our surface waters and continue to lead to the hydrographic national services.",
+  "format": "declarative",
+  "id": "europa.3350a48d64",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Current level levels Austria \u2014 Current Level (WFS)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gv-at",
+    "country": "at",
+    "datasetId": "6a67faa7-3ad7-4faf-91e9-17a518d10685~~1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://geoportal.inspire.gv.at/metadatensuche/inspire/ger/catalog.search#/metadata/6a67faa7-3ad7-4faf-91e9-17a518d10685",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2026-06-30T04:36:48.832Z",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "87c72902-332d-4d6b-b99e-056698d4deb8",
+    "resourceName": "Current Level (WFS)",
+    "resourceUrl": "https://gis.lfrz.gv.at/api/geodata/i000501/wfs?service=WFS&amp;version=2.0.0&amp;request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

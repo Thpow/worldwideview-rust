@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://lkod-iprpraha.hub.arcgis.com/api/download/v1/items/c9dc5fa395b2478a8db0a7cc5be0e447/geojson?layers=0"
+  },
+  "description": "Flood line for flow 4020m3/s (approx. Q100) below the confluence. (Operational maps of the Vltava and Berounka spillage on the territory of the capital city of Prague for various flood flows 2009)",
+  "format": "declarative",
+  "id": "europa.486aa05345",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "a floodplain (Q100 ) \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "nkod-opendata-cz",
+    "country": "cz",
+    "datasetId": "https-api-opendata-praha-eu-lod-catalog-10a8c3c1-3585-49ed-913b-e5452afb1dde",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/https-api-opendata-praha-eu-lod-catalog-10a8c3c1-3585-49ed-913b-e5452afb1dde",
+    "license": "https://data.gov.cz/zdroj/datov\u00e9-sady/70883858/f3e6c4e83ac374189ac0343c498529f9/distribuce/fa92803e2ebbb3039c05cc72a8c2f574/podm\u00ednky-u\u017eit\u00ed",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "2f35b8c8-71d0-410c-a3f5-268e94e576b3",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://lkod-iprpraha.hub.arcgis.com/api/download/v1/items/c9dc5fa395b2478a8db0a7cc5be0e447/geojson?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

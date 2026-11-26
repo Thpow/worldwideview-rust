@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/carrefours-feux-sonores/exports/geojson"
+  },
+  "description": "Location of audible traffic lights. These lights can be vocal (the lights mention the name of the street) or simply audible (noise)",
+  "format": "declarative",
+  "id": "europa.0c5265699f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Carrefours Sonores - Toulouse Metropole \u2014 crossroads-fires-sonores.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-toulouse-metropole-fr-explore-dataset-carrefours-feux-sonores-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/carrefours-feux-sonores/",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2026-11-03T03:01:44",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "4121536f-8975-42ad-a398-8099439550f3",
+    "resourceName": "crossroads-fires-sonores.geojson",
+    "resourceUrl": "https://data.toulouse-metropole.fr/api/explore/v2.1/catalog/datasets/carrefours-feux-sonores/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

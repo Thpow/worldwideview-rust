@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.rhein-kreis-neuss.de/api/v2/catalog/datasets/grevenbroich-e-ladesaeulen/exports/geojson"
+  },
+  "description": "The data of the charging station card of the Federal Network Agency for the City of Grevenbroich[Federal Network Agency - charging station card](https://www.bundesnetzagentur.de/DE/Subject Areas/Electricity and Gas/Company _Institutions/E-Mobility/Ladesaeulenkarte/start.html)",
+  "format": "declarative",
+  "id": "europa.3a4066ba09",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Grevenbroich \u2014 geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "grevenbroich-e-ladesaeulen-rhein-kreis-neuss",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-e-ladesaeulen/",
+    "license": "http://dcat-ap.de/def/licenses/cc-by/4.0",
+    "modified": "2026-06-17T14:50:35.277000+00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "6272f3e6-6a8c-4dbf-a979-3af2944a45a1",
+    "resourceName": "geojson",
+    "resourceUrl": "https://opendata.rhein-kreis-neuss.de/api/v2/catalog/datasets/grevenbroich-e-ladesaeulen/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

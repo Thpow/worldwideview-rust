@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/explore/v2.1/catalog/datasets/reseau_ferre_du_pvci/exports/geojson"
+  },
+  "description": "This layer of lines makes it possible to represent the railway network on Rennes M\u00e9tropole. The main rail links are represented as well as several branches to serve, in particular, large areas of activity. Some represented pathways are disused but are still physically present on the ground. This layer is the aggregation of visible and invisible railway tracks (axis_rail_visible field) of the data used for the Communal and Intercommunal City Plan (PVCI). Other available fields include: \\- axis_rail_visible: railway tracks visible from the sky (true or false); \\- axis_rail_code_insee: Insee code of the municipality where the railway track represented is located.",
+  "format": "declarative",
+  "id": "europa.85c8cf9144",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Railway network of Rennes M\u00e9tropole \u2014 reseau ferre du pvci.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-rennesmetropole-fr-explore-dataset-reseau_ferre_du_pvci-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/reseau_ferre_du_pvci/",
+    "license": "see upstream terms",
+    "modified": "2020-11-30T00:00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "52b15d1f-3e4d-47c1-a1c9-95decc5dd435",
+    "resourceName": "reseau_ferre_du_pvci.geojson",
+    "resourceUrl": "https://data.rennesmetropole.fr/api/explore/v2.1/catalog/datasets/reseau_ferre_du_pvci/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

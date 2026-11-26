@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geodata.zuid-holland.nl/geoserver/klimaat/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=klimaat%3APANDEN_WATEROVERLAST_HITTE_GROEN&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The province of Zuid-Holland and the water boards have developed a climate underlay together. This is a set of maps that, based on the latest knowledge, provides insight into the challenges that water, soil and climate pose for buildings, agriculture and nature. This dataset is a digital version of the maps in the final report of Defacto Stedenbouw: https://geo.zuid-holland.nl/metadata/Documents_metadata/20232301%20-%20PZH_Report _Climate pad _screen version_Defacto_31_January_2023.pdf. The final report describes the reason and purpose of the maps. When visualizing the dataset, it is important to filter on climate pad (Urbanization or Agriculture). As an underlay, we recommend using the WMS. The theme cards from the final report are another dataset (Climate pad - Theme cards), which also i",
+  "format": "declarative",
+  "id": "europa.02232a3f15",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Climate pad - End maps",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dataportaal-van-de-nederlandse-overheid",
+    "country": "nl",
+    "datasetId": "43147-klimaatonderlegger-eindkaarten",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/43147-klimaatonderlegger-eindkaarten",
+    "license": "http://creativecommons.org/licenses/by/4.0/deed.nl",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "e812b96a-3ed6-497d-8b7a-88699cab3a4b",
+    "resourceName": "Climate pad - End maps",
+    "resourceUrl": "https://geodata.zuid-holland.nl/geoserver/klimaat/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://erddap.marine.ie/erddap/tabledap/IWBNetwork.csv?station_id%2Clongitude%2Clatitude%2Ctime%2CSeaTemperature%2Csalinity%2CQC_Flag"
+  },
+  "description": "Temperature and salinity measurements taken from the Weather Buoys. Temperature and salinity instrumentation associated with mooring.",
+  "fieldMapping": {
+    "id": "station_id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "time"
+  },
+  "format": "declarative",
+  "id": "europa.ff28054662",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Weather Buoy Network Temperature Salinity \u2014 Download CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "a68de59b-4695-40ff-a36f-e3db9c91c32f",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/a68de59b-4695-40ff-a36f-e3db9c91c32f",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2026-07-21T09:54:54",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "7f404ef8-252e-41fc-a44e-803144487557",
+    "resourceName": "Download CSV",
+    "resourceUrl": "http://erddap.marine.ie/erddap/tabledap/IWBNetwork.csv?station_id%2Clongitude%2Clatitude%2Ctime%2CSeaTemperature%2Csalinity%2CQC_Flag",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

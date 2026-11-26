@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geodata.zuid-holland.nl/geoserver/algemeen/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=algemeen%3ARAILWAYS_EUROPE_2024&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "The trainlines show the train connections between the countries and metropolitan areas in Europe. These can be used for a better understanding of (inter)national connectiveness by train and stimulate cooperation between the European countries. Created for the Mapping METREX GIS-viewer, hosted by province South-Holland. Link to the viewer: https://experience.arcgis.com/experience/2a24effbf2a1495aa0d20966f4b70886/",
+  "format": "declarative",
+  "id": "europa.7ad9c87c8b",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "European Railroads EU 2024",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dataportaal-van-de-nederlandse-overheid",
+    "country": "nl",
+    "datasetId": "52614-european-railroads-eu-2024",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/52614-european-railroads-eu-2024",
+    "license": "http://creativecommons.org/publicdomain/mark/1.0/deed.nl",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "6f36b354-7d9f-4d13-b83d-7331aee14895",
+    "resourceName": "European Railroads EU 2024",
+    "resourceUrl": "https://geodata.zuid-holland.nl/geoserver/algemeen/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

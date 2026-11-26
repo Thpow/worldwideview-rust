@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api.sodertalje.se/getbridgestat"
+  },
+  "description": "Data that shows the bridge opening status for the M\u00e4lar bridge in S\u00f6dert\u00e4lje. The M\u00e4lar bridge is using an IoT device connected to the control system for the bridge and shows when the bridge is up and down. M\u00e4larbron cannot currently show planned openings.",
+  "format": "declarative",
+  "id": "europa.7571b38f39",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-json"
+  ],
+  "name": "Bridge opening M\u00e4lar bridge real time data (IoT) \u2014 Bridge opening M\u00e4lar bridge real time data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "oppnadata",
+    "country": "se",
+    "datasetId": "https-catalog-sodertalje-se-store-15-resource-18",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/https-catalog-sodertalje-se-store-15-resource-18",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "b065dd64-fd11-46ab-9808-62c495697d12",
+    "resourceName": "Bridge opening M\u00e4lar bridge real time data (IoT) API",
+    "resourceUrl": "https://api.sodertalje.se/getbridgestat",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

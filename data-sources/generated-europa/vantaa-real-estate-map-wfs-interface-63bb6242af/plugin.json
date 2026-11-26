@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://gis.vantaa.fi/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=kaava%3Aasemakaavahakemisto&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The property map contains the identifiers and boundaries of properties, parcels, rental areas and concession units on the map. **The material can be viewed on the city of Vantaa map service:** - [You can find the level in the map service by searching for 'Estates', or by clicking here.](https://kartta.vantaa.fi/link/76pfBf) **Coordinate systems:** Maintained in ETRS-GK25 (EPSG:3879) **API address:** - WMS: https://gis.vantaa.fi/geoserver/wms?request=GetCapabilities - WFS: http://gis.vantaa.fi/geoserver/wfs?request=getCapabilities - API description (in English): https://gis.vantaa.fi/rajapinnat/ **Layers:** WMS: - gis:fixed map WFS: - gis:fixed map **gis:fixed map: attributes, data types and translation:** - level (string): Level - text (string): Text - rotation angle (double): Rotation ang",
+  "format": "declarative",
+  "id": "europa.63bb6242af",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Vantaa real estate map \u2014 WFS interface",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "open-data-finland",
+    "country": "fi",
+    "datasetId": "4a8d6129-abc3-4ee7-9c39-7172c8c4eddc",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://gis.vantaa.fi/rajapinnat/",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "859f1ea9-9824-4736-ab57-e8e2a6f4a89b",
+    "resourceName": "WFS interface",
+    "resourceUrl": "http://gis.vantaa.fi/geoserver/wfs?request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

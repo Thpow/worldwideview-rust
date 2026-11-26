@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://inspire.gios.gov.pl/wss/monit-soil-chem-so/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=so%3ASoilSite&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The spatial dataset concerns the monitoring of the chemistry of Polish arable soils, which is carried out as a part of the soil quality monitoring subsystem of the State Environmental Monitoring, coordinated by the Chief Inspector of Environmental Protection. The purpose of the research is to observe changes in a wide range of soil characteristics, especially chemical properties, occurring at specific intervals of time under the influence of agricultural and non-agricultural human activity. The research is carried out in 5-year cycles, starting from 1995, as part of the national network, which consists of 216 measuring and control points, located on agricultural soils throughout the country. The following parameters will be determined in the samples collected at designated soil profile sit",
+  "format": "declarative",
+  "id": "europa.5214b1b500",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "The State Environmental Monitoring - The monitoring of the chemistry of arable soils \u2014 Inspire",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "geoportal-pl",
+    "country": "pl",
+    "datasetId": "c146f55e-19cf-4ddb-98d0-85d06d35110c",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/c146f55e-19cf-4ddb-98d0-85d06d35110c",
+    "license": "http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply",
+    "modified": "2022-06-13",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "3fdec1c0-5b5d-494e-8c4a-8010868c07d3",
+    "resourceName": "INSPIRE download service for harmonized spatial dataset \"The State Environmental Monitoring - The monitoring of the chemistry of arable soils\" for the \u201cSoil\u201d theme (WFS)\n                      \n                      \n                        INSPIRE Harmonised Spatial Data Set Service \"State Environmental Monitoring - Monitoring the chemistry of arable soils\" for the topic Soil (WFS)",
+    "resourceUrl": "https://inspire.gios.gov.pl/wss/monit-soil-chem-so/wfs?REQUEST=GetCapabilities&SERVICE=wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.haute-garonne.fr/api/explore/v2.1/catalog/datasets/amenagements-ens-test-ods/exports/geojson"
+  },
+  "description": "This dataset provides **the facilities made available to the public in some of the sensitive natural areas of Haute-Garonne**: welcome, discovery trails, educational tools, marked trails... [Discover the sensitive natural areas of Haute-Garonne!](https://data.haute-garonne.fr/pages/espaces-naturels-sensibles-accueil/)",
+  "format": "declarative",
+  "id": "europa.ffd82968a0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Facilities available to the public in the Sensitive Natural Areas (ENS) of Haute-Garonne",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-haute-garonne-fr-explore-dataset-amenagements-ens-test-ods-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.haute-garonne.fr/explore/dataset/amenagements-ens-test-ods/",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2026-11-05T12:36:28",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "18c07db5-bd7b-4b40-9ffe-21eb7264137d",
+    "resourceName": "amenagements-ens-test-ods.geojson",
+    "resourceUrl": "https://data.haute-garonne.fr/api/explore/v2.1/catalog/datasets/amenagements-ens-test-ods/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

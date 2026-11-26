@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://owsproxy.lgl-bw.de/owsproxy/wfs/WFS_LGL-BW_ATKIS_DOP_10_Bildflugkacheln_Aktualitaet?service=WFS&version=2.0.0&request=GetFeature&typeNames=verm%3Av_dop_10_bildflugkacheln&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "ATKIS DOP-RGBI 10 Update is the national flight date. The flight date refers to the individual DOP tiles from 2011. In overlapping areas, the aerial date refers to the latest aerial flight performed.",
+  "format": "declarative",
+  "id": "europa.b55e4be2ad",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "ATKIS Dop-rgbi 10 News \u2014 WFS LGL-BW ATKIS Digital Orthophotos 10cm Image Flight Tiles News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "e3cf556f-9d0d-742f-cec8-8526d0ebe836",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/e3cf556f-9d0d-742f-cec8-8526d0ebe836",
+    "license": "http://dcat-ap.de/def/licenses/dl-by-de/2.0",
+    "modified": "2026-09-18T14:56:19.051256",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "a25aa546-9e50-41ba-b60d-a1dc4a243829",
+    "resourceName": "WFS LGL-BW ATKIS Digital Orthophotos 10cm Image Flight Tiles News",
+    "resourceUrl": "https://owsproxy.lgl-bw.de/owsproxy/wfs/WFS_LGL-BW_ATKIS_DOP_10_Bildflugkacheln_Aktualitaet?REQUEST=GetCapabilities&SERVICE=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

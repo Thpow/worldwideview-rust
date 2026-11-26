@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.smartdublin.ie/dataset/c97da275-ae40-4b10-bdad-d389a8889b5b/resource/d2c5901f-98ed-4882-a96a-fa31eceba0bc/download/dlr_cycle_counter_new_locations.csv"
+  },
+  "description": "Cycle/pedestrian counter locations within the D\u00fan Laoghaire-Rathdown administrative area. These files contain data relating to the location of sixteen counters. Additional information includes type of traffic recorded (cyclists/pedestrians), start date, direction recorded and ITM coordinates. Locations are indicative only and may be subject to update.",
+  "fieldMapping": {
+    "id": "OBJECTID",
+    "latitude": "Lat",
+    "longitude": "Long"
+  },
+  "format": "declarative",
+  "id": "europa.9b0336ff8e",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Bicycle/Pedestrian Counter Locations DLR \u2014 Cycle Counter Locations DLR - csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "c97da275-ae40-4b10-bdad-d389a8889b5b",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.smartdublin.ie/dataset/bicycle-counter-locations-dlr",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2026-09-22T08:32:51",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "f05459a9-4c33-44c5-a7d0-f29f2458a028",
+    "resourceName": "Cycle Counter Locations DLR - csv",
+    "resourceUrl": "https://data.smartdublin.ie/dataset/c97da275-ae40-4b10-bdad-d389a8889b5b/resource/d2c5901f-98ed-4882-a96a-fa31eceba0bc/download/dlr_cycle_counter_new_locations.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

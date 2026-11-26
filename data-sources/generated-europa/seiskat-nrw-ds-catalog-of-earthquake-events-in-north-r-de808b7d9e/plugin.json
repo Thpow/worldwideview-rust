@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.gd.nrw.de/script/erdbeben/archiv/erdbeben_seit_1980.csv"
+  },
+  "description": "The National Earthquake Service of the Geological Service NRW evaluates earthquakes based on the seismological registrations of its station network. In the case of earthquakes outside North Rhine-Westphalia, the results may differ slightly from those reported by other Land earthquake services. Available map themes: spatial distribution, magnitude, depth and timing of the earthquakes registered since 1980 in North Rhine-Westphalia and the surrounding area.",
+  "fieldMapping": {
+    "id": "id",
+    "label": "name",
+    "latitude": " lat",
+    "longitude": " lng"
+  },
+  "format": "declarative",
+  "id": "europa.de808b7d9e",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "Seiskat NRW DS - Catalog of earthquake events in North Rhine-Westphalia and the surrounding",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "0ed3fe4d-ae33-47ce-8de9-ade9c6c12094~~1",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/0ed3fe4d-ae33-47ce-8de9-ade9c6c12094~~1",
+    "license": "Data licence Germany \u2013 attribution \u2013 Version 2.0",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "5b7faaea-eafd-411f-b78c-c07eacf3bf58",
+    "resourceName": "Seiskat NRW DS - Catalog of earthquake events in North Rhine-Westphalia and the surrounding area since 1980 - Dataset",
+    "resourceUrl": "https://www.gd.nrw.de/script/erdbeben/archiv/erdbeben_seit_1980.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

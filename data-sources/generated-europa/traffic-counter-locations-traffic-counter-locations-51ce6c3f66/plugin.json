@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "http://data.tii.ie/Datasets/TrafficCounters/tmu-traffic-counters.geojson"
+  },
+  "description": "TII operates and maintains a network of traffic counters on the national primary and secondary road network in Ireland. There are currently almost 300 of these counters active across the network. For an interactive view of the data they capture, go to the TII Traffic Counter Data Website nratrafficdata.ie",
+  "format": "declarative",
+  "id": "europa.51ce6c3f66",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Traffic Counter Locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "909828eb-fd96-4fd0-afa3-37faba77f839",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.tii.ie/#counters",
+    "license": "see upstream terms",
+    "modified": "2016-08-03T14:34:26",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "508f7b74-3c4a-4972-9aba-568c17e44f1e",
+    "resourceName": "Traffic Counter Locations",
+    "resourceUrl": "http://data.tii.ie/Datasets/TrafficCounters/tmu-traffic-counters.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

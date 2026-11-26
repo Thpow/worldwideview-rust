@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://data.corkcity.ie/datastore/dump/1ff23e53-a0ab-4dc8-95e3-31a669547a80"
+  },
+  "description": "River Lee Water Levels at Anglers Rest and Lee Road",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "date"
+  },
+  "format": "declarative",
+  "id": "europa.29a5ec3894",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-csv"
+  ],
+  "name": "River Lee Level \u2014 River Lee Levels",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "51982a53-4543-40c1-9c2d-de801ee60b6e",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.corkcity.ie/dataset/river-lee-levels",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modified": "2015-09-17T07:50:31",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "ded6366d-8e2f-4be9-81a9-bcc20d2f8e85",
+    "resourceName": "River Lee Levels",
+    "resourceUrl": "http://data.corkcity.ie/datastore/dump/1ff23e53-a0ab-4dc8-95e3-31a669547a80",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

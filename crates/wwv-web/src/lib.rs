@@ -244,6 +244,7 @@ struct FrontendState {
     service_key_needs_reload: bool,
     floating_drag: Option<(String, bool, f64, f64)>,
     floating_stream_playing: BTreeSet<String>,
+    mounted_bottom_panel: Option<String>,
 }
 
 impl FrontendState {
@@ -913,8 +914,41 @@ fn wire_theme(state: &Rc<RefCell<FrontendState>>) {
     onchange.forget();
 }
 
+fn change_bottom_panel(state: &Rc<RefCell<FrontendState>>, next: Option<String>) {
+    let closing = {
+        let mut borrowed = state.borrow_mut();
+        let previous = borrowed.store.active_bottom_panel.clone();
+        if let Some(panel) = &next {
+            borrowed.mounted_bottom_panel = Some(panel.clone());
+        } else if borrowed.mounted_bottom_panel.is_none() {
+            borrowed.mounted_bottom_panel = previous.clone();
+        }
+        borrowed.store.set_active_bottom_panel(next);
+        previous
+    };
+    render_bottom_panel(&state.borrow());
+    if let Some(panel) = closing {
+        if state.borrow().store.active_bottom_panel.is_some() {
+            return;
+        }
+        let timer_state = state.clone();
+        schedule_timeout(400, move || {
+            let should_clear = {
+                let borrowed = timer_state.borrow();
+                borrowed.store.active_bottom_panel.is_none()
+                    && borrowed.mounted_bottom_panel.as_deref() == Some(panel.as_str())
+            };
+            if should_clear {
+                timer_state.borrow_mut().mounted_bottom_panel = None;
+                render_bottom_panel(&timer_state.borrow());
+            }
+        });
+    }
+}
+
 fn render_bottom_panel(state: &FrontendState) {
     let active = state.store.active_bottom_panel.as_deref();
+    let mounted = state.mounted_bottom_panel.as_deref().or(active);
     let dockable_plugins = state
         .dynamic_plugins
         .keys()
@@ -965,23 +999,37 @@ fn render_bottom_panel(state: &FrontendState) {
     if let Some(timeline) = document().get_element_by_id("timelinePanel") {
         timeline
             .class_list()
-            .toggle_with_force("hidden", active.is_some() && active != Some("timeline"))
+            .toggle_with_force("hidden", mounted.is_some() && mounted != Some("timeline"))
             .ok();
     }
     if let Some(host) = document().get_element_by_id("pluginBottomPanelHost") {
-        let plugin_active = active
-            .filter(|panel| *panel != "timeline" && dockable_plugins.iter().any(|id| id == panel));
+        let plugin_mounted = mounted.filter(|panel| {
+            *panel != "timeline"
+                && state.dynamic_plugins.contains_key(*panel)
+                && has_plugin_component(panel, "bottomPanel")
+        });
         host.class_list()
-            .toggle_with_force("hidden", plugin_active.is_none())
+            .toggle_with_force("hidden", plugin_mounted.is_none())
             .ok();
-        if let Some(plugin_id) = plugin_active {
-            if host.get_attribute("data-active-plugin").as_deref() != Some(plugin_id) {
+        if let Some(plugin_id) = plugin_mounted {
+            let enabled = active == Some(plugin_id)
+                && state
+                    .store
+                    .layers
+                    .get(plugin_id)
+                    .is_some_and(|layer| layer.enabled);
+            let enabled_text = enabled.to_string();
+            let needs_render = host.get_attribute("data-active-plugin").as_deref()
+                != Some(plugin_id)
+                || host.get_attribute("data-enabled").as_deref() != Some(enabled_text.as_str());
+            if needs_render {
                 let _ = host.set_attribute("data-active-plugin", plugin_id);
+                let _ = host.set_attribute("data-enabled", &enabled_text);
                 host.set_inner_html("");
                 if let Ok(host_element) = host.clone().dyn_into::<web_sys::HtmlElement>() {
                     let props = json!({
                         "pluginId": plugin_id,
-                        "enabled": true,
+                        "enabled": enabled,
                     })
                     .to_string();
                     let promise = render_plugin_component(
@@ -1065,8 +1113,8 @@ fn wire_bottom_panel(state: &Rc<RefCell<FrontendState>>) {
             } else {
                 Some("timeline".to_owned())
             };
-            borrowed.store.set_active_bottom_panel(next);
-            render_bottom_panel(&borrowed);
+            drop(borrowed);
+            change_bottom_panel(&click_state, next);
         });
         button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
         onclick.forget();
@@ -1095,8 +1143,8 @@ fn wire_bottom_panel(state: &Rc<RefCell<FrontendState>>) {
                     } else {
                         Some(plugin_id)
                     };
-                borrowed.store.set_active_bottom_panel(next);
-                render_bottom_panel(&borrowed);
+                drop(borrowed);
+                change_bottom_panel(&click_state, next);
             });
         dock.set_onclick(Some(onclick.as_ref().unchecked_ref()));
         onclick.forget();
@@ -1107,8 +1155,7 @@ fn wire_bottom_panel(state: &Rc<RefCell<FrontendState>>) {
     {
         let click_state = state.clone();
         let onclick = Closure::<dyn FnMut()>::new(move || {
-            click_state.borrow_mut().store.set_active_bottom_panel(None);
-            render_bottom_panel(&click_state.borrow());
+            change_bottom_panel(&click_state, None);
         });
         button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
         onclick.forget();

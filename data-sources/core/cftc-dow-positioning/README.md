@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.cftc-dow-positioning`.
 
-Weekly CFTC commitments-of-traders positioning for DJIA Consolidated, DJIA x $5, MICRO E-MINI DJIA, DOW JONES INDUSTRIAL AVERAGE - contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.
+Weekly CFTC futures-only commitments-of-traders positioning for DJIA Consolidated, DJIA x $5, MICRO E-MINI DJIA, DOW JONES INDUSTRIAL AVERAGE - contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.
 
 - Upstream: https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm
 - Runtime contract: `plugin.json`

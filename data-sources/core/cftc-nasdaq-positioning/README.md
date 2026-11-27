@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.cftc-nasdaq-positioning`.
 
-Weekly CFTC commitments-of-traders positioning for NASDAQ MINI -, NASDAQ-100 Consolidated, MICRO E-MINI NASDAQ-100, NASDAQ-100 STOCK INDEX contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.
+Weekly CFTC futures-only commitments-of-traders positioning for NASDAQ MINI -, NASDAQ-100 Consolidated, MICRO E-MINI NASDAQ-100, NASDAQ-100 STOCK INDEX contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.
 
 - Upstream: https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm
 - Runtime contract: `plugin.json`

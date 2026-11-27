@@ -253,15 +253,24 @@ pub fn parse_cftc_socrata(
         return vec![];
     };
     let filters = filters(metadata);
+    let desired_basis = metadata
+        .and_then(|metadata| metadata.get("positioningBasis"))
+        .and_then(Value::as_str)
+        .unwrap_or("futures-only");
     let mut latest = std::collections::HashMap::<String, &Value>::new();
     for row in rows {
         let Some(market) = json_text(row, "market_and_exchange_names") else {
             continue;
         };
-        if json_text(row, "futonly_or_combined")
-            .is_some_and(|basis| !basis.eq_ignore_ascii_case("FutOnly"))
-        {
-            continue;
+        if let Some(basis) = json_text(row, "futonly_or_combined") {
+            let matches_basis = if desired_basis == "futures-plus-options" {
+                basis.eq_ignore_ascii_case("Combined")
+            } else {
+                basis.eq_ignore_ascii_case("FutOnly")
+            };
+            if !matches_basis {
+                continue;
+            }
         }
         let market_lower = market.to_ascii_lowercase();
         if !filters.is_empty() && !filters.iter().any(|filter| market_lower.contains(filter)) {
@@ -283,7 +292,7 @@ pub fn parse_cftc_socrata(
         let mut properties = shared_correlation_properties(context);
         properties.insert("newsCategory".into(), json!("futures-positioning"));
         properties.insert("reportType".into(), json!(report_type));
-        properties.insert("positioningBasis".into(), json!("futures-only"));
+        properties.insert("positioningBasis".into(), json!(desired_basis));
         properties.insert("marketName".into(), json!(market.clone()));
         properties.insert("reportDate".into(), json!(timestamp.to_rfc3339()));
         if let Some(value) = open_interest {
@@ -363,7 +372,7 @@ pub fn parse_cftc_socrata(
         {
             let mut keys = keys;
             keys.push(json!(format!("market:{}", slug(&market))));
-            keys.push(json!("positioning:futures"));
+            keys.push(json!(format!("positioning:{desired_basis}")));
             properties.insert("correlationKeys".into(), json!(keys));
         }
         let code = json_text(row, "cftc_contract_market_code").unwrap_or(market.as_str());
@@ -458,6 +467,49 @@ mod tests {
         assert_eq!(
             entities[0].properties["positioningBasis"],
             json!("futures-only")
+        );
+    }
+
+    #[test]
+    fn socrata_rows_can_select_combined_options_positioning() {
+        let context = SourceContext {
+            latitude: 41.88,
+            longitude: -87.63,
+            anchor_label: "Chicago".into(),
+            theme: "rates".into(),
+            asset_class: "rates".into(),
+            keywords: vec!["Treasuries".into()],
+            related_layers: vec![],
+        };
+        let metadata_value = json!({"positioningBasis": "futures-plus-options"});
+        let metadata = metadata_value.as_object().unwrap();
+        let payload = json!([
+            {
+                "market_and_exchange_names": "UST 10Y NOTE - CHICAGO BOARD OF TRADE",
+                "report_date_as_yyyy_mm_dd": "2026-11-17T00:00:00.000",
+                "futonly_or_combined": "Combined",
+                "open_interest_all": "200"
+            },
+            {
+                "market_and_exchange_names": "UST 10Y NOTE - CHICAGO BOARD OF TRADE",
+                "report_date_as_yyyy_mm_dd": "2026-11-17T00:00:00.000",
+                "futonly_or_combined": "FutOnly",
+                "open_interest_all": "100"
+            }
+        ]);
+        let entities = parse_cftc_socrata(
+            &payload,
+            "test.cot",
+            &context,
+            Some(metadata),
+            "financial-futures",
+            10,
+        );
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].properties["openInterest"], json!(200.0));
+        assert_eq!(
+            entities[0].properties["positioningBasis"],
+            json!("futures-plus-options")
         );
     }
 }

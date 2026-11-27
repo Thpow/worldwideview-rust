@@ -15,7 +15,7 @@
     "pollInterval": 21600000,
     "url": "https://publicreporting.cftc.gov/resource/udgc-27he.json?%24limit=50&%24order=report_date_as_yyyy_mm_dd+DESC&%24where=%28%28lower%28market_and_exchange_names%29+like+%27%25e-mini+s%26p+financial+index+-%25%27%29%29+AND+%28futonly_or_combined%3D%27FutOnly%27%29"
   },
-  "description": "Weekly CFTC commitments-of-traders positioning for E-MINI S&P FINANCIAL INDEX - contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.",
+  "description": "Weekly CFTC futures-only commitments-of-traders positioning for E-MINI S&P FINANCIAL INDEX - contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.",
   "format": "declarative",
   "id": "earth.cftc-sp-financial-positioning",
   "mcpCapabilities": [
@@ -55,6 +55,7 @@
       "E-MINI S&P FINANCIAL INDEX -"
     ],
     "packageVersion": 1,
+    "positioningBasis": "futures-only",
     "relatedLayers": [
       "earth.options-financial-xlf",
       "earth.options-jpmorgan"

@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.cftc-sofr-positioning`.
 
-Weekly CFTC commitments-of-traders positioning for SOFR-3M -, SOFR-1M -, 3-MONTH SOFR -, 1-MONTH SOFR - contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.
+Weekly CFTC futures-only commitments-of-traders positioning for SOFR-3M -, SOFR-1M -, 3-MONTH SOFR -, 1-MONTH SOFR - contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.
 
 - Upstream: https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm
 - Runtime contract: `plugin.json`

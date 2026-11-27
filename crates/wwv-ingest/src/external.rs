@@ -275,6 +275,10 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
     }
 
     if format == "news-rss" {
+        let base_url = manifest
+            .data_source
+            .as_ref()
+            .map(|source| source.url.clone());
         let context =
             context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
                 "news-rss sources require x-wwv-source anchorLatitude and anchorLongitude"
@@ -286,6 +290,7 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 &plugin_id,
                 &context,
                 limit,
+                base_url.as_deref(),
             ))
         }));
     }

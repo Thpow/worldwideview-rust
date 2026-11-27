@@ -4895,7 +4895,7 @@ fn render_hover_card(state: &FrontendState) {
     card.class_list().remove_1("hidden").ok();
 }
 
-fn render_ai_intelligence(value: &Value) {
+fn render_ai_intelligence(value: &Value, execution: Option<&Value>) {
     let Some(body) = document().get_element_by_id("aiIntelBody") else {
         return;
     };
@@ -4956,15 +4956,87 @@ fn render_ai_intelligence(value: &Value) {
             )
         }).collect()
     };
+    let execution_html = execution.map(|execution| {
+        let config = execution.get("config").cloned().unwrap_or_else(|| json!({}));
+        let exec_state = execution.get("state").cloned().unwrap_or_else(|| json!({}));
+        let mode = config.get("mode").and_then(Value::as_str).unwrap_or("paper");
+        let autonomy = config.get("autonomyEnabled").and_then(Value::as_bool).unwrap_or(false);
+        let connection = exec_state.get("connectionStatus").and_then(Value::as_str).unwrap_or("paper");
+        let account = exec_state.get("accountNumberMasked").and_then(Value::as_str).unwrap_or("not connected");
+        let buying_power = exec_state.get("buyingPower").and_then(Value::as_f64).map(|value| format!("${value:.2}")).unwrap_or_else(|| "unknown".into());
+        let daily = exec_state.get("dailyPremiumUsd").and_then(Value::as_f64).unwrap_or(0.0);
+        let positions = exec_state.get("openPositions").and_then(Value::as_u64).unwrap_or(0);
+        let error = exec_state.get("lastError").and_then(Value::as_str).unwrap_or("");
+        let connect_button = if connection == "connected" {
+            r#"<button id="disconnectRobinhoodBtn" class="ai-action">Disconnect Robinhood</button>"#
+        } else {
+            r#"<button id="connectRobinhoodBtn" class="ai-action ai-action--primary">Connect Robinhood agentic account</button>"#
+        };
+        let autonomy_button = if autonomy {
+            r#"<button id="toggleAutonomyBtn" data-enabled="true" class="ai-action">Pause autonomy</button>"#
+        } else {
+            r#"<button id="toggleAutonomyBtn" data-enabled="false" class="ai-action ai-action--primary">Resume autonomy</button>"#
+        };
+        format!(
+            r#"<div class="ai-execution"><div class="ai-intel__section-title">Autonomous execution</div><div class="ai-execution__status">{} · autonomy {} · {} positions · ${:.2} today</div><div class="ai-execution__status">Robinhood {} · {} · buying power {}</div>{}<div class="ai-execution__actions">{}{}</div>{}</div>"#,
+            escape_html(mode), if autonomy { "on" } else { "paused" }, positions, daily,
+            escape_html(connection), escape_html(account), escape_html(&buying_power),
+            if error.is_empty() { String::new() } else { format!(r#"<div class="ai-execution__error">{}</div>"#, escape_html(error)) },
+            connect_button, autonomy_button,
+            r#"<div class="ai-execution__hint">Defined-risk long calls/puts only; confidence, liquidity, premium, spread, position, and daily-loss gates apply.</div>"#
+        )
+    }).unwrap_or_else(|| r#"<div class="ai-execution"><div class="ai-intel__section-title">Autonomous execution</div><div class="ai-execution__status">Sign in to inspect execution controls.</div></div>"#.to_owned());
     body.set_inner_html(&format!(
-        r#"<div class="ai-intel__meta">{} · updated {} · {} news items · {} world events · recommendation-only</div><div class="ai-intel__section-title">Market confirmation</div><div class="ai-quotes">{}</div><div class="ai-intel__section-title">Ranked option signals</div>{}"#,
+        r#"{}<div class="ai-intel__meta">{} · updated {} · {} news items · {} world events</div><div class="ai-intel__section-title">Market confirmation</div><div class="ai-quotes">{}</div><div class="ai-intel__section-title">Ranked option signals</div>{}"#,
+        execution_html,
         escape_html(&status), escape_html(&generated), news_count, event_count, quote_rows, signal_rows
     ));
+    wire_execution_controls();
+}
+
+fn wire_execution_controls() {
+    if let Some(button) = document().get_element_by_id("connectRobinhoodBtn") {
+        let closure = Closure::<dyn FnMut()>::once(move || {
+            spawn_local(async move {
+                if let Ok(value) = post_json("/api/brokers/robinhood/connect", json!({})).await {
+                    if let Some(url) = value.get("authorizationUrl").and_then(Value::as_str) {
+                        let _ = web_sys::window().expect("window").location().assign(url);
+                    }
+                }
+            });
+        });
+        let _ = button.add_event_listener_with_callback("click", closure.as_ref().unchecked_ref());
+        closure.forget();
+    }
+    if let Some(button) = document().get_element_by_id("disconnectRobinhoodBtn") {
+        let closure = Closure::<dyn FnMut()>::once(move || {
+            spawn_local(async move {
+                let _ = post_json("/api/brokers/robinhood/disconnect", json!({})).await;
+                refresh_ai_intelligence_panel().await;
+            });
+        });
+        let _ = button.add_event_listener_with_callback("click", closure.as_ref().unchecked_ref());
+        closure.forget();
+    }
+    if let Some(button) = document().get_element_by_id("toggleAutonomyBtn") {
+        let enabled = button.get_attribute("data-enabled").as_deref() == Some("true");
+        let closure = Closure::<dyn FnMut()>::once(move || {
+            spawn_local(async move {
+                let _ = post_json("/api/ai/execution/autonomy", json!({"enabled":!enabled})).await;
+                refresh_ai_intelligence_panel().await;
+            });
+        });
+        let _ = button.add_event_listener_with_callback("click", closure.as_ref().unchecked_ref());
+        closure.forget();
+    }
 }
 
 async fn refresh_ai_intelligence_panel() {
     match fetch_json("/api/ai/market-intelligence").await {
-        Ok(value) => render_ai_intelligence(&value),
+        Ok(value) => {
+            let execution = fetch_json("/api/ai/execution/status").await.ok();
+            render_ai_intelligence(&value, execution.as_ref());
+        }
         Err(error) => {
             if let Some(body) = document().get_element_by_id("aiIntelBody") {
                 body.set_inner_html(&format!(

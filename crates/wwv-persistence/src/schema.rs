@@ -203,6 +203,49 @@ CREATE TABLE IF NOT EXISTS setup_tokens (
   "usedAt" TIMESTAMPTZ,
   "createdAt" TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS broker_connections (
+  broker TEXT PRIMARY KEY,
+  version TEXT NOT NULL,
+  salt TEXT NOT NULL,
+  nonce TEXT NOT NULL,
+  ciphertext TEXT NOT NULL,
+  client_id TEXT NOT NULL,
+  expires_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS broker_orders (
+  id TEXT PRIMARY KEY,
+  ref_id TEXT NOT NULL UNIQUE,
+  signal_id TEXT NOT NULL,
+  broker TEXT NOT NULL,
+  underlying TEXT NOT NULL,
+  option_type TEXT NOT NULL,
+  strategy TEXT NOT NULL,
+  quantity INTEGER NOT NULL,
+  limit_price DOUBLE PRECISION,
+  estimated_premium_usd DOUBLE PRECISION NOT NULL,
+  status TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  thesis TEXT NOT NULL,
+  request JSONB NOT NULL,
+  response JSONB NOT NULL,
+  error TEXT,
+  created_at TIMESTAMPTZ NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX IF NOT EXISTS broker_orders_signal_idx ON broker_orders(signal_id);
+CREATE INDEX IF NOT EXISTS broker_orders_created_idx ON broker_orders(created_at);
+CREATE TABLE IF NOT EXISTS broker_audit_events (
+  id TEXT PRIMARY KEY,
+  event_type TEXT NOT NULL,
+  message TEXT NOT NULL,
+  signal_id TEXT,
+  order_id TEXT,
+  details JSONB NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX IF NOT EXISTS broker_audit_created_idx ON broker_audit_events(created_at);
 CREATE TABLE IF NOT EXISTS alert_rules (
   id TEXT PRIMARY KEY,
   "userId" TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,

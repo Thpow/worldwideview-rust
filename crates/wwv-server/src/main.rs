@@ -67,7 +67,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             .or_else(|_| std::env::var("BETTER_AUTH_URL"))
             .map(|url| url.starts_with("https://"))
             .unwrap_or(false);
+        let broker_store = wwv_broker::PgBrokerStore::new(database.pool().clone());
         state = state.with_auth(database, signer, secure_cookies);
+        state.broker_runtime.attach_store(broker_store).await;
         state.demo_mode = edition == Edition::Demo;
         info!("PostgreSQL persistence and auth enabled");
     } else {

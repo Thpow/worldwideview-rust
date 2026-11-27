@@ -68,8 +68,16 @@ pub fn infer_locations(text: &str) -> Vec<NewsLocation> {
     for place in PLACES.iter() {
         let mut best: Option<(&String, f64)> = None;
         for alias in &place.aliases {
+            let context_supports_short_city = alias.len() == 3
+                && place.kind == "city"
+                && (contains_term(text, &place.country)
+                    || place
+                        .admin1
+                        .as_ref()
+                        .is_some_and(|admin| contains_term(text, admin)));
             if (alias.len() < 4
-                && !(alias.len() == 3 && alias.chars().all(|c| c.is_ascii_uppercase())))
+                && !(alias.len() == 3 && alias.chars().all(|c| c.is_ascii_uppercase()))
+                && !context_supports_short_city)
                 || !contains_term(text, alias)
             {
                 continue;

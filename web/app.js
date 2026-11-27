@@ -407,16 +407,18 @@ window.WwvPluginRuntime = {
     return normalized;
   },
 
+  _httpBaseFromStream(streamUrl) {
+    return String(streamUrl || "").replace(/\/stream$/, "").replace(/^ws:\/\//, "http://").replace(/^wss:\/\//, "https://");
+  },
+
   _context(plugin, manifest) {
     const runtime = this;
     return {
-      apiBaseUrl: window.location.origin,
+      apiBaseUrl: runtime._httpBaseFromStream(runtime._resolveStreamUrl(plugin, manifest)),
       getEngineUrl() {
-        const configured = manifest?.dataSource?.streamUrl || manifest?.streamUrl || "";
-        if (!configured) return window.location.origin;
-        try { return new URL(configured, window.location.origin).origin; } catch { return window.location.origin; }
+        return runtime._httpBaseFromStream(runtime._resolveStreamUrl(plugin, manifest));
       },
-      env: {},
+      env: { ...(window.WWV_PLUGIN_ENV || {}) },
       edition: "local",
       timeRange: runtime._timeRange(),
       onDataUpdate(entities) {

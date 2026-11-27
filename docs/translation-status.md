@@ -104,6 +104,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Dynamic plugin polling now uses cancellation generations so changing a polling interval invalidates the previous timer chain instead of leaving overlapping fetch loops.
 
+- PluginContext environment and engine URLs now follow upstream more closely: server `NEXT_PUBLIC_WWV_PLUGIN_*` variables are injected into browser plugin contexts with the prefix stripped, and `apiBaseUrl`/`getEngineUrl` derive HTTP(S) base URLs from the resolved plugin websocket stream URL.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

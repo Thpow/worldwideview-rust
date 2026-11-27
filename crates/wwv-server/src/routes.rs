@@ -143,10 +143,18 @@ async fn public_config_js() -> ([(header::HeaderName, &'static str); 1], String)
         .map(str::trim)
         .filter(|value| !value.is_empty())
         .collect::<Vec<_>>();
+    let plugin_env = std::env::vars()
+        .filter_map(|(key, value)| {
+            key.strip_prefix("NEXT_PUBLIC_WWV_PLUGIN_")
+                .map(|stripped| (stripped.to_owned(), value))
+        })
+        .map(|(key, value)| (key, Value::String(value)))
+        .collect::<serde_json::Map<String, Value>>();
     let body = format!(
-        "window.WWV_TICKET_AUTH_PLUGINS={};window.WWV_AGENT_BUS_ENABLED={};",
+        "window.WWV_TICKET_AUTH_PLUGINS={};window.WWV_AGENT_BUS_ENABLED={};window.WWV_PLUGIN_ENV={};",
         serde_json::to_string(&plugins).unwrap_or_else(|_| "[]".into()),
-        std::env::var("NEXT_PUBLIC_WWV_AGENT_BUS_ENABLED").is_ok_and(|v| v == "true")
+        std::env::var("NEXT_PUBLIC_WWV_AGENT_BUS_ENABLED").is_ok_and(|v| v == "true"),
+        Value::Object(plugin_env)
     );
     (
         [(

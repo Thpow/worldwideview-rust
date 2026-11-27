@@ -260,11 +260,11 @@ def cftc_source(id_, name, report_format, market_filters, asset_class, anchor_la
 
 def rss_news_source(id_, name, description, url, category, anchor_label, latitude,
                     longitude, theme, asset_class, keywords, related_layers,
-                    color="#f8fafc"):
+                    color="#f8fafc", headers=None):
     return contextualize(
         manifest(
             id_, name, description, category, url, "news-rss", 900000, color, 100,
-            homepage=url.split("/id/", 1)[0] if "/id/" in url else url.rsplit("/", 2)[0],
+            headers=headers, homepage=url.split("/id/", 1)[0] if "/id/" in url else url.rsplit("/", 2)[0],
             license_name="public RSS feed; article rights remain with publishers",
         ),
         anchor_label, latitude, longitude, theme, asset_class, keywords, related_layers,
@@ -680,6 +680,24 @@ NEWS_AND_TRADING_SOURCES.extend([
     ), **({"color": spec[9]} if len(spec) > 9 else {}))
     for spec in FRED_SERIES_SPECS
 ])
+
+
+REGIONAL_DEPTH_NEWS_SOURCES = [
+    rss_news_source("earth.dw-world-news", "DW World News", "Deutsche Welle world headlines geocoded from explicit place mentions for European-perspective geopolitical and macro risk coverage.", "https://rss.dw.com/rdf/rss-en-world", "intelligence", "Berlin media center", 52.520, 13.405, "world-news", "macro-political-risk", ["world-news", "Europe", "geopolitics"], ["earth.bbc-world-news", "earth.gdelt-global-news-events"]),
+    rss_news_source("earth.dw-business-news", "DW Business News", "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.", "https://rss.dw.com/rdf/rss-en-bus", "economic", "Berlin financial media center", 52.520, 13.405, "business-news", "multi-asset", ["business", "Europe", "trade", "energy"], ["earth.ecb-press", "earth.google-news-europe-markets"]),
+    rss_news_source("earth.g1-brazil-news", "G1 Brazil News", "Globo G1 Brazil headlines in Portuguese with transparent location inference for Latin American macro, commodity, and political-risk coverage.", "https://g1.globo.com/rss/g1/", "intelligence", "Sao Paulo media center", -23.550, -46.633, "world-news", "macro-political-risk", ["Brazil", "Latin-America", "commodities"], ["earth.google-news-latin-america-commodities", "earth.cftc-soybeans-positioning"]),
+    rss_news_source("earth.g1-brazil-economy-news", "G1 Brazil Economy News", "Globo G1 economy headlines covering Brazilian inflation, rates, energy, agriculture, labor, and market catalysts.", "https://g1.globo.com/rss/g1/economia/", "economic", "Sao Paulo financial center", -23.550, -46.633, "business-news", "multi-asset", ["Brazil", "economy", "agriculture", "energy"], ["earth.fred-dexbzus", "earth.cftc-soybeans-positioning"]),
+    rss_news_source("earth.clarin-argentina-news", "Clarin Argentina Latest News", "Clarin latest Argentina headlines in Spanish with transparent location inference for South American macro and political-risk coverage.", "https://www.clarin.com/rss/lo-ultimo/", "intelligence", "Buenos Aires media center", -34.603, -58.381, "world-news", "macro-political-risk", ["Argentina", "Latin-America", "geopolitics"], ["earth.google-news-latin-america-commodities", "earth.g1-brazil-news"]),
+    rss_news_source("earth.clarin-argentina-economy-news", "Clarin Argentina Economy News", "Clarin economy headlines covering Argentine inflation, currency, energy, agriculture, labor, and market catalysts.", "https://www.clarin.com/rss/economia/", "economic", "Buenos Aires financial center", -34.603, -58.381, "business-news", "multi-asset", ["Argentina", "inflation", "agriculture", "energy"], ["earth.google-news-latin-america-commodities", "earth.cftc-soybeans-positioning"]),
+    rss_news_source("earth.arab-news-world", "Arab News World and Middle East", "Arab News regional and international headlines geocoded from explicit place mentions for Middle East energy, shipping, and geopolitical-risk coverage.", "https://www.arabnews.com/rss.xml", "intelligence", "Riyadh media center", 24.713, 46.675, "world-news", "macro-political-risk", ["Middle-East", "energy", "geopolitics","shipping"], ["earth.google-news-middle-east-energy", "earth.keylevels-brent-crude"], headers={"user-agent": "Mozilla/5.0"}),
+    rss_news_source("earth.channelnewsasia-world", "Channel NewsAsia World", "Channel NewsAsia world headlines geocoded from explicit place mentions for Southeast Asian and Asia-Pacific macro/political coverage.", "https://www.channelnewsasia.com/rssfeeds/8395884", "intelligence", "Singapore media center", 1.352, 103.820, "world-news", "macro-political-risk", ["Asia-Pacific", "Singapore", "geopolitics"], ["earth.google-news-asia-pacific-markets", "earth.adsb-singapore-cargo-traffic"]),
+    rss_news_source("earth.channelnewsasia-business", "Channel NewsAsia Business", "Channel NewsAsia business headlines covering Asian markets, trade, technology, energy, shipping, and supply chains.", "https://www.channelnewsasia.com/rssfeeds/8395954", "economic", "Singapore financial center", 1.352, 103.820, "business-news", "multi-asset", ["Asia-Pacific", "business", "trade", "shipping"], ["earth.google-news-asia-pacific-markets", "earth.hellenic-shipping-news"]),
+    rss_news_source("earth.bangkok-post-business", "Bangkok Post Business News", "Bangkok Post business headlines covering Thai and Southeast Asian markets, tourism, energy, trade, and supply chains.", "https://www.bangkokpost.com/rss/data/business.xml", "economic", "Bangkok financial center", 13.756, 100.501, "business-news", "multi-asset", ["Thailand", "Asia-Pacific", "trade", "tourism"], ["earth.channelnewsasia-business", "earth.google-news-asia-pacific-markets"]),
+    rss_news_source("earth.vanguard-nigeria-news", "Vanguard Nigeria News", "Vanguard Nigeria headlines with transparent location inference for West African political, energy, commodity, and macro-risk coverage.", "https://www.vanguardngr.com/feed/", "intelligence", "Lagos media center", 6.524, 3.379, "world-news", "macro-political-risk", ["Nigeria", "Africa", "energy", "geopolitics"], ["earth.google-news-africa-markets", "earth.keylevels-brent-crude"]),
+    rss_news_source("earth.el-pais-english-news", "El Pais English News", "El Pais English Spain and international headlines geocoded from explicit place mentions for European and Latin American macro/political coverage.", "https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada", "intelligence", "Madrid media center", 40.416, -3.703, "world-news", "macro-political-risk", ["Spain", "Europe", "Latin-America"], ["earth.ecb-press", "earth.clarin-argentina-news"]),
+    rss_news_source("earth.ansa-italy-news", "ANSA Italy News", "ANSA Italy and international headlines with transparent location inference for Italian and European macro/political coverage.", "https://www.ansa.it/sito/ansait_rss.xml", "intelligence", "Rome media center", 41.902, 12.496, "world-news", "macro-political-risk", ["Italy", "Europe", "geopolitics"], ["earth.ecb-press", "earth.euronews-world-news"]),
+]
+NEWS_AND_TRADING_SOURCES.extend(REGIONAL_DEPTH_NEWS_SOURCES)
 
 NEWS_AND_TRADING_SOURCES.extend(GLOBAL_MARKET_NEWS_SOURCES)
 

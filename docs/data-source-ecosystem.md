@@ -22,7 +22,7 @@ Supported `dataSource.format` values:
 
 | Format | Use |
 |---|---|
-| `geojson` | Standard GeoJSON FeatureCollections, including points and representative points extracted from lines/polygons |
+| `geojson` | Standard GeoJSON FeatureCollections, including points and representative points extracted from lines/polygons; used for Digitraffic vessel/train positions |
 | `json` | Automatic JSON record detection with common coordinate names and nested location/geometry objects |
 | `json-mapped` | Explicit upstream-style `fieldMapping` paths for irregular APIs |
 | `csv` | CSV/TSV/semicolon-delimited tabular data with automatic coordinate-header detection or explicit field mappings, including supported CSV/JSON members inside zip archives |
@@ -109,7 +109,7 @@ When the Rust entity, manifest, validation, rendering, or streaming contract cha
 
 ## Current package families
 
-Current synchronized catalog: **26730 packages** (33 curated core + 19175 generated ArcGIS + 1347 validated Socrata + 168 generated USGS water + 3073 validated OpenDataSoft + 269 CKAN ArcGIS + 1972 validated CKAN open resources + 693 validated data.europa.eu distributions), generated from 22444 discovered candidate ArcGIS services, 4038 geospatial-looking Socrata datasets, 2912 OpenDataSoft geospatial candidates, 30388 CKAN open-resource candidates, and 2140 European resource candidates. 26728 are loadable without optional API keys; NASA FIRMS and OpenAQ are key-gated.
+Current synchronized catalog: **26740 packages** (43 curated core + 19175 generated ArcGIS + 1347 validated Socrata + 168 generated USGS water + 3073 validated OpenDataSoft + 269 CKAN ArcGIS + 1972 validated CKAN open resources + 693 validated data.europa.eu distributions), generated from 22444 discovered candidate ArcGIS services, 4038 geospatial-looking Socrata datasets, 2912 OpenDataSoft geospatial candidates, 30388 CKAN open-resource candidates, and 2140 European resource candidates. 26738 are loadable without optional API keys; NASA FIRMS and OpenAQ are key-gated.
 
 
 - `data-sources/core`: curated high-value global/near-global feeds such as earthquakes/ISS (native built-ins), NASA EONET, NOAA alerts/buoys/tides/aurora, GDACS, OpenSky, ADS-B aggregators, Launch Library, PeeringDB, RIPE Atlas, OurAirports, WRI power plants, Natural Earth, submarine cable landing points, UNESCO, World Bank, optional NASA FIRMS, and optional OpenAQ.

@@ -1,0 +1,41 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 30000,
+    "url": "https://meri.digitraffic.fi/api/ais/v1/locations"
+  },
+  "description": "Live Automatic Identification System vessel positions in Finnish and Baltic waters from Digitraffic, including speed, course, heading, MMSI, and navigation status.",
+  "format": "declarative",
+  "id": "earth.digitraffic-ais-vessels",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime"
+  ],
+  "name": "Baltic Live Cargo and Vessel AIS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1500
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.digitraffic.fi/en/marine-traffic/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

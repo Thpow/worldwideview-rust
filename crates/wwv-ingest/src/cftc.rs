@@ -103,7 +103,7 @@ pub fn parse_cftc_cot(
             continue;
         }
         if let Some(market) = text(&row, 0) {
-            latest_rows.insert(market, row);
+            latest_rows.entry(market).or_insert(row);
         }
     }
     let mut rows = latest_rows.into_values().collect::<Vec<_>>();
@@ -135,14 +135,14 @@ pub fn parse_cftc_cot(
             insert_position(
                 &mut properties,
                 "assetManager",
-                number(&row, 10),
                 number(&row, 11),
+                number(&row, 12),
             );
             insert_position(
                 &mut properties,
                 "leveragedFunds",
-                number(&row, 12),
-                number(&row, 13),
+                number(&row, 14),
+                number(&row, 15),
             );
         } else {
             insert_position(
@@ -165,7 +165,7 @@ pub fn parse_cftc_cot(
             );
         }
         let primary_net = if report_type == "financial-futures" {
-            number(&row, 12).zip(number(&row, 13)).map(|(l, s)| l - s)
+            number(&row, 14).zip(number(&row, 15)).map(|(l, s)| l - s)
         } else {
             number(&row, 13).zip(number(&row, 14)).map(|(l, s)| l - s)
         };
@@ -174,7 +174,13 @@ pub fn parse_cftc_cot(
             properties.insert("primarySpeculativeNetPctOi".into(), json!(net / oi * 100.0));
             properties.insert(
                 "positioningBias".into(),
-                json!(if net > 0.0 { "net-long" } else { "net-short" }),
+                json!(if net > 0.0 {
+                    "net-long"
+                } else if net < 0.0 {
+                    "net-short"
+                } else {
+                    "neutral"
+                }),
             );
         }
         if let Some(keys) = properties
@@ -334,7 +340,13 @@ pub fn parse_cftc_socrata(
             properties.insert("primarySpeculativeNetPctOi".into(), json!(net / oi * 100.0));
             properties.insert(
                 "positioningBias".into(),
-                json!(if net > 0.0 { "net-long" } else { "net-short" }),
+                json!(if net > 0.0 {
+                    "net-long"
+                } else if net < 0.0 {
+                    "net-short"
+                } else {
+                    "neutral"
+                }),
             );
         }
         if let Some(keys) = properties

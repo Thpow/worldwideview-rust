@@ -425,7 +425,11 @@ window.WwvPluginRuntime = {
       onError(error) {
         window.WwvWasmBridge?.pluginError?.(plugin.id, error?.message || String(error || "unknown plugin error"));
       },
-      getPluginSettings() { return undefined; },
+      getPluginSettings(pluginId = plugin.id) {
+        const raw = window.WwvWasmBridge?.pluginSettingsJson?.(pluginId);
+        if (!raw || raw === "null") return undefined;
+        try { return JSON.parse(raw); } catch { return undefined; }
+      },
       isPlaybackMode() { return Boolean(window.WwvWasmBridge?.isPlaybackMode?.()); },
       getCurrentTime() { return new Date(window.WwvWasmBridge?.currentTimeMillis?.() || Date.now()); },
     };
@@ -455,8 +459,9 @@ window.WwvPluginRuntime = {
     const instance = this._instantiateModule(module, manifest.entry);
     if (manifest.id) instance.id = manifest.id;
     if (!instance.id || typeof instance.id !== "string") throw new Error("Plugin does not expose a valid id");
-    await instance.initialize(this._context(instance, manifest));
-    this.plugins.set(instance.id, { instance, manifest });
+    const context = this._context(instance, manifest);
+    await instance.initialize(context);
+    this.plugins.set(instance.id, { instance, manifest, context });
     const serverConfig = typeof instance.getServerConfig === "function" ? instance.getServerConfig() || {} : {};
     return {
       id: instance.id,
@@ -466,6 +471,11 @@ window.WwvPluginRuntime = {
       apiBasePath: serverConfig.apiBasePath || "",
       availabilityEnabled: Boolean(serverConfig.availabilityEnabled),
     };
+  },
+
+  setPluginTimeRange(pluginId, timeRange) {
+    const managed = this.plugins.get(pluginId);
+    if (managed?.context) managed.context.timeRange = this._timeRange(timeRange);
   },
 
   async fetchPlugin(pluginId, timeRange) {
@@ -628,6 +638,7 @@ import init, {
   layerEntitiesJson,
   pluginDataUpdate,
   pluginError,
+  pluginSettingsJson,
   isPlaybackMode,
   currentTimeMillis,
   globeReady,
@@ -667,6 +678,7 @@ init()
         layerEntitiesJson,
         pluginDataUpdate,
         pluginError,
+        pluginSettingsJson,
         isPlaybackMode,
         currentTimeMillis,
         globeReady,

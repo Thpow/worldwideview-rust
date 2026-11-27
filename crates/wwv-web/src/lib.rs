@@ -65,6 +65,8 @@ extern "C" {
     fn unregister_plugin(plugin_id: &str);
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = fetchPlugin)]
     fn fetch_plugin(plugin_id: &str, time_range: JsValue) -> js_sys::Promise;
+    #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = setPluginTimeRange)]
+    fn set_plugin_time_range(plugin_id: &str, time_range: JsValue);
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = renderEntity)]
     fn render_plugin_entity(plugin_id: &str, entity: JsValue) -> JsValue;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = getFilterDefinitions)]
@@ -6255,6 +6257,7 @@ fn trigger_dynamic_plugin_fetch(state: Rc<RefCell<FrontendState>>, plugin_id: St
             let borrowed = state.borrow();
             time_range_js(&borrowed)
         };
+        set_plugin_time_range(&plugin_id, time_range.clone());
         let promise = fetch_plugin(&plugin_id, time_range);
         match wasm_bindgen_futures::JsFuture::from(promise).await {
             Ok(value) => {
@@ -6392,6 +6395,7 @@ fn schedule_dynamic_plugin_fetch(
                     .borrow_mut()
                     .store
                     .set_layer_loading(&next_plugin, true);
+                set_plugin_time_range(&next_plugin, time_range.clone());
                 let promise = fetch_plugin(&next_plugin, time_range);
                 match wasm_bindgen_futures::JsFuture::from(promise).await {
                     Ok(value) => {
@@ -9077,6 +9081,25 @@ pub fn is_playback_mode() -> bool {
         slot.borrow()
             .as_ref()
             .is_some_and(|state| state.borrow().store.is_playback_mode)
+    })
+}
+
+#[wasm_bindgen(js_name = pluginSettingsJson)]
+pub fn plugin_settings_json(plugin_id: String) -> String {
+    APP_STATE.with(|slot| {
+        slot.borrow()
+            .as_ref()
+            .and_then(|state| {
+                state
+                    .borrow()
+                    .store
+                    .data_config
+                    .plugin_settings
+                    .get(&plugin_id)
+                    .cloned()
+            })
+            .map(|settings| Value::Object(settings).to_string())
+            .unwrap_or_else(|| "null".into())
     })
 }
 

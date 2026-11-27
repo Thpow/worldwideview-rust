@@ -332,6 +332,7 @@ mod tests {
             mcp_tools: vec![],
             mcp_capabilities: vec![],
             local_data: vec![],
+            source_metadata: None,
         }
     }
 

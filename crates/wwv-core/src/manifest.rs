@@ -357,6 +357,15 @@ pub struct PluginManifest {
     pub mcp_capabilities: Vec<String>,
     #[serde(rename = "localData", default)]
     pub local_data: Vec<LocalDataSourceDeclaration>,
+    /// Optional WorldWideView source-package metadata. Generated catalogs use
+    /// this open-ended object for provenance, licensing, update strategy, and
+    /// agent-facing correlation hints without weakening the upstream wire contract.
+    #[serde(
+        rename = "x-wwv-source",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_metadata: Option<Map<String, Value>>,
 }
 
 impl PluginManifest {
@@ -447,6 +456,7 @@ mod tests {
             mcp_tools: vec![],
             mcp_capabilities: vec![],
             local_data: vec![],
+            source_metadata: None,
         }
     }
 

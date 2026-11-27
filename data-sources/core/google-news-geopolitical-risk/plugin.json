@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.google.com/rss/search?q=geopolitics+conflict+sanctions+war+diplomacy+trade+restrictions+elections&hl=en-US&gl=US&ceid=US:en"
+  },
+  "description": "War, sanctions, diplomacy, conflict, elections, trade restrictions, and geopolitical-risk headlines with country/city extraction and GDELT correlation keys.",
+  "format": "declarative",
+  "id": "earth.google-news-geopolitical-risk",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Google News Geopolitical Risk Headlines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Brussels diplomatic center",
+    "anchorLatitude": 50.85,
+    "anchorLongitude": 4.351,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "conflict",
+      "sanctions",
+      "war",
+      "diplomacy",
+      "elections",
+      "trade"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.google.com/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.gdelt-global-news-events",
+      "earth.adsb-military-aircraft",
+      "earth.digitraffic-ais-vessels"
+    ],
+    "theme": "geopolitical-risk",
+    "updateStrategy": "poll"
+  }
+}

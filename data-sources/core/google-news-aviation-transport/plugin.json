@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.google.com/rss/search?q=aviation+airlines+airports+aircraft+transport+disruption+Boeing+Airbus&hl=en-US&gl=US&ceid=US:en"
+  },
+  "description": "Airline, airport, aviation-safety, aircraft-manufacturing, and transport-disruption headlines correlated with live aircraft, airport, weather, and logistics layers.",
+  "format": "declarative",
+  "id": "earth.google-news-aviation-transport",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Google News Aviation and Transport Headlines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Atlanta aviation hub",
+    "anchorLatitude": 33.64,
+    "anchorLongitude": -84.427,
+    "assetClass": "transportation",
+    "correlationKeywords": [
+      "aviation",
+      "airlines",
+      "airports",
+      "aircraft",
+      "transport"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.google.com/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.opensky-aircraft",
+      "earth.adsb-military-aircraft",
+      "earth.ourairports-airports",
+      "earth.aviationweather-metar"
+    ],
+    "theme": "aviation-transport",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.google.com/rss/search?q=Middle+East+oil+gas+conflict+sanctions+shipping+security+Strait+of+Hormuz+Red+Sea&hl=en-US&gl=US&ceid=US:en"
+  },
+  "description": "Middle East energy, conflict, shipping-chokepoint, oil, gas, sanctions, and security headlines correlated with maritime, energy, GDELT, and military-activity layers.",
+  "format": "declarative",
+  "id": "earth.google-news-middle-east-energy",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Google News Middle East Energy and Risk Headlines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Dubai financial and energy center",
+    "anchorLatitude": 25.204,
+    "anchorLongitude": 55.27,
+    "assetClass": "energy-political-risk",
+    "correlationKeywords": [
+      "Middle-East",
+      "oil",
+      "gas",
+      "Red-Sea",
+      "Hormuz",
+      "sanctions"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.google.com/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.gdelt-global-news-events",
+      "earth.google-news-energy-commodities",
+      "earth.google-news-shipping-supply-chain"
+    ],
+    "theme": "middle-east-energy",
+    "updateStrategy": "poll"
+  }
+}

@@ -119,13 +119,92 @@ fn entity_matches_inline_filters(
 }
 
 fn search_result(entity: &wwv_core::GeoEntity) -> Value {
+    let mut correlation = serde_json::Map::new();
+    for key in [
+        "theme",
+        "assetClass",
+        "newsCategory",
+        "correlationKeys",
+        "correlationKeywords",
+        "relatedLayers",
+        "locationCountryCode",
+        "locationName",
+        "symbol",
+        "tradingRelevanceScore",
+        "eventRootCode",
+        "goldsteinScale",
+        "avgTone",
+        "keyLevels",
+    ] {
+        if let Some(value) = entity.properties.get(key) {
+            correlation.insert(key.into(), value.clone());
+        }
+    }
     json!({
         "id": entity.id,
         "pluginId": entity.plugin_id,
         "name": entity.label.clone().unwrap_or_else(|| entity.id.clone()),
         "latitude": entity.latitude,
         "longitude": entity.longitude,
+        "timestamp": entity.timestamp,
+        "correlation": correlation,
     })
+}
+
+fn distance_km(lat_a: f64, lon_a: f64, lat_b: f64, lon_b: f64) -> f64 {
+    let dlat = (lat_b - lat_a).to_radians();
+    let dlon = (lon_b - lon_a).to_radians();
+    let a = (dlat / 2.0).sin().powi(2)
+        + lat_a.to_radians().cos() * lat_b.to_radians().cos() * (dlon / 2.0).sin().powi(2);
+    6371.0 * 2.0 * a.sqrt().atan2((1.0 - a).sqrt())
+}
+
+fn string_list(entity: &wwv_core::GeoEntity, key: &str) -> Vec<String> {
+    entity
+        .properties
+        .get(key)
+        .and_then(Value::as_array)
+        .map(|values| {
+            values
+                .iter()
+                .filter_map(Value::as_str)
+                .map(str::to_owned)
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+fn compact_entity(entity: &wwv_core::GeoEntity, distance: Option<f64>) -> Value {
+    let mut row = json!({
+        "id": entity.id,
+        "pluginId": entity.plugin_id,
+        "name": entity.label.clone().unwrap_or_else(|| entity.id.clone()),
+        "latitude": entity.latitude,
+        "longitude": entity.longitude,
+        "timestamp": entity.timestamp,
+    });
+    if let Some(distance) = distance {
+        row["distanceKm"] = json!(distance);
+    }
+    for key in [
+        "newsCategory",
+        "theme",
+        "assetClass",
+        "symbol",
+        "locationCountryCode",
+    ] {
+        if let Some(value) = entity.properties.get(key) {
+            row[key] = value.clone();
+        }
+    }
+    row
+}
+
+fn is_trading_signal(entity: &wwv_core::GeoEntity) -> bool {
+    entity.properties.contains_key("newsCategory")
+        || entity.properties.contains_key("theme")
+        || entity.properties.contains_key("eventRootCode")
+        || entity.properties.contains_key("keyLevels")
 }
 
 fn json_type_valid(value: &Value, expected: &str) -> bool {
@@ -436,7 +515,7 @@ async fn mcp_post(
             "protocolVersion":"2025-03-26",
             "capabilities":{"tools":{"listChanged":false},"resources":{},"prompts":{}},
             "serverInfo":{"name":"worldwideview","version":"1.3.0"},
-            "instructions":"WorldWideView geospatial intelligence MCP server translation. Data query tools are implemented server-side; browser relay tools are pending full parity."
+            "instructions":"WorldWideView geospatial intelligence MCP server translation. Use property-aware entity search and correlate_trading_signals to connect news, market key levels, options positioning, shipping, energy, minerals, weather, conflict, cyber, and logistics layers. Browser relay tools are pending full parity."
         }}))),
         "ping" => Ok(Json(json!({"jsonrpc":"2.0","id":id,"result":{}}))),
         "notifications/initialized" => Ok(Json(json!({"jsonrpc":"2.0","id":id,"result":{}}))),
@@ -496,6 +575,11 @@ async fn mcp_post(
                     "find_nearby_entities",
                     "Find streamed entities within a radius of coordinates",
                     json!({"type":"object","properties":{"lat":{"type":"number"},"lon":{"type":"number"},"radiusKm":{"type":"number"},"pluginId":{"type":"string"},"limit":{"type":"number"}},"required":["lat","lon","radiusKm"]}),
+                ),
+                tool(
+                    "correlate_trading_signals",
+                    "Correlate a trading/news query with nearby geospatial entities, shared correlation keys, and configured related layers",
+                    json!({"type":"object","properties":{"query":{"type":"string"},"radiusKm":{"type":"number"},"limit":{"type":"number"}},"required":["query"]}),
                 ),
                 tool(
                     "get_globe_context",
@@ -1172,6 +1256,126 @@ async fn mcp_post(
                         )),
                         Err(error) => Ok(text_result(id, json!(error))),
                     }
+                }
+                "correlate_trading_signals" => {
+                    let query = args
+                        .get("query")
+                        .or_else(|| args.get("q"))
+                        .and_then(Value::as_str)
+                        .unwrap_or_default()
+                        .trim();
+                    if query.is_empty() {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"query is required"}),
+                        ));
+                    }
+                    let radius_km = args
+                        .get("radiusKm")
+                        .and_then(Value::as_f64)
+                        .unwrap_or(250.0)
+                        .clamp(10.0, 2500.0);
+                    let limit = args
+                        .get("limit")
+                        .and_then(Value::as_u64)
+                        .unwrap_or(5)
+                        .clamp(1, 10) as usize;
+                    let matches = state.store.search(query, None);
+                    let mut signals = matches
+                        .iter()
+                        .filter(|entity| is_trading_signal(entity))
+                        .take(limit)
+                        .cloned()
+                        .collect::<Vec<_>>();
+                    if signals.is_empty() {
+                        signals = matches.iter().take(limit.min(3)).cloned().collect();
+                    }
+                    let all = state.store.all_entities();
+                    let correlations = signals
+                        .iter()
+                        .map(|signal| {
+                            let signal_keys = string_list(signal, "correlationKeys")
+                                .into_iter()
+                                .collect::<std::collections::HashSet<_>>();
+                            let mut nearby = all
+                                .iter()
+                                .filter(|entity| entity.id != signal.id || entity.plugin_id != signal.plugin_id)
+                                .filter_map(|entity| {
+                                    let distance = distance_km(
+                                        signal.latitude,
+                                        signal.longitude,
+                                        entity.latitude,
+                                        entity.longitude,
+                                    );
+                                    (distance <= radius_km).then_some((distance, entity))
+                                })
+                                .collect::<Vec<_>>();
+                            nearby.sort_by(|a, b| a.0.total_cmp(&b.0));
+                            let nearby_rows = nearby
+                                .iter()
+                                .take(8)
+                                .map(|(distance, entity)| {
+                                    let shared = string_list(entity, "correlationKeys")
+                                        .into_iter()
+                                        .filter(|key| signal_keys.contains(key))
+                                        .collect::<Vec<_>>();
+                                    let mut row = compact_entity(entity, Some(*distance));
+                                    if !shared.is_empty() {
+                                        row["sharedCorrelationKeys"] = json!(shared);
+                                    }
+                                    row
+                                })
+                                .collect::<Vec<_>>();
+                            let related_layers = string_list(signal, "relatedLayers")
+                                .into_iter()
+                                .map(|layer| {
+                                    let layer_entities = state.store.layer_entities(&layer);
+                                    let count = layer_entities.len();
+                                    let mut matching = layer_entities
+                                        .iter()
+                                        .filter(|entity| {
+                                            let keys = string_list(entity, "correlationKeys")
+                                                .into_iter()
+                                                .collect::<std::collections::HashSet<_>>();
+                                            !keys.is_disjoint(&signal_keys)
+                                                || entity
+                                                    .label
+                                                    .as_deref()
+                                                    .unwrap_or_default()
+                                                    .to_ascii_lowercase()
+                                                    .contains(&query.to_ascii_lowercase())
+                                        })
+                                        .take(3)
+                                        .map(|entity| compact_entity(entity, None))
+                                        .collect::<Vec<_>>();
+                                    if matching.is_empty() {
+                                        matching = layer_entities
+                                            .iter()
+                                            .take(2)
+                                            .map(|entity| compact_entity(entity, None))
+                                            .collect();
+                                    }
+                                    json!({"pluginId":layer,"streaming":count>0,"entityCount":count,"sample":matching})
+                                })
+                                .collect::<Vec<_>>();
+                            json!({
+                                "signal": search_result(signal),
+                                "nearbyEntities": nearby_rows,
+                                "relatedLayers": related_layers,
+                                "correlationRationale": "Matches are linked by query text, nested correlation keys, explicit relatedLayers metadata, current timestamps, and geographic proximity. Distances use representative point coordinates; news rows without confident event geography are market/topic anchors rather than event locations."
+                            })
+                        })
+                        .collect::<Vec<_>>();
+                    Ok(text_result(
+                        id,
+                        json!({
+                            "success":true,
+                            "query":query,
+                            "signalCount":signals.len(),
+                            "correlations":correlations,
+                            "method":"property-aware full-text search + correlation-key intersection + related-layer lookup + haversine proximity over the currently streamed snapshot"
+                        }),
+                    ))
                 }
                 "find_nearby_entities" => {
                     let (Some(lat), Some(lon), Some(radius_km)) = (

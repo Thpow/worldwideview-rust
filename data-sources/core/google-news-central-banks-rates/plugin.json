@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.google.com/rss/search?q=central+bank+inflation+interest+rates+Federal+Reserve+ECB+bond+yields+currency&hl=en-US&gl=US&ceid=US:en"
+  },
+  "description": "Central bank, inflation, interest-rate, bond, currency, and macroeconomic headlines correlated with index, rates, FX, and commodity key-level layers.",
+  "format": "declarative",
+  "id": "earth.google-news-central-banks-rates",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Google News Central Banks and Rates Headlines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Federal Reserve New York",
+    "anchorLatitude": 40.708,
+    "anchorLongitude": -74.008,
+    "assetClass": "macro-rates",
+    "correlationKeywords": [
+      "inflation",
+      "interest-rates",
+      "Federal-Reserve",
+      "ECB",
+      "bonds",
+      "currencies"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.google.com/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-world-markets"
+    ],
+    "theme": "central-banks-rates",
+    "updateStrategy": "poll"
+  }
+}

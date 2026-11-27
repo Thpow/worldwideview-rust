@@ -557,13 +557,96 @@ window.WwvPluginRuntime = {
             }
           },
         };
-        const CameraStream = (props) => {
-          const style = { width: "100%", height: "100%", border: 0, objectFit: "cover" };
-          let media = null;
-          if (props?.embedUrl) media = React.createElement("iframe", { src: props.embedUrl, style, allow: "autoplay; fullscreen" });
-          else if (props?.imageUrl) media = React.createElement("img", { src: props.imageUrl, alt: props.label || "Camera stream", style });
-          else if (props?.videoUrl) media = React.createElement("video", { src: props.videoUrl, style, controls: true, autoPlay: true, muted: true, playsInline: true });
-          return React.createElement("div", { className: "wwv-host-camera-stream" }, media || React.createElement("div", null, props?.label || "Camera stream unavailable"));
+        const cleanStreamUrl = (url) => String(url || "").replace(/^(video|image|url):/, "").trim();
+        const isHlsUrl = (url) => { const lower = cleanStreamUrl(url).toLowerCase(); return lower.endsWith(".m3u8") || lower.includes(".m3u8?"); };
+        const isKnownVideoPlatform = (url) => {
+          const cleaned = cleanStreamUrl(url);
+          try {
+            const parsed = new URL(cleaned);
+            const host = parsed.hostname.toLowerCase();
+            const pathAndQuery = `${parsed.pathname}${parsed.search}`.toLowerCase();
+            return ["youtube.com", "youtu.be", "youtube-nocookie.com", "twitch.tv", "vimeo.com", "webcamera.pl", "ivideon.com", "rtsp.me", "bnu.tv"].some((domain) => host === domain || host.endsWith(`.${domain}`)) || host.includes("player.") || pathAndQuery.includes("/player/") || pathAndQuery.includes(".html");
+          } catch { const lower = cleaned.toLowerCase(); return lower.includes("/player/") || lower.includes(".html"); }
+        };
+        const youtubeEmbedUrl = (url) => {
+          const cleaned = cleanStreamUrl(url);
+          try {
+            const parsed = new URL(cleaned);
+            const host = parsed.hostname.toLowerCase();
+            if (!["youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com", "www.youtube-nocookie.com", "youtu.be"].includes(host)) return cleaned;
+            const u = new URL(host === "youtu.be" ? cleaned.replace("youtu.be/", "youtube.com/embed/") : cleaned);
+            if (u.pathname.startsWith("/watch")) { u.pathname = `/embed/${u.searchParams.get("v")}`; u.search = ""; }
+            if (!u.searchParams.has("autoplay")) u.searchParams.set("autoplay", "1");
+            u.searchParams.set("enablejsapi", "1");
+            return u.toString();
+          } catch { return cleaned; }
+        };
+        const proxiedStreamUrl = (url) => `/api/camera/proxy/stream?url=${encodeURIComponent(cleanStreamUrl(url))}`;
+        const proxiedIframeUrl = (url) => `/api/camera/proxy/iframe?url=${encodeURIComponent(cleanStreamUrl(url))}`;
+        const majorVideoPlatform = (url) => {
+          try { const host = new URL(url).hostname.toLowerCase(); return ["youtube.com", "youtu.be", "youtube-nocookie.com", "twitch.tv", "vimeo.com"].some((domain) => host === domain || host.endsWith(`.${domain}`)); } catch { return false; }
+        };
+        const streamErrorMessage = (url) => cleanStreamUrl(url).startsWith("http://") && window.location.protocol === "https:" ? "Mixed Content Error: Connection blocked because the stream uses insecure HTTP on a secure HTTPS site." : isHlsUrl(url) ? "Unsupported Format: HLS streams (.m3u8) require a dedicated player and cannot be displayed directly as an image." : "Stream Failed: The stream might be offline, unreachable due to CORS restrictions, or restricted by the provider.";
+        const icon = (name, size = 14, style) => React.createElement("span", { style: { display: "inline-flex", ...style }, dangerouslySetInnerHTML: { __html: window.WwvLucideBridge.resolveIcon(name, size) } });
+        const CameraStream = ({ streamUrl = "", previewUrl, isIframe = false, label, className = "", id }) => {
+          const addFloatingStream = useStore((state) => state.addFloatingStream);
+          const [isPlaying, setIsPlaying] = React.useState(false);
+          const [isLoading, setIsLoading] = React.useState(false);
+          const [error, setError] = React.useState(null);
+          const [hlsFailed, setHlsFailed] = React.useState(false);
+          const [activeStreamUrl, setActiveStreamUrl] = React.useState(cleanStreamUrl(streamUrl));
+          const [refreshTick, setRefreshTick] = React.useState(0);
+          React.useEffect(() => {
+            const cleaned = cleanStreamUrl(streamUrl);
+            setIsPlaying(false); setError(null); setIsLoading(false); setHlsFailed(false); setActiveStreamUrl(cleaned);
+          }, [streamUrl]);
+          const isImageSource = !isHlsUrl(activeStreamUrl) && !isIframe && !isKnownVideoPlatform(activeStreamUrl);
+          React.useEffect(() => {
+            if (!isPlaying || !isImageSource) return undefined;
+            const timer = setInterval(() => setRefreshTick((value) => value + 1), 10000);
+            return () => clearInterval(timer);
+          }, [isPlaying, isImageSource]);
+          const stop = (event) => { event?.stopPropagation?.(); setIsPlaying(false); setIsLoading(false); setError(null); setHlsFailed(false); };
+          const play = (event) => { event?.stopPropagation?.(); setError(null); setIsLoading(true); setIsPlaying(true); };
+          const popOut = (event) => {
+            event?.stopPropagation?.();
+            addFloatingStream?.({ id: id || `stream-${Math.random().toString(36).slice(2, 11)}`, streamUrl: activeStreamUrl, isIframe, label: label || "Camera Stream" });
+            stop();
+          };
+          const mediaStyle = { position: "absolute", inset: 0, width: "100%", height: "100%", border: 0, objectFit: "contain" };
+          let media;
+          if (isHlsUrl(activeStreamUrl) && !hlsFailed) {
+            const src = proxiedStreamUrl(activeStreamUrl);
+            media = React.createElement("video", { src, "data-hls-src": src, style: mediaStyle, controls: true, autoPlay: true, muted: true, playsInline: true, onCanPlay: () => setIsLoading(false), onError: () => { if (previewUrl) setHlsFailed(true); else setError(streamErrorMessage(activeStreamUrl)); setIsLoading(false); } });
+          } else if (isIframe || isKnownVideoPlatform(activeStreamUrl)) {
+            let embed = youtubeEmbedUrl(activeStreamUrl);
+            const major = majorVideoPlatform(embed);
+            if (!major) embed = proxiedIframeUrl(embed);
+            media = React.createElement("iframe", { src: embed, sandbox: major ? undefined : "allow-scripts allow-presentation", style: mediaStyle, onLoad: () => setIsLoading(false), onError: () => { setError("Stream integration failed: The provider may have blocked embedding this video or the source is unavailable."); setIsLoading(false); }, allow: "autoplay; encrypted-media; picture-in-picture; web-share", referrerPolicy: "strict-origin-when-cross-origin", allowFullScreen: true });
+          } else {
+            const fallback = hlsFailed && previewUrl ? previewUrl : activeStreamUrl;
+            const resolved = proxiedStreamUrl(fallback);
+            const src = refreshTick ? `${resolved}${resolved.includes("?") ? "&" : "?"}_t=${refreshTick}` : resolved;
+            media = React.createElement("img", { src, alt: label || "Live camera stream", style: { maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }, onLoad: () => setIsLoading(false), onError: () => { setError(streamErrorMessage(fallback)); setIsLoading(false); } });
+          }
+          const buttonStyle = { display: "flex", alignItems: "center", justifyContent: "center", width: 28, height: 28, borderRadius: "50%", background: "rgba(0,0,0,.6)", color: "rgba(255,255,255,.72)", border: "none", cursor: "pointer" };
+          const overlayButton = (onClick, title, child) => React.createElement("button", { type: "button", onClick, style: buttonStyle, title }, child);
+          const controls = React.createElement("div", { style: { position: "absolute", top: 8, right: 8, display: "flex", gap: 6, zIndex: 40 } },
+            overlayButton(popOut, "Pop out video", icon("Maximize2", 12)),
+            React.createElement("a", { href: activeStreamUrl, target: "_blank", rel: "noopener noreferrer", style: { ...buttonStyle, textDecoration: "none" }, title: "Open in new tab" }, icon("ExternalLink", 12)),
+            overlayButton(stop, "Stop Stream", icon("Square", 10)));
+          if (!isPlaying) {
+            return React.createElement("div", { className, style: { position: "relative", width: "100%", aspectRatio: "16/9", background: "#050505", borderRadius: 8, border: "1px solid rgba(255,255,255,.1)", overflow: "hidden" } },
+              React.createElement("div", { style: { position: "absolute", inset: 0, cursor: "pointer", zIndex: 10, display: "flex", alignItems: "center", justifyContent: "center" }, onClick: play },
+                previewUrl ? React.createElement("img", { src: proxiedStreamUrl(previewUrl), alt: label || "Camera preview", style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: .6 } }) : null,
+                React.createElement("div", { style: { position: "relative", zIndex: 11, display: "flex", width: 48, height: 48, alignItems: "center", justifyContent: "center", borderRadius: "50%", background: "rgba(37,99,235,.9)", color: "white" } }, icon("Play", 20, { marginLeft: 2 })),
+                React.createElement("div", { style: { position: "absolute", top: 8, right: 8, zIndex: 12 } }, overlayButton(popOut, "Pop out video", icon("Maximize2", 12)))));
+          }
+          return React.createElement("div", { className, style: { position: "relative", width: "100%", aspectRatio: "16/9", background: "#050505", borderRadius: 8, border: "1px solid rgba(255,255,255,.1)", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" } },
+            media,
+            isLoading ? React.createElement("div", { style: { position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,.6)", zIndex: 20 } }, icon("Loader2", 24), React.createElement("span", { style: { marginTop: 8, fontSize: 10, color: "rgba(255,255,255,.6)", textTransform: "uppercase", letterSpacing: 2 } }, "Connecting")) : null,
+            error ? React.createElement("div", { style: { position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,.9)", padding: 16, textAlign: "center", zIndex: 30 } }, icon("AlertCircle", 24), React.createElement("p", { style: { fontSize: 10, color: "rgba(255,255,255,.7)", maxWidth: 200 } }, error), React.createElement("button", { type: "button", onClick: stop, style: { marginTop: 12, fontSize: 10, color: "#60a5fa", background: "none", border: "none", cursor: "pointer" } }, "Reset Stream")) : null,
+            controls);
         };
         const WWVPluginSDK = {
           createSvgIconUrl,

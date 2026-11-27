@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance-mobilites.fr/api/v2/catalog/datasets/traces-du-reseau-de-transport-ferre-dile-de-france-schematique/exports/json?limit=5000"
+  },
+  "description": " Description lin\u00e9aire sch\u00e9matique du r\u00e9seau ferr\u00e9 d\u2019Ile-de-France, avec mise en avant des lignes de Transport en Commun subventionn\u00e9es par Ile-de-France Mobilit\u00e9s. G\u00e9n\u00e9alogie Le trac\u00e9 sch\u00e9matique des lignes a \u00e9t\u00e9 cr\u00e9\u00e9 pour l'usage du site vianavigo.com et est mis \u00e0 jour \u00e0 chaque ouverture/prolongement de ligne, gare, ou station. Qualit\u00e9 Les lignes sont tron\u00e7onn\u00e9es entre chaque gare, et aux croisements de plusieurs lignes (fourches). Il y a donc un objet pour chaque tron\u00e7on de ligne commerciale entre gares desservices. Dans la repr\u00e9sentation en sch\u00e9matique, les objets sont cens\u00e9s ne pas \u00eatre superpos\u00e9s. Toutefois, les lignes TER subventionn\u00e9es Ile-de-France Mobilit\u00e9s, non repr\u00e9sent\u00e9es sur les versions papier et image, existent dans la donn\u00e9e SIG ; les objets les d\u00e9crivant sont superpos\u00e9es a",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "idrefliga",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "fourche": "fourche",
+      "idrefliga": "idrefliga",
+      "idrefligc": "idrefligc",
+      "ligne": "ligne",
+      "mode": "mode"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tracesdureseaudetransportferredilede.d8c7e53c",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Trac\u00e9s du r\u00e9seau de transport ferr\u00e9 d'Ile-de-France (sch\u00e9matique)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "traces-du-reseau-de-transport-ferre-dile-de-france-schematique",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance-mobilites.fr/explore/dataset/traces-du-reseau-de-transport-ferre-dile-de-france-schematique/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance-mobilites.fr",
+    "updateStrategy": "poll"
+  }
+}

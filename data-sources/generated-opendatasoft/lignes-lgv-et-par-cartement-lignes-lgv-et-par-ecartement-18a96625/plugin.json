@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/lignes-lgv-et-par-ecartement/exports/json?limit=5000"
+  },
+  "description": " \ud83d\udd39 Que repr\u00e9sente ce jeu de donn\u00e9es ? Ce jeu de donn\u00e9es recense les lignes du R\u00e9seau Ferr\u00e9 National (RFN) selon leur cat\u00e9gorie : lignes \u00e0 \u00e9cartement normal, lignes \u00e0 \u00e9cartement m\u00e9trique (dit \u00e9troit) ou lignes \u00e0 grande vitesse (LGV). Il permet d\u2019identifier les caract\u00e9ristiques principales des lignes ferroviaires du r\u00e9seau en mati\u00e8re d\u2019\u00e9cartement et de cat\u00e9gorie LGV. Certaines lignes qui ne sont plus exploit\u00e9es ne disposent pas de coordonn\u00e9es g\u00e9ographiques, car leur localisation ferroviaire n\u2019a pas pu \u00eatre convertie. \ud83d\udce6 Information sur le format Format : Shapefile (fichiers .shp, .dbf, .shx, .prj). G\u00e9om\u00e9trie : Lignes (LineString ou MultiLineString). Syst\u00e8me de coordonn\u00e9es : Lambert 93 et WGS 84 (EPSG : 3857). \ud83c\udfaf Utilisations pr\u00e9conis\u00e9es et non conseill\u00e9es \u2705 Pr\u00e9conis\u00e9 : Cartographier les lignes",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "code_ligne",
+    "latitude": "c_geo_d.lat",
+    "longitude": "c_geo_d.lon",
+    "properties": {
+      "catlig": "catlig",
+      "code_ligne": "code_ligne",
+      "idgaia": "idgaia",
+      "lib_ligne": "lib_ligne",
+      "pkd": "pkd",
+      "pkf": "pkf",
+      "rg_troncon": "rg_troncon",
+      "x_d_l93": "x_d_l93"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ligneslgvetparecartement.18a96625",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Lignes LGV et par \u00e9cartement",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lignes-lgv-et-par-ecartement",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo_d",
+    "homepage": "https://data.sncf.com/explore/dataset/lignes-lgv-et-par-ecartement/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

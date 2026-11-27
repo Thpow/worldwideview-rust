@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_horodateurs-nantes/exports/json?limit=5000"
+  },
+  "description": " Horodateurs de la ville de Nantes Les donn\u00e9es fournissent la localisation des horodateurs de la ville de Nantes ainsi qu'une indication sur le secteur de stationnement. Pour plus d'informations, vous pouvez consulter la page Stationnement du site Web de la ville de Nantes. Avertissement : la structure des donn\u00e9es a \u00e9t\u00e9 modifi\u00e9e le 01/12/2020. Les donn\u00e9es avant modification sont disponibles sous diff\u00e9rents formats en exports alternatifs (voir onglet \"Export\"). Information : le mod\u00e8le de donn\u00e9es a \u00e9volu\u00e9 depuis le 23/07/2026. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "gid": "gid",
+      "numero": "numero",
+      "secteur": "secteur",
+      "situation": "situation",
+      "type_horodateur": "type_horodateur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404horodateursnantes.54ae5903",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Localisation des horodateurs Naolib de la ville de Nantes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_horodateurs-nantes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_horodateurs-nantes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

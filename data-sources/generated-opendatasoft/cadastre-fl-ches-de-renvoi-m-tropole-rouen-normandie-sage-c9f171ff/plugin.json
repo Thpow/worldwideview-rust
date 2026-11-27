@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/cadastre-fleches-de-renvoi-metropole-rouen-normandie-sage-cailly-aubette-robec/exports/json?limit=5000"
+  },
+  "description": "Couche d'habillage du cadastre permettant d'afficher le num\u00e9ro d'une parcelle en optimisant l'aspect graphique et visuel",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codcomm": "codcomm",
+      "gml_id": "gml_id",
+      "nom": "nom",
+      "objectid": "objectid",
+      "shape_length": "shape_length"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cadastreflechesderenvoimetropoleroue.c9f171ff",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cadastre - fl\u00e8ches de renvoi - M\u00e9tropole Rouen Normandie / SAGE Cailly Aubette Robec",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cadastre-fleches-de-renvoi-metropole-rouen-normandie-sage-cailly-aubette-robec",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/cadastre-fleches-de-renvoi-metropole-rouen-normandie-sage-cailly-aubette-robec/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

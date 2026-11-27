@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_rendezvous-cartons-professionnels-nantes/exports/json?limit=5000"
+  },
+  "description": " Rendez-vous pour collecter les cartons des professionnels au coeur du centre-ville nantais 25 lieux de rendez-vous d\u00e9di\u00e9s aux professionnels du centre-ville nantais pour qu\u2019ils puissent d\u00e9poser leurs cartons pli\u00e9s, propres et d\u00e9barrass\u00e9s de tout autre d\u00e9chet. Ces collectes ont lieu du mardi au vendredi entre 9h30 et 19h30 selon les lieux de rendez-vous. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "hdebut1": "hdebut1",
+      "hdebut2": "hdebut2",
+      "hdebut3": "hdebut3",
+      "hfin1": "hfin1",
+      "hfin2": "hfin2",
+      "identifiant": "identifiant",
+      "lieu_rdv": "lieu_rdv"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404rendezvouscartonsprofession.43b11f5f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Rendez-vous cartons pour les professionnels de Nantes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_rendezvous-cartons-professionnels-nantes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_rendezvous-cartons-professionnels-nantes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

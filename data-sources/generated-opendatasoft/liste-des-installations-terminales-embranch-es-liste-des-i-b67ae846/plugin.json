@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/liste-des-installations-terminales-embranchees/exports/json?limit=5000"
+  },
+  "description": " Liste des installations terminales embranch\u00e9es du R\u00e9seau Ferr\u00e9 National. Ce jeu de donn\u00e9e liste les installations terminales embranch\u00e9es et localise leur point d\u2019entr\u00e9e. Une Installation Terminale Embranch\u00e9e est une voie ferr\u00e9e desservant une entreprise, une usine, un d\u00e9p\u00f4t, une zone industrielle ou portuaire \u00e0 partir du r\u00e9seau ferroviaire national afin de permettre le transport de marchandise sans rupture de charge. Les \u00e9l\u00e9ments d\u2019infrastructure sont localis\u00e9s par projection sur la ligne correspondante. Les coordonn\u00e9es GPS propos\u00e9es sont celles de la projection de l\u2019objet sur la ligne. De ce fait, il peut y avoir un \u00e9cart avec la g\u00e9olocalisation de l\u2019objet. Quand un objet est projet\u00e9 sur une ligne qui n\u2019est plus exploit\u00e9e, la traduction de la localisation n\u2019est pas possible. Ces objets s",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gare",
+    "latitude": "c_geo.lat",
+    "longitude": "c_geo.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "gare": "gare",
+      "idgaia": "idgaia",
+      "pk": "pk",
+      "rg_troncon": "rg_troncon",
+      "x_l93": "x_l93",
+      "x_wgs84": "x_wgs84",
+      "y_l93": "y_l93"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedesinstallationsterminalesembra.b67ae846",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Liste des installations terminales embranch\u00e9es",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-installations-terminales-embranchees",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo",
+    "homepage": "https://data.sncf.com/explore/dataset/liste-des-installations-terminales-embranchees/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

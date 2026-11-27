@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/liste-des-ponts-route/exports/json?limit=5000"
+  },
+  "description": " \ud83d\udd39 Que repr\u00e9sente ce jeu de donn\u00e9es ? Ce jeu de donn\u00e9es recense les ponts-route du R\u00e9seau Ferr\u00e9 National (RFN). Les ponts-route font partie de la famille des ouvrages d\u2019arts du r\u00e9seau ferroviaire. Il permet d\u2019identifier ces ouvrages d\u2019arts et de les situer par rapport au r\u00e9seau ferroviaire. Les objets sont localis\u00e9s par projection sur la ou les lignes ferroviaires correspondantes. Lorsqu\u2019un pont-route est situ\u00e9 \u00e0 proximit\u00e9 de plusieurs lignes, il peut \u00eatre associ\u00e9 \u00e0 chacune d\u2019elles. Les coordonn\u00e9es propos\u00e9es correspondent \u00e0 la projection de l\u2019ouvrage sur la ligne ferroviaire. Elles ne repr\u00e9sentent donc pas n\u00e9cessairement sa position g\u00e9ographique r\u00e9elle. Lorsqu\u2019un objet est projet\u00e9 sur une ligne non exploit\u00e9e, sa localisation ne peut pas \u00eatre traduite. \ud83d\udce6 Information sur le format Format : S",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "c_geo.lat",
+    "longitude": "c_geo.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "idgaia": "idgaia",
+      "idreseau": "idreseau",
+      "libelle": "libelle",
+      "obstacle": "obstacle",
+      "pk": "pk",
+      "rg_troncon": "rg_troncon",
+      "x_l93": "x_l93"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedespontsroute.0c1f4b37",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Liste des ponts-route",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-ponts-route",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo",
+    "homepage": "https://data.sncf.com/explore/dataset/liste-des-ponts-route/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

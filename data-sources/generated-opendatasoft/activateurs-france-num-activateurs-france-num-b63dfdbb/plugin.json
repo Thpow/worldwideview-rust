@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/activateurs-france-num/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es correspond \u00e0 la liste des activateurs et des activatrices r\u00e9f\u00e9renc\u00e9s sur le site internet de France Num pour accompagner les TPE/PME dans leur transformation num\u00e9rique. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_la_structure",
+    "latitude": "geoloc.lat",
+    "longitude": "geoloc.lon",
+    "properties": {
+      "adresse": "adresse",
+      "categorie": "categorie",
+      "date_de_creation": "date_de_creation",
+      "identifiant_de_la_structure": "identifiant_de_la_structure",
+      "nom_de_la_structure": "nom_de_la_structure",
+      "nouveau": "nouveau",
+      "taille_de_la_structure": "taille_de_la_structure",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.activateursfrancenum.b63dfdbb",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Activateurs France Num",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "activateurs-france-num",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geoloc",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/activateurs-france-num/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

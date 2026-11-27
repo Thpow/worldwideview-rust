@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/liste-des-triages/exports/json?limit=5000"
+  },
+  "description": " \ud83d\udd39 Que repr\u00e9sente ce jeu de donn\u00e9es ? Ce jeu de donn\u00e9es recense les triages du R\u00e9seau Ferr\u00e9 National. Un triage est une installation ferroviaire destin\u00e9e notamment \u00e0 la formation, \u00e0 la s\u00e9paration ou au regroupement de wagons. Certains triages d\u00e9class\u00e9s sont \u00e9galement recens\u00e9s dans la liste des chantiers, c\u2019est-\u00e0-dire des \u00e9tablissements r\u00e9alisant des op\u00e9rations de triage. Les triages sont localis\u00e9s \u00e0 partir de leur point d\u2019entr\u00e9e sur le r\u00e9seau. Ils peuvent \u00eatre rattach\u00e9s directement \u00e0 une ligne ferroviaire ou \u00e0 un autre objet lui-m\u00eame localis\u00e9 sur une ligne. Lorsqu\u2019un triage se trouve \u00e0 proximit\u00e9 de plusieurs lignes, il peut \u00eatre repr\u00e9sent\u00e9 sur chacune d\u2019elles. \ud83d\udce6 Information sur le format Format : Shapefile (fichiers .shp, .dbf, .shx, .prj). G\u00e9om\u00e9trie : Lignes (LineString ou MultiLineString",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "c_geo.lat",
+    "longitude": "c_geo.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "idgaia": "idgaia",
+      "idreseau": "idreseau",
+      "libelle": "libelle",
+      "pk": "pk",
+      "rg_troncon": "rg_troncon",
+      "x_l93": "x_l93",
+      "y_l93": "y_l93"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedestriages.db83d46b",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Liste des triages",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-triages",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo",
+    "homepage": "https://data.sncf.com/explore/dataset/liste-des-triages/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_troncons-voies-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Informations li\u00e9es aux tron\u00e7ons de voies de Nantes M\u00e9tropole Une voie est compos\u00e9e d'un ou plusieurs tron\u00e7ons, le tron\u00e7on \u00e9tant une partie de la voie entre deux intersections. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "agglomeration": "agglomeration",
+      "classement_circulation": "classement_circulation",
+      "classement_pdu": "classement_pdu",
+      "code_revetement": "code_revetement",
+      "commune": "commune",
+      "gid": "gid",
+      "libelle": "libelle",
+      "notation": "notation"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404tronconsvoiesnantesmetropol.ebcf2dd4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Tron\u00e7ons des voies de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_troncons-voies-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_troncons-voies-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

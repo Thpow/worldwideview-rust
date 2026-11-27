@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/gares-de-voyageurs/exports/json?limit=5000"
+  },
+  "description": " Une gare est un ensemble de biens fonciers, pour lequel SNCF G&amp;C est affectataire en droit r\u00e9el de la propri\u00e9t\u00e9 de l'Etat ou d'un propri\u00e9taire tiers, ayant servi, servant ou qui servira \u00e0 l'interface entre la ville et le train. Ce jeu de donn\u00e9es repr\u00e9sente l'ensemble des gares r\u00e9pondant \u00e0 la d\u00e9finition ci-dessus. Les donn\u00e9es affich\u00e9es sont les suivantes : Id_Gare : Identifiant unique de la gare Nom_Gare : Nom de la gare Trigramme : Codification de la gare, chaque gare poss\u00e8de un trigramme unique Segment(s) DRG : segment(s) de la gare associ\u00e9 au document de r\u00e9f\u00e9rence des gares Position g\u00e9ographique : coordonn\u00e9es g\u00e9ographiques de la gare Code Commune : Le code INSEE de chaque commune est constitu\u00e9 de 5 chiffres, les 2 premiers sont le num\u00e9ro du d\u00e9partement (cod\u00e9 sur 2 chiffres) et les 3",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "position_geographique.lat",
+    "longitude": "position_geographique.lon",
+    "properties": {
+      "codeinsee": "codeinsee",
+      "codes_uic": "codes_uic",
+      "id": "id",
+      "libellecourt": "libellecourt",
+      "nom": "nom",
+      "segment_drg": "segment_drg"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.garesdevoyageurs.b0420270",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Gares de voyageurs",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "gares-de-voyageurs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position_geographique",
+    "homepage": "https://data.sncf.com/explore/dataset/gares-de-voyageurs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

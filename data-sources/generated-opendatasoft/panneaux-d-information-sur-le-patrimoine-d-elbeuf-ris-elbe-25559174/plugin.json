@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/ris-elbeuf/exports/json?limit=5000"
+  },
+  "description": " Nous vous proposons de trouver ici les panneaux patrimoniaux de la ville d\u2019Elbeuf. Ils vous permettront de d\u00e9couvrir le patrimoine pr\u00e9sent autour des panneaux en cliquant sur le fichier pdf associ\u00e9 au point cliqu\u00e9. Ces panneaux ont \u00e9t\u00e9 r\u00e9dig\u00e9s par le service patrimoines de la M\u00e9tropole Rouen Normandie, M\u00e9tropole d\u2019art et d\u2019histoire. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "indications_adresses",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "coordonnees_gps": "coordonnees_gps",
+      "indications_adresses": "indications_adresses",
+      "ris_elbeuf": "ris_elbeuf",
+      "titre_du_panneau": "titre_du_panneau"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.riselbeuf.25559174",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Panneaux d'information sur le patrimoine d'Elbeuf",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ris-elbeuf",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/ris-elbeuf/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

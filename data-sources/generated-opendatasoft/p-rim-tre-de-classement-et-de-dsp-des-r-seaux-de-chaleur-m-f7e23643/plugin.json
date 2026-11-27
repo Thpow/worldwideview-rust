@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/perimetre-de-classement-et-de-dsp-des-reseaux-de-chaleur-metropole-rouen-normand/exports/json?limit=5000"
+  },
+  "description": "Emprise des p\u00e9rim\u00e8tres de classement et de D\u00e9l\u00e9gation de services publiques des r\u00e9seaux de chaleur m\u00e9tropolitains",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "objectid": "objectid",
+      "reseau_concerne": "reseau_concerne",
+      "shape_area": "shape_area",
+      "shape_length": "shape_length",
+      "type_de_perimetre": "type_de_perimetre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.perimetredeclassementetdedspdesresea.f7e23643",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tre de classement et de DSP des r\u00e9seaux de Chaleur - M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "perimetre-de-classement-et-de-dsp-des-reseaux-de-chaleur-metropole-rouen-normand",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/perimetre-de-classement-et-de-dsp-des-reseaux-de-chaleur-metropole-rouen-normand/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

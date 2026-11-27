@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/rouen_flux-pietons_vd/exports/json?limit=5000"
+  },
+  "description": "Vous trouverez ici les donn\u00e9es mensuelles relatives \u00e0 la circulation pi\u00e9tonne dans le Centre historique de la Ville de Rouen. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_jeu_de_donnees",
+    "latitude": "localisation_capteur.lat",
+    "longitude": "localisation_capteur.lon",
+    "properties": {
+      "code_insee_commmune": "code_insee_commmune",
+      "date_haure": "date_haure",
+      "evenement": "evenement",
+      "nom_capteur": "nom_capteur",
+      "nom_jeu_de_donnees": "nom_jeu_de_donnees",
+      "nombre_passages": "nombre_passages"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.rouenfluxpietonsvd.d269a96d",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Flux pi\u00e9tons de la Ville de Rouen",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "rouen_flux-pietons_vd",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "localisation_capteur",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/rouen_flux-pietons_vd/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

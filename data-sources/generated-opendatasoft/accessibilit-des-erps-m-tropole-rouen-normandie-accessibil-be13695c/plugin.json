@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/accessibilite-des-erps-metropole-rouen-normandie/exports/json?limit=5000"
+  },
+  "description": "Ce jeu de donn\u00e9es r\u00e9pond aux sp\u00e9cifications du sch\u00e9ma \"Sch\u00e9ma des donn\u00e9es d'accessibilit\u00e9 des ERPs\" disponible sur le site [schema.data.gouv.fr](https://schema.data.gouv.fr/MTES-MCT/acceslibre-schema) L\u2019objectif de ce sch\u00e9ma est d\u2019harmoniser la structuration des donn\u00e9es relatives \u00e0 l\u2019accessibilit\u00e9 des ERP afin de faciliter leur partage, leur interop\u00e9rabilit\u00e9 et leur r\u00e9utilisation. En respectant ce format, ce jeu de donn\u00e9es peut \u00eatre directement int\u00e9gr\u00e9 dans des plateformes telles qu\u2019**Acceslibre**, le service public d\u2019information sur l\u2019accessibilit\u00e9, et \u00eatre valoris\u00e9 dans d\u2019autres outils num\u00e9riques destin\u00e9s aux usagers, associations, collectivit\u00e9s ou d\u00e9veloppeurs. Ce jeu de donn\u00e9es est donc interop\u00e9rable avec les autres jeux publi\u00e9s selon le m\u00eame sch\u00e9ma et contribue \u00e0 l\u2019am\u00e9lioration de la ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "commune": "commune",
+      "id": "id",
+      "lieu_dit": "lieu_dit",
+      "name": "name",
+      "numero": "numero",
+      "postal_code": "postal_code",
+      "voie": "voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.accessibilitedeserpsmetropolerouenno.be13695c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Accessibilit\u00e9 des ERPs M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "accessibilite-des-erps-metropole-rouen-normandie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/accessibilite-des-erps-metropole-rouen-normandie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

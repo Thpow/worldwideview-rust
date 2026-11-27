@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/cessions-immobilieres-de-letat-copie/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es pr\u00e9sente les cessions immobili\u00e8res r\u00e9alis\u00e9es par l\u2019Etat-propri\u00e9taire depuis 2013, par ann\u00e9e civile. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "com_name",
+    "latitude": "geom.lat",
+    "longitude": "geom.lon",
+    "properties": {
+      "annee_cession": "annee_cession",
+      "commune": "commune",
+      "departement": "departement",
+      "id": "id",
+      "ministere_occupant": "ministere_occupant",
+      "nature": "nature",
+      "pays": "pays",
+      "service_occupant": "service_occupant"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cessionsimmobilieresdeletatcopie.5bd3e550",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cessions immobili\u00e8res de l\u2019Etat depuis 2013",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cessions-immobilieres-de-letat-copie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/cessions-immobilieres-de-letat-copie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

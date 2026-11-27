@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_associations_nantes_metropole/exports/json?limit=5000"
+  },
+  "description": " Liste des associations \u00e9voluant \u00e0 Nantes M\u00e9tropole Ce jeu de donn\u00e9es r\u00e9pertorie la liste des associations dont le si\u00e8ge ou l'une au moins des activit\u00e9s est situ\u00e9(e) \u00e0 Nantes M\u00e9tropole. Pour d\u00e9couvrir l\u2019ensemble des activit\u00e9s propos\u00e9es, consultez le jeu de donn\u00e9es d\u00e9di\u00e9 : Activit\u00e9s des associations \u00e0 Nantes M\u00e9tropole. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geolocalisation_du_siege_social.lat",
+    "longitude": "geolocalisation_du_siege_social.lon",
+    "properties": {
+      "id": "id",
+      "logo": "logo",
+      "logo_vignette": "logo_vignette",
+      "nom": "nom",
+      "objet": "objet",
+      "siege_commune": "siege_commune",
+      "siege_cp": "siege_cp",
+      "sigle": "sigle"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404associationsnantesmetropole.2ed7ca23",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Liste des associations \u00e9voluant \u00e0 Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_associations_nantes_metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation_du_siege_social",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_associations_nantes_metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

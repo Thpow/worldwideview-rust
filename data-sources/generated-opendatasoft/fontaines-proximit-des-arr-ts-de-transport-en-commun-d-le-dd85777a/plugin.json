@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance-mobilites.fr/api/v2/catalog/datasets/fontaines-arrets-de-transport-en-commun-didf/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense les fontaines d\u2019eau potable situ\u00e9es \u00e0 proximit\u00e9 arr\u00eats de m\u00e9tro, rer, train et tramway en \u00cele-de-France. Il permet de visualiser l\u2019accessibilit\u00e9 \u00e0 l\u2019eau potable autour des principaux points de transport en commun de la r\u00e9gion. Les coordonn\u00e9es indiqu\u00e9es correspondent aux gares ou stations concern\u00e9es et seront pr\u00e9cis\u00e9es dans une prochaine version du jeu de donn\u00e9es. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "arrname",
+    "latitude": "pointgeo.lat",
+    "longitude": "pointgeo.lon",
+    "properties": {
+      "arrname": "arrname",
+      "arrtype": "arrtype",
+      "id": "id",
+      "linename": "linename",
+      "modele": "modele",
+      "type_fontaine": "type_fontaine",
+      "zdaid": "zdaid",
+      "zdatown": "zdatown"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fontainesarretsdetransportencommundi.dd85777a",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Fontaines \u00e0 proximit\u00e9 des arr\u00eats de transport en commun d\u2019\u00cele-de-France (data.iledefrance-mobilites.fr)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fontaines-arrets-de-transport-en-commun-didf",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "pointgeo",
+    "homepage": "https://data.iledefrance-mobilites.fr/explore/dataset/fontaines-arrets-de-transport-en-commun-didf/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance-mobilites.fr",
+    "updateStrategy": "poll"
+  }
+}

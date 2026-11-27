@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_piscines-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " El\u00e9ments d'identification et de localisation des piscines de Nantes M\u00e9tropole et caract\u00e9ristiques des \u00e9quipements (bassins, toboggan, etc.) disponibles dans chaque piscine ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_usuel",
+    "latitude": "location.lat",
+    "longitude": "location.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune": "commune",
+      "cp": "cp",
+      "idobj": "idobj",
+      "nom_complet": "nom_complet",
+      "nom_usuel": "nom_usuel",
+      "tel": "tel",
+      "web": "web"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404piscinesnantesmetropole.61a21636",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Piscines de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_piscines-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_piscines-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

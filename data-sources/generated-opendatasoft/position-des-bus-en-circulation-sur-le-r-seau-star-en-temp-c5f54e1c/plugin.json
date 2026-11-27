@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/position-des-bus-en-circulation-sur-le-reseau-star-en-temps-reel/exports/json?limit=5000"
+  },
+  "description": " ATTENTION: Pour une utilisation fr\u00e9quente de ce dataset, nous vous invitons \u00e0 vous connecter directement \u00e0 la plateforme K\u00e9olis ici: https://data.explore.star.fr/explore/dataset/tco-bus-vehicules-position-tr Liste des positions des bus utilis\u00e9s sur r\u00e9seau STAR en temps r\u00e9el, comprenant notamment la ligne et la destination \u00e9ventuelle sur laquelle ils circulent. Seuls les bus g\u00e9olocalis\u00e9s avec succ\u00e8s par le syst\u00e8me de gestion de l'exploitation des bus du r\u00e9seau STAR sont pr\u00e9sents dans cette liste. 02/02/2017 : A la demande de Rennes M\u00e9tropole, pour des raisons de s\u00e9curit\u00e9, le num\u00e9ro de bus est d\u00e9sormais \"anonymis\u00e9\" dans ce jeu de donn\u00e9es. Vous pouvez donc suivre un v\u00e9hicule sur la journ\u00e9e mais il n'est plus possible de conna\u00eetre son num\u00e9ro de parc. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomcourtligne",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "destination": "destination",
+      "ecartsecondes": "ecartsecondes",
+      "etat": "etat",
+      "idbus": "idbus",
+      "idligne": "idligne",
+      "nomcourtligne": "nomcourtligne",
+      "numerobus": "numerobus",
+      "sens": "sens"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.positiondesbusencirculationsurlerese.c5f54e1c",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Position des bus en circulation sur le r\u00e9seau STAR en temps r\u00e9el",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "position-des-bus-en-circulation-sur-le-reseau-star-en-temps-reel",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/position-des-bus-en-circulation-sur-le-reseau-star-en-temps-reel/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/liste-ouvrages-en-terre/exports/json?limit=5000"
+  },
+  "description": " \ud83d\udd39 Que repr\u00e9sente ce jeu de donn\u00e9es ? Ce jeu de donn\u00e9es recense les ouvrages en terre du R\u00e9seau Ferr\u00e9 National. Les ouvrages en terre sont class\u00e9s selon le sens du d\u00e9nivellement : d\u00e9blai ou remblai. Les \u00e9l\u00e9ments sont localis\u00e9s par projection sur la ou les lignes ferroviaires correspondantes. Les coordonn\u00e9es indiqu\u00e9es repr\u00e9sentent donc la position de l\u2019objet sur la ligne et peuvent diff\u00e9rer de sa position g\u00e9ographique r\u00e9elle. Lorsqu\u2019un ouvrage est situ\u00e9 \u00e0 proximit\u00e9 de plusieurs lignes, il peut \u00eatre repr\u00e9sent\u00e9 sur chacune d\u2019elles. Pour les ouvrages projet\u00e9s sur une ligne qui n\u2019est plus exploit\u00e9e, la conversion de la localisation ferroviaire en coordonn\u00e9es g\u00e9ographiques peut ne pas \u00eatre possible. \ud83d\udce6 Information sur le format Format : Shapefile (fichiers .shp, .dbf, .shx, .prj). G\u00e9om\u00e9trie : Lig",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "c_geo_d.lat",
+    "longitude": "c_geo_d.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "idgaia": "idgaia",
+      "libelle": "libelle",
+      "pkd": "pkd",
+      "pkf": "pkf",
+      "position": "position",
+      "rg_troncon": "rg_troncon",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listeouvragesenterre.b556042e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Liste ouvrages en terre",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-ouvrages-en-terre",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo_d",
+    "homepage": "https://data.sncf.com/explore/dataset/liste-ouvrages-en-terre/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

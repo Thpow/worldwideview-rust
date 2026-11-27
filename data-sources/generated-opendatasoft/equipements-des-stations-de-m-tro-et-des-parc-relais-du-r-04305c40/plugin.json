@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/equipements-des-stations-de-metro-du-reseau-star/exports/json?limit=5000"
+  },
+  "description": " Liste des \u00e9quipements des stations de m\u00e9tro et des parc relais du r\u00e9seau STAR, comprenant notamment leur type, leur emplacement dans la station ou le parc relais et leur \u00e9ventuelle desserte de point d'arr\u00eat. Pour obtenir en temps r\u00e9el le fonctionnement des \u00e9quipements, veuillez consulter le jeu de donn\u00e9es \"Etat des \u00e9quipements des stations de m\u00e9tro et des parcs relais du r\u00e9seau STAR en temps r\u00e9el\". ----------------------------------------------------------------------------------------------------------- - 7/07/2026 : Ajout des ascenseurs des parcs relais au jeu de donn\u00e9es ----------------------------------------------------------------------------------------------------------- ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomstation",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "code": "code",
+      "id": "id",
+      "idstation": "idstation",
+      "mobilite": "mobilite",
+      "niveau": "niveau",
+      "nom": "nom",
+      "nomstation": "nomstation",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.equipementsdesstationsdemetroduresea.04305c40",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Equipements des stations de m\u00e9tro et des parc relais du r\u00e9seau STAR",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "equipements-des-stations-de-metro-du-reseau-star",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/equipements-des-stations-de-metro-du-reseau-star/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

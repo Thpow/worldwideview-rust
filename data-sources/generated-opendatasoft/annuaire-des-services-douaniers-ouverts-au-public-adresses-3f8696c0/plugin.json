@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/adresses-des-services-douaniers-ouverts-au-public0/exports/json?limit=5000"
+  },
+  "description": " Adresses des services douaniers ouverts au public. Les donn\u00e9es sont mises \u00e0 jour ponctuellement. Description Le jeu de donn\u00e9es indique les informations suivantes: type de service libell\u00e9 du service adresse t\u00e9l\u00e9phone t\u00e9l\u00e9copie Email horaires d\u2019ouverture acc\u00e8s mobilit\u00e9 r\u00e9duite g\u00e9olocalisation (Latitude / Longitude) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle_du_service",
+    "latitude": "geolocalisation_latitude_longitude.lat",
+    "longitude": "geolocalisation_latitude_longitude.lon",
+    "properties": {
+      "acces_mobilite_reduite": "acces_mobilite_reduite",
+      "adresse": "adresse",
+      "email": "email",
+      "horaires_d_ouvertures": "horaires_d_ouvertures",
+      "libelle_du_service": "libelle_du_service",
+      "telecopie": "telecopie",
+      "telephone": "telephone",
+      "type_de_service": "type_de_service"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.adressesdesservicesdouaniersouvertsa.3f8696c0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Annuaire des services douaniers ouverts au public",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "adresses-des-services-douaniers-ouverts-au-public0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation_latitude_longitude",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/adresses-des-services-douaniers-ouverts-au-public0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

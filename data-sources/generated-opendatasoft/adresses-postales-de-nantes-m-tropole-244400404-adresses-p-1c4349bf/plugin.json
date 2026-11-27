@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_adresses-postales-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Informations sur les adresses et leur positionnement sur le p\u00e9rim\u00e8tre de Nantes M\u00e9tropole Le n\u00b0 de p\u00f4le et le n\u00b0 de quartier de chaque point d'adresse font partie de la liste des attributs. Ils peuvent \u00eatre enrichis \u00e0 partir des jeux sur les p\u00f4les de proximit\u00e9 de Nantes M\u00e9tropole et sur les quartiers de la ville de Nantes . Par ailleurs, le n\u00b0 de quartier n'est pas syst\u00e9matiquement renseign\u00e9 car toutes les communes de la M\u00e9tropole ne poss\u00e8dent pas ce d\u00e9coupage de leur territoire. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "commune": "commune",
+      "microquartier": "microquartier",
+      "nom_court": "nom_court",
+      "nom_voie": "nom_voie",
+      "numero_complet": "numero_complet",
+      "pole": "pole",
+      "quartier": "quartier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404adressespostalesnantesmetro.1c4349bf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Adresses postales de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_adresses-postales-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_adresses-postales-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

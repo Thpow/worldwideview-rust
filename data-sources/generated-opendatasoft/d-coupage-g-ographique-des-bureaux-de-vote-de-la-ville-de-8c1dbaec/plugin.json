@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_decoupage-geographique-bureaux-vote-nantes-2015-2018/exports/json?limit=5000"
+  },
+  "description": " D\u00e9coupage en circonscriptions de vote de la ville de Nantes Le d\u00e9coupage s'appuie sur les points d'adresse. Un bureau de vote, dont les contours sont fix\u00e9s par le Maire, est inclus dans sa totalit\u00e9 dans un canton, dont les limites sont d\u00e9finies par le Pr\u00e9fet. La ville de Nantes est d\u00e9coup\u00e9e en 200 bureaux de vote du 1er mars 2015 au 31 d\u00e9cembre 2018. Les limites g\u00e9ographiques des bureaux de vote sont directement disponibles dans les formats KML et SHP. Information : le mod\u00e8le de donn\u00e9es a \u00e9volu\u00e9 depuis le 09/07/2026. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "lieu_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codcom": "codcom",
+      "idburo": "idburo",
+      "idobj": "idobj",
+      "lieu_adresse": "lieu_adresse",
+      "lieu_nom": "lieu_nom",
+      "lieu_site": "lieu_site",
+      "lieu_vot": "lieu_vot",
+      "numero": "numero"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404decoupagegeographiquebureau.8c1dbaec",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9coupage g\u00e9ographique des bureaux de vote de la ville de Nantes de 2015 \u00e0 2018",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_decoupage-geographique-bureaux-vote-nantes-2015-2018",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_decoupage-geographique-bureaux-vote-nantes-2015-2018/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

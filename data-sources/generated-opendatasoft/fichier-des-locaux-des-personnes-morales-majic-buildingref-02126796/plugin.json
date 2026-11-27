@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/buildingref-france-majic-locaux-millesime/exports/json?limit=5000"
+  },
+  "description": " Propri\u00e9t\u00e9s b\u00e2ties des personnes morales en France : ce jeu de donn\u00e9es contient un extrait du fichier MAJIC (Mise \u00e0 Jour des Informations Cadastrales) se limitant aux biens dont sont propri\u00e9taires des personnes morales (entreprises, collectivit\u00e9s, \u00e9tablissements publics\u2026), \u00e0 l'exclusion des soci\u00e9t\u00e9s unipersonnelles et des entrepreneurs individuels. Les fichiers des propri\u00e9t\u00e9s b\u00e2ties (locaux) restituent les r\u00e9f\u00e9rences cadastrales et l'adresse des locaux, compl\u00e9t\u00e9s du code droit, de la d\u00e9nomination et de la forme juridique des personnes morales propri\u00e9taires. Les donn\u00e9es sont \u00e9tablies en situation du 1er janvier de l'ann\u00e9e de r\u00e9f\u00e9rence. Notes - certains codes de groupes de personnes morales sont suffix\u00e9s d'un A : il s'agit de personnes morales situ\u00e9es en Alsace-Moselle et donc exon\u00e9r\u00e9es de c",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "com_arm_name",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "bat_local": "bat_local",
+      "com_arm_code": "com_arm_code",
+      "com_arm_name": "com_arm_name",
+      "dep_code": "dep_code",
+      "direction_code": "direction_code",
+      "num_plan": "num_plan",
+      "prefixe": "prefixe",
+      "section": "section"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.buildingreffrancemajiclocauxmillesim.02126796",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Fichier des locaux des personnes morales (MAJIC)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "buildingref-france-majic-locaux-millesime",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/buildingref-france-majic-locaux-millesime/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

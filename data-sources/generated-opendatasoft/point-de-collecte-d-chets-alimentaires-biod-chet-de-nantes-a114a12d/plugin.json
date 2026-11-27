@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_point-collecte-dechets-alimentaires-biodechet-nantes/exports/json?limit=5000"
+  },
+  "description": " Collecte de d\u00e9chets alimentaires \u00e0 Nantes Les points de collecte sont libres d'acc\u00e8s. Vous pouvez y d\u00e9poser tous vos d\u00e9chets alimentaires (\u00e9pluchures, restes de viandes, poissons, coquilles d\u2019\u0153uf, ...). Surtout, n'emballez pas vos d\u00e9chets dans des sacs plastiques. Les points sont collect\u00e9s par les services de Nantes M\u00e9tropole et lav\u00e9s r\u00e9guli\u00e8rement. Les d\u00e9chets alimentaires collect\u00e9s sont compost\u00e9s sur une plate-forme proche du territoire. Le compost produit est ensuite distribu\u00e9 \u00e0 des agriculteurs locaux. Information : le mod\u00e8le de donn\u00e9es a \u00e9volu\u00e9 depuis le 23/07/2026. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune": "commune",
+      "date_mes": "date_mes",
+      "domaine": "domaine",
+      "fournisseur": "fournisseur",
+      "micro_quartier": "micro_quartier",
+      "plaque_id": "plaque_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404pointcollectedechetsaliment.a114a12d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Point de collecte d\u00e9chets alimentaires (biod\u00e9chet) de Nantes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_point-collecte-dechets-alimentaires-biodechet-nantes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_point-collecte-dechets-alimentaires-biodechet-nantes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

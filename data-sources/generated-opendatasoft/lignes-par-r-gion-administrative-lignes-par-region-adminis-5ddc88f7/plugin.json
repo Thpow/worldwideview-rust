@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/lignes-par-region-administrative/exports/json?limit=5000"
+  },
+  "description": " \ud83d\udd39 Que repr\u00e9sente ce jeu de donn\u00e9es ? Ce jeu de donn\u00e9es recense les portions de lignes du R\u00e9seau Ferr\u00e9 National (RFN) selon les r\u00e9gions administratives qu\u2019elles traversent. Chaque enregistrement correspond \u00e0 la partie d\u2019une ligne ferroviaire situ\u00e9e dans une r\u00e9gion administrative donn\u00e9e. Il permet notamment d\u2019identifier les lignes du r\u00e9seau pr\u00e9sentes sur un territoire r\u00e9gional. Certaines lignes qui ne sont plus exploit\u00e9es ne disposent pas de coordonn\u00e9es g\u00e9ographiques, car leur localisation ferroviaire n\u2019a pas pu \u00eatre convertie, et ne sont donc pas pr\u00e9sentent dans ce jeu de donn\u00e9e. \ud83d\udce6 Information sur le format Format : Shapefile (fichiers .shp, .dbf, .shx, .prj). G\u00e9om\u00e9trie : Lignes (LineString ou MultiLineString). Syst\u00e8me de coordonn\u00e9es : Lambert 93 et EPSG : 3857. \ud83c\udfaf Utilisations pr\u00e9conis\u00e9es ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "code_ligne",
+    "latitude": "c_geo_d.lat",
+    "longitude": "c_geo_d.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "idgaia": "idgaia",
+      "lib_ligne": "lib_ligne",
+      "pkd": "pkd",
+      "pkf": "pkf",
+      "region": "region",
+      "rg_troncon": "rg_troncon",
+      "x_d_l93": "x_d_l93"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lignesparregionadministrative.5ddc88f7",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Lignes par r\u00e9gion administrative",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lignes-par-region-administrative",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo_d",
+    "homepage": "https://data.sncf.com/explore/dataset/lignes-par-region-administrative/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

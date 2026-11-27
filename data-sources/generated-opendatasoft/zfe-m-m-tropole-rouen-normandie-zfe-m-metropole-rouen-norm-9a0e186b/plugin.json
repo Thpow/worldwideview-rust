@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/zfe-m-metropole-rouen-normandie/exports/json?limit=5000"
+  },
+  "description": " Une Zone \u00e0 Faibles \u00c9missions mobilit\u00e9 (ZFE-m) est un secteur g\u00e9ographique d\u00e9fini o\u00f9 la circulation des v\u00e9hicules les plus \u00e9metteurs de polluants atmosph\u00e9riques est interdite. L\u2019acc\u00e8s \u00e0 la circulation des v\u00e9hicules les moins polluants \u00e0 ce secteur permet de faire baisser les \u00e9missions en polluants dans les grandes agglom\u00e9rations. L\u2019objectif est d\u2019am\u00e9liorer la qualit\u00e9 de l\u2019air, au quotidien dans la m\u00e9tropole rouennaise et garantir \u00e0 ses habitants de respirer un air qui ne nuise pas \u00e0 leur sant\u00e9. (cf https://www.metropole-rouen-normandie.fr/zone-faibles-emissions-mobilite) La ZFE-m en place au 1er septembre 2022 concerne un p\u00e9rim\u00e8tre d\u00e9limit\u00e9 par les communes de : Amfreville-la-Mi-Voie, Bihorel, Bois-Guillaume, Bonsecours, Darn\u00e9tal, D\u00e9ville-l\u00e8s-Rouen, Grand-Quevilly, Le Mesnil-Esnard, Notre-",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "url_site_information",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_debut": "date_debut",
+      "date_fin": "date_fin",
+      "id": "id",
+      "objectid": "objectid",
+      "shape_area": "shape_area",
+      "shape_length": "shape_length",
+      "vp_critair": "vp_critair",
+      "vp_horaires": "vp_horaires"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zfemmetropolerouennormandie.9a0e186b",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "ZFE-m M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zfe-m-metropole-rouen-normandie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/zfe-m-metropole-rouen-normandie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

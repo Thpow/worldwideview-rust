@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/liste-des-passages-a-niveau/exports/json?limit=5000"
+  },
+  "description": " Liste des passages \u00e0 niveau du R\u00e9seau Ferr\u00e9 National. Ce jeu de donn\u00e9es liste les passages \u00e0 niveau du r\u00e9seau. Les types de passage \u00e0 niveau sont pr\u00e9cis\u00e9s dans le fichier joint. Le fichier pr\u00e9cise si les passages \u00e0 niveau sont \u00e9quip\u00e9s de barri\u00e8res ou non, de signalisation automatique lumineuse (SAL), sur des passages publics ou priv\u00e9s. Ce jeu publie les donn\u00e9es en l\u2019\u00e9tat des bases \u00e0 la date de publication. Une mise en qualit\u00e9 a \u00e9t\u00e9 r\u00e9alis\u00e9e permettant une g\u00e9olocalisation de plus de 90% des passages \u00e0 niveaux \u00e0 moins d\u2019un m\u00e8tre. Les coordonn\u00e9es de chaque PN sont au centre g\u00e9ographique du croisement de chaque route avec chaque ligne ferroviaire. Les coordonn\u00e9es sont en Lambert 93 et en WGS84 (EPSG:3857). Les passages \u00e0 niveau dont le franchissement est difficile pour les v\u00e9hicules surbaiss\u00e9",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "c_geo.lat",
+    "longitude": "c_geo.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "id_if": "id_if",
+      "libelle": "libelle",
+      "mnemo": "mnemo",
+      "obstacle": "obstacle",
+      "pk": "pk",
+      "rg_troncon": "rg_troncon",
+      "x_l93": "x_l93"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedespassagesaniveau.dd6422b1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Liste des passages \u00e0 niveau",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-passages-a-niveau",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo",
+    "homepage": "https://data.sncf.com/explore/dataset/liste-des-passages-a-niveau/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

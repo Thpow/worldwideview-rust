@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_oap-sectorielle-lineaire-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": "Orientation d'am\u00e9nagement et de programmation sectorielle de Nantes M\u00e9tropole - lin\u00e9aires Les OAP d\u00e9finissent les conditions d'am\u00e9nagement garantissant la prise en compte des qualit\u00e9s architecturales, environnementales, urbaines et paysag\u00e8res des secteurs consid\u00e9r\u00e9s. Elles exposent la mani\u00e8re dont la m\u00e9tropole souhaite les mettre en valeur, les r\u00e9habiliter, les restructurer ou am\u00e9nager. Ce jeu de donn\u00e9es repr\u00e9sente les fonctions urbaines \u00e0 conforter ou futures \u00e0 d\u00e9velopper (habitat, activit\u00e9, \u00e9quipement, espaces v\u00e9g\u00e9talis\u00e9s, zonage humides, etc.) de type lin\u00e9aire identifi\u00e9 par l'OAP. Voir les explications d'utilisation dans la fiche parente : Plan Local d'Urbanisme m\u00e9tropolitain . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_oap",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_cnig": "code_cnig",
+      "commune": "commune",
+      "libelle": "libelle",
+      "nom_oap": "nom_oap",
+      "objectid": "objectid",
+      "shape_length": "shape_length"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404oapsectoriellelineairenante.8628e86a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Orientation d'am\u00e9nagement et de programmation sectorielle de Nantes M\u00e9tropole - lin\u00e9aires",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_oap-sectorielle-lineaire-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_oap-sectorielle-lineaire-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

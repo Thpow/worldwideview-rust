@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_parkings-publics-nantes/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9es rassemblant \u00e0 la fois des \u00e9l\u00e9ments d'identification des parkings en ouvrage et des parcs en enclos de la Ville de Nantes, leur g\u00e9o-localisation, une pr\u00e9sentation de chacun, des \u00e9l\u00e9ments sur leurs capacit\u00e9s d'accueil, les services propos\u00e9s, les services \u00e0 proximit\u00e9 et les moyens de paiement ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_complet",
+    "latitude": "location.lat",
+    "longitude": "location.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune": "commune",
+      "idobj": "idobj",
+      "libcategorie": "libcategorie",
+      "libtype": "libtype",
+      "nom_complet": "nom_complet",
+      "site_web": "site_web",
+      "telephone": "telephone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404parkingspublicsnantes.12aada1b",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Parkings publics Naolib de la ville de Nantes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_parkings-publics-nantes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_parkings-publics-nantes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

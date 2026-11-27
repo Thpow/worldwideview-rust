@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/amenagements-cyclables-metropole-rouen-normandie/exports/json?limit=5000"
+  },
+  "description": "Liste des am\u00e9nagements cyclables existants sur le territoire de la M\u00e9tropole Rouen Normandie. Par d\u00e9faut, les am\u00e9nagements cyclables ont \u00e9t\u00e9 attribu\u00e9s sur la voie de droite (ame_d).",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id_local",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_maj": "date_maj",
+      "id_local": "id_local",
+      "id_osm": "id_osm",
+      "long_m": "long_m",
+      "num_iti": "num_iti",
+      "project_c": "project_c",
+      "reseau_loc": "reseau_loc",
+      "source": "source"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.amenagementscyclablesmetropolerouenn.b917f25e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Am\u00e9nagements cyclables M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "amenagements-cyclables-metropole-rouen-normandie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/amenagements-cyclables-metropole-rouen-normandie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

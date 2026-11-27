@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/tco-parcsrelais-star-etat-tr/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9e de l'\u00e9tat d es parcs-relais du r\u00e9seau STAR en temps r\u00e9el Etat des parcs-relais du r\u00e9seau STAR en temps r\u00e9el, comprenant notamment l'\u00e9tat d'ouverture ,l'\u00e9tat de remplissage, la capacit\u00e9 totale du parc-relais ainsi que la capacit\u00e9 et la disponibilit\u00e9 pour chaque type de place. Les types de place propos\u00e9s par les parc-relais sont les suivantes : -Soliste -PMR -Covoiturage (COVOIT) -Electrique (VE) Les disponibilit\u00e9s(places disponibles) transmises dans ce jeu de donn\u00e9es correspondent aux informations donn\u00e9es sur les panneaux d'affichage \u00e0 l'entr\u00e9e des parc-relais pour chaque type de place. Ce jeu de donn\u00e9e fournit \u00e9galement les deux lignes d'information qui sont affich\u00e9es sur ces panneaux(jrdmentionligne1,jrdmentionligne2).Une ligne ne peut d\u00e9passer 12 caract\u00e8res. L'\u00e9tat d'ouver",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "capaciteparking": "capaciteparking",
+      "capacitesoliste": "capacitesoliste",
+      "etatouverture": "etatouverture",
+      "etatremplissage": "etatremplissage",
+      "idparc": "idparc",
+      "jrdinfosoliste": "jrdinfosoliste",
+      "lastupdate": "lastupdate",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tcoparcsrelaisstaretattr.53154a6b",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Etat des parcs-relais du r\u00e9seau STAR en temps r\u00e9el",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "tco-parcsrelais-star-etat-tr",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/tco-parcsrelais-star-etat-tr/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

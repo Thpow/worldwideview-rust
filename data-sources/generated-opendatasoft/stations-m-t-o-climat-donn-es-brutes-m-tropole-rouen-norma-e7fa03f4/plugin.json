@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/synox_meteohelix_brut/exports/json?limit=5000"
+  },
+  "description": " Mesures m\u00e9t\u00e9orologiques (temp\u00e9rature de l'air, pression atmosph\u00e9rique, humidit\u00e9 de l'air, pluie, rayonnement solaire) relev\u00e9es par les stations MeteoHelix (Barani Design) du r\u00e9seau de la M\u00e9tropole Rouen Normandie. Ce jeu de donn\u00e9es contient l'ensemble des mesures disponibles sur les 8 derniers jours (fen\u00eatre glissante). Le jeu de donn\u00e9es est mis \u00e0 jour quotidiennement et remplac\u00e9 int\u00e9gralement \u00e0 chaque mise \u00e0 jour : les mesures de plus de 8 jours disparaissent de ce jeu. Pour consulter l'historique sur une p\u00e9riode plus longue (4 mois, une valeur par heure), voir le jeu \" M\u00e9t\u00e9o Stations - Atmosph\u00e8re - Donn\u00e9es historiques - M\u00e9tropole Rouen Normandie \". Limites : des valeurs peuvent \u00eatre absentes (champ vide) en cas de panne, de maintenance ou d'indisponibilit\u00e9 d'un capteur. Autres pr\u00e9cision",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_capteur",
+    "latitude": "localisation_geographique.lat",
+    "longitude": "localisation_geographique.lon",
+    "properties": {
+      "humidite": "humidite",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "nom_capteur": "nom_capteur",
+      "pression_atmospherique": "pression_atmospherique",
+      "temperature_maximale": "temperature_maximale",
+      "temperature_minimale": "temperature_minimale",
+      "temperature_moyenne": "temperature_moyenne"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.synoxmeteohelixbrut.e7fa03f4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stations m\u00e9t\u00e9o - Climat - Donn\u00e9es brutes - M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "synox_meteohelix_brut",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "localisation_geographique",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/synox_meteohelix_brut/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

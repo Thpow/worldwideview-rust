@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_emplacements-pmr-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Emplacements de stationnement r\u00e9serv\u00e9 pour personnes \u00e0 mobilit\u00e9 r\u00e9duite sur le territoire de Nantes M\u00e9tropole Emplacements de stationnement r\u00e9serv\u00e9 pour personnes \u00e0 mobilit\u00e9 r\u00e9duite. La donn\u00e9e est issue d\u2019un inventaire complet r\u00e9alis\u00e9 en 2020 et 2021. L\u2019inventaire a \u00e9t\u00e9 r\u00e9alis\u00e9 sur les espaces ouverts \u00e0 la circulation publique. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "gid": "gid",
+      "pole_gestion": "pole_gestion",
+      "quartier": "quartier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404emplacementspmrnantesmetrop.f3f3b2c9",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Emplacements de stationnement r\u00e9serv\u00e9 pour personnes \u00e0 mobilit\u00e9 r\u00e9duite Naolib de Nantes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_emplacements-pmr-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_emplacements-pmr-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

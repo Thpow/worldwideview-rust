@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/liste-des-stationnements-pmr-metropole-rouen-normandie/exports/json?limit=5000"
+  },
+  "description": "Liste des emplacements de stationnement PMR sur le territoire de la M\u00e9tropole Rouen Normandie.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "geo_point_2d",
+    "latitude": "geoloc.lat",
+    "longitude": "geoloc.lon",
+    "properties": {
+      "geo_point_2d": "geo_point_2d",
+      "geo_shape": "geo_shape",
+      "gestionnaire": "gestionnaire",
+      "identifiant": "identifiant",
+      "panneau": "panneau",
+      "pole_prox": "pole_prox",
+      "type_place": "type_place",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedesstationnementspmrmetropolero.3b930d31",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Liste des stationnements PMR M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-stationnements-pmr-metropole-rouen-normandie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geoloc",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/liste-des-stationnements-pmr-metropole-rouen-normandie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

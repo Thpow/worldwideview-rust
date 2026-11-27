@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance-mobilites.fr/api/v2/catalog/datasets/traces-du-reseau-ferre-idf/exports/json?limit=5000"
+  },
+  "description": " Description lin\u00e9aire du r\u00e9seau ferr\u00e9 d\u2019Ile-de-France, avec mise en avant des lignes de Transport en Commun subventionn\u00e9es par Ile-de-France Mobilit\u00e9s. G\u00e9n\u00e9alogie Les sources de cette donn\u00e9e sont les \u00e9l\u00e9ments transmis par les transporteurs, ainsi que la BD TOPO de l'IGN et la photo a\u00e9rienne pour les tron\u00e7ons non souterrains. Qualit\u00e9 Autant que possible, les impr\u00e9cisions ont \u00e9t\u00e9 rectifi\u00e9es, permettant \u00e0 cette donn\u00e9e d\u2019\u00eatre utilis\u00e9e comme r\u00e9f\u00e9rence. Les lin\u00e9aires sont dupliqu\u00e9s et superpos\u00e9s lorsque plusieurs lignes empruntent les m\u00eames tron\u00e7ons. Un objet d\u00e9crit tout ou partie d\u2019une ligne commerciale. Les lignes sont tron\u00e7onn\u00e9es entre chaque gare, et aux croisements de plusieurs lignes (fourches). Historique des modifications Octobre 2026 : Ajout du M\u00e9tro 18 de Massy - Palaiseau \u00e0 Christ de ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "idrefliga",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "idrefliga": "idrefliga",
+      "idrefligc": "idrefligc",
+      "mode": "mode",
+      "objectid_1": "objectid_1",
+      "rer": "rer",
+      "res_com": "res_com",
+      "reseau": "reseau",
+      "train": "train"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tracesdureseauferreidf.dcd5c9ec",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Trac\u00e9s du r\u00e9seau de transport ferr\u00e9 d'Ile-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "traces-du-reseau-ferre-idf",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance-mobilites.fr/explore/dataset/traces-du-reseau-ferre-idf/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance-mobilites.fr",
+    "updateStrategy": "poll"
+  }
+}

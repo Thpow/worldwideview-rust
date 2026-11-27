@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/cadastre-communes-metropole-rouen-normandie-sage-cailly-aubette-robec/exports/json?limit=5000"
+  },
+  "description": "**D\u00e9finition de la DGFIP** : Territoire contenant un nombre entier de subdivisions de section cadastrales. Son emprise est constitue\u0301e a\u0300 partir de l'union des subdivisions de section qui la composent au moment de l'e\u0301change. Le contour de l'objet \u00ab COMMUNE \u00bb est calcule\u0301 automatiquement a\u0300 partir des subdivisions de section rec\u0327ues, me\u0302me si l'objet \u00ab COMMUNE \u00bb a e\u0301te\u0301 transmis dans l'e\u0301change.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codcomm": "codcomm",
+      "gml_id": "gml_id",
+      "nom": "nom",
+      "objectid": "objectid",
+      "shape_area": "shape_area",
+      "shape_length": "shape_length"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cadastrecommunesmetropolerouennorman.91638d09",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cadastre - Communes - M\u00e9tropole Rouen Normandie / SAGE Cailly Aubette Robec",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cadastre-communes-metropole-rouen-normandie-sage-cailly-aubette-robec",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/cadastre-communes-metropole-rouen-normandie-sage-cailly-aubette-robec/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

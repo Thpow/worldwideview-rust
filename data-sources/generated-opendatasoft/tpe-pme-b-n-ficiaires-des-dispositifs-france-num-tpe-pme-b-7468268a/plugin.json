@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/tpe-pme-beneficiaires-des-dispositifs-france-num/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es pr\u00e9sente des informations sur les b\u00e9n\u00e9ficiaires des accompagnements propos\u00e9s aux TPE PME dans le cadre des dispositifs France Num depuis novembre 2020. Les informations pr\u00e9sent\u00e9es sont relatives \u00e0 la nature de l'accompagnement (type, montant, th\u00e8me), ainsi qu'aux caract\u00e9ristiques des entreprises b\u00e9n\u00e9ficiaires (secteur d'activit\u00e9, localisation, taille de l'entreprise). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "dispositif",
+    "latitude": "centroid.lat",
+    "longitude": "centroid.lon",
+    "properties": {
+      "dispositif": "dispositif",
+      "financement": "financement",
+      "id": "id",
+      "id_a": "id_a",
+      "naf": "naf",
+      "operateur": "operateur",
+      "secteur": "secteur",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tpepmebeneficiairesdesdispositifsfra.7468268a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "TPE PME b\u00e9n\u00e9ficiaires des dispositifs France Num",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "tpe-pme-beneficiaires-des-dispositifs-france-num",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "centroid",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/tpe-pme-beneficiaires-des-dispositifs-france-num/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/dechets-menagers-points-dapport-volontaire-composteurs/exports/json?limit=5000"
+  },
+  "description": " Localisation des points de collecte en apport volontaire destin\u00e9s au composte. Composter ses biod\u00e9chets \u00c0 Paris, les d\u00e9chets organiques repr\u00e9sentent encore 22 % des ordures m\u00e9nag\u00e8res du bac \u00e0 couvercle vert. Composter ses biod\u00e9chets permet de recycler ses d\u00e9chets de cuisine et de jardin et de produire naturellement de l\u2019engrais pour les plantations. En triant et valorisant ses biod\u00e9chets \u00e0 la source gr\u00e2ce au compostage, on peut r\u00e9duire de 77 kg le poids de d\u00e9chets produits par an par habitant ! Le compostage, comment \u00e7a fonctionne ? Les d\u00e9chets de cuisine et de jardin sont d\u00e9pos\u00e9s dans un bac r\u00e9serv\u00e9 \u00e0 cet effet : le composteur. Au fil du temps, gr\u00e2ce \u00e0 l\u2019humidit\u00e9, \u00e0 l\u2019ajout de mati\u00e8re s\u00e8che et au travail des petites b\u00eates qui se nourrissent de la mati\u00e8re pour se d\u00e9velopper, ainsi qu'au b",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adr": "adr",
+      "arrdt": "arrdt",
+      "cquartier": "cquartier",
+      "nom": "nom",
+      "operateur": "operateur",
+      "secteur": "secteur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dechetsmenagerspointsdapportvolontai.15dace2b",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9chets m\u00e9nagers - Points d'apport volontaire - Composteurs",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dechets-menagers-points-dapport-volontaire-composteurs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/dechets-menagers-points-dapport-volontaire-composteurs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

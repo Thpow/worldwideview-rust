@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/etat-des-agences-commerciales-du-reseau-star-en-temps-reel/exports/json?limit=5000"
+  },
+  "description": " Etat des agences commerciales du r\u00e9seau STAR en temps r\u00e9el, permettant notamment de conna\u00eetre leur ouverture et leur temps d'attente pr\u00e9visionnelle. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "attenteprevisionnellemin": "attenteprevisionnellemin",
+      "dateheuredernierticketappele": "dateheuredernierticketappele",
+      "dateheuredernierticketdelivre": "dateheuredernierticketdelivre",
+      "etat": "etat",
+      "guichetsouverts": "guichetsouverts",
+      "idagence": "idagence",
+      "nom": "nom",
+      "nombreclientsfileattente": "nombreclientsfileattente"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etatdesagencescommercialesdureseaust.4235b23f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Etat des agences commerciales du r\u00e9seau STAR en temps r\u00e9el",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etat-des-agences-commerciales-du-reseau-star-en-temps-reel",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/etat-des-agences-commerciales-du-reseau-star-en-temps-reel/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

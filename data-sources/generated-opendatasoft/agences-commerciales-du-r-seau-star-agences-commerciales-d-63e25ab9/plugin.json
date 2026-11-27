@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/agences-commerciales-du-reseau-star/exports/json?limit=5000"
+  },
+  "description": " Liste des agences commerciales g\u00e9r\u00e9es par le r\u00e9seau STAR, comprenant notamment leur nom et leur localisation. Certaines agences sont \u00e9ligibles \u00e0 la mise \u00e0 jour en temps r\u00e9el du nombre de clients pr\u00e9sents et de guichets ouverts : cette possibilit\u00e9 est indiqu\u00e9 dans la colonne Informations en temps r\u00e9el . Pour obtenir ces informations, ainsi que l'\u00e9tat de l'agence (ouverte ou ferm\u00e9), veuillez consulter le jeu de donn\u00e9es \"Etat des agences commerciales du r\u00e9seau STAR en temps r\u00e9el\". ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "adressenumero": "adressenumero",
+      "adressevoie": "adressevoie",
+      "code": "code",
+      "codeinseecommune": "codeinseecommune",
+      "horaireslundi": "horaireslundi",
+      "id": "id",
+      "nom": "nom",
+      "nomcommune": "nomcommune"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.agencescommercialesdureseaustar.63e25ab9",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Agences commerciales du r\u00e9seau STAR",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "agences-commerciales-du-reseau-star",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/agences-commerciales-du-reseau-star/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

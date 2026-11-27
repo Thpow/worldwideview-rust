@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance-mobilites.fr/api/v2/catalog/datasets/amenagements-bus-en-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Couche g\u00e9ographique d\u00e9crivant les am\u00e9nagements bus (voies en site propre) en \u00cele-de-France . G\u00e9n\u00e9alogie Ces donn\u00e9es sont issues du crowdsourcing effectu\u00e9 par les contributeurs au projet OpenStreetMap et sont sous licence ODbL et la mention d'attribution doit \u00eatre \"\u00a9 les contributeurs d'OpenStreetMap sous licence ODbL\" conform\u00e9ment \u00e0 http://osm.org/copyright . Dans le cadre du recensement des am\u00e9nagements bus par \u00cele-de-France Mobilit\u00e9s, ces donn\u00e9es ont \u00e9t\u00e9 compl\u00e9t\u00e9es et v\u00e9rifi\u00e9es. Elles ont \u00e9galement \u00e9t\u00e9 converties dans un format et un mod\u00e8le de donn\u00e9es directement utilisable en format SIG. Travail en partenariat avec G\u00e9ov\u00e9lo et Carto'Cit\u00e9. Qualit\u00e9 Plus d'information sur le wiki d\u00e9di\u00e9 aux voies de bus d'OpenStreetMap . Les attributs retenus sont les suivants : Type de voie VDS Voie \u00e0 doub",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "_id": "_id",
+      "cyclable": "cyclable",
+      "dpt": "dpt",
+      "separation": "separation",
+      "shp_length": "shp_length",
+      "source": "source",
+      "type_voie": "type_voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.amenagementsbuseniledefrance.15a181ca",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Am\u00e9nagements bus en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "amenagements-bus-en-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance-mobilites.fr/explore/dataset/amenagements-bus-en-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance-mobilites.fr",
+    "updateStrategy": "poll"
+  }
+}

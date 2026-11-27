@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_plum-prescription-lin/exports/json?limit=5000"
+  },
+  "description": " Prescriptions lin\u00e9aires du PLUm Voir les explications d'utilisation dans la fiche parente : Plan Local d'Urbanisme m\u00e9tropolitain Information : le mod\u00e8le de donn\u00e9es a \u00e9volu\u00e9 depuis le 13/07/2026. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "lib_val10": "lib_val10",
+      "lib_val3": "lib_val3",
+      "lib_val9": "lib_val9",
+      "libelle": "libelle",
+      "objectid": "objectid",
+      "txt": "txt"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404plumprescriptionlin.d8ef6b94",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Plan Local d'Urbanisme m\u00e9tropolitain de Nantes M\u00e9tropole - Prescriptions lin\u00e9aires",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_plum-prescription-lin",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_plum-prescription-lin/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/liste-des-lignes-electrifiees/exports/json?limit=5000"
+  },
+  "description": " \ud83d\udd39 Que repr\u00e9sente ce jeu de donn\u00e9es ? Ce jeu de donn\u00e9es recense les portions de lignes \u00e9lectrifi\u00e9es du R\u00e9seau Ferr\u00e9 National, selon leur type d\u2019\u00e9lectrification. Chaque ligne du fichier correspond \u00e0 une portion du r\u00e9seau ferroviaire pr\u00e9sentant un m\u00eame mode d\u2019\u00e9lectrification. Les portions non \u00e9lectrifi\u00e9es ne sont pas incluses dans ce jeu de donn\u00e9es. Les coordonn\u00e9es g\u00e9ographiques sont obtenues par conversion des coordonn\u00e9es ferroviaires. Pour certaines lignes qui ne sont plus exploit\u00e9es, cette conversion n\u2019est pas possible car les coordonn\u00e9es g\u00e9ographiques n\u2019ont pas \u00e9t\u00e9 collect\u00e9es. \ud83d\udce6 Information sur le format Format : Shapefile (fichiers .shp, .dbf, .shx, .prj). G\u00e9om\u00e9trie : Lignes (LineString ou MultiLineString). Syst\u00e8me de coordonn\u00e9es : Lambert 93 et WGS84 (EPSG : 3857). \ud83c\udfaf Utilisations pr\u00e9co",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "code_ligne",
+    "latitude": "c_geo_d.lat",
+    "longitude": "c_geo_d.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "elect": "elect",
+      "idgaia": "idgaia",
+      "lib_ligne": "lib_ligne",
+      "pkd": "pkd",
+      "pkf": "pkf",
+      "rg_troncon": "rg_troncon",
+      "x_d_l93": "x_d_l93"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedesligneselectrifiees.121bc963",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Liste des lignes \u00e9lectrifi\u00e9es",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-lignes-electrifiees",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo_d",
+    "homepage": "https://data.sncf.com/explore/dataset/liste-des-lignes-electrifiees/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

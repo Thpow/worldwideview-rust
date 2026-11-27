@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_arrets-transports-scolaires-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Arr\u00eats des transports scolaires de Nantes M\u00e9tropoles ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "stop_name",
+    "latitude": "stop_coordinates.lat",
+    "longitude": "stop_coordinates.lon",
+    "properties": {
+      "location_type": "location_type",
+      "parent_station": "parent_station",
+      "stop_code": "stop_code",
+      "stop_desc": "stop_desc",
+      "stop_id": "stop_id",
+      "stop_name": "stop_name",
+      "stop_url": "stop_url",
+      "zone_id": "zone_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404arretstransportsscolairesna.6915a0c8",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Arr\u00eats des transports scolaires de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_arrets-transports-scolaires-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "stop_coordinates",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_arrets-transports-scolaires-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

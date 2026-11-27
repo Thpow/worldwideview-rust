@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_agenda-evenements-nantes-metropole_v3/exports/json?limit=5000"
+  },
+  "description": " Liste des \u00e9v\u00e9nements de l'agenda de la Ville de Nantes et de Nantes M\u00e9tropole Les donn\u00e9es listent les \u00e9v\u00e9nements de l'agenda de la ville de Nantes et de Nantes M\u00e9tropole (expositions, conf\u00e9rences, rencontres, lectures, spectacles, concerts, ateliers, projections, th\u00e9\u00e2tre, festivals ...). Les dates (avec les horaires \u00e9ventuels) sont pr\u00e9cis\u00e9s ainsi que les lieux, descriptifs et informations tarifaires. Les types d'\u00e9v\u00e9nements sont list\u00e9s dans le tableau ci-dessous : Activit\u00e9 \u00e0 partager Atelier Athl\u00e9tisme Bal Brocante / Grenier / March\u00e9 Cabaret / Revue Chanson Chorale / Choeur Cin\u00e9-d\u00e9bat Cirque Conf\u00e9rence Conte / R\u00e9cit Danse D\u00e9bat D\u00e9fil\u00e9 Enfant Expositions Fanfare Festival Film / Projection Forum Galeries art Gymnastique Handisport Hippisme / Equitation Humour Installation Jazz Jeu Lecture Ma",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "location_latlong.lat",
+    "longitude": "location_latlong.lon",
+    "properties": {
+      "creation": "creation",
+      "description": "description",
+      "description_evt": "description_evt",
+      "h_visuel": "h_visuel",
+      "id_agenda_in": "id_agenda_in",
+      "id_manif": "id_manif",
+      "modification": "modification",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404agendaevenementsnantesmetro.d7bd2f1e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Agenda des \u00e9v\u00e9nements de Nantes M\u00e9tropole (data.nantesmetropole.fr)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_agenda-evenements-nantes-metropole_v3",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location_latlong",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_agenda-evenements-nantes-metropole_v3/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

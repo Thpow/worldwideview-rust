@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_orthophotographie-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Orthophotographies de Nantes M\u00e9tropole Nantes M\u00e9tropole m\u00e8ne des campagnes d'acquisition d'images a\u00e9riennes sur son territoire. Dans le cadre de la diffusion de ces donn\u00e9es Raster, Nantes M\u00e9tropole s'est associ\u00e9 \u00e0 l'IGN afin de b\u00e9n\u00e9ficier d'une infrastructure adapt\u00e9e et dimensionn\u00e9e pour stocker les images a\u00e9riennes de la collectivit\u00e9. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "url_telechargement",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "id": "id",
+      "url_telechargement": "url_telechargement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404orthophotographienantesmetr.5726daec",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Orthophotographies 2022 de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_orthophotographie-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_orthophotographie-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_parking-velos-nantes-metropole-disponibilites/exports/json?limit=5000"
+  },
+  "description": " Disponibilit\u00e9s des places des v\u00e9loparcs Naolib de Nantes M\u00e9tropole Le jeu de donn\u00e9es fournit la disponibilit\u00e9 des places des v\u00e9loparcs de Nantes M\u00e9tropole. Plus de 150 stationnements permettent d'acc\u00e9der \u00e0 plus de 2500 places sur les communes de Nantes M\u00e9tropole. Les donn\u00e9es sont mises \u00e0 jour en quotidiennement par l'op\u00e9rateur du service, la soci\u00e9t\u00e9 JC Decaux. Certains v\u00e9loparcs sont gratuits, d'autres payants. Les usagers qui souhaitent avoir acc\u00e8s \u00e0 un v\u00e9loparc payant ou \u00e0 un v\u00e9loparc gratuit surveill\u00e9 doivent s'abonner. Les abonnements payants sont li\u00e9s \u00e0 un parking en particulier. Les abonnements gratuits donnent acc\u00e8s \u00e0 tous les parkings gratuits. Le jeu de donn\u00e9es indique pour chaque parking s'il reste des abonnements ou des places disponibles. Les v\u00e9loparcs non surveill\u00e9s sont acce",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geometrie.lat",
+    "longitude": "geometrie.lon",
+    "properties": {
+      "accesstype": "accesstype",
+      "address": "address",
+      "hassurveillance": "hassurveillance",
+      "isfree": "isfree",
+      "lockertype": "lockertype",
+      "name": "name",
+      "number": "number",
+      "status": "status"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404parkingvelosnantesmetropole.76389a08",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Disponibilit\u00e9s en temps r\u00e9el des places dans les v\u00e9loparcs Naolib de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_parking-velos-nantes-metropole-disponibilites",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geometrie",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_parking-velos-nantes-metropole-disponibilites/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

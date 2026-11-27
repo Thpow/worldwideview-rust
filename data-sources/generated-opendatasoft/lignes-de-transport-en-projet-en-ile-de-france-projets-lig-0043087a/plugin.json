@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance-mobilites.fr/api/v2/catalog/datasets/projets_lignes_idf/exports/json?limit=5000"
+  },
+  "description": "Couche g\u00e9ographique d\u00e9crivant les trac\u00e9s des projets de transport en commun en \u00cele-de-France. Un projet de ligne de transport est l'am\u00e9lioration, le prolongement d'une ligne existante, ainsi que la cr\u00e9ation d'une nouvelle ligne de transport. En savoir plus sur les lignes en projet : https://www.iledefrance-mobilites.fr/ Qualit\u00e9 Une ligne d\u00e9crit le trac\u00e9 du projet. La qualit\u00e9 des donn\u00e9es est fonction de l'\u00e9tat d'avancement du projet d'infrastructure. La pr\u00e9cision est donc variable d'un projet \u00e0 l'autre et la cartographie ne peut pas \u00e0 elle seule rendre compte de la situation pr\u00e9cise. Seuls les documents de r\u00e9f\u00e9rence sont juridiquement contraignants et opposables. Seules les op\u00e9rations valid\u00e9es en Conseil d'Ile-de-France Mobilit\u00e9s sont publiables sur la plateforme Open Data. Cette publicatio",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_projet",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "id_ligne": "id_ligne",
+      "id_operati": "id_operati",
+      "id_projet": "id_projet",
+      "indice": "indice",
+      "mode": "mode",
+      "nom_projet": "nom_projet",
+      "operation": "operation",
+      "sous_mode": "sous_mode"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.projetslignesidf.0043087a",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Lignes de transport en projet en Ile-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "projets_lignes_idf",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance-mobilites.fr/explore/dataset/projets_lignes_idf/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance-mobilites.fr",
+    "updateStrategy": "poll"
+  }
+}

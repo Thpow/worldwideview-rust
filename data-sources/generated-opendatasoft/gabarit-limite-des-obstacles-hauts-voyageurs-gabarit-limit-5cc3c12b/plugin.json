@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/gabarit-limite-des-obstacles-hauts-voyageurs/exports/json?limit=5000"
+  },
+  "description": " \ud83d\udd39 Que repr\u00e9sente ce jeu de donn\u00e9es ? Ce jeu de donn\u00e9es pr\u00e9sente le gabarit limite des obstacles hauts applicable au trafic voyageur sur les lignes du R\u00e9seau ferr\u00e9 national. Ce gabarit caract\u00e9rise l\u2019espace qui doit rester d\u00e9gag\u00e9 vis-\u00e0-vis des obstacles hauts situ\u00e9s \u00e0 proximit\u00e9 des voies pour permettre le passage des trains de voyageurs. Pour chaque portion de ligne, la valeur publi\u00e9e est la plus restrictive parmi celles applicables \u00e0 l\u2019ensemble de ses voies. \ud83d\udce6 Information sur le format Format : Shapefile (fichiers .shp, .dbf, .shx, .prj). G\u00e9om\u00e9trie : Lignes (LineString ou MultiLineString). Syst\u00e8me de coordonn\u00e9es : Lambert-93 et WGS84 (EPSG : 3857). \ud83c\udfaf Utilisations pr\u00e9conis\u00e9es et non conseill\u00e9es \u2705 Pr\u00e9conis\u00e9 : Identifier et cartographier les gabarits applicables au trafic voyageurs sur les di",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "code_ligne",
+    "latitude": "c_geo_d.lat",
+    "longitude": "c_geo_d.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "gabvoy": "gabvoy",
+      "idgaia": "idgaia",
+      "lib_ligne": "lib_ligne",
+      "pkd": "pkd",
+      "pkf": "pkf",
+      "rg_troncon": "rg_troncon",
+      "x_d_l93": "x_d_l93"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.gabaritlimitedesobstacleshautsvoyage.5cc3c12b",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Gabarit limite des obstacles hauts Voyageurs",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "gabarit-limite-des-obstacles-hauts-voyageurs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo_d",
+    "homepage": "https://data.sncf.com/explore/dataset/gabarit-limite-des-obstacles-hauts-voyageurs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

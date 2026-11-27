@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/lovelo-stations-formation-ods/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es d\u00e9crit les stations de v\u00e9los \u00abLov\u00e9lo \u00bb de la M\u00e9tropole Rouen Normandie avec l\u2019identifiant, le nom, la capacit\u00e9, la position, la disponibilit\u00e9 etc. de chaque station v\u00e9lo. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "localisation.lat",
+    "longitude": "localisation.lon",
+    "properties": {
+      "address": "address",
+      "capacity": "capacity",
+      "cross_street": "cross_street",
+      "is_virtual_station": "is_virtual_station",
+      "lat": "lat",
+      "lon": "lon",
+      "name": "name",
+      "station_id": "station_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lovelostationsformationods.82b001a6",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Informations sur les stations v\u00e9los \u00ab Lov\u00e9lo \u00bb de la M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lovelo-stations-formation-ods",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "localisation",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/lovelo-stations-formation-ods/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

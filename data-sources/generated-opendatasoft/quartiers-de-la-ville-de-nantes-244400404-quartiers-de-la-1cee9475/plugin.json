@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_quartiers-de-la-ville-de-nantes/exports/json?limit=5000"
+  },
+  "description": " D\u00e9coupage administratif de la ville de Nantes en 11 quartiers Les quartiers sont les suivants : Centre-ville, Bellevue - Chantenay - Sainte Anne, Dervalli\u00e8res - Zola, Hauts Pav\u00e9s - Saint F\u00e9lix, Malakoff - Saint Donatien, Ile de Nantes, Breil - Barberie, Nantes Nord, Nantes Erdre, Doulon - Botti\u00e8re et Nantes Sud. Information : le mod\u00e8le de donn\u00e9es a \u00e9volu\u00e9 depuis le 27/07/2026. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codcom": "codcom",
+      "libcom": "libcom",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404quartiersdelavilledenantes.1cee9475",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Quartiers de la ville de Nantes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_quartiers-de-la-ville-de-nantes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_quartiers-de-la-ville-de-nantes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/jsv_perim_restriction_circulation/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es d\u00e9finissant les p\u00e9rim\u00e8tres de restriction de la circulation des v\u00e9hicules \u00e0 moteur au cours de la \"Journ\u00e9e sans voiture\" . Pour la neuvi\u00e8me \u00e9dition la Ville de Paris organise la Journ\u00e9e Paris respire le Dimanche 17 septembre 2023, de 11h \u00e0 18h. Comme l\u2019ann\u00e9e derni\u00e8re, c\u2019est toute la ville qui est r\u00e9serv\u00e9e aux circulations non polluantes, v\u00e9lo, rollers, trottinette, skateboard\u2026 aux pi\u00e9tons et usagers des transports en commun. Le 18 septembre, Parisiens et visiteurs pourront donc laisser leur voiture ou leur deux-roues \u00e0 moteur au parking. Plus d'information sur Paris.fr Cartographie en ligne ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reglement",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "categorie": "categorie",
+      "limitation": "limitation",
+      "reglement": "reglement",
+      "st_area_shape": "st_area_shape",
+      "st_perimeter_shape": "st_perimeter_shape",
+      "vitesse": "vitesse"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.jsvperimrestrictioncirculation.51db74bf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Paris Respire - Journ\u00e9e sans voiture - 17-09-2023",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "jsv_perim_restriction_circulation",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/jsv_perim_restriction_circulation/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

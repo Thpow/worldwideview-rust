@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance-mobilites.fr/api/v2/catalog/datasets/accessibilite-en-gare/exports/json?limit=5000"
+  },
+  "description": " Le Jeu de donn\u00e9es sur les accessibilit\u00e9 contient toutes les gares d'Ile de France. Il d\u00e9crit le niveau d'accessibilit\u00e9 des gares/zone d'arr\u00eats. Ce Jeu de donn\u00e9es sera mis \u00e0 jour au fil de l'eau en fonction des nouvelles d\u00e9clarations d'accessibilit\u00e9. Informations : Pour le niveau 3 d'accessibilit\u00e9, en gare, la SNCF accepte les personnes n'ayant pas r\u00e9serv\u00e9 d'assistance et ils garantissent une obligation de moyens. En passant par la r\u00e9servation la SNCF doit fournir une obligation de r\u00e9sultat. Pour r\u00e9server une assistance SNCF rendez-vous sur : Assist'enGare L\u00e9gende niveau d'accessibilit\u00e9 : ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "accessibility_level_name",
+    "latitude": "stop_point_geopoint.lat",
+    "longitude": "stop_point_geopoint.lon",
+    "properties": {
+      "accessibility_level_id": "accessibility_level_id",
+      "accessibility_level_name": "accessibility_level_name",
+      "commentaire": "commentaire",
+      "stop_name": "stop_name",
+      "stop_point_id": "stop_point_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.accessibiliteengare.06cbf99d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Accessibilit\u00e9 en gare",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "accessibilite-en-gare",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "stop_point_geopoint",
+    "homepage": "https://data.iledefrance-mobilites.fr/explore/dataset/accessibilite-en-gare/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance-mobilites.fr",
+    "updateStrategy": "poll"
+  }
+}

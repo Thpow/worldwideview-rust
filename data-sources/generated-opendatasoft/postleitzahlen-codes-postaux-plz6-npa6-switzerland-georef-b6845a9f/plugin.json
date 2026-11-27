@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-switzerland-postleitzahl-6/exports/json?limit=5000"
+  },
+  "description": " This dataset is part of the Geographical repository maintained by Opendatasoft. It contains data published by swisstopo about postcodes in Switzerland (Official directory of towns and cities/Amtliches Ortschaftenverzeichnis/R\u00e9pertoire officiel des localit\u00e9s). Enrichment Administrative hierarchies have been added (Dataset contains null values, \"Bezirk\" are not present in every Kanton). They were obtained by geometric operation and given the geometric inaccuracies between the layers of postal codes and administrative entities, the linking of the entities is for INFORMATION PURPOSES. Terms of Use are to be found here (the data can be reproduced and transmitted free of charge to third parties, enriched, processed, combined and used for commercial purposes) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "kan_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "bez_code": "bez_code",
+      "bez_name": "bez_name",
+      "gem_code": "gem_code",
+      "gem_name": "gem_name",
+      "kan_code": "kan_code",
+      "kan_name": "kan_name",
+      "plz_code": "plz_code",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefswitzerlandpostleitzahl6.b6845a9f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Postleitzahlen/Codes postaux (PLZ6/NPA6)- Switzerland",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-switzerland-postleitzahl-6",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-switzerland-postleitzahl-6/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

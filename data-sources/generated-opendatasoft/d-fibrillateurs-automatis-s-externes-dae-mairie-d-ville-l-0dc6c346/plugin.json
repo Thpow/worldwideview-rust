@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/dae-dlr/exports/json?limit=5000"
+  },
+  "description": " La position et accessibilit\u00e9 des d\u00e9fibrillateurs automatis\u00e9s externes (DAE) sur la commune de D\u00e9ville -l\u00e8s-roue n ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adr_num": "adr_num",
+      "adr_voie": "adr_voie",
+      "com_cp": "com_cp",
+      "com_insee": "com_insee",
+      "com_nom": "com_nom",
+      "lat_coor1": "lat_coor1",
+      "long_coor1": "long_coor1",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.daedlr.0dc6c346",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9fibrillateurs Automatis\u00e9s Externes (dae) - Mairie D\u00e9ville-l\u00e8s-Rouen",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dae-dlr",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/dae-dlr/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

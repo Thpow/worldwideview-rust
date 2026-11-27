@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/restauration-notre-dame/exports/json?limit=5000"
+  },
+  "description": " Le 15 avril 2019, un important incendie a touch\u00e9 la cath\u00e9drale Notre-Dame de Paris. Pendant cinq ans, un chantier hors du commun est mis en \u0153uvre pour la sauver et la restaurer, sous le pilotage de l\u2019\u00e9tablissement public Reb\u00e2tir Notre-Dame de Paris. Gr\u00e2ce \u00e0 l\u2019implication sans faille des entreprises engag\u00e9es dans sa s\u00e9curisation puis sa restauration, la cath\u00e9drale a pu rouvrir ses portes le 8 d\u00e9cembre 2024, en relevant le d\u00e9fi du d\u00e9lai de cinq ans fix\u00e9 par le pr\u00e9sident de la R\u00e9publique. Cette magnifique r\u00e9ussite t\u00e9moigne de l\u2019excellence fran\u00e7aise dans de nombreux domaines, qu\u2019il s\u2019agisse des m\u00e9tiers d\u2019art ou des professions ayant contribu\u00e9 \u00e0 l\u2019organisation, \u00e0 la logistique et \u00e0 la conduite des grands chantiers. Afin de valoriser les entreprises et ateliers d\u2019art dont les comp\u00e9tences ont co",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "categories_de_metiers": "categories_de_metiers",
+      "entreprise": "entreprise",
+      "epv": "epv",
+      "etablissement_numero_voie": "etablissement_numero_voie",
+      "etablissement_type_voie": "etablissement_type_voie",
+      "id": "id",
+      "siren": "siren",
+      "siret": "siret"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.restaurationnotredame.b19689a7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les entreprises \u00e0 l'oeuvre pour la restauration de Notre-Dame de Paris",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "restauration-notre-dame",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/restauration-notre-dame/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

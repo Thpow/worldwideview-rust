@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/cadastre-parcelles-cadastrales-metropole-rouen-normandie-sage-cailly-aubette-rob/exports/json?limit=5000"
+  },
+  "description": "**D\u00e9finition de la DGFIP** : Portion de territoire communal d'un seul tenant situe\u0301e dans une subdivision de section et appartenant a\u0300 un me\u0302me proprie\u0301taire. Certaines parcelles, incluses dans la voirie et en attente d'une re\u0301gularisation juridique, ne figurent pas au plan. * La table des parcelles contient la totalit\u00e9 des parcelles graphiques ainsi qu\u2019un grand nombre de renseignements issus de la matrice DGI",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codcomm": "codcomm",
+      "gml_id": "gml_id",
+      "ident": "ident",
+      "objectid": "objectid",
+      "shape_area": "shape_area",
+      "shape_length": "shape_length"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cadastreparcellescadastralesmetropol.5c471a3b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cadastre - Parcelles cadastrales - M\u00e9tropole Rouen Normandie / SAGE Cailly Aubette Robec",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cadastre-parcelles-cadastrales-metropole-rouen-normandie-sage-cailly-aubette-rob",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/cadastre-parcelles-cadastrales-metropole-rouen-normandie-sage-cailly-aubette-rob/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

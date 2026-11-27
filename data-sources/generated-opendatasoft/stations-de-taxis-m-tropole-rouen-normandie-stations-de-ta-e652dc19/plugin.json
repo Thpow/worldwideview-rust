@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/stations-de-taxis-metropole-rouen-normandie/exports/json?limit=5000"
+  },
+  "description": "Emplacement des stations de taxis sur le territoire de la M\u00e9tropole Rouen Normandie.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geopoint_bis.lat",
+    "longitude": "geopoint_bis.lon",
+    "properties": {
+      "commune": "commune",
+      "emplacement": "emplacement",
+      "geopoint": "geopoint",
+      "id": "id",
+      "insee": "insee",
+      "nom": "nom",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationsdetaxismetropolerouennormand.e652dc19",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stations de taxis M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stations-de-taxis-metropole-rouen-normandie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geopoint_bis",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/stations-de-taxis-metropole-rouen-normandie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

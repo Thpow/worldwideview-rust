@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance-mobilites.fr/api/v2/catalog/datasets/emplacement-des-gares-idf-data-generalisee/exports/json?limit=5000"
+  },
+  "description": " Couche g\u00e9ographique d\u00e9crivant les gares de TRAIN et de RER, les stations de METRO, de TRAM, de VAL et de FUNICULAIRE ouvertes aux voyageurs en \u00cele-de-France. G\u00e9n\u00e9alogie Donn\u00e9e communiqu\u00e9e par les transporteurs et recal\u00e9e sur la photographie a\u00e9rienne de pr\u00e9cision m\u00e9trique, lorsque la gare n'est pas souterraine. Qualit\u00e9 Si la gare est desservie par plusieurs lignes, un \u2018point moyen\u2019 a \u00e9t\u00e9 calcul\u00e9. Le point moyen est le barycentre des coordonn\u00e9es X et Y des gares et stations de la couche \u00ab Gares et stations du r\u00e9seau ferr\u00e9 d'\u00cele-de-France (par ligne) \u00bb. Il a \u00e9t\u00e9 ensuite \u00e9ventuellement projet\u00e9 sur la ligne ferr\u00e9 proche. Seules les gares ouvertes aux voyageurs sont recens\u00e9es. Derni\u00e8res modifications Octobre 2026 : Ajout du M\u00e9tro 18 de Massy - Palaiseau \u00e0 Christ de Saclay D\u00e9cembre 2025 : Ajout ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_long",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codeunique": "codeunique",
+      "id_ref_zda": "id_ref_zda",
+      "id_ref_zdc": "id_ref_zdc",
+      "nom_long": "nom_long",
+      "nom_so_gar": "nom_so_gar",
+      "nom_su_gar": "nom_su_gar",
+      "nom_zdc": "nom_zdc",
+      "objectid_1": "objectid_1"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.emplacementdesgaresidfdatageneralise.417c14ea",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Gares et stations du r\u00e9seau ferr\u00e9 d'\u00cele-de-France (donn\u00e9e g\u00e9n\u00e9ralis\u00e9e)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "emplacement-des-gares-idf-data-generalisee",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance-mobilites.fr/explore/dataset/emplacement-des-gares-idf-data-generalisee/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance-mobilites.fr",
+    "updateStrategy": "poll"
+  }
+}

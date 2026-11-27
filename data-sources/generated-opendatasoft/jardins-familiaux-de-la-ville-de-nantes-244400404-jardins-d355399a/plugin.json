@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_jardins-familiaux-nantes/exports/json?limit=5000"
+  },
+  "description": " Jardins familiaux de la ville de Nantes Le nom, la localisation, le nombre de parcelles et la taille des jardins sont indiqu\u00e9s. De plus, l'association gestionnaire est pr\u00e9cis\u00e9e dans chaque cas. Avertissement : les donn\u00e9es publi\u00e9es dans ce jeu ne sont plus actualis\u00e9es. Elles doivent donc \u00eatre consid\u00e9r\u00e9es comme obsol\u00e8tes. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "location.lat",
+    "longitude": "location.lon",
+    "properties": {
+      "adresse": "adresse",
+      "association": "association",
+      "nbreparcelle": "nbreparcelle",
+      "nom": "nom",
+      "surface_totale": "surface_totale"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404jardinsfamiliauxnantes.d355399a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Jardins familiaux de la ville de Nantes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_jardins-familiaux-nantes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_jardins-familiaux-nantes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

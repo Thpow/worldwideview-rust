@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/topologie-des-stations-de-metro-du-reseau-star/exports/json?limit=5000"
+  },
+  "description": " Liste des stations de m\u00e9tro du r\u00e9seau STAR, comprenant notamment leur nom, le nombre de niveaux et la g\u00e9olocalisation. Pour conna\u00eetre le d\u00e9tail des points d'arr\u00eats de m\u00e9tro associ\u00e9s \u00e0 ces stations, vous devez consulter le jeu de donn\u00e9es \"Points d'arr\u00eats de m\u00e9tro du r\u00e9seau STAR\" en filtrant sur la colonne Station de m\u00e9tro parente (ID) . Pour obtenir en temps r\u00e9el l'\u00e9tat de la station (ouverte ou ferm\u00e9e), veuillez consulter le jeu de donn\u00e9es \"Etat des stations de m\u00e9tro du r\u00e9seau STAR en temps r\u00e9el\". ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "adressenumero": "adressenumero",
+      "adressevoie": "adressevoie",
+      "code": "code",
+      "codeinseecommune": "codeinseecommune",
+      "id": "id",
+      "identifiantquartier": "identifiantquartier",
+      "nom": "nom",
+      "nomcommune": "nomcommune"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.topologiedesstationsdemetrodureseaus.f427930f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Topologie des stations de m\u00e9tro du r\u00e9seau STAR",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "topologie-des-stations-de-metro-du-reseau-star",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/topologie-des-stations-de-metro-du-reseau-star/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

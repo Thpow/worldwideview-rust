@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance-mobilites.fr/api/v2/catalog/datasets/relations/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es propose l'ensemble des relations entre les objets du r\u00e9f\u00e9rentiel des arr\u00eats d'\u00cele-de-France Documentation Une documentation relative aux r\u00e9f\u00e9rentiels de transport d\u2019\u00cele-de-France Mobilit\u00e9s est disponible. Consulter la documentation sur les r\u00e9f\u00e9rentiels Autres jeux de donn\u00e9es du r\u00e9f\u00e9rentiel des arr\u00eats Arr\u00eats Arr\u00eats Transporteurs Acc\u00e8s Zone d'arr\u00eats Zones de correspondance P\u00f4les d'\u00e9change Relations Relations acc\u00e8s Fichiers SIG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "pdeid",
+    "latitude": "arrgeopoint.lat",
+    "longitude": "arrgeopoint.lon",
+    "properties": {
+      "arrid": "arrid",
+      "arrversion": "arrversion",
+      "pdeid": "pdeid",
+      "pdeversion": "pdeversion",
+      "version": "version",
+      "zdaid": "zdaid",
+      "zdaversion": "zdaversion",
+      "zdcid": "zdcid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.relations.9cfd6a89",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9f\u00e9rentiel des arr\u00eats \u2014 Relations (data.iledefrance-mobilites.fr)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "relations",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "arrgeopoint",
+    "homepage": "https://data.iledefrance-mobilites.fr/explore/dataset/relations/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance-mobilites.fr",
+    "updateStrategy": "poll"
+  }
+}

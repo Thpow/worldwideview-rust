@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/femmes-illustres-a-paris-parcours/exports/json?limit=5000"
+  },
+  "description": " Parcours d\u00e9couverte - Du jardin Nelson Mandela au Parc des Princes, partez \u00e0 la d\u00e9couverte de Paris sur les traces de ses grandes figures f\u00e9minines. A l\u2019occasion de la coupe f\u00e9minine du monde de la FIFA 2019, partez sur les traces des parisiennes illustres \u00e0 travers les lieux embl\u00e9matiques de leurs vies. Ce jeu de donn\u00e9es correspond au contenu de la Web application Paris.fr elle m\u00eame int\u00e9gr\u00e9e au site Parisinfo.com Site officiel de l'Office du Tourisme et des Congr\u00e8s Ce jeu de donn\u00e9es est mettre en relation avec celui des : Femmes illustres \u00e0 Paris - Portraits ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "created_user",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "created_date": "created_date",
+      "created_user": "created_user",
+      "last_edited_date": "last_edited_date",
+      "last_edited_user": "last_edited_user",
+      "objectid": "objectid",
+      "st_length_shape": "st_length_shape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.femmesillustresaparisparcours.23d49f82",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Femmes illustres \u00e0 Paris - Parcours",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "femmes-illustres-a-paris-parcours",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/femmes-illustres-a-paris-parcours/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

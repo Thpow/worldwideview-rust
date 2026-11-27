@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/perils-ville-de-rouen/exports/json?limit=5000"
+  },
+  "description": " Immeubles frapp\u00e9s d\u2019un arr\u00eat\u00e9 de p\u00e9ril / arr\u00eat\u00e9 de mise en s\u00e9curit\u00e9 (danger de solidit\u00e9). Les immeubles dont les d\u00e9sordres structurels ont \u00e9t\u00e9 r\u00e9solus ET qu\u2019un arr\u00eat\u00e9 de mainlev\u00e9e a \u00e9t\u00e9 \u00e9dit\u00e9, ne sont plus r\u00e9pertori\u00e9s. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "insee_txt": "insee_txt",
+      "num_dossier": "num_dossier",
+      "parcelle": "parcelle",
+      "procedure": "procedure"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.perilsvillederouen.32c22733",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rils - Ville de Rouen",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "perils-ville-de-rouen",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/perils-ville-de-rouen/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

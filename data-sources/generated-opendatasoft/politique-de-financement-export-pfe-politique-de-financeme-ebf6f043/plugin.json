@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/politique-de-financement-export-pfe/exports/json?limit=5000"
+  },
+  "description": " Renouvel\u00e9e chaque ann\u00e9e par la direction g\u00e9n\u00e9rale du Tr\u00e9sor, la Politique de financement export (PFE) encadre l\u2019engagement de l\u2019\u00c9tat pour soutenir les projets \u00e0 l\u2019international. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "pays",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "assurance_credit": "assurance_credit",
+      "country": "country",
+      "group": "group",
+      "iso_2": "iso_2",
+      "iso_3": "iso_3",
+      "pays": "pays",
+      "pret_concessionnel": "pret_concessionnel",
+      "pret_direct": "pret_direct"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.politiquedefinancementexportpfe.ebf6f043",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Politique de financement export (PFE)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "politique-de-financement-export-pfe",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/politique-de-financement-export-pfe/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

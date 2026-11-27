@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance-mobilites.fr/api/v2/catalog/datasets/qualite-de-lair-dans-le-reseau-de-transport-francilien/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es d\u00e9crit les niveaux de pollution d'air dans les stations souterraines du r\u00e9seau francilien Donn\u00e9es Airparif Il a \u00e9t\u00e9 cr\u00e9e en collaboration avec Airparif : Date d'\u00e9valuation 2024 : Cette cartographie \u00e9tablie par Airparif \u00e9value les niveaux de pollution de l'air aux particules de chaque quai de gare et station d'\u00cele-de-France au regard des valeurs de r\u00e9f\u00e9rence recommand\u00e9es par l\u2019Agence nationale de s\u00e9curit\u00e9 sanitaire de l'alimentation, de l'environnement et du travail (ANSES). Elle repose sur un mod\u00e8le statistique bas\u00e9 sur une technique avanc\u00e9e de machine learning d\u00e9velopp\u00e9 par Airparif, utilisant les campagnes de mesures r\u00e9alis\u00e9es sur de longues p\u00e9riodes par les op\u00e9rateurs (RATP et SNCF) \u00e0 l'aide d'appareils de r\u00e9f\u00e9rence dans 44 quais de gares et stations. Ce mod\u00e8le tient ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_la_station",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "action_s_qa_en_cours": "action_s_qa_en_cours",
+      "identifiant_station": "identifiant_station",
+      "incertitude": "incertitude",
+      "niveau_de_pollution": "niveau_de_pollution",
+      "niveau_de_pollution_aux_particules": "niveau_de_pollution_aux_particules",
+      "nom_de_la_ligne": "nom_de_la_ligne",
+      "nom_de_la_station": "nom_de_la_station",
+      "recommandation_de_surveillance": "recommandation_de_surveillance"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.qualitedelairdanslereseaudetransport.720924d3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Qualit\u00e9 de l\u2019Air dans le r\u00e9seau de transport francilien (data.iledefrance-mobilites.fr)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "qualite-de-lair-dans-le-reseau-de-transport-francilien",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://data.iledefrance-mobilites.fr/explore/dataset/qualite-de-lair-dans-le-reseau-de-transport-francilien/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance-mobilites.fr",
+    "updateStrategy": "poll"
+  }
+}

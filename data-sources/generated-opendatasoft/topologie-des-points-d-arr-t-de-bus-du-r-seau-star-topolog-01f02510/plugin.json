@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/topologie-des-points-darret-de-bus-du-reseau-star/exports/json?limit=5000"
+  },
+  "description": " Liste des points d'arr\u00eat de bus du r\u00e9seau STAR, comprenant notamment leur nom, leur commune de rattachement et la g\u00e9olocalisation. Le 29/05/2024-&gt; Croisement de donn\u00e9es avec le GTFS et GTFS-RT .L' identifiant d'arr\u00eat(timeo) de ce jeu de donn\u00e9es est pr\u00e9sent apr\u00e8s le \"-\" du champ stop_id du GTFS (deuxi\u00e8me valeur apr\u00e8s un split sur \"-\" du stop_id) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "code": "code",
+      "codeinseecommune": "codeinseecommune",
+      "datedebutversion": "datedebutversion",
+      "datefinversion": "datefinversion",
+      "estversionactive": "estversionactive",
+      "id": "id",
+      "nom": "nom",
+      "nomcommune": "nomcommune"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.topologiedespointsdarretdebusduresea.01f02510",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Topologie des points d'arr\u00eat de bus du r\u00e9seau STAR",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "topologie-des-points-darret-de-bus-du-reseau-star",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/topologie-des-points-darret-de-bus-du-reseau-star/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

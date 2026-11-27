@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/sites-de-livraison-sncf-ti-geoparts-v2/exports/json?limit=5000"
+  },
+  "description": " Liste des points de livraison des technicentres SNCF avec leurs principales caract\u00e9ristiques (horaires d'ouverture, adresses, coordonn\u00e9es GPS, etc.). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denomination_usuelle",
+    "latitude": "coordonnees_gps_du_site.lat",
+    "longitude": "coordonnees_gps_du_site.lon",
+    "properties": {
+      "code_entite": "code_entite",
+      "consignes_de_securite": "consignes_de_securite",
+      "contraintes_d_acces_au_lieu_de_livraison": "contraintes_d_acces_au_lieu_de_livraison",
+      "contraintes_de_circulation_a_proximite_du_lieu_de_livraison": "contraintes_de_circulation_a_proximite_du_lieu_de_livraison",
+      "contraintes_de_circulation_sur_place": "contraintes_de_circulation_sur_place",
+      "langues_parlees": "langues_parlees",
+      "libelle_du_lieu": "libelle_du_lieu",
+      "type_de_lieu": "type_de_lieu"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sitesdelivraisonsncftigeopartsv2.c90d6762",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Sites de livraison des Technicentres SNCF",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sites-de-livraison-sncf-ti-geoparts-v2",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_gps_du_site",
+    "homepage": "https://data.sncf.com/explore/dataset/sites-de-livraison-sncf-ti-geoparts-v2/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/tco-parcsrelais-star-topologie-td/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9e de la topologie des parc-relais du r\u00e9seau STAR Liste des parc-relais du r\u00e9seau STAR, comprenant notamment leur nom, leurs diff\u00e9rentes capacit\u00e9s ( capacit\u00e9 totale, capacit\u00e9 soliste, capacit\u00e9 PMR, capacit\u00e9 covoiturage, capacit\u00e9 en voiture \u00e9lectrique) ainsi que leur g\u00e9olocalisation. Pour obtenir en temps r\u00e9el le nombre de places disponibles, ainsi que l'\u00e9tat du parc-relais (ouvert ou ferm\u00e9), veuillez consulter le jeu de donn\u00e9es \"Etat des parcs-relais du r\u00e9seau STAR en temps r\u00e9el -Nouvelle version-\". NB: Ce jeu de donn\u00e9e remplace d\u00e9finitivement le jeu de donn\u00e9e tco-parcrelais-topologie-td(ce dernier ne sera plus publi\u00e9 au 1/01/2022 ) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "adressenumero": "adressenumero",
+      "adressevoie": "adressevoie",
+      "code": "code",
+      "codeinseecommune": "codeinseecommune",
+      "idparc": "idparc",
+      "idstationmetrocorrespondance": "idstationmetrocorrespondance",
+      "nom": "nom",
+      "nomcommune": "nomcommune"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tcoparcsrelaisstartopologietd.6a0d4eaf",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Topologie des parcs-relais du r\u00e9seau STAR",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "tco-parcsrelais-star-topologie-td",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/tco-parcsrelais-star-topologie-td/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

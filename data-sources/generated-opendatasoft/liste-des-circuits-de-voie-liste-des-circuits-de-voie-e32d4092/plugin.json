@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/liste-des-circuits-de-voie/exports/json?limit=5000"
+  },
+  "description": " \ud83d\udd39 Que repr\u00e9sente ce jeu de donn\u00e9es ? Ce jeu de donn\u00e9es localise les circuits de voie du R\u00e9seau Ferr\u00e9 National. Un circuit de voie est un \u00e9quipement ferroviaire permettant notamment de d\u00e9tecter l\u2019occupation des voies par les trains. Les \u00e9l\u00e9ments sont positionn\u00e9s par projection sur la ou les lignes ferroviaires correspondantes. Les coordonn\u00e9es indiqu\u00e9es repr\u00e9sentent donc la position de l\u2019objet sur la ligne et peuvent diff\u00e9rer de sa position g\u00e9ographique r\u00e9elle. Lorsqu\u2019un \u00e9l\u00e9ment est situ\u00e9 \u00e0 proximit\u00e9 de plusieurs lignes, il peut \u00eatre repr\u00e9sent\u00e9 sur chacune d\u2019elles. Pour les lignes qui ne sont plus exploit\u00e9es, la conversion de la localisation ferroviaire en coordonn\u00e9es g\u00e9ographiques peut ne pas \u00eatre possible. \ud83d\udce6 Information sur le format Format : Shapefile (fichiers .shp, .dbf, .shx, .prj). G",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_ifx",
+    "latitude": "c_geo_d.lat",
+    "longitude": "c_geo_d.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "code_voie": "code_voie",
+      "idgaia": "idgaia",
+      "idreseau": "idreseau",
+      "nom_ifx": "nom_ifx",
+      "nom_voie": "nom_voie",
+      "pkd": "pkd",
+      "rg_troncon": "rg_troncon"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedescircuitsdevoie.e32d4092",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Liste des circuits de voie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-circuits-de-voie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo_d",
+    "homepage": "https://data.sncf.com/explore/dataset/liste-des-circuits-de-voie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

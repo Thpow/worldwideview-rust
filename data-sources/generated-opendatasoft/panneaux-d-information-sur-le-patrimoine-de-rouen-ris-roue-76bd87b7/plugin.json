@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/ris-rouen-pour-opendata/exports/json?limit=5000"
+  },
+  "description": " Pas de grande ville touristique sans signal\u00e9tique patrimoniale ! Ce sont ces panneaux patrimoniaux que nous vous proposons de retrouver ici, \u00e0 travers cette carte interactive. Vous pourrez ainsi t\u00e9l\u00e9charger un fichier pr\u00e9sentant le patrimoine pr\u00e9sent autour du point que vous avez cliqu\u00e9 sur la carte. Cette d\u00e9marche signal\u00e9tique a \u00e9t\u00e9 initi\u00e9e en 2018, dans le cadre du projet d\u2019am\u00e9nagement du centre-ville \u00ab C\u0153ur de M\u00e9tropole \u00bb. Elle allie \u00e0 la fois des plans pour d\u00e9velopper la marchabilit\u00e9 en ville et des informations patrimoniales. Ces panneaux ont \u00e9t\u00e9 r\u00e9dig\u00e9s par le service patrimoines de la M\u00e9tropole Rouen Normandie, M\u00e9tropole d\u2019art et d\u2019histoire en \u00e9troite collaboration avec Sabine Delanes de la Ville de Rouen et Guy Pessiot. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "indications_adresses",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "coordonnees_gps": "coordonnees_gps",
+      "indications_adresses": "indications_adresses",
+      "ris_rouen": "ris_rouen",
+      "titre_du_panneau": "titre_du_panneau"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.risrouenpouropendata.76bd87b7",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Panneaux d'information sur le patrimoine de Rouen",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ris-rouen-pour-opendata",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/ris-rouen-pour-opendata/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/synox_meteoag_histo/exports/json?limit=5000"
+  },
+  "description": " Mesures agro-m\u00e9t\u00e9orologiques (tension de l'eau et temp\u00e9rature du sol \u00e0 20, 50 et 100 cm de profondeur, dur\u00e9e d'humidit\u00e9 des feuilles) relev\u00e9es par les stations MeteoAG (Barani Design) du r\u00e9seau de la M\u00e9tropole Rouen Normandie. Ce jeu contient une ligne par station et par heure sur les 4 derniers mois (fen\u00eatre glissante). Chaque valeur r\u00e9sulte de l'agr\u00e9gation des mesures de l'heure. Le jeu est mis \u00e0 jour quotidiennement et remplac\u00e9 int\u00e9gralement \u00e0 chaque mise \u00e0 jour. Pour les mesures d\u00e9taill\u00e9es des 8 derniers jours, voir le jeu \u00ab M\u00e9t\u00e9o Stations - Agriculture - Donn\u00e9es brutes - M\u00e9tropole Rouen Normandie \u00bb. Limites : des valeurs peuvent \u00eatre absentes (champ vide) en cas de panne, de maintenance ou d'indisponibilit\u00e9 d'un capteur, ou d'un r\u00e9seau LoRaWAN trop faible. Interpr\u00e9tation des mesures ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_capteur",
+    "latitude": "localisation_geographique.lat",
+    "longitude": "localisation_geographique.lon",
+    "properties": {
+      "humidite_sol_100": "humidite_sol_100",
+      "humidite_sol_20": "humidite_sol_20",
+      "humidite_sol_50": "humidite_sol_50",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "nom_capteur": "nom_capteur",
+      "temperature_sol_20": "temperature_sol_20",
+      "temperature_sol_50": "temperature_sol_50"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.synoxmeteoaghisto.b25808bc",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Stations m\u00e9t\u00e9o - Agriculture - Donn\u00e9es historiques - M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "synox_meteoag_histo",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "localisation_geographique",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/synox_meteoag_histo/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

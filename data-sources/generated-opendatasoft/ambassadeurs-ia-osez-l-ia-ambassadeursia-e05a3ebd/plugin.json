@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/ambassadeursia/exports/json?limit=5000"
+  },
+  "description": " Tableau r\u00e9pertoriant les Ambassadeurs IA s\u00e9lectionn\u00e9s pour leur expertise et leur ancrage local ou sectoriel dans le cadre du plan national Osez l'IA ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_organisation",
+    "latitude": "geoloc.lat",
+    "longitude": "geoloc.lon",
+    "properties": {
+      "nom": "nom",
+      "nom_organisation": "nom_organisation",
+      "prenom": "prenom",
+      "region": "region",
+      "region2": "region2",
+      "secteur": "secteur",
+      "secteur2": "secteur2",
+      "type_d_ambassadeur": "type_d_ambassadeur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ambassadeursia.e05a3ebd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Ambassadeurs IA - Osez l'IA",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ambassadeursia",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geoloc",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/ambassadeursia/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/exports/json?limit=5000"
+  },
+  "description": " Les donn\u00e9es mises \u00e0 disposition sont les informations extraites du syst\u00e8me d'information \"Prix des carburants\". Ces donn\u00e9es correspondent aux points de ventes ouverts r\u00e9f\u00e9renc\u00e9s sur le site officiel https://www.prix-carburants.gouv.fr/ , voir Arr\u00eat\u00e9 minist\u00e9riel du 12 d\u00e9cembre 2006 . Dans le cas o\u00f9 vous constatez une diff\u00e9rence entre les informations sur place vs ce jeu de donn\u00e9es, nous vous invitons \u00e0 les signaler sur le site gouvernemental informatif d\u00e9di\u00e9 au prix des carburants via la rubrique contact . Chaque direction administrative comp\u00e9tente recevra le signalement et pourra demander la mise \u00e0 jour des informations. Le mod\u00e8le de donn\u00e9es de cette version am\u00e9lior\u00e9e \u00e9volue: les dates de mises \u00e0 jour, les prix et les carburants de chaque point de vente sont affich\u00e9s en colonnes pour faci",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geom.lat",
+    "longitude": "geom.lon",
+    "properties": {
+      "adresse": "adresse",
+      "cp": "cp",
+      "horaires": "horaires",
+      "id": "id",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "pop": "pop",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.prixdescarburantsenfrancefluxinstant.7c251161",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Prix des carburants en France - Flux instantan\u00e9",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "prix-des-carburants-en-france-flux-instantane-v2",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/prix-des-carburants-en-france-flux-instantane-v2/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

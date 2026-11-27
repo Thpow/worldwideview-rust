@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/etat-des-stations-le-velo-star-en-temps-reel/exports/json?limit=5000"
+  },
+  "description": " Etat des stations de v\u00e9los en libre-service en temps r\u00e9el, comprenant notamment le nombre de v\u00e9los disponibles, le nombre de places disponibles et leur \u00e9tat de fonctionnement. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "etat": "etat",
+      "idstation": "idstation",
+      "lastupdate": "lastupdate",
+      "nom": "nom",
+      "nombreemplacementsactuels": "nombreemplacementsactuels",
+      "nombreemplacementsdisponibles": "nombreemplacementsdisponibles",
+      "nombrevelosdisponibles": "nombrevelosdisponibles"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etatdesstationslevelostarentempsreel.db03c305",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Etat des stations de v\u00e9los en libre-service en temps r\u00e9el",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etat-des-stations-le-velo-star-en-temps-reel",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/etat-des-stations-le-velo-star-en-temps-reel/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

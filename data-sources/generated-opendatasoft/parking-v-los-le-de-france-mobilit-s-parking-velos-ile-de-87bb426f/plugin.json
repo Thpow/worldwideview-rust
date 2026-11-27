@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance-mobilites.fr/api/v2/catalog/datasets/parking-velos-ile-de-france-mobilites/exports/json?limit=5000"
+  },
+  "description": " Description : Couche g\u00e9ographique d\u00e9crivant les Parkings V\u00e9los \u00cele-de-France Mobilit\u00e9s. D\u00e9finition Les Parkings V\u00e9los \u00cele-de-France Mobilit\u00e9s sont un service de stationnement de v\u00e9los offrant des abris en libre-service et des consignes collectives s\u00e9curis\u00e9es \u00e0 proximit\u00e9 des gares et stations franciliennes. Il est \u00e0 noter que sur le pr\u00e9sent jeu de donn\u00e9es, deux colonnes sont d\u00e9di\u00e9es aux tarifs : Une colonne \u00ab price \u00bb : qui exprime le tarif pour les usagers non abonn\u00e9s Navigo, le prix est renseign\u00e9 en euro s'il est connu (exemple : 30 \u20ac, 20 \u20ac\u2026), dans le cas contraire, le prix est positionn\u00e9 \u00e0 (NC). Une colonne \u00ab price_navigo \u00bb : avec (NA) si consigne payante pour les abonn\u00e9s Navigo annuel, et (0 \u20ac) si gratuite pour les abonn\u00e9s Navigo. G\u00e9n\u00e9alogie Emplacement des stations communiqu\u00e9 lors des ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cargo_docks": "cargo_docks",
+      "department": "department",
+      "line_id": "line_id",
+      "name": "name",
+      "name_station": "name_station",
+      "num_docks_available": "num_docks_available",
+      "station_id": "station_id",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parkingvelosiledefrancemobilites.87bb426f",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Parking V\u00e9los \u00cele-de-France Mobilit\u00e9s",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "parking-velos-ile-de-france-mobilites",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance-mobilites.fr/explore/dataset/parking-velos-ile-de-france-mobilites/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance-mobilites.fr",
+    "updateStrategy": "poll"
+  }
+}

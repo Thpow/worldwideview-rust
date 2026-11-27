@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "treasury-yield-curve",
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
+  },
+  "description": "Official US Treasury daily yield-curve rates with 2Y/10Y/30Y benchmarks, curve spreads, inversion/flat/normal shape, key levels, and MSA-style macro market-structure metadata.",
+  "format": "declarative",
+  "id": "earth.treasury-yield-curve",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "US Treasury Yield Curve",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US Treasury Washington DC",
+    "anchorLatitude": 38.895,
+    "anchorLongitude": -77.036,
+    "assetClass": "rates",
+    "correlationKeywords": [
+      "Treasuries",
+      "interest-rates",
+      "yield-curve",
+      "inflation"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
+    "license": "US government public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-us-10y",
+      "earth.google-news-central-banks-rates",
+      "earth.ecb-euro-fx-reference"
+    ],
+    "theme": "treasuries",
+    "updateStrategy": "poll"
+  }
+}

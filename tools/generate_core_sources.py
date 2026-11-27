@@ -507,6 +507,27 @@ for source in NEWS_AND_TRADING_SOURCES:
         source["mcpCapabilities"].extend(["news", "trading-correlation", "geolocated-events"])
 
 
+def treasury_yield_source():
+    year = datetime.date.today().year
+    url = (
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+        f"daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve"
+        f"&field_tdr_date_value={year}&page&_format=csv"
+    )
+    return contextualize(
+        manifest(
+            "earth.treasury-yield-curve", "US Treasury Yield Curve",
+            "Official US Treasury daily yield-curve rates with 2Y/10Y/30Y benchmarks, curve spreads, inversion/flat/normal shape, key levels, and MSA-style macro market-structure metadata.",
+            "economic", url, "treasury-yield-curve", 21600000, "#facc15", 1,
+            homepage="https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
+            license_name="US government public data",
+        ),
+        "US Treasury Washington DC", 38.895, -77.036, "treasuries", "rates",
+        ["Treasuries", "interest-rates", "yield-curve", "inflation"],
+        ["earth.keylevels-us-10y", "earth.google-news-central-banks-rates", "earth.ecb-euro-fx-reference"],
+    )
+
+
 CFTC_SPECS = [
     ("earth.cftc-wheat-positioning", "CFTC Wheat Futures Positioning", "cftc-cot-disaggregated", ["WHEAT-SRW", "WHEAT-HRW"], "agricultural-commodity", "Chicago Board of Trade", 41.878, -87.632, ["wheat", "grain", "positioning"], ["earth.keylevels-wheat", "earth.yahoo-news-wheat"]),
     ("earth.cftc-corn-positioning", "CFTC Corn Futures Positioning", "cftc-cot-disaggregated", ["CORN -"], "agricultural-commodity", "Chicago Board of Trade", 41.878, -87.632, ["corn", "grain", "positioning"], ["earth.keylevels-corn"]),
@@ -541,6 +562,21 @@ MICROSTRUCTURE_SOURCES = [
     microstructure_source("earth.ecb-euro-fx-reference", "ECB Euro FX Reference Rates", "Official European Central Bank daily euro foreign-exchange reference rates for major currencies, anchored to Frankfurt and correlated with FX key levels and central-bank news.", "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml", "ecb-fx", "EUR", "ecb", "European Central Bank Frankfurt", 50.110, 8.682, ["euro", "ECB", "foreign-exchange", "central-banks"], ["earth.keylevels-euro-usd", "earth.keylevels-dollar-yen", "earth.google-news-central-banks-rates"], color="#3b82f6", poll_ms=21600000),
 ]
 NEWS_AND_TRADING_SOURCES.extend(MICROSTRUCTURE_SOURCES)
+
+
+
+OFFICIAL_AND_DIRECT_NEWS_SOURCES = [
+    rss_news_source("earth.federal-reserve-press", "Federal Reserve Official Releases", "Federal Reserve press releases, FOMC statements, supervision, regulation, and monetary-policy announcements with transparent location inference.", "https://www.federalreserve.gov/feeds/press_all.xml", "economic", "Federal Reserve Washington DC", 38.895, -77.036, "central-banks", "rates", ["Federal-Reserve", "FOMC", "interest-rates", "inflation"], ["earth.treasury-yield-curve", "earth.keylevels-us-10y", "earth.google-news-central-banks-rates"], color="#facc15"),
+    rss_news_source("earth.ecb-press", "European Central Bank Official Releases", "European Central Bank press releases, monetary-policy decisions, banking supervision, and eurosystem announcements.", "https://www.ecb.europa.eu/rss/press.html", "economic", "European Central Bank Frankfurt", 50.110, 8.682, "central-banks", "rates", ["ECB", "euro", "interest-rates", "inflation"], ["earth.ecb-euro-fx-reference", "earth.keylevels-euro-usd"], color="#3b82f6"),
+    rss_news_source("earth.bank-of-england-news", "Bank of England Official News", "Bank of England monetary-policy, financial-stability, regulation, and market operations announcements.", "https://www.bankofengland.co.uk/rss/news", "economic", "Bank of England London", 51.514, -0.088, "central-banks", "rates", ["Bank-of-England", "sterling", "interest-rates", "inflation"], ["earth.google-news-central-banks-rates", "earth.keylevels-euro-usd"], color="#facc15"),
+    rss_news_source("earth.bbc-world-news", "BBC World News", "BBC world headlines geocoded from explicit place mentions for geopolitical and macro risk correlation.", "https://feeds.bbci.co.uk/news/world/rss.xml", "intelligence", "London media center", 51.507, -0.128, "world-news", "macro-political-risk", ["world-news", "geopolitics", "conflict"], ["earth.gdelt-global-news-events", "earth.aljazeera-world-news"]),
+    rss_news_source("earth.bbc-business-news", "BBC Business News", "BBC business, markets, energy, trade, technology, and economic headlines correlated with market key levels and world events.", "https://feeds.bbci.co.uk/news/business/rss.xml", "economic", "London financial center", 51.507, -0.128, "business-news", "multi-asset", ["business", "markets", "trade", "energy"], ["earth.google-news-world-markets", "earth.google-news-energy-commodities"]),
+    rss_news_source("earth.guardian-world-news", "Guardian World News", "Guardian world headlines geocoded from explicit place mentions for geopolitical and macro risk correlation.", "https://www.theguardian.com/world/rss", "intelligence", "London media center", 51.507, -0.128, "world-news", "macro-political-risk", ["world-news", "geopolitics", "conflict"], ["earth.gdelt-global-news-events", "earth.bbc-world-news"]),
+    rss_news_source("earth.guardian-business-news", "Guardian Business News", "Guardian business, economics, markets, energy, labor, and trade headlines correlated with macro and commodity layers.", "https://www.theguardian.com/uk/business/rss", "economic", "London financial center", 51.507, -0.128, "business-news", "multi-asset", ["business", "markets", "trade", "energy"], ["earth.bbc-business-news", "earth.google-news-europe-markets"]),
+    rss_news_source("earth.france24-business-news", "France 24 Business News", "France 24 business and economy headlines with European and global market relevance, geocoded when explicit places are mentioned.", "https://www.france24.com/en/business/rss", "economic", "Paris financial center", 48.856, 2.352, "business-news", "multi-asset", ["business", "Europe", "markets", "trade"], ["earth.google-news-europe-markets", "earth.ecb-press"]),
+]
+NEWS_AND_TRADING_SOURCES.extend(OFFICIAL_AND_DIRECT_NEWS_SOURCES)
+NEWS_AND_TRADING_SOURCES.append(treasury_yield_source())
 
 
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)

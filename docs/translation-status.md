@@ -136,6 +136,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - The host store now exposes a Rust-backed floating-stream creation bridge so plugin camera components can pop streams out into the application-owned floating-window system.
 
+- Plugin host-store floating-stream removal and geometry updates now round-trip through Rust state instead of mutating only the JavaScript mirror.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

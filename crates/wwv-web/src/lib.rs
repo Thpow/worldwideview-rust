@@ -9362,6 +9362,41 @@ pub fn add_floating_stream(id: String, stream_url: String, is_iframe: bool, labe
     });
 }
 
+#[wasm_bindgen(js_name = removeFloatingStream)]
+pub fn remove_floating_stream(id: String) {
+    APP_STATE.with(|slot| {
+        let Some(state) = slot.borrow().as_ref().cloned() else {
+            return;
+        };
+        state.borrow_mut().store.remove_floating_stream(&id);
+        state.borrow_mut().floating_stream_playing.remove(&id);
+        render_floating_streams(&state.borrow());
+        sync_host_store_bridge();
+    });
+}
+
+#[wasm_bindgen(js_name = updateFloatingStream)]
+pub fn update_floating_stream(id: String, position: JsValue, size: JsValue) {
+    let parse_pair = |value: JsValue, first: &str, second: &str| -> Option<(f64, f64)> {
+        let value = serde_wasm_bindgen::from_value::<Value>(value).ok()?;
+        Some((value.get(first)?.as_f64()?, value.get(second)?.as_f64()?))
+    };
+    let position = parse_pair(position, "x", "y").map(|(x, y)| state::ScreenPosition { x, y });
+    let size = parse_pair(size, "width", "height")
+        .map(|(width, height)| state::StreamSize { width, height });
+    APP_STATE.with(|slot| {
+        let Some(state) = slot.borrow().as_ref().cloned() else {
+            return;
+        };
+        state
+            .borrow_mut()
+            .store
+            .update_floating_stream(&id, position, size);
+        render_floating_streams(&state.borrow());
+        sync_host_store_bridge();
+    });
+}
+
 #[wasm_bindgen(js_name = pluginDataUpdate)]
 pub fn plugin_data_update(plugin_id: String, entities: JsValue) {
     APP_STATE.with(|slot| {

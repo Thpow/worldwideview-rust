@@ -27,6 +27,8 @@ export function pluginError(plugin_id: string, message: string): void;
 
 export function pluginSettingsJson(plugin_id: string): string;
 
+export function removeFloatingStream(id: string): void;
+
 export function selectEntity(key: string): void;
 
 export function setLayerFetchedAt(plugin_id: string, fetched_at: string): void;
@@ -36,6 +38,8 @@ export function setMapFallback(layer: string): void;
 export function start(): void;
 
 export function updateCamera(lat: number, lon: number, altitude: number, heading: number, pitch: number, roll: number): void;
+
+export function updateFloatingStream(id: string, position: any, size: any): void;
 
 export function updateFps(fps: number): void;
 
@@ -58,21 +62,23 @@ export interface InitOutput {
     readonly pluginDataUpdate: (a: number, b: number, c: any) => void;
     readonly pluginError: (a: number, b: number, c: number, d: number) => void;
     readonly pluginSettingsJson: (a: number, b: number, c: number) => void;
+    readonly removeFloatingStream: (a: number, b: number) => void;
     readonly selectEntity: (a: number, b: number) => void;
     readonly setLayerFetchedAt: (a: number, b: number, c: number, d: number) => void;
     readonly setMapFallback: (a: number, b: number) => void;
     readonly start: () => void;
     readonly updateCamera: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
+    readonly updateFloatingStream: (a: number, b: number, c: any, d: any) => void;
     readonly updateFps: (a: number) => void;
     readonly updateSeederHealth: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_2427: (a: number, b: number, c: number, d: any) => void;
+    readonly __wasm_bindgen_func_elem_2433: (a: number, b: number, c: number, d: any) => void;
     readonly __wasm_bindgen_func_elem_495: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_495_22: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_495_23: (a: number, b: number, c: any) => void;
     readonly __wasm_bindgen_func_elem_495_24: (a: number, b: number, c: any) => void;
     readonly __wasm_bindgen_func_elem_495_25: (a: number, b: number, c: any) => void;
     readonly __wasm_bindgen_func_elem_495_26: (a: number, b: number, c: any) => void;
     readonly __wasm_bindgen_func_elem_495_27: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_495_28: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_495_29: (a: number, b: number, c: any) => void;
     readonly __wasm_bindgen_func_elem_503: (a: number, b: number) => void;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;

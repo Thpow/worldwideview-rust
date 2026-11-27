@@ -10,7 +10,7 @@ CesiumJS is distributed under the Apache License 2.0: https://github.com/CesiumG
 
 ## CesiumJS runtime
 
-The browser shell vendors the CesiumJS 1.109 runtime under `web/vendor/cesium` so the application is self-hosted and its web workers, widgets, textures, and rendering assets resolve same-origin. The upstream Cesium license is preserved at `web/vendor/cesium/LICENSE.md`.
+The browser shell vendors the CesiumJS 1.143 runtime under `web/vendor/cesium` so the application is self-hosted and its web workers, widgets, textures, and rendering assets resolve same-origin. The upstream Cesium license is preserved at `web/vendor/cesium/LICENSE.md`.
 
 ## hls.js
 

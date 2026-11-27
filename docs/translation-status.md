@@ -146,6 +146,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Host-store plugin settings and polling intervals now round-trip through authoritative Rust state, including dynamic-plugin poll rescheduling.
 
+- The vendored browser globe engine now uses Cesium 1.143, matching the upstream package-lock version and improving compatibility with Resium 1.24 host components.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "fred-series",
+    "headers": {
+      "user-agent": "curl/8.0 (compatible; WorldWideView data integration)"
+    },
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO"
+  },
+  "description": "Official FRED DGS3MO series for fred 3-month treasury yield with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.",
+  "format": "declarative",
+  "id": "earth.fred-dgs3mo",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "FRED 3-Month Treasury Yield",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Federal Reserve Washington DC",
+    "anchorLatitude": 38.895,
+    "anchorLongitude": -77.036,
+    "assetClass": "rates",
+    "correlationKeywords": [
+      "Treasuries",
+      "interest-rates",
+      "yield-curve"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://fred.stlouisfed.org/series/DGS3MO",
+    "license": "FRED public graph data; series-specific source terms apply",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.treasury-yield-curve",
+      "earth.federal-reserve-press"
+    ],
+    "theme": "treasuries",
+    "updateStrategy": "poll"
+  }
+}

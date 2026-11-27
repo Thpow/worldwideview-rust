@@ -1,5 +1,6 @@
 pub mod cftc;
 pub mod external;
+pub mod fred;
 pub mod gdelt;
 pub mod iss;
 pub mod market_microstructure;

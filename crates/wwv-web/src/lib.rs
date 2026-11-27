@@ -579,6 +579,27 @@ fn timeline_input(id: &str) -> Option<web_sys::HtmlInputElement> {
         .ok()
 }
 
+fn parse_time_window(value: &str) -> Option<state::TimeWindow> {
+    match value {
+        "1h" => Some(state::TimeWindow::OneHour),
+        "6h" => Some(state::TimeWindow::SixHours),
+        "24h" => Some(state::TimeWindow::TwentyFourHours),
+        "48h" => Some(state::TimeWindow::FortyEightHours),
+        "7d" => Some(state::TimeWindow::SevenDays),
+        _ => None,
+    }
+}
+
+fn time_window_value(window: state::TimeWindow) -> &'static str {
+    match window {
+        state::TimeWindow::OneHour => "1h",
+        state::TimeWindow::SixHours => "6h",
+        state::TimeWindow::TwentyFourHours => "24h",
+        state::TimeWindow::FortyEightHours => "48h",
+        state::TimeWindow::SevenDays => "7d",
+    }
+}
+
 fn render_timeline(state: &FrontendState) {
     let playback = state.store.is_playback_mode;
     if let Some(input) = timeline_input("playbackMode") {
@@ -596,6 +617,12 @@ fn render_timeline(state: &FrontendState) {
             state::TimeWindow::SevenDays => "7d",
         };
         select.set_value(value);
+    }
+    if let Some(select) = document()
+        .get_element_by_id("timeWindowSelect")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlSelectElement>().ok())
+    {
+        select.set_value(time_window_value(state.store.time_window));
     }
     if let Ok(buttons) = document().query_selector_all("[data-time-window]") {
         let current = match state.store.time_window {
@@ -1344,6 +1371,30 @@ fn wire_timeline(state: &Rc<RefCell<FrontendState>>) {
         track.set_oninput(Some(oninput.as_ref().unchecked_ref()));
         oninput.forget();
     }
+}
+
+fn wire_header_time_window(state: &Rc<RefCell<FrontendState>>) {
+    let Some(select) = document()
+        .get_element_by_id("timeWindowSelect")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlSelectElement>().ok())
+    else {
+        return;
+    };
+    let control_state = state.clone();
+    let onchange = Closure::<dyn FnMut()>::new(move || {
+        let Some(window) = document()
+            .get_element_by_id("timeWindowSelect")
+            .and_then(|element| element.dyn_into::<web_sys::HtmlSelectElement>().ok())
+            .and_then(|select| parse_time_window(&select.value()))
+        else {
+            return;
+        };
+        control_state.borrow_mut().store.set_time_window(window);
+        render_timeline(&control_state.borrow());
+        refresh_enabled_dynamic_plugins(&control_state);
+    });
+    select.set_onchange(Some(onchange.as_ref().unchecked_ref()));
+    onchange.forget();
 }
 
 fn search_score(query: &str, text: Option<&str>) -> i32 {
@@ -9505,6 +9556,7 @@ pub fn start() {
     }
     wire_bottom_panel(&state);
     wire_timeline(&state);
+    wire_header_time_window(&state);
     render_timeline(&state.borrow());
     schedule_timeline_tick(state.clone());
     connect(state);

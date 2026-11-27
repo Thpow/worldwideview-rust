@@ -110,6 +110,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Bottom-panel lifecycle now follows upstream more closely: closing panels remain mounted through the 400 ms exit transition, plugin components receive `enabled: false` while closing rather than unmounting immediately, and reopening cancels the stale unmount path.
 
+- Header parity now includes the upstream brand lockup with logo, hub link, alpha badge, geospatial-intelligence subtitle, and a synchronized desktop time-window selector that refreshes dynamic plugins on changes.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

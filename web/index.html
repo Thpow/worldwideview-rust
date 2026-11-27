@@ -12,10 +12,10 @@
     <main id="app">
       <div id="cesiumContainer" aria-label="Interactive 3D globe"><div id="pluginGlobeHost" class="plugin-globe-host"></div></div>
       <header class="hud topbar">
-        <div>
-          <p class="eyebrow">WorldWideView Rust</p>
-          <h1>Global intelligence globe</h1>
-        </div>
+        <a class="header-brand" href="https://worldwideview.dev" target="_blank" rel="noopener noreferrer">
+          <img src="/logo/logo-icon.svg" alt="WorldWideView logo" width="22" height="22" />
+          <span class="header-brand__text"><span class="header-brand__title">WORLD WIDE VIEW</span><span class="alpha-badge">ALPHA</span><span class="header-brand__subtitle">Geospatial Intelligence</span></span>
+        </a>
         <div class="search-bar">
           <input id="searchInput" type="text" autocomplete="off" placeholder="Search places, addresses, flights..." aria-label="Search" />
           <div id="searchDropdown" class="search-dropdown hidden"></div>
@@ -24,6 +24,7 @@
           <button id="region-global" data-region-preset="global" type="button">Global</button><button id="region-americas" data-region-preset="americas" type="button">Americas</button><button id="region-europe" data-region-preset="europe" type="button">Europe</button><button id="region-mena" data-region-preset="mena" type="button">MENA</button><button id="region-asiaPacific" data-region-preset="asiaPacific" type="button">Asia</button><button id="region-africa" data-region-preset="africa" type="button">Africa</button><button id="region-oceania" data-region-preset="oceania" type="button">Oceania</button><button id="region-arctic" data-region-preset="arctic" type="button">Arctic</button>
         </nav>
         <div class="status">
+          <select id="timeWindowSelect" class="theme-select" aria-label="Time window"><option value="1h">1h</option><option value="6h">6h</option><option value="24h" selected>24h</option><option value="48h">48h</option><option value="7d">7d</option></select>
           <select id="themeSelect" class="theme-select" aria-label="Theme"><option value="dark">Dark</option><option value="black" selected>Black</option><option value="light">Light</option><option value="legacy">Legacy</option><option value="tactical">Tactical</option></select><button id="alertsButton" class="alerts-button" type="button" aria-label="Alerts">Alerts<span id="alertBadge" class="alert-badge hidden">0</span></button>
           <button id="authButton" class="auth-button" type="button">Sign in</button><button id="signOutButton" class="auth-button hidden" type="button" title="Sign Out">Sign Out</button>
           <span id="connectionDot" class="dot offline"></span>
@@ -221,8 +222,8 @@
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
     <script src="/vendor/hls/hls.min.js"></script>
-    <script src="/cesium-bridge.js?v=0.141.0"></script>
+    <script src="/cesium-bridge.js?v=0.142.0"></script>
     <script src="/api/public-config.js"></script>
-    <script type="module" src="/app.js?v=0.141.0"></script>
+    <script type="module" src="/app.js?v=0.142.0"></script>
   </body>
 </html>

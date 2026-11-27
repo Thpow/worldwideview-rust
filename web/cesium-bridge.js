@@ -841,6 +841,78 @@ function pickedKey(picked) {
   return id && typeof id.wwvKey === "string" ? id.wwvKey : null;
 }
 
+function pickedKeyAtPosition(position) {
+  if (!viewer || viewer.isDestroyed()) return null;
+  if (typeof viewer.scene.drillPick === "function") {
+    const picks = viewer.scene.drillPick(position, 16) || [];
+    for (const picked of picks) {
+      const key = pickedKey(picked);
+      if (key) return key;
+    }
+  }
+  return pickedKey(viewer.scene.pick(position));
+}
+
+function worldToWindow(position) {
+  const transforms = Cesium.SceneTransforms;
+  const project = transforms?.worldToWindowCoordinates || transforms?.wgs84ToWindowCoordinates;
+  return project ? project.call(transforms, viewer.scene, position) : null;
+}
+
+function screenCandidate(item, visible) {
+  if (!item?.posRef || !item.primitive) return null;
+  const screen = worldToWindow(item.posRef);
+  if (!screen) return null;
+  const offset = item.primitive.pixelOffset;
+  return {
+    key: item.key,
+    x: screen.x + (offset?.x || 0),
+    y: screen.y + (offset?.y || 0),
+    visible,
+  };
+}
+
+function findEntityKeyByScreenDistance(position) {
+  const candidates = [];
+  const stackedKeys = new Set();
+  for (const stack of stacks.values()) {
+    for (const child of stack.children) stackedKeys.add(child.key);
+    if (stack.state === "collapsed" || stack.state === "collapsing") {
+      const candidate = screenCandidate(stack.hubItem, !stack.hubItem._occluded);
+      if (candidate) candidates.push(candidate);
+      continue;
+    }
+    for (const child of stack.children) {
+      const candidate = screenCandidate(child, !child._occluded && child.primitive?.show !== false);
+      if (candidate) candidates.push(candidate);
+    }
+  }
+  for (const item of rendered.values()) {
+    if (stackedKeys.has(item.key)) continue;
+    const candidate = screenCandidate(item, !item._occluded && item.primitive?.show !== false);
+    if (candidate) candidates.push(candidate);
+  }
+  let nearest = null;
+  let nearestSquared = 20 * 20;
+  for (const candidate of candidates) {
+    if (!candidate.visible) continue;
+    const dx = candidate.x - position.x;
+    const dy = candidate.y - position.y;
+    const distanceSquared = dx * dx + dy * dy;
+    if (distanceSquared < nearestSquared) {
+      nearestSquared = distanceSquared;
+      nearest = candidate.key;
+    }
+  }
+  return nearest;
+}
+
+function pickEntityKey(position, allowProximity) {
+  const key = pickedKeyAtPosition(position);
+  if (key || !allowProximity) return key;
+  return findEntityKeyByScreenDistance(position);
+}
+
 function upsertPrimitive(row) {
   const entity = row.entity;
   if (!entity || !Number.isFinite(entity.latitude) || !Number.isFinite(entity.longitude)) return;
@@ -1468,20 +1540,32 @@ window.WwvCesiumBridge = {
     setTimeout(reportCamera, 1000);
     const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
     handler.setInputAction((movement) => {
-      const key = pickedKey(viewer.scene.pick(movement.position));
+      const key = pickEntityKey(movement.position, true);
       handleEntityClick(key || "");
     }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
-    let lastHover = 0;
+    let hoverRequestId = 0;
+    let hoverTimeout = null;
+    let isDragging = false;
+    viewer.camera.moveStart.addEventListener(() => { isDragging = true; });
+    viewer.camera.moveEnd.addEventListener(() => { isDragging = false; });
     handler.setInputAction((movement) => {
-      const now = performance.now();
-      if (now - lastHover < 80) return;
-      lastHover = now;
-      const key = pickedKey(viewer.scene.pick(movement.endPosition));
-      if (key !== hoveredKey) {
-        hoveredKey = key;
-        refreshHighlights();
-      }
-      window.WwvWasmBridge?.hoverEntity?.(key || "", movement.endPosition.x, movement.endPosition.y);
+      const pos = { x: movement.endPosition.x, y: movement.endPosition.y };
+      if (hoveredKey) window.WwvWasmBridge?.hoverEntity?.(hoveredKey, pos.x, pos.y);
+      if (viewer.scene.mode === Cesium.SceneMode.MORPHING || isDragging) return;
+      hoverRequestId += 1;
+      const requestId = hoverRequestId;
+      clearTimeout(hoverTimeout);
+      hoverTimeout = setTimeout(() => {
+        if (requestId !== hoverRequestId || isDragging || viewer.isDestroyed()) return;
+        const key = pickEntityKey(pos, false);
+        if (key !== hoveredKey) {
+          hoveredKey = key;
+          viewer.scene.canvas.style.cursor = key ? "pointer" : "default";
+          refreshHighlights();
+          window.WwvWasmBridge?.hoverEntity?.(key || "", pos.x, pos.y);
+          viewer.scene.requestRender();
+        }
+      }, 60);
     }, Cesium.ScreenSpaceEventType.MOUSE_MOVE);
   },
   syncEntities(rows) {

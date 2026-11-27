@@ -106,6 +106,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - PluginContext environment and engine URLs now follow upstream more closely: server `NEXT_PUBLIC_WWV_PLUGIN_*` variables are injected into browser plugin contexts with the prefix stripped, and `apiBaseUrl`/`getEngineUrl` derive HTTP(S) base URLs from the resolved plugin websocket stream URL.
 
+- Globe interaction now follows upstream picking more closely: click resolution uses front-to-back drill picking plus a 20 px screen-space proximity fallback that understands collapsed hubs and expanded spider-stack offsets, while hover uses cheap native picking with a 60 ms debounce, camera-drag suppression, pointer cursor updates, and live position updates.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

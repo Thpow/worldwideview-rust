@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.hellenicshippingnews.com/feed/"
+  },
+  "description": "Hellenic Shipping News dry bulk, tanker, container, port, commodity, and maritime-market headlines for trading correlation.",
+  "format": "declarative",
+  "id": "earth.hellenic-shipping-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Hellenic Shipping News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Piraeus shipping center",
+    "anchorLatitude": 37.941,
+    "anchorLongitude": 23.647,
+    "assetClass": "freight-shipping",
+    "correlationKeywords": [
+      "shipping",
+      "dry-bulk",
+      "tankers",
+      "containers",
+      "ports"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.hellenicshippingnews.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.digitraffic-ais-vessels",
+      "earth.cftc-wheat-positioning",
+      "earth.oilprice-energy-news"
+    ],
+    "theme": "shipping",
+    "updateStrategy": "poll"
+  }
+}

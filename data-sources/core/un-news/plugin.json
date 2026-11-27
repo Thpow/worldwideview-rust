@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml"
+  },
+  "description": "United Nations global humanitarian, conflict, development, climate, and food-security news correlated with disaster and conflict layers.",
+  "format": "declarative",
+  "id": "earth.un-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "United Nations World News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "United Nations New York",
+    "anchorLatitude": 40.749,
+    "anchorLongitude": -73.968,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "United-Nations",
+      "humanitarian",
+      "conflict",
+      "food-security"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.un.org/feed/subscribe/en/news",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.gdacs-alerts",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "world-news",
+    "updateStrategy": "poll"
+  }
+}

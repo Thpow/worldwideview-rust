@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://timesofindia.indiatimes.com/rssfeeds/1898055.cms"
+  },
+  "description": "Times of India business, markets, energy, infrastructure, and trade headlines correlated with India and commodity-market exposure.",
+  "format": "declarative",
+  "id": "earth.times-of-india-business-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Times of India Business News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Mumbai financial center",
+    "anchorLatitude": 19.076,
+    "anchorLongitude": 72.877,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "India",
+      "business",
+      "markets",
+      "energy"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://timesofindia.indiatimes.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-energy-commodities",
+      "earth.hindu-business-news"
+    ],
+    "theme": "business-news",
+    "updateStrategy": "poll"
+  }
+}

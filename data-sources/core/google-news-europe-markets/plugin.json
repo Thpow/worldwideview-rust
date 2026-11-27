@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.google.com/rss/search?q=Europe+markets+economy+energy+policy+defense+trade+supply+chain+ECB&hl=en-US&gl=US&ceid=US:en"
+  },
+  "description": "European markets, energy, policy, defense, trade, supply-chain, and macroeconomic headlines with city/country geocoding for cross-asset correlation.",
+  "format": "declarative",
+  "id": "earth.google-news-europe-markets",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Google News Europe Market Headlines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Frankfurt financial center",
+    "anchorLatitude": 50.11,
+    "anchorLongitude": 8.682,
+    "assetClass": "regional-multi-asset",
+    "correlationKeywords": [
+      "Europe",
+      "ECB",
+      "energy",
+      "defense",
+      "trade"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.google.com/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.gdelt-global-news-events",
+      "earth.digitraffic-ais-vessels",
+      "earth.digitraffic-road-traffic-messages"
+    ],
+    "theme": "europe-markets",
+    "updateStrategy": "poll"
+  }
+}

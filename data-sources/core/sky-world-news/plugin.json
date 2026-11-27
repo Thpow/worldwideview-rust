@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://feeds.skynews.com/feeds/rss/world.xml"
+  },
+  "description": "Sky News world headlines geocoded from explicit place mentions for geopolitical risk and cross-market correlation.",
+  "format": "declarative",
+  "id": "earth.sky-world-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Sky News World",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "London media center",
+    "anchorLatitude": 51.507,
+    "anchorLongitude": -0.128,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "world-news",
+      "geopolitics",
+      "United-Kingdom"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://feeds.skynews.com/feeds",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.bbc-world-news",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "world-news",
+    "updateStrategy": "poll"
+  }
+}

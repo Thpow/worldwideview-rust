@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.google.com/rss/search?q=Russia+Ukraine+war+sanctions+grain+energy+Black+Sea+shipping+military&hl=en-US&gl=US&ceid=US:en"
+  },
+  "description": "Russia-Ukraine war, sanctions, grain, energy, Black Sea shipping, military, and reconstruction headlines correlated with conflict, commodity, shipping, and military-aircraft layers.",
+  "format": "declarative",
+  "id": "earth.google-news-russia-ukraine-war",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Google News Russia-Ukraine War Headlines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Kyiv",
+    "anchorLatitude": 50.45,
+    "anchorLongitude": 30.523,
+    "assetClass": "conflict-commodity-risk",
+    "correlationKeywords": [
+      "Russia",
+      "Ukraine",
+      "grain",
+      "Black-Sea",
+      "sanctions",
+      "energy"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.google.com/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.gdelt-global-news-events",
+      "earth.adsb-military-aircraft",
+      "earth.google-news-agriculture-food",
+      "earth.google-news-energy-commodities"
+    ],
+    "theme": "russia-ukraine-war",
+    "updateStrategy": "poll"
+  }
+}

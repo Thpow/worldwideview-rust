@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.france24.com/en/business/rss"
+  },
+  "description": "France 24 business and economy headlines with European and global market relevance, geocoded when explicit places are mentioned.",
+  "format": "declarative",
+  "id": "earth.france24-business-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "France 24 Business News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Paris financial center",
+    "anchorLatitude": 48.856,
+    "anchorLongitude": 2.352,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "business",
+      "Europe",
+      "markets",
+      "trade"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.france24.com/en",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-europe-markets",
+      "earth.ecb-press"
+    ],
+    "theme": "business-news",
+    "updateStrategy": "poll"
+  }
+}

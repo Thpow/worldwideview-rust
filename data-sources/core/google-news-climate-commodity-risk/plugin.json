@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.google.com/rss/search?q=extreme+weather+drought+flood+wildfire+crop+energy+demand+climate+disruption+commodities&hl=en-US&gl=US&ceid=US:en"
+  },
+  "description": "Extreme weather, drought, flood, wildfire, crop, energy-demand, and climate-disruption headlines correlated with disaster, weather, agriculture, energy, and shipping layers.",
+  "format": "declarative",
+  "id": "earth.google-news-climate-commodity-risk",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Google News Climate and Commodity Risk Headlines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Geneva climate and risk center",
+    "anchorLatitude": 46.204,
+    "anchorLongitude": 6.143,
+    "assetClass": "weather-commodity-risk",
+    "correlationKeywords": [
+      "drought",
+      "flood",
+      "wildfire",
+      "crops",
+      "energy-demand",
+      "climate"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.google.com/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.gdacs-alerts",
+      "earth.nasa-eonet-events",
+      "earth.noaa-nws-active-alerts",
+      "earth.smithsonian-volcanic-activity"
+    ],
+    "theme": "climate-commodity-risk",
+    "updateStrategy": "poll"
+  }
+}

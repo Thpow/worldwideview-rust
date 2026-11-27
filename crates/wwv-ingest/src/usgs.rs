@@ -67,6 +67,7 @@ impl UsgsEarthquakeSource {
                 mcp_tools: vec![],
                 mcp_capabilities: vec!["point-layer".into(), "natural-disaster".into()],
                 local_data: vec![],
+                source_metadata: None,
             },
         }
     }

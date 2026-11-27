@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "gdelt-events",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://data.gdeltproject.org/gdeltv2/lastupdate.txt"
+  },
+  "description": "Fifteen-minute GDELT Event Database snapshots covering global news events with action locations, actors, CAMEO event families, tone, mention/article counts, source URLs, and conflict/cooperation scoring for cross-layer trading correlation.",
+  "format": "declarative",
+  "id": "earth.gdelt-global-news-events",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation",
+    "geolocated-events"
+  ],
+  "name": "GDELT Global Geolocated News Events",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1500
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "news",
+      "conflict",
+      "diplomacy",
+      "protests",
+      "sanctions",
+      "supply-chain-risk"
+    ],
+    "eventGeography": "native-action-actor-coordinates",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.gdeltproject.org/",
+    "license": "GDELT open data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-geopolitical-risk",
+      "earth.google-news-shipping-supply-chain",
+      "earth.google-news-energy-commodities"
+    ],
+    "theme": "global-geolocated-news",
+    "updateStrategy": "poll"
+  }
+}

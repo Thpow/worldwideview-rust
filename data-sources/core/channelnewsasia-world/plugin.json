@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.channelnewsasia.com/rssfeeds/8395884"
+  },
+  "description": "Channel NewsAsia world headlines geocoded from explicit place mentions for Southeast Asian and Asia-Pacific macro/political coverage.",
+  "format": "declarative",
+  "id": "earth.channelnewsasia-world",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Channel NewsAsia World",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Singapore media center",
+    "anchorLatitude": 1.352,
+    "anchorLongitude": 103.82,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "Asia-Pacific",
+      "Singapore",
+      "geopolitics"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.channelnewsasia.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-asia-pacific-markets",
+      "earth.adsb-singapore-cargo-traffic"
+    ],
+    "theme": "world-news",
+    "updateStrategy": "poll"
+  }
+}

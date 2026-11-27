@@ -14,6 +14,21 @@ pub struct EntityStore {
     inner: Arc<RwLock<HashMap<String, HashMap<String, GeoEntity>>>>,
 }
 
+fn property_matches(value: &serde_json::Value, query: &str) -> bool {
+    match value {
+        serde_json::Value::String(text) => text.to_ascii_lowercase().contains(query),
+        serde_json::Value::Number(number) => number.to_string().contains(query),
+        serde_json::Value::Bool(flag) => flag.to_string().contains(query),
+        serde_json::Value::Array(values) => {
+            values.iter().any(|value| property_matches(value, query))
+        }
+        serde_json::Value::Object(object) => object.iter().any(|(key, value)| {
+            key.to_ascii_lowercase().contains(query) || property_matches(value, query)
+        }),
+        serde_json::Value::Null => false,
+    }
+}
+
 impl EntityStore {
     pub fn upsert(&self, entity: GeoEntity) {
         let mut guard = self.inner.write().expect("entity store poisoned");
@@ -82,6 +97,9 @@ impl EntityStore {
                         .unwrap_or_default()
                         .to_ascii_lowercase()
                         .contains(&query)
+                    || entity.properties.iter().any(|(key, value)| {
+                        key != "correlationModel" && property_matches(value, &query)
+                    })
             })
             .cloned()
             .collect()
@@ -135,5 +153,18 @@ mod tests {
         store.upsert(e);
         assert_eq!(store.search("rale", None).len(), 1);
         assert_eq!(store.search("zz", None).len(), 0);
+    }
+
+    #[test]
+    fn search_matches_nested_correlation_properties() {
+        let store = EntityStore::default();
+        let mut e = entity("news", "x", 1.0);
+        e.properties.insert(
+            "correlationKeys".into(),
+            serde_json::json!(["keyword:crude-oil", "place:IR"]),
+        );
+        store.upsert(e);
+        assert_eq!(store.search("crude-oil", None).len(), 1);
+        assert_eq!(store.search("place:ir", None).len(), 1);
     }
 }

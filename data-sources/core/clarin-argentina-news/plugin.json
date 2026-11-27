@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.clarin.com/rss/lo-ultimo/"
+  },
+  "description": "Clarin latest Argentina headlines in Spanish with transparent location inference for South American macro and political-risk coverage.",
+  "format": "declarative",
+  "id": "earth.clarin-argentina-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Clarin Argentina Latest News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Buenos Aires media center",
+    "anchorLatitude": -34.603,
+    "anchorLongitude": -58.381,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "Argentina",
+      "Latin-America",
+      "geopolitics"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.clarin.com/rss",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-latin-america-commodities",
+      "earth.g1-brazil-news"
+    ],
+    "theme": "world-news",
+    "updateStrategy": "poll"
+  }
+}

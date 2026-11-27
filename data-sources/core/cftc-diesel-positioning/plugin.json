@@ -1,0 +1,69 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "cftc-cot-socrata",
+    "headers": {
+      "accept": "text/plain,text/csv,*/*",
+      "accept-language": "en-US,en;q=0.9",
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://publicreporting.cftc.gov/resource/rxbv-e226.json?%24limit=50&%24order=report_date_as_yyyy_mm_dd+DESC&%24where=%28%28lower%28market_and_exchange_names%29+like+%27%25ny+harbor+ulsd+-%25%27%29+OR+%28lower%28market_and_exchange_names%29+like+%27%25%232+heating+oil%2C+ny+harbor-ulsd+-%25%27%29%29+AND+%28futonly_or_combined%3D%27FutOnly%27%29"
+  },
+  "description": "Weekly CFTC futures-only commitments-of-traders positioning for NY HARBOR ULSD -, #2 HEATING OIL, NY HARBOR-ULSD - contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.",
+  "format": "declarative",
+  "id": "earth.cftc-diesel-positioning",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "CFTC NY Harbor Diesel Futures Positioning",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 20
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York Mercantile Exchange",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "energy-commodity",
+    "correlationKeywords": [
+      "diesel",
+      "heating-oil",
+      "refined-products",
+      "positioning"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+    "license": "US government public data",
+    "marketFilters": [
+      "NY HARBOR ULSD -",
+      "#2 HEATING OIL, NY HARBOR-ULSD -"
+    ],
+    "packageVersion": 1,
+    "positioningBasis": "futures-only",
+    "relatedLayers": [
+      "earth.keylevels-wti-crude",
+      "earth.options-energy-xle"
+    ],
+    "reportType": "disaggregated-futures",
+    "theme": "futures-positioning",
+    "updateStrategy": "poll"
+  }
+}

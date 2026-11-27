@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.google.com/rss/search?q=agriculture+wheat+corn+soybeans+food+prices+fertilizer+harvest+drought&hl=en-US&gl=US&ceid=US:en"
+  },
+  "description": "Wheat, corn, soybean, food-price, fertilizer, harvest, drought, and agricultural-trade headlines correlated with weather, disaster, shipping, and commodity key-level layers.",
+  "format": "declarative",
+  "id": "earth.google-news-agriculture-food",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Google News Agriculture and Food Headlines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Chicago Board of Trade",
+    "anchorLatitude": 41.878,
+    "anchorLongitude": -87.632,
+    "assetClass": "agricultural-commodity",
+    "correlationKeywords": [
+      "wheat",
+      "corn",
+      "soybeans",
+      "food",
+      "fertilizer",
+      "drought"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.google.com/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.gdacs-alerts",
+      "earth.noaa-nws-active-alerts",
+      "earth.google-news-shipping-supply-chain"
+    ],
+    "theme": "agriculture-food",
+    "updateStrategy": "poll"
+  }
+}

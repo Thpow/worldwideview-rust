@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.aljazeera.com/xml/rss/all.xml"
+  },
+  "description": "Al Jazeera world headlines with explicit-place geocoding for geopolitical, conflict, energy, and supply-chain risk correlation.",
+  "format": "declarative",
+  "id": "earth.aljazeera-world-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Al Jazeera World News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Doha media center",
+    "anchorLatitude": 25.285,
+    "anchorLongitude": 51.531,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "geopolitics",
+      "conflict",
+      "energy-security"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.aljazeera.com/xml",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.gdelt-global-news-events",
+      "earth.google-news-geopolitical-risk"
+    ],
+    "theme": "world-news",
+    "updateStrategy": "poll"
+  }
+}

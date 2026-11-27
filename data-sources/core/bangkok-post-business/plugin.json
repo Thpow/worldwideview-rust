@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.bangkokpost.com/rss/data/business.xml"
+  },
+  "description": "Bangkok Post business headlines covering Thai and Southeast Asian markets, tourism, energy, trade, and supply chains.",
+  "format": "declarative",
+  "id": "earth.bangkok-post-business",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Bangkok Post Business News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Bangkok financial center",
+    "anchorLatitude": 13.756,
+    "anchorLongitude": 100.501,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "Thailand",
+      "Asia-Pacific",
+      "trade",
+      "tourism"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.bangkokpost.com/rss",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.channelnewsasia-business",
+      "earth.google-news-asia-pacific-markets"
+    ],
+    "theme": "business-news",
+    "updateStrategy": "poll"
+  }
+}

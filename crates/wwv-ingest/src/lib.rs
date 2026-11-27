@@ -1,9 +1,17 @@
+pub mod cftc;
 pub mod external;
+pub mod fred;
+pub mod gdelt;
 pub mod iss;
+pub mod market_microstructure;
+pub mod news;
+pub mod news_geo;
 pub mod scheduler;
 pub mod support;
+pub mod treasury;
 pub mod usgs;
 pub mod xml_feeds;
+pub mod yahoo;
 
 use async_trait::async_trait;
 use wwv_core::{GeoEntity, PluginManifest};

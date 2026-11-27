@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "yahoo-options",
+    "method": "GET",
+    "pollInterval": 1800000,
+    "url": "https://query1.finance.yahoo.com/v7/finance/options/MSTR"
+  },
+  "description": "Nearest-expiry options positioning for MSTR: open-interest support/resistance, max pain, put/call ratios, ATM implied volatility, expected move, and options key levels for market-structure analysis (MSA).",
+  "format": "declarative",
+  "id": "earth.options-microstrategy",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "MSTR Options Positioning",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Tysons technology center",
+    "anchorLatitude": 38.918,
+    "anchorLongitude": -77.231,
+    "assetClass": "single-stock",
+    "correlationKeywords": [
+      "MicroStrategy",
+      "Bitcoin",
+      "crypto",
+      "volatility"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://finance.yahoo.com/quote/MSTR/options/",
+    "license": "public Yahoo Finance options API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-bitcoin",
+      "earth.deribit-bitcoin-options"
+    ],
+    "theme": "options-positioning",
+    "updateStrategy": "poll"
+  }
+}

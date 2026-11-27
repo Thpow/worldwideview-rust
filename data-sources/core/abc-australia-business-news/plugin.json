@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.abc.net.au/news/feed/51892/rss.xml"
+  },
+  "description": "Australian business, commodity, energy, labor, and trade headlines correlated with Asia-Pacific and bulk-commodity markets.",
+  "format": "declarative",
+  "id": "earth.abc-australia-business-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ABC Australia Business News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Sydney financial center",
+    "anchorLatitude": -33.868,
+    "anchorLongitude": 151.209,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "business",
+      "Australia",
+      "commodities",
+      "Asia-Pacific"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.abc.net.au/news/feed",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.rba-media-releases",
+      "earth.cftc-copper-positioning"
+    ],
+    "theme": "business-news",
+    "updateStrategy": "poll"
+  }
+}

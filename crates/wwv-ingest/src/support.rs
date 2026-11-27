@@ -1,9 +1,9 @@
 use crate::{EntitySource, IngestError};
 use async_trait::async_trait;
-use chrono::{DateTime, NaiveDate, NaiveDateTime, Utc};
+use chrono::{DateTime, Datelike, NaiveDate, NaiveDateTime, Utc};
 use serde_json::{Map, Value};
 use std::borrow::Cow;
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 use wwv_core::{
     DataSourceConfig, GeoEntity, PluginCategory, PluginFormat, PluginManifest, PluginType,
     RenderingConfig, TrustTier,
@@ -67,6 +67,7 @@ pub fn builtin_manifest(
         mcp_tools: vec![],
         mcp_capabilities: vec!["point-layer".into(), category.as_str().into()],
         local_data: vec![],
+        source_metadata: None,
     }
 }
 
@@ -80,11 +81,13 @@ pub struct HttpSource {
     headers: Vec<(String, String)>,
 }
 
-impl HttpSource {
-    pub fn new(url: impl Into<String>, manifest: PluginManifest, parser: BytesParser) -> Self {
-        Self {
-            client: reqwest::Client::builder()
+fn shared_http_client() -> reqwest::Client {
+    static CLIENT: OnceLock<reqwest::Client> = OnceLock::new();
+    CLIENT
+        .get_or_init(|| {
+            reqwest::Client::builder()
                 .user_agent(concat!("WorldWideView-Rust/", env!("CARGO_PKG_VERSION")))
+                .cookie_store(true)
                 .timeout(std::time::Duration::from_millis(
                     std::env::var("WWV_SOURCE_HTTP_TIMEOUT_MS")
                         .ok()
@@ -92,7 +95,20 @@ impl HttpSource {
                         .unwrap_or(30_000),
                 ))
                 .build()
-                .unwrap_or_else(|_| reqwest::Client::new()),
+                .unwrap_or_else(|_| reqwest::Client::new())
+        })
+        .clone()
+}
+
+fn yahoo_crumb_cache() -> &'static tokio::sync::Mutex<Option<String>> {
+    static CACHE: OnceLock<tokio::sync::Mutex<Option<String>>> = OnceLock::new();
+    CACHE.get_or_init(|| tokio::sync::Mutex::new(None))
+}
+
+impl HttpSource {
+    pub fn new(url: impl Into<String>, manifest: PluginManifest, parser: BytesParser) -> Self {
+        Self {
+            client: shared_http_client(),
             url: url.into(),
             manifest,
             parser,
@@ -104,6 +120,85 @@ impl HttpSource {
         self.headers.push((name.into(), value.into()));
         self
     }
+
+    async fn fetch_bytes(&self, url: &str) -> Result<Vec<u8>, IngestError> {
+        let mut request = self.client.get(url);
+        for (name, value) in &self.headers {
+            request = request.header(name, value);
+        }
+        Ok(request
+            .send()
+            .await?
+            .error_for_status()?
+            .bytes()
+            .await?
+            .to_vec())
+    }
+
+    async fn prepare_yahoo_options_url(&self) -> Result<String, IngestError> {
+        let mut cached = yahoo_crumb_cache().lock().await;
+        if cached.is_none() {
+            // Yahoo sets the required consent cookies even though fc.yahoo.com itself
+            // returns a 404 response body, so intentionally do not error-for-status here.
+            let _ = self
+                .client
+                .get("https://fc.yahoo.com")
+                .header("user-agent", "Mozilla/5.0")
+                .send()
+                .await;
+            let mut last_error = None;
+            for host in ["query1.finance.yahoo.com", "query2.finance.yahoo.com"] {
+                let url = format!("https://{host}/v1/test/getcrumb");
+                let result = self
+                    .client
+                    .get(&url)
+                    .header("user-agent", "Mozilla/5.0")
+                    .send()
+                    .await;
+                match result {
+                    Ok(response) if response.status().is_success() => {
+                        let crumb = response
+                            .text()
+                            .await
+                            .map_err(IngestError::Http)?
+                            .trim()
+                            .to_owned();
+                        if !crumb.is_empty() {
+                            *cached = Some(crumb);
+                            break;
+                        }
+                    }
+                    Ok(response) => {
+                        last_error = Some(format!("{} returned {}", url, response.status()));
+                    }
+                    Err(error) => last_error = Some(error.to_string()),
+                }
+            }
+            if cached.is_none() {
+                return Err(IngestError::Malformed(format!(
+                    "Yahoo did not return an options crumb: {}",
+                    last_error.unwrap_or_else(|| "empty response".into())
+                )));
+            }
+        }
+        let crumb = cached.as_deref().unwrap_or_default();
+        let separator = if self.url.contains('?') { '&' } else { '?' };
+        Ok(format!(
+            "{}{separator}crumb={}",
+            self.url,
+            urlencoding::encode(crumb)
+        ))
+    }
+}
+
+fn render_url_template(url: &str) -> Cow<'_, str> {
+    if !url.contains("{year}") {
+        return Cow::Borrowed(url);
+    }
+    // At the UTC year boundary it is still the prior evening in US Eastern time;
+    // Treasury archives are organized by the US calendar year.
+    let year = (Utc::now() - chrono::Duration::hours(5)).year().to_string();
+    Cow::Owned(url.replace("{year}", &year))
 }
 
 #[async_trait]
@@ -113,11 +208,37 @@ impl EntitySource for HttpSource {
     }
 
     async fn fetch_entities(&self) -> Result<Vec<GeoEntity>, IngestError> {
-        let mut request = self.client.get(&self.url);
-        for (name, value) in &self.headers {
-            request = request.header(name, value);
+        let format = self
+            .manifest
+            .data_source
+            .as_ref()
+            .map(|source| source.format.to_ascii_lowercase())
+            .unwrap_or_default();
+        let mut bytes = if format == "yahoo-options" {
+            let url = self.prepare_yahoo_options_url().await?;
+            match self.fetch_bytes(&url).await {
+                Ok(bytes) => bytes,
+                Err(IngestError::Http(error))
+                    if matches!(
+                        error.status(),
+                        Some(reqwest::StatusCode::UNAUTHORIZED | reqwest::StatusCode::FORBIDDEN)
+                    ) =>
+                {
+                    *yahoo_crumb_cache().lock().await = None;
+                    let retry_url = self.prepare_yahoo_options_url().await?;
+                    self.fetch_bytes(&retry_url).await?
+                }
+                Err(error) => return Err(error),
+            }
+        } else {
+            self.fetch_bytes(render_url_template(&self.url).as_ref())
+                .await?
+        };
+        if format == "gdelt-events" {
+            if let Some(url) = crate::gdelt::latest_export_url(&bytes) {
+                bytes = self.fetch_bytes(&url).await?;
+            }
         }
-        let bytes = request.send().await?.error_for_status()?.bytes().await?;
         (self.parser)(&bytes)
     }
 }
@@ -166,6 +287,11 @@ pub fn parse_timestamp_str(raw: &str) -> Option<DateTime<Utc>> {
     }
     if let Ok(timestamp) = DateTime::parse_from_rfc3339(raw) {
         return Some(timestamp.with_timezone(&Utc));
+    }
+    for format in ["%Y-%m-%dT%H:%M%:z", "%Y-%m-%dT%H:%M%z"] {
+        if let Ok(timestamp) = DateTime::parse_from_str(raw, format) {
+            return Some(timestamp.with_timezone(&Utc));
+        }
     }
     for format in [
         "%Y-%m-%dT%H:%M:%S%.f",
@@ -965,5 +1091,24 @@ mod tests {
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].latitude, 10.5);
         assert_eq!(entities[0].longitude, -20.25);
+    }
+}
+
+#[cfg(test)]
+mod url_template_tests {
+    use super::*;
+
+    #[test]
+    fn rendered_templates_roll_forward() {
+        let rendered = render_url_template("https://example.test/{year}/data").into_owned();
+        assert!(!rendered.contains("{year}"));
+        let unchanged = render_url_template("https://example.test/data");
+        assert!(matches!(unchanged, Cow::Borrowed(_)));
+    }
+
+    #[test]
+    fn parses_offset_timestamp_without_seconds() {
+        let parsed = parse_timestamp_str("2026-11-06T10:45+11:00").unwrap();
+        assert_eq!(parsed.to_rfc3339(), "2026-11-05T23:45:00+00:00");
     }
 }

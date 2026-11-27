@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.abc.net.au/news/feed/104217382/rss.xml"
+  },
+  "description": "Australian Broadcasting Corporation world headlines geocoded from explicit place mentions for Asia-Pacific geopolitical risk coverage.",
+  "format": "declarative",
+  "id": "earth.abc-australia-world-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ABC Australia World News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Sydney media center",
+    "anchorLatitude": -33.868,
+    "anchorLongitude": 151.209,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "world-news",
+      "Asia-Pacific",
+      "Australia"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.abc.net.au/news/feed",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.rba-media-releases",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "world-news",
+    "updateStrategy": "poll"
+  }
+}

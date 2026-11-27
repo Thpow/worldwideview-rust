@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "yahoo-news",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://query1.finance.yahoo.com/v1/finance/search?q=CL%3DF&newsCount=20&quotesCount=0"
+  },
+  "description": "Yahoo Finance crude-oil futures headlines correlated with shipping, energy, conflict, and key-level layers.",
+  "format": "declarative",
+  "id": "earth.yahoo-news-crude-oil",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Yahoo Finance Crude Oil News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 20
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York Mercantile Exchange",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "energy-commodity",
+    "correlationKeywords": [
+      "crude-oil",
+      "WTI",
+      "energy",
+      "OPEC"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://finance.yahoo.com/news/",
+    "license": "public API response; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-energy-commodities",
+      "earth.digitraffic-ais-vessels"
+    ],
+    "theme": "crude-oil",
+    "updateStrategy": "poll"
+  }
+}

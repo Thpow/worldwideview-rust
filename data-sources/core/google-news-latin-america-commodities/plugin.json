@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.google.com/rss/search?q=Latin+America+markets+mining+agriculture+energy+politics+logistics+commodities+Brazil+Argentina+Chile+Peru&hl=en-US&gl=US&ceid=US:en"
+  },
+  "description": "Latin American markets, mining, agriculture, energy, politics, logistics, and commodity-export headlines correlated with mineral sites, crops, and shipping.",
+  "format": "declarative",
+  "id": "earth.google-news-latin-america-commodities",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Google News Latin America Commodity Headlines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "S\u00e3o Paulo financial center",
+    "anchorLatitude": -23.55,
+    "anchorLongitude": -46.633,
+    "assetClass": "regional-commodity",
+    "correlationKeywords": [
+      "Latin-America",
+      "mining",
+      "agriculture",
+      "energy",
+      "Brazil",
+      "Chile"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.google.com/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.usgs-mrds-mineral-sites",
+      "earth.google-news-agriculture-food",
+      "earth.google-news-metals-mining"
+    ],
+    "theme": "latin-america-commodities",
+    "updateStrategy": "poll"
+  }
+}

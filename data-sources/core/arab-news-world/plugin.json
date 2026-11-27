@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "headers": {
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.arabnews.com/rss.xml"
+  },
+  "description": "Arab News regional and international headlines geocoded from explicit place mentions for Middle East energy, shipping, and geopolitical-risk coverage.",
+  "format": "declarative",
+  "id": "earth.arab-news-world",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Arab News World and Middle East",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Riyadh media center",
+    "anchorLatitude": 24.713,
+    "anchorLongitude": 46.675,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "Middle-East",
+      "energy",
+      "geopolitics",
+      "shipping"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-middle-east-energy",
+      "earth.keylevels-brent-crude"
+    ],
+    "theme": "world-news",
+    "updateStrategy": "poll"
+  }
+}

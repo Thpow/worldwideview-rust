@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.vanguardngr.com/feed/"
+  },
+  "description": "Vanguard Nigeria headlines with transparent location inference for West African political, energy, commodity, and macro-risk coverage.",
+  "format": "declarative",
+  "id": "earth.vanguard-nigeria-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Vanguard Nigeria News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Lagos media center",
+    "anchorLatitude": 6.524,
+    "anchorLongitude": 3.379,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "Nigeria",
+      "Africa",
+      "energy",
+      "geopolitics"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.vanguardngr.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-africa-markets",
+      "earth.keylevels-brent-crude"
+    ],
+    "theme": "world-news",
+    "updateStrategy": "poll"
+  }
+}

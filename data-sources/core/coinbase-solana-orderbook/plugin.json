@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "coinbase-orderbook",
+    "method": "GET",
+    "pollInterval": 10000,
+    "url": "https://api.exchange.coinbase.com/products/SOL-USD/book?level=2"
+  },
+  "description": "Live Coinbase SOL-USD order-book spread, one-percent depth, imbalance, and visible bid/ask walls.",
+  "format": "declarative",
+  "id": "earth.coinbase-solana-orderbook",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Coinbase Solana Order-Book Liquidity",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 30
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "San Francisco crypto market",
+    "anchorLatitude": 37.774,
+    "anchorLongitude": -122.419,
+    "assetClass": "crypto",
+    "correlationKeywords": [
+      "Solana",
+      "liquidity",
+      "market-microstructure"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api.exchange.coinbase.com/products/SOL-USD/book?level=2",
+    "license": "public exchange/market data API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.yahoo-news-bitcoin"
+    ],
+    "theme": "sol",
+    "updateStrategy": "poll"
+  }
+}

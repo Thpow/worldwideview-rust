@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.freightwaves.com/feed"
+  },
+  "description": "FreightWaves freight, trucking, rail, ocean shipping, supply-chain, and logistics headlines correlated with physical trade disruption layers.",
+  "format": "declarative",
+  "id": "earth.freightwaves-logistics-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Freight Waves Logistics News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Chattanooga freight media center",
+    "anchorLatitude": 35.045,
+    "anchorLongitude": -85.309,
+    "assetClass": "freight-shipping",
+    "correlationKeywords": [
+      "freight",
+      "trucking",
+      "rail",
+      "shipping",
+      "supply-chain"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.digitraffic-road-traffic-messages",
+      "earth.digitraffic-ais-vessels",
+      "earth.adsb-memphis-cargo-traffic"
+    ],
+    "theme": "logistics",
+    "updateStrategy": "poll"
+  }
+}

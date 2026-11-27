@@ -6,7 +6,7 @@ This repository is private. The data-source ecosystem is designed for private op
 
 The goal is **1000+ fully integrated Earth data-source plugins** covering as many free/open world datasets as can be implemented reliably. Hand-writing one parser per source does not scale, so the implementation uses layered integration strategies:
 
-1. **Universal format adapters** in `wwv-ingest` for GeoJSON, JSON records, CSV, KML/KMZ, ArcGIS FeatureServer JSON, generic GeoRSS, GML/WFS XML, NOAA/NDBC XML, GDACS RSS XML, and UNESCO XML.
+1. **Universal format adapters** in `wwv-ingest` for GeoJSON, JSON records, CSV, KML/KMZ, ArcGIS FeatureServer JSON, generic GeoRSS, GML/WFS XML, NOAA/NDBC XML, GDACS RSS XML, UNESCO XML, GDELT event archives, RSS news feeds, and Yahoo Finance market/news responses.
 2. **Automatic coordinate detection** for common JSON/CSV schemas (`latitude`/`lat`/`y`, `longitude`/`lon`/`lng`/`x`, nested GeoJSON-style locations), so long-tail open-data endpoints need only a declarative package.
 3. **Explicit field mappings** for high-value nonstandard feeds such as OpenSky state vectors and Launch Library pad coordinates.
 4. **Repo-ready packages** in `data-sources/`: every source has its own directory containing `plugin.json` and `README.md`, and each directory can become an independent private repository.
@@ -33,8 +33,34 @@ Supported `dataSource.format` values:
 | `kml` / `kmz` | KML placemarks, including the first KML document inside bounded KMZ archives |
 | `ndbc-xml` | NOAA NDBC active station XML |
 | `unesco-xml` | UNESCO World Heritage XML rows |
+| `gdelt-events` | Fifteen-minute GDELT Event Database pointer/index plus zipped tab-separated event archive, using action/actor coordinates and CAMEO event metadata |
+| `news-rss` | RSS/Atom world-news feeds with transparent city/country mention geocoding and market/topic-anchor fallback |
+| `yahoo-news` | Yahoo Finance market headlines anchored explicitly to relevant market/topic hubs without implying article event geography |
+| `yahoo-chart-levels` | Daily futures/index/FX/crypto bars converted into key levels, moving averages, market-structure analysis (MSA), ATR, volatility, support/resistance, and pivot metadata |
+| `yahoo-options` | Yahoo Finance nearest-expiry options chains using cached consent-cookie/crumb authentication, converted into open-interest support/resistance, max pain, put/call ratios, implied volatility, and expected-move key levels |
+| `cftc-cot-socrata` | CFTC Public Reporting commitments-of-traders JSON converted into weekly futures positioning, speculative/commercial net positions, positioning bias, and market correlation keys |
+| `deribit-options` | Live Deribit currency option books aggregated into nearest-expiry open-interest positioning, max pain, implied volatility, and strike barriers |
+| `coinbase-orderbook` / `kraken-orderbook` | Live public exchange order books converted into spread, one-percent depth, liquidity imbalance, and visible bid/ask walls |
+| `ecb-fx` | Official ECB euro foreign-exchange reference-rate XML for major currencies |
+| `treasury-yield-curve` | Official US Treasury daily yield-curve CSV converted into benchmark yields, curve spreads, shape classification, and macro key levels; `{year}` URL templates resolve to the current US calendar year at each poll |
 
 Invalid or unlocated rows are skipped rather than allowing one malformed record to disable an entire long-tail source. Required-key packages are skipped cleanly until their declared environment variables are present.
+
+
+## Trading news, key levels, and correlation
+
+The curated core catalog now includes six complementary trading-intelligence families:
+
+1. **Geolocated world events**: `earth.gdelt-global-news-events` polls the fifteen-minute GDELT Event Database index, resolves the current export archive, and normalizes global news events with actors, action/actor coordinates, CAMEO event/root codes, Goldstein scale, tone, mention/article counts, source URLs, conflict/cooperation classification, and trading-relevance metadata.
+2. **Headline access**: Google News RSS packages cover world markets, energy, shipping/supply chains, geopolitical risk, central banks/rates, metals/mining, agriculture/food, semiconductors, aviation, cyber/infrastructure, climate/commodity risk, Africa, the Middle East, Europe, Asia-Pacific, Latin America, Russia-Ukraine, and Arctic shipping/energy. Yahoo Finance packages add symbol/topic-oriented market headlines. Headline items are geocoded only when city/country mentions are explicit; otherwise the manifest anchor is used and `isEventLocation=false` prevents agents from confusing a market hub with the event location.
+3. **Futures positioning**: CFTC Public Reporting packages convert weekly commitments-of-traders rows for grains, metals, equity indexes, FX, and Bitcoin into open-interest and managed-money/leveraged-fund/commercial positioning anchored to the relevant exchange. These packages provide positioning context for key levels, options, commodity news, and macro headlines.
+4. **Market microstructure and official rates**: Deribit packages aggregate live BTC/ETH options positioning; Coinbase and Kraken packages expose live order-book spread, depth imbalance, and visible liquidity walls; the ECB package publishes official daily euro reference rates. These are contextual market-structure inputs, not execution-grade direct market access.
+5. **Official macro and direct news access**: Fed, ECB, and Bank of England official feeds supply primary central-bank information; BBC, Guardian, France 24, CNBC, MarketWatch, Al Jazeera, Bloomberg, FT, NPR, New York Times, Washington Post, CBC, ABC Australia, NHK, Japan Times, SCMP, Times of India, The Hindu, Euronews, UN News, DW, G1, Clarin, Arab News, Channel NewsAsia, Bangkok Post, Vanguard Nigeria, El Pais, and ANSA broaden direct regional/world coverage; OilPrice, FreightWaves, gCaptain, Hellenic Shipping News, and Seeking Alpha deepen commodity, shipping, freight, and market coverage; the Treasury yield curve adds 2Y/10Y/30Y benchmarks, curve spreads, and inversion/flat/normal shape for rates correlation; FRED packages cover Treasury yields/spreads, SOFR and fed funds, CPI/PCE inflation, labor, GDP/industrial production/consumption/housing, financial conditions, credit spreads, VIX, FX, crude oil, and natural gas.
+6. **Options and market-structure inputs**: Yahoo chart packages derive one-year daily-bar key levels for commodity futures, indexes, rates, FX, and crypto. `marketStructureAnalysis.alias` is explicitly `MSA` and includes both moving-average state (20/50/200-day) and market-structure signals (higher highs/lows, trend, support/resistance, pivot, ATR, volatility). Yahoo options packages derive nearest-expiry positioning for major ETFs/indexes, including open-interest walls, max pain, put/call ratios, ATM implied volatility, and expected-move levels.
+
+Correlation is agent-facing rather than hidden in comments. Entities carry normalized `analysisDomains`, `correlationKeywords`, `correlationKeys`, `relatedLayers`, location confidence/precision, event geography caveats, and asset-class metadata. Global entity search now matches nested properties as well as labels/IDs, MCP search results include compact correlation summaries, and the MCP tool `correlate_trading_signals` combines property-aware search, correlation-key intersection, configured related-layer lookup, and haversine proximity over the currently streamed snapshot. This lets an agent connect, for example, an Iran oil headline to GDELT events, crude key levels, energy options positioning, Baltic/maritime traffic, navigation faults, power infrastructure, and weather/disaster layers while preserving uncertainty about geography and data freshness.
+
+The embedded headline gazetteer is generated solely from public-domain Natural Earth places; provenance and the country-capital proxy caveat are recorded in `crates/wwv-ingest/data/news_places.NOTICE`. Yahoo endpoints are unofficial public endpoints and may rate-limit or change without notice. The runtime caches the Yahoo consent crumb/cookie across sources, falls back between query hosts, and treats these packages as trading context rather than authoritative execution-grade market data. GDELT geography uses GDELT/CAMEO/FIPS-style actor/location codes; coordinates are the reliable cross-system join key when country-code vocabularies differ.
 
 ## Names and semantic visualization
 
@@ -89,6 +115,7 @@ The synchronization path is:
 
 ```bash
 python3 tools/generate_core_sources.py       # first-party curated packages
+python3 tools/generate_news_places.py        # embedded transparent news-place gazetteer when refreshing it
 python3 tools/harvest_arcgis_sources.py      # generated ArcGIS long-tail catalog
 python3 tools/harvest_socrata_sources.py     # validated Socrata catalog
 python3 tools/harvest_opendatasoft_sources.py # validated OpenDataSoft catalog
@@ -110,10 +137,10 @@ When the Rust entity, manifest, validation, rendering, or streaming contract cha
 
 ## Current package families
 
-Current synchronized catalog: **26745 packages** (48 curated core + 19175 generated ArcGIS + 1347 validated Socrata + 168 generated USGS water + 3073 validated OpenDataSoft + 269 CKAN ArcGIS + 1972 validated CKAN open resources + 693 validated data.europa.eu distributions), generated from 22444 discovered candidate ArcGIS services, 4038 geospatial-looking Socrata datasets, 2912 OpenDataSoft geospatial candidates, 30388 CKAN open-resource candidates, and 2140 European resource candidates. 26743 are loadable without optional API keys; NASA FIRMS and OpenAQ are key-gated.
+Current synchronized catalog: **27033 packages** (336 curated core + 19175 generated ArcGIS + 1347 validated Socrata + 168 generated USGS water + 3073 validated OpenDataSoft + 269 CKAN ArcGIS + 1972 validated CKAN open resources + 693 validated data.europa.eu distributions), generated from 22444 discovered candidate ArcGIS services, 4038 geospatial-looking Socrata datasets, 2912 OpenDataSoft geospatial candidates, 30388 CKAN open-resource candidates, and 2140 European resource candidates. 27031 are loadable without optional API keys; NASA FIRMS and OpenAQ are key-gated.
 
 
-- `data-sources/core`: curated high-value global/near-global feeds such as earthquakes/ISS (native built-ins), NASA EONET, NOAA alerts/buoys/tides/aurora, GDACS, OpenSky, ADS-B aggregators, Launch Library, PeeringDB, RIPE Atlas, OurAirports, WRI power plants, Natural Earth, submarine cable landing points, UNESCO, World Bank, optional NASA FIRMS, and optional OpenAQ.
+- `data-sources/core`: curated high-value global/near-global feeds such as geolocated GDELT news events, thematic Google/Yahoo market news, commodity/index key levels, options positioning, earthquakes/ISS (native built-ins), NASA EONET, NOAA alerts/buoys/tides/aurora, GDACS, OpenSky, ADS-B aggregators, Launch Library, PeeringDB, RIPE Atlas, OurAirports, WRI power plants, Natural Earth, submarine cable landing points, UNESCO, World Bank, optional NASA FIRMS, and optional OpenAQ.
 - `data-sources/generated`: machine-generated ArcGIS FeatureServer packages spanning hazards, weather, environment, ocean, infrastructure, aviation, conflict/security, human geography, economy, space, and science.
 - `data-sources/generated-opendatasoft`: validated point-bearing OpenDataSoft datasets, capped at 5000 exported records per poll.
 - `data-sources/generated-ckan-arcgis`: incremental CKAN-catalogued ArcGIS services deduplicated against the primary ArcGIS harvest.

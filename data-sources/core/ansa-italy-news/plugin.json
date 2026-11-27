@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.ansa.it/sito/ansait_rss.xml"
+  },
+  "description": "ANSA Italy and international headlines with transparent location inference for Italian and European macro/political coverage.",
+  "format": "declarative",
+  "id": "earth.ansa-italy-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ANSA Italy News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Rome media center",
+    "anchorLatitude": 41.902,
+    "anchorLongitude": 12.496,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "Italy",
+      "Europe",
+      "geopolitics"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.ansa.it",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.ecb-press",
+      "earth.euronews-world-news"
+    ],
+    "theme": "world-news",
+    "updateStrategy": "poll"
+  }
+}

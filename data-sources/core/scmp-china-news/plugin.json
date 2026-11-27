@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.scmp.com/rss/4/feed"
+  },
+  "description": "South China Morning Post China and Asia headlines geocoded from explicit place mentions for Chinese macro, trade, and geopolitical risk coverage.",
+  "format": "declarative",
+  "id": "earth.scmp-china-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "South China Morning Post China News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Hong Kong media center",
+    "anchorLatitude": 22.319,
+    "anchorLongitude": 114.169,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "China",
+      "Hong-Kong",
+      "trade",
+      "Asia-Pacific"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.scmp.com/rss",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-asia-pacific-markets",
+      "earth.keylevels-bitcoin"
+    ],
+    "theme": "world-news",
+    "updateStrategy": "poll"
+  }
+}

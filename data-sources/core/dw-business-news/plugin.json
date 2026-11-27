@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://rss.dw.com/rdf/rss-en-bus"
+  },
+  "description": "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.",
+  "format": "declarative",
+  "id": "earth.dw-business-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "DW Business News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Berlin financial media center",
+    "anchorLatitude": 52.52,
+    "anchorLongitude": 13.405,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "business",
+      "Europe",
+      "trade",
+      "energy"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://rss.dw.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.ecb-press",
+      "earth.google-news-europe-markets"
+    ],
+    "theme": "business-news",
+    "updateStrategy": "poll"
+  }
+}

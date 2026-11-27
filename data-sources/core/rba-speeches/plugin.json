@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.rba.gov.au/rss/rss-cb-speeches.xml"
+  },
+  "description": "Reserve Bank of Australia speeches and policy context for rates, currency, and commodity-market analysis.",
+  "format": "declarative",
+  "id": "earth.rba-speeches",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Reserve Bank of Australia Speeches",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Reserve Bank of Australia Sydney",
+    "anchorLatitude": -33.868,
+    "anchorLongitude": 151.209,
+    "assetClass": "rates",
+    "correlationKeywords": [
+      "RBA",
+      "Australia",
+      "interest-rates",
+      "AUD"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.rba.gov.au",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.rba-media-releases",
+      "earth.keylevels-us-10y"
+    ],
+    "theme": "central-banks",
+    "updateStrategy": "poll"
+  }
+}

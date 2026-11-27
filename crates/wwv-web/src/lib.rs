@@ -515,6 +515,7 @@ fn fallback_render_options(entity: &GeoEntity, rendering: Option<&RenderingConfi
         "iconScale": rendering.and_then(|config| config.icon_scale),
         "modelUrl": rendering.and_then(|config| config.model_url.clone()),
         "labelText": entity.label,
+        "clusterEnabled": rendering.map(|config| config.cluster_enabled).unwrap_or(true),
     })
 }
 
@@ -4075,12 +4076,7 @@ fn js_string_value(value: &Value) -> String {
         Value::Bool(raw) => raw.to_string(),
         Value::Number(raw) => raw.to_string(),
         Value::Null => "null".into(),
-        Value::Array(rows) => rows
-            .iter()
-            .map(js_string_value)
-            .collect::<Vec<_>>()
-            .join(","),
-        Value::Object(_) => "[object Object]".into(),
+        Value::Array(_) | Value::Object(_) => serde_json::to_string(value).unwrap_or_default(),
     }
 }
 

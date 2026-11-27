@@ -1,10 +1,21 @@
+use crate::cftc::{parse_cftc_cot, parse_cftc_socrata};
+use crate::fred::parse_fred_series;
+use crate::gdelt::parse_gdelt_events;
+use crate::market_microstructure::{
+    parse_coinbase_orderbook, parse_deribit_options, parse_ecb_fx, parse_kraken_orderbook,
+};
+use crate::news::parse_news_rss;
 use crate::support::{
     parse_auto_csv, parse_csv_records, parse_json_bytes, BytesParser, CsvRecordMapping, HttpSource,
     JsonRecordMapping,
 };
+use crate::treasury::parse_treasury_yield_curve;
 use crate::xml_feeds::{
     parse_gdacs_rss, parse_georss, parse_gml_features, parse_kml, parse_ndbc_stations,
     parse_unesco_world_heritage,
+};
+use crate::yahoo::{
+    context_from_metadata, parse_yahoo_chart_levels, parse_yahoo_news, parse_yahoo_options_chain,
 };
 use crate::{EntitySource, IngestError};
 use serde_json::Value;
@@ -72,7 +83,7 @@ fn decode_xml_bytes(bytes: &[u8]) -> String {
     }
 }
 
-fn extract_archive_bytes(
+pub(crate) fn extract_archive_bytes(
     bytes: &[u8],
     extensions: &[&str],
     archive_kind: &str,
@@ -159,6 +170,143 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
         return Ok(Arc::new(move |bytes| {
             let text = extract_kml_text(bytes)?;
             Ok(parse_kml(&text, &plugin_id, limit))
+        }));
+    }
+
+    if format == "gdelt-events" {
+        let metadata = manifest.source_metadata.clone();
+        return Ok(Arc::new(move |bytes| {
+            parse_gdelt_events(bytes, &plugin_id, metadata.as_ref(), limit)
+        }));
+    }
+
+    if format == "cftc-cot-disaggregated"
+        || format == "cftc-cot-financial"
+        || format == "cftc-cot-socrata"
+    {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "CFTC positioning sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        let metadata = manifest.source_metadata.clone();
+        let report_type = if format == "cftc-cot-financial" {
+            "financial-futures".to_owned()
+        } else {
+            metadata
+                .as_ref()
+                .and_then(|metadata| metadata.get("reportType"))
+                .and_then(Value::as_str)
+                .unwrap_or("disaggregated-futures")
+                .to_owned()
+        };
+        let use_socrata = format == "cftc-cot-socrata";
+        return Ok(Arc::new(move |bytes| {
+            if use_socrata {
+                let payload: Value = serde_json::from_slice(bytes)
+                    .map_err(|error| IngestError::Malformed(error.to_string()))?;
+                Ok(parse_cftc_socrata(
+                    &payload,
+                    &plugin_id,
+                    &context,
+                    metadata.as_ref(),
+                    report_type.as_str(),
+                    limit,
+                ))
+            } else {
+                Ok(parse_cftc_cot(
+                    bytes,
+                    &plugin_id,
+                    &context,
+                    metadata.as_ref(),
+                    report_type.as_str(),
+                    limit,
+                ))
+            }
+        }));
+    }
+
+    if matches!(
+        format.as_str(),
+        "deribit-options" | "coinbase-orderbook" | "kraken-orderbook" | "ecb-fx"
+    ) {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                format!("{format} sources require x-wwv-source anchorLatitude and anchorLongitude")
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            if format == "deribit-options" {
+                let payload: Value = serde_json::from_slice(bytes)
+                    .map_err(|error| IngestError::Malformed(error.to_string()))?;
+                Ok(parse_deribit_options(&payload, &plugin_id, &context, limit))
+            } else if format == "coinbase-orderbook" {
+                let payload: Value = serde_json::from_slice(bytes)
+                    .map_err(|error| IngestError::Malformed(error.to_string()))?;
+                Ok(parse_coinbase_orderbook(&payload, &plugin_id, &context))
+            } else if format == "kraken-orderbook" {
+                let payload: Value = serde_json::from_slice(bytes)
+                    .map_err(|error| IngestError::Malformed(error.to_string()))?;
+                Ok(parse_kraken_orderbook(&payload, &plugin_id, &context))
+            } else {
+                Ok(parse_ecb_fx(&decode_xml_bytes(bytes), &plugin_id, &context))
+            }
+        }));
+    }
+
+    if format == "fred-series" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "fred-series sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_fred_series(bytes, &plugin_id, &context))
+        }));
+    }
+
+    if format == "treasury-yield-curve" {
+        let context = context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+            "treasury-yield-curve sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_treasury_yield_curve(bytes, &plugin_id, &context))
+        }));
+    }
+
+    if format == "news-rss" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "news-rss sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_news_rss(
+                &decode_xml_bytes(bytes),
+                &plugin_id,
+                &context,
+                limit,
+            ))
+        }));
+    }
+
+    if matches!(
+        format.as_str(),
+        "yahoo-news" | "yahoo-chart-levels" | "yahoo-options"
+    ) {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                format!("{format} sources require x-wwv-source anchorLatitude and anchorLongitude")
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(format!("invalid Yahoo JSON: {error}")))?;
+            Ok(match format.as_str() {
+                "yahoo-news" => parse_yahoo_news(&payload, &plugin_id, &context, limit),
+                "yahoo-chart-levels" => parse_yahoo_chart_levels(&payload, &plugin_id, &context),
+                "yahoo-options" => parse_yahoo_options_chain(&payload, &plugin_id, &context),
+                _ => vec![],
+            })
         }));
     }
 

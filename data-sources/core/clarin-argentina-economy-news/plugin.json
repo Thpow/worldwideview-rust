@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.clarin.com/rss/economia/"
+  },
+  "description": "Clarin economy headlines covering Argentine inflation, currency, energy, agriculture, labor, and market catalysts.",
+  "format": "declarative",
+  "id": "earth.clarin-argentina-economy-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Clarin Argentina Economy News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Buenos Aires financial center",
+    "anchorLatitude": -34.603,
+    "anchorLongitude": -58.381,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "Argentina",
+      "inflation",
+      "agriculture",
+      "energy"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.clarin.com/rss",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-latin-america-commodities",
+      "earth.cftc-soybeans-positioning"
+    ],
+    "theme": "business-news",
+    "updateStrategy": "poll"
+  }
+}

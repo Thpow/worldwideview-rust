@@ -1,0 +1,41 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "gml",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://mrdata.usgs.gov/services/mrds?service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Amrds-high&count=5000&outputFormat=gml3"
+  },
+  "description": "Global mineral resource sites, mines, deposits, prospects, and past producers from the USGS Mineral Resources Data System WFS; commodity-relevant properties include development status, operator, ore commodities, and references.",
+  "format": "declarative",
+  "id": "earth.usgs-mrds-mineral-sites",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic"
+  ],
+  "name": "USGS Global Mineral Resource Sites",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://mrdata.usgs.gov/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

@@ -150,6 +150,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - The Rust/WASM shell now exposes an AI Options Intelligence tab with live market confirmation, ranked option signals, thesis, catalysts, confidence, and recommendation-only framing synchronized from the server intelligence API.
 
+- Autonomous execution architecture now converts ranked AI signals into defined-risk single-leg option order decisions with confidence gating, per-trade/daily premium limits, open-position caps, duplicate-signal protection, immutable in-memory audit events, authenticated execution endpoints, and autonomous paper execution by default. Live Robinhood execution remains gated behind the official MCP connection implementation and credentials.
+
 - AI-first market intelligence now has a server-side polling foundation: live ETF quote collection, configurable global/business/government RSS ingestion, keyword-impact classification, correlation against recent geospatial events, ranked options-oriented signals, and recommendation-only Robinhood-compatible intent payloads at `/api/ai/market-intelligence`, `/api/ai/options-signals`, and `/api/ai/robinhood-intents`.
 
 

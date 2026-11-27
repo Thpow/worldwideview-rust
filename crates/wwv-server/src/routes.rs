@@ -5,6 +5,7 @@ use crate::auth_routes::{auth_router, authenticate_request};
 use crate::camera_proxy_routes::camera_proxy_router;
 use crate::camera_routes::camera_router;
 use crate::dev_routes::dev_router;
+use crate::execution_routes::execution_router;
 use crate::feedback_routes::feedback_router;
 use crate::instance_routes::instance_router;
 use crate::marketplace_routes::marketplace_router;
@@ -56,6 +57,7 @@ pub fn router(state: AppState) -> Router {
         .merge(camera_proxy_router())
         .merge(dev_router())
         .merge(feedback_router())
+        .merge(execution_router())
         .merge(mcp_router())
         .merge(system_router())
         .merge(tier_router())

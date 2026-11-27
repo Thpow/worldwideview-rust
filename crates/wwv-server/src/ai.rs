@@ -6,6 +6,7 @@ use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::{Arc, RwLock};
+use wwv_broker::TradeSignal;
 use wwv_core::GeoEntity;
 
 use crate::state::AppState;
@@ -1029,6 +1030,29 @@ pub fn analyze_intelligence(
     }
 }
 
+pub fn trade_signals(snapshot: &AiIntelligenceSnapshot) -> Vec<TradeSignal> {
+    let prices = snapshot
+        .quotes
+        .iter()
+        .map(|quote| (quote.symbol.clone(), quote.price))
+        .collect::<BTreeMap<_, _>>();
+    snapshot
+        .option_signals
+        .iter()
+        .map(|signal| TradeSignal {
+            id: signal.id.clone(),
+            underlying: signal.underlying.clone(),
+            direction: signal.direction.clone(),
+            strategy: signal.strategy.clone(),
+            confidence: signal.confidence,
+            score: signal.score,
+            thesis: signal.thesis.clone(),
+            market_confirmation: signal.market_confirmation.clone(),
+            underlying_price: prices.get(&signal.underlying).copied(),
+        })
+        .collect()
+}
+
 pub async fn refresh_ai_intelligence(state: &AppState) -> Result<AiIntelligenceSnapshot, String> {
     let client = state.http_client.clone();
     let (news_result, quotes_result) = tokio::join!(fetch_news(&client), fetch_quotes(&client));
@@ -1041,6 +1065,10 @@ pub async fn refresh_ai_intelligence(state: &AppState) -> Result<AiIntelligenceS
         .ai_intelligence
         .write()
         .expect("ai intelligence poisoned") = snapshot.clone();
+    state
+        .broker_runtime
+        .process_signals(trade_signals(&snapshot))
+        .await;
     Ok(snapshot)
 }
 

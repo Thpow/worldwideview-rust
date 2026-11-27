@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "cyber",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.google.com/rss/search?q=cyberattack+ransomware+infrastructure+grid+pipeline+cable+cloud+satellite+disruption&hl=en-US&gl=US&ceid=US:en"
+  },
+  "description": "Cyberattack, ransomware, grid, pipeline, cable, cloud, satellite, and critical-infrastructure disruption headlines correlated with infrastructure and cyber measurement layers.",
+  "format": "declarative",
+  "id": "earth.google-news-cyber-infrastructure",
+  "mcpCapabilities": [
+    "point-layer",
+    "cyber",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Google News Cyber and Infrastructure Risk Headlines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Washington infrastructure policy center",
+    "anchorLatitude": 38.907,
+    "anchorLongitude": -77.037,
+    "assetClass": "critical-infrastructure",
+    "correlationKeywords": [
+      "cyberattack",
+      "ransomware",
+      "grid",
+      "pipeline",
+      "cable",
+      "infrastructure"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.google.com/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.peeringdb-facilities",
+      "earth.ripe-atlas-probes",
+      "earth.submarinecable-landing-points",
+      "earth.wri-power-plants"
+    ],
+    "theme": "cyber-infrastructure",
+    "updateStrategy": "poll"
+  }
+}

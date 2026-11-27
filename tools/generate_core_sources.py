@@ -8,6 +8,7 @@ provenance, update behavior, and integration instructions.
 import json
 import os
 import re
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -127,6 +128,337 @@ SOURCES = [
  manifest("earth.satnogs-ground-stations", "SatNOGS Ground Stations", "Community satellite ground stations registered with the SatNOGS open satellite communications network.", "space", "https://network.satnogs.org/api/stations/", "json", 21600000, "#c084fc", 1000, homepage="https://network.satnogs.org/"),
  manifest("earth.smithsonian-volcanic-activity", "Smithsonian Weekly Volcanic Activity", "Weekly volcanic unrest and eruption reports with coordinates from the Smithsonian Global Volcanism Program and USGS.", "natural-disaster", "https://volcano.si.edu/news/WeeklyVolcanoRSS.xml", "georss", 86400000, "#f97316", 100, headers={"User-Agent": "WorldWideView-Rust/0.1"}, homepage="https://volcano.si.edu/reports_weekly.cfm"),
 ]
+
+def contextualize(source, anchor_label, latitude, longitude, theme, asset_class,
+                  correlation_keywords, related_layers):
+    source["x-wwv-source"].update({
+        "anchorLabel": anchor_label,
+        "anchorLatitude": latitude,
+        "anchorLongitude": longitude,
+        "theme": theme,
+        "assetClass": asset_class,
+        "correlationKeywords": correlation_keywords,
+        "relatedLayers": related_layers,
+    })
+    for capability in ["news", "trading-correlation"]:
+        if capability not in source["mcpCapabilities"]:
+            source["mcpCapabilities"].append(capability)
+    return source
+
+
+def google_news_url(query):
+    return (
+        "https://news.google.com/rss/search?q="
+        + urllib.parse.quote_plus(query)
+        + "&hl=en-US&gl=US&ceid=US:en"
+    )
+
+
+def google_news_source(id_, name, description, category, query, anchor_label,
+                       latitude, longitude, theme, asset_class, keywords, related_layers,
+                       color="#f8fafc", max_entities=100):
+    return contextualize(
+        manifest(
+            id_, name, description, category, google_news_url(query), "news-rss",
+            900000, color, max_entities,
+            homepage="https://news.google.com/", license_name="public RSS feed; article rights remain with publishers",
+        ),
+        anchor_label, latitude, longitude, theme, asset_class, keywords, related_layers,
+    )
+
+
+def yahoo_news_source(id_, name, description, query, anchor_label, latitude, longitude,
+                      theme, asset_class, keywords, related_layers, color="#22d3ee"):
+    url = (
+        "https://query1.finance.yahoo.com/v1/finance/search?q="
+        + urllib.parse.quote_plus(query)
+        + "&newsCount=20&quotesCount=0"
+    )
+    return contextualize(
+        manifest(
+            id_, name, description, "economic", url, "yahoo-news", 900000, color, 20,
+            homepage="https://finance.yahoo.com/news/", license_name="public API response; article rights remain with publishers",
+        ),
+        anchor_label, latitude, longitude, theme, asset_class, keywords, related_layers,
+    )
+
+
+def chart_levels_source(id_, name, symbol, asset_class, anchor_label, latitude, longitude,
+                        keywords, related_layers, color="#facc15"):
+    url = (
+        "https://query1.finance.yahoo.com/v8/finance/chart/"
+        + urllib.parse.quote(symbol, safe="")
+        + "?range=1y&interval=1d"
+    )
+    return contextualize(
+        manifest(
+            id_, name,
+            f"Daily market key levels for {symbol}: moving averages (MSA), market-structure trend, 20-day and 52-week support/resistance, ATR, volatility, volume context, and pivot levels derived from one year of Yahoo Finance daily bars.",
+            "economic", url, "yahoo-chart-levels", 900000, color, 1,
+            homepage=f"https://finance.yahoo.com/quote/{urllib.parse.quote(symbol, safe='')}",
+            license_name="public Yahoo Finance chart API response",
+        ),
+        anchor_label, latitude, longitude, "market-key-levels", asset_class, keywords,
+        related_layers,
+    )
+
+
+def options_source(id_, name, symbol, asset_class, anchor_label, latitude, longitude,
+                   keywords, related_layers, color="#fb7185"):
+    url = (
+        "https://query1.finance.yahoo.com/v7/finance/options/"
+        + urllib.parse.quote(symbol, safe="")
+    )
+    return contextualize(
+        manifest(
+            id_, name,
+            f"Nearest-expiry options positioning for {symbol}: open-interest support/resistance, max pain, put/call ratios, ATM implied volatility, expected move, and options key levels for market-structure analysis (MSA).",
+            "economic", url, "yahoo-options", 1800000, color, 1,
+            homepage=f"https://finance.yahoo.com/quote/{urllib.parse.quote(symbol, safe='')}/options/",
+            license_name="public Yahoo Finance options API response",
+        ),
+        anchor_label, latitude, longitude, "options-positioning", asset_class, keywords,
+        related_layers,
+    )
+
+
+NEWS_AND_TRADING_SOURCES = [
+    manifest(
+        "earth.gdelt-global-news-events", "GDELT Global Geolocated News Events",
+        "Fifteen-minute GDELT Event Database snapshots covering global news events with action locations, actors, CAMEO event families, tone, mention/article counts, source URLs, and conflict/cooperation scoring for cross-layer trading correlation.",
+        "intelligence", "https://data.gdeltproject.org/gdeltv2/lastupdate.txt", "gdelt-events",
+        900000, "#fb7185", 1500, homepage="https://www.gdeltproject.org/",
+        license_name="GDELT open data",
+    ),
+    google_news_source(
+        "earth.google-news-world-markets", "Google News World Markets Headlines",
+        "Global world/market news headlines geocoded when cities or countries are explicitly mentioned, with transparent fallback anchoring and correlation metadata.",
+        "intelligence", "world news markets economy", "New York financial center", 40.706, -74.011,
+        "world-markets", "multi-asset", ["markets", "economy", "geopolitics", "world-news"],
+        ["earth.gdelt-global-news-events", "earth.naturalearth-populated-places"],
+    ),
+    google_news_source(
+        "earth.google-news-energy-commodities", "Google News Energy Commodity Headlines",
+        "Energy, oil, natural gas, OPEC, power, fuel, and energy-security headlines correlated with shipping, power-plant, weather, conflict, and port layers.",
+        "economic", "energy oil natural gas OPEC power fuel energy security", "New York Mercantile Exchange", 40.706, -74.011,
+        "energy", "energy-commodity", ["oil", "natural-gas", "OPEC", "power", "fuel"],
+        ["earth.digitraffic-ais-vessels", "earth.wri-power-plants", "earth.gdacs-alerts", "earth.gdelt-global-news-events"],
+        color="#f97316",
+    ),
+    google_news_source(
+        "earth.google-news-shipping-supply-chain", "Google News Shipping and Supply Chain Headlines",
+        "Shipping, ports, freight, logistics, supply-chain disruption, canal, chokepoint, and trade-flow headlines for correlation with AIS, navigation, weather, conflict, and infrastructure layers.",
+        "maritime", "shipping ports freight supply chain logistics canal chokepoint trade", "Port of Singapore", 1.264, 103.820,
+        "shipping-supply-chain", "logistics", ["shipping", "freight", "ports", "supply-chain", "canal", "logistics"],
+        ["earth.digitraffic-ais-vessels", "earth.digitraffic-navigation-aid-faults", "earth.digitraffic-winter-navigation-points", "earth.naturalearth-ports"],
+        color="#0ea5e9",
+    ),
+    google_news_source(
+        "earth.google-news-geopolitical-risk", "Google News Geopolitical Risk Headlines",
+        "War, sanctions, diplomacy, conflict, elections, trade restrictions, and geopolitical-risk headlines with country/city extraction and GDELT correlation keys.",
+        "conflict", "geopolitics conflict sanctions war diplomacy trade restrictions elections", "Brussels diplomatic center", 50.850, 4.351,
+        "geopolitical-risk", "macro-political-risk", ["conflict", "sanctions", "war", "diplomacy", "elections", "trade"],
+        ["earth.gdelt-global-news-events", "earth.adsb-military-aircraft", "earth.digitraffic-ais-vessels"],
+        color="#ef4444",
+    ),
+    google_news_source(
+        "earth.google-news-central-banks-rates", "Google News Central Banks and Rates Headlines",
+        "Central bank, inflation, interest-rate, bond, currency, and macroeconomic headlines correlated with index, rates, FX, and commodity key-level layers.",
+        "economic", "central bank inflation interest rates Federal Reserve ECB bond yields currency", "Federal Reserve New York", 40.708, -74.008,
+        "central-banks-rates", "macro-rates", ["inflation", "interest-rates", "Federal-Reserve", "ECB", "bonds", "currencies"],
+        ["earth.google-news-world-markets"],
+        color="#a78bfa",
+    ),
+    google_news_source(
+        "earth.google-news-metals-mining", "Google News Metals and Mining Headlines",
+        "Gold, silver, copper, lithium, mining, critical-minerals, and resource-supply headlines correlated with USGS mineral sites and commodity key levels.",
+        "economic", "mining gold silver copper lithium critical minerals resources", "London Metal Exchange", 51.513, -0.090,
+        "metals-mining", "metals-commodity", ["gold", "silver", "copper", "lithium", "mining", "critical-minerals"],
+        ["earth.usgs-mrds-mineral-sites", "earth.google-news-energy-commodities"],
+        color="#eab308",
+    ),
+    google_news_source(
+        "earth.google-news-agriculture-food", "Google News Agriculture and Food Headlines",
+        "Wheat, corn, soybean, food-price, fertilizer, harvest, drought, and agricultural-trade headlines correlated with weather, disaster, shipping, and commodity key-level layers.",
+        "economic", "agriculture wheat corn soybeans food prices fertilizer harvest drought", "Chicago Board of Trade", 41.878, -87.632,
+        "agriculture-food", "agricultural-commodity", ["wheat", "corn", "soybeans", "food", "fertilizer", "drought"],
+        ["earth.gdacs-alerts", "earth.noaa-nws-active-alerts", "earth.google-news-shipping-supply-chain"],
+        color="#84cc16",
+    ),
+    google_news_source(
+        "earth.google-news-semiconductor-technology", "Google News Semiconductor and Technology Supply Headlines",
+        "Semiconductor, chip fabrication, AI hardware, technology export-control, Taiwan, Nvidia, and TSMC headlines relevant to technology equities and supply-chain risk.",
+        "economic", "semiconductor chips TSMC Nvidia AI hardware export controls Taiwan technology supply", "Hsinchu technology corridor", 24.803, 120.968,
+        "semiconductors", "technology-equity", ["semiconductors", "chips", "TSMC", "Nvidia", "export-controls", "AI"],
+        ["earth.google-news-geopolitical-risk", "earth.google-news-shipping-supply-chain"],
+        color="#38bdf8",
+    ),
+    google_news_source(
+        "earth.google-news-aviation-transport", "Google News Aviation and Transport Headlines",
+        "Airline, airport, aviation-safety, aircraft-manufacturing, and transport-disruption headlines correlated with live aircraft, airport, weather, and logistics layers.",
+        "aviation", "aviation airlines airports aircraft transport disruption Boeing Airbus", "Atlanta aviation hub", 33.640, -84.427,
+        "aviation-transport", "transportation", ["aviation", "airlines", "airports", "aircraft", "transport"],
+        ["earth.opensky-aircraft", "earth.adsb-military-aircraft", "earth.ourairports-airports", "earth.aviationweather-metar"],
+        color="#60a5fa",
+    ),
+    google_news_source(
+        "earth.google-news-cyber-infrastructure", "Google News Cyber and Infrastructure Risk Headlines",
+        "Cyberattack, ransomware, grid, pipeline, cable, cloud, satellite, and critical-infrastructure disruption headlines correlated with infrastructure and cyber measurement layers.",
+        "cyber", "cyberattack ransomware infrastructure grid pipeline cable cloud satellite disruption", "Washington infrastructure policy center", 38.907, -77.037,
+        "cyber-infrastructure", "critical-infrastructure", ["cyberattack", "ransomware", "grid", "pipeline", "cable", "infrastructure"],
+        ["earth.peeringdb-facilities", "earth.ripe-atlas-probes", "earth.submarinecable-landing-points", "earth.wri-power-plants"],
+        color="#10b981",
+    ),
+    google_news_source(
+        "earth.google-news-climate-commodity-risk", "Google News Climate and Commodity Risk Headlines",
+        "Extreme weather, drought, flood, wildfire, crop, energy-demand, and climate-disruption headlines correlated with disaster, weather, agriculture, energy, and shipping layers.",
+        "natural-disaster", "extreme weather drought flood wildfire crop energy demand climate disruption commodities", "Geneva climate and risk center", 46.204, 6.143,
+        "climate-commodity-risk", "weather-commodity-risk", ["drought", "flood", "wildfire", "crops", "energy-demand", "climate"],
+        ["earth.gdacs-alerts", "earth.nasa-eonet-events", "earth.noaa-nws-active-alerts", "earth.smithsonian-volcanic-activity"],
+        color="#f97316",
+    ),
+    google_news_source(
+        "earth.google-news-africa-markets", "Google News Africa Market Headlines",
+        "African markets, commodities, politics, infrastructure, conflict, and development headlines with place extraction for regional trading-risk correlation.",
+        "economic", "Africa economy markets commodities politics infrastructure conflict", "Johannesburg financial center", -26.204, 28.047,
+        "africa-markets", "regional-multi-asset", ["Africa", "commodities", "infrastructure", "conflict", "markets"],
+        ["earth.gdelt-global-news-events", "earth.usgs-mrds-mineral-sites"],
+    ),
+    google_news_source(
+        "earth.google-news-middle-east-energy", "Google News Middle East Energy and Risk Headlines",
+        "Middle East energy, conflict, shipping-chokepoint, oil, gas, sanctions, and security headlines correlated with maritime, energy, GDELT, and military-activity layers.",
+        "conflict", "Middle East oil gas conflict sanctions shipping security Strait of Hormuz Red Sea", "Dubai financial and energy center", 25.204, 55.270,
+        "middle-east-energy", "energy-political-risk", ["Middle-East", "oil", "gas", "Red-Sea", "Hormuz", "sanctions"],
+        ["earth.gdelt-global-news-events", "earth.google-news-energy-commodities", "earth.google-news-shipping-supply-chain"],
+        color="#f97316",
+    ),
+    google_news_source(
+        "earth.google-news-europe-markets", "Google News Europe Market Headlines",
+        "European markets, energy, policy, defense, trade, supply-chain, and macroeconomic headlines with city/country geocoding for cross-asset correlation.",
+        "economic", "Europe markets economy energy policy defense trade supply chain ECB", "Frankfurt financial center", 50.110, 8.682,
+        "europe-markets", "regional-multi-asset", ["Europe", "ECB", "energy", "defense", "trade"],
+        ["earth.gdelt-global-news-events", "earth.digitraffic-ais-vessels", "earth.digitraffic-road-traffic-messages"],
+    ),
+    google_news_source(
+        "earth.google-news-asia-pacific-markets", "Google News Asia-Pacific Market Headlines",
+        "Asia-Pacific markets, China, Japan, Korea, Taiwan, trade, shipping, semiconductors, and commodity-demand headlines.",
+        "economic", "Asia Pacific markets China Japan Korea Taiwan trade shipping semiconductors commodities", "Tokyo financial center", 35.682, 139.769,
+        "asia-pacific-markets", "regional-multi-asset", ["Asia", "China", "Japan", "Taiwan", "semiconductors", "trade"],
+        ["earth.gdelt-global-news-events", "earth.google-news-semiconductor-technology", "earth.google-news-shipping-supply-chain"],
+    ),
+    google_news_source(
+        "earth.google-news-latin-america-commodities", "Google News Latin America Commodity Headlines",
+        "Latin American markets, mining, agriculture, energy, politics, logistics, and commodity-export headlines correlated with mineral sites, crops, and shipping.",
+        "economic", "Latin America markets mining agriculture energy politics logistics commodities Brazil Argentina Chile Peru", "São Paulo financial center", -23.550, -46.633,
+        "latin-america-commodities", "regional-commodity", ["Latin-America", "mining", "agriculture", "energy", "Brazil", "Chile"],
+        ["earth.usgs-mrds-mineral-sites", "earth.google-news-agriculture-food", "earth.google-news-metals-mining"],
+        color="#84cc16",
+    ),
+    google_news_source(
+        "earth.google-news-russia-ukraine-war", "Google News Russia-Ukraine War Headlines",
+        "Russia-Ukraine war, sanctions, grain, energy, Black Sea shipping, military, and reconstruction headlines correlated with conflict, commodity, shipping, and military-aircraft layers.",
+        "conflict", "Russia Ukraine war sanctions grain energy Black Sea shipping military", "Kyiv", 50.450, 30.523,
+        "russia-ukraine-war", "conflict-commodity-risk", ["Russia", "Ukraine", "grain", "Black-Sea", "sanctions", "energy"],
+        ["earth.gdelt-global-news-events", "earth.adsb-military-aircraft", "earth.google-news-agriculture-food", "earth.google-news-energy-commodities"],
+        color="#ef4444",
+    ),
+    google_news_source(
+        "earth.google-news-arctic-shipping-energy", "Google News Arctic Shipping and Energy Headlines",
+        "Arctic shipping, icebreaker, energy, minerals, defense, and climate headlines correlated with Baltic winter navigation, maritime, energy, and geopolitical layers.",
+        "maritime", "Arctic shipping icebreaker energy minerals defense climate Northern Sea Route", "Tromsø Arctic gateway", 69.649, 18.956,
+        "arctic-shipping-energy", "arctic-logistics-energy", ["Arctic", "icebreaker", "Northern-Sea-Route", "energy", "minerals"],
+        ["earth.digitraffic-winter-navigation-points", "earth.digitraffic-navigation-aid-faults", "earth.gdelt-global-news-events"],
+        color="#67e8f9",
+    ),
+]
+
+YAHOO_NEWS_SOURCES = [
+    yahoo_news_source(
+        "earth.yahoo-news-us-equities", "Yahoo Finance US Equity Market News",
+        "Yahoo Finance headlines tied to SPY and broad US equity-market coverage, anchored transparently to the New York financial center.",
+        "SPY", "New York financial center", 40.706, -74.011, "us-equities", "equity-index",
+        ["stocks", "SPY", "earnings", "risk-sentiment"], ["earth.google-news-central-banks-rates"],
+    ),
+    yahoo_news_source(
+        "earth.yahoo-news-crude-oil", "Yahoo Finance Crude Oil News",
+        "Yahoo Finance crude-oil futures headlines correlated with shipping, energy, conflict, and key-level layers.",
+        "CL=F", "New York Mercantile Exchange", 40.706, -74.011, "crude-oil", "energy-commodity",
+        ["crude-oil", "WTI", "energy", "OPEC"], ["earth.google-news-energy-commodities", "earth.digitraffic-ais-vessels"],
+    ),
+    yahoo_news_source(
+        "earth.yahoo-news-gold", "Yahoo Finance Gold News",
+        "Yahoo Finance gold futures headlines correlated with metals/mining news, rates, currencies, and mineral-resource layers.",
+        "GC=F", "New York Mercantile Exchange", 40.706, -74.011, "gold", "metals-commodity",
+        ["gold", "metals", "rates", "dollar"], ["earth.google-news-metals-mining", "earth.usgs-mrds-mineral-sites"],
+    ),
+    yahoo_news_source(
+        "earth.yahoo-news-wheat", "Yahoo Finance Wheat News",
+        "Yahoo Finance wheat futures headlines correlated with agriculture, weather, conflict, logistics, and shipping layers.",
+        "ZW=F", "Chicago Board of Trade", 41.878, -87.632, "wheat", "agricultural-commodity",
+        ["wheat", "grain", "crops", "Black-Sea"], ["earth.google-news-agriculture-food", "earth.google-news-russia-ukraine-war"],
+    ),
+    yahoo_news_source(
+        "earth.yahoo-news-bitcoin", "Yahoo Finance Bitcoin News",
+        "Yahoo Finance Bitcoin headlines correlated with macro liquidity, risk sentiment, regulation, and cyber/infrastructure news.",
+        "BTC-USD", "New York financial center", 40.706, -74.011, "bitcoin", "crypto",
+        ["Bitcoin", "crypto", "liquidity", "regulation"], ["earth.google-news-central-banks-rates", "earth.google-news-cyber-infrastructure"],
+    ),
+]
+
+CHART_LEVEL_SPECS = [
+    ("earth.keylevels-wti-crude", "WTI Crude Oil Key Levels", "CL=F", "energy-commodity", "New York Mercantile Exchange", 40.706, -74.011, ["crude-oil", "WTI", "energy"], ["earth.google-news-energy-commodities", "earth.yahoo-news-crude-oil", "earth.digitraffic-ais-vessels"]),
+    ("earth.keylevels-brent-crude", "Brent Crude Oil Key Levels", "BZ=F", "energy-commodity", "London energy market", 51.507, -0.128, ["Brent", "crude-oil", "energy"], ["earth.google-news-energy-commodities", "earth.google-news-middle-east-energy"]),
+    ("earth.keylevels-natural-gas", "Natural Gas Key Levels", "NG=F", "energy-commodity", "Henry Hub Louisiana", 29.888, -91.990, ["natural-gas", "LNG", "energy"], ["earth.google-news-energy-commodities", "earth.wri-power-plants"]),
+    ("earth.keylevels-gold", "Gold Key Levels", "GC=F", "metals-commodity", "New York Mercantile Exchange", 40.706, -74.011, ["gold", "metals", "real-rates"], ["earth.yahoo-news-gold", "earth.google-news-metals-mining"]),
+    ("earth.keylevels-silver", "Silver Key Levels", "SI=F", "metals-commodity", "New York Mercantile Exchange", 40.706, -74.011, ["silver", "metals", "industrial-demand"], ["earth.google-news-metals-mining"]),
+    ("earth.keylevels-copper", "Copper Key Levels", "HG=F", "metals-commodity", "New York Mercantile Exchange", 40.706, -74.011, ["copper", "China-demand", "mining"], ["earth.usgs-mrds-mineral-sites", "earth.google-news-metals-mining"]),
+    ("earth.keylevels-wheat", "Wheat Key Levels", "ZW=F", "agricultural-commodity", "Chicago Board of Trade", 41.878, -87.632, ["wheat", "grain", "Black-Sea"], ["earth.yahoo-news-wheat", "earth.google-news-agriculture-food"]),
+    ("earth.keylevels-corn", "Corn Key Levels", "ZC=F", "agricultural-commodity", "Chicago Board of Trade", 41.878, -87.632, ["corn", "grain", "ethanol"], ["earth.google-news-agriculture-food"]),
+    ("earth.keylevels-soybeans", "Soybean Key Levels", "ZS=F", "agricultural-commodity", "Chicago Board of Trade", 41.878, -87.632, ["soybeans", "oilseeds", "China-demand"], ["earth.google-news-agriculture-food"]),
+    ("earth.keylevels-sp500", "S&P 500 Key Levels", "^GSPC", "equity-index", "New York financial center", 40.706, -74.011, ["stocks", "risk-sentiment", "earnings"], ["earth.yahoo-news-us-equities", "earth.google-news-central-banks-rates"]),
+    ("earth.keylevels-nasdaq", "Nasdaq Composite Key Levels", "^IXIC", "equity-index", "New York financial center", 40.706, -74.011, ["technology", "stocks", "semiconductors"], ["earth.google-news-semiconductor-technology"]),
+    ("earth.keylevels-vix", "VIX Volatility Key Levels", "^VIX", "volatility-index", "Chicago Board Options Exchange", 41.876, -87.632, ["volatility", "options", "risk-sentiment"], ["earth.options-sp500-spy", "earth.google-news-central-banks-rates"]),
+    ("earth.keylevels-us-10y", "US 10-Year Yield Key Levels", "^TNX", "rates", "Federal Reserve New York", 40.708, -74.008, ["Treasuries", "interest-rates", "inflation"], ["earth.google-news-central-banks-rates"]),
+    ("earth.keylevels-euro-usd", "Euro/US Dollar Key Levels", "EURUSD=X", "fx", "London foreign-exchange market", 51.507, -0.128, ["euro", "dollar", "ECB", "Federal-Reserve"], ["earth.google-news-central-banks-rates", "earth.google-news-europe-markets"]),
+    ("earth.keylevels-dollar-yen", "US Dollar/Yen Key Levels", "JPY=X", "fx", "Tokyo foreign-exchange market", 35.682, 139.769, ["yen", "dollar", "Bank-of-Japan", "rates"], ["earth.google-news-asia-pacific-markets", "earth.google-news-central-banks-rates"]),
+    ("earth.keylevels-bitcoin", "Bitcoin Key Levels", "BTC-USD", "crypto", "New York financial center", 40.706, -74.011, ["Bitcoin", "crypto", "liquidity"], ["earth.yahoo-news-bitcoin", "earth.google-news-cyber-infrastructure"]),
+]
+
+OPTIONS_SPECS = [
+    ("earth.options-sp500-spy", "SPY Options Positioning", "SPY", "equity-index", "New York financial center", 40.706, -74.011, ["SPY", "stocks", "volatility"], ["earth.keylevels-sp500", "earth.keylevels-vix"]),
+    ("earth.options-nasdaq-qqq", "QQQ Options Positioning", "QQQ", "equity-index", "New York financial center", 40.706, -74.011, ["QQQ", "technology", "volatility"], ["earth.keylevels-nasdaq", "earth.google-news-semiconductor-technology"]),
+    ("earth.options-russell-iwm", "IWM Options Positioning", "IWM", "equity-index", "New York financial center", 40.706, -74.011, ["small-caps", "stocks", "volatility"], ["earth.keylevels-sp500"]),
+    ("earth.options-dow-dia", "DIA Options Positioning", "DIA", "equity-index", "New York financial center", 40.706, -74.011, ["Dow", "stocks", "volatility"], ["earth.keylevels-sp500"]),
+    ("earth.options-gold-gld", "GLD Options Positioning", "GLD", "metals-commodity", "New York financial center", 40.706, -74.011, ["gold", "metals", "volatility"], ["earth.keylevels-gold", "earth.yahoo-news-gold"]),
+    ("earth.options-silver-slv", "SLV Options Positioning", "SLV", "metals-commodity", "New York financial center", 40.706, -74.011, ["silver", "metals", "volatility"], ["earth.keylevels-silver"]),
+    ("earth.options-crude-uso", "USO Options Positioning", "USO", "energy-commodity", "New York financial center", 40.706, -74.011, ["crude-oil", "energy", "volatility"], ["earth.keylevels-wti-crude", "earth.yahoo-news-crude-oil"]),
+    ("earth.options-natural-gas-ung", "UNG Options Positioning", "UNG", "energy-commodity", "New York financial center", 40.706, -74.011, ["natural-gas", "energy", "volatility"], ["earth.keylevels-natural-gas"]),
+    ("earth.options-energy-xle", "XLE Options Positioning", "XLE", "energy-equity", "New York financial center", 40.706, -74.011, ["energy-stocks", "oil", "volatility"], ["earth.google-news-energy-commodities", "earth.keylevels-wti-crude"]),
+    ("earth.options-financial-xlf", "XLF Options Positioning", "XLF", "financial-equity", "New York financial center", 40.706, -74.011, ["banks", "rates", "volatility"], ["earth.google-news-central-banks-rates"]),
+    ("earth.options-technology-xlk", "XLK Options Positioning", "XLK", "technology-equity", "New York financial center", 40.706, -74.011, ["technology", "semiconductors", "volatility"], ["earth.google-news-semiconductor-technology"]),
+    ("earth.options-vix", "VIX Options Positioning", "^VIX", "volatility-index", "Chicago Board Options Exchange", 41.876, -87.632, ["VIX", "volatility", "hedging"], ["earth.keylevels-vix", "earth.options-sp500-spy"]),
+]
+
+NEWS_AND_TRADING_SOURCES.extend(YAHOO_NEWS_SOURCES)
+NEWS_AND_TRADING_SOURCES.extend(
+    chart_levels_source(*spec) for spec in CHART_LEVEL_SPECS
+)
+NEWS_AND_TRADING_SOURCES.extend(
+    options_source(*spec) for spec in OPTIONS_SPECS
+)
+for source in NEWS_AND_TRADING_SOURCES:
+    if source["id"] == "earth.gdelt-global-news-events":
+        source["x-wwv-source"].update({
+            "theme": "global-geolocated-news",
+            "assetClass": "macro-political-risk",
+            "eventGeography": "native-action-actor-coordinates",
+            "correlationKeywords": ["news", "conflict", "diplomacy", "protests", "sanctions", "supply-chain-risk"],
+            "relatedLayers": ["earth.google-news-geopolitical-risk", "earth.google-news-shipping-supply-chain", "earth.google-news-energy-commodities"],
+        })
+        source["mcpCapabilities"].extend(["news", "trading-correlation", "geolocated-events"])
+
+SOURCES.extend(NEWS_AND_TRADING_SOURCES)
+
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)

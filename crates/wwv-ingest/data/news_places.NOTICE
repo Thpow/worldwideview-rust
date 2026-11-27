@@ -1,0 +1,10 @@
+News gazetteer provenance
+
+The generated `news_places.json` reference dataset is derived exclusively from
+Natural Earth populated places (`ne_10m_populated_places_simple`). Natural Earth
+data is public domain: https://www.naturalearthdata.com/about/terms-of-use/
+
+Country-name matches use national-capital coordinates as transparent proxy
+points because the WorldWideView entity model is point-like. Consumers should
+use `kind`, confidence, matched term, and `isEventLocation` metadata rather than
+treating country references as precise event locations.

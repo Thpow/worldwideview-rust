@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "yahoo-news",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://query1.finance.yahoo.com/v1/finance/search?q=ZW%3DF&newsCount=20&quotesCount=0"
+  },
+  "description": "Yahoo Finance wheat futures headlines correlated with agriculture, weather, conflict, logistics, and shipping layers.",
+  "format": "declarative",
+  "id": "earth.yahoo-news-wheat",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Yahoo Finance Wheat News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 20
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Chicago Board of Trade",
+    "anchorLatitude": 41.878,
+    "anchorLongitude": -87.632,
+    "assetClass": "agricultural-commodity",
+    "correlationKeywords": [
+      "wheat",
+      "grain",
+      "crops",
+      "Black-Sea"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://finance.yahoo.com/news/",
+    "license": "public API response; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-agriculture-food",
+      "earth.google-news-russia-ukraine-war"
+    ],
+    "theme": "wheat",
+    "updateStrategy": "poll"
+  }
+}

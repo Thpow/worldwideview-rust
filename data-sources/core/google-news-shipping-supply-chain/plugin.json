@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.google.com/rss/search?q=shipping+ports+freight+supply+chain+logistics+canal+chokepoint+trade&hl=en-US&gl=US&ceid=US:en"
+  },
+  "description": "Shipping, ports, freight, logistics, supply-chain disruption, canal, chokepoint, and trade-flow headlines for correlation with AIS, navigation, weather, conflict, and infrastructure layers.",
+  "format": "declarative",
+  "id": "earth.google-news-shipping-supply-chain",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Google News Shipping and Supply Chain Headlines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Port of Singapore",
+    "anchorLatitude": 1.264,
+    "anchorLongitude": 103.82,
+    "assetClass": "logistics",
+    "correlationKeywords": [
+      "shipping",
+      "freight",
+      "ports",
+      "supply-chain",
+      "canal",
+      "logistics"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.google.com/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.digitraffic-ais-vessels",
+      "earth.digitraffic-navigation-aid-faults",
+      "earth.digitraffic-winter-navigation-points",
+      "earth.naturalearth-ports"
+    ],
+    "theme": "shipping-supply-chain",
+    "updateStrategy": "poll"
+  }
+}

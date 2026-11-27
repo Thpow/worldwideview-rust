@@ -1,3 +1,5 @@
+use crate::gdelt::parse_gdelt_events;
+use crate::news::parse_news_rss;
 use crate::support::{
     parse_auto_csv, parse_csv_records, parse_json_bytes, BytesParser, CsvRecordMapping, HttpSource,
     JsonRecordMapping,
@@ -5,6 +7,9 @@ use crate::support::{
 use crate::xml_feeds::{
     parse_gdacs_rss, parse_georss, parse_gml_features, parse_kml, parse_ndbc_stations,
     parse_unesco_world_heritage,
+};
+use crate::yahoo::{
+    context_from_metadata, parse_yahoo_chart_levels, parse_yahoo_news, parse_yahoo_options_chain,
 };
 use crate::{EntitySource, IngestError};
 use serde_json::Value;
@@ -72,7 +77,7 @@ fn decode_xml_bytes(bytes: &[u8]) -> String {
     }
 }
 
-fn extract_archive_bytes(
+pub(crate) fn extract_archive_bytes(
     bytes: &[u8],
     extensions: &[&str],
     archive_kind: &str,
@@ -159,6 +164,49 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
         return Ok(Arc::new(move |bytes| {
             let text = extract_kml_text(bytes)?;
             Ok(parse_kml(&text, &plugin_id, limit))
+        }));
+    }
+
+    if format == "gdelt-events" {
+        let metadata = manifest.source_metadata.clone();
+        return Ok(Arc::new(move |bytes| {
+            parse_gdelt_events(bytes, &plugin_id, metadata.as_ref(), limit)
+        }));
+    }
+
+    if format == "news-rss" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "news-rss sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_news_rss(
+                &decode_xml_bytes(bytes),
+                &plugin_id,
+                &context,
+                limit,
+            ))
+        }));
+    }
+
+    if matches!(
+        format.as_str(),
+        "yahoo-news" | "yahoo-chart-levels" | "yahoo-options"
+    ) {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                format!("{format} sources require x-wwv-source anchorLatitude and anchorLongitude")
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(format!("invalid Yahoo JSON: {error}")))?;
+            Ok(match format.as_str() {
+                "yahoo-news" => parse_yahoo_news(&payload, &plugin_id, &context, limit),
+                "yahoo-chart-levels" => parse_yahoo_chart_levels(&payload, &plugin_id, &context),
+                "yahoo-options" => parse_yahoo_options_chain(&payload, &plugin_id, &context),
+                _ => vec![],
+            })
         }));
     }
 

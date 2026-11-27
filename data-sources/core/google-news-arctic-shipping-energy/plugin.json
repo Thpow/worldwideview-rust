@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://news.google.com/rss/search?q=Arctic+shipping+icebreaker+energy+minerals+defense+climate+Northern+Sea+Route&hl=en-US&gl=US&ceid=US:en"
+  },
+  "description": "Arctic shipping, icebreaker, energy, minerals, defense, and climate headlines correlated with Baltic winter navigation, maritime, energy, and geopolitical layers.",
+  "format": "declarative",
+  "id": "earth.google-news-arctic-shipping-energy",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Google News Arctic Shipping and Energy Headlines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Troms\u00f8 Arctic gateway",
+    "anchorLatitude": 69.649,
+    "anchorLongitude": 18.956,
+    "assetClass": "arctic-logistics-energy",
+    "correlationKeywords": [
+      "Arctic",
+      "icebreaker",
+      "Northern-Sea-Route",
+      "energy",
+      "minerals"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://news.google.com/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.digitraffic-winter-navigation-points",
+      "earth.digitraffic-navigation-aid-faults",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "arctic-shipping-energy",
+    "updateStrategy": "poll"
+  }
+}

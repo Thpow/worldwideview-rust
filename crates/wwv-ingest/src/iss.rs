@@ -66,6 +66,7 @@ impl IssPositionSource {
                 mcp_tools: vec![],
                 mcp_capabilities: vec!["point-layer".into(), "space".into()],
                 local_data: vec![],
+                source_metadata: None,
             },
         }
     }

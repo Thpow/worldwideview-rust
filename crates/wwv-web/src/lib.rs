@@ -4460,9 +4460,10 @@ fn render_hover_card(state: &FrontendState) {
         r#"<div class="entity-info-card__prop"><span class="entity-info-card__prop-key">Position</span><span class="entity-info-card__prop-value">{:.3}°, {:.3}°</span></div>"#,
         entity.latitude, entity.longitude
     );
+    let (local_timestamp, _) = timestamp_display(entity.timestamp);
     rows.push_str(&format!(
         r#"<div class="entity-info-card__prop"><span class="entity-info-card__prop-key">Timestamp</span><span class="entity-info-card__prop-value">{}</span></div>"#,
-        entity.timestamp.format("%H:%M:%S UTC")
+        escape_html(&local_timestamp)
     ));
     for (label, value) in [
         (
@@ -4493,8 +4494,93 @@ fn render_hover_card(state: &FrontendState) {
             ));
         }
     }
+    if entity.plugin_id == "international-sanctions" {
+        if let Some(country_code) = entity
+            .properties
+            .get("countryCode")
+            .and_then(Value::as_str)
+            .filter(|value| !value.is_empty())
+        {
+            rows.push_str(&format!(
+                r#"<div class="entity-info-card__prop"><span class="entity-info-card__prop-key">Country</span><span class="entity-info-card__prop-value">{}</span></div>"#,
+                escape_html(country_code)
+            ));
+        }
+        if let Some(level) = entity
+            .properties
+            .get("level")
+            .and_then(Value::as_str)
+            .filter(|value| !value.is_empty())
+        {
+            let color = match level {
+                "low" => "#facc15",
+                "medium" => "#f97316",
+                "high" => "#ef4444",
+                _ => "inherit",
+            };
+            rows.push_str(&format!(
+                r#"<div class="entity-info-card__prop"><span class="entity-info-card__prop-key">Severity</span><span class="entity-info-card__prop-value" style="color:{}">{}</span></div>"#,
+                color,
+                escape_html(&level.to_uppercase())
+            ));
+        }
+        if let Some(count) = entity.properties.get("count") {
+            rows.push_str(&format!(
+                r#"<div class="entity-info-card__prop"><span class="entity-info-card__prop-key">OFAC Sanctions</span><span class="entity-info-card__prop-value">{}</span></div>"#,
+                escape_html(&count.to_string())
+            ));
+        }
+    }
+    if entity.plugin_id == "conflict-zones" {
+        if let Some(score) = entity
+            .properties
+            .get("escalationScore")
+            .and_then(Value::as_f64)
+        {
+            let label = match score as i32 {
+                5 => "Critical",
+                4 => "High",
+                3 => "Elevated",
+                2 => "Watchlist",
+                _ => "",
+            };
+            let color = if score >= 5.0 {
+                "#991b1b"
+            } else if score >= 4.0 {
+                "#ef4444"
+            } else if score >= 3.0 {
+                "#f97316"
+            } else {
+                "#fbbf24"
+            };
+            let display = if label.is_empty() {
+                format!("{} / 5", score as i32)
+            } else {
+                format!("{label} / 5")
+            };
+            rows.push_str(&format!(
+                r#"<div class="entity-info-card__prop"><span class="entity-info-card__prop-key">Escalation</span><span class="entity-info-card__prop-value" style="color:{}">{}</span></div>"#,
+                color,
+                escape_html(&display)
+            ));
+        }
+        for (key, label) in [("status", "Status"), ("escalationTrend", "Trend")] {
+            if let Some(value) = entity
+                .properties
+                .get(key)
+                .and_then(Value::as_str)
+                .filter(|value| !value.is_empty())
+            {
+                rows.push_str(&format!(
+                    r#"<div class="entity-info-card__prop"><span class="entity-info-card__prop-key">{}</span><span class="entity-info-card__prop-value">{}</span></div>"#,
+                    label,
+                    escape_html(value)
+                ));
+            }
+        }
+    }
     card.set_inner_html(&format!(
-        r#"<div class="entity-info-card__header"><span class="entity-info-card__icon">◆</span><div><div class="entity-info-card__title">{}</div><div class="entity-info-card__badge">{}</div></div></div><div>{}</div>"#,
+        r#"<div class="entity-info-card__header"><span class="entity-info-card__icon">◆</span><div><div class="entity-info-card__title">{}</div><div class="entity-info-card__badge">{}</div></div></div><div>{}</div><div class="entity-info-card__hint">Click for details</div>"#,
         escape_html(entity.label.as_deref().unwrap_or(&entity.id)),
         escape_html(plugin_name),
         rows

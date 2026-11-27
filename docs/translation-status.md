@@ -90,6 +90,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Intelligence entity properties now match upstream latitude/longitude separation, conditional altitude display, browser-locale timestamp formatting, and the click-to-toggle UTC timestamp behavior.
 
+- Hover cards now use browser-locale timestamps, upstream sanctions/conflict-zone contextual properties, severity coloring, entrance animation, and the click-for-details footer hint.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

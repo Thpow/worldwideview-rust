@@ -6243,6 +6243,84 @@ fn wire_sign_out() {
     onclick.forget();
 }
 
+fn close_keys_modal() {
+    let Some(overlay) = document().get_element_by_id("apiKeysModalOverlay") else {
+        return;
+    };
+    if let (Some(keys), Some(placeholder)) = (
+        document().get_element_by_id("keysTab"),
+        document().get_element_by_id("keysTabPlaceholder"),
+    ) {
+        if let Some(parent) = placeholder.parent_node() {
+            let _ = parent.insert_before(&keys, Some(&placeholder));
+        }
+        placeholder.remove();
+        let keys_active = document()
+            .get_element_by_id("tabKeys")
+            .is_some_and(|tab| tab.class_name().contains("panel-tab--active"));
+        let _ = keys.class_list().toggle_with_force("hidden", !keys_active);
+    }
+    let _ = overlay.class_list().add_1("hidden");
+}
+
+fn open_keys_modal() {
+    let (Some(overlay), Some(body), Some(keys)) = (
+        document().get_element_by_id("apiKeysModalOverlay"),
+        document().get_element_by_id("apiKeysModalBody"),
+        document().get_element_by_id("keysTab"),
+    ) else {
+        return;
+    };
+    if document().get_element_by_id("keysTabPlaceholder").is_none() {
+        if let (Some(parent), Ok(placeholder)) =
+            (keys.parent_node(), document().create_element("div"))
+        {
+            placeholder.set_id("keysTabPlaceholder");
+            let _ = placeholder.class_list().add_1("hidden");
+            let _ = parent.insert_before(&placeholder, Some(&keys));
+        }
+    }
+    let _ = body.append_child(&keys);
+    let _ = keys.class_list().remove_1("hidden");
+    let _ = overlay.class_list().remove_1("hidden");
+}
+
+fn wire_keys_modal() {
+    if let Some(button) = document()
+        .get_element_by_id("apiKeysButton")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let onclick = Closure::<dyn FnMut()>::new(open_keys_modal);
+        button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Some(button) = document()
+        .get_element_by_id("apiKeysModalClose")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let onclick = Closure::<dyn FnMut()>::new(close_keys_modal);
+        button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Some(overlay) = document()
+        .get_element_by_id("apiKeysModalOverlay")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let onclick =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                if event
+                    .target()
+                    .and_then(|target| target.dyn_into::<web_sys::Element>().ok())
+                    .is_some_and(|target| target.id() == "apiKeysModalOverlay")
+                {
+                    close_keys_modal();
+                }
+            });
+        overlay.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+}
+
 fn wire_auth(state: &Rc<RefCell<FrontendState>>, session_id: &str) {
     if let Some(button) = document().get_element_by_id("authButton") {
         let onclick = Closure::<dyn FnMut()>::new(move || {
@@ -9574,6 +9652,7 @@ pub fn start() {
     schedule_mcp_relay(session_id.clone());
     wire_auth(&state, &session_id);
     wire_sign_out();
+    wire_keys_modal();
     if let Some(storage) =
         web_sys::window().and_then(|window| window.local_storage().ok().flatten())
     {

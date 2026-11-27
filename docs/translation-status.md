@@ -118,6 +118,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Header region presets and data-configuration tabs now translate upstream overflow-wheel behavior, mapping vertical wheel input into horizontal scrolling with passive listening disabled.
 
+- The desktop header now exposes the upstream Keys & Access modal, reusing the single wired keys panel instance inside the modal and restoring it to the sidebar on close so personal-key and service-key state remain intact.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

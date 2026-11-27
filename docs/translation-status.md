@@ -132,6 +132,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Dynamic plugins now receive a reactive Zustand host-store mirror synchronized from Rust state, including entities, layers, timeline, filters, selection, plugin settings, map/data configuration, favorites, and seeder health.
 
+- Dynamic plugin host globals now expose vendored Resium 1.24 wired to the host React, ReactDOM, and Cesium instances rather than an empty compatibility object.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

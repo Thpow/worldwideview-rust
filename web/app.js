@@ -422,7 +422,8 @@ window.WwvPluginRuntime = {
         import("./vendor/react/react-dom.bundle.mjs"),
         import("./vendor/react/react-dom-client.bundle.mjs"),
         import("./vendor/react/zustand.bundle.mjs"),
-      ]).then(([ReactModule, ReactDomModule, client, zustand]) => {
+        import("./vendor/resium/resium.bundle.mjs"),
+      ]).then(([ReactModule, ReactDomModule, client, zustand, Resium]) => {
         const React = ReactModule.default || ReactModule;
         const ReactDOM = Object.assign({}, ReactDomModule, ReactDomModule.default || {}, {
           createRoot: client.createRoot,
@@ -671,7 +672,7 @@ window.WwvPluginRuntime = {
           jsxRuntime,
           WWVPluginSDK,
           Cesium: window.Cesium,
-          Resium: {},
+          Resium,
           zustand,
           useStore,
           pluginManager,

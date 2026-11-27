@@ -19,3 +19,7 @@ Vendored from the hls.js project (Apache License 2.0). License text: `web/vendor
 ## Lucide
 
 Vendored from the Lucide project v0.525.0 (ISC License). The vendored browser bundle is used for plugin icon resolution and is preserved at `web/vendor/lucide/lucide.bundle.mjs`.
+
+## Resium
+
+Vendored from the Resium project v1.24.0 (MIT License). The vendored browser bundle is used for dynamic-plugin host interoperability and is preserved at `web/vendor/resium/resium.bundle.mjs`.

@@ -82,6 +82,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Selected-entity intelligence actions now include upstream Face, Go To, and camera Lock controls, including plugin selection-behavior fly-to distances and exact face-towards camera transform semantics.
 
+- Camera Lock now uses the upstream moving-reference-frame implementation: it establishes a heading-relative transform at the entity, eases the camera to a 150 m local offset, preserves manual orbiting, and releases the transform when unlocked.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

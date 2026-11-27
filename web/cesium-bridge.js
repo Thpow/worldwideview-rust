@@ -1296,8 +1296,75 @@ function applyMapConfig(config) {
   viewer.scene.requestRender();
 }
 
+let cameraLockListener = null;
+let cameraLockFirstFrame = true;
+let cameraLockTargetZoomDistance = null;
+let cameraLockKey = null;
+
+function clearCameraLock() {
+  if (cameraLockListener) {
+    cameraLockListener();
+    cameraLockListener = null;
+  }
+  cameraLockKey = null;
+  if (viewer && !viewer.isDestroyed()) viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+}
+
+function setCameraLock(key) {
+  if (!viewer || viewer.isDestroyed()) return;
+  clearCameraLock();
+  if (!key || !rendered.has(key)) return;
+  cameraLockKey = key;
+  cameraLockFirstFrame = true;
+  cameraLockTargetZoomDistance = null;
+  viewer.trackedEntity = undefined;
+  cameraLockListener = viewer.scene.preRender.addEventListener(() => {
+    const item = rendered.get(cameraLockKey);
+    if (!item?.posRef || !viewer || viewer.isDestroyed()) return;
+    const heading = item.entity?.heading || 0;
+    const hpr = new Cesium.HeadingPitchRoll(Cesium.Math.toRadians(heading), 0, 0);
+    const transform = Cesium.Transforms.headingPitchRollToFixedFrame(item.posRef, hpr);
+    if (cameraLockFirstFrame) {
+      const inverse = Cesium.Matrix4.inverseTransformation(transform, new Cesium.Matrix4());
+      const localPosition = Cesium.Matrix4.multiplyByPoint(inverse, viewer.camera.positionWC, new Cesium.Cartesian3());
+      const localDirection = Cesium.Cartesian3.normalize(Cesium.Cartesian3.negate(localPosition, new Cesium.Cartesian3()), new Cesium.Cartesian3());
+      let right = Cesium.Cartesian3.cross(localDirection, Cesium.Cartesian3.UNIT_Z, new Cesium.Cartesian3());
+      if (Cesium.Cartesian3.magnitudeSquared(right) < Cesium.Math.EPSILON6) right = Cesium.Cartesian3.UNIT_Y;
+      else Cesium.Cartesian3.normalize(right, right);
+      const localUp = Cesium.Cartesian3.normalize(Cesium.Cartesian3.cross(right, localDirection, new Cesium.Cartesian3()), new Cesium.Cartesian3());
+      viewer.camera.lookAtTransform(transform);
+      Cesium.Cartesian3.clone(localPosition, viewer.camera.position);
+      Cesium.Cartesian3.clone(localDirection, viewer.camera.direction);
+      Cesium.Cartesian3.clone(localUp, viewer.camera.up);
+      Cesium.Cartesian3.cross(localDirection, localUp, viewer.camera.right);
+      cameraLockTargetZoomDistance = 150;
+      cameraLockFirstFrame = false;
+      return;
+    }
+    const offset = Cesium.Cartesian3.clone(viewer.camera.position);
+    const direction = Cesium.Cartesian3.clone(viewer.camera.direction);
+    const up = Cesium.Cartesian3.clone(viewer.camera.up);
+    if (cameraLockTargetZoomDistance !== null) {
+      const currentDistance = Cesium.Cartesian3.magnitude(offset);
+      if (Math.abs(currentDistance - cameraLockTargetZoomDistance) > 1.0) {
+        const nextDistance = currentDistance + (cameraLockTargetZoomDistance - currentDistance) * 0.20;
+        Cesium.Cartesian3.normalize(offset, offset);
+        Cesium.Cartesian3.multiplyByScalar(offset, nextDistance, offset);
+      } else {
+        cameraLockTargetZoomDistance = null;
+      }
+    }
+    viewer.camera.lookAtTransform(transform);
+    Cesium.Cartesian3.clone(offset, viewer.camera.position);
+    Cesium.Cartesian3.clone(direction, viewer.camera.direction);
+    Cesium.Cartesian3.clone(up, viewer.camera.up);
+    Cesium.Cartesian3.cross(direction, up, viewer.camera.right);
+  });
+}
+
 window.WwvCesiumBridge = {
   renderSelectionTrail,
+  setCameraLock,
   applyMapConfig,
   initGlobe() {
     if (viewer) return;

@@ -49,6 +49,8 @@ extern "C" {
     fn camera_go_to(lat: f64, lon: f64, alt: f64, distance: f64, max_pitch: f64, heading: f64);
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = cameraFaceTowards)]
     fn camera_face_towards(lat: f64, lon: f64, alt: f64);
+    #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = setCameraLock)]
+    fn set_camera_lock(key: &str);
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = flyToBbox)]
     fn fly_to_bbox(west: f64, south: f64, east: f64, north: f64);
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = flyTo)]
@@ -5073,15 +5075,20 @@ fn wire_data_config_panel(state: &Rc<RefCell<FrontendState>>) {
                     }
                     "lock" => {
                         let mut borrowed = click_state.borrow_mut();
-                        borrowed.store.locked_entity_id =
-                            if borrowed.store.locked_entity_id.as_deref()
-                                == Some(entity.id.as_str())
-                            {
-                                None
-                            } else {
-                                Some(entity.id.clone())
-                            };
+                        let was_locked =
+                            borrowed.store.locked_entity_id.as_deref() == Some(entity.id.as_str());
+                        borrowed.store.locked_entity_id = if was_locked {
+                            None
+                        } else {
+                            Some(entity.id.clone())
+                        };
+                        let key = if was_locked {
+                            String::new()
+                        } else {
+                            FrontendState::key(&entity)
+                        };
                         drop(borrowed);
+                        set_camera_lock(&key);
                         render_data_config(&click_state.borrow());
                     }
                     _ => {}

@@ -9,6 +9,8 @@ export function feedbackAddScreenshot(data_url: string): void;
 
 export function globeReady(): void;
 
+export function hostStateJson(): any;
+
 export function hoverEntity(key: string, x: number, y: number): void;
 
 export function isPlaybackMode(): boolean;
@@ -45,6 +47,7 @@ export interface InitOutput {
     readonly currentTimeMillis: () => number;
     readonly feedbackAddScreenshot: (a: number, b: number) => void;
     readonly globeReady: () => void;
+    readonly hostStateJson: () => any;
     readonly hoverEntity: (a: number, b: number, c: number, d: number) => void;
     readonly isPlaybackMode: () => number;
     readonly layerEnabled: (a: number, b: number) => number;
@@ -59,15 +62,15 @@ export interface InitOutput {
     readonly updateCamera: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
     readonly updateFps: (a: number) => void;
     readonly updateSeederHealth: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_2415: (a: number, b: number, c: number, d: any) => void;
-    readonly __wasm_bindgen_func_elem_494: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_494_20: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_494_21: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_494_22: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_494_23: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_494_24: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_494_25: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_502: (a: number, b: number) => void;
+    readonly __wasm_bindgen_func_elem_2424: (a: number, b: number, c: number, d: any) => void;
+    readonly __wasm_bindgen_func_elem_495: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_495_21: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_495_22: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_495_23: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_495_24: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_495_25: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_495_26: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_503: (a: number, b: number) => void;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_export3: (a: number, b: number, c: number) => void;

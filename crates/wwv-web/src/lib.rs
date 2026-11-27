@@ -106,6 +106,8 @@ extern "C" {
     fn format_date_time_string(ms: f64) -> String;
     #[wasm_bindgen(js_namespace = WwvLucideBridge, js_name = resolveIcon)]
     fn resolve_lucide_icon(icon: &str, size: u32, color: &str) -> String;
+    #[wasm_bindgen(js_namespace = WwvHostStoreBridge, js_name = sync)]
+    fn sync_host_store_bridge();
     #[wasm_bindgen(js_namespace = console)]
     fn warn(value: &str);
 }
@@ -3918,6 +3920,7 @@ fn sync(state: &Rc<RefCell<FrontendState>>) {
     render_entities(&borrowed);
     render_ui(&borrowed);
     drop(borrowed);
+    sync_host_store_bridge();
     schedule_debounced_globe_state_sync(state);
 }
 
@@ -9393,6 +9396,146 @@ pub fn update_fps(fps: u32) {
             render_camera_stats(&borrowed);
         }
     });
+}
+
+fn layer_state_host_json(layer: &state::LayerState) -> Value {
+    json!({
+        "enabled": layer.enabled,
+        "entityCount": layer.entity_count,
+        "loading": layer.loading,
+        "fetchedAt": layer.fetched_at,
+        "budgetCap": layer.budget_cap,
+        "renderedCount": layer.rendered_count,
+        "budgetExceeded": layer.budget_exceeded,
+    })
+}
+
+fn host_state_value(store: &AppStore) -> Value {
+    let layers: serde_json::Map<String, Value> = store
+        .layers
+        .iter()
+        .map(|(plugin_id, layer)| (plugin_id.clone(), layer_state_host_json(layer)))
+        .collect();
+    let polling_intervals: serde_json::Map<String, Value> = store
+        .data_config
+        .polling_intervals
+        .iter()
+        .map(|(plugin_id, interval)| (plugin_id.clone(), json!(interval)))
+        .collect();
+    let plugin_settings =
+        serde_json::to_value(&store.data_config.plugin_settings).unwrap_or(Value::Null);
+    let entities = serde_json::to_value(&store.entities_by_plugin).unwrap_or(Value::Null);
+    let filters = serde_json::to_value(&store.filters).unwrap_or(Value::Null);
+    let timeline_availability =
+        serde_json::to_value(&store.timeline_availability).unwrap_or(Value::Null);
+    let favorites: Vec<Value> = store
+        .favorites
+        .iter()
+        .map(|favorite| {
+            json!({
+                "id": favorite.id,
+                "pluginId": favorite.plugin_id,
+                "label": favorite.label,
+                "pluginName": favorite.plugin_name,
+                "icon": favorite.icon,
+                "lastSeen": favorite.last_seen,
+            })
+        })
+        .collect();
+    let seeder_health: serde_json::Map<String, Value> = store
+        .seeder_health
+        .iter()
+        .map(|(plugin_id, health)| {
+            (
+                plugin_id.clone(),
+                json!({
+                    "pluginId": health.plugin_id,
+                    "lastRun": health.last_run,
+                    "lastError": health.last_error,
+                    "failureCount": health.failure_count,
+                    "intervalMs": health.interval_ms,
+                    "cron": health.cron,
+                    "expectedMaxAgeMs": health.expected_max_age_ms,
+                    "stale": health.stale,
+                }),
+            )
+        })
+        .collect();
+    json!({
+        "entitiesByPlugin": entities,
+        "layers": layers,
+        "currentTime": store.current_time.timestamp_millis(),
+        "timeWindow": time_window_value(store.time_window),
+        "timeRange": {
+            "start": store.time_range.start.timestamp_millis(),
+            "end": store.time_range.end.timestamp_millis(),
+        },
+        "isPlaying": store.is_playing,
+        "playbackSpeed": store.playback_speed,
+        "isPlaybackMode": store.is_playback_mode,
+        "playbackTime": store.playback_time,
+        "timelineAvailability": timeline_availability,
+        "theme": store.theme.as_str(),
+        "leftSidebarOpen": store.left_sidebar_open,
+        "rightSidebarOpen": store.right_sidebar_open,
+        "configPanelOpen": store.config_panel_open,
+        "filterPanelOpen": store.filter_panel_open,
+        "selectedEntity": serde_json::to_value(&store.selected_entity).unwrap_or(Value::Null),
+        "hoveredEntity": serde_json::to_value(&store.hovered_entity).unwrap_or(Value::Null),
+        "lockedEntityId": store.locked_entity_id,
+        "activeConfigTab": match store.active_config_tab {
+            state::ConfigTab::Intel => "intel",
+            state::ConfigTab::Filters => "filters",
+            state::ConfigTab::Cache => "cache",
+            state::ConfigTab::Overlay => "overlay",
+            state::ConfigTab::ApiKeys => "apikeys",
+            state::ConfigTab::Alerts => "alerts",
+        },
+        "highlightLayerId": store.highlight_layer_id,
+        "activeBottomPanel": store.active_bottom_panel,
+        "bottomPanelHeight": store.bottom_panel_height,
+        "errorToastMessage": store.error_toast_message,
+        "filters": filters,
+        "dataConfig": {
+            "pollingIntervals": polling_intervals,
+            "cacheEnabled": store.data_config.cache_enabled,
+            "cacheMaxAge": store.data_config.cache_max_age,
+            "maxConcurrentRequests": store.data_config.max_concurrent_requests,
+            "retryAttempts": store.data_config.retry_attempts,
+            "pluginSettings": plugin_settings,
+            "licenseKey": store.data_config.license_key,
+            "activeTier": store.data_config.active_tier,
+        },
+        "mapConfig": {
+            "showFps": store.map_config.show_fps,
+            "resolutionScale": store.map_config.resolution_scale,
+            "antiAliasing": store.map_config.anti_aliasing,
+            "maxScreenSpaceError": store.map_config.max_screen_space_error,
+            "shadowsEnabled": store.map_config.shadows_enabled,
+            "enableLighting": store.map_config.enable_lighting,
+            "baseLayerId": store.map_config.base_layer_id,
+            "fallbackLayerId": store.map_config.fallback_layer_id,
+            "sceneMode": store.map_config.scene_mode,
+            "showOsmBuildings": store.map_config.show_osm_buildings,
+            "weatherOverlay": store.map_config.weather_overlay,
+        },
+        "favorites": favorites,
+        "alertUnreadCount": store.alert_unread_count,
+        "seederHealth": seeder_health,
+    })
+}
+
+#[wasm_bindgen(js_name = hostStateJson)]
+pub fn host_state_json() -> JsValue {
+    let value = APP_STATE.with(|slot| {
+        slot.borrow()
+            .as_ref()
+            .map(|state| host_state_value(&state.borrow().store))
+            .unwrap_or(Value::Null)
+    });
+    value
+        .serialize(&serde_wasm_bindgen::Serializer::json_compatible())
+        .unwrap_or(JsValue::NULL)
 }
 
 #[wasm_bindgen(js_name = layerEntitiesJson)]

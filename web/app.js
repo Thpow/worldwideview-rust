@@ -17,6 +17,44 @@ window.WwvLucideBridge = {
   },
 };
 
+window.WwvHostStoreBridge = {
+  store: null,
+  scheduled: false,
+  setStore(store) {
+    this.store = store;
+    this.syncNow();
+  },
+  sync() {
+    if (!this.store || this.scheduled) return;
+    this.scheduled = true;
+    queueMicrotask(() => {
+      this.scheduled = false;
+      this.syncNow();
+    });
+  },
+  syncNow() {
+    if (!this.store || !window.WwvWasmBridge?.hostStateJson) return;
+    const snapshot = window.WwvWasmBridge.hostStateJson();
+    if (!snapshot || typeof snapshot !== "object") return;
+    const dateOrNull = (value) => value === null || value === undefined ? null : new Date(value);
+    if (snapshot.timeRange) {
+      snapshot.timeRange = { start: dateOrNull(snapshot.timeRange.start), end: dateOrNull(snapshot.timeRange.end) };
+    }
+    snapshot.currentTime = dateOrNull(snapshot.currentTime);
+    if (snapshot.entitiesByPlugin && typeof snapshot.entitiesByPlugin === "object") {
+      for (const [pluginId, entities] of Object.entries(snapshot.entitiesByPlugin)) {
+        snapshot.entitiesByPlugin[pluginId] = (Array.isArray(entities) ? entities : []).map((entity) => ({
+          ...entity,
+          timestamp: entity?.timestamp instanceof Date ? entity.timestamp : new Date(entity?.timestamp),
+        }));
+      }
+    }
+    if (snapshot.selectedEntity?.timestamp) snapshot.selectedEntity = { ...snapshot.selectedEntity, timestamp: new Date(snapshot.selectedEntity.timestamp) };
+    if (snapshot.hoveredEntity?.timestamp) snapshot.hoveredEntity = { ...snapshot.hoveredEntity, timestamp: new Date(snapshot.hoveredEntity.timestamp) };
+    this.store.setState(snapshot);
+  },
+};
+
 window.WwvPluginCache = {
   memory: new Map(),
   db: null,
@@ -534,15 +572,99 @@ window.WwvPluginRuntime = {
           imageProp: (src) => src ? `image:${src}` : null,
           videoProp: (href) => href ? `video:${href}` : null,
         };
-        const useStore = (selector) => {
-          const snapshot = {
-            entities: {},
-            layers: {},
-            timeRange: pluginRuntime._timeRange(),
-            currentTime: new Date(window.WwvWasmBridge?.currentTimeMillis?.() || Date.now()),
-          };
-          return typeof selector === "function" ? selector(snapshot) : snapshot;
-        };
+        const hostStore = zustand.create((set, get) => ({
+          entitiesByPlugin: {},
+          layers: {},
+          currentTime: new Date(),
+          timeWindow: "24h",
+          timeRange: pluginRuntime._timeRange(),
+          isPlaying: false,
+          playbackSpeed: 1,
+          isPlaybackMode: false,
+          playbackTime: Date.now(),
+          timelineAvailability: {},
+          theme: "black",
+          leftSidebarOpen: true,
+          rightSidebarOpen: false,
+          configPanelOpen: true,
+          filterPanelOpen: false,
+          selectedEntity: null,
+          hoveredEntity: null,
+          hoveredScreenPosition: null,
+          lockedEntityId: null,
+          floatingStreams: [],
+          activeConfigTab: "filters",
+          highlightLayerId: null,
+          openMobilePanel: null,
+          feedbackDialogOpen: false,
+          activeBottomPanel: null,
+          bottomPanelHeight: 220,
+          errorToastMessage: null,
+          filters: {},
+          dataConfig: { pollingIntervals: {}, pluginSettings: {}, cacheEnabled: true, cacheMaxAge: 3600000 },
+          mapConfig: {},
+          favorites: [],
+          alertUnreadCount: 0,
+          seederHealth: {},
+          setEntities: (pluginId, entities) => set((state) => ({ entitiesByPlugin: { ...state.entitiesByPlugin, [pluginId]: entities } })),
+          clearEntities: (pluginId) => set((state) => {
+            const entitiesByPlugin = { ...state.entitiesByPlugin };
+            delete entitiesByPlugin[pluginId];
+            return { entitiesByPlugin };
+          }),
+          getAllEntities: () => Object.values(get().entitiesByPlugin).flat(),
+          toggleLayer: (pluginId) => pluginManager.togglePlugin(pluginId),
+          setLayerEnabled: (pluginId, enabled) => window.WwvWasmBridge?.agentAction?.({ action: "layer_toggle", pluginId, enabled }),
+          setEntityCount: (pluginId, count) => set((state) => ({ layers: { ...state.layers, [pluginId]: { ...(state.layers[pluginId] || {}), entityCount: count } } })),
+          setLayerLoading: (pluginId, loading) => set((state) => ({ layers: { ...state.layers, [pluginId]: { ...(state.layers[pluginId] || {}), loading } } })),
+          setLayerFetchedAt: (pluginId, fetchedAt) => set((state) => ({ layers: { ...state.layers, [pluginId]: { ...(state.layers[pluginId] || {}), fetchedAt } } })),
+          setLayerBudget: (pluginId, budget) => set((state) => ({ layers: { ...state.layers, [pluginId]: { ...(state.layers[pluginId] || {}), ...budget } } })),
+          initLayer: (pluginId, defaultEnabled = false) => set((state) => state.layers[pluginId] ? {} : { layers: { ...state.layers, [pluginId]: { enabled: defaultEnabled, entityCount: 0, loading: false } } }),
+          removeLayer: (pluginId) => set((state) => {
+            const layers = { ...state.layers };
+            delete layers[pluginId];
+            return { layers };
+          }),
+          setCurrentTime: (currentTime) => set({ currentTime }),
+          setTimeWindow: (timeWindow) => {
+            const hours = { "1h": 1, "6h": 6, "24h": 24, "48h": 48, "7d": 168 }[timeWindow] || 24;
+            const end = new Date();
+            const start = new Date(end.getTime() - hours * 3600000);
+            set({ timeWindow, timeRange: { start, end } });
+          },
+          setTimeRange: (timeRange) => set({ timeRange }),
+          setPlaying: (isPlaying) => set({ isPlaying }),
+          setPlaybackSpeed: (playbackSpeed) => set({ playbackSpeed }),
+          setPlaybackMode: (isPlaybackMode) => set({ isPlaybackMode }),
+          setPlaybackTime: (playbackTime) => set({ playbackTime }),
+          setTimelineAvailability: (pluginId, availability) => set((state) => ({ timelineAvailability: { ...state.timelineAvailability, [pluginId]: availability } })),
+          setTheme: (theme) => set({ theme }),
+          setSelectedEntity: (selectedEntity) => set({ selectedEntity }),
+          setHoveredEntity: (hoveredEntity, hoveredScreenPosition = null) => set({ hoveredEntity, hoveredScreenPosition }),
+          setLockedEntityId: (lockedEntityId) => set({ lockedEntityId }),
+          setActiveConfigTab: (activeConfigTab) => set({ activeConfigTab }),
+          setHighlightLayerId: (highlightLayerId) => set({ highlightLayerId }),
+          setActiveBottomPanel: (activeBottomPanel) => set({ activeBottomPanel }),
+          setBottomPanelHeight: (bottomPanelHeight) => set({ bottomPanelHeight }),
+          showErrorToast: (errorToastMessage) => set({ errorToastMessage }),
+          clearErrorToast: () => set({ errorToastMessage: null }),
+          setFilter: (pluginId, filterId, value) => set((state) => ({ filters: { ...state.filters, [pluginId]: { ...(state.filters[pluginId] || {}), [filterId]: value } } })),
+          clearFilters: (pluginId) => set((state) => {
+            const filters = { ...state.filters };
+            delete filters[pluginId];
+            return { filters };
+          }),
+          clearAllFilters: () => set({ filters: {} }),
+          updatePluginSettings: (pluginId, settings) => set((state) => ({
+            dataConfig: {
+              ...state.dataConfig,
+              pluginSettings: { ...(state.dataConfig?.pluginSettings || {}), [pluginId]: settings },
+            },
+          })),
+          updateSeederHealth: (pluginId, patch) => set((state) => ({ seederHealth: { ...state.seederHealth, [pluginId]: { ...(state.seederHealth[pluginId] || {}), ...patch } } })),
+        }));
+        window.WwvHostStoreBridge.setStore(hostStore);
+        const useStore = hostStore;
         globalThis.__WWV_HOST__ = {
           React,
           ReactDOM,
@@ -855,6 +977,7 @@ import init, {
   pluginSettingsJson,
   isPlaybackMode,
   currentTimeMillis,
+  hostStateJson,
   globeReady,
   setMapFallback,
   hoverEntity,
@@ -896,6 +1019,7 @@ init()
         pluginSettingsJson,
         isPlaybackMode,
         currentTimeMillis,
+        hostStateJson,
         globeReady,
         setMapFallback,
         hoverEntity,

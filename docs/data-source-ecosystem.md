@@ -6,7 +6,7 @@ This repository is private. The data-source ecosystem is designed for private op
 
 The goal is **1000+ fully integrated Earth data-source plugins** covering as many free/open world datasets as can be implemented reliably. Hand-writing one parser per source does not scale, so the implementation uses layered integration strategies:
 
-1. **Universal format adapters** in `wwv-ingest` for GeoJSON, JSON records, CSV, KML/KMZ, ArcGIS FeatureServer JSON, generic GeoRSS, NOAA/NDBC XML, GDACS RSS XML, and UNESCO XML.
+1. **Universal format adapters** in `wwv-ingest` for GeoJSON, JSON records, CSV, KML/KMZ, ArcGIS FeatureServer JSON, generic GeoRSS, GML/WFS XML, NOAA/NDBC XML, GDACS RSS XML, and UNESCO XML.
 2. **Automatic coordinate detection** for common JSON/CSV schemas (`latitude`/`lat`/`y`, `longitude`/`lon`/`lng`/`x`, nested GeoJSON-style locations), so long-tail open-data endpoints need only a declarative package.
 3. **Explicit field mappings** for high-value nonstandard feeds such as OpenSky state vectors and Launch Library pad coordinates.
 4. **Repo-ready packages** in `data-sources/`: every source has its own directory containing `plugin.json` and `README.md`, and each directory can become an independent private repository.
@@ -29,6 +29,7 @@ Supported `dataSource.format` values:
 | `arcgis-json` | ArcGIS FeatureServer/MapServer layer query JSON |
 | `gdacs-rss` | GDACS disaster alert RSS with namespaced geolocation |
 | `georss` | Generic RSS/Atom GeoRSS point items |
+| `gml` | GML/WFS feature members, including mineral and government geospatial services without GeoJSON output |
 | `kml` / `kmz` | KML placemarks, including the first KML document inside bounded KMZ archives |
 | `ndbc-xml` | NOAA NDBC active station XML |
 | `unesco-xml` | UNESCO World Heritage XML rows |
@@ -109,7 +110,7 @@ When the Rust entity, manifest, validation, rendering, or streaming contract cha
 
 ## Current package families
 
-Current synchronized catalog: **26744 packages** (47 curated core + 19175 generated ArcGIS + 1347 validated Socrata + 168 generated USGS water + 3073 validated OpenDataSoft + 269 CKAN ArcGIS + 1972 validated CKAN open resources + 693 validated data.europa.eu distributions), generated from 22444 discovered candidate ArcGIS services, 4038 geospatial-looking Socrata datasets, 2912 OpenDataSoft geospatial candidates, 30388 CKAN open-resource candidates, and 2140 European resource candidates. 26742 are loadable without optional API keys; NASA FIRMS and OpenAQ are key-gated.
+Current synchronized catalog: **26745 packages** (48 curated core + 19175 generated ArcGIS + 1347 validated Socrata + 168 generated USGS water + 3073 validated OpenDataSoft + 269 CKAN ArcGIS + 1972 validated CKAN open resources + 693 validated data.europa.eu distributions), generated from 22444 discovered candidate ArcGIS services, 4038 geospatial-looking Socrata datasets, 2912 OpenDataSoft geospatial candidates, 30388 CKAN open-resource candidates, and 2140 European resource candidates. 26743 are loadable without optional API keys; NASA FIRMS and OpenAQ are key-gated.
 
 
 - `data-sources/core`: curated high-value global/near-global feeds such as earthquakes/ISS (native built-ins), NASA EONET, NOAA alerts/buoys/tides/aurora, GDACS, OpenSky, ADS-B aggregators, Launch Library, PeeringDB, RIPE Atlas, OurAirports, WRI power plants, Natural Earth, submarine cable landing points, UNESCO, World Bank, optional NASA FIRMS, and optional OpenAQ.

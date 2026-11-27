@@ -123,17 +123,7 @@ pub fn parse_news_rss(
             .map(|location| (location.latitude, location.longitude, true))
             .unwrap_or((context.latitude, context.longitude, false));
         let id = child_text(item, &["guid", "id"])
-            .map(|id| {
-                if link.as_ref().is_some_and(|link| *link == id) {
-                    format!("{id}-{:x}", stable_hash(&title))
-                } else {
-                    id
-                }
-            })
-            .or_else(|| {
-                link.clone()
-                    .map(|link| format!("{link}-{:x}", stable_hash(&title)))
-            })
+            .or_else(|| link.clone())
             .unwrap_or_else(|| entities.len().to_string());
         let mut entity = entity_with_context(
             id,
@@ -202,6 +192,16 @@ pub fn parse_news_rss(
         }
         entity.properties = properties;
         entities.push(entity);
+    }
+    let mut id_counts = std::collections::HashMap::<String, usize>::new();
+    for entity in &entities {
+        *id_counts.entry(entity.id.clone()).or_default() += 1;
+    }
+    for entity in &mut entities {
+        if id_counts.get(&entity.id).is_some_and(|count| *count > 1) {
+            let label = entity.label.clone().unwrap_or_default();
+            entity.id = format!("{}-{:x}", entity.id, stable_hash(&label));
+        }
     }
     entities
 }

@@ -275,6 +275,48 @@ function applyPrimitiveHighlight(item, key) {
   }
 }
 
+const SELECTION_BOX_SVG = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <path d="M 20 2 L 2 2 L 2 20" fill="none" stroke="#00fff7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 2 44 L 2 62 L 20 62" fill="none" stroke="#00fff7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 44 2 L 62 2 L 62 20" fill="none" stroke="#00fff7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 62 44 L 62 62 L 44 62" fill="none" stroke="#00fff7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+`)}`;
+let selectionAnchor = null;
+
+function ensureSelectionAnchor() {
+  if (selectionAnchor || !viewer || viewer.isDestroyed()) return selectionAnchor;
+  selectionAnchor = viewer.entities.add({
+    id: "__wwv_selection_anchor",
+    point: { pixelSize: 0 },
+    billboard: {
+      image: SELECTION_BOX_SVG,
+      width: 56,
+      height: 56,
+      show: false,
+      disableDepthTestDistance: Number.POSITIVE_INFINITY,
+    },
+  });
+  return selectionAnchor;
+}
+
+function updateSelectionAnchor() {
+  const anchor = ensureSelectionAnchor();
+  if (!anchor) return;
+  const key = selectedKey;
+  const item = key ? rendered.get(key) : null;
+  const visible = Boolean(item?.posRef) && key !== cameraLockKey;
+  if (anchor.billboard) anchor.billboard.show = visible;
+  if (!key || !item?.posRef) return;
+  const fallback = Cesium.Cartesian3.clone(item.posRef);
+  anchor.position = new Cesium.CallbackProperty((time, result) => {
+    const current = rendered.get(key)?.posRef || fallback;
+    return Cesium.Cartesian3.clone(current, result);
+  }, false);
+  viewer?.scene?.requestRender?.();
+}
+
 function refreshHighlights() {
   for (const [key, item] of rendered.entries()) applyPrimitiveHighlight(item, key);
   if (viewer) viewer.scene.requestRender();
@@ -1308,6 +1350,7 @@ function clearCameraLock() {
   }
   cameraLockKey = null;
   if (viewer && !viewer.isDestroyed()) viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+  updateSelectionAnchor();
 }
 
 function setCameraLock(key) {
@@ -1315,6 +1358,7 @@ function setCameraLock(key) {
   clearCameraLock();
   if (!key || !rendered.has(key)) return;
   cameraLockKey = key;
+  updateSelectionAnchor();
   cameraLockFirstFrame = true;
   cameraLockTargetZoomDistance = null;
   viewer.trackedEntity = undefined;
@@ -1494,6 +1538,7 @@ window.WwvCesiumBridge = {
     selectedKey = nextSelectedKey || null;
     hoveredKey = nextHoveredKey || null;
     refreshHighlights();
+    updateSelectionAnchor();
   },
   removeEntity(key) {
     if (!viewer) return;

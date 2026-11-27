@@ -86,6 +86,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Selected-entity intelligence now uses the upstream inline entity header with a favorite toggle; the legacy duplicate raw-JSON details overlay was removed so selections no longer leak debug text over the globe.
 
+- Entity selection now renders the upstream corner-bracket selection anchor through a Cesium callback-tracked position, hiding it while the camera is locked to the same entity.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

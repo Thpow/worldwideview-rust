@@ -484,6 +484,20 @@ window.WwvPluginRuntime = {
     }
   },
 
+  getPluginInfo(pluginId) {
+    const managed = this.plugins.get(pluginId);
+    const plugin = managed?.instance;
+    if (!plugin) return null;
+    const layerConfig = typeof plugin.getLayerConfig === "function" ? plugin.getLayerConfig() : null;
+    return { id: plugin.id || pluginId, name: plugin.name || pluginId, description: plugin.description || "", icon: plugin.icon || "", color: layerConfig?.color || "" };
+  },
+
+  getLegend(pluginId) {
+    const managed = this.plugins.get(pluginId);
+    if (!managed || typeof managed.instance.getLegend !== "function") return [];
+    try { return managed.instance.getLegend() || []; } catch { return []; }
+  },
+
   getSelectionBehavior(pluginId, entity) {
     const managed = this.plugins.get(pluginId);
     const plugin = managed?.instance || managed;
@@ -527,7 +541,7 @@ window.WwvPluginRuntime = {
 
   hasPluginComponent(pluginId, kind) {
     const managed = this.plugins.get(pluginId);
-    const method = { detail: "getDetailComponent", settings: "getSettingsComponent", bottomPanel: "getBottomPanelComponent" }[kind];
+    const method = { detail: "getDetailComponent", settings: "getSettingsComponent", bottomPanel: "getBottomPanelComponent", sidebar: "getSidebarComponent" }[kind];
     return Boolean(method && typeof managed?.instance?.[method] === "function");
   },
 
@@ -536,7 +550,8 @@ window.WwvPluginRuntime = {
       try { props = JSON.parse(props); } catch { props = {}; }
     }
     const managed = this.plugins.get(pluginId);
-    const method = { detail: "getDetailComponent", settings: "getSettingsComponent", bottomPanel: "getBottomPanelComponent" }[kind];
+    const method = { detail: "getDetailComponent", settings: "getSettingsComponent", bottomPanel: "getBottomPanelComponent", sidebar: "getSidebarComponent" }[kind];
+    if (kind === "sidebar" && !props.plugin) props.plugin = managed?.instance;
     const Component = method && typeof managed?.instance?.[method] === "function" ? managed.instance[method]() : null;
     if (!Component || !container) return false;
     try {

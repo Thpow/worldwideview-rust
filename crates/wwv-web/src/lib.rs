@@ -73,6 +73,10 @@ extern "C" {
     fn plugin_alert_definitions(plugin_id: &str) -> JsValue;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = getSelectionBehavior)]
     fn plugin_selection_behavior(plugin_id: &str, entity: JsValue) -> JsValue;
+    #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = getPluginInfo)]
+    fn plugin_info(plugin_id: &str) -> JsValue;
+    #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = getLegend)]
+    fn plugin_legend(plugin_id: &str) -> JsValue;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = hasPluginComponent)]
     fn has_plugin_component(plugin_id: &str, kind: &str) -> bool;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = requiresConfiguration)]
@@ -4645,6 +4649,94 @@ fn set_config_tab(tab: &str) {
     });
 }
 
+fn json_string_field(value: &Value, key: &str) -> Option<String> {
+    value
+        .get(key)
+        .and_then(Value::as_str)
+        .filter(|v| !v.is_empty())
+        .map(str::to_owned)
+}
+
+fn highlighted_layer_panel(state: &FrontendState, plugin_id: &str) -> String {
+    let mut name = state
+        .layer_names
+        .get(plugin_id)
+        .cloned()
+        .unwrap_or_else(|| plugin_id.into());
+    let mut description = state
+        .catalog_manifests
+        .get(plugin_id)
+        .and_then(|m| m.description.clone())
+        .unwrap_or_default();
+    let mut icon = state
+        .catalog_manifests
+        .get(plugin_id)
+        .and_then(|m| m.icon.clone())
+        .unwrap_or_else(|| "◆".into());
+    let mut default_color = state
+        .layer_renderings
+        .get(plugin_id)
+        .and_then(|r| r.color.clone())
+        .unwrap_or_else(|| "#3b82f6".into());
+    let dynamic = state.dynamic_plugins.contains_key(plugin_id);
+    if dynamic {
+        if let Some(info) = js_to_json(plugin_info(plugin_id)) {
+            name = json_string_field(&info, "name").unwrap_or(name);
+            description = json_string_field(&info, "description").unwrap_or(description);
+            icon = json_string_field(&info, "icon").unwrap_or(icon);
+            default_color = json_string_field(&info, "color").unwrap_or(default_color);
+        }
+    }
+    let settings = state.store.data_config.plugin_settings.get(plugin_id);
+    let overrides = settings
+        .and_then(|s| s.get("colorOverrides"))
+        .and_then(Value::as_object);
+    let custom = settings
+        .and_then(|s| s.get("customLayerColor"))
+        .and_then(Value::as_str)
+        .filter(|v| !v.is_empty());
+    let legend = if dynamic {
+        js_to_json(plugin_legend(plugin_id))
+            .and_then(|v| v.as_array().cloned())
+            .unwrap_or_default()
+    } else {
+        Vec::new()
+    };
+    let mut rows = String::new();
+    if legend.is_empty() {
+        let color = custom.unwrap_or(&default_color);
+        rows.push_str(&format!(r#"<div class="legend-item"><span class="legend-item__swatch" style="background:{}"></span><span class="legend-item__text"><span>Default Layer Color</span><small>{}</small></span></div>"#, escape_html(color), escape_html(&color.to_uppercase())));
+    } else {
+        for item in &legend {
+            let label = json_string_field(item, "label").unwrap_or_else(|| "Legend item".into());
+            let color = json_string_field(item, "color").unwrap_or_else(|| default_color.clone());
+            let display = overrides
+                .and_then(|map| map.get(&color))
+                .and_then(Value::as_str)
+                .unwrap_or(&color);
+            rows.push_str(&format!(r#"<div class="legend-item"><span class="legend-item__swatch" style="background:{}"></span><span class="legend-item__text"><span>{}</span><small>{}</small></span></div>"#, escape_html(display), escape_html(&label), escape_html(&display.to_uppercase())));
+        }
+    }
+    let sidebar = if dynamic && has_plugin_component(plugin_id, "sidebar") {
+        r#"<div id="pluginSidebarHost" class="legend-sidebar-host"></div>"#
+    } else {
+        ""
+    };
+    format!(
+        r#"<div class="legend-panel"><div class="legend-panel__header"><span class="legend-panel__icon">{}</span><span class="legend-panel__title">{} Layer</span></div><div class="legend-panel__description">{}</div>{}<div class="legend-panel__colors"><span class="legend-panel__section">{}</span>{}</div></div>"#,
+        escape_html(&icon),
+        escape_html(&name),
+        escape_html(&description),
+        sidebar,
+        if legend.len() > 1 {
+            "Data Point Colors"
+        } else {
+            "Data Point Color"
+        },
+        rows
+    )
+}
+
 fn timestamp_display(timestamp: chrono::DateTime<chrono::Utc>) -> (String, String) {
     let date = js_sys::Date::new(&JsValue::from_f64(timestamp.timestamp_millis() as f64));
     let options = js_sys::Object::new();
@@ -4742,6 +4834,20 @@ fn render_data_config(state: &FrontendState) {
                     let props = json!({"entity":entity}).to_string();
                     let promise =
                         render_plugin_component(&entity.plugin_id, "detail", host.into(), &props);
+                    spawn_local(async move {
+                        let _ = wasm_bindgen_futures::JsFuture::from(promise).await;
+                    });
+                }
+            }
+        } else if let Some(plugin_id) = state.store.highlight_layer_id.as_ref() {
+            intel.set_inner_html(&highlighted_layer_panel(state, plugin_id));
+            if state.dynamic_plugins.contains_key(plugin_id)
+                && has_plugin_component(plugin_id, "sidebar")
+            {
+                if let Some(host) = document().get_element_by_id("pluginSidebarHost") {
+                    let props = json!({"pluginId":plugin_id}).to_string();
+                    let promise =
+                        render_plugin_component(plugin_id, "sidebar", host.into(), &props);
                     spawn_local(async move {
                         let _ = wasm_bindgen_futures::JsFuture::from(promise).await;
                     });

@@ -94,6 +94,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Entity rendering now applies upstream plugin color overrides and custom layer colors after plugin `renderEntity` resolution, before primitive synchronization.
 
+- The no-selection intelligence state now renders an upstream-style highlighted-layer panel with plugin metadata, optional sidebar components, and legend/color entries reflecting configured overrides.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

@@ -1295,17 +1295,17 @@ async fn mcp_post(
                         .unwrap_or(5)
                         .clamp(1, 10) as usize;
                     let matches = state.store.search(query, None);
+                    let mut seen_items = std::collections::HashSet::new();
                     let mut signals = matches
                         .iter()
                         .filter(|entity| is_trading_signal(entity))
+                        .filter(|entity| seen_items.insert(item_identity(entity)))
                         .take(limit)
                         .cloned()
                         .collect::<Vec<_>>();
                     if signals.is_empty() {
                         signals = matches.iter().take(limit.min(3)).cloned().collect();
                     }
-                    let mut seen_items = std::collections::HashSet::new();
-                    signals.retain(|entity| seen_items.insert(item_identity(entity)));
                     let all = state.store.all_entities();
                     let correlations = signals
                         .iter()

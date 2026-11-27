@@ -750,12 +750,8 @@ window.WwvPluginRuntime = {
             return { filters };
           }),
           clearAllFilters: () => set({ filters: {} }),
-          updatePluginSettings: (pluginId, settings) => set((state) => ({
-            dataConfig: {
-              ...state.dataConfig,
-              pluginSettings: { ...(state.dataConfig?.pluginSettings || {}), [pluginId]: settings },
-            },
-          })),
+          updatePluginSettings: (pluginId, settings) => window.WwvWasmBridge?.updatePluginSettings?.(pluginId, settings || {}),
+          setPollingInterval: (pluginId, intervalMs) => window.WwvWasmBridge?.setPollingInterval?.(pluginId, intervalMs),
           updateSeederHealth: (pluginId, patch) => set((state) => ({ seederHealth: { ...state.seederHealth, [pluginId]: { ...(state.seederHealth[pluginId] || {}), ...patch } } })),
         }));
         window.WwvHostStoreBridge.setStore(hostStore);
@@ -1079,6 +1075,8 @@ import init, {
   agentAction,
   feedbackAddScreenshot,
   addFloatingStream,
+  updatePluginSettings,
+  setPollingInterval,
   removeFloatingStream,
   updateFloatingStream,
 } from "/wasm/wwv-web.js";
@@ -1124,6 +1122,8 @@ init()
         agentAction,
         feedbackAddScreenshot,
         addFloatingStream,
+        updatePluginSettings,
+        setPollingInterval,
         removeFloatingStream,
         updateFloatingStream,
       };

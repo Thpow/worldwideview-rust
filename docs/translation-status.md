@@ -144,6 +144,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - PluginManager entity snapshots now expose upstream-compatible Date object timestamps rather than raw serialized timestamp strings.
 
+- Host-store plugin settings and polling intervals now round-trip through authoritative Rust state, including dynamic-plugin poll rescheduling.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

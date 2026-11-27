@@ -9658,6 +9658,45 @@ pub fn is_playback_mode() -> bool {
     })
 }
 
+#[wasm_bindgen(js_name = updatePluginSettings)]
+pub fn update_plugin_settings(plugin_id: String, settings: JsValue) {
+    let Ok(settings) = serde_wasm_bindgen::from_value::<serde_json::Map<String, Value>>(settings)
+    else {
+        return;
+    };
+    APP_STATE.with(|slot| {
+        let Some(state) = slot.borrow().as_ref().cloned() else {
+            return;
+        };
+        state
+            .borrow_mut()
+            .store
+            .update_plugin_settings(&plugin_id, settings);
+        sync(&state);
+    });
+}
+
+#[wasm_bindgen(js_name = setPollingInterval)]
+pub fn set_polling_interval(plugin_id: String, interval_ms: f64) {
+    if !interval_ms.is_finite() || interval_ms <= 0.0 {
+        return;
+    }
+    let interval_ms = interval_ms as u64;
+    APP_STATE.with(|slot| {
+        let Some(state) = slot.borrow().as_ref().cloned() else {
+            return;
+        };
+        state
+            .borrow_mut()
+            .store
+            .set_polling_interval(&plugin_id, interval_ms);
+        if state.borrow().dynamic_plugins.contains_key(&plugin_id) {
+            begin_dynamic_plugin_fetch(state.clone(), plugin_id.clone(), interval_ms as u32);
+        }
+        sync(&state);
+    });
+}
+
 #[wasm_bindgen(js_name = pluginSettingsJson)]
 pub fn plugin_settings_json(plugin_id: String) -> String {
     APP_STATE.with(|slot| {

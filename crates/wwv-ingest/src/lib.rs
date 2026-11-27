@@ -1,3 +1,4 @@
+pub mod cftc;
 pub mod external;
 pub mod gdelt;
 pub mod iss;

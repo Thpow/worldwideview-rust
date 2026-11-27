@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.eia.gov/rss/todayinenergy.xml"
+  },
+  "description": "US Energy Information Administration daily energy-market analysis covering oil, gas, power, renewables, inventories, trade flows, and infrastructure.",
+  "format": "declarative",
+  "id": "earth.eia-today-energy",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "EIA Today in Energy",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US Energy Information Administration Washington DC",
+    "anchorLatitude": 38.895,
+    "anchorLongitude": -77.036,
+    "assetClass": "energy-commodity",
+    "correlationKeywords": [
+      "EIA",
+      "energy-analysis",
+      "oil",
+      "natural-gas",
+      "power"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.eia.gov",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-energy-commodities",
+      "earth.wri-power-plants"
+    ],
+    "theme": "energy",
+    "updateStrategy": "poll"
+  }
+}

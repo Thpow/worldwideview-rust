@@ -1,7 +1,7 @@
 use crate::news_geo::infer_locations;
 use crate::support::parse_timestamp_str;
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
-use chrono::{DateTime, Utc};
+use chrono::{DateTime, Datelike, Utc};
 use serde_json::{json, Value};
 use wwv_core::GeoEntity;
 
@@ -42,12 +42,50 @@ fn strip_markup(raw: &str) -> String {
         .join(" ")
 }
 
+fn stable_hash(value: &str) -> u64 {
+    value.bytes().fold(0xcbf29ce484222325u64, |hash, byte| {
+        (hash ^ u64::from(byte)).wrapping_mul(0x100000001b3)
+    })
+}
+
+fn resolve_link(raw: Option<String>, base_url: Option<&str>) -> Option<String> {
+    let value = raw?;
+    if value.starts_with("http://") || value.starts_with("https://") {
+        return Some(value);
+    }
+    let base = url::Url::parse(base_url?).ok()?;
+    base.join(&value).ok().map(|url| url.to_string())
+}
+
+fn parse_yearless_rfc2822(value: &str) -> Option<DateTime<Utc>> {
+    let parts = value.split_whitespace().collect::<Vec<_>>();
+    if parts.len() != 5 || !parts[3].contains(':') {
+        return None;
+    }
+    let now = Utc::now();
+    for year in [now.year(), now.year() - 1] {
+        let candidate = format!(
+            "{} {} {} {} {}",
+            parts[0], parts[1], parts[2], year, parts[3]
+        );
+        let candidate = format!("{} {}", candidate, parts[4]);
+        if let Ok(timestamp) = DateTime::parse_from_rfc2822(&candidate) {
+            let timestamp = timestamp.with_timezone(&Utc);
+            if timestamp <= now + chrono::Duration::days(2) {
+                return Some(timestamp);
+            }
+        }
+    }
+    None
+}
+
 fn timestamp(raw: Option<String>) -> DateTime<Utc> {
     raw.and_then(|value| {
         DateTime::parse_from_rfc2822(&value)
             .map(|timestamp| timestamp.with_timezone(&Utc))
             .ok()
             .or_else(|| parse_timestamp_str(&value))
+            .or_else(|| parse_yearless_rfc2822(&value))
     })
     .unwrap_or_else(Utc::now)
 }
@@ -57,6 +95,7 @@ pub fn parse_news_rss(
     plugin_id: &str,
     context: &SourceContext,
     limit: usize,
+    base_url: Option<&str>,
 ) -> Vec<GeoEntity> {
     let Ok(document) = roxmltree::Document::parse(xml) else {
         return vec![];
@@ -72,7 +111,7 @@ pub fn parse_news_rss(
         let Some(title) = child_text(item, &["title"]) else {
             continue;
         };
-        let link = child_text(item, &["link"]);
+        let link = resolve_link(child_text(item, &["link"]), base_url);
         let summary = child_text(item, &["description", "summary", "content"])
             .map(|value| strip_markup(&value))
             .unwrap_or_default();
@@ -154,6 +193,13 @@ pub fn parse_news_rss(
         entity.properties = properties;
         entities.push(entity);
     }
+    let mut seen_ids = std::collections::HashSet::new();
+    for entity in &mut entities {
+        if !seen_ids.insert(entity.id.clone()) {
+            let label = entity.label.clone().unwrap_or_default();
+            entity.id = format!("{}-{:x}", entity.id, stable_hash(&label));
+        }
+    }
     entities
 }
 
@@ -176,9 +222,32 @@ mod tests {
     #[test]
     fn parses_rss_and_infers_explicit_locations() {
         let xml = r#"<rss version='2.0'><channel><item><title>Oil exports disrupted in Kyiv, Ukraine</title><link>https://example.test/a</link><pubDate>Fri, 27 Nov 2026 18:00:00 GMT</pubDate><description>Port and energy traders watch Ukraine.</description><source>Example News</source></item></channel></rss>"#;
-        let entities = parse_news_rss(xml, "test.news", &context(), 10);
+        let entities = parse_news_rss(xml, "test.news", &context(), 10, None);
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].properties["isEventLocation"], json!(true));
         assert!(entities[0].latitude > 45.0);
+    }
+
+    #[test]
+    fn rss_links_and_ids_remain_usable_for_eia_style_feeds() {
+        let xml = r#"<rss version='2.0'><channel>
+            <item><title>First energy story</title><link>/todayinenergy/detail.php?id=1</link><pubDate>Fri, 09 Oct  09:00:00 EST</pubDate></item>
+            <item><title>Second energy story</title><link>/todayinenergy/detail.php?id=1</link><pubDate>Fri, 09 Oct 2026 09:00:00 EST</pubDate></item>
+        </channel></rss>"#;
+        let entities = parse_news_rss(
+            xml,
+            "test.news",
+            &context(),
+            10,
+            Some("https://www.eia.gov/rss/todayinenergy.xml"),
+        );
+        assert_eq!(entities.len(), 2);
+        assert_ne!(entities[0].id, entities[1].id);
+        assert_eq!(
+            entities[0].properties["link"],
+            json!("https://www.eia.gov/todayinenergy/detail.php?id=1")
+        );
+        assert_eq!(entities[0].timestamp.month(), 10);
+        assert_eq!(entities[0].timestamp.day(), 9);
     }
 }

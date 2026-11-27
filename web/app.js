@@ -1,6 +1,20 @@
+import { icons as wwvLucideIcons, createElement as wwvCreateLucideElement } from "/vendor/lucide/lucide.bundle.mjs";
+
 window.WwvFormatBridge = {
   timeString(ms) { return new Date(ms).toLocaleTimeString(); },
   dateTimeString(ms) { const date = new Date(ms); return `${date.toLocaleTimeString()} — ${date.toLocaleDateString()}`; },
+};
+
+window.WwvLucideBridge = {
+  resolveIcon(icon, size = 18, color = "") {
+    const node = wwvLucideIcons[icon] || wwvLucideIcons.Package;
+    const element = wwvCreateLucideElement(node);
+    element.setAttribute("width", String(size));
+    element.setAttribute("height", String(size));
+    if (color) element.setAttribute("color", color);
+    element.setAttribute("aria-hidden", "true");
+    return element.outerHTML;
+  },
 };
 
 window.WwvPluginCache = {

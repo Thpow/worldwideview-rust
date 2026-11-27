@@ -104,6 +104,8 @@ extern "C" {
     fn format_time_string(ms: f64) -> String;
     #[wasm_bindgen(js_namespace = WwvFormatBridge, js_name = dateTimeString)]
     fn format_date_time_string(ms: f64) -> String;
+    #[wasm_bindgen(js_namespace = WwvLucideBridge, js_name = resolveIcon)]
+    fn resolve_lucide_icon(icon: &str, size: u32, color: &str) -> String;
     #[wasm_bindgen(js_namespace = console)]
     fn warn(value: &str);
 }
@@ -2278,9 +2280,7 @@ fn plugin_icon_html(icon: &str, size: u32) -> String {
     if !icon.is_empty() && icon.chars().any(|ch| !ch.is_ascii()) {
         return escape_html(icon);
     }
-    format!(
-        r#"<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>"#
-    )
+    resolve_lucide_icon(icon, size, "")
 }
 
 fn escape_html(value: &str) -> String {

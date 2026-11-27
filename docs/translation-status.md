@@ -124,6 +124,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Header theme and time-window controls now use upstream-style custom header dropdowns with active-option state and chevron buttons instead of native select elements.
 
+- Plugin icon resolution now uses a vendored Lucide icon dataset with upstream exact-name matching, size/color SVG generation, emoji pass-through, image URL support, and Package fallback semantics.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

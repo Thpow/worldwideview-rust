@@ -15,3 +15,7 @@ The browser shell vendors the CesiumJS 1.109 runtime under `web/vendor/cesium` s
 ## hls.js
 
 Vendored from the hls.js project (Apache License 2.0). License text: `web/vendor/hls/LICENSE`.
+
+## Lucide
+
+Vendored from the Lucide project v0.525.0 (ISC License). The vendored browser bundle is used for plugin icon resolution and is preserved at `web/vendor/lucide/lucide.bundle.mjs`.

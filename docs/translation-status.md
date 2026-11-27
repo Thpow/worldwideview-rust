@@ -138,6 +138,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Plugin host-store floating-stream removal and geometry updates now round-trip through Rust state instead of mutating only the JavaScript mirror.
 
+- Regional camera-preset controls now include upstream Lucide globe icons and compact flex layout.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

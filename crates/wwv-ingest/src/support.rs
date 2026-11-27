@@ -288,6 +288,11 @@ pub fn parse_timestamp_str(raw: &str) -> Option<DateTime<Utc>> {
     if let Ok(timestamp) = DateTime::parse_from_rfc3339(raw) {
         return Some(timestamp.with_timezone(&Utc));
     }
+    for format in ["%Y-%m-%dT%H:%M%:z", "%Y-%m-%dT%H:%M%z"] {
+        if let Ok(timestamp) = DateTime::parse_from_str(raw, format) {
+            return Some(timestamp.with_timezone(&Utc));
+        }
+    }
     for format in [
         "%Y-%m-%dT%H:%M:%S%.f",
         "%Y-%m-%d %H:%M:%S",
@@ -1099,5 +1104,11 @@ mod url_template_tests {
         assert!(!rendered.contains("{year}"));
         let unchanged = render_url_template("https://example.test/data");
         assert!(matches!(unchanged, Cow::Borrowed(_)));
+    }
+
+    #[test]
+    fn parses_offset_timestamp_without_seconds() {
+        let parsed = parse_timestamp_str("2026-11-06T10:45+11:00").unwrap();
+        assert_eq!(parsed.to_rfc3339(), "2026-11-05T23:45:00+00:00");
     }
 }

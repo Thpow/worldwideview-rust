@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms"
+  },
+  "description": "Times of India world headlines geocoded from explicit place mentions for India and global geopolitical risk coverage.",
+  "format": "declarative",
+  "id": "earth.times-of-india-world-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Times of India World News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Mumbai media center",
+    "anchorLatitude": 19.076,
+    "anchorLongitude": 72.877,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "India",
+      "world-news",
+      "geopolitics"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://timesofindia.indiatimes.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-asia-pacific-markets",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "world-news",
+    "updateStrategy": "poll"
+  }
+}

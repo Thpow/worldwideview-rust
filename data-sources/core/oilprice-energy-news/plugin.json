@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://oilprice.com/rss/main"
+  },
+  "description": "OilPrice energy-market headlines covering crude, natural gas, power, OPEC, geopolitics, and energy-infrastructure catalysts.",
+  "format": "declarative",
+  "id": "earth.oilprice-energy-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "OilPrice Energy News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York energy media center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "energy-commodity",
+    "correlationKeywords": [
+      "oil",
+      "natural-gas",
+      "OPEC",
+      "energy"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://oilprice.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-energy-commodities",
+      "earth.digitraffic-ais-vessels",
+      "earth.wri-power-plants"
+    ],
+    "theme": "energy",
+    "updateStrategy": "poll"
+  }
+}

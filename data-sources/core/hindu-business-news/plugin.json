@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.thehindu.com/business/feeder/default.rss"
+  },
+  "description": "The Hindu business, infrastructure, agriculture, energy, and market headlines correlated with India and commodity exposure.",
+  "format": "declarative",
+  "id": "earth.hindu-business-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "The Hindu Business News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Chennai financial center",
+    "anchorLatitude": 13.083,
+    "anchorLongitude": 80.27,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "India",
+      "business",
+      "agriculture",
+      "energy"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.thehindu.com/business",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.times-of-india-business-news",
+      "earth.cftc-wheat-positioning"
+    ],
+    "theme": "business-news",
+    "updateStrategy": "poll"
+  }
+}

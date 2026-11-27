@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://gcaptain.com/feed/"
+  },
+  "description": "gCaptain maritime casualties, shipping markets, ports, offshore energy, sanctions, and naval-logistics headlines.",
+  "format": "declarative",
+  "id": "earth.gcaptain-maritime-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "gCaptain Maritime News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "San Francisco maritime media center",
+    "anchorLatitude": 37.774,
+    "anchorLongitude": -122.419,
+    "assetClass": "freight-shipping",
+    "correlationKeywords": [
+      "shipping",
+      "ports",
+      "maritime",
+      "naval",
+      "offshore"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://gcaptain.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.digitraffic-ais-vessels",
+      "earth.hellenic-shipping-news",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "shipping",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,3 +1,8 @@
+window.WwvFormatBridge = {
+  timeString(ms) { return new Date(ms).toLocaleTimeString(); },
+  dateTimeString(ms) { const date = new Date(ms); return `${date.toLocaleTimeString()} — ${date.toLocaleDateString()}`; },
+};
+
 window.WwvPluginCache = {
   memory: new Map(),
   db: null,

@@ -100,6 +100,10 @@ extern "C" {
     fn subscribe_plugin_stream(plugin_id: &str, url: &str);
     #[wasm_bindgen(js_namespace = WwvPluginStreamClient, js_name = unsubscribe)]
     fn unsubscribe_plugin_stream(plugin_id: &str, url: &str);
+    #[wasm_bindgen(js_namespace = WwvFormatBridge, js_name = timeString)]
+    fn format_time_string(ms: f64) -> String;
+    #[wasm_bindgen(js_namespace = WwvFormatBridge, js_name = dateTimeString)]
+    fn format_date_time_string(ms: f64) -> String;
     #[wasm_bindgen(js_namespace = console)]
     fn warn(value: &str);
 }
@@ -711,17 +715,18 @@ fn render_timeline(state: &FrontendState) {
             }
         }
     }
-    let format_time = |time: chrono::DateTime<chrono::Utc>| time.format("%H:%M:%S").to_string();
-    set_text("timelineStart", &format_time(state.store.time_range.start));
+    set_text(
+        "timelineStart",
+        &format_time_string(state.store.time_range.start.timestamp_millis() as f64),
+    );
     set_text(
         "timelineCurrent",
-        &state
-            .store
-            .current_time
-            .format("%H:%M:%S — %Y-%m-%d")
-            .to_string(),
+        &format_date_time_string(state.store.current_time.timestamp_millis() as f64),
     );
-    set_text("timelineEnd", &format_time(state.store.time_range.end));
+    set_text(
+        "timelineEnd",
+        &format_time_string(state.store.time_range.end.timestamp_millis() as f64),
+    );
 }
 
 fn fetch_timeline_availability(state: Rc<RefCell<FrontendState>>, plugin_id: String) {

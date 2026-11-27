@@ -114,6 +114,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Dynamic plugin host-globals pantry now exposes upstream-compatible `__WWV_HOST__` entries before bundle evaluation: vendored React 19/ReactDOM/jsx-runtime, Cesium, zustand, SDK tagged-property and SVG-icon helpers, a bridge-backed plugin-manager surface, local engine URL globals, and a minimal CameraStream host component.
 
+- Timeline time labels now use upstream browser-locale `toLocaleTimeString`/`toLocaleDateString` formatting through a narrow format bridge rather than fixed UTC-shaped Rust formatting.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

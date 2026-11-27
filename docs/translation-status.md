@@ -122,6 +122,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Plugin icon fallback and filter-section headers now follow upstream PluginIcon structure more closely: image and emoji icons pass through while unresolved ASCII/missing icons render an inline Lucide-style package SVG instead of leaking text or using a divergent emoji fallback.
 
+- Header theme and time-window controls now use upstream-style custom header dropdowns with active-option state and chevron buttons instead of native select elements.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

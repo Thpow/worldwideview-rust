@@ -622,12 +622,7 @@ fn render_timeline(state: &FrontendState) {
         };
         select.set_value(value);
     }
-    if let Some(select) = document()
-        .get_element_by_id("timeWindowSelect")
-        .and_then(|element| element.dyn_into::<web_sys::HtmlSelectElement>().ok())
-    {
-        select.set_value(time_window_value(state.store.time_window));
-    }
+    render_header_controls(state);
     if let Ok(buttons) = document().query_selector_all("[data-time-window]") {
         let current = match state.store.time_window {
             state::TimeWindow::OneHour => "1h",
@@ -838,6 +833,46 @@ fn schedule_timeline_tick(state: Rc<RefCell<FrontendState>>) {
     closure.forget();
 }
 
+fn render_header_controls(state: &FrontendState) {
+    set_text(
+        "timeWindowLabel",
+        time_window_value(state.store.time_window),
+    );
+    if let Ok(buttons) = document().query_selector_all("[data-header-time-window]") {
+        for index in 0..buttons.length() {
+            if let Some(button) = buttons
+                .item(index)
+                .and_then(|node| node.dyn_into::<web_sys::Element>().ok())
+            {
+                let active = button.get_attribute("data-header-time-window").as_deref()
+                    == Some(time_window_value(state.store.time_window));
+                let _ = button.class_list().toggle_with_force("active", active);
+            }
+        }
+    }
+    let theme = state.store.theme;
+    let label = match theme {
+        state::Theme::Dark => "Dark",
+        state::Theme::Black => "Black",
+        state::Theme::Light => "Light",
+        state::Theme::Legacy => "Legacy",
+        state::Theme::Tactical => "Tactical",
+    };
+    set_text("themeButtonLabel", label);
+    if let Ok(buttons) = document().query_selector_all("[data-theme-choice]") {
+        for index in 0..buttons.length() {
+            if let Some(button) = buttons
+                .item(index)
+                .and_then(|node| node.dyn_into::<web_sys::Element>().ok())
+            {
+                let active =
+                    button.get_attribute("data-theme-choice").as_deref() == Some(theme.as_str());
+                let _ = button.class_list().toggle_with_force("active", active);
+            }
+        }
+    }
+}
+
 fn apply_theme(state: &Rc<RefCell<FrontendState>>, theme: state::Theme) {
     state.borrow_mut().store.set_theme(theme);
     if let Some(storage) =
@@ -848,12 +883,7 @@ fn apply_theme(state: &Rc<RefCell<FrontendState>>, theme: state::Theme) {
     if let Some(root) = document().document_element() {
         let _ = root.set_attribute("data-theme", theme.as_str());
     }
-    if let Some(select) = document()
-        .get_element_by_id("themeSelect")
-        .and_then(|element| element.dyn_into::<web_sys::HtmlSelectElement>().ok())
-    {
-        select.set_value(theme.as_str());
-    }
+    render_header_controls(&state.borrow());
 }
 
 fn wire_region_presets() {
@@ -956,24 +986,44 @@ fn wire_mobile_hud(state: &Rc<RefCell<FrontendState>>) {
 }
 
 fn wire_theme(state: &Rc<RefCell<FrontendState>>) {
-    let Some(select) = document()
-        .get_element_by_id("themeSelect")
-        .and_then(|element| element.dyn_into::<web_sys::HtmlSelectElement>().ok())
-    else {
-        return;
-    };
-    let control_state = state.clone();
-    let onchange = Closure::<dyn FnMut()>::new(move || {
-        let theme = document()
-            .get_element_by_id("themeSelect")
-            .and_then(|element| element.dyn_into::<web_sys::HtmlSelectElement>().ok())
-            .and_then(|select| state::Theme::parse(&select.value()));
-        if let Some(theme) = theme {
-            apply_theme(&control_state, theme);
+    if let Some(button) = document()
+        .get_element_by_id("themeButton")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            if let Some(dropdown) = document().get_element_by_id("themeDropdown") {
+                let hidden = dropdown.class_name().contains("hidden");
+                let _ = dropdown.class_list().toggle_with_force("hidden", !hidden);
+            }
+        });
+        button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Ok(buttons) = document().query_selector_all("[data-theme-choice]") {
+        for index in 0..buttons.length() {
+            let Some(button) = buttons
+                .item(index)
+                .and_then(|node| node.dyn_into::<web_sys::HtmlElement>().ok())
+            else {
+                continue;
+            };
+            let click_state = state.clone();
+            let click_button = button.clone();
+            let onclick = Closure::<dyn FnMut()>::new(move || {
+                if let Some(theme) = click_button
+                    .get_attribute("data-theme-choice")
+                    .and_then(|value| state::Theme::parse(&value))
+                {
+                    apply_theme(&click_state, theme);
+                }
+                if let Some(dropdown) = document().get_element_by_id("themeDropdown") {
+                    let _ = dropdown.class_list().add_1("hidden");
+                }
+            });
+            button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+            onclick.forget();
         }
-    });
-    select.set_onchange(Some(onchange.as_ref().unchecked_ref()));
-    onchange.forget();
+    }
 }
 
 fn change_bottom_panel(state: &Rc<RefCell<FrontendState>>, next: Option<String>) {
@@ -1409,27 +1459,46 @@ fn wire_timeline(state: &Rc<RefCell<FrontendState>>) {
 }
 
 fn wire_header_time_window(state: &Rc<RefCell<FrontendState>>) {
-    let Some(select) = document()
-        .get_element_by_id("timeWindowSelect")
-        .and_then(|element| element.dyn_into::<web_sys::HtmlSelectElement>().ok())
-    else {
-        return;
-    };
-    let control_state = state.clone();
-    let onchange = Closure::<dyn FnMut()>::new(move || {
-        let Some(window) = document()
-            .get_element_by_id("timeWindowSelect")
-            .and_then(|element| element.dyn_into::<web_sys::HtmlSelectElement>().ok())
-            .and_then(|select| parse_time_window(&select.value()))
-        else {
-            return;
-        };
-        control_state.borrow_mut().store.set_time_window(window);
-        render_timeline(&control_state.borrow());
-        refresh_enabled_dynamic_plugins(&control_state);
-    });
-    select.set_onchange(Some(onchange.as_ref().unchecked_ref()));
-    onchange.forget();
+    if let Some(button) = document()
+        .get_element_by_id("timeWindowButton")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            if let Some(dropdown) = document().get_element_by_id("timeWindowDropdown") {
+                let hidden = dropdown.class_name().contains("hidden");
+                let _ = dropdown.class_list().toggle_with_force("hidden", !hidden);
+            }
+        });
+        button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Ok(buttons) = document().query_selector_all("[data-header-time-window]") {
+        for index in 0..buttons.length() {
+            let Some(button) = buttons
+                .item(index)
+                .and_then(|node| node.dyn_into::<web_sys::HtmlElement>().ok())
+            else {
+                continue;
+            };
+            let click_state = state.clone();
+            let click_button = button.clone();
+            let onclick = Closure::<dyn FnMut()>::new(move || {
+                if let Some(window) = click_button
+                    .get_attribute("data-header-time-window")
+                    .and_then(|value| parse_time_window(&value))
+                {
+                    click_state.borrow_mut().store.set_time_window(window);
+                    render_timeline(&click_state.borrow());
+                    refresh_enabled_dynamic_plugins(&click_state);
+                }
+                if let Some(dropdown) = document().get_element_by_id("timeWindowDropdown") {
+                    let _ = dropdown.class_list().add_1("hidden");
+                }
+            });
+            button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+            onclick.forget();
+        }
+    }
 }
 
 fn search_score(query: &str, text: Option<&str>) -> i32 {

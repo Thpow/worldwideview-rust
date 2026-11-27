@@ -25,8 +25,8 @@
         </nav>
         <div class="status">
           <button id="apiKeysButton" class="auth-button" type="button" title="API Keys" aria-label="API Keys"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></button>
-          <select id="timeWindowSelect" class="theme-select" aria-label="Time window"><option value="1h">1h</option><option value="6h">6h</option><option value="24h" selected>24h</option><option value="48h">48h</option><option value="7d">7d</option></select>
-          <select id="themeSelect" class="theme-select" aria-label="Theme"><option value="dark">Dark</option><option value="black" selected>Black</option><option value="light">Light</option><option value="legacy">Legacy</option><option value="tactical">Tactical</option></select><button id="alertsButton" class="alerts-button" type="button" aria-label="Alerts">Alerts<span id="alertBadge" class="alert-badge hidden">0</span></button>
+          <div class="header-select"><button id="timeWindowButton" class="theme-select header-select-button" type="button" aria-label="Time window"><span id="timeWindowLabel">24h</span><span class="header-select-chevron">⌄</span></button><div id="timeWindowDropdown" class="dropdown-menu header-dropdown hidden"><button class="dropdown-option" data-header-time-window="1h" type="button">1h</button><button class="dropdown-option" data-header-time-window="6h" type="button">6h</button><button class="dropdown-option active" data-header-time-window="24h" type="button">24h</button><button class="dropdown-option" data-header-time-window="48h" type="button">48h</button><button class="dropdown-option" data-header-time-window="7d" type="button">7d</button></div></div>
+          <div class="header-select"><button id="themeButton" class="theme-select header-select-button" type="button" aria-label="Theme"><span id="themeButtonLabel">Black</span><span class="header-select-chevron">⌄</span></button><div id="themeDropdown" class="dropdown-menu header-dropdown hidden"><button class="dropdown-option" data-theme-choice="dark" type="button">Dark</button><button class="dropdown-option active" data-theme-choice="black" type="button">Black</button><button class="dropdown-option" data-theme-choice="light" type="button">Light</button><button class="dropdown-option" data-theme-choice="legacy" type="button">Legacy</button><button class="dropdown-option" data-theme-choice="tactical" type="button">Tactical</button></div></div><button id="alertsButton" class="alerts-button" type="button" aria-label="Alerts">Alerts<span id="alertBadge" class="alert-badge hidden">0</span></button>
           <button id="authButton" class="auth-button" type="button">Sign in</button><button id="signOutButton" class="auth-button hidden" type="button" title="Sign Out">Sign Out</button>
           <span id="connectionDot" class="dot offline"></span>
           <span id="connectionText">connecting</span>
@@ -229,8 +229,8 @@
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
     <script src="/vendor/hls/hls.min.js"></script>
-    <script src="/cesium-bridge.js?v=0.147.0"></script>
+    <script src="/cesium-bridge.js?v=0.148.0"></script>
     <script src="/api/public-config.js"></script>
-    <script type="module" src="/app.js?v=0.147.0"></script>
+    <script type="module" src="/app.js?v=0.148.0"></script>
   </body>
 </html>

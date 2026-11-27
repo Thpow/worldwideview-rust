@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://g1.globo.com/rss/g1/"
+  },
+  "description": "Globo G1 Brazil headlines in Portuguese with transparent location inference for Latin American macro, commodity, and political-risk coverage.",
+  "format": "declarative",
+  "id": "earth.g1-brazil-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "G1 Brazil News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Sao Paulo media center",
+    "anchorLatitude": -23.55,
+    "anchorLongitude": -46.633,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "Brazil",
+      "Latin-America",
+      "commodities"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://g1.globo.com/rss",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-latin-america-commodities",
+      "earth.cftc-soybeans-positioning"
+    ],
+    "theme": "world-news",
+    "updateStrategy": "poll"
+  }
+}

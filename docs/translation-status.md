@@ -126,6 +126,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Plugin icon resolution now uses a vendored Lucide icon dataset with upstream exact-name matching, size/color SVG generation, emoji pass-through, image URL support, and Package fallback semantics.
 
+- Header theme controls now mirror upstream Lucide theme icons, icon-only theme buttons, SVG chevrons, and theme-before-time control ordering.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

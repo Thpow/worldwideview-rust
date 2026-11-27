@@ -853,14 +853,15 @@ fn render_header_controls(state: &FrontendState) {
         }
     }
     let theme = state.store.theme;
-    let label = match theme {
-        state::Theme::Dark => "Dark",
-        state::Theme::Black => "Black",
-        state::Theme::Light => "Light",
-        state::Theme::Legacy => "Legacy",
-        state::Theme::Tactical => "Tactical",
+    let icon = match theme {
+        state::Theme::Dark | state::Theme::Black => "Moon",
+        state::Theme::Light => "Sun",
+        state::Theme::Legacy => "Monitor",
+        state::Theme::Tactical => "Crosshair",
     };
-    set_text("themeButtonLabel", label);
+    if let Some(target) = document().get_element_by_id("themeButtonIcon") {
+        target.set_inner_html(&resolve_lucide_icon(icon, 14, ""));
+    }
     if let Ok(buttons) = document().query_selector_all("[data-theme-choice]") {
         for index in 0..buttons.length() {
             if let Some(button) = buttons

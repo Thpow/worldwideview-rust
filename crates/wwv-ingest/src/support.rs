@@ -366,14 +366,25 @@ pub fn parse_geojson_features(payload: &Value, plugin_id: &str, limit: usize) ->
             let properties = feature.get("properties").cloned().unwrap_or(Value::Null);
             let id = as_string(feature.get("id"))
                 .or_else(|| as_string(properties.get("id")))
+                .or_else(|| as_string(properties.get("mmsi")))
+                .or_else(|| as_string(properties.get("trainNumber")))
+                .or_else(|| as_string(properties.get("hex")))
                 .or_else(|| as_string(properties.get("name")))
                 .or_else(|| as_string(properties.get("title")))
                 .unwrap_or_else(|| index.to_string());
-            let timestamp = ["time", "date", "updated", "created", "pubDate"]
-                .iter()
-                .find_map(|key| properties.get(key))
-                .map(Some)
-                .unwrap_or(None);
+            let timestamp = [
+                "timestampExternal",
+                "timestamp",
+                "time",
+                "date",
+                "updated",
+                "created",
+                "pubDate",
+            ]
+            .iter()
+            .find_map(|key| properties.get(key))
+            .map(Some)
+            .unwrap_or(None);
             let mut entity = GeoEntity::new(
                 format!("{plugin_id}-{id}"),
                 plugin_id,
@@ -384,7 +395,18 @@ pub fn parse_geojson_features(payload: &Value, plugin_id: &str, limit: usize) ->
             entity.altitude = altitude;
             entity.label = as_string(properties.get("name"))
                 .or_else(|| as_string(properties.get("title")))
-                .or_else(|| as_string(properties.get("event")));
+                .or_else(|| as_string(properties.get("event")))
+                .or_else(|| as_string(properties.get("mmsi")))
+                .or_else(|| as_string(properties.get("trainNumber")))
+                .or_else(|| as_string(properties.get("hex")));
+            entity.heading = ["heading", "track", "course", "cog", "bearing"]
+                .iter()
+                .find_map(|key| properties.get(key))
+                .and_then(|value| as_f64(Some(value)));
+            entity.speed = ["speed", "velocity", "gs", "ground_speed", "sog"]
+                .iter()
+                .find_map(|key| properties.get(key))
+                .and_then(|value| as_f64(Some(value)));
             entity.properties = copy_properties(Some(&properties));
             if representative {
                 entity

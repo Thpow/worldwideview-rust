@@ -223,6 +223,20 @@ def options_source(id_, name, symbol, asset_class, anchor_label, latitude, longi
     )
 
 
+def microstructure_source(id_, name, description, url, fmt, symbol, venue, anchor_label,
+                          latitude, longitude, keywords, related_layers, color="#22d3ee",
+                          poll_ms=30000):
+    return contextualize(
+        manifest(
+            id_, name, description, "economic", url, fmt, poll_ms, color, 30,
+            homepage=url.split("/api/", 1)[0] if "/api/" in url else url,
+            license_name="public exchange/market data API response",
+        ),
+        anchor_label, latitude, longitude, symbol.lower(), "crypto" if symbol.upper() in {"BTC", "ETH", "SOL"} else "fx",
+        keywords, related_layers,
+    )
+
+
 def cftc_source(id_, name, report_format, market_filters, asset_class, anchor_label,
                 latitude, longitude, keywords, related_layers, color="#facc15"):
     url = ("https://publicreporting.cftc.gov/resource/udgc-27he.json?$limit=500&$order=report_date_as_yyyy_mm_dd%20DESC" if report_format == "cftc-cot-financial"
@@ -513,6 +527,20 @@ EXTRA_RSS_SOURCES = [
 ]
 NEWS_AND_TRADING_SOURCES.extend(cftc_source(*spec) for spec in CFTC_SPECS)
 NEWS_AND_TRADING_SOURCES.extend(EXTRA_RSS_SOURCES)
+
+
+
+MICROSTRUCTURE_SOURCES = [
+    microstructure_source("earth.deribit-bitcoin-options", "Deribit Bitcoin Options Positioning", "Live Deribit Bitcoin nearest-expiry options positioning: call/put open interest, volume ratios, ATM implied volatility, max pain, and significant strike barriers.", "https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency=BTC&kind=option", "deribit-options", "BTC", "deribit", "Dubai crypto derivatives market", 25.204, 55.271, ["Bitcoin", "crypto-options", "volatility"], ["earth.keylevels-bitcoin", "earth.cftc-bitcoin-positioning", "earth.yahoo-news-bitcoin"], color="#f97316", poll_ms=60000),
+    microstructure_source("earth.deribit-ethereum-options", "Deribit Ethereum Options Positioning", "Live Deribit Ethereum nearest-expiry options positioning: call/put open interest, volume ratios, ATM implied volatility, max pain, and significant strike barriers.", "https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency=ETH&kind=option", "deribit-options", "ETH", "deribit", "Dubai crypto derivatives market", 25.204, 55.271, ["Ethereum", "crypto-options", "volatility"], ["earth.keylevels-bitcoin", "earth.yahoo-news-bitcoin"], color="#8b5cf6", poll_ms=60000),
+    microstructure_source("earth.coinbase-bitcoin-orderbook", "Coinbase Bitcoin Order-Book Liquidity", "Live Coinbase BTC-USD order-book spread, one-percent depth, imbalance, and visible bid/ask walls.", "https://api.exchange.coinbase.com/products/BTC-USD/book?level=2", "coinbase-orderbook", "BTC", "coinbase", "San Francisco crypto market", 37.774, -122.419, ["Bitcoin", "liquidity", "market-microstructure"], ["earth.keylevels-bitcoin", "earth.deribit-bitcoin-options"], poll_ms=10000),
+    microstructure_source("earth.coinbase-ethereum-orderbook", "Coinbase Ethereum Order-Book Liquidity", "Live Coinbase ETH-USD order-book spread, one-percent depth, imbalance, and visible bid/ask walls.", "https://api.exchange.coinbase.com/products/ETH-USD/book?level=2", "coinbase-orderbook", "ETH", "coinbase", "San Francisco crypto market", 37.774, -122.419, ["Ethereum", "liquidity", "market-microstructure"], ["earth.deribit-ethereum-options"], poll_ms=10000),
+    microstructure_source("earth.coinbase-solana-orderbook", "Coinbase Solana Order-Book Liquidity", "Live Coinbase SOL-USD order-book spread, one-percent depth, imbalance, and visible bid/ask walls.", "https://api.exchange.coinbase.com/products/SOL-USD/book?level=2", "coinbase-orderbook", "SOL", "coinbase", "San Francisco crypto market", 37.774, -122.419, ["Solana", "liquidity", "market-microstructure"], ["earth.yahoo-news-bitcoin"], poll_ms=10000),
+    microstructure_source("earth.kraken-bitcoin-orderbook", "Kraken Bitcoin Order-Book Liquidity", "Live Kraken XBT/USD order-book spread, one-percent depth, imbalance, and visible bid/ask walls.", "https://api.kraken.com/0/public/Depth?pair=XBTUSD&count=100", "kraken-orderbook", "BTC", "kraken", "London crypto market", 51.507, -0.128, ["Bitcoin", "liquidity", "market-microstructure"], ["earth.coinbase-bitcoin-orderbook", "earth.deribit-bitcoin-options"], poll_ms=10000),
+    microstructure_source("earth.kraken-ethereum-orderbook", "Kraken Ethereum Order-Book Liquidity", "Live Kraken ETH/USD order-book spread, one-percent depth, imbalance, and visible bid/ask walls.", "https://api.kraken.com/0/public/Depth?pair=ETHUSD&count=100", "kraken-orderbook", "ETH", "kraken", "London crypto market", 51.507, -0.128, ["Ethereum", "liquidity", "market-microstructure"], ["earth.coinbase-ethereum-orderbook", "earth.deribit-ethereum-options"], poll_ms=10000),
+    microstructure_source("earth.ecb-euro-fx-reference", "ECB Euro FX Reference Rates", "Official European Central Bank daily euro foreign-exchange reference rates for major currencies, anchored to Frankfurt and correlated with FX key levels and central-bank news.", "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml", "ecb-fx", "EUR", "ecb", "European Central Bank Frankfurt", 50.110, 8.682, ["euro", "ECB", "foreign-exchange", "central-banks"], ["earth.keylevels-euro-usd", "earth.keylevels-dollar-yen", "earth.google-news-central-banks-rates"], color="#3b82f6", poll_ms=21600000),
+]
+NEWS_AND_TRADING_SOURCES.extend(MICROSTRUCTURE_SOURCES)
 
 
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)

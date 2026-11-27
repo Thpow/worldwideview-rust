@@ -508,11 +508,10 @@ for source in NEWS_AND_TRADING_SOURCES:
 
 
 def treasury_yield_source():
-    year = datetime.date.today().year
     url = (
         "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
-        f"daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve"
-        f"&field_tdr_date_value={year}&page&_format=csv"
+        "daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve"
+        "&field_tdr_date_value={year}&page&_format=csv"
     )
     return contextualize(
         manifest(

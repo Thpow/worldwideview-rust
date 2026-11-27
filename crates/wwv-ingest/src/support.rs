@@ -1,6 +1,6 @@
 use crate::{EntitySource, IngestError};
 use async_trait::async_trait;
-use chrono::{DateTime, NaiveDate, NaiveDateTime, Utc};
+use chrono::{DateTime, Datelike, NaiveDate, NaiveDateTime, Utc};
 use serde_json::{Map, Value};
 use std::borrow::Cow;
 use std::sync::{Arc, OnceLock};
@@ -191,6 +191,16 @@ impl HttpSource {
     }
 }
 
+fn render_url_template(url: &str) -> Cow<'_, str> {
+    if !url.contains("{year}") {
+        return Cow::Borrowed(url);
+    }
+    // At the UTC year boundary it is still the prior evening in US Eastern time;
+    // Treasury archives are organized by the US calendar year.
+    let year = (Utc::now() - chrono::Duration::hours(5)).year().to_string();
+    Cow::Owned(url.replace("{year}", &year))
+}
+
 #[async_trait]
 impl EntitySource for HttpSource {
     fn manifest(&self) -> &PluginManifest {
@@ -221,7 +231,8 @@ impl EntitySource for HttpSource {
                 Err(error) => return Err(error),
             }
         } else {
-            self.fetch_bytes(&self.url).await?
+            self.fetch_bytes(render_url_template(&self.url).as_ref())
+                .await?
         };
         if format == "gdelt-events" {
             if let Some(url) = crate::gdelt::latest_export_url(&bytes) {
@@ -1075,5 +1086,18 @@ mod tests {
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].latitude, 10.5);
         assert_eq!(entities[0].longitude, -20.25);
+    }
+}
+
+#[cfg(test)]
+mod url_template_tests {
+    use super::*;
+
+    #[test]
+    fn rendered_templates_roll_forward() {
+        let rendered = render_url_template("https://example.test/{year}/data").into_owned();
+        assert!(!rendered.contains("{year}"));
+        let unchanged = render_url_template("https://example.test/data");
+        assert!(matches!(unchanged, Cow::Borrowed(_)));
     }
 }

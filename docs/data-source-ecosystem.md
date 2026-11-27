@@ -42,7 +42,7 @@ Supported `dataSource.format` values:
 | `deribit-options` | Live Deribit currency option books aggregated into nearest-expiry open-interest positioning, max pain, implied volatility, and strike barriers |
 | `coinbase-orderbook` / `kraken-orderbook` | Live public exchange order books converted into spread, one-percent depth, liquidity imbalance, and visible bid/ask walls |
 | `ecb-fx` | Official ECB euro foreign-exchange reference-rate XML for major currencies |
-| `treasury-yield-curve` | Official US Treasury daily yield-curve CSV converted into benchmark yields, curve spreads, shape classification, and macro key levels |
+| `treasury-yield-curve` | Official US Treasury daily yield-curve CSV converted into benchmark yields, curve spreads, shape classification, and macro key levels; `{year}` URL templates resolve to the current US calendar year at each poll |
 
 Invalid or unlocated rows are skipped rather than allowing one malformed record to disable an entire long-tail source. Required-key packages are skipped cleanly until their declared environment variables are present.
 

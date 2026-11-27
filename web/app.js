@@ -541,7 +541,7 @@ window.WwvPluginRuntime = {
 
   hasPluginComponent(pluginId, kind) {
     const managed = this.plugins.get(pluginId);
-    const method = { detail: "getDetailComponent", settings: "getSettingsComponent", bottomPanel: "getBottomPanelComponent", sidebar: "getSidebarComponent" }[kind];
+    const method = { detail: "getDetailComponent", settings: "getSettingsComponent", bottomPanel: "getBottomPanelComponent", sidebar: "getSidebarComponent", globe: "getGlobeComponent" }[kind];
     return Boolean(method && typeof managed?.instance?.[method] === "function");
   },
 
@@ -550,12 +550,12 @@ window.WwvPluginRuntime = {
       try { props = JSON.parse(props); } catch { props = {}; }
     }
     const managed = this.plugins.get(pluginId);
-    const method = { detail: "getDetailComponent", settings: "getSettingsComponent", bottomPanel: "getBottomPanelComponent", sidebar: "getSidebarComponent" }[kind];
+    const method = { detail: "getDetailComponent", settings: "getSettingsComponent", bottomPanel: "getBottomPanelComponent", sidebar: "getSidebarComponent", globe: "getGlobeComponent" }[kind];
     if (kind === "sidebar" && !props.plugin) props.plugin = managed?.instance;
     const Component = method && typeof managed?.instance?.[method] === "function" ? managed.instance[method]() : null;
     if (!Component || !container) return false;
     try {
-      this.unmountPluginComponent(container);
+      if (kind === "globe") props.viewer = window.WwvCesiumBridge?.getViewer?.() || null;
       const { React, createRoot } = await this._reactRuntime();
       class PluginErrorBoundary extends React.Component {
         constructor(props) { super(props); this.state = { hasError: false }; }
@@ -563,8 +563,11 @@ window.WwvPluginRuntime = {
         componentDidCatch(error) { console.error(`[PluginErrorBoundary] Plugin component '${this.props.pluginId}' crashed during render and was isolated:`, error); }
         render() { return this.state.hasError ? null : this.props.children; }
       }
-      const root = createRoot(container);
-      this._componentRoots.set(container, root);
+      let root = this._componentRoots.get(container);
+      if (!root) {
+        root = createRoot(container);
+        this._componentRoots.set(container, root);
+      }
       root.render(React.createElement(
         PluginErrorBoundary,
         { pluginId },

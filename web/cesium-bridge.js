@@ -1407,6 +1407,7 @@ function setCameraLock(key) {
 }
 
 window.WwvCesiumBridge = {
+  getViewer() { return viewer; },
   renderSelectionTrail,
   setCameraLock,
   applyMapConfig,

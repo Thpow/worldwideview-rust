@@ -10,7 +10,7 @@
   <body>
     <div id="bootOverlay" class="boot-overlay"><div class="boot-overlay__rings"><div class="boot-overlay__ring boot-overlay__ring--1"></div><div class="boot-overlay__ring boot-overlay__ring--2"></div><div class="boot-overlay__ring boot-overlay__ring--3"></div><div class="boot-overlay__core"></div></div><div class="boot-overlay__title">WorldWideView</div><div class="boot-overlay__status">Initializing Systems...</div></div>
     <main id="app">
-      <div id="cesiumContainer" aria-label="Interactive 3D globe"></div>
+      <div id="cesiumContainer" aria-label="Interactive 3D globe"><div id="pluginGlobeHost" class="plugin-globe-host"></div></div>
       <header class="hud topbar">
         <div>
           <p class="eyebrow">WorldWideView Rust</p>
@@ -221,8 +221,8 @@
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
     <script src="/vendor/hls/hls.min.js"></script>
-    <script src="/cesium-bridge.js?v=0.135.0"></script>
+    <script src="/cesium-bridge.js?v=0.136.0"></script>
     <script src="/api/public-config.js"></script>
-    <script type="module" src="/app.js?v=0.135.0"></script>
+    <script type="module" src="/app.js?v=0.136.0"></script>
   </body>
 </html>

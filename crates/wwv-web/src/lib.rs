@@ -2023,6 +2023,7 @@ pub fn globe_ready() {
             return;
         }
         state.borrow_mut().boot_started = true;
+        render_globe_plugin_components(&state.borrow());
     });
     fly_to(20.0, 0.0, 20_000_000.0, 0.0, -85.0, 3.0);
     schedule_timeout(500, || {
@@ -2830,6 +2831,59 @@ fn wire_unverified_dialog(state: &Rc<RefCell<FrontendState>>) {
     render_unverified_dialog(&state.borrow());
 }
 
+fn render_globe_plugin_components(state: &FrontendState) {
+    if !state.boot_started {
+        return;
+    }
+    let Some(host) = document().get_element_by_id("pluginGlobeHost") else {
+        return;
+    };
+    let mut expected = BTreeSet::new();
+    for plugin_id in state.dynamic_plugins.keys() {
+        if !has_plugin_component(plugin_id, "globe") {
+            continue;
+        }
+        expected.insert(plugin_id.clone());
+        let selector = format!(r#"[data-globe-plugin-host='{plugin_id}']"#);
+        let element = host.query_selector(&selector).ok().flatten().or_else(|| {
+            let element = document().create_element("div").ok()?;
+            element
+                .set_attribute("class", "plugin-globe-component-host")
+                .ok()?;
+            element
+                .set_attribute("data-globe-plugin-host", plugin_id)
+                .ok()?;
+            host.append_child(&element).ok()?;
+            Some(element)
+        });
+        let Some(element) = element else { continue };
+        let enabled = state
+            .store
+            .layers
+            .get(plugin_id)
+            .is_some_and(|layer| layer.enabled);
+        let enabled_text = enabled.to_string();
+        if element.get_attribute("data-enabled").as_deref() == Some(enabled_text.as_str()) {
+            continue;
+        }
+        element.set_attribute("data-enabled", &enabled_text).ok();
+        let props = json!({"pluginId":plugin_id,"enabled":enabled}).to_string();
+        let promise = render_plugin_component(plugin_id, "globe", element.into(), &props);
+        spawn_local(async move {
+            let _ = wasm_bindgen_futures::JsFuture::from(promise).await;
+        });
+    }
+    for element in selector_elements("[data-globe-plugin-host]") {
+        let Some(plugin_id) = element.get_attribute("data-globe-plugin-host") else {
+            continue;
+        };
+        if !expected.contains(&plugin_id) {
+            unmount_plugin_component(element.clone().into());
+            element.remove();
+        }
+    }
+}
+
 fn render_ui(state: &FrontendState) {
     set_text("entityCount", &state.entity_count().to_string());
     render_favorites(state);
@@ -2840,6 +2894,7 @@ fn render_ui(state: &FrontendState) {
     render_floating_streams(state);
     render_panel_toggles(state);
     render_bottom_panel(state);
+    render_globe_plugin_components(state);
     render_reload_toast(state);
     if let Some(stack) = document().get_element_by_id("alertToastStack") {
         stack.set_inner_html("");

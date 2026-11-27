@@ -503,6 +503,50 @@ window.WwvPluginRuntime = {
     try { return managed.instance.getAlertDefinitions() || []; } catch { return []; }
   },
 
+  _componentRoots: new WeakMap(),
+  _reactRuntimePromise: null,
+
+  async _reactRuntime() {
+    if (!this._reactRuntimePromise) {
+      this._reactRuntimePromise = Promise.all([
+        import("./vendor/react/react.bundle.mjs"),
+        import("./vendor/react/react-dom-client.bundle.mjs"),
+      ]).then(([React, client]) => ({ React, createRoot: client.createRoot }));
+    }
+    return this._reactRuntimePromise;
+  },
+
+  hasPluginComponent(pluginId, kind) {
+    const managed = this.plugins.get(pluginId);
+    const method = { detail: "getDetailComponent", settings: "getSettingsComponent", bottomPanel: "getBottomPanelComponent" }[kind];
+    return Boolean(method && typeof managed?.instance?.[method] === "function");
+  },
+
+  async renderPluginComponent(pluginId, kind, container, props) {
+    const managed = this.plugins.get(pluginId);
+    const method = { detail: "getDetailComponent", settings: "getSettingsComponent", bottomPanel: "getBottomPanelComponent" }[kind];
+    const Component = method && typeof managed?.instance?.[method] === "function" ? managed.instance[method]() : null;
+    if (!Component || !container) return false;
+    try {
+      this.unmountPluginComponent(container);
+      const { React, createRoot } = await this._reactRuntime();
+      const root = createRoot(container);
+      this._componentRoots.set(container, root);
+      root.render(React.createElement(Component, props || {}));
+      return true;
+    } catch (error) {
+      console.error(`plugin ${kind} component failed for ${pluginId}`, error);
+      return false;
+    }
+  },
+
+  unmountPluginComponent(container) {
+    const root = container && this._componentRoots.get(container);
+    if (!root) return;
+    try { root.unmount(); } catch { /* already unmounted */ }
+    this._componentRoots.delete(container);
+  },
+
   async invokePluginTool(pluginId, rawToolName, args) {
     const managed = this.plugins.get(pluginId);
     const plugin = managed?.instance || managed;

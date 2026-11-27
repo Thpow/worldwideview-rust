@@ -69,6 +69,17 @@ extern "C" {
     fn plugin_alert_definitions(plugin_id: &str) -> JsValue;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = getSelectionBehavior)]
     fn plugin_selection_behavior(plugin_id: &str, entity: JsValue) -> JsValue;
+    #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = hasPluginComponent)]
+    fn has_plugin_component(plugin_id: &str, kind: &str) -> bool;
+    #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = renderPluginComponent)]
+    fn render_plugin_component(
+        plugin_id: &str,
+        kind: &str,
+        container: JsValue,
+        props: JsValue,
+    ) -> js_sys::Promise;
+    #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = unmountPluginComponent)]
+    fn unmount_plugin_component(container: JsValue);
     #[wasm_bindgen(js_namespace = WwvPluginCache, js_name = set)]
     fn cache_plugin_set(plugin_id: &str, entities: JsValue, ttl_ms: f64);
     #[wasm_bindgen(js_namespace = WwvPluginCache, js_name = get)]
@@ -862,6 +873,92 @@ fn wire_theme(state: &Rc<RefCell<FrontendState>>) {
 
 fn render_bottom_panel(state: &FrontendState) {
     let active = state.store.active_bottom_panel.as_deref();
+    let dockable_plugins = state
+        .dynamic_plugins
+        .keys()
+        .filter(|plugin_id| {
+            state
+                .store
+                .layers
+                .get(*plugin_id)
+                .is_some_and(|layer| layer.enabled)
+                && has_plugin_component(plugin_id, "bottomPanel")
+        })
+        .cloned()
+        .collect::<Vec<_>>();
+    if let Some(dock) = document().get_element_by_id("bottomPanelDock") {
+        if let Some(nodes) = dock.query_selector_all("[data-bottom-panel-plugin]").ok() {
+            for index in 0..nodes.length() {
+                if let Some(node) = nodes.item(index) {
+                    if let Some(parent) = node.parent_node() {
+                        let _ = parent.remove_child(&node);
+                    }
+                }
+            }
+        }
+        for plugin_id in &dockable_plugins {
+            if let Ok(button) = document().create_element("button") {
+                button.set_class_name(if active == Some(plugin_id.as_str()) {
+                    "dock-btn dock-btn--plugin active"
+                } else {
+                    "dock-btn dock-btn--plugin"
+                });
+                let _ = button.set_attribute("data-bottom-panel-plugin", plugin_id);
+                let name = state
+                    .layer_names
+                    .get(plugin_id)
+                    .map(String::as_str)
+                    .unwrap_or(plugin_id);
+                let _ = button.set_attribute("title", name);
+                button.set_inner_html(r#"<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><path d="M3 9h18"></path></svg>"#);
+                if let Ok(label) = document().create_element("span") {
+                    label.set_class_name("dock-btn-label");
+                    label.set_text_content(Some(name));
+                    let _ = button.append_child(&label);
+                }
+                let _ = dock.append_child(&button);
+            }
+        }
+    }
+    if let Some(timeline) = document().get_element_by_id("timelinePanel") {
+        timeline
+            .class_list()
+            .toggle_with_force("hidden", active.is_some() && active != Some("timeline"))
+            .ok();
+    }
+    if let Some(host) = document().get_element_by_id("pluginBottomPanelHost") {
+        let plugin_active = active
+            .filter(|panel| *panel != "timeline" && dockable_plugins.iter().any(|id| id == panel));
+        host.class_list()
+            .toggle_with_force("hidden", plugin_active.is_none())
+            .ok();
+        if let Some(plugin_id) = plugin_active {
+            if host.get_attribute("data-active-plugin").as_deref() != Some(plugin_id) {
+                let _ = host.set_attribute("data-active-plugin", plugin_id);
+                host.set_inner_html("");
+                if let Ok(host_element) = host.clone().dyn_into::<web_sys::HtmlElement>() {
+                    let props = serde_wasm_bindgen::to_value(&json!({
+                        "pluginId": plugin_id,
+                        "enabled": true,
+                    }))
+                    .unwrap_or(JsValue::NULL);
+                    let promise = render_plugin_component(
+                        plugin_id,
+                        "bottomPanel",
+                        host_element.into(),
+                        props,
+                    );
+                    spawn_local(async move {
+                        let _ = wasm_bindgen_futures::JsFuture::from(promise).await;
+                    });
+                }
+            }
+        } else {
+            let _ = host.remove_attribute("data-active-plugin");
+            unmount_plugin_component(host.clone().into());
+            host.set_inner_html("");
+        }
+    }
     if let Some(dock) = document().get_element_by_id("bottomPanelDock") {
         dock.class_list()
             .toggle_with_force("floating-pills", active.is_none())
@@ -930,6 +1027,36 @@ fn wire_bottom_panel(state: &Rc<RefCell<FrontendState>>) {
             render_bottom_panel(&borrowed);
         });
         button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Some(dock) = document()
+        .get_element_by_id("bottomPanelDock")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let click_state = state.clone();
+        let onclick =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                let Some(target) = event.target() else { return };
+                let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+                    return;
+                };
+                let Ok(Some(button)) = element.closest("[data-bottom-panel-plugin]") else {
+                    return;
+                };
+                let Some(plugin_id) = button.get_attribute("data-bottom-panel-plugin") else {
+                    return;
+                };
+                let mut borrowed = click_state.borrow_mut();
+                let next =
+                    if borrowed.store.active_bottom_panel.as_deref() == Some(plugin_id.as_str()) {
+                        None
+                    } else {
+                        Some(plugin_id)
+                    };
+                borrowed.store.set_active_bottom_panel(next);
+                render_bottom_panel(&borrowed);
+            });
+        dock.set_onclick(Some(onclick.as_ref().unchecked_ref()));
         onclick.forget();
     }
     if let Some(button) = document()
@@ -5936,6 +6063,7 @@ async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
     if loaded_any {
         publish_state_catalog(state.clone()).await;
         sync(&state);
+        render_bottom_panel(&state.borrow());
     }
     MARKETPLACE_SYNC_IN_FLIGHT.with(|slot| *slot.borrow_mut() = false);
 }

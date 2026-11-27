@@ -66,6 +66,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Data-configuration shell interaction now follows upstream more closely: the feedback action remains pinned below all tabs instead of living only inside Overlay, and horizontal tab-strip wheel scrolling is translated.
 
+- Dynamic plugin bottom-panel hosting now has a direct component bridge foundation: enabled plugins exposing `getBottomPanelComponent` appear in the bottom-panel dock, and their React components render through a narrow vendored React/ReactDOM interoperability host while Rust retains panel state.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

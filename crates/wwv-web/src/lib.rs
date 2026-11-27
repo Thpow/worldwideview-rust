@@ -503,17 +503,46 @@ fn fallback_render_options(entity: &GeoEntity, rendering: Option<&RenderingConfi
 }
 
 fn render_options(entity: &GeoEntity, state: &FrontendState) -> Value {
-    if state.dynamic_plugins.contains_key(&entity.plugin_id) {
+    let mut options = if state.dynamic_plugins.contains_key(&entity.plugin_id) {
         let rendered = render_plugin_entity(&entity.plugin_id, entity_to_js(entity));
         if !rendered.is_null() && !rendered.is_undefined() {
-            if let Some(value) = js_to_json(rendered) {
-                if value.is_object() {
-                    return value;
-                }
-            }
+            js_to_json(rendered)
+                .filter(|value| value.is_object())
+                .unwrap_or_else(|| {
+                    fallback_render_options(entity, state.layer_renderings.get(&entity.plugin_id))
+                })
+        } else {
+            fallback_render_options(entity, state.layer_renderings.get(&entity.plugin_id))
+        }
+    } else {
+        fallback_render_options(entity, state.layer_renderings.get(&entity.plugin_id))
+    };
+    if let Some(settings) = state
+        .store
+        .data_config
+        .plugin_settings
+        .get(&entity.plugin_id)
+    {
+        let original_color = options
+            .get("color")
+            .and_then(Value::as_str)
+            .map(str::to_owned);
+        let override_color = original_color.as_deref().and_then(|color| {
+            settings
+                .get("colorOverrides")
+                .and_then(Value::as_object)
+                .and_then(|overrides| overrides.get(color))
+                .and_then(Value::as_str)
+        });
+        let custom_layer_color = settings
+            .get("customLayerColor")
+            .and_then(Value::as_str)
+            .filter(|value| !value.is_empty());
+        if let Some(color) = override_color.or(custom_layer_color) {
+            options["color"] = Value::String(color.to_owned());
         }
     }
-    fallback_render_options(entity, state.layer_renderings.get(&entity.plugin_id))
+    options
 }
 
 fn render_entities(state: &FrontendState) {

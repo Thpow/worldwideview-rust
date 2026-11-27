@@ -92,6 +92,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Hover cards now use browser-locale timestamps, upstream sanctions/conflict-zone contextual properties, severity coloring, entrance animation, and the click-for-details footer hint.
 
+- Entity rendering now applies upstream plugin color overrides and custom layer colors after plugin `renderEntity` resolution, before primitive synchronization.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

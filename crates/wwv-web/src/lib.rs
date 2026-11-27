@@ -892,6 +892,36 @@ fn wire_region_presets() {
     }
 }
 
+fn wire_horizontal_wheel_scroll(selector: &str) {
+    let Ok(elements) = document().query_selector_all(selector) else {
+        return;
+    };
+    for index in 0..elements.length() {
+        let Some(element) = elements
+            .item(index)
+            .and_then(|node| node.dyn_into::<web_sys::HtmlElement>().ok())
+        else {
+            continue;
+        };
+        let onwheel =
+            Closure::<dyn FnMut(web_sys::WheelEvent)>::new(move |event: web_sys::WheelEvent| {
+                if event.delta_y() == 0.0 {
+                    return;
+                }
+                event.prevent_default();
+                let Some(target) = event
+                    .current_target()
+                    .and_then(|target| target.dyn_into::<web_sys::HtmlElement>().ok())
+                else {
+                    return;
+                };
+                target.set_scroll_left(target.scroll_left() + event.delta_y() as i32);
+            });
+        element.set_onwheel(Some(onwheel.as_ref().unchecked_ref()));
+        onwheel.forget();
+    }
+}
+
 fn wire_mobile_hud(state: &Rc<RefCell<FrontendState>>) {
     if let Ok(buttons) = document().query_selector_all("[data-time-window]") {
         for index in 0..buttons.length() {
@@ -9558,6 +9588,8 @@ pub fn start() {
     state.borrow_mut().search_history = read_search_history();
     wire_region_presets();
     wire_mobile_hud(&state);
+    wire_horizontal_wheel_scroll(".region-presets");
+    wire_horizontal_wheel_scroll(".config-tabs");
     wire_theme(&state);
     wire_search(&state);
     wire_camera_stats(&state);

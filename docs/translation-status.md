@@ -116,6 +116,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Timeline time labels now use upstream browser-locale `toLocaleTimeString`/`toLocaleDateString` formatting through a narrow format bridge rather than fixed UTC-shaped Rust formatting.
 
+- Header region presets and data-configuration tabs now translate upstream overflow-wheel behavior, mapping vertical wheel input into horizontal scrolling with passive listening disabled.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

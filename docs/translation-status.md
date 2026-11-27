@@ -148,6 +148,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - The vendored browser globe engine now uses Cesium 1.143, matching the upstream package-lock version and improving compatibility with Resium 1.24 host components.
 
+- The Rust/WASM shell now exposes an AI Options Intelligence tab with live market confirmation, ranked option signals, thesis, catalysts, confidence, and recommendation-only framing synchronized from the server intelligence API.
+
 - AI-first market intelligence now has a server-side polling foundation: live ETF quote collection, configurable global/business/government RSS ingestion, keyword-impact classification, correlation against recent geospatial events, ranked options-oriented signals, and recommendation-only Robinhood-compatible intent payloads at `/api/ai/market-intelligence`, `/api/ai/options-signals`, and `/api/ai/robinhood-intents`.
 
 

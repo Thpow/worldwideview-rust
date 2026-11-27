@@ -4899,12 +4899,110 @@ fn render_hover_card(state: &FrontendState) {
     card.class_list().remove_1("hidden").ok();
 }
 
+fn render_ai_intelligence(value: &Value) {
+    let Some(body) = document().get_element_by_id("aiIntelBody") else {
+        return;
+    };
+    let generated = json_string_field(value, "generatedAt").unwrap_or_else(|| "pending".into());
+    let status = json_string_field(value, "status").unwrap_or_else(|| "pending".into());
+    let signals = value
+        .get("optionSignals")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    let quotes = value
+        .get("quotes")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    let news_count = value
+        .get("news")
+        .and_then(Value::as_array)
+        .map(Vec::len)
+        .unwrap_or(0);
+    let event_count = value
+        .get("worldEvents")
+        .and_then(Value::as_array)
+        .map(Vec::len)
+        .unwrap_or(0);
+    let quote_rows = quotes
+        .iter()
+        .take(8)
+        .map(|quote| {
+            let change = quote
+                .get("changePercent")
+                .and_then(Value::as_f64)
+                .unwrap_or(0.0);
+            format!(
+                r#"<div class="ai-quote ai-quote--{}"><span>{}</span><span>{:+.2}%</span></div>"#,
+                if change >= 0.0 { "up" } else { "down" },
+                escape_html(quote.get("symbol").and_then(Value::as_str).unwrap_or("?")),
+                change
+            )
+        })
+        .collect::<String>();
+    let signal_rows = if signals.is_empty() {
+        r#"<div class="ai-intel__empty">No corroborated option signals yet. The monitor is collecting market confirmation.</div>"#.to_owned()
+    } else {
+        signals.iter().take(6).map(|signal| {
+            let direction = signal.get("direction").and_then(Value::as_str).unwrap_or("volatility");
+            let confidence = signal.get("confidence").and_then(Value::as_f64).unwrap_or(0.0) * 100.0;
+            let catalysts = signal.get("catalysts").and_then(Value::as_array).cloned().unwrap_or_default()
+                .iter().take(2).filter_map(Value::as_str).map(escape_html).collect::<Vec<_>>().join("<br>");
+            format!(
+                r#"<div class="ai-signal"><div class="ai-signal__head"><span class="ai-signal__symbol">{} · {}</span><span class="ai-signal__direction ai-signal__direction--{}">{}</span><span class="ai-signal__confidence">{:.0}%</span></div><div class="ai-signal__thesis">{}</div><div class="ai-signal__market">{}</div><div class="ai-signal__catalyst">{}</div></div>"#,
+                escape_html(signal.get("underlying").and_then(Value::as_str).unwrap_or("?")),
+                escape_html(signal.get("strategy").and_then(Value::as_str).unwrap_or("signal")),
+                escape_html(direction), escape_html(direction), confidence,
+                escape_html(signal.get("thesis").and_then(Value::as_str).unwrap_or("")),
+                escape_html(signal.get("marketConfirmation").and_then(Value::as_str).unwrap_or("")),
+                catalysts
+            )
+        }).collect()
+    };
+    body.set_inner_html(&format!(
+        r#"<div class="ai-intel__meta">{} · updated {} · {} news items · {} world events · recommendation-only</div><div class="ai-intel__section-title">Market confirmation</div><div class="ai-quotes">{}</div><div class="ai-intel__section-title">Ranked option signals</div>{}"#,
+        escape_html(&status), escape_html(&generated), news_count, event_count, quote_rows, signal_rows
+    ));
+}
+
+async fn refresh_ai_intelligence_panel() {
+    match fetch_json("/api/ai/market-intelligence").await {
+        Ok(value) => render_ai_intelligence(&value),
+        Err(error) => {
+            if let Some(body) = document().get_element_by_id("aiIntelBody") {
+                body.set_inner_html(&format!(
+                    r#"<div class="ai-intel__error">AI intelligence unavailable: {}</div>"#,
+                    escape_html(&error)
+                ));
+            }
+        }
+    }
+}
+
+fn schedule_ai_intelligence_refresh() {
+    let closure = Closure::<dyn FnMut()>::once(move || {
+        spawn_local(async move {
+            refresh_ai_intelligence_panel().await;
+            schedule_ai_intelligence_refresh();
+        });
+    });
+    let _ = web_sys::window()
+        .expect("window")
+        .set_timeout_with_callback_and_timeout_and_arguments_0(
+            closure.as_ref().unchecked_ref(),
+            60_000,
+        );
+    closure.forget();
+}
+
 fn set_config_tab(tab: &str) {
     for (panel_id, button_id, name) in [
         ("configIntelTab", "configTabIntel", "intel"),
         ("configFiltersTab", "configTabFilters", "filters"),
         ("configOverlayTab", "configTabOverlay", "overlay"),
         ("configAlertsTab", "configTabAlerts", "alerts"),
+        ("configAiTab", "configTabAi", "ai"),
     ] {
         let active = tab == name;
         if let Some(element) = document().get_element_by_id(panel_id) {
@@ -5820,6 +5918,7 @@ fn wire_data_config_panel(state: &Rc<RefCell<FrontendState>>) {
         ("configTabFilters", "filters"),
         ("configTabOverlay", "overlay"),
         ("configTabAlerts", "alerts"),
+        ("configTabAi", "ai"),
     ] {
         if let Some(button) = document()
             .get_element_by_id(id)
@@ -9985,6 +10084,8 @@ pub fn start() {
     }
     wire_filters(&state);
     wire_alerts(&state);
+    spawn_local(refresh_ai_intelligence_panel());
+    schedule_ai_intelligence_refresh();
     let session_id = globe_session_id();
     GLOBE_SESSION_ID.with(|slot| *slot.borrow_mut() = Some(session_id.clone()));
     let push_state = state.clone();

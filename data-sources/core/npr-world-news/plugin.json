@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://feeds.npr.org/1004/rss.xml"
+  },
+  "description": "NPR world headlines geocoded from explicit place mentions for geopolitical and humanitarian risk correlation.",
+  "format": "declarative",
+  "id": "earth.npr-world-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NPR World News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Washington DC media center",
+    "anchorLatitude": 38.895,
+    "anchorLongitude": -77.036,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "world-news",
+      "geopolitics",
+      "humanitarian"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://feeds.npr.org",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.gdelt-global-news-events",
+      "earth.nyt-world-news"
+    ],
+    "theme": "world-news",
+    "updateStrategy": "poll"
+  }
+}

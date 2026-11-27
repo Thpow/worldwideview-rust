@@ -9,7 +9,7 @@ pub fn latest_export_url(index_bytes: &[u8]) -> Option<String> {
     let text = String::from_utf8_lossy(index_bytes);
     text.lines()
         .filter_map(|line| line.split_whitespace().nth(2))
-        .find(|url| url.contains(".export.CSV.zip"))
+        .find(|url| url.starts_with("https://") && url.contains(".export.CSV.zip"))
         .map(str::to_owned)
 }
 
@@ -76,6 +76,7 @@ fn timestamp(row: &csv::StringRecord) -> DateTime<Utc> {
 pub fn parse_gdelt_events(
     archive_bytes: &[u8],
     plugin_id: &str,
+    metadata: Option<&serde_json::Map<String, Value>>,
     limit: usize,
 ) -> Result<Vec<GeoEntity>, IngestError> {
     let csv_bytes = extract_archive_bytes(archive_bytes, &[".csv"], "GDELT")?;
@@ -167,6 +168,18 @@ pub fn parse_gdelt_events(
             }),
         );
         insert_text(&mut properties, "sourceUrl", text(&row, 60));
+        if let Some(metadata) = metadata {
+            for key in [
+                "theme",
+                "assetClass",
+                "correlationKeywords",
+                "relatedLayers",
+            ] {
+                if let Some(value) = metadata.get(key) {
+                    properties.insert(key.into(), value.clone());
+                }
+            }
+        }
         properties.insert("newsCategory".into(), Value::String(family.into()));
         properties.insert(
             "eventOrientation".into(),
@@ -197,7 +210,7 @@ pub fn parse_gdelt_events(
         .into_iter()
         .flatten()
         {
-            keys.push(format!("place:{value}"));
+            keys.push(format!("place-gdelt:{value}"));
         }
         properties.insert("correlationKeys".into(), json!(keys));
         properties.insert("correlationModel".into(), Value::String(
@@ -255,7 +268,7 @@ mod tests {
             writer.write_all(line.as_bytes()).unwrap();
             writer.finish().unwrap();
         }
-        let entities = parse_gdelt_events(&bytes, "test.gdelt", 10).unwrap();
+        let entities = parse_gdelt_events(&bytes, "test.gdelt", None, 10).unwrap();
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].latitude, 50.45);
         assert_eq!(entities[0].longitude, 30.52);
@@ -266,12 +279,13 @@ mod tests {
         assert!(entities[0].properties["correlationKeys"]
             .as_array()
             .unwrap()
-            .contains(&Value::String("place:UA".into())));
+            .contains(&Value::String("place-gdelt:UA".into())));
     }
 
     #[test]
     fn resolves_latest_export_url() {
-        let index = b"10 hash http://data.gdeltproject.org/gdeltv2/20261127183000.export.CSV.zip\n";
+        let index =
+            b"10 hash https://data.gdeltproject.org/gdeltv2/20261127183000.export.CSV.zip\n";
         assert!(latest_export_url(index)
             .unwrap()
             .ends_with(".export.CSV.zip"));

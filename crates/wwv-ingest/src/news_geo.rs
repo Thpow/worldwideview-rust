@@ -68,7 +68,7 @@ pub fn infer_locations(text: &str) -> Vec<NewsLocation> {
     for place in PLACES.iter() {
         let mut best: Option<(&String, f64)> = None;
         for alias in &place.aliases {
-            if alias.len() < 4 || !contains_term(text, alias) {
+            if alias.len() < 3 || !contains_term(text, alias) {
                 continue;
             }
             let mut score = place.rank + alias.len() as f64 * 0.15;

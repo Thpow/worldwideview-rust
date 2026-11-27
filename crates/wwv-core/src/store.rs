@@ -97,10 +97,9 @@ impl EntityStore {
                         .unwrap_or_default()
                         .to_ascii_lowercase()
                         .contains(&query)
-                    || entity
-                        .properties
-                        .values()
-                        .any(|value| property_matches(value, &query))
+                    || entity.properties.iter().any(|(key, value)| {
+                        key != "correlationModel" && property_matches(value, &query)
+                    })
             })
             .cloned()
             .collect()

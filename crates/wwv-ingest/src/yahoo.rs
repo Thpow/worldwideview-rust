@@ -217,7 +217,11 @@ pub fn parse_yahoo_chart_levels(
     let low20 = lows[lows.len().saturating_sub(20)..]
         .iter()
         .fold(f64::INFINITY, |a, b| a.min(*b));
-    let year_start = highs.len().saturating_sub(252);
+    let crypto_like = context.theme.to_ascii_lowercase().contains("crypto")
+        || context.asset_class.to_ascii_lowercase().contains("crypto")
+        || context.theme.to_ascii_lowercase().contains("bitcoin");
+    let annualization: f64 = if crypto_like { 365.0 } else { 252.0 };
+    let year_start = highs.len().saturating_sub(annualization as usize);
     let high52 = highs[year_start..]
         .iter()
         .fold(f64::NEG_INFINITY, |a, b| a.max(*b));
@@ -247,7 +251,7 @@ pub fn parse_yahoo_chart_levels(
         .map(|value| (value - mean_return).powi(2))
         .sum::<f64>()
         / recent_returns.len().max(1) as f64;
-    let annualized_volatility = variance.sqrt() * 252f64.sqrt() * 100.0;
+    let annualized_volatility = variance.sqrt() * annualization.sqrt() * 100.0;
     let volume20 = sma(&volumes, 20);
     let latest_volume = volumes.last().copied().unwrap_or(0.0);
     let volume_ratio = volume20
@@ -524,7 +528,7 @@ pub fn parse_yahoo_options_chain(
     let symbol = as_string(result.get("underlyingSymbol"))
         .or_else(|| as_string(result.pointer("/quote/symbol")))
         .unwrap_or_else(|| context.theme.clone());
-    let timestamp = expiration.unwrap_or_else(Utc::now);
+    let timestamp = Utc::now();
     let mut entity = entity_with_context(
         symbol.clone(),
         plugin_id,

@@ -168,8 +168,9 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
     }
 
     if format == "gdelt-events" {
+        let metadata = manifest.source_metadata.clone();
         return Ok(Arc::new(move |bytes| {
-            parse_gdelt_events(bytes, &plugin_id, limit)
+            parse_gdelt_events(bytes, &plugin_id, metadata.as_ref(), limit)
         }));
     }
 

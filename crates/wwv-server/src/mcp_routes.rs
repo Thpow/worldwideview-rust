@@ -1326,6 +1326,18 @@ async fn mcp_post(
                                     row
                                 })
                                 .collect::<Vec<_>>();
+                            let shared_key_rows = all
+                                .iter()
+                                .filter(|entity| entity.id != signal.id || entity.plugin_id != signal.plugin_id)
+                                .filter(|entity| {
+                                    let keys = string_list(entity, "correlationKeys")
+                                        .into_iter()
+                                        .collect::<std::collections::HashSet<_>>();
+                                    !keys.is_disjoint(&signal_keys)
+                                })
+                                .take(10)
+                                .map(|entity| compact_entity(entity, None))
+                                .collect::<Vec<_>>();
                             let related_layers = string_list(signal, "relatedLayers")
                                 .into_iter()
                                 .map(|layer| {
@@ -1361,6 +1373,7 @@ async fn mcp_post(
                             json!({
                                 "signal": search_result(signal),
                                 "nearbyEntities": nearby_rows,
+                                "sharedKeyEntities": shared_key_rows,
                                 "relatedLayers": related_layers,
                                 "correlationRationale": "Matches are linked by query text, nested correlation keys, explicit relatedLayers metadata, current timestamps, and geographic proximity. Distances use representative point coordinates; news rows without confident event geography are market/topic anchors rather than event locations."
                             })

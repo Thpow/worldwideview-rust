@@ -107,7 +107,9 @@ pub fn parse_news_rss(
             source.map(Value::from).unwrap_or(Value::Null),
         );
         properties.insert("summary".into(), json!(summary));
-        properties.insert("isEventLocation".into(), json!(inferred));
+        let precise_event_location =
+            inferred && primary.is_some_and(|location| location.kind == "city");
+        properties.insert("isEventLocation".into(), json!(precise_event_location));
         properties.insert("geographicMeaning".into(), json!(if inferred {
             "Coordinates are inferred from explicit city/country mentions in the headline or summary."
         } else {

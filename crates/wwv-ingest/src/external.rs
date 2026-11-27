@@ -1,4 +1,5 @@
 use crate::cftc::{parse_cftc_cot, parse_cftc_socrata};
+use crate::fred::parse_fred_series;
 use crate::gdelt::parse_gdelt_events;
 use crate::market_microstructure::{
     parse_coinbase_orderbook, parse_deribit_options, parse_ecb_fx, parse_kraken_orderbook,
@@ -249,6 +250,17 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             } else {
                 Ok(parse_ecb_fx(&decode_xml_bytes(bytes), &plugin_id, &context))
             }
+        }));
+    }
+
+    if format == "fred-series" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "fred-series sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_fred_series(bytes, &plugin_id, &context))
         }));
     }
 

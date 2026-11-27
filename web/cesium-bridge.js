@@ -415,17 +415,17 @@ function calculateGridSizeDegrees(altitude) {
   return Math.max(0.005, (altitude * 0.05) / 111320);
 }
 
-function coordKey(pluginId, lat, lon, gridSizeDegrees) {
+function coordKey(lat, lon, gridSizeDegrees) {
   const gridLat = Math.round(lat / gridSizeDegrees) * gridSizeDegrees;
   const gridLon = Math.round(lon / gridSizeDegrees) * gridSizeDegrees;
-  return `${pluginId}_${gridLat.toFixed(4)},${gridLon.toFixed(4)}`;
+  return `${gridLat.toFixed(4)},${gridLon.toFixed(4)}`;
 }
 
 function computeGroups(gridSize) {
   const groups = new Map();
   const clusterDisabledCache = new Map();
   for (const item of rendered.values()) {
-    if (item.options?.disableClustering) continue;
+    if (item.options?.disableClustering || item.options?.clusterEnabled === false) continue;
     const pluginId = item.entity.pluginId;
     if (!clusterDisabledCache.has(pluginId)) {
       const managed = window.WwvPluginRuntime?.plugins?.get(pluginId);
@@ -433,7 +433,7 @@ function computeGroups(gridSize) {
       clusterDisabledCache.set(pluginId, plugin?.getLayerConfig?.()?.clusterEnabled === false);
     }
     if (clusterDisabledCache.get(pluginId)) continue;
-    const key = coordKey(pluginId, item.entity.latitude, item.entity.longitude, gridSize);
+    const key = coordKey(item.entity.latitude, item.entity.longitude, gridSize);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(item);
   }
@@ -590,6 +590,8 @@ function manageHubBillboard(stack) {
     if (badge.image !== expectedImage) badge.image = expectedImage;
     badge.color = targetColor;
     badge.show = visible;
+    badge.disableDepthTestDistance = stack.hubItem.options.disableDepthTestDistance ?? Number.POSITIVE_INFINITY;
+    badge.id = { wwvKey: stack.hubItem.key, wwvEntity: stack.hubItem.entity };
   }
 }
 

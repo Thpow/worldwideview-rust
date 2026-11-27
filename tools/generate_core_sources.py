@@ -22,7 +22,7 @@ def slugify(value):
 
 def manifest(id_, name, description, category, url, fmt, poll_ms, color, max_entities,
              mapping=None, headers=None, auth=None, requires=None, array_path=None,
-             license_name="public/open data", homepage=None, trust="built-in"):
+             license_name="public/open data", homepage=None, trust="built-in", cluster_enabled=None):
     data_source = {
         "url": url,
         "method": "GET",
@@ -49,7 +49,7 @@ def manifest(id_, name, description, category, url, fmt, poll_ms, color, max_ent
         "rendering": {
             "entityType": "point",
             "color": color,
-            "clusterEnabled": max_entities > 100,
+            "clusterEnabled": (max_entities > 100) if cluster_enabled is None else cluster_enabled,
             "clusterDistance": 48,
             "maxEntities": max_entities,
         },
@@ -614,6 +614,73 @@ GLOBAL_MARKET_NEWS_SOURCES = [
     rss_news_source("earth.hellenic-shipping-news", "Hellenic Shipping News", "Hellenic Shipping News dry bulk, tanker, container, port, commodity, and maritime-market headlines for trading correlation.", "https://www.hellenicshippingnews.com/feed/", "infrastructure", "Piraeus shipping center", 37.941, 23.647, "shipping", "freight-shipping", ["shipping", "dry-bulk", "tankers", "containers", "ports"], ["earth.digitraffic-ais-vessels", "earth.cftc-wheat-positioning", "earth.oilprice-energy-news"], color="#38bdf8"),
     rss_news_source("earth.seekingalpha-market-currents", "Seeking Alpha Market Currents", "Seeking Alpha Market Currents headlines covering macro, commodities, earnings, rates, and market-moving corporate events.", "https://seekingalpha.com/market_currents.xml", "economic", "New York financial center", 40.706, -74.011, "markets-news", "multi-asset", ["markets", "earnings", "commodities", "macro"], ["earth.bloomberg-markets-news", "earth.keylevels-sp500"], color="#facc15"),
 ]
+
+
+def fred_series_source(series, name, theme, asset_class, keywords, related_layers,
+                       anchor_label="Federal Reserve Washington DC", latitude=38.895,
+                       longitude=-77.036, color="#facc15"):
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}"
+    return contextualize(
+        manifest(
+            f"earth.fred-{series.lower()}", name,
+            f"Official FRED {series} series for {name.lower()} with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.",
+            "economic", url, "fred-series", 21600000, color, 1,
+            headers={"user-agent": "curl/8.0 (compatible; WorldWideView data integration)"},
+            homepage=f"https://fred.stlouisfed.org/series/{series}",
+            license_name="FRED public graph data; series-specific source terms apply", cluster_enabled=True,
+        ),
+        anchor_label, latitude, longitude, theme, asset_class, keywords, related_layers,
+    )
+
+FRED_SERIES_SPECS = [
+    ("DGS1MO", "FRED 1-Month Treasury Yield", "treasuries", "rates", ["Treasuries","interest-rates","yield-curve"], ["earth.treasury-yield-curve","earth.federal-reserve-press"]),
+    ("DGS3MO", "FRED 3-Month Treasury Yield", "treasuries", "rates", ["Treasuries","interest-rates","yield-curve"], ["earth.treasury-yield-curve","earth.federal-reserve-press"]),
+    ("DGS2", "FRED 2-Year Treasury Yield", "treasuries", "rates", ["Treasuries","interest-rates","yield-curve"], ["earth.treasury-yield-curve","earth.fred-t10y2y"]),
+    ("DGS10", "FRED 10-Year Treasury Yield", "treasuries", "rates", ["Treasuries","interest-rates","yield-curve"], ["earth.treasury-yield-curve","earth.keylevels-us-10y"]),
+    ("DGS30", "FRED 30-Year Treasury Yield", "treasuries", "rates", ["Treasuries","interest-rates","yield-curve"], ["earth.treasury-yield-curve","earth.keylevels-us-10y"]),
+    ("T10Y2Y", "FRED 10Y-2Y Treasury Spread", "yield-curve", "rates", ["yield-curve","inversion","recession","interest-rates"], ["earth.treasury-yield-curve","earth.google-news-central-banks-rates"]),
+    ("T10Y3M", "FRED 10Y-3M Treasury Spread", "yield-curve", "rates", ["yield-curve","inversion","recession","interest-rates"], ["earth.treasury-yield-curve","earth.google-news-central-banks-rates"]),
+    ("SOFR", "FRED Secured Overnight Financing Rate", "money-markets", "rates", ["SOFR","funding","interest-rates"], ["earth.federal-reserve-press","earth.treasury-yield-curve"]),
+    ("FEDFUNDS", "FRED Effective Federal Funds Rate", "money-markets", "rates", ["federal-funds","interest-rates","FOMC"], ["earth.federal-reserve-press","earth.fred-sofr"]),
+    ("DFEDTARU", "FRED Fed Funds Target Upper Bound", "money-markets", "rates", ["federal-funds","FOMC","interest-rates"], ["earth.federal-reserve-press","earth.fred-fedfunds"]),
+    ("DFEDTARL", "FRED Fed Funds Target Lower Bound", "money-markets", "rates", ["federal-funds","FOMC","interest-rates"], ["earth.federal-reserve-press","earth.fred-sofr"]),
+    ("CPIAUCSL", "FRED US Consumer Price Index", "inflation", "macro", ["inflation","CPI","prices"], ["earth.federal-reserve-press","earth.bloomberg-economics-news"]),
+    ("CPILFESL", "FRED US Core CPI", "inflation", "macro", ["inflation","core-CPI","prices"], ["earth.fred-cpiaucsl","earth.federal-reserve-press"]),
+    ("PCEPI", "FRED US PCE Price Index", "inflation", "macro", ["inflation","PCE","prices"], ["earth.federal-reserve-press","earth.bloomberg-economics-news"]),
+    ("PCEPILFE", "FRED US Core PCE Price Index", "inflation", "macro", ["inflation","core-PCE","prices"], ["earth.fred-pcepi","earth.federal-reserve-press"]),
+    ("UNRATE", "FRED US Unemployment Rate", "labor", "macro", ["labor","unemployment","employment"], ["earth.fred-payems","earth.bloomberg-economics-news"]),
+    ("PAYEMS", "FRED US Nonfarm Payrolls", "labor", "macro", ["labor","payrolls","employment"], ["earth.fred-unrate","earth.bloomberg-economics-news"]),
+    ("ICSA", "FRED US Initial Jobless Claims", "labor", "macro", ["labor","jobless-claims","employment"], ["earth.fred-unrate","earth.keylevels-sp500"]),
+    ("CCSA", "FRED US Continuing Jobless Claims", "labor", "macro", ["labor","jobless-claims","employment"], ["earth.fred-icsa","earth.fred-unrate"]),
+    ("JTSJOL", "FRED US Job Openings", "labor", "macro", ["labor","job-openings","employment"], ["earth.fred-unrate","earth.bloomberg-economics-news"]),
+    ("GDPC1", "FRED US Real GDP", "growth", "macro", ["GDP","growth","recession"], ["earth.bloomberg-economics-news","earth.keylevels-sp500"]),
+    ("INDPRO", "FRED US Industrial Production", "growth", "macro", ["industrial-production","growth","manufacturing"], ["earth.freightwaves-logistics-news","earth.fred-gdpc1"]),
+    ("RSAFS", "FRED US Retail and Food Services Sales", "consumption", "macro", ["retail-sales","consumption","growth"], ["earth.bloomberg-economics-news","earth.fred-gdpc1"]),
+    ("UMCSENT", "FRED University of Michigan Consumer Sentiment", "consumption", "macro", ["consumer-sentiment","consumption","growth"], ["earth.fred-rsafs","earth.keylevels-sp500"]),
+    ("HOUST", "FRED US Housing Starts", "housing", "macro", ["housing","construction","growth"], ["earth.fred-permit","earth.bloomberg-economics-news"]),
+    ("PERMIT", "FRED US Building Permits", "housing", "macro", ["housing","construction","growth"], ["earth.fred-houst","earth.bloomberg-economics-news"]),
+    ("NFCI", "FRED Chicago Fed Financial Conditions Index", "financial-conditions", "credit", ["financial-conditions","credit","liquidity"], ["earth.fred-bamlh0a0hym2","earth.keylevels-sp500"]),
+    ("STLFSI4", "FRED St Louis Fed Financial Stress Index", "financial-conditions", "credit", ["financial-stress","credit","liquidity"], ["earth.fred-nfci","earth.keylevels-vix"]),
+    ("BAMLH0A0HYM2", "FRED ICE BofA High-Yield Spread", "credit", "credit", ["high-yield","credit-spreads","risk-appetite"], ["earth.keylevels-sp500","earth.fred-vixcls"]),
+    ("BAMLC0A0CM", "FRED ICE BofA Corporate Spread", "credit", "credit", ["investment-grade","credit-spreads","risk-appetite"], ["earth.fred-bamlh0a0hym2","earth.keylevels-sp500"]),
+    ("VIXCLS", "FRED CBOE Volatility Index", "volatility", "equity-index", ["VIX","volatility","risk-appetite","options"], ["earth.keylevels-vix","earth.options-sp500-spy"]),
+    ("DEXUSEU", "FRED US Dollar per Euro", "currencies", "fx", ["EURUSD","dollar","euro","FX"], ["earth.ecb-euro-fx-reference","earth.keylevels-euro-usd"], "European Central Bank Frankfurt", 50.110, 8.682),
+    ("DEXJPUS", "FRED Japanese Yen per US Dollar", "currencies", "fx", ["USDJPY","dollar","yen","FX"], ["earth.keylevels-dollar-yen","earth.nhk-japan-news"], "Tokyo financial center", 35.676, 139.650),
+    ("DEXCHUS", "FRED Chinese Yuan per US Dollar", "currencies", "fx", ["USDCNY","dollar","yuan","China","FX"], ["earth.scmp-china-news","earth.google-news-asia-pacific-markets"], "Hong Kong financial center", 22.319, 114.169),
+    ("DEXBZUS", "FRED Brazilian Reais per US Dollar", "currencies", "fx", ["USDBRL","dollar","real","Brazil","FX"], ["earth.google-news-latin-america-commodities","earth.cftc-soybeans-positioning"], "Sao Paulo financial center", -23.550, -46.633),
+    ("DEXMXUS", "FRED Mexican Pesos per US Dollar", "currencies", "fx", ["USDMXN","dollar","peso","Mexico","FX"], ["earth.google-news-latin-america-commodities","earth.fred-dtwexbgs"], "Mexico City financial center", 19.432, -99.133),
+    ("DTWEXBGS", "FRED Nominal Broad US Dollar Index", "currencies", "fx", ["dollar-index","DXY","FX"], ["earth.fred-dexuseu","earth.fred-dexjpus"]),
+    ("DCOILWTICO", "FRED WTI Crude Oil Price", "energy", "energy-commodity", ["oil","WTI","energy","commodities"], ["earth.keylevels-wti-crude","earth.oilprice-energy-news"], "New York Mercantile Exchange", 40.706, -74.011, "#f97316"),
+    ("DCOILBRENTEU", "FRED Brent Crude Oil Price", "energy", "energy-commodity", ["oil","Brent","energy","commodities"], ["earth.keylevels-brent-crude","earth.oilprice-energy-news"], "London energy market", 51.507, -0.128, "#f97316"),
+    ("DHHNGSP", "FRED Henry Hub Natural Gas Price", "energy", "energy-commodity", ["natural-gas","Henry-Hub","energy","commodities"], ["earth.keylevels-natural-gas","earth.oilprice-energy-news"], "Henry Hub Louisiana", 30.037, -91.887, "#f97316"),
+]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(*spec[:6], **(
+        {"anchor_label": spec[6], "latitude": spec[7], "longitude": spec[8]} if len(spec) > 6 else {}
+    ), **({"color": spec[9]} if len(spec) > 9 else {}))
+    for spec in FRED_SERIES_SPECS
+])
+
 NEWS_AND_TRADING_SOURCES.extend(GLOBAL_MARKET_NEWS_SOURCES)
 
 NEWS_AND_TRADING_SOURCES.extend(OFFICIAL_AND_DIRECT_NEWS_SOURCES)

@@ -590,6 +590,8 @@ function manageHubBillboard(stack) {
     if (badge.image !== expectedImage) badge.image = expectedImage;
     badge.color = targetColor;
     badge.show = visible;
+    badge.disableDepthTestDistance = stack.hubItem.options.disableDepthTestDistance ?? Number.POSITIVE_INFINITY;
+    badge.id = { wwvKey: stack.hubItem.key, wwvEntity: stack.hubItem.entity };
   }
 }
 

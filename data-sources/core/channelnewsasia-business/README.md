@@ -4,7 +4,7 @@ WorldWideView Rust data-source package for `earth.channelnewsasia-business`.
 
 Channel NewsAsia business headlines covering Asian markets, trade, technology, energy, shipping, and supply chains.
 
-- Upstream: https://www.channelnewsasia.com/api
+- Upstream: https://www.channelnewsasia.com
 - Runtime contract: `plugin.json`
 - Format adapter: `news-rss`
 - Poll interval: 900000 ms

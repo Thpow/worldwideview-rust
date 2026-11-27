@@ -4,7 +4,7 @@ WorldWideView Rust data-source package for `earth.channelnewsasia-world`.
 
 Channel NewsAsia world headlines geocoded from explicit place mentions for Southeast Asian and Asia-Pacific macro/political coverage.
 
-- Upstream: https://www.channelnewsasia.com/api
+- Upstream: https://www.channelnewsasia.com
 - Runtime contract: `plugin.json`
 - Format adapter: `news-rss`
 - Poll interval: 900000 ms

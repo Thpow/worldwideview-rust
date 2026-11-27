@@ -1,6 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
 
+export function addFloatingStream(id: string, stream_url: string, is_iframe: boolean, label: string): void;
+
 export function agentAction(action: any): void;
 
 export function currentTimeMillis(): number;
@@ -43,6 +45,7 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
+    readonly addFloatingStream: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
     readonly agentAction: (a: any) => void;
     readonly currentTimeMillis: () => number;
     readonly feedbackAddScreenshot: (a: number, b: number) => void;
@@ -62,14 +65,14 @@ export interface InitOutput {
     readonly updateCamera: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
     readonly updateFps: (a: number) => void;
     readonly updateSeederHealth: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_2424: (a: number, b: number, c: number, d: any) => void;
+    readonly __wasm_bindgen_func_elem_2427: (a: number, b: number, c: number, d: any) => void;
     readonly __wasm_bindgen_func_elem_495: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_495_21: (a: number, b: number, c: any) => void;
     readonly __wasm_bindgen_func_elem_495_22: (a: number, b: number, c: any) => void;
     readonly __wasm_bindgen_func_elem_495_23: (a: number, b: number, c: any) => void;
     readonly __wasm_bindgen_func_elem_495_24: (a: number, b: number, c: any) => void;
     readonly __wasm_bindgen_func_elem_495_25: (a: number, b: number, c: any) => void;
     readonly __wasm_bindgen_func_elem_495_26: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_495_27: (a: number, b: number, c: any) => void;
     readonly __wasm_bindgen_func_elem_503: (a: number, b: number) => void;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;

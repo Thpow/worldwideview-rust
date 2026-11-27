@@ -1,6 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export const memory: WebAssembly.Memory;
+export const addFloatingStream: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
 export const agentAction: (a: any) => void;
 export const currentTimeMillis: () => number;
 export const feedbackAddScreenshot: (a: number, b: number) => void;
@@ -20,14 +21,14 @@ export const start: () => void;
 export const updateCamera: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
 export const updateFps: (a: number) => void;
 export const updateSeederHealth: (a: number, b: number, c: any) => void;
-export const __wasm_bindgen_func_elem_2424: (a: number, b: number, c: number, d: any) => void;
+export const __wasm_bindgen_func_elem_2427: (a: number, b: number, c: number, d: any) => void;
 export const __wasm_bindgen_func_elem_495: (a: number, b: number, c: any) => void;
-export const __wasm_bindgen_func_elem_495_21: (a: number, b: number, c: any) => void;
 export const __wasm_bindgen_func_elem_495_22: (a: number, b: number, c: any) => void;
 export const __wasm_bindgen_func_elem_495_23: (a: number, b: number, c: any) => void;
 export const __wasm_bindgen_func_elem_495_24: (a: number, b: number, c: any) => void;
 export const __wasm_bindgen_func_elem_495_25: (a: number, b: number, c: any) => void;
 export const __wasm_bindgen_func_elem_495_26: (a: number, b: number, c: any) => void;
+export const __wasm_bindgen_func_elem_495_27: (a: number, b: number, c: any) => void;
 export const __wasm_bindgen_func_elem_503: (a: number, b: number) => void;
 export const __wbindgen_export: (a: number, b: number) => number;
 export const __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;

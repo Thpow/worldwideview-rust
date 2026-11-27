@@ -646,6 +646,14 @@ window.WwvPluginRuntime = {
           setActiveConfigTab: (activeConfigTab) => set({ activeConfigTab }),
           setHighlightLayerId: (highlightLayerId) => set({ highlightLayerId }),
           setActiveBottomPanel: (activeBottomPanel) => set({ activeBottomPanel }),
+          addFloatingStream: (stream) => window.WwvWasmBridge?.addFloatingStream?.(
+            stream.id || `stream-${Math.random().toString(36).slice(2, 11)}`,
+            stream.streamUrl || "",
+            Boolean(stream.isIframe),
+            stream.label || "Camera Stream",
+          ),
+          removeFloatingStream: (id) => set((state) => ({ floatingStreams: state.floatingStreams.filter((stream) => stream.id !== id) })),
+          updateFloatingStream: (id, updates) => set((state) => ({ floatingStreams: state.floatingStreams.map((stream) => stream.id === id ? { ...stream, ...updates } : stream) })),
           setBottomPanelHeight: (bottomPanelHeight) => set({ bottomPanelHeight }),
           showErrorToast: (errorToastMessage) => set({ errorToastMessage }),
           clearErrorToast: () => set({ errorToastMessage: null }),
@@ -984,6 +992,7 @@ import init, {
   hoverEntity,
   agentAction,
   feedbackAddScreenshot,
+  addFloatingStream,
 } from "/wasm/wwv-web.js";
 
 // Camera stream media lifecycle bridge. Error events do not bubble, so these
@@ -1026,6 +1035,7 @@ init()
         hoverEntity,
         agentAction,
         feedbackAddScreenshot,
+        addFloatingStream,
       };
       if (window.WWV_AGENT_BUS_ENABLED === true && typeof EventSource !== "undefined") {
         const es = new EventSource("/api/agent/stream", { withCredentials: true }); // agent-bus-subscriber

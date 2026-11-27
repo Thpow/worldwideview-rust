@@ -9335,6 +9335,33 @@ pub fn update_camera(lat: f64, lon: f64, altitude: f64, heading: f64, pitch: f64
     });
 }
 
+#[wasm_bindgen(js_name = addFloatingStream)]
+pub fn add_floating_stream(id: String, stream_url: String, is_iframe: bool, label: String) {
+    APP_STATE.with(|slot| {
+        let Some(state) = slot.borrow().as_ref().cloned() else {
+            return;
+        };
+        state
+            .borrow_mut()
+            .store
+            .add_floating_stream(state::FloatingStream {
+                id,
+                stream_url,
+                is_iframe,
+                label,
+                position: state::ScreenPosition { x: 100.0, y: 100.0 },
+                size: state::StreamSize {
+                    width: 400.0,
+                    height: 260.0,
+                },
+                is_minimized: None,
+                stream_type: None,
+            });
+        render_floating_streams(&state.borrow());
+        sync_host_store_bridge();
+    });
+}
+
 #[wasm_bindgen(js_name = pluginDataUpdate)]
 pub fn plugin_data_update(plugin_id: String, entities: JsValue) {
     APP_STATE.with(|slot| {
@@ -9442,6 +9469,20 @@ fn host_state_value(store: &AppStore) -> Value {
             })
         })
         .collect();
+    let floating_streams: Vec<Value> = store
+        .floating_streams
+        .iter()
+        .map(|stream| {
+            json!({
+                "id": stream.id,
+                "streamUrl": stream.stream_url,
+                "isIframe": stream.is_iframe,
+                "label": stream.label,
+                "position": { "x": stream.position.x, "y": stream.position.y },
+                "size": { "width": stream.size.width, "height": stream.size.height },
+            })
+        })
+        .collect();
     let seeder_health: serde_json::Map<String, Value> = store
         .seeder_health
         .iter()
@@ -9483,6 +9524,7 @@ fn host_state_value(store: &AppStore) -> Value {
         "selectedEntity": serde_json::to_value(&store.selected_entity).unwrap_or(Value::Null),
         "hoveredEntity": serde_json::to_value(&store.hovered_entity).unwrap_or(Value::Null),
         "lockedEntityId": store.locked_entity_id,
+        "floatingStreams": floating_streams,
         "activeConfigTab": match store.active_config_tab {
             state::ConfigTab::Intel => "intel",
             state::ConfigTab::Filters => "filters",

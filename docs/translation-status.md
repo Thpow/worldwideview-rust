@@ -134,6 +134,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Dynamic plugin host globals now expose vendored Resium 1.24 wired to the host React, ReactDOM, and Cesium instances rather than an empty compatibility object.
 
+- The host store now exposes a Rust-backed floating-stream creation bridge so plugin camera components can pop streams out into the application-owned floating-window system.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

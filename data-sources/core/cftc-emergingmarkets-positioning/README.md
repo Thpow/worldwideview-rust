@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.cftc-emergingmarkets-positioning`.
 
-Weekly CFTC commitments-of-traders positioning for MSCI EM INDEX -, MSCI EMERGING MKTS INDEX -, E-MINI MSCI EMERGING MARKETS - contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.
+Weekly CFTC futures-only commitments-of-traders positioning for MSCI EM INDEX -, MSCI EMERGING MKTS INDEX -, E-MINI MSCI EMERGING MARKETS - contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.
 
 - Upstream: https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm
 - Runtime contract: `plugin.json`

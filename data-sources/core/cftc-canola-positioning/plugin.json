@@ -15,7 +15,7 @@
     "pollInterval": 21600000,
     "url": "https://publicreporting.cftc.gov/resource/rxbv-e226.json?%24limit=50&%24order=report_date_as_yyyy_mm_dd+DESC&%24where=%28%28lower%28market_and_exchange_names%29+like+%27%25canola+-+ice+futures+u.s.%25%27%29%29+AND+%28futonly_or_combined%3D%27FutOnly%27%29"
   },
-  "description": "Weekly CFTC commitments-of-traders positioning for CANOLA - ICE FUTURES U.S. contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.",
+  "description": "Weekly CFTC futures-only commitments-of-traders positioning for CANOLA - ICE FUTURES U.S. contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.",
   "format": "declarative",
   "id": "earth.cftc-canola-positioning",
   "mcpCapabilities": [
@@ -56,6 +56,7 @@
       "CANOLA - ICE FUTURES U.S."
     ],
     "packageVersion": 1,
+    "positioningBasis": "futures-only",
     "relatedLayers": [
       "earth.cftc-soybeans-positioning"
     ],

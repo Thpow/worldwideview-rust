@@ -238,7 +238,8 @@ def microstructure_source(id_, name, description, url, fmt, symbol, venue, ancho
 
 
 def cftc_source(id_, name, report_format, market_filters, asset_class, anchor_label,
-                latitude, longitude, keywords, related_layers, color="#facc15"):
+                latitude, longitude, keywords, related_layers, color="#facc15",
+                positioning_basis="futures-only"):
     endpoint = "udgc-27he" if report_format == "cftc-cot-financial" else "rxbv-e226"
     clauses = []
     for market_filter in market_filters:
@@ -247,13 +248,13 @@ def cftc_source(id_, name, report_format, market_filters, asset_class, anchor_la
     query = {
         "$limit": "50",
         "$order": "report_date_as_yyyy_mm_dd DESC",
-        "$where": "(" + " OR ".join(f"({clause})" for clause in clauses) + ") AND (futonly_or_combined='FutOnly')",
+        "$where": "(" + " OR ".join(f"({clause})" for clause in clauses) + ") AND (futonly_or_combined='" + ("Combined" if positioning_basis == "futures-plus-options" else "FutOnly") + "')",
     }
     url = f"https://publicreporting.cftc.gov/resource/{endpoint}.json?" + urllib.parse.urlencode(query)
     source = contextualize(
         manifest(
             id_, name,
-            f"Weekly CFTC commitments-of-traders positioning for {', '.join(market_filters)} contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.",
+            f"Weekly CFTC {positioning_basis} commitments-of-traders positioning for {', '.join(market_filters)} contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.",
             "economic", url, "cftc-cot-socrata", 21600000, color, 20,
             headers={"user-agent": "Mozilla/5.0", "accept": "text/plain,text/csv,*/*", "accept-language": "en-US,en;q=0.9"},
             homepage="https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
@@ -264,6 +265,7 @@ def cftc_source(id_, name, report_format, market_filters, asset_class, anchor_la
     )
     source["x-wwv-source"]["marketFilters"] = market_filters
     source["x-wwv-source"]["reportType"] = "financial-futures" if report_format == "cftc-cot-financial" else "disaggregated-futures"
+    source["x-wwv-source"]["positioningBasis"] = positioning_basis
     return source
 
 
@@ -662,6 +664,25 @@ EXTRA_RSS_SOURCES = [
     rss_news_source("earth.aljazeera-world-news", "Al Jazeera World News", "Al Jazeera world headlines with explicit-place geocoding for geopolitical, conflict, energy, and supply-chain risk correlation.", "https://www.aljazeera.com/xml/rss/all.xml", "intelligence", "Doha media center", 25.285, 51.531, "world-news", "macro-political-risk", ["geopolitics", "conflict", "energy-security"], ["earth.gdelt-global-news-events", "earth.google-news-geopolitical-risk"]),
 ]
 NEWS_AND_TRADING_SOURCES.extend(cftc_source(*spec) for spec in CFTC_SPECS)
+
+COMBINED_CFTC_SPECS = [
+    ("earth.cftc-combined-wti-positioning", "CFTC WTI Futures+Options Positioning", "cftc-cot-disaggregated", ['WTI-PHYSICAL -', 'WTI FINANCIAL CRUDE OIL -'], "energy-commodity", "New York Mercantile Exchange", 40.706, -74.011, ['crude-oil', 'options-positioning', 'energy'], ['earth.cftc-wti-crude-positioning', 'earth.keylevels-wti-crude']),
+    ("earth.cftc-combined-naturalgas-positioning", "CFTC Natural Gas Futures+Options Positioning", "cftc-cot-disaggregated", ['HENRY HUB -', 'HENRY HUB LAST DAY FIN -'], "energy-commodity", "New York Mercantile Exchange", 40.706, -74.011, ['natural-gas', 'options-positioning', 'energy'], ['earth.cftc-naturalgas-positioning', 'earth.keylevels-natural-gas']),
+    ("earth.cftc-combined-gold-positioning", "CFTC Gold Futures+Options Positioning", "cftc-cot-disaggregated", ['GOLD - COMMODITY'], "metals-commodity", "New York Mercantile Exchange", 40.706, -74.011, ['gold', 'options-positioning', 'metals'], ['earth.cftc-gold-positioning', 'earth.options-gold-gld']),
+    ("earth.cftc-combined-silver-positioning", "CFTC Silver Futures+Options Positioning", "cftc-cot-disaggregated", ['SILVER - COMMODITY'], "metals-commodity", "New York Mercantile Exchange", 40.706, -74.011, ['silver', 'options-positioning', 'metals'], ['earth.cftc-silver-positioning', 'earth.options-silver-slv']),
+    ("earth.cftc-combined-copper-positioning", "CFTC Copper Futures+Options Positioning", "cftc-cot-disaggregated", ['COPPER-'], "metals-commodity", "New York Mercantile Exchange", 40.706, -74.011, ['copper', 'options-positioning', 'metals'], ['earth.cftc-copper-positioning', 'earth.keylevels-copper']),
+    ("earth.cftc-combined-corn-positioning", "CFTC Corn Futures+Options Positioning", "cftc-cot-disaggregated", ['CORN -'], "agricultural-commodity", "Chicago Board of Trade", 41.878, -87.632, ['corn', 'options-positioning', 'grain'], ['earth.cftc-corn-positioning', 'earth.keylevels-corn']),
+    ("earth.cftc-combined-wheat-positioning", "CFTC Wheat Futures+Options Positioning", "cftc-cot-disaggregated", ['WHEAT-SRW', 'WHEAT-HRW'], "agricultural-commodity", "Chicago Board of Trade", 41.878, -87.632, ['wheat', 'options-positioning', 'grain'], ['earth.cftc-wheat-positioning', 'earth.keylevels-wheat']),
+    ("earth.cftc-combined-soybeans-positioning", "CFTC Soybean Futures+Options Positioning", "cftc-cot-disaggregated", ['SOYBEANS -'], "agricultural-commodity", "Chicago Board of Trade", 41.878, -87.632, ['soybeans', 'options-positioning', 'oilseeds'], ['earth.cftc-soybeans-positioning', 'earth.keylevels-soybeans']),
+    ("earth.cftc-combined-sp500-positioning", "CFTC S&P 500 Futures+Options Positioning", "cftc-cot-financial", ['E-MINI S&P 500 -', 'MICRO E-MINI S&P 500'], "equity-index", "Chicago Mercantile Exchange", 41.878, -87.632, ['stocks', 'options-positioning', 'risk-sentiment'], ['earth.cftc-sp500-positioning', 'earth.options-sp500-spy']),
+    ("earth.cftc-combined-nasdaq-positioning", "CFTC Nasdaq 100 Futures+Options Positioning", "cftc-cot-financial", ['NASDAQ MINI -', 'NASDAQ-100 Consolidated', 'MICRO E-MINI NASDAQ-100'], "equity-index", "Chicago Mercantile Exchange", 41.878, -87.632, ['Nasdaq', 'options-positioning', 'technology'], ['earth.cftc-nasdaq-positioning', 'earth.options-nasdaq-qqq']),
+    ("earth.cftc-combined-treasury10y-positioning", "CFTC 10-Year Treasury Futures+Options Positioning", "cftc-cot-financial", ['UST 10Y NOTE -', 'ULTRA UST 10Y -'], "rates", "Chicago Mercantile Exchange", 41.878, -87.632, ['Treasuries', 'options-positioning', 'interest-rates'], ['earth.cftc-treasury-10y-positioning', 'earth.options-treasury-tlt']),
+    ("earth.cftc-combined-euro-positioning", "CFTC Euro FX Futures+Options Positioning", "cftc-cot-financial", ['EURO FX -'], "fx", "Chicago Mercantile Exchange", 41.878, -87.632, ['euro', 'options-positioning', 'dollar'], ['earth.cftc-euro-positioning', 'earth.keylevels-euro-usd']),
+    ("earth.cftc-combined-yen-positioning", "CFTC Japanese Yen Futures+Options Positioning", "cftc-cot-financial", ['JAPANESE YEN -'], "fx", "Chicago Mercantile Exchange", 41.878, -87.632, ['yen', 'options-positioning', 'dollar'], ['earth.cftc-yen-positioning', 'earth.keylevels-dollar-yen']),
+    ("earth.cftc-combined-bitcoin-positioning", "CFTC Bitcoin Futures+Options Positioning", "cftc-cot-financial", ['BITCOIN - CHICAGO'], "crypto", "Chicago Mercantile Exchange", 41.878, -87.632, ['Bitcoin', 'options-positioning', 'crypto'], ['earth.cftc-bitcoin-positioning', 'earth.deribit-bitcoin-options']),
+    ("earth.cftc-combined-ethereum-positioning", "CFTC Ethereum Futures+Options Positioning", "cftc-cot-financial", ['ETHER CASH SETTLED -', 'MICRO ETHER  -'], "crypto", "Chicago Mercantile Exchange", 41.878, -87.632, ['Ethereum', 'options-positioning', 'crypto'], ['earth.cftc-ethereum-positioning', 'earth.deribit-ethereum-options']),
+]
+NEWS_AND_TRADING_SOURCES.extend(cftc_source(*spec, positioning_basis="futures-plus-options") for spec in COMBINED_CFTC_SPECS)
 NEWS_AND_TRADING_SOURCES.extend(EXTRA_RSS_SOURCES)
 
 

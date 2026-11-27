@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.cftc-palladium-positioning`.
 
-Weekly CFTC commitments-of-traders positioning for PALLADIUM - contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.
+Weekly CFTC futures-only commitments-of-traders positioning for PALLADIUM - contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.
 
 - Upstream: https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm
 - Runtime contract: `plugin.json`

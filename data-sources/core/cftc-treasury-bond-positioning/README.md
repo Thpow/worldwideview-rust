@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.cftc-treasury-bond-positioning`.
 
-Weekly CFTC commitments-of-traders positioning for UST BOND -, ULTRA UST BOND -, U.S. TREASURY BONDS -, LONG-TERM U.S. TREASURY BONDS - contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.
+Weekly CFTC futures-only commitments-of-traders positioning for UST BOND -, ULTRA UST BOND -, U.S. TREASURY BONDS -, LONG-TERM U.S. TREASURY BONDS - contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.
 
 - Upstream: https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm
 - Runtime contract: `plugin.json`

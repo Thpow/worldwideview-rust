@@ -4,7 +4,7 @@ WorldWideView Rust data-source package for `earth.nhk-japan-news`.
 
 NHK Japan headlines in Japanese with place-aware extraction where supported, adding direct Japan macro and geopolitical coverage.
 
-- Upstream: https://www3.nhk.or.jp/rss
+- Upstream: https://www.nhk.or.jp/rss
 - Runtime contract: `plugin.json`
 - Format adapter: `news-rss`
 - Poll interval: 900000 ms

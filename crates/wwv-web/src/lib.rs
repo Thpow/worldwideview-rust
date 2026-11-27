@@ -76,7 +76,7 @@ extern "C" {
         plugin_id: &str,
         kind: &str,
         container: JsValue,
-        props: JsValue,
+        props: &str,
     ) -> js_sys::Promise;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = unmountPluginComponent)]
     fn unmount_plugin_component(container: JsValue);
@@ -937,16 +937,16 @@ fn render_bottom_panel(state: &FrontendState) {
                 let _ = host.set_attribute("data-active-plugin", plugin_id);
                 host.set_inner_html("");
                 if let Ok(host_element) = host.clone().dyn_into::<web_sys::HtmlElement>() {
-                    let props = serde_wasm_bindgen::to_value(&json!({
+                    let props = json!({
                         "pluginId": plugin_id,
                         "enabled": true,
-                    }))
-                    .unwrap_or(JsValue::NULL);
+                    })
+                    .to_string();
                     let promise = render_plugin_component(
                         plugin_id,
                         "bottomPanel",
                         host_element.into(),
-                        props,
+                        &props,
                     );
                     spawn_local(async move {
                         let _ = wasm_bindgen_futures::JsFuture::from(promise).await;
@@ -4622,10 +4622,9 @@ fn render_data_config(state: &FrontendState) {
             intel.set_inner_html(&summary);
             if has_plugin_component(&entity.plugin_id, "detail") {
                 if let Some(host) = document().get_element_by_id("pluginDetailHost") {
-                    let props = serde_wasm_bindgen::to_value(&json!({"entity":entity}))
-                        .unwrap_or(JsValue::NULL);
+                    let props = json!({"entity":entity}).to_string();
                     let promise =
-                        render_plugin_component(&entity.plugin_id, "detail", host.into(), props);
+                        render_plugin_component(&entity.plugin_id, "detail", host.into(), &props);
                     spawn_local(async move {
                         let _ = wasm_bindgen_futures::JsFuture::from(promise).await;
                     });
@@ -4699,9 +4698,8 @@ fn render_data_config(state: &FrontendState) {
                 let Some(plugin_id) = host.get_attribute("data-plugin-settings-host") else {
                     continue;
                 };
-                let props = serde_wasm_bindgen::to_value(&json!({"pluginId":plugin_id}))
-                    .unwrap_or(JsValue::NULL);
-                let promise = render_plugin_component(&plugin_id, "settings", host.into(), props);
+                let props = json!({"pluginId":plugin_id}).to_string();
+                let promise = render_plugin_component(&plugin_id, "settings", host.into(), &props);
                 spawn_local(async move {
                     let _ = wasm_bindgen_futures::JsFuture::from(promise).await;
                 });

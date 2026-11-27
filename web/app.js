@@ -523,6 +523,9 @@ window.WwvPluginRuntime = {
   },
 
   async renderPluginComponent(pluginId, kind, container, props) {
+    if (typeof props === "string") {
+      try { props = JSON.parse(props); } catch { props = {}; }
+    }
     const managed = this.plugins.get(pluginId);
     const method = { detail: "getDetailComponent", settings: "getSettingsComponent", bottomPanel: "getBottomPanelComponent" }[kind];
     const Component = method && typeof managed?.instance?.[method] === "function" ? managed.instance[method]() : null;

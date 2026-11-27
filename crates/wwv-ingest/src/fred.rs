@@ -25,6 +25,16 @@ fn window_extreme(values: &[f64], period: usize, maximum: bool) -> Option<f64> {
         .reduce(if maximum { f64::max } else { f64::min })
 }
 
+fn direction_vote(value: f64, reference: f64) -> i32 {
+    if value > reference {
+        1
+    } else if value < reference {
+        -1
+    } else {
+        0
+    }
+}
+
 fn key_level(name: &str, value: Option<f64>, kind: &str) -> Option<Value> {
     value.map(|value| json!({"name":name,"price":round_value(value),"type":kind}))
 }
@@ -96,18 +106,10 @@ pub fn parse_fred_series(bytes: &[u8], plugin_id: &str, context: &SourceContext)
     let low60 = window_extreme(&values, 60, false);
     let high252 = window_extreme(&values, 252, true);
     let low252 = window_extreme(&values, 252, false);
-    let trend_score = ma20.map_or(0, |ma| if value > ma { 1 } else { -1 })
-        + ma50.map_or(0, |ma| if value > ma { 1 } else { -1 })
-        + ma200.map_or(0, |ma| if value > ma { 1 } else { -1 })
-        + change_20.map_or(0, |change| {
-            if change > 0.0 {
-                1
-            } else if change < 0.0 {
-                -1
-            } else {
-                0
-            }
-        });
+    let trend_score = ma20.map_or(0, |ma| direction_vote(value, ma))
+        + ma50.map_or(0, |ma| direction_vote(value, ma))
+        + ma200.map_or(0, |ma| direction_vote(value, ma))
+        + change_20.map_or(0, |change| direction_vote(change, 0.0));
     let trend = match trend_score {
         2..=4 => "rising",
         -4..=-2 => "falling",
@@ -234,6 +236,31 @@ mod tests {
                 .unwrap()
                 .len()
                 >= 6
+        );
+    }
+    #[test]
+    fn flat_series_does_not_cast_falling_votes() {
+        let mut csv = b"observation_date,DFEDTARU\n".to_vec();
+        for day in 1..=30 {
+            csv.extend(format!("2026-11-{day:02},4.00\n").as_bytes());
+        }
+        let context = SourceContext {
+            latitude: 38.0,
+            longitude: -77.0,
+            anchor_label: "Washington".into(),
+            theme: "rates".into(),
+            asset_class: "rates".into(),
+            keywords: vec![],
+            related_layers: vec![],
+        };
+        let entities = parse_fred_series(&csv, "earth.fred-dfedtaru", &context);
+        assert_eq!(
+            entities[0].properties["marketStructureAnalysis"]["trendScore"],
+            json!(0)
+        );
+        assert_eq!(
+            entities[0].properties["marketStructureAnalysis"]["trend"],
+            json!("mixed")
         );
     }
 }

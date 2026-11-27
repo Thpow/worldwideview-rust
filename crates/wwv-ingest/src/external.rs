@@ -1,3 +1,4 @@
+use crate::cftc::{parse_cftc_cot, parse_cftc_socrata};
 use crate::gdelt::parse_gdelt_events;
 use crate::news::parse_news_rss;
 use crate::support::{
@@ -171,6 +172,52 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
         let metadata = manifest.source_metadata.clone();
         return Ok(Arc::new(move |bytes| {
             parse_gdelt_events(bytes, &plugin_id, metadata.as_ref(), limit)
+        }));
+    }
+
+    if format == "cftc-cot-disaggregated"
+        || format == "cftc-cot-financial"
+        || format == "cftc-cot-socrata"
+    {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "CFTC positioning sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        let metadata = manifest.source_metadata.clone();
+        let report_type = if format == "cftc-cot-financial" {
+            "financial-futures".to_owned()
+        } else {
+            metadata
+                .as_ref()
+                .and_then(|metadata| metadata.get("reportType"))
+                .and_then(Value::as_str)
+                .unwrap_or("disaggregated-futures")
+                .to_owned()
+        };
+        let use_socrata = format == "cftc-cot-socrata";
+        return Ok(Arc::new(move |bytes| {
+            if use_socrata {
+                let payload: Value = serde_json::from_slice(bytes)
+                    .map_err(|error| IngestError::Malformed(error.to_string()))?;
+                Ok(parse_cftc_socrata(
+                    &payload,
+                    &plugin_id,
+                    &context,
+                    metadata.as_ref(),
+                    report_type.as_str(),
+                    limit,
+                ))
+            } else {
+                Ok(parse_cftc_cot(
+                    bytes,
+                    &plugin_id,
+                    &context,
+                    metadata.as_ref(),
+                    report_type.as_str(),
+                    limit,
+                ))
+            }
         }));
     }
 

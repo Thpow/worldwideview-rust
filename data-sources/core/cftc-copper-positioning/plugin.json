@@ -1,0 +1,66 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "cftc-cot-socrata",
+    "headers": {
+      "accept": "text/plain,text/csv,*/*",
+      "accept-language": "en-US,en;q=0.9",
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://publicreporting.cftc.gov/resource/rxbv-e226.json?$limit=500&$order=report_date_as_yyyy_mm_dd%20DESC"
+  },
+  "description": "Weekly CFTC commitments-of-traders positioning for COPPER- contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.",
+  "format": "declarative",
+  "id": "earth.cftc-copper-positioning",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "CFTC Copper Futures Positioning",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 20
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York Mercantile Exchange",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "metals-commodity",
+    "correlationKeywords": [
+      "copper",
+      "metals",
+      "positioning"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+    "license": "US government public data",
+    "marketFilters": [
+      "COPPER-"
+    ],
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-copper",
+      "earth.usgs-mrds-mineral-sites"
+    ],
+    "reportType": "disaggregated-futures",
+    "theme": "futures-positioning",
+    "updateStrategy": "poll"
+  }
+}

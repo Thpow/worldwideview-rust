@@ -5,6 +5,7 @@ Each emitted directory is intentionally self-contained enough to become its own
 private git repository: plugin.json is the runtime contract and README.md records
 provenance, update behavior, and integration instructions.
 """
+import datetime
 import json
 import os
 import re
@@ -219,6 +220,40 @@ def options_source(id_, name, symbol, asset_class, anchor_label, latitude, longi
         ),
         anchor_label, latitude, longitude, "options-positioning", asset_class, keywords,
         related_layers,
+    )
+
+
+def cftc_source(id_, name, report_format, market_filters, asset_class, anchor_label,
+                latitude, longitude, keywords, related_layers, color="#facc15"):
+    url = ("https://publicreporting.cftc.gov/resource/udgc-27he.json?$limit=500&$order=report_date_as_yyyy_mm_dd%20DESC" if report_format == "cftc-cot-financial"
+           else "https://publicreporting.cftc.gov/resource/rxbv-e226.json?$limit=500&$order=report_date_as_yyyy_mm_dd%20DESC")
+    source = contextualize(
+        manifest(
+            id_, name,
+            f"Weekly CFTC commitments-of-traders positioning for {', '.join(market_filters)} contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.",
+            "economic", url, "cftc-cot-socrata", 21600000, color, 20,
+            headers={"user-agent": "Mozilla/5.0", "accept": "text/plain,text/csv,*/*", "accept-language": "en-US,en;q=0.9"},
+            homepage="https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+            license_name="US government public data",
+        ),
+        anchor_label, latitude, longitude, "futures-positioning", asset_class,
+        keywords, related_layers,
+    )
+    source["x-wwv-source"]["marketFilters"] = market_filters
+    source["x-wwv-source"]["reportType"] = "financial-futures" if report_format == "cftc-cot-financial" else "disaggregated-futures"
+    return source
+
+
+def rss_news_source(id_, name, description, url, category, anchor_label, latitude,
+                    longitude, theme, asset_class, keywords, related_layers,
+                    color="#f8fafc"):
+    return contextualize(
+        manifest(
+            id_, name, description, category, url, "news-rss", 900000, color, 100,
+            homepage=url.split("/id/", 1)[0] if "/id/" in url else url.rsplit("/", 2)[0],
+            license_name="public RSS feed; article rights remain with publishers",
+        ),
+        anchor_label, latitude, longitude, theme, asset_class, keywords, related_layers,
     )
 
 
@@ -456,6 +491,29 @@ for source in NEWS_AND_TRADING_SOURCES:
             "relatedLayers": ["earth.google-news-geopolitical-risk", "earth.google-news-shipping-supply-chain", "earth.google-news-energy-commodities"],
         })
         source["mcpCapabilities"].extend(["news", "trading-correlation", "geolocated-events"])
+
+
+CFTC_SPECS = [
+    ("earth.cftc-wheat-positioning", "CFTC Wheat Futures Positioning", "cftc-cot-disaggregated", ["WHEAT-SRW", "WHEAT-HRW"], "agricultural-commodity", "Chicago Board of Trade", 41.878, -87.632, ["wheat", "grain", "positioning"], ["earth.keylevels-wheat", "earth.yahoo-news-wheat"]),
+    ("earth.cftc-corn-positioning", "CFTC Corn Futures Positioning", "cftc-cot-disaggregated", ["CORN -"], "agricultural-commodity", "Chicago Board of Trade", 41.878, -87.632, ["corn", "grain", "positioning"], ["earth.keylevels-corn"]),
+    ("earth.cftc-soybeans-positioning", "CFTC Soybean Futures Positioning", "cftc-cot-disaggregated", ["SOYBEANS -"], "agricultural-commodity", "Chicago Board of Trade", 41.878, -87.632, ["soybeans", "oilseeds", "positioning"], ["earth.keylevels-soybeans"]),
+    ("earth.cftc-gold-positioning", "CFTC Gold Futures Positioning", "cftc-cot-disaggregated", ["GOLD - COMMODITY"], "metals-commodity", "New York Mercantile Exchange", 40.706, -74.011, ["gold", "metals", "positioning"], ["earth.keylevels-gold", "earth.options-gold-gld"]),
+    ("earth.cftc-silver-positioning", "CFTC Silver Futures Positioning", "cftc-cot-disaggregated", ["SILVER - COMMODITY"], "metals-commodity", "New York Mercantile Exchange", 40.706, -74.011, ["silver", "metals", "positioning"], ["earth.keylevels-silver", "earth.options-silver-slv"]),
+    ("earth.cftc-copper-positioning", "CFTC Copper Futures Positioning", "cftc-cot-disaggregated", ["COPPER-"], "metals-commodity", "New York Mercantile Exchange", 40.706, -74.011, ["copper", "metals", "positioning"], ["earth.keylevels-copper", "earth.usgs-mrds-mineral-sites"]),
+    ("earth.cftc-sp500-positioning", "CFTC S&P 500 Futures Positioning", "cftc-cot-financial", ["E-MINI S&P 500 -", "MICRO E-MINI S&P 500"], "equity-index", "Chicago Mercantile Exchange", 41.878, -87.632, ["stocks", "risk-sentiment", "positioning"], ["earth.keylevels-sp500", "earth.options-sp500-spy"]),
+    ("earth.cftc-euro-positioning", "CFTC Euro FX Futures Positioning", "cftc-cot-financial", ["EURO FX -"], "fx", "Chicago Mercantile Exchange", 41.878, -87.632, ["euro", "dollar", "positioning"], ["earth.keylevels-euro-usd"]),
+    ("earth.cftc-yen-positioning", "CFTC Japanese Yen Futures Positioning", "cftc-cot-financial", ["JAPANESE YEN -"], "fx", "Chicago Mercantile Exchange", 41.878, -87.632, ["yen", "dollar", "positioning"], ["earth.keylevels-dollar-yen"]),
+    ("earth.cftc-bitcoin-positioning", "CFTC Bitcoin Futures Positioning", "cftc-cot-financial", ["BITCOIN - CHICAGO"], "crypto", "Chicago Mercantile Exchange", 41.878, -87.632, ["Bitcoin", "crypto", "positioning"], ["earth.keylevels-bitcoin", "earth.yahoo-news-bitcoin"]),
+]
+
+EXTRA_RSS_SOURCES = [
+    rss_news_source("earth.cnbc-markets-news", "CNBC Markets Headlines", "CNBC market, macro, commodity, earnings, and trading headlines geocoded when explicit places are mentioned.", "https://www.cnbc.com/id/100003114/device/rss/rss.html", "economic", "New York financial center", 40.706, -74.011, "markets", "multi-asset", ["markets", "earnings", "macro"], ["earth.google-news-world-markets", "earth.keylevels-sp500"]),
+    rss_news_source("earth.marketwatch-topstories-news", "MarketWatch Top Stories", "MarketWatch market-moving top stories correlated with key levels, options positioning, central banks, and sector news.", "https://feeds.marketwatch.com/marketwatch/topstories/", "economic", "New York financial center", 40.706, -74.011, "markets", "multi-asset", ["markets", "stocks", "personal-finance"], ["earth.google-news-world-markets", "earth.options-sp500-spy"]),
+    rss_news_source("earth.aljazeera-world-news", "Al Jazeera World News", "Al Jazeera world headlines with explicit-place geocoding for geopolitical, conflict, energy, and supply-chain risk correlation.", "https://www.aljazeera.com/xml/rss/all.xml", "intelligence", "Doha media center", 25.285, 51.531, "world-news", "macro-political-risk", ["geopolitics", "conflict", "energy-security"], ["earth.gdelt-global-news-events", "earth.google-news-geopolitical-risk"]),
+]
+NEWS_AND_TRADING_SOURCES.extend(cftc_source(*spec) for spec in CFTC_SPECS)
+NEWS_AND_TRADING_SOURCES.extend(EXTRA_RSS_SOURCES)
+
 
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 

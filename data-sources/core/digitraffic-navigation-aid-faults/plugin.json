@@ -1,0 +1,41 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://meri.digitraffic.fi/api/aton/v1/faults"
+  },
+  "description": "Live and recent faults affecting Baltic aids to navigation, including unlit or otherwise degraded maritime navigation infrastructure.",
+  "format": "declarative",
+  "id": "earth.digitraffic-navigation-aid-faults",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime"
+  ],
+  "name": "Baltic Navigation Aid Faults",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.digitraffic.fi/en/marine-traffic/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

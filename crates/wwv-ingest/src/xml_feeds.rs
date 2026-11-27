@@ -1,4 +1,4 @@
-use crate::support::{parse_timestamp_str, valid_coordinates};
+use crate::support::{as_string, parse_timestamp, parse_timestamp_str, valid_coordinates};
 use chrono::Utc;
 use serde_json::{Map, Value};
 use wwv_core::GeoEntity;
@@ -308,6 +308,112 @@ pub fn parse_unesco_world_heritage(xml: &str, plugin_id: &str, limit: usize) -> 
         .collect()
 }
 
+fn numeric_values(raw: &str) -> Vec<f64> {
+    raw.split(|character: char| character.is_whitespace() || character == ',')
+        .filter_map(|part| part.parse::<f64>().ok())
+        .collect()
+}
+
+fn gml_coordinate(feature: roxmltree::Node<'_, '_>) -> Option<(f64, f64)> {
+    for node in feature.descendants().filter(|node| node.is_element()) {
+        let name = node.tag_name().name();
+        if name != "pos" && name != "coordinates" {
+            continue;
+        }
+        let text = node.text()?.trim();
+        let values = numeric_values(text);
+        if values.len() < 2 {
+            continue;
+        }
+        // GML 3 `pos` follows EPSG:4326 axis order (latitude, longitude),
+        // while older GML 2 `coordinates` tuples are longitude,latitude.
+        let (latitude, longitude) = if name == "pos" {
+            (values[0], values[1])
+        } else {
+            (values[1], values[0])
+        };
+        if valid_coordinates(latitude, longitude) {
+            return Some((latitude, longitude));
+        }
+    }
+    None
+}
+
+pub fn parse_gml_features(xml: &str, plugin_id: &str, limit: usize) -> Vec<GeoEntity> {
+    let Ok(document) = roxmltree::Document::parse(xml) else {
+        return vec![];
+    };
+    let mut entities = Vec::new();
+    for member in document.descendants().filter(|node| {
+        node.is_element() && matches!(node.tag_name().name(), "member" | "featureMember")
+    }) {
+        for feature in member
+            .children()
+            .filter(|node| node.is_element() && node.tag_name().name() != "boundedBy")
+        {
+            if entities.len() >= limit {
+                return entities;
+            }
+            let Some((latitude, longitude)) = gml_coordinate(feature) else {
+                continue;
+            };
+            let mut properties = Map::new();
+            for node in feature.descendants().filter(|node| node.is_element()) {
+                if node == feature || node.children().any(|child| child.is_element()) {
+                    continue;
+                }
+                let key = node.tag_name().name();
+                if matches!(
+                    key,
+                    "pos" | "coordinates" | "lowerCorner" | "upperCorner" | "boundedBy"
+                ) {
+                    continue;
+                }
+                let Some(value) = node.text().map(str::trim).filter(|value| !value.is_empty())
+                else {
+                    continue;
+                };
+                properties
+                    .entry(key.to_owned())
+                    .or_insert_with(|| Value::String(value.to_owned()));
+            }
+            let id = feature
+                .attributes()
+                .find(|attribute| attribute.name() == "id")
+                .map(|attribute| attribute.value().to_owned())
+                .or_else(|| as_string(properties.get("id")))
+                .or_else(|| as_string(properties.get("dep_id")))
+                .or_else(|| as_string(properties.get("objectid")))
+                .unwrap_or_else(|| entities.len().to_string());
+            let timestamp = [
+                "timestampExternal",
+                "timestamp",
+                "entry_timestamp",
+                "timeStamp",
+                "updated",
+            ]
+            .iter()
+            .find_map(|key| properties.get(*key))
+            .map(Some)
+            .unwrap_or(None);
+            let mut entity = GeoEntity::new(
+                format!("{plugin_id}-{id}"),
+                plugin_id,
+                latitude,
+                longitude,
+                parse_timestamp(timestamp),
+            );
+            entity.label = as_string(properties.get("name"))
+                .or_else(|| as_string(properties.get("site_name")))
+                .or_else(|| as_string(properties.get("title")))
+                .or_else(|| as_string(properties.get("id")));
+            entity.properties = properties;
+            entities.push(entity);
+        }
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -354,6 +460,16 @@ mod tests {
             entities[0].properties.get("data.category"),
             Some(&Value::String("water".into()))
         );
+    }
+
+    #[test]
+    fn parses_gml_feature_members() {
+        let xml = r#"<wfs:FeatureCollection xmlns:wfs="http://www.opengis.net/wfs/2.0" xmlns:gml="http://www.opengis.net/gml" xmlns:ms="x"><wfs:member><ms:mrds-high gml:id="mrds-high.1"><ms:geometry><gml:Point><gml:pos>-26.3 -70.3</gml:pos></gml:Point></ms:geometry><ms:dep_id>1</ms:dep_id><ms:site_name>Estaca</ms:site_name><ms:dev_stat>Past Producer</ms:dev_stat></ms:mrds-high></wfs:member></wfs:FeatureCollection>"#;
+        let entities = parse_gml_features(xml, "test.gml", 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].latitude, -26.3);
+        assert_eq!(entities[0].longitude, -70.3);
+        assert_eq!(entities[0].label.as_deref(), Some("Estaca"));
     }
 
     #[test]

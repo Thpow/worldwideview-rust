@@ -1,0 +1,41 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://meri.digitraffic.fi/api/winter-navigation/v2/locations"
+  },
+  "description": "Baltic ports, waypoints, and winter-navigation reference locations used for icebreaker and cold-weather shipping operations.",
+  "format": "declarative",
+  "id": "earth.digitraffic-winter-navigation-points",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime"
+  ],
+  "name": "Baltic Winter Navigation Ports and Waypoints",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.digitraffic.fi/en/marine-traffic/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

@@ -1,5 +1,5 @@
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
-use chrono::{Datelike, NaiveDate, Utc};
+use chrono::{Datelike, NaiveDate, Timelike, Utc};
 use serde_json::{json, Value};
 use wwv_core::GeoEntity;
 
@@ -23,20 +23,16 @@ fn latest_row_date(row: &csv::StringRecord) -> Option<NaiveDate> {
     NaiveDate::parse_from_str(row.get(0)?.trim(), "%m/%d/%Y").ok()
 }
 
-fn last_sunday(year: i32, month: u32) -> NaiveDate {
-    let mut day = 31;
-    loop {
-        if let Some(date) = NaiveDate::from_ymd_opt(year, month, day) {
-            if date.weekday() == chrono::Weekday::Sun {
-                return date;
-            }
-        }
-        day -= 1;
+fn nth_sunday(year: i32, month: u32, nth: u32) -> NaiveDate {
+    let mut date = NaiveDate::from_ymd_opt(year, month, 1).unwrap();
+    while date.weekday() != chrono::Weekday::Sun {
+        date += chrono::Duration::days(1);
     }
+    date + chrono::Duration::weeks((nth - 1) as i64)
 }
 
 fn treasury_publication_time(date: NaiveDate) -> chrono::DateTime<Utc> {
-    let dst_start = last_sunday(date.year(), 3);
+    let dst_start = nth_sunday(date.year(), 3, 2);
     let dst_end = NaiveDate::from_ymd_opt(date.year(), 11, 1)
         .map(|first| {
             let mut date = first;
@@ -221,5 +217,17 @@ mod tests {
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].properties["yield10yPct"], json!(4.4));
         assert_eq!(entities[0].properties["spread10y2yBps"], json!(30.0));
+    }
+
+    #[test]
+    fn timestamps_use_second_sunday_dst_start() {
+        assert_eq!(
+            treasury_publication_time(NaiveDate::from_ymd_opt(2026, 3, 1).unwrap()).hour(),
+            21
+        );
+        assert_eq!(
+            treasury_publication_time(NaiveDate::from_ymd_opt(2026, 3, 15).unwrap()).hour(),
+            20
+        );
     }
 }

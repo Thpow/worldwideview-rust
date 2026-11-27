@@ -2,6 +2,7 @@ pub mod cftc;
 pub mod external;
 pub mod gdelt;
 pub mod iss;
+pub mod market_microstructure;
 pub mod news;
 pub mod news_geo;
 pub mod scheduler;

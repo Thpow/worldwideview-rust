@@ -1,0 +1,555 @@
+use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
+use chrono::{Datelike, NaiveDate, Utc};
+use serde_json::{json, Value};
+use wwv_core::GeoEntity;
+
+fn as_f64(value: Option<&Value>) -> Option<f64> {
+    value.and_then(|value| {
+        value
+            .as_f64()
+            .or_else(|| value.as_str()?.parse::<f64>().ok())
+    })
+}
+
+fn round(value: f64) -> f64 {
+    (value * 10000.0).round() / 10000.0
+}
+
+fn month_number(value: &str) -> Option<u32> {
+    Some(match value.to_ascii_uppercase().as_str() {
+        "JAN" => 1,
+        "FEB" => 2,
+        "MAR" => 3,
+        "APR" => 4,
+        "MAY" => 5,
+        "JUN" => 6,
+        "JUL" => 7,
+        "AUG" => 8,
+        "SEP" => 9,
+        "OCT" => 10,
+        "NOV" => 11,
+        "DEC" => 12,
+        _ => return None,
+    })
+}
+
+#[derive(Clone)]
+struct OptionRow {
+    strike: f64,
+    expiry: NaiveDate,
+    is_call: bool,
+    open_interest: f64,
+    volume: f64,
+    mark_iv: Option<f64>,
+    underlying_price: Option<f64>,
+}
+
+fn parse_instrument(name: &str) -> Option<(NaiveDate, f64, bool)> {
+    let parts: Vec<&str> = name.split('-').collect();
+    if parts.len() != 4 {
+        return None;
+    }
+    let expiry_raw = parts[1];
+    let digit_len = expiry_raw
+        .chars()
+        .take_while(|character| character.is_ascii_digit())
+        .count();
+    if !(1..=2).contains(&digit_len) || expiry_raw.len() != digit_len + 5 {
+        return None;
+    }
+    let day = expiry_raw[..digit_len].parse::<u32>().ok()?;
+    let month = month_number(&expiry_raw[digit_len..digit_len + 3])?;
+    let year = 2000 + expiry_raw[digit_len + 3..].parse::<i32>().ok()?;
+    let expiry = NaiveDate::from_ymd_opt(year, month, day)?;
+    Some((expiry, parts[2].parse::<f64>().ok()?, parts[3] == "C"))
+}
+
+fn parse_option_row(value: &Value) -> Option<OptionRow> {
+    let (expiry, strike, is_call) = parse_instrument(value.get("instrument_name")?.as_str()?)?;
+    Some(OptionRow {
+        strike,
+        expiry,
+        is_call,
+        open_interest: as_f64(value.get("open_interest")).unwrap_or(0.0),
+        volume: as_f64(value.get("volume")).unwrap_or(0.0),
+        mark_iv: as_f64(value.get("mark_iv")),
+        underlying_price: as_f64(value.get("underlying_price")),
+    })
+}
+
+fn nearest_strike(rows: &[&OptionRow], price: f64, below: bool) -> Option<f64> {
+    let side = rows
+        .iter()
+        .copied()
+        .filter(|row| {
+            if below {
+                row.strike <= price
+            } else {
+                row.strike >= price
+            }
+        })
+        .collect::<Vec<_>>();
+    let max_oi = side.iter().map(|row| row.open_interest).fold(0.0, f64::max);
+    side.iter()
+        .filter(|row| max_oi > 0.0 && row.open_interest >= max_oi * 0.2)
+        .min_by(|a, b| {
+            (a.strike - price)
+                .abs()
+                .total_cmp(&(b.strike - price).abs())
+        })
+        .map(|row| row.strike)
+}
+
+/// Aggregate a Deribit currency option book into nearest-expiry positioning.
+pub fn parse_deribit_options(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if limit == 0 {
+        return vec![];
+    }
+    let Some(rows) = payload.get("result").and_then(Value::as_array) else {
+        return vec![];
+    };
+    let parsed = rows.iter().filter_map(parse_option_row).collect::<Vec<_>>();
+    let Some(nearest_expiry) = parsed.iter().map(|row| row.expiry).min() else {
+        return vec![];
+    };
+    let nearest = parsed
+        .iter()
+        .filter(|row| row.expiry == nearest_expiry)
+        .collect::<Vec<_>>();
+    if nearest.is_empty() {
+        return vec![];
+    }
+    let price = nearest
+        .iter()
+        .filter_map(|row| row.underlying_price)
+        .next()
+        .unwrap_or(0.0);
+    let call_oi: f64 = nearest
+        .iter()
+        .filter(|row| row.is_call)
+        .map(|row| row.open_interest)
+        .sum();
+    let put_oi: f64 = nearest
+        .iter()
+        .filter(|row| !row.is_call)
+        .map(|row| row.open_interest)
+        .sum();
+    let call_volume: f64 = nearest
+        .iter()
+        .filter(|row| row.is_call)
+        .map(|row| row.volume)
+        .sum();
+    let put_volume: f64 = nearest
+        .iter()
+        .filter(|row| !row.is_call)
+        .map(|row| row.volume)
+        .sum();
+    let atm = nearest
+        .iter()
+        .filter(|row| row.mark_iv.is_some())
+        .min_by(|a, b| {
+            (a.strike - price)
+                .abs()
+                .total_cmp(&(b.strike - price).abs())
+        })
+        .and_then(|row| row.mark_iv);
+    let mut strikes = nearest.iter().map(|row| row.strike).collect::<Vec<_>>();
+    strikes.sort_by(f64::total_cmp);
+    strikes.dedup_by(|a, b| (*a - *b).abs() < 0.0001);
+    let max_pain = strikes
+        .iter()
+        .copied()
+        .map(|test| {
+            let pain = nearest
+                .iter()
+                .map(|row| {
+                    if row.is_call {
+                        (test - row.strike).max(0.0) * row.open_interest
+                    } else {
+                        (row.strike - test).max(0.0) * row.open_interest
+                    }
+                })
+                .sum::<f64>();
+            (test, pain)
+        })
+        .min_by(|a, b| a.1.total_cmp(&b.1))
+        .map(|(strike, _)| strike);
+    let support = nearest_strike(&nearest, price, true);
+    let resistance = nearest_strike(&nearest, price, false);
+    let significant = nearest
+        .iter()
+        .filter(|row| row.open_interest > 0.0)
+        .collect::<Vec<_>>();
+    let max_oi = significant
+        .iter()
+        .map(|row| row.open_interest)
+        .fold(0.0, f64::max);
+    let mut significant_strikes = significant
+        .iter()
+        .filter(|row| max_oi > 0.0 && row.open_interest >= max_oi * 0.2)
+        .copied()
+        .collect::<Vec<_>>();
+    significant_strikes.sort_by(|a, b| b.open_interest.total_cmp(&a.open_interest));
+    let key_levels = significant_strikes
+        .iter()
+        .take(12)
+        .map(|row| {
+            json!({
+                "type": if row.is_call { "call-open-interest" } else { "put-open-interest" },
+                "strike": row.strike,
+                "openInterest": row.open_interest,
+                "markIvPct": row.mark_iv,
+            })
+        })
+        .collect::<Vec<_>>();
+    let currency = context.theme.to_ascii_uppercase();
+    let mut entity = entity_with_context(
+        format!("{currency}-nearest-options"),
+        plugin_id,
+        context,
+        Utc::now(),
+        format!("{currency} Deribit options positioning"),
+    );
+    let mut properties = shared_correlation_properties(context);
+    properties.insert("newsCategory".into(), json!("crypto-options-positioning"));
+    properties.insert("symbol".into(), json!(currency));
+    properties.insert("underlyingPrice".into(), json!(price));
+    properties.insert("expiration".into(), json!(nearest_expiry.to_string()));
+    properties.insert("callOpenInterest".into(), json!(call_oi));
+    properties.insert("putOpenInterest".into(), json!(put_oi));
+    properties.insert(
+        "putCallOpenInterestRatio".into(),
+        json!(if call_oi > 0.0 {
+            round(put_oi / call_oi)
+        } else {
+            0.0
+        }),
+    );
+    properties.insert(
+        "putCallVolumeRatio".into(),
+        json!(if call_volume > 0.0 {
+            round(put_volume / call_volume)
+        } else {
+            0.0
+        }),
+    );
+    properties.insert(
+        "atmImpliedVolatilityPct".into(),
+        atm.map(Value::from).unwrap_or(Value::Null),
+    );
+    properties.insert(
+        "maxPain".into(),
+        max_pain.map(Value::from).unwrap_or(Value::Null),
+    );
+    properties.insert(
+        "openInterestSupport".into(),
+        support.map(Value::from).unwrap_or(Value::Null),
+    );
+    properties.insert(
+        "openInterestResistance".into(),
+        resistance.map(Value::from).unwrap_or(Value::Null),
+    );
+    properties.insert("keyLevels".into(), json!(key_levels));
+    properties.insert("marketStructureAnalysis".into(), json!({
+        "alias": "MSA",
+        "scope": "nearest-expiry crypto options positioning",
+        "underlyingPrice": price,
+        "openInterestSupport": support,
+        "openInterestResistance": resistance,
+        "maxPain": max_pain,
+        "interpretation": "Open-interest strikes are positioning magnets/barriers, not guaranteed support/resistance."
+    }));
+    if let Some(keys) = properties
+        .get("correlationKeys")
+        .and_then(Value::as_array)
+        .cloned()
+    {
+        let mut keys = keys;
+        keys.push(json!("asset:crypto-options"));
+        keys.push(json!(format!("asset:{}", currency.to_ascii_lowercase())));
+        properties.insert("correlationKeys".into(), json!(keys));
+    }
+    entity.properties = properties;
+    vec![entity]
+}
+
+fn side_levels(value: Option<&Value>) -> Vec<(f64, f64)> {
+    value
+        .and_then(Value::as_array)
+        .map(|rows| {
+            rows.iter()
+                .filter_map(|row| {
+                    let values = row.as_array()?;
+                    Some((as_f64(values.first())?, as_f64(values.get(1))?))
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+fn orderbook_entity(
+    bids: Vec<(f64, f64)>,
+    asks: Vec<(f64, f64)>,
+    venue: &str,
+    plugin_id: &str,
+    context: &SourceContext,
+) -> Option<GeoEntity> {
+    let (best_bid, _) = *bids.first()?;
+    let (best_ask, _) = *asks.first()?;
+    let midpoint = (best_bid + best_ask) / 2.0;
+    if midpoint <= 0.0 {
+        return None;
+    }
+    let lower = midpoint * 0.99;
+    let upper = midpoint * 1.01;
+    let bid_depth: f64 = bids
+        .iter()
+        .filter(|(price, _)| *price >= lower)
+        .map(|(price, size)| (*price) * (*size))
+        .sum();
+    let ask_depth: f64 = asks
+        .iter()
+        .filter(|(price, _)| *price <= upper)
+        .map(|(price, size)| (*price) * (*size))
+        .sum();
+    let imbalance = if bid_depth + ask_depth > 0.0 {
+        (bid_depth - ask_depth) / (bid_depth + ask_depth)
+    } else {
+        0.0
+    };
+    let spread_bps = (best_ask - best_bid) / midpoint * 10000.0;
+    let symbol = context.theme.to_ascii_uppercase();
+    let mut entity = entity_with_context(
+        format!("{venue}-{symbol}-orderbook"),
+        plugin_id,
+        context,
+        Utc::now(),
+        format!("{symbol} {venue} order-book liquidity"),
+    );
+    let mut properties = shared_correlation_properties(context);
+    properties.insert(
+        "newsCategory".into(),
+        json!("exchange-market-microstructure"),
+    );
+    properties.insert("venue".into(), json!(venue));
+    properties.insert("symbol".into(), json!(symbol));
+    properties.insert("bestBid".into(), json!(best_bid));
+    properties.insert("bestAsk".into(), json!(best_ask));
+    properties.insert("midpoint".into(), json!(round(midpoint)));
+    properties.insert("spreadBps".into(), json!(round(spread_bps)));
+    properties.insert("bidVisibleDepth1PctUsd".into(), json!(round(bid_depth)));
+    properties.insert("askVisibleDepth1PctUsd".into(), json!(round(ask_depth)));
+    properties.insert("depthImbalance".into(), json!(round(imbalance)));
+    properties.insert(
+        "liquidityBias".into(),
+        json!(if imbalance > 0.1 {
+            "bid-heavy"
+        } else if imbalance < -0.1 {
+            "ask-heavy"
+        } else {
+            "balanced"
+        }),
+    );
+    let bid_depth_complete = bids.last().is_some_and(|(price, _)| *price < lower);
+    let ask_depth_complete = asks.last().is_some_and(|(price, _)| *price > upper);
+    properties.insert(
+        "onePercentDepthCoverageComplete".into(),
+        json!(bid_depth_complete && ask_depth_complete),
+    );
+    properties.insert(
+        "depthMeasurementCaveat".into(),
+        json!("Depth uses the visible levels returned by the venue API; incomplete coverage is a lower-bound liquidity estimate."),
+    );
+    let wall_rows = |rows: &[(f64, f64)]| {
+        let mut walls = rows
+            .iter()
+            .map(|(price, size)| (*price, *size, (*price) * (*size)))
+            .collect::<Vec<_>>();
+        walls.sort_by(|a, b| b.2.total_cmp(&a.2));
+        walls
+            .iter()
+            .take(5)
+            .map(
+                |(price, size, notional)| json!({"price":price,"size":size,"notionalUsd":notional}),
+            )
+            .collect::<Vec<_>>()
+    };
+    properties.insert("topBidWalls".into(), json!(wall_rows(&bids)));
+    properties.insert("topAskWalls".into(), json!(wall_rows(&asks)));
+    properties.insert("marketStructureAnalysis".into(), json!({
+        "alias": "MSA",
+        "scope": "live order-book liquidity",
+        "midpoint": midpoint,
+        "spreadBps": spread_bps,
+        "depthImbalance": imbalance,
+        "interpretation": "Positive imbalance indicates more visible bid depth than ask depth within one percent of midpoint."
+    }));
+    entity.properties = properties;
+    Some(entity)
+}
+
+pub fn parse_coinbase_orderbook(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+) -> Vec<GeoEntity> {
+    orderbook_entity(
+        side_levels(payload.get("bids")),
+        side_levels(payload.get("asks")),
+        "coinbase",
+        plugin_id,
+        context,
+    )
+    .into_iter()
+    .collect()
+}
+
+pub fn parse_kraken_orderbook(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+) -> Vec<GeoEntity> {
+    let Some(book) = payload
+        .get("result")
+        .and_then(Value::as_object)
+        .and_then(|rows| rows.values().next())
+    else {
+        return vec![];
+    };
+    orderbook_entity(
+        side_levels(book.get("bids")),
+        side_levels(book.get("asks")),
+        "kraken",
+        plugin_id,
+        context,
+    )
+    .into_iter()
+    .collect()
+}
+
+/// Parse ECB euro foreign-exchange reference rates.
+pub fn parse_ecb_fx(xml: &str, plugin_id: &str, context: &SourceContext) -> Vec<GeoEntity> {
+    let Ok(document) = roxmltree::Document::parse(xml) else {
+        return vec![];
+    };
+    let mut date = None;
+    let mut rows = Vec::new();
+    for node in document
+        .descendants()
+        .filter(|node| node.has_tag_name("Cube"))
+    {
+        if let Some(time) = node.attribute("time") {
+            date = Some(time.to_owned());
+        }
+        if let (Some(currency), Some(rate)) = (
+            node.attribute("currency"),
+            node.attribute("rate")
+                .and_then(|value| value.parse::<f64>().ok()),
+        ) {
+            rows.push((currency.to_owned(), rate));
+        }
+    }
+    let timestamp = date
+        .and_then(|value| NaiveDate::parse_from_str(&value, "%Y-%m-%d").ok())
+        .and_then(|value| {
+            // ECB publishes around 16:00 Central European time. Approximate the
+            // EU DST rule (last Sunday in March through last Sunday in October).
+            fn last_sunday(year: i32, month: u32) -> u32 {
+                let mut day = 31;
+                loop {
+                    if let Some(date) = NaiveDate::from_ymd_opt(year, month, day) {
+                        if date.weekday() == chrono::Weekday::Sun {
+                            return day;
+                        }
+                    }
+                    day -= 1;
+                }
+            }
+            let dst_start = NaiveDate::from_ymd_opt(value.year(), 3, last_sunday(value.year(), 3))?;
+            let dst_end = NaiveDate::from_ymd_opt(value.year(), 10, last_sunday(value.year(), 10))?;
+            let utc_hour = if value >= dst_start && value < dst_end {
+                14
+            } else {
+                15
+            };
+            value.and_hms_opt(utc_hour, 0, 0)
+        })
+        .map(|value| chrono::DateTime::<Utc>::from_naive_utc_and_offset(value, Utc))
+        .unwrap_or_else(Utc::now);
+    rows.into_iter()
+        .map(|(currency, rate)| {
+            let mut entity = entity_with_context(
+                format!("EUR-{currency}"),
+                plugin_id,
+                context,
+                timestamp,
+                format!("ECB EUR/{currency} reference rate"),
+            );
+            let mut properties = shared_correlation_properties(context);
+            properties.insert("newsCategory".into(), json!("central-bank-fx-reference"));
+            properties.insert("baseCurrency".into(), json!("EUR"));
+            properties.insert("quoteCurrency".into(), json!(currency.clone()));
+            properties.insert("rate".into(), json!(rate));
+            properties.insert("isOfficialReferenceRate".into(), json!(true));
+        properties.insert(
+            "geographicMeaning".into(),
+            json!("Official ECB publication/reference-market anchor in Frankfurt; this is not an event location."),
+        );
+        properties.insert("isEventLocation".into(), json!(false));
+            if let Some(keys) = properties
+                .get("correlationKeys")
+                .and_then(Value::as_array)
+                .cloned()
+            {
+                let mut keys = keys;
+                keys.push(json!(format!("fx:{}", currency.to_ascii_lowercase())));
+                keys.push(json!("rates:ecb"));
+                properties.insert("correlationKeys".into(), json!(keys));
+            }
+            entity.properties = properties;
+            entity
+        })
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn context() -> SourceContext {
+        SourceContext {
+            latitude: 25.0,
+            longitude: 55.0,
+            anchor_label: "test".into(),
+            theme: "BTC".into(),
+            asset_class: "crypto".into(),
+            keywords: vec!["Bitcoin".into()],
+            related_layers: vec![],
+        }
+    }
+
+    #[test]
+    fn deribit_accepts_single_digit_expiry_dates() {
+        let (date, strike, is_call) = parse_instrument("BTC-1DEC26-60000-C").unwrap();
+        assert_eq!(date.to_string(), "2026-12-01");
+        assert_eq!(strike, 60000.0);
+        assert!(is_call);
+    }
+
+    #[test]
+    fn coinbase_orderbook_calculates_spread_and_imbalance() {
+        let payload = json!({
+            "bids": [["100.0", "2", 1], ["99.0", "1", 1]],
+            "asks": [["101.0", "1", 1], ["102.0", "2", 1]]
+        });
+        let entities = parse_coinbase_orderbook(&payload, "test.book", &context());
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].properties["liquidityBias"], json!("bid-heavy"));
+        assert!(entities[0].properties["spreadBps"].as_f64().unwrap() > 99.0);
+    }
+}

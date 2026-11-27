@@ -1,5 +1,8 @@
 use crate::cftc::{parse_cftc_cot, parse_cftc_socrata};
 use crate::gdelt::parse_gdelt_events;
+use crate::market_microstructure::{
+    parse_coinbase_orderbook, parse_deribit_options, parse_ecb_fx, parse_kraken_orderbook,
+};
 use crate::news::parse_news_rss;
 use crate::support::{
     parse_auto_csv, parse_csv_records, parse_json_bytes, BytesParser, CsvRecordMapping, HttpSource,
@@ -217,6 +220,33 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                     report_type.as_str(),
                     limit,
                 ))
+            }
+        }));
+    }
+
+    if matches!(
+        format.as_str(),
+        "deribit-options" | "coinbase-orderbook" | "kraken-orderbook" | "ecb-fx"
+    ) {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                format!("{format} sources require x-wwv-source anchorLatitude and anchorLongitude")
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            if format == "deribit-options" {
+                let payload: Value = serde_json::from_slice(bytes)
+                    .map_err(|error| IngestError::Malformed(error.to_string()))?;
+                Ok(parse_deribit_options(&payload, &plugin_id, &context, limit))
+            } else if format == "coinbase-orderbook" {
+                let payload: Value = serde_json::from_slice(bytes)
+                    .map_err(|error| IngestError::Malformed(error.to_string()))?;
+                Ok(parse_coinbase_orderbook(&payload, &plugin_id, &context))
+            } else if format == "kraken-orderbook" {
+                let payload: Value = serde_json::from_slice(bytes)
+                    .map_err(|error| IngestError::Malformed(error.to_string()))?;
+                Ok(parse_kraken_orderbook(&payload, &plugin_id, &context))
+            } else {
+                Ok(parse_ecb_fx(&decode_xml_bytes(bytes), &plugin_id, &context))
             }
         }));
     }

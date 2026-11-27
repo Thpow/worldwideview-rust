@@ -1,5 +1,5 @@
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
-use chrono::{NaiveDate, Utc};
+use chrono::{Datelike, NaiveDate, Utc};
 use serde_json::{json, Value};
 use wwv_core::GeoEntity;
 
@@ -71,7 +71,7 @@ fn parse_option_row(value: &Value) -> Option<OptionRow> {
         expiry,
         is_call,
         open_interest: as_f64(value.get("open_interest")).unwrap_or(0.0),
-        volume: as_f64(value.get("volume_usd")).unwrap_or(0.0),
+        volume: as_f64(value.get("volume")).unwrap_or(0.0),
         mark_iv: as_f64(value.get("mark_iv")),
         underlying_price: as_f64(value.get("underlying_price")),
     })
@@ -189,9 +189,14 @@ pub fn parse_deribit_options(
         .iter()
         .map(|row| row.open_interest)
         .fold(0.0, f64::max);
-    let key_levels = significant
+    let mut significant_strikes = significant
         .iter()
         .filter(|row| max_oi > 0.0 && row.open_interest >= max_oi * 0.2)
+        .copied()
+        .collect::<Vec<_>>();
+    significant_strikes.sort_by(|a, b| b.open_interest.total_cmp(&a.open_interest));
+    let key_levels = significant_strikes
+        .iter()
         .take(12)
         .map(|row| {
             json!({
@@ -360,22 +365,22 @@ fn orderbook_entity(
         "depthMeasurementCaveat".into(),
         json!("Depth uses the visible levels returned by the venue API; incomplete coverage is a lower-bound liquidity estimate."),
     );
-    properties.insert(
-        "topBidWalls".into(),
-        json!(bids
+    let wall_rows = |rows: &[(f64, f64)]| {
+        let mut walls = rows
+            .iter()
+            .map(|(price, size)| (*price, *size, (*price) * (*size)))
+            .collect::<Vec<_>>();
+        walls.sort_by(|a, b| b.2.total_cmp(&a.2));
+        walls
             .iter()
             .take(5)
-            .map(|(price, size)| json!({"price":price,"size":size,"notionalUsd":price*size}))
-            .collect::<Vec<_>>()),
-    );
-    properties.insert(
-        "topAskWalls".into(),
-        json!(asks
-            .iter()
-            .take(5)
-            .map(|(price, size)| json!({"price":price,"size":size,"notionalUsd":price*size}))
-            .collect::<Vec<_>>()),
-    );
+            .map(
+                |(price, size, notional)| json!({"price":price,"size":size,"notionalUsd":notional}),
+            )
+            .collect::<Vec<_>>()
+    };
+    properties.insert("topBidWalls".into(), json!(wall_rows(&bids)));
+    properties.insert("topAskWalls".into(), json!(wall_rows(&asks)));
     properties.insert("marketStructureAnalysis".into(), json!({
         "alias": "MSA",
         "scope": "live order-book liquidity",
@@ -451,7 +456,29 @@ pub fn parse_ecb_fx(xml: &str, plugin_id: &str, context: &SourceContext) -> Vec<
     }
     let timestamp = date
         .and_then(|value| NaiveDate::parse_from_str(&value, "%Y-%m-%d").ok())
-        .and_then(|value| value.and_hms_opt(16, 0, 0))
+        .and_then(|value| {
+            // ECB publishes around 16:00 Central European time. Approximate the
+            // EU DST rule (last Sunday in March through last Sunday in October).
+            fn last_sunday(year: i32, month: u32) -> u32 {
+                let mut day = 31;
+                loop {
+                    if let Some(date) = NaiveDate::from_ymd_opt(year, month, day) {
+                        if date.weekday() == chrono::Weekday::Sun {
+                            return day;
+                        }
+                    }
+                    day -= 1;
+                }
+            }
+            let dst_start = NaiveDate::from_ymd_opt(value.year(), 3, last_sunday(value.year(), 3))?;
+            let dst_end = NaiveDate::from_ymd_opt(value.year(), 10, last_sunday(value.year(), 10))?;
+            let utc_hour = if value >= dst_start && value < dst_end {
+                14
+            } else {
+                15
+            };
+            value.and_hms_opt(utc_hour, 0, 0)
+        })
         .map(|value| chrono::DateTime::<Utc>::from_naive_utc_and_offset(value, Utc))
         .unwrap_or_else(Utc::now);
     rows.into_iter()

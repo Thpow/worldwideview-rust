@@ -128,6 +128,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Header theme controls now mirror upstream Lucide theme icons, icon-only theme buttons, SVG chevrons, and theme-before-time control ordering.
 
+- The PluginManager host-global contract now mirrors upstream managed-plugin shape, enabled/entity snapshots, lifecycle toggles, manual fetches, manifests, cache-age configuration, enabled aggregation, and teardown behavior.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

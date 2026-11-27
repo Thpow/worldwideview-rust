@@ -438,19 +438,84 @@ window.WwvPluginRuntime = {
         };
         const pluginRuntime = this;
         const pluginManager = {
-          getPlugin(pluginId) {
-            const managed = pluginRuntime.plugins.get(pluginId);
-            return managed ? { plugin: managed.instance, enabled: true, context: managed.context } : undefined;
-          },
-          getAllPlugins() {
-            return [...pluginRuntime.plugins.values()].map((managed) => ({ plugin: managed.instance, enabled: true, context: managed.context }));
-          },
-          getEntities(pluginId) {
+          cacheMaxAgeMs: 3600000,
+          _entities(pluginId) {
             const entities = window.WwvWasmBridge?.layerEntitiesJson?.(pluginId);
             return Array.isArray(entities) ? entities : [];
           },
+          _managed(pluginId) {
+            const managed = pluginRuntime.plugins.get(pluginId);
+            if (!managed) return undefined;
+            return {
+              plugin: managed.instance,
+              enabled: Boolean(window.WwvWasmBridge?.layerEnabled?.(pluginId)),
+              entities: this._entities(pluginId),
+              context: managed.context,
+            };
+          },
+          async registerPlugin(plugin) {
+            if (!plugin?.id) throw new Error("Plugin does not expose a valid id");
+            const context = pluginRuntime._context(plugin, null);
+            await plugin.initialize(context);
+            pluginRuntime.plugins.set(plugin.id, { instance: plugin, manifest: null, context });
+          },
+          async enablePlugin(pluginId) {
+            window.WwvWasmBridge?.agentAction?.({ action: "layer_toggle", pluginId, enabled: true });
+          },
+          disablePlugin(pluginId) {
+            window.WwvWasmBridge?.agentAction?.({ action: "layer_toggle", pluginId, enabled: false });
+          },
+          unregisterPlugin(pluginId) {
+            const managed = pluginRuntime.plugins.get(pluginId);
+            this.disablePlugin(pluginId);
+            if (managed?.instance && typeof managed.instance.destroy === "function") {
+              try { managed.instance.destroy(); } catch {}
+            }
+            pluginRuntime.plugins.delete(pluginId);
+            window.WwvPluginCache?.memory?.delete?.(pluginId);
+          },
           togglePlugin(pluginId) {
             window.WwvWasmBridge?.agentAction?.({ action: "layer_toggle", pluginId, enabled: !window.WwvWasmBridge?.layerEnabled?.(pluginId) });
+          },
+          async fetchForPlugin(pluginId, timeRange) {
+            const managed = pluginRuntime.plugins.get(pluginId);
+            if (!managed || !window.WwvWasmBridge?.layerEnabled?.(pluginId) || typeof managed.instance.fetch !== "function") return;
+            managed.context.timeRange = pluginRuntime._timeRange(timeRange);
+            const entities = pluginRuntime._normalizeEntities(await managed.instance.fetch(managed.context.timeRange));
+            window.WwvWasmBridge?.pluginDataUpdate?.(pluginId, entities);
+          },
+          getPlugin(pluginId) {
+            return this._managed(pluginId);
+          },
+          getAllPlugins() {
+            return [...pluginRuntime.plugins.keys()].map((pluginId) => this._managed(pluginId)).filter(Boolean);
+          },
+          getEnabledPlugins() {
+            return this.getAllPlugins().filter((managed) => managed.enabled);
+          },
+          getEntities(pluginId) {
+            return this._entities(pluginId);
+          },
+          getAllEntities() {
+            return this.getEnabledPlugins().flatMap((managed) => managed.entities);
+          },
+          async updateTimeRange(timeRange) {
+            await Promise.allSettled(this.getEnabledPlugins().map((managed) => this.fetchForPlugin(managed.plugin.id, timeRange)));
+          },
+          setCacheMaxAge(age) {
+            this.cacheMaxAgeMs = Number(age) || this.cacheMaxAgeMs;
+          },
+          async loadFromManifest(manifest) {
+            await pluginRuntime.loadPlugin(manifest);
+          },
+          getManifest(pluginId) {
+            return pluginRuntime.plugins.get(pluginId)?.manifest;
+          },
+          destroy() {
+            for (const [pluginId, managed] of pluginRuntime.plugins.entries()) {
+              try { managed.instance?.destroy?.(); } catch {}
+              pluginRuntime.plugins.delete(pluginId);
+            }
           },
         };
         const CameraStream = (props) => {

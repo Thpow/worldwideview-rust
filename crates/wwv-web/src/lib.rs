@@ -4075,12 +4075,7 @@ fn js_string_value(value: &Value) -> String {
         Value::Bool(raw) => raw.to_string(),
         Value::Number(raw) => raw.to_string(),
         Value::Null => "null".into(),
-        Value::Array(rows) => rows
-            .iter()
-            .map(js_string_value)
-            .collect::<Vec<_>>()
-            .join(","),
-        Value::Object(_) => "[object Object]".into(),
+        Value::Array(_) | Value::Object(_) => serde_json::to_string(value).unwrap_or_default(),
     }
 }
 

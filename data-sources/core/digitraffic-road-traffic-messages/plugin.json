@@ -1,0 +1,41 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 120000,
+    "url": "https://tie.digitraffic.fi/api/traffic-message/v1/messages"
+  },
+  "description": "Live Finnish road-traffic messages, incidents, restrictions, roadworks, and disruptions from Digitraffic; line geometries are represented by their first coordinate for logistics-risk alerting.",
+  "format": "declarative",
+  "id": "earth.digitraffic-road-traffic-messages",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure"
+  ],
+  "name": "Finland Live Road Logistics Disruptions",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.digitraffic.fi/en/road-traffic/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

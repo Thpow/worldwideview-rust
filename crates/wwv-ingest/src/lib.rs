@@ -7,6 +7,7 @@ pub mod news;
 pub mod news_geo;
 pub mod scheduler;
 pub mod support;
+pub mod treasury;
 pub mod usgs;
 pub mod xml_feeds;
 pub mod yahoo;

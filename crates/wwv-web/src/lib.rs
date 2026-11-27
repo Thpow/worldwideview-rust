@@ -4530,6 +4530,37 @@ fn set_config_tab(tab: &str) {
     });
 }
 
+fn timestamp_display(timestamp: chrono::DateTime<chrono::Utc>) -> (String, String) {
+    let date = js_sys::Date::new(&JsValue::from_f64(timestamp.timestamp_millis() as f64));
+    let options = js_sys::Object::new();
+    for (key, value) in [
+        ("year", "numeric"),
+        ("month", "numeric"),
+        ("day", "numeric"),
+        ("hour", "numeric"),
+        ("minute", "2-digit"),
+        ("timeZoneName", "short"),
+    ] {
+        let _ = js_sys::Reflect::set(
+            options.as_ref(),
+            &JsValue::from_str(key),
+            &JsValue::from_str(value),
+        );
+    }
+    let locale = web_sys::window()
+        .and_then(|window| window.navigator().language())
+        .unwrap_or_else(|| "en-US".into());
+    let local = date
+        .to_locale_string(&locale, options.as_ref())
+        .as_string()
+        .unwrap_or_else(|| timestamp.to_rfc3339());
+    let utc = date
+        .to_utc_string()
+        .as_string()
+        .unwrap_or_else(|| timestamp.to_rfc3339());
+    (local, utc)
+}
+
 fn render_data_config(state: &FrontendState) {
     if let Some(intel) = document().get_element_by_id("configIntelContent") {
         if let Some(entity) = &state.store.selected_entity {
@@ -4542,8 +4573,22 @@ fn render_data_config(state: &FrontendState) {
                 state.store.favorites.iter().any(|favorite| {
                     favorite.id == entity.id && favorite.plugin_id == entity.plugin_id
                 });
+            let mut property_rows = intel_row("Latitude", &format!("{:.4}°", entity.latitude));
+            property_rows.push_str(&intel_row(
+                "Longitude",
+                &format!("{:.4}°", entity.longitude),
+            ));
+            if let Some(altitude) = entity.altitude {
+                property_rows.push_str(&intel_row("Altitude", &format!("{altitude:.0} m")));
+            }
+            let (local_timestamp, utc_timestamp) = timestamp_display(entity.timestamp);
+            property_rows.push_str(&format!(
+                r#"<div class="intel-prop intel-prop--column"><span class="intel-prop__key">Timestamp</span><div class="intel-prop__value intel-timestamp"><span data-intel-action="timestamp" class="intel-timestamp__local" title="Click to view UTC time">{}</span><span class="intel-timestamp__utc hidden">{}</span></div></div>"#,
+                escape_html(&local_timestamp),
+                escape_html(&utc_timestamp),
+            ));
             let mut summary = format!(
-                r#"<div class="intel-panel__entity-header"><span class="intel-panel__entity-icon">◆</span><div class="intel-panel__entity-heading"><div class="intel-panel__entity-title">{}</div><div class="intel-panel__entity-subtitle">{}</div></div><button class="intel-panel__favorite{}" data-intel-action="favorite" type="button" title="{}">{}</button></div>{}{}{}{}"#,
+                r#"<div class="intel-panel__entity-header"><span class="intel-panel__entity-icon">◆</span><div class="intel-panel__entity-heading"><div class="intel-panel__entity-title">{}</div><div class="intel-panel__entity-subtitle">{}</div></div><button class="intel-panel__favorite{}" data-intel-action="favorite" type="button" title="{}">{}</button></div>{}{}"#,
                 escape_html(entity.label.as_deref().unwrap_or("Unnamed entity")),
                 escape_html(plugin_name),
                 if favorited {
@@ -4557,18 +4602,7 @@ fn render_data_config(state: &FrontendState) {
                     "Add to favorites"
                 },
                 if favorited { "★" } else { "☆" },
-                intel_row(
-                    "Position",
-                    &format!("{:.5}, {:.5}", entity.latitude, entity.longitude)
-                ),
-                intel_row(
-                    "Altitude",
-                    &entity
-                        .altitude
-                        .map(|value| format!("{value:.0} m"))
-                        .unwrap_or_else(|| "—".into())
-                ),
-                intel_row("Timestamp", &escape_html(&entity.timestamp.to_rfc3339())),
+                property_rows,
                 if has_plugin_component(&entity.plugin_id, "detail") {
                     r#"<div id="pluginDetailHost" class="intel-panel__custom-detail"></div>"#
                         .to_owned()
@@ -4995,6 +5029,18 @@ fn wire_data_config_panel(state: &Rc<RefCell<FrontendState>>) {
                     return;
                 };
                 match action.as_str() {
+                    "timestamp" => {
+                        if let Ok(Some(container)) = button.closest(".intel-timestamp") {
+                            if let Ok(Some(utc)) = container.query_selector(".intel-timestamp__utc")
+                            {
+                                if utc.class_list().contains("hidden") {
+                                    let _ = utc.class_list().remove_1("hidden");
+                                } else {
+                                    let _ = utc.class_list().add_1("hidden");
+                                }
+                            }
+                        }
+                    }
                     "favorite" => toggle_selected_favorite(click_state.clone()),
                     "face" => camera_face_towards(
                         entity.latitude,

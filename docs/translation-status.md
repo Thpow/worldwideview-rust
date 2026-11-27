@@ -88,6 +88,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Entity selection now renders the upstream corner-bracket selection anchor through a Cesium callback-tracked position, hiding it while the camera is locked to the same entity.
 
+- Intelligence entity properties now match upstream latitude/longitude separation, conditional altitude display, browser-locale timestamp formatting, and the click-to-toggle UTC timestamp behavior.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

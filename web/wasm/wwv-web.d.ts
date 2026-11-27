@@ -53,7 +53,7 @@ export interface InitOutput {
     readonly updateCamera: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
     readonly updateFps: (a: number) => void;
     readonly updateSeederHealth: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_2325: (a: number, b: number, c: number, d: any) => void;
+    readonly __wasm_bindgen_func_elem_2320: (a: number, b: number, c: number, d: any) => void;
     readonly __wasm_bindgen_func_elem_469: (a: number, b: number, c: any) => void;
     readonly __wasm_bindgen_func_elem_469_18: (a: number, b: number, c: any) => void;
     readonly __wasm_bindgen_func_elem_469_19: (a: number, b: number, c: any) => void;

@@ -84,6 +84,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Camera Lock now uses the upstream moving-reference-frame implementation: it establishes a heading-relative transform at the entity, eases the camera to a 150 m local offset, preserves manual orbiting, and releases the transform when unlocked.
 
+- Selected-entity intelligence now uses the upstream inline entity header with a favorite toggle; the legacy duplicate raw-JSON details overlay was removed so selections no longer leak debug text over the globe.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

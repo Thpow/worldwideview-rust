@@ -2029,71 +2029,6 @@ fn show_error_toast(state: &Rc<RefCell<FrontendState>>, message: String) {
     });
 }
 
-fn render_details(state: &FrontendState) {
-    let Some(panel) = document().get_element_by_id("detailsPanel") else {
-        return;
-    };
-    let classes = panel.class_list();
-    let Some(entity) = state.store.selected_entity.as_ref() else {
-        let _ = classes.add_1("hidden");
-        set_text("detailsContent", "");
-        return;
-    };
-    let _ = classes.remove_1("hidden");
-    let properties =
-        serde_json::to_string_pretty(&entity.properties).unwrap_or_else(|_| "{}".into());
-    let details = format!(
-        "{}
-
-Plugin
-{}
-
-Entity ID
-{}
-
-Position
-lat {:.5} · lon {:.5}
-alt {}
-
-Motion
-heading {} · speed {}
-
-Timestamp
-{}
-
-Properties
-{}",
-        entity.label.as_deref().unwrap_or("Unnamed entity"),
-        entity.plugin_id,
-        entity.id,
-        entity.latitude,
-        entity.longitude,
-        entity
-            .altitude
-            .map(|value| format!("{value:.0} m"))
-            .unwrap_or_else(|| "—".into()),
-        entity
-            .heading
-            .map(|value| format!("{value:.1}°"))
-            .unwrap_or_else(|| "—".into()),
-        entity
-            .speed
-            .map(|value| format!("{value:.1}"))
-            .unwrap_or_else(|| "—".into()),
-        entity.timestamp.to_rfc3339(),
-        properties
-    );
-    set_text("detailsContent", &details);
-    if let Some(button) = document().get_element_by_id("favoriteToggle") {
-        let favored = state
-            .store
-            .favorites
-            .iter()
-            .any(|favorite| favorite.id == entity.id && favorite.plugin_id == entity.plugin_id);
-        button.set_text_content(Some(if favored { "★" } else { "☆" }));
-    }
-}
-
 fn escape_html(value: &str) -> String {
     value
         .replace('&', "&amp;")
@@ -2864,7 +2799,6 @@ fn wire_unverified_dialog(state: &Rc<RefCell<FrontendState>>) {
 
 fn render_ui(state: &FrontendState) {
     set_text("entityCount", &state.entity_count().to_string());
-    render_details(state);
     render_favorites(state);
     render_geojson_import(state);
     render_plugin_management(state);
@@ -4599,10 +4533,30 @@ fn set_config_tab(tab: &str) {
 fn render_data_config(state: &FrontendState) {
     if let Some(intel) = document().get_element_by_id("configIntelContent") {
         if let Some(entity) = &state.store.selected_entity {
+            let plugin_name = state
+                .layer_names
+                .get(&entity.plugin_id)
+                .map(String::as_str)
+                .unwrap_or(&entity.plugin_id);
+            let favorited =
+                state.store.favorites.iter().any(|favorite| {
+                    favorite.id == entity.id && favorite.plugin_id == entity.plugin_id
+                });
             let mut summary = format!(
-                r#"<div class="intel-entity-title">{}</div><div class="intel-entity-plugin">{}</div>{}{}{}{}"#,
+                r#"<div class="intel-panel__entity-header"><span class="intel-panel__entity-icon">◆</span><div class="intel-panel__entity-heading"><div class="intel-panel__entity-title">{}</div><div class="intel-panel__entity-subtitle">{}</div></div><button class="intel-panel__favorite{}" data-intel-action="favorite" type="button" title="{}">{}</button></div>{}{}{}{}"#,
                 escape_html(entity.label.as_deref().unwrap_or("Unnamed entity")),
-                escape_html(&entity.plugin_id),
+                escape_html(plugin_name),
+                if favorited {
+                    " intel-panel__favorite--active"
+                } else {
+                    ""
+                },
+                if favorited {
+                    "Remove from favorites"
+                } else {
+                    "Add to favorites"
+                },
+                if favorited { "★" } else { "☆" },
                 intel_row(
                     "Position",
                     &format!("{:.5}, {:.5}", entity.latitude, entity.longitude)
@@ -5041,6 +4995,7 @@ fn wire_data_config_panel(state: &Rc<RefCell<FrontendState>>) {
                     return;
                 };
                 match action.as_str() {
+                    "favorite" => toggle_selected_favorite(click_state.clone()),
                     "face" => camera_face_towards(
                         entity.latitude,
                         entity.longitude,
@@ -7814,16 +7769,60 @@ async fn refresh_favorites(state: Rc<RefCell<FrontendState>>) {
     }
     state.borrow_mut().store.favorites = favorites;
     render_favorites(&state.borrow());
-    render_details(&state.borrow());
+    render_data_config(&state.borrow());
 }
 
 fn remove_favorite(state: Rc<RefCell<FrontendState>>, entity_id: String) {
     state.borrow_mut().store.remove_favorite(&entity_id);
     render_favorites(&state.borrow());
-    render_details(&state.borrow());
+    render_data_config(&state.borrow());
     spawn_local(async move {
         let _ = delete_json(&format!("/api/user/favorites?entityId={entity_id}")).await;
     });
+}
+
+fn toggle_selected_favorite(state: Rc<RefCell<FrontendState>>) {
+    let Some(entity) = state.borrow().store.selected_entity.clone() else {
+        return;
+    };
+    let exists = state
+        .borrow()
+        .store
+        .favorites
+        .iter()
+        .any(|favorite| favorite.id == entity.id && favorite.plugin_id == entity.plugin_id);
+    if exists {
+        remove_favorite(state, entity.id.clone());
+        return;
+    }
+    let plugin_name = state
+        .borrow()
+        .layer_names
+        .get(&entity.plugin_id)
+        .cloned()
+        .unwrap_or_else(|| entity.plugin_id.clone());
+    let added = state.borrow_mut().store.add_favorite(
+        &entity,
+        &plugin_name,
+        None,
+        chrono::Utc::now().timestamp_millis(),
+    );
+    if added {
+        render_favorites(&state.borrow());
+        render_data_config(&state.borrow());
+        let refresh_state = state.clone();
+        spawn_local(async move {
+            let body = json!({
+                "entityId": entity.id,
+                "pluginId": entity.plugin_id,
+                "label": entity.label.unwrap_or_else(|| entity.id.clone()),
+                "pluginName": plugin_name,
+            });
+            if post_json("/api/user/favorites", body).await.is_ok() {
+                refresh_favorites(refresh_state).await;
+            }
+        });
+    }
 }
 
 fn wire_favorites(state: &Rc<RefCell<FrontendState>>) {
@@ -7866,54 +7865,6 @@ fn wire_favorites(state: &Rc<RefCell<FrontendState>>) {
                 }
             });
         if let Some(element) = list.dyn_ref::<web_sys::HtmlElement>() {
-            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
-        }
-        onclick.forget();
-    }
-    if let Some(button) = document().get_element_by_id("favoriteToggle") {
-        let click_state = state.clone();
-        let onclick = Closure::<dyn FnMut()>::new(move || {
-            let Some(entity) = click_state.borrow().store.selected_entity.clone() else {
-                return;
-            };
-            let exists =
-                click_state.borrow().store.favorites.iter().any(|favorite| {
-                    favorite.id == entity.id && favorite.plugin_id == entity.plugin_id
-                });
-            if exists {
-                remove_favorite(click_state.clone(), entity.id.clone());
-                return;
-            }
-            let plugin_name = click_state
-                .borrow()
-                .layer_names
-                .get(&entity.plugin_id)
-                .cloned()
-                .unwrap_or_else(|| entity.plugin_id.clone());
-            let added = click_state.borrow_mut().store.add_favorite(
-                &entity,
-                &plugin_name,
-                None,
-                chrono::Utc::now().timestamp_millis(),
-            );
-            if added {
-                render_favorites(&click_state.borrow());
-                render_details(&click_state.borrow());
-                let refresh_state = click_state.clone();
-                spawn_local(async move {
-                    let body = json!({
-                        "entityId": entity.id,
-                        "pluginId": entity.plugin_id,
-                        "label": entity.label.unwrap_or_else(|| entity.id.clone()),
-                        "pluginName": plugin_name,
-                    });
-                    if post_json("/api/user/favorites", body).await.is_ok() {
-                        refresh_favorites(refresh_state).await;
-                    }
-                });
-            }
-        });
-        if let Some(element) = button.dyn_ref::<web_sys::HtmlElement>() {
             element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
         }
         onclick.forget();
@@ -8879,17 +8830,6 @@ pub fn start() {
     }
     wire_filters(&state);
     wire_alerts(&state);
-    if let Some(button) = document().get_element_by_id("detailsClose") {
-        let click_state = state.clone();
-        let onclick = Closure::<dyn FnMut()>::new(move || {
-            select_entity(String::new());
-            sync(&click_state);
-        });
-        if let Some(element) = button.dyn_ref::<web_sys::HtmlElement>() {
-            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
-        }
-        onclick.forget();
-    }
     let session_id = globe_session_id();
     GLOBE_SESSION_ID.with(|slot| *slot.borrow_mut() = Some(session_id.clone()));
     let push_state = state.clone();

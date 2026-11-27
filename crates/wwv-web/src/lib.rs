@@ -2199,6 +2199,21 @@ fn show_error_toast(state: &Rc<RefCell<FrontendState>>, message: String) {
     });
 }
 
+fn plugin_icon_html(icon: &str, size: u32) -> String {
+    if icon.starts_with('/') {
+        return format!(
+            r#"<img src="{}" alt="" width="{size}" height="{size}" />"#,
+            escape_html(icon)
+        );
+    }
+    if !icon.is_empty() && icon.chars().any(|ch| !ch.is_ascii()) {
+        return escape_html(icon);
+    }
+    format!(
+        r#"<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>"#
+    )
+}
+
 fn escape_html(value: &str) -> String {
     value
         .replace('&', "&amp;")
@@ -2526,9 +2541,17 @@ fn render_filter_panel(state: &FrontendState) {
             .map(String::as_str)
             .unwrap_or(&plugin_id);
         html.push_str(&format!(
-            r#"<section class="filter-section" data-plugin-id="{}"><button type="button" class="filter-section__header" data-filter-action="collapse" data-plugin="{}"><span class="filter-section__name">{}</span>"#,
+            r#"<section class="filter-section" data-plugin-id="{}"><button type="button" class="filter-section__header" data-filter-action="collapse" data-plugin="{}"><span class="filter-section__icon">{}</span><span class="filter-section__name">{}</span>"#,
             escape_html(&plugin_id),
             escape_html(&plugin_id),
+            plugin_icon_html(
+                state
+                    .catalog_manifests
+                    .get(&plugin_id)
+                    .and_then(|manifest| manifest.icon.as_deref())
+                    .unwrap_or(""),
+                14
+            ),
             escape_html(plugin_name)
         ));
         if active_count > 0 {
@@ -3113,16 +3136,7 @@ fn render_ui(state: &FrontendState) {
         let icon = manifest
             .and_then(|manifest| manifest.icon.as_deref())
             .unwrap_or("");
-        let icon_html = if icon.starts_with('/') {
-            format!(
-                r#"<img src="{}" alt="" width="18" height="18" />"#,
-                escape_html(icon)
-            )
-        } else if !icon.is_empty() && icon.chars().any(|ch| !ch.is_ascii()) {
-            escape_html(icon)
-        } else {
-            "📦".into()
-        };
+        let icon_html = plugin_icon_html(icon, 18);
         let entry = manifest
             .and_then(|manifest| manifest.entry.as_deref())
             .unwrap_or("");

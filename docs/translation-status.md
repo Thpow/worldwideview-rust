@@ -120,6 +120,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - The desktop header now exposes the upstream Keys & Access modal, reusing the single wired keys panel instance inside the modal and restoring it to the sidebar on close so personal-key and service-key state remain intact.
 
+- Plugin icon fallback and filter-section headers now follow upstream PluginIcon structure more closely: image and emoji icons pass through while unresolved ASCII/missing icons render an inline Lucide-style package SVG instead of leaking text or using a divergent emoji fallback.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

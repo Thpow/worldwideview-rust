@@ -4682,8 +4682,11 @@ fn render_data_config(state: &FrontendState) {
             } else {
                 String::new()
             };
+            let highlighted = state.store.highlight_layer_id.as_deref() == Some(plugin_id.as_str());
             format!(
-                r#"<div class="active-layer-config"><div class="active-layer-config__name">{} Layer</div><label>Polling Interval (ms)<input data-polling-plugin="{}" type="number" value="{}" /></label>{}</div>"#,
+                r#"<div class="active-layer-config{}" data-layer-config-plugin="{}"><div class="active-layer-config__name">{} Layer</div><label>Polling Interval (ms)<input data-polling-plugin="{}" type="number" value="{}" /></label>{}</div>"#,
+                if highlighted { " active-layer-config--highlighted" } else { "" },
+                escape_html(plugin_id),
                 escape_html(name), escape_html(plugin_id), interval, settings
             )
         }).collect::<String>();
@@ -5167,6 +5170,30 @@ fn wire_data_config_panel(state: &Rc<RefCell<FrontendState>>) {
             element.set_oninput(Some(oninput.as_ref().unchecked_ref()));
         }
         oninput.forget();
+        let click_state = state.clone();
+        let onclick =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                let Some(target) = event.target() else { return };
+                let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+                    return;
+                };
+                let Ok(Some(card)) = element.closest("[data-layer-config-plugin]") else {
+                    return;
+                };
+                let Some(plugin_id) = card.get_attribute("data-layer-config-plugin") else {
+                    return;
+                };
+                let mut borrowed = click_state.borrow_mut();
+                if borrowed.store.highlight_layer_id.as_deref() == Some(plugin_id.as_str()) {
+                    borrowed.store.highlight_layer_id = None;
+                    drop(borrowed);
+                    render_data_config(&click_state.borrow());
+                }
+            });
+        if let Some(element) = container.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
     }
 }
 

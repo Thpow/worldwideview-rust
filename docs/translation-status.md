@@ -76,6 +76,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Dynamic plugin component rendering is isolated with the upstream PluginErrorBoundary contract: render crashes are logged and null-rendered without taking down the globe shell.
 
+- Active-layer configuration cards now implement the upstream highlighted-layer red border/glow and click-to-clear behavior.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

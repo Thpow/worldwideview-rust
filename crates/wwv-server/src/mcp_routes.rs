@@ -1304,7 +1304,13 @@ async fn mcp_post(
                         .cloned()
                         .collect::<Vec<_>>();
                     if signals.is_empty() {
-                        signals = matches.iter().take(limit.min(3)).cloned().collect();
+                        let mut fallback_items = std::collections::HashSet::new();
+                        signals = matches
+                            .iter()
+                            .filter(|entity| fallback_items.insert(item_identity(entity)))
+                            .take(limit.min(3))
+                            .cloned()
+                            .collect();
                     }
                     let all = state.store.all_entities();
                     let correlations = signals

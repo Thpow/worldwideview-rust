@@ -4609,9 +4609,28 @@ fn render_data_config(state: &FrontendState) {
                         .unwrap_or_else(|| "—".into())
                 ),
                 intel_row("Timestamp", &escape_html(&entity.timestamp.to_rfc3339())),
-                dynamic_property_rows(entity),
+                if has_plugin_component(&entity.plugin_id, "detail") {
+                    r#"<div id="pluginDetailHost" class="intel-panel__custom-detail"></div>"#
+                        .to_owned()
+                } else {
+                    dynamic_property_rows(entity)
+                },
             );
+            if let Some(existing) = document().get_element_by_id("pluginDetailHost") {
+                unmount_plugin_component(existing.into());
+            }
             intel.set_inner_html(&summary);
+            if has_plugin_component(&entity.plugin_id, "detail") {
+                if let Some(host) = document().get_element_by_id("pluginDetailHost") {
+                    let props = serde_wasm_bindgen::to_value(&json!({"entity":entity}))
+                        .unwrap_or(JsValue::NULL);
+                    let promise =
+                        render_plugin_component(&entity.plugin_id, "detail", host.into(), props);
+                    spawn_local(async move {
+                        let _ = wasm_bindgen_futures::JsFuture::from(promise).await;
+                    });
+                }
+            }
         } else {
             intel.set_inner_html(r#"<div class="config-empty">Select an entity on the globe to view intelligence details.</div>"#);
         }

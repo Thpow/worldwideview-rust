@@ -68,6 +68,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Dynamic plugin bottom-panel hosting now has a direct component bridge foundation: enabled plugins exposing `getBottomPanelComponent` appear in the bottom-panel dock, and their React components render through a narrow vendored React/ReactDOM interoperability host while Rust retains panel state.
 
+- Plugin-provided entity detail components now take precedence over the generic dynamic property renderer through the same narrow React host bridge, matching the upstream Intel-tab contract.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

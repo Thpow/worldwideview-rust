@@ -1326,17 +1326,22 @@ async fn mcp_post(
                                     row
                                 })
                                 .collect::<Vec<_>>();
-                            let shared_key_rows = all
+                            let mut shared_key_matches = all
                                 .iter()
                                 .filter(|entity| entity.id != signal.id || entity.plugin_id != signal.plugin_id)
-                                .filter(|entity| {
-                                    let keys = string_list(entity, "correlationKeys")
+                                .filter_map(|entity| {
+                                    let shared = string_list(entity, "correlationKeys")
                                         .into_iter()
-                                        .collect::<std::collections::HashSet<_>>();
-                                    !keys.is_disjoint(&signal_keys)
+                                        .filter(|key| signal_keys.contains(key))
+                                        .count();
+                                    (shared > 0).then_some((shared, entity))
                                 })
+                                .collect::<Vec<_>>();
+                            shared_key_matches.sort_by(|a, b| b.0.cmp(&a.0));
+                            let shared_key_rows = shared_key_matches
+                                .iter()
                                 .take(10)
-                                .map(|entity| compact_entity(entity, None))
+                                .map(|(_, entity)| compact_entity(entity, None))
                                 .collect::<Vec<_>>();
                             let related_layers = string_list(signal, "relatedLayers")
                                 .into_iter()

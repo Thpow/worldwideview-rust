@@ -7,6 +7,7 @@ pub mod market_microstructure;
 pub mod news;
 pub mod news_geo;
 pub mod scheduler;
+mod sec_edgar;
 pub mod support;
 pub mod treasury;
 pub mod usgs;

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "sec-company-filings",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "WorldWideView data integration contact@worldwideview.dev"
+    },
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.sec.gov/submissions/CIK0000731766.json"
+  },
+  "description": "Official SEC EDGAR corporate filings for UnitedHealth Group Inc. (UNH): material 8-K events, annual/quarterly results, ownership disclosures, insider filings, offering documents, report dates, accession identifiers, and filing links for event-driven trading correlation.",
+  "format": "declarative",
+  "id": "earth.sec-unh-filings",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "SEC United Health Corporate Filings",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 30
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "UnitedHealth headquarters Minnetonka",
+    "anchorLatitude": 44.921,
+    "anchorLongitude": -93.467,
+    "assetClass": "healthcare-equity",
+    "correlationKeywords": [
+      "UNH",
+      "healthcare",
+      "insurance",
+      "SEC"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.sec.gov/edgar/browse/?CIK=731766&owner=exclude",
+    "license": "US SEC EDGAR public filing data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.options-healthcare-xlv"
+    ],
+    "theme": "corporate-filings",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/cadastre-subdivisions-de-section-metropole-rouen-normandie-sage-cailly-aubette-r/exports/json?limit=5000"
+  },
+  "description": "**D\u00e9finition de la DGFIP** : Portion de section cadastrale disposant de caracte\u0301ristiques propres au regard notamment de : * son e\u0301chelle ; * sa qualite\u0301 ; * son mode de confection. Une section a au moins une subdivision de section. Cet objet correspond a\u0300 la feuille cadastrale.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codcomm": "codcomm",
+      "gml_id": "gml_id",
+      "nom": "nom",
+      "objectid": "objectid",
+      "shape_area": "shape_area",
+      "shape_length": "shape_length"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cadastresubdivisionsdesectionmetropo.c8346ccc",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cadastre - Subdivisions de section - M\u00e9tropole Rouen Normandie / SAGE Cailly Aubette Robec",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cadastre-subdivisions-de-section-metropole-rouen-normandie-sage-cailly-aubette-r",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/cadastre-subdivisions-de-section-metropole-rouen-normandie-sage-cailly-aubette-r/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance-mobilites.fr/api/v2/catalog/datasets/ecarts-arrets-referentiel-et-openstreetmap/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es permet de comparer la localisation des Arr\u00eats de bus fournis par les op\u00e9rateurs \u00e0 \u00cele-de-France Mobilit\u00e9s (correspond aux arr\u00eats diffus\u00e9s actuellement dans le GTFS) et les Arr\u00eats de bus pr\u00e9sents dans OpenStreetMap. Objectif L\u2019objectif de ce comparatif est d\u2019am\u00e9liorer la qualit\u00e9 des donn\u00e9es fournies par les op\u00e9rateurs en utilisant le potentiel des donn\u00e9es crowdsourc\u00e9es d\u2019OpenStreetMap. Les donn\u00e9es OpenStreetMap (OSM) La communaut\u00e9 OpenStreetMap cartographie le monde entier rue apr\u00e8s rue et participe \u00e0 la cr\u00e9ation de la plus grande base de donn\u00e9es g\u00e9ographiques sous licence libre. Ce comparatif est possible gr\u00e2ce au travail de cette communaut\u00e9 qui, depuis avril 2018, enrichit les donn\u00e9es d\u2019OSM avec les identifiants du R\u00e9f\u00e9rentiel Arr\u00eats \u00cele-de-France Mobilit\u00e9s . L'audit Ju",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "artgeopoint.lat",
+    "longitude": "artgeopoint.lon",
+    "properties": {
+      "artid": "artid",
+      "distance_km": "distance_km",
+      "distance_m": "distance_m",
+      "id_arr": "id_arr",
+      "name": "name",
+      "osm_geopoint": "osm_geopoint",
+      "ref_fr_stif": "ref_fr_stif",
+      "route_ref": "route_ref"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ecartsarretsreferentieletopenstreetm.66414225",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "\u00c9carts arr\u00eats Transporteurs (r\u00e9f\u00e9rentiel arr\u00eats) et arr\u00eats Open Street Map (data.iledefrance-mobilites.fr)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ecarts-arrets-referentiel-et-openstreetmap",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "artgeopoint",
+    "homepage": "https://data.iledefrance-mobilites.fr/explore/dataset/ecarts-arrets-referentiel-et-openstreetmap/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance-mobilites.fr",
+    "updateStrategy": "poll"
+  }
+}

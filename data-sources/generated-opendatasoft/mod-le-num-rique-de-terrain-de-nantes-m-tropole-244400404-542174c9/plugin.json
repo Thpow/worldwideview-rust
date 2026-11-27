@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_modele-numerique-terrain-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Mod\u00e8le Num\u00e9rique de Terrain de Nantes M\u00e9tropole Le Mod\u00e8le Num\u00e9rique de Terrain est un ensemble de point dont on conna\u00eet les coordonn\u00e9es X, Y et surtout le Z qui est la valeur de l'altitude. Ceci permet la repr\u00e9sentation topographique du terrain. Le MNT publi\u00e9 propose un point tous les 20 m\u00e8tres avec une pr\u00e9sicion de 10 cm pour l'altim\u00e9trie, les points \u00e9tant issus de l' orthophotographie de 2005 . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "alti": "alti",
+      "lat_wgs84": "lat_wgs84",
+      "long_wgs84": "long_wgs84"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404modelenumeriqueterrainnante.542174c9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Mod\u00e8le Num\u00e9rique de Terrain de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_modele-numerique-terrain-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_modele-numerique-terrain-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

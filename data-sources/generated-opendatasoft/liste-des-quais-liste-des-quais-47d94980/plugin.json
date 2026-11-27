@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/liste-des-quais/exports/json?limit=5000"
+  },
+  "description": " \ud83d\udd39 Que repr\u00e9sente ce jeu de donn\u00e9es ? Ce jeu de donn\u00e9es recense les quais du R\u00e9seau Ferr\u00e9 National et leurs longueurs. La localisation des quais est renseign\u00e9e lorsqu\u2019elle a \u00e9t\u00e9 collect\u00e9e sur le terrain et int\u00e9gr\u00e9e dans la base r\u00e9f\u00e9rentielle. Les \u00e9l\u00e9ments sont localis\u00e9s par projection sur la ligne ferroviaire correspondante : les coordonn\u00e9es indiqu\u00e9es repr\u00e9sentent donc la position de l\u2019objet sur la ligne et peuvent diff\u00e9rer de sa position g\u00e9ographique r\u00e9elle. Pour les quais projet\u00e9s sur une ligne qui n\u2019est plus exploit\u00e9e, la conversion de la localisation ferroviaire en coordonn\u00e9es g\u00e9ographiques peut ne pas \u00eatre possible. \ud83d\udce6 Information sur le format Format : Shapefile (fichiers .shp, .dbf, .shx, .prj). G\u00e9om\u00e9trie : Lignes (LineString ou MultiLineString). Syst\u00e8me de coordonn\u00e9es : Lambert 93 e",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "c_geo_d.lat",
+    "longitude": "c_geo_d.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "code_voie": "code_voie",
+      "lib_ligne": "lib_ligne",
+      "libelle": "libelle",
+      "longueur": "longueur",
+      "nom_voie": "nom_voie",
+      "pkd": "pkd",
+      "pkf": "pkf"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedesquais.47d94980",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Liste des quais",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-quais",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo_d",
+    "homepage": "https://data.sncf.com/explore/dataset/liste-des-quais/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

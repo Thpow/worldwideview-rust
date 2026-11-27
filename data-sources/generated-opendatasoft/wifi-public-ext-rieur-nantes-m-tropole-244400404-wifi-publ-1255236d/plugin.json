@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_wifi-public-exterieur-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Bornes d'acc\u00e8s au Wifi en ext\u00e9rieur mises en place sur le territoire de Nantes M\u00e9tropole Le r\u00e9seau de Wifi public gratuit de Nantes M\u00e9tropole s'appelle \u00ab Nantes Wifi Public \u00bb. En ext\u00e9rieur, il est d\u00e9sormais accessible sur 44 sites et sur 3 lignes de transports publics . D\u2019autres sites seront propos\u00e9s dans les prochains mois. Vous retrouvez une page d\u00e9di\u00e9e aux statistiques d'activit\u00e9 pour l'ensemble des sites. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_reseau",
+    "latitude": "location.lat",
+    "longitude": "location.lon",
+    "properties": {
+      "adresse": "adresse",
+      "authentification": "authentification",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "gratuite": "gratuite",
+      "nom_du_reseau": "nom_du_reseau",
+      "operateur": "operateur",
+      "site": "site"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404wifipublicexterieurnantesme.1255236d",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "WiFi public ext\u00e9rieur \u00e0 Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_wifi-public-exterieur-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_wifi-public-exterieur-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

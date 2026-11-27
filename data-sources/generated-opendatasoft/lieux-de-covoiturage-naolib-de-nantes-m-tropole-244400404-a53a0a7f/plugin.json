@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_lieux-covoiturage-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Lieux de covoiturage Naolib de Nantes M\u00e9tropole. Le jeu comprend les lieux destin\u00e9s \u00e0 stationner sa voiture pour partir comme passager d'un autre v\u00e9hicule. Ces lieux de stationnement peuvent \u00eatre des AIRES DE COVOITURAGE, des D\u00c9LAISS\u00c9S ROUTIERS, des PARKINGS, des PARKINGS-RELAIS, des PARKINGS DE SORTIE D'AUTOROUTE ou des PARKINGS DE SUPERMARCH\u00c9. Le jeu de donn\u00e9es comprend \u00e9galement les lieux d'arr\u00eat o\u00f9 l'on peut prendre un passager arriv\u00e9 \u00e0 pieds ou en transport public, appel\u00e9s point d'AUTOSTOP. Ces points de d\u00e9pose-reprise utilis\u00e9s pour le covoiturage. La mod\u00e9lisation des donn\u00e9es est conforme au pr\u00e9conisation du sch\u00e9ma de donn\u00e9es sur les lieux de covoiturage , dans sa version 0.2.8. Le Point d'acc\u00e8s national aux donn\u00e9es de mobilit\u00e9s transport.data.gouv.fr agr\u00e8ge les donn\u00e9es dans la Base ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_lieu",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "ad_lieu": "ad_lieu",
+      "com_lieu": "com_lieu",
+      "date_maj": "date_maj",
+      "id_lieu": "id_lieu",
+      "id_local": "id_local",
+      "insee": "insee",
+      "nom_lieu": "nom_lieu",
+      "source": "source"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404lieuxcovoituragenantesmetro.a53a0a7f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Lieux de covoiturage Naolib de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_lieux-covoiturage-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_lieux-covoiturage-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

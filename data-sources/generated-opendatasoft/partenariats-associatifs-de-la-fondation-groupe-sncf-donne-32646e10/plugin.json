@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/donnees-cartographie-fondation-groupe-sncf/exports/json?limit=5000"
+  },
+  "description": " les partenariats associatifs de la Fondation Groupe SNCF prennent la forme de m\u00e9c\u00e9nats financiers nationaux et territoriaux, m\u00e9c\u00e9nats de comp\u00e9tences de courte et de longue dur\u00e9e, ainsi que du dispositif des Coups de C\u0153ur Citoyens. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_structure_soutenue",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "annee_a_utiliser_pour_affichage_carte": "annee_a_utiliser_pour_affichage_carte",
+      "annee_de_debut_du_soutien": "annee_de_debut_du_soutien",
+      "duree_du_soutien": "duree_du_soutien",
+      "nom_structure_soutenue": "nom_structure_soutenue",
+      "portee_mecenat_financier": "portee_mecenat_financier",
+      "resume_projet": "resume_projet",
+      "site_web": "site_web",
+      "type_soutien": "type_soutien"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.donneescartographiefondationgroupesn.32646e10",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Partenariats associatifs de la Fondation Groupe SNCF",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "donnees-cartographie-fondation-groupe-sncf",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://data.sncf.com/explore/dataset/donnees-cartographie-fondation-groupe-sncf/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

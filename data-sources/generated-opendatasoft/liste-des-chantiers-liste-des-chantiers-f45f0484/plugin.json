@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/liste-des-chantiers/exports/json?limit=5000"
+  },
+  "description": " \ud83d\udd39 Que repr\u00e9sente ce jeu de donn\u00e9es ? Ce jeu de donn\u00e9es recense et localise les chantiers du R\u00e9seau ferr\u00e9 national. Les chantiers sont des \u00e9tablissements ferroviaires utilis\u00e9s notamment pour le triage des wagons et le garage du mat\u00e9riel roulant. Ils peuvent comprendre diff\u00e9rents faisceaux de voies. Chaque chantier est localis\u00e9 \u00e0 partir de son point d\u2019entr\u00e9e sur le r\u00e9seau. Il peut \u00eatre rattach\u00e9 directement \u00e0 une ligne ferroviaire ou \u00e0 un autre objet du r\u00e9seau lui-m\u00eame localis\u00e9 sur une ligne. Lorsqu\u2019un chantier est proche de plusieurs lignes, il peut \u00eatre projet\u00e9 sur chacune de ces lignes. \ud83d\udce6 Information sur le format Format : Shapefile (fichiers .shp, .dbf, .shx, .prj). G\u00e9om\u00e9trie : Lignes (LineString ou MultiLineString). Syst\u00e8me de coordonn\u00e9es : Lambert-93 et WGS 84 (EPSG : 3857). \ud83c\udfaf Utilisat",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "c_geo.lat",
+    "longitude": "c_geo.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "gare": "gare",
+      "idgaia": "idgaia",
+      "idreseau": "idreseau",
+      "libelle": "libelle",
+      "pk": "pk",
+      "rg_troncon": "rg_troncon",
+      "x_l93": "x_l93"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedeschantiers.f45f0484",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Liste des chantiers",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-chantiers",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo",
+    "homepage": "https://data.sncf.com/explore/dataset/liste-des-chantiers/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

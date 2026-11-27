@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/garages-partenaires-du-reseau-star/exports/json?limit=5000"
+  },
+  "description": " Liste des garages partenaires agr\u00e9\u00e9s par le r\u00e9seau STAR, comprenant notamment leur nom et leur localisation. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "adressenumero": "adressenumero",
+      "adressevoie": "adressevoie",
+      "codeinseecommune": "codeinseecommune",
+      "id": "id",
+      "nom": "nom",
+      "nomcommune": "nomcommune"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.garagespartenairesdureseaustar.a47168d9",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Garages partenaires du r\u00e9seau STAR",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "garages-partenaires-du-reseau-star",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/garages-partenaires-du-reseau-star/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

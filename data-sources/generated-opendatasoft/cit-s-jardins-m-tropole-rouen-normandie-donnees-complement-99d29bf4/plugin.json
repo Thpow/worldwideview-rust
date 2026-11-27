@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/donnees-complementaires-au-plu/exports/json?limit=5000"
+  },
+  "description": " Cit\u00e9s-jardins pr\u00e9sentes sur le territoire de la M\u00e9tropole Rouen Normandie. Th\u00e9oris\u00e9 par Ebenezer Howard en 1898, la cit\u00e9 jardin est une mani\u00e8re nouvelle de penser la ville et le logement. Elle souhaite d\u00e9passer l\u2019image de la ville, jug\u00e9e pollu\u00e9e, industrieuse dont on ne contr\u00f4le plus le d\u00e9veloppement mais aussi l\u2019id\u00e9e d\u2019une campagne, trop \u00e9loign\u00e9e des villes, des emplois, des services. Pour cela, on associe, dans une forme urbaine repens\u00e9e, les avantages de la ville (emplois, services, \u00e9quipements\u2026) et ceux de la campagne (moyens de subsistances, bon air, jardins). Le mod\u00e8le est ensuite reproduit et adapt\u00e9 \u00e0 travers le monde. En France, une cit\u00e9-jardin est, selon le Service de l'Inventaire du patrimoine, un \u00ab lotissement concert\u00e9, o\u00f9 les habitations et la voirie s'int\u00e8grent aux espaces ve",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_fichier",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "insee": "insee",
+      "libelle": "libelle",
+      "nom_commune": "nom_commune",
+      "nom_du_fichier": "nom_du_fichier",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.donneescomplementairesauplu.99d29bf4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cit\u00e9s jardins - M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "donnees-complementaires-au-plu",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/donnees-complementaires-au-plu/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

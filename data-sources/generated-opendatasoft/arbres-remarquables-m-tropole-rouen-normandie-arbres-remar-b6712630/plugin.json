@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/arbres-remarquables-metropole-rouen-normandie-2019/exports/json?limit=5000"
+  },
+  "description": "Inventaires des arbres remarquables dans les for\u00eats domaniales de la M\u00e9tropole Rouen Normandie",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "age": "age",
+      "diametre_pied": "diametre_pied",
+      "foret": "foret",
+      "gml_id": "gml_id",
+      "hauteur": "hauteur",
+      "nom": "nom",
+      "objectid": "objectid",
+      "variete": "variete"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arbresremarquablesmetropolerouennorm.b6712630",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Arbres Remarquables - M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arbres-remarquables-metropole-rouen-normandie-2019",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/arbres-remarquables-metropole-rouen-normandie-2019/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/liste-des-stationnements-cyclables-metropole-rouen-normandie/exports/json?limit=5000"
+  },
+  "description": "Liste des stationnements cyclables sur le territoire de la M\u00e9tropole Rouen Normandie (hors parcs LOVELO). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "coordonneesxy",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "acces": "acces",
+      "capacite": "capacite",
+      "capacite_cargo": "capacite_cargo",
+      "coordonneesxy": "coordonneesxy",
+      "gratuit": "gratuit",
+      "id_osm": "id_osm",
+      "mobilier": "mobilier",
+      "type_accroche": "type_accroche"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedesstationnementscyclablesmetro.6cabcba3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Liste des stationnements cyclables M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-stationnements-cyclables-metropole-rouen-normandie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/liste-des-stationnements-cyclables-metropole-rouen-normandie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

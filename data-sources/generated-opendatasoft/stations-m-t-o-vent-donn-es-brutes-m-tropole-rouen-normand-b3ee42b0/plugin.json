@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/synox_meteowind_brut/exports/json?limit=5000"
+  },
+  "description": " Mesures du vent (vitesse moyenne, minimale, maximale instantan\u00e9e sur 1 seconde, rafale maximale moyenn\u00e9e sur 3 secondes et direction moyenne) relev\u00e9es par les an\u00e9mom\u00e8tres-girouettes MeteoWind (Barani Design) du r\u00e9seau de la M\u00e9tropole Rouen Normandie. Ce jeu contient toutes les mesures disponibles sur les 8 derniers jours (fen\u00eatre glissante). Le jeu est mis \u00e0 jour quotidiennement et remplac\u00e9 int\u00e9gralement \u00e0 chaque mise \u00e0 jour : les mesures de plus de 8 jours n'y figurent plus. Pour une p\u00e9riode plus longue (4 mois, une valeur par heure), voir le jeu \u00ab M\u00e9t\u00e9o Stations - Vent - Donn\u00e9es brutes - M\u00e9tropole Rouen Normandie \u00bb. Limites : des valeurs peuvent \u00eatre absentes (champ vide) en cas de panne, de maintenance ou d'indisponibilit\u00e9 d'un capteur. Autres pr\u00e9cisions : La direction du vent indique ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_capteur",
+    "latitude": "localisation_geographique.lat",
+    "longitude": "localisation_geographique.lon",
+    "properties": {
+      "direction_moyenne_vent": "direction_moyenne_vent",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "nom_capteur": "nom_capteur",
+      "vitesse_maximale_vent": "vitesse_maximale_vent",
+      "vitesse_minimale_vent": "vitesse_minimale_vent",
+      "vitesse_moyenne_vent": "vitesse_moyenne_vent",
+      "vitesse_rafale_max_vent": "vitesse_rafale_max_vent"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.synoxmeteowindbrut.b3ee42b0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stations m\u00e9t\u00e9o - Vent - Donn\u00e9es brutes - M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "synox_meteowind_brut",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "localisation_geographique",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/synox_meteowind_brut/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

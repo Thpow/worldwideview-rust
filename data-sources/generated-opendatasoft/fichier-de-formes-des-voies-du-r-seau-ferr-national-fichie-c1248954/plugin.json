@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/fichier-de-formes-des-voies-du-reseau-ferre-national/exports/json?limit=5000"
+  },
+  "description": " \ud83d\udd39 Que repr\u00e9sente ce jeu de donn\u00e9es ? Ce jeu recense les voies ferroviaires du R\u00e9seau Ferr\u00e9 National (RFN) : Voies principales (VPL, VPA) rattach\u00e9es \u00e0 une ligne ferroviaire exploit\u00e9e. Voies de service (VS) hors gares (exclut les voies de service situ\u00e9es en gare). \ud83d\udce6 Information sur le format Format : Shapefile (fichiers .shp , .dbf , .shx , .prj ). G\u00e9om\u00e9trie : Lignes ( LineString ou MultiLineString ). Syst\u00e8me de coordonn\u00e9es : WGS84 ( EPSG:4326 ) et Lambert-93 ( EPSG:2154 ) . \ud83c\udfaf Utilisations pr\u00e9conis\u00e9es et non conseill\u00e9es \u2705 Pr\u00e9conis\u00e9 : Cartographie d\u00e9taill\u00e9e du r\u00e9seau ferroviaire. Analyse spatiale (ex. : croisement avec d\u2019autres donn\u00e9es g\u00e9olocalis\u00e9es). D\u00e9veloppement d\u2019applications ou d\u2019outils de visualisation \u00e0 titre informatif uniquement . \u00c9tudes techniques ou territoriales. \u274c Non conseill\u00e9 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "code_voie": "code_voie",
+      "idgaia": "idgaia",
+      "ligne": "ligne",
+      "nom_voie": "nom_voie",
+      "pk_debut_r": "pk_debut_r",
+      "pk_fin_r": "pk_fin_r",
+      "rg_troncon": "rg_troncon"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fichierdeformesdesvoiesdureseauferre.c1248954",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Fichier de formes des voies du R\u00e9seau Ferr\u00e9 National",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fichier-de-formes-des-voies-du-reseau-ferre-national",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.sncf.com/explore/dataset/fichier-de-formes-des-voies-du-reseau-ferre-national/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

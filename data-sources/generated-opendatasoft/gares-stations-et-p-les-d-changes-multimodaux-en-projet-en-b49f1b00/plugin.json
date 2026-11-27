@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance-mobilites.fr/api/v2/catalog/datasets/projets_arrets_idf/exports/json?limit=5000"
+  },
+  "description": " Couche g\u00e9ographique recensant les arr\u00eats et p\u00f4les d'\u00e9changes multimodaux des trac\u00e9s des projets de transport en commun en \u00cele-de-France. Un arr\u00eat est un lieu de mont\u00e9e ou descente d'une ligne de transport en projet. Un p\u00f4le d\u2019\u00e9changes multimodal est un lieu d\u2019interface entre le mode ferroviaire et les autres modes de d\u00e9placement. En savoir plus sur les lignes en projet : https://www.iledefrance-mobilites.fr/ Qualit\u00e9 Un point d\u00e9crit l'arr\u00eat du projet ou l'emplacement central du b\u00e2timent dans le cas d'un p\u00f4le d'\u00e9change multimodal. La qualit\u00e9 des donn\u00e9es est fonction de l'\u00e9tat d'avancement du projet d'infrastructure. La pr\u00e9cision est donc variable d'un projet \u00e0 l'autre et la cartographie ne peut pas \u00e0 elle seule rendre compte de la situation pr\u00e9cise. Seuls les documents de r\u00e9f\u00e9rence sont jur",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_arret",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "id_operati": "id_operati",
+      "id_projet": "id_projet",
+      "mode": "mode",
+      "nature": "nature",
+      "nom_arret": "nom_arret",
+      "nom_projet": "nom_projet",
+      "operation": "operation",
+      "sous_mode": "sous_mode"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.projetsarretsidf.b49f1b00",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Gares, stations et p\u00f4les d'\u00e9changes multimodaux en projet en Ile-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "projets_arrets_idf",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance-mobilites.fr/explore/dataset/projets_arrets_idf/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance-mobilites.fr",
+    "updateStrategy": "poll"
+  }
+}

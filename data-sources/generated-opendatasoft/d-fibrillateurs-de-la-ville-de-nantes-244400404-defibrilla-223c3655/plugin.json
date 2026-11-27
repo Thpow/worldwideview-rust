@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_defibrillateurs-nantes/exports/json?limit=5000"
+  },
+  "description": " D\u00e9fibrillateurs pr\u00e9sents sur le territoire de la ville de Nantes, y compris ceux dont la ville n'assure pas la gestion Les donn\u00e9es fournissent la g\u00e9o-localisation pr\u00e9cise des d\u00e9fibrillateurs, les \u00e9ventuelles restrictions horaires d'acc\u00e8s lorsqu'ils sont plac\u00e9s dans des b\u00e2timents publics et la nature du site dans lequel ils sont install\u00e9s. Les d\u00e9fibrillateurs sont pr\u00e9sent\u00e9s en fonction d'un couple (jour, heures) unique. En cons\u00e9quence, un m\u00eame d\u00e9fibrillateur peut appara\u00eetre plusieurs fois dans la liste (et l'interface de visualisation) si les jours/heures d'acc\u00e8s diff\u00e8rent au cours de la semaine. Ce jeu de donn\u00e9es sera bient\u00f4t d\u00e9publi\u00e9. Nous vous invitons \u00e0 consulter le jeu de donn\u00e9es suivant : D\u00e9fibrillateurs de Nantes M\u00e9tropole ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle_quartier",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "designation": "designation",
+      "heure_fermeture": "heure_fermeture",
+      "heure_ouverture": "heure_ouverture",
+      "identifiant": "identifiant",
+      "jour_ouverture": "jour_ouverture",
+      "nature_site": "nature_site",
+      "position": "position"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404defibrillateursnantes.223c3655",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9fibrillateurs de la ville de Nantes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_defibrillateurs-nantes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_defibrillateurs-nantes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

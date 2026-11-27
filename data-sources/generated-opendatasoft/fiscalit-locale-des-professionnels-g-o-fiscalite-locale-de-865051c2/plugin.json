@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/fiscalite-locale-des-entreprises-copie/exports/json?limit=5000"
+  },
+  "description": " Les donn\u00e9es brutes pr\u00e9sent\u00e9es ici sont un extrait du fichier de recensement des \u00e9l\u00e9ments d\u2019imposition (REI) 2025, dont la version int\u00e9grale a vocation \u00e0 \u00eatre publi\u00e9e en mai 2026. Elles sont mises \u00e0 disposition des utilisateurs sous la forme de data-viz valorisant la fiscalit\u00e9 directe locale des entreprises \u00e0 l'adresse suivante : https://data.economie.gouv.fr/pages/fiscalite-locale-entreprises/?headless=true M\u00e9thodologie La plateforme pr\u00e9sente les taux 1 de fiscalit\u00e9 directe locale vot\u00e9s par les communes et les intercommunalit\u00e9s. En compl\u00e9ment, la DGFiP met aussi \u00e0 la disposition des internautes des informations relatives aux d\u00e9lib\u00e9rations fiscales applicables au titre de l\u2019ann\u00e9e, disponibles sur le site https://www.impots.gouv.fr, rubrique Statistiques et Donn\u00e9es - Collectivit\u00e9s locales /",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "exercice",
+    "latitude": "centroid.lat",
+    "longitude": "centroid.lon",
+    "properties": {
+      "dep": "dep",
+      "exercice": "exercice",
+      "libdep": "libdep",
+      "libreg": "libreg",
+      "optepci": "optepci",
+      "q03": "q03",
+      "reg": "reg",
+      "sirepci": "sirepci"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fiscalitelocaledesentreprisescopie.865051c2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Fiscalit\u00e9 locale des professionnels - G\u00e9o",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fiscalite-locale-des-entreprises-copie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "centroid",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/fiscalite-locale-des-entreprises-copie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

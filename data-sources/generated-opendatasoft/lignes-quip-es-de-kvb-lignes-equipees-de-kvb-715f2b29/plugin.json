@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/lignes-equipees-de-kvb/exports/json?limit=5000"
+  },
+  "description": " \ud83d\udd39 Que repr\u00e9sente ce jeu de donn\u00e9es ? Ce jeu de donn\u00e9es recense les portions de lignes du R\u00e9seau Ferr\u00e9 National \u00e9quip\u00e9es du KVB, ou contr\u00f4le de vitesse par balise. Le KVB est un syst\u00e8me de s\u00e9curit\u00e9 ferroviaire qui contr\u00f4le le respect de la vitesse des trains gr\u00e2ce \u00e0 des informations transmises par des balises plac\u00e9es le long des voies. Ces donn\u00e9es permettent d\u2019identifier o\u00f9 ce dispositif est pr\u00e9sent sur le r\u00e9seau ferr\u00e9 national. \ud83d\udce6 Information sur le format Format : Shapefile (fichiers .shp, .dbf, .shx, .prj). G\u00e9om\u00e9trie : Lignes (LineString ou MultiLineString). Syst\u00e8me de coordonn\u00e9es : Lambert-93 et WGS84 (EPSG : 3857). \ud83c\udfaf Utilisations pr\u00e9conis\u00e9es et non conseill\u00e9es \u2705 Pr\u00e9conis\u00e9 : Cartographier les portions de ligne \u00e9quip\u00e9es du contr\u00f4le de vitesse par balises (KVB). R\u00e9aliser des analyses g\u00e9n\u00e9",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "code_ligne",
+    "latitude": "c_geo_d.lat",
+    "longitude": "c_geo_d.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "idgaia": "idgaia",
+      "lib_ligne": "lib_ligne",
+      "pkd": "pkd",
+      "pkf": "pkf",
+      "rg_troncon": "rg_troncon",
+      "x_d_l93": "x_d_l93",
+      "y_d_l93": "y_d_l93"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lignesequipeesdekvb.715f2b29",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Lignes \u00e9quip\u00e9es de KVB",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lignes-equipees-de-kvb",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo_d",
+    "homepage": "https://data.sncf.com/explore/dataset/lignes-equipees-de-kvb/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

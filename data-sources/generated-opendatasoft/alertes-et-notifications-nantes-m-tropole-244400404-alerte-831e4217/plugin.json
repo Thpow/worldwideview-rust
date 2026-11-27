@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_alertes-notifications-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Alertes et Notifications Nantes M\u00e9tropole Ce jeu de donn\u00e9es recense les alertes et notifications en cours diffus\u00e9es par Nantes M\u00e9tropole concernant divers \u00e9v\u00e9nements et perturbations sur le territoire. Il couvre des th\u00e9matiques vari\u00e9es telles que la circulation, les services municipaux, les fermetures d\u2019\u00e9quipements publics, et les conditions m\u00e9t\u00e9orologiques affectant la m\u00e9tropole. Chaque alerte comporte une date et heure de d\u00e9but et de fin, une description d\u00e9taill\u00e9e, un niveau d\u2019importance (faible, moyenne, haute). Les informations incluent \u00e9galement le lieu concern\u00e9, pr\u00e9cis\u00e9 par son nom et sa localisation exacte. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "lieu_nom_complet",
+    "latitude": "geolocalisation.lat",
+    "longitude": "geolocalisation.lon",
+    "properties": {
+      "debut": "debut",
+      "detail": "detail",
+      "fin": "fin",
+      "id": "id",
+      "importance": "importance",
+      "lieu_nom_complet": "lieu_nom_complet",
+      "status": "status",
+      "titre": "titre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404alertesnotificationsnantesm.831e4217",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Alertes et Notifications Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_alertes-notifications-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_alertes-notifications-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

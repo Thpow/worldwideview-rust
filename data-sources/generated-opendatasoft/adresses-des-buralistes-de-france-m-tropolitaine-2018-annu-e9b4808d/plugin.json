@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/annuaire-des-buralistes-de-france-metropolitaine-2018/exports/json?limit=5000"
+  },
+  "description": " D\u00e9signation commerciale et adresse postale des d\u00e9bits de tabac en activit\u00e9 en France m\u00e9tropolitaine en 2018. Avertissements : Les informations sont le reflet de la saisie effectu\u00e9e dans les bases de donn\u00e9es de la douane. N\u2019ayant pas de caract\u00e8re obligatoire, certaines donn\u00e9es peuvent ne pas \u00eatre pr\u00e9sentes : Enseigne / Num\u00e9ro et libell\u00e9 de voie / Compl\u00e9ment. En colonne \u00ab Compl\u00e9ment \u00bb figure parfois le terme g\u00e9n\u00e9rique \u00ab TABAC \u00bb . Description du contenu Le jeu de donn\u00e9es contient les informations suivantes: ID = num\u00e9ro de ligne; Enseigne = nom du commerce; Adresse = indication principale de l\u2019adresse; Compl\u00e9ment = compl\u00e9ment de d\u00e9nomination ou d'information pour une meilleure localisation (ex: centre commercial); Code postal; Commune; Nature du d\u00e9bit de tabac : ordinaire permanent / ordinair",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geom.lat",
+    "longitude": "geom.lon",
+    "properties": {
+      "adresse": "adresse",
+      "area": "area",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "complement": "complement",
+      "enseigne": "enseigne",
+      "id": "id",
+      "nature_du_debit": "nature_du_debit"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.annuairedesburalistesdefrancemetropo.e9b4808d",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Adresses des buralistes de France m\u00e9tropolitaine - 2018",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "annuaire-des-buralistes-de-france-metropolitaine-2018",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/annuaire-des-buralistes-de-france-metropolitaine-2018/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/travaux-json/exports/json?limit=5000"
+  },
+  "description": " Les donn\u00e9es concernent les travaux engendrant de grosses perturbations sur les grands axes routiers de la M\u00e9tropole. Ces informations sont \u00e9galement disponibles sous forme de cartographie sur le site https://www.trafic-metropole-rouen.fr/ Les informations sur les projets programm\u00e9s ou suivis \u00e0 court et long terme par les services de la m\u00e9tropole (hors petits projets d\u2019entretien) sur son r\u00e9seau de voiries sont en consultation sur le site de la M\u00e9tropole : https://www.metropole-rouen-normandie.fr/chantiers-et-projets-metropolitains-en-cours-et-a-venir ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "title",
+    "latitude": "field_coordonnees.lat",
+    "longitude": "field_coordonnees.lon",
+    "properties": {
+      "body": "body",
+      "body_1": "body_1",
+      "field_commune": "field_commune",
+      "field_date_debut": "field_date_debut",
+      "field_resume": "field_resume",
+      "field_zone_d_impact": "field_zone_d_impact",
+      "nid": "nid",
+      "title": "title"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.travauxjson.0bdc53f3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Informations travaux",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "travaux-json",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "field_coordonnees",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/travaux-json/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

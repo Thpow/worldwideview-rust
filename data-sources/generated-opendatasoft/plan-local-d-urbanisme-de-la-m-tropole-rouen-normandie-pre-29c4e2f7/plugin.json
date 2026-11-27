@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/cadastreplu-table-graphique-des-prescriptions-surfaciques-metropole-rouen-norman/exports/json?limit=5000"
+  },
+  "description": "Prescriptions surfaciques du PLU en vigueur",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_fichier",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "etiquette": "etiquette",
+      "fichier": "fichier",
+      "gml_id": "gml_id",
+      "libelle": "libelle",
+      "nom_du_fichier": "nom_du_fichier",
+      "objectid": "objectid",
+      "sous_type": "sous_type",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cadastreplutablegraphiquedesprescrip.29c4e2f7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Plan Local d'Urbanisme de la M\u00e9tropole Rouen Normandie - Prescriptions surfaciques",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cadastreplu-table-graphique-des-prescriptions-surfaciques-metropole-rouen-norman",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/cadastreplu-table-graphique-des-prescriptions-surfaciques-metropole-rouen-norman/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

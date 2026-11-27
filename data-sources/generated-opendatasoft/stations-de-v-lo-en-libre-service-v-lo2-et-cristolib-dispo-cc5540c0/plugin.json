@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance-mobilites.fr/api/v2/catalog/datasets/jcdecaux-bike-stations-data/exports/json?limit=5000"
+  },
+  "description": " Les informations V\u00e9lib ne sont plus disponibles suite au changement d'op\u00e9rateur (Smoove). Nous travaillons avec le syndicat mixte V\u00e9lib' M\u00e9tropole pour vous proposer \u00e0 nouveau ce service. En attendant, pour consulter la disponibilit\u00e9 v\u00e9lib : cliquez ici . Ce jeu de donn\u00e9es donne les disponibilit\u00e9s en temps r\u00e9el des stations Cristolib (Cr\u00e9teil) et V\u00e9lO2 (Cergy Pontoise). La mise \u00e0 jour est faite \u00e0 la minute. Donn\u00e9es d'accessibilit\u00e9 Pour avoir acc\u00e8s aux donn\u00e9es JCDECAUX en direct, acc\u00e9dez \u00e0 l'API sur https://developer.jcdecaux.com/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "position.lat",
+    "longitude": "position.lon",
+    "properties": {
+      "address": "address",
+      "banking": "banking",
+      "bike_stands": "bike_stands",
+      "bonus": "bonus",
+      "contract_name": "contract_name",
+      "name": "name",
+      "number": "number",
+      "status": "status"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.jcdecauxbikestationsdata.cc5540c0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stations de v\u00e9lo en libre service (V\u00e9lO2 et Cristolib) - Disponibilit\u00e9s en temps r\u00e9el",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "jcdecaux-bike-stations-data",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position",
+    "homepage": "https://data.iledefrance-mobilites.fr/explore/dataset/jcdecaux-bike-stations-data/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance-mobilites.fr",
+    "updateStrategy": "poll"
+  }
+}

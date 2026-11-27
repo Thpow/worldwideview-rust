@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/eco-counter-data-day/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es des comptages journaliers de v\u00e9los par capteur et localisation des sites de comptage jusque J-1 (veille d'aujourd'hui). La M\u00e9tropole Rouen Normandie d\u00e9ploie depuis plusieurs ann\u00e9es des compteurs v\u00e9los permanents pour \u00e9valuer le d\u00e9veloppement de la pratique cyclable. Les compteurs sont situ\u00e9s sur des pistes cyclables et dans certains couloirs bus ouverts aux v\u00e9los. Le comptage des trottinettes et des pi\u00e9tons est en cours d'int\u00e9gration et arrivera prochainement. Ce jeu de donn\u00e9es est charg\u00e9 quotidiennement via l'API de notre partenaire Eco Compteur. Une jointure a \u00e9t\u00e9 effectu\u00e9e avec le jeu de donn\u00e9es Comptage v\u00e9lo - Localisation des sites afin de r\u00e9cup\u00e9rer l'ensemble des informations descriptives du site de comptage. Le nombre de compteurs \u00e9volue au fur et \u00e0 mesure des am\u00e9nag",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "location.lat",
+    "longitude": "location.lon",
+    "properties": {
+      "annee": "annee",
+      "commune": "commune",
+      "counts": "counts",
+      "date_j": "date_j",
+      "id": "id",
+      "name": "name",
+      "photourl": "photourl",
+      "travel_mode": "travel_mode"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ecocounterdataday.e113e454",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Comptage v\u00e9lo \u2014 donn\u00e9es journali\u00e8res des compteurs de la M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "eco-counter-data-day",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/eco-counter-data-day/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/points-de-vente-partenaires-agrees-par-le-reseau-star/exports/json?limit=5000"
+  },
+  "description": " Liste des points de vente partenaires agr\u00e9\u00e9s par le r\u00e9seau STAR, comprenant notamment leur nom, leur localisation et leurs horaires d'ouverture. Les informations sur les horaires d'ouverture nous sont communiqu\u00e9es par les partenaires ponctuellement et ne peuvent \u00eatre garanties. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "adressenumero": "adressenumero",
+      "adressevoie": "adressevoie",
+      "codeinseecommune": "codeinseecommune",
+      "horaireslundi": "horaireslundi",
+      "id": "id",
+      "nom": "nom",
+      "nomcommune": "nomcommune",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointsdeventepartenairesagreesparler.2ecd94ad",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Points de vente partenaires agr\u00e9\u00e9s par le r\u00e9seau STAR",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "points-de-vente-partenaires-agrees-par-le-reseau-star",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/points-de-vente-partenaires-agrees-par-le-reseau-star/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

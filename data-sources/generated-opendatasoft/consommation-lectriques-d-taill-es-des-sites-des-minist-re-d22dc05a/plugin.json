@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/consommation-electriques-detaillees-des-sites-des-mef-sept2017-sept2018/exports/json?limit=5000"
+  },
+  "description": " Inventaire des sites du parc des Minist\u00e8res \u00e9conomiques et financiers avec leurs donn\u00e9es de consommation annuelles globales, du 1er septembre 2017 au 30 septembre 2018 En pi\u00e8ce jointe, le fichier source de l'inventaire les fichiers de consommation d\u00e9taill\u00e9s (\u00ab P10 \u00bb) au pas de 10 minutes. Le nom du fichier correspond \u00e0 la premi\u00e8re colonne du r\u00e9f\u00e9rentiel: \"REF PDL\" ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_site",
+    "latitude": "geocodage.lat",
+    "longitude": "geocodage.lon",
+    "properties": {
+      "code_postal": "code_postal",
+      "designation_du_ministere": "designation_du_ministere",
+      "direction_a_laquelle_est_rattache_le_site": "direction_a_laquelle_est_rattache_le_site",
+      "ndeg_voie": "ndeg_voie",
+      "nom_du_site": "nom_du_site",
+      "nombre": "nombre",
+      "ref_pdl": "ref_pdl",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.consommationelectriquesdetailleesdes.d22dc05a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Consommation \u00e9lectriques d\u00e9taill\u00e9es des sites des minist\u00e8res \u00e9conomiques financiers (sept 2017",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "consommation-electriques-detaillees-des-sites-des-mef-sept2017-sept2018",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geocodage",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/consommation-electriques-detaillees-des-sites-des-mef-sept2017-sept2018/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

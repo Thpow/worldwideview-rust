@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/etablissements-labellises-tourisme-et-handicap/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es, mis \u00e0 disposition par la Direction G\u00e9n\u00e9rale des Entreprises, fournit des informations depuis l'ann\u00e9e 2014 sur les \u00e9tablissements b\u00e9n\u00e9ficiant du label Tourisme &amp;, Handicap. Ce label est attribu\u00e9 aux professionnels du tourisme \u0153uvrant en faveur de l'accessibilit\u00e9 pour tous. Il a pour objectif d\u2019apporter une information objective et homog\u00e8ne sur l\u2019accessibilit\u00e9 des sites et des \u00e9quipements touristiques. Tourisme &amp;, Handicap prend en compte les quatre familles de handicaps (auditif, mental, moteur et visuel) et vise \u00e0 d\u00e9velopper une offre touristique adapt\u00e9e et int\u00e9gr\u00e9e \u00e0 l\u2019offre g\u00e9n\u00e9raliste. Pour obtenir cette marque, le prestataire doit s'engager dans une d\u00e9marche exigeante (crit\u00e8res pr\u00e9cis) et v\u00e9rifi\u00e9e tous les 5 ans (visite d'\u00e9valuation). Pour en savoir plus : h",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_professionnel",
+    "latitude": "coordonnees_geographiques.lat",
+    "longitude": "coordonnees_geographiques.lon",
+    "properties": {
+      "activite": "activite",
+      "adresse": "adresse",
+      "complement_d_adresse": "complement_d_adresse",
+      "docid": "docid",
+      "droit_d_utilisation_du_label": "droit_d_utilisation_du_label",
+      "filiere": "filiere",
+      "label": "label",
+      "nom_du_professionnel": "nom_du_professionnel"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etablissementslabellisestourismeetha.c3ca0a1b",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Etablissements labellis\u00e9s Tourisme et Handicap",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etablissements-labellises-tourisme-et-handicap",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geographiques",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/etablissements-labellises-tourisme-et-handicap/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

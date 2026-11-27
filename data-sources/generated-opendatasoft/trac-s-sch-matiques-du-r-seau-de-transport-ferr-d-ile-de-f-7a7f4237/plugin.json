@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance-mobilites.fr/api/v2/catalog/datasets/schema_trace-fer-pf/exports/json?limit=5000"
+  },
+  "description": " Couche sch\u00e9matique d\u00e9crivant le trac\u00e9 des lignes de Train, de RER et de Val (mais pas les lignes de m\u00e9tro, de tramways, et de funiculaire) ouvertes aux voyageurs en \u00cele-de-France (petit format). G\u00e9n\u00e9alogie Donn\u00e9e cr\u00e9\u00e9e pour Ile-de-France Mobilit\u00e9s \u00e0 partir des donn\u00e9es g\u00e9ographiques. Qualit\u00e9 L'emplacement des trac\u00e9s ferr\u00e9s n'a pas de valeur g\u00e9ographique. En revanche, le positionnement relatif des objets entre eux est respect\u00e9 autant que possible afin de permettre aux utilisateurs un rep\u00e9rage par rapport aux \u00e9l\u00e9ments connus. Autres couches sch\u00e9matiques disponibles Trac\u00e9s sch\u00e9matiques du r\u00e9seau de transport ferr\u00e9 d'Ile-de-France (grand format) Gares et stations du r\u00e9seau ferr\u00e9 sch\u00e9matique d'\u00cele-de-France (grand format) Trac\u00e9s sch\u00e9matiques du r\u00e9seau de transport ferr\u00e9 d'Ile-de-France (petit f",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "idrefliga",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "extcode": "extcode",
+      "fourche": "fourche",
+      "idrefliga": "idrefliga",
+      "ligne": "ligne",
+      "mode": "mode",
+      "mri": "mri"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.schematraceferpf.7a7f4237",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Trac\u00e9s sch\u00e9matiques du r\u00e9seau de transport ferr\u00e9 d'Ile-de-France (petit format)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "schema_trace-fer-pf",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance-mobilites.fr/explore/dataset/schema_trace-fer-pf/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance-mobilites.fr",
+    "updateStrategy": "poll"
+  }
+}

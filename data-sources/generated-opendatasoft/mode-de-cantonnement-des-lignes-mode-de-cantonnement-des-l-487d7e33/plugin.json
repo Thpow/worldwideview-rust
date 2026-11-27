@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/mode-de-cantonnement-des-lignes/exports/json?limit=5000"
+  },
+  "description": " \ud83d\udd39 Que repr\u00e9sente ce jeu de donn\u00e9es ? Ce jeu de donn\u00e9es d\u00e9crit le mode de cantonnement appliqu\u00e9 sur les lignes du R\u00e9seau Ferr\u00e9 National. Le cantonnement est un syst\u00e8me de signalisation qui permet d\u2019assurer l\u2019espacement entre les trains circulant dans le m\u00eame sens. Les modes recens\u00e9s comprennent : Les blocks automatiques (BAL et BAPR), Les blocks manuels (BM), Les cantonnements t\u00e9l\u00e9phoniques (CAPI et CT), Les transmissions voie-machine (TVM), L\u2019ETCS et d\u2019autres syst\u00e8mes. Sur une ligne, le mode de cantonnement correspond \u00e0 celui indiqu\u00e9 dans les renseignements techniques. Lorsqu\u2019il diff\u00e8re selon les voies, sa localisation est indiqu\u00e9e au point kilom\u00e9trique moyen. Les interruptions ponctuelles de cantonnement dans certaines gares ne sont pas prises en compte lorsque le m\u00eame syst\u00e8me est pr\u00e9sen",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "c_geo_d.lat",
+    "longitude": "c_geo_d.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "idgaia": "idgaia",
+      "lib_ligne": "lib_ligne",
+      "libelle": "libelle",
+      "pkd": "pkd",
+      "pkf": "pkf",
+      "rg_troncon": "rg_troncon",
+      "x_d_l93": "x_d_l93"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.modedecantonnementdeslignes.487d7e33",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Mode de cantonnement des lignes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mode-de-cantonnement-des-lignes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo_d",
+    "homepage": "https://data.sncf.com/explore/dataset/mode-de-cantonnement-des-lignes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

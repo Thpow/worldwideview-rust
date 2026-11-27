@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/etat-des-stations-de-metro-du-reseau-star-en-temps-reel/exports/json?limit=5000"
+  },
+  "description": " Etat des stations de m\u00e9tro du r\u00e9seau STAR en temps r\u00e9el, permettant de conna\u00eetre leur ouverture. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "etat": "etat",
+      "idligne": "idligne",
+      "idstation": "idstation",
+      "lastupdate": "lastupdate",
+      "nom": "nom",
+      "route_id": "route_id",
+      "stop_id": "stop_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etatdesstationsdemetrodureseaustaren.f6d35c63",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Etat des stations de m\u00e9tro du r\u00e9seau STAR en temps r\u00e9el",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etat-des-stations-de-metro-du-reseau-star-en-temps-reel",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/etat-des-stations-de-metro-du-reseau-star-en-temps-reel/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

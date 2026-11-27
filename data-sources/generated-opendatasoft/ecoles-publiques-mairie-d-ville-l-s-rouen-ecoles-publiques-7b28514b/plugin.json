@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/ecoles-publiques-dlr/exports/json?limit=5000"
+  },
+  "description": " La liste des \u00e9coles publiques (maternelles, \u00e9l\u00e9mentaires, coll\u00e8ges, lyc\u00e9es) sur le territoire de la ville de D\u00e9ville-l\u00e8s-rouen . Il consiste en une liste de points geo -localis\u00e9s et d\u2019informations utiles. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geom.lat",
+    "longitude": "geom.lon",
+    "properties": {
+      "adresse": "adresse",
+      "id": "id",
+      "insee": "insee",
+      "mail": "mail",
+      "nom": "nom",
+      "telephone": "telephone",
+      "type": "type",
+      "uai": "uai"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ecolespubliquesdlr.7b28514b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Ecoles publiques - Mairie D\u00e9ville-l\u00e8s-Rouen",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ecoles-publiques-dlr",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/ecoles-publiques-dlr/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

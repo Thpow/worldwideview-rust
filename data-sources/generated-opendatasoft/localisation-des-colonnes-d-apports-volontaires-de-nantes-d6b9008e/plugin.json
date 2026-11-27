@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_localisation-des-colonnes-apports-volontaires-de-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Localisation et caract\u00e9ristiques des colonnes d'apports volontaires correspondant aux colonnes enterr\u00e9es et a\u00e9riennes de Nantes M\u00e9tropole utilis\u00e9es pour la collecte des d\u00e9chets Ce jeu de donn\u00e9es recense les points d'apport volontaire (PAV) de d\u00e9chets m\u00e9nagers au sein du territoire de Nantes M\u00e9tropole. Il se compose des emplacements et des caract\u00e9ristiques des PAV a\u00e9riens et enterr\u00e9s. Ces donn\u00e9es sont r\u00e9guli\u00e8rement mises \u00e0 jour. Ces PAV sont destin\u00e9s \u00e0 la collecte des flux de d\u00e9chets m\u00e9nagers : verre, d\u00e9chets secs (recyclables) et ordures m\u00e9nag\u00e8res (hors d\u00e9chets alimentaires). Information : le mod\u00e8le de donn\u00e9es a \u00e9volu\u00e9 depuis le 27/07/2026. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "id_colonne": "id_colonne",
+      "id_colonne_ancien": "id_colonne_ancien",
+      "mot_directeur": "mot_directeur",
+      "type_colonne": "type_colonne",
+      "type_dechet": "type_dechet",
+      "volume_colonne": "volume_colonne",
+      "volume_fosse": "volume_fosse"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404localisationdescolonnesappo.d6b9008e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Localisation des colonnes d\u2019apports volontaires de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_localisation-des-colonnes-apports-volontaires-de-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_localisation-des-colonnes-apports-volontaires-de-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_disponibilite-temps-reel-velos-libre-service-naolib-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Disponibilit\u00e9 en temps r\u00e9el des v\u00e9los libre-service Naolib de Nantes M\u00e9tropole Le jeu de donn\u00e9es fournit la disponibilit\u00e9 des v\u00e9los en libre-service Naolib de Nantes M\u00e9tropole. Plus de 120 stations permettent d'acc\u00e9der \u00e0 plus de 1000 v\u00e9los. Les donn\u00e9es sont mises \u00e0 jour en temps r\u00e9el par l'op\u00e9rateur du service, la soci\u00e9t\u00e9 JC Decaux. Ces donn\u00e9es sont \u00e9galement directement accessibles sur le site JC Decaux destin\u00e9 aux d\u00e9veloppeurs : https://developer.jcdecaux.com/#/home . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "position.lat",
+    "longitude": "position.lon",
+    "properties": {
+      "address": "address",
+      "available_bike_stands": "available_bike_stands",
+      "available_bikes": "available_bikes",
+      "bike_stands": "bike_stands",
+      "last_update": "last_update",
+      "name": "name",
+      "number": "number",
+      "rental_methods": "rental_methods"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404disponibilitetempsreelvelos.5d57ac67",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Disponibilit\u00e9 temps r\u00e9el des v\u00e9los libre-service Naolib de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_disponibilite-temps-reel-velos-libre-service-naolib-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_disponibilite-temps-reel-velos-libre-service-naolib-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

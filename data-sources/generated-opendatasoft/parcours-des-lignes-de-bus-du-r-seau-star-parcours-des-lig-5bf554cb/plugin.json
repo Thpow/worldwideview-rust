@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/parcours-des-lignes-de-bus-du-reseau-star/exports/json?limit=5000"
+  },
+  "description": " Liste des parcours des lignes de bus du r\u00e9seau STAR, comprenant notamment leur nom, leurs directions et les arr\u00eats de terminus. Pour obtenir le d\u00e9tail des arr\u00eats parcourus pour un parcours donn\u00e9, veuillez consulter le jeu de donn\u00e9es \"Dessertes des parcours des lignes de bus du r\u00e9seau STAR\" en filtrant sur le parcours avec l'identifiant correspondant. L'ensemble des parcours principaux sont pr\u00e9sents dans le jeu de donn\u00e9es, ainsi qu'un grand nombre de parcours secondaires. Ce jeu de donn\u00e9es est amen\u00e9 \u00e0 s'enrichir au cours de l'ann\u00e9e 2017/2018. Note : A partir du 03/09, l'ensemble des lignes du r\u00e9seau r\u00e9gulier et scolaire (y compris 200 et Ts) auront au moins un parcours principal pr\u00e9sent\u00e9 dans ce jeu de donn\u00e9es. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomcourtligne",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code": "code",
+      "datedebutversion": "datedebutversion",
+      "datefinversion": "datefinversion",
+      "estversionactive": "estversionactive",
+      "id": "id",
+      "idligne": "idligne",
+      "nomcourtligne": "nomcourtligne",
+      "sens": "sens"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parcoursdeslignesdebusdureseaustar.5bf554cb",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Parcours des lignes de bus du r\u00e9seau STAR",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "parcours-des-lignes-de-bus-du-reseau-star",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/parcours-des-lignes-de-bus-du-reseau-star/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/plan-de-relance/exports/json?limit=5000"
+  },
+  "description": " Le minist\u00e8re de l\u2019Economie, des Finances et de la Relance met en ligne un outil de data visualisation des donn\u00e9es relatives aux projets industriels soutenus dans le cadre de France Relance Dans le cadre du plan \u00ab France Relance \u00bb pr\u00e9sent\u00e9 d\u00e9but septembre par le Gouvernement, l\u2019Etat mobilise des moyens exceptionnels pour soutenir les projets industriels. Des appels \u00e0 projets et guichets ont notamment \u00e9t\u00e9 lanc\u00e9s pour encourager l\u2019investissement industriel dans les territoires, relocaliser les industries dans des secteurs critiques, acc\u00e9l\u00e9rer la transition \u00e9cologique et la d\u00e9carbonation de l\u2019industrie. Cette d\u00e9marche de publication des donn\u00e9es s\u2019inscrit dans l\u2019esprit des recommandations du rapport Bothorel \u00ab Pour une politique publique de la donn\u00e9e \u00bb, remise au Premier ministre le 23 d\u00e9cembr",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_departement",
+    "latitude": "coordonnees_gps.lat",
+    "longitude": "coordonnees_gps.lon",
+    "properties": {
+      "code_postal": "code_postal",
+      "entreprise": "entreprise",
+      "mesure": "mesure",
+      "nom_commune": "nom_commune",
+      "nom_departement": "nom_departement",
+      "siren": "siren",
+      "type_entreprise": "type_entreprise",
+      "volet_relance": "volet_relance"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.planderelance.9bbb8994",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Plan de relance - Projets industriels \u2014 liste, g\u00e9olocalisation et description synth\u00e9tique des",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plan-de-relance",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_gps",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/plan-de-relance/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

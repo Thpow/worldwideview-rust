@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/art-de-vivre-entreprises-retenues/exports/json?limit=5000"
+  },
+  "description": "OpenDataSoft geospatial dataset.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle_naf",
+    "latitude": "geolocalisation_manuelle_de_l_etablissement.lat",
+    "longitude": "geolocalisation_manuelle_de_l_etablissement.lon",
+    "properties": {
+      "contact": "contact",
+      "description_fr": "description_fr",
+      "entreprise": "entreprise",
+      "expertise": "expertise",
+      "label_epv": "label_epv",
+      "labels": "labels",
+      "specialite": "specialite",
+      "website": "website"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.artdevivreentreprisesretenues.67021126",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Art de vivre - entreprises retenues",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "art-de-vivre-entreprises-retenues",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation_manuelle_de_l_etablissement",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/art-de-vivre-entreprises-retenues/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

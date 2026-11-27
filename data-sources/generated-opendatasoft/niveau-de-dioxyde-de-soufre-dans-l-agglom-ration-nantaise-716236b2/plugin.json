@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/323266205_niveau-dioxyde-soufre-agglomeration-nantaise/exports/json?limit=5000"
+  },
+  "description": " Niveaux moyens annuels de pollution par le dioxyde de soufre enregistr\u00e9s sur les stations de mesure de l'agglom\u00e9ration nantaise de 2005 \u00e0 2017 LE DIOXYDE DE SOUFRE Origines : le dioxyde de soufre provient g\u00e9n\u00e9ralement de la combinaison des impuret\u00e9s soufr\u00e9es des combustibles fossiles avec l'oxyg\u00e8ne de l'air, lors de leur combustion. Les proc\u00e9d\u00e9s de raffinage du p\u00e9trole rejettent aussi des produits soufr\u00e9s. \u00c9volutions temporelles : l'utilisation des chauffages en hiver accentue les concentrations de dioxyde de soufre. R\u00e9partition g\u00e9ographique : les zones sous les vents des \u00e9tablissements industriels \u00e9metteurs sont les plus touch\u00e9es par le dioxyde de soufre. Pour plus d'information : www.airpl.org ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_station",
+    "latitude": "position_wgs84.lat",
+    "longitude": "position_wgs84.lon",
+    "properties": {
+      "annee": "annee",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "moy_annuelle": "moy_annuelle",
+      "nom_station": "nom_station",
+      "objectif_qualite_moy_annuelle": "objectif_qualite_moy_annuelle",
+      "percentile_98_annuel": "percentile_98_annuel",
+      "typo": "typo"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.323266205niveaudioxydesoufreagglomer.716236b2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Niveau de dioxyde de soufre dans l'agglom\u00e9ration nantaise de 2005 \u00e0 2017",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "323266205_niveau-dioxyde-soufre-agglomeration-nantaise",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position_wgs84",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/323266205_niveau-dioxyde-soufre-agglomeration-nantaise/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

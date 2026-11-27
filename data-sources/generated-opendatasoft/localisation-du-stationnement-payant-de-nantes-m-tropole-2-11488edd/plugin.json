@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_localisation-du-stationnement-payant-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Emplacements de stationnement payant sur la commune de Nantes. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "space_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_pole": "code_pole",
+      "commune": "commune",
+      "pole_gestion": "pole_gestion",
+      "quartier": "quartier",
+      "shape_area": "shape_area",
+      "shape_length": "shape_length",
+      "space_id": "space_id",
+      "type_zone": "type_zone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404localisationdustationnement.11488edd",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Localisation du stationnement payant de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_localisation-du-stationnement-payant-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_localisation-du-stationnement-payant-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

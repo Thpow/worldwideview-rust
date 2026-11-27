@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/24440404_localisation-des-murs-disponibles-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Localisation des murs libres, peinture urbaine et libre expression Le Plan graff a \u00e9t\u00e9 initi\u00e9 par la Ville de Nantes en 2006. Il permettait de disposer de murs o\u00f9 graffer et de rendre visible la pratique du street-art, sans risquer la verbalisation. Retrouvez plus d'information sur la page suivante : https://metropole.nantes.fr/mes-services-mon-quotidien/pratiquer-la-peinture-urbaine-sur-les-murs-libres ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_mur",
+    "latitude": "coordonnee_gps.lat",
+    "longitude": "coordonnee_gps.lon",
+    "properties": {
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "dimension": "dimension",
+      "etat_mur": "etat_mur",
+      "localisation": "localisation",
+      "niveau_difficulte": "niveau_difficulte",
+      "nom_mur": "nom_mur",
+      "numero": "numero"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.24440404localisationdesmursdisponibl.acc2c810",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Murs libres, peinture urbaine et libre expression de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "24440404_localisation-des-murs-disponibles-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnee_gps",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/24440404_localisation-des-murs-disponibles-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

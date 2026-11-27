@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance-mobilites.fr/api/v2/catalog/datasets/offre-cumulee-bus-sur-les-troncons-routiers/exports/json?limit=5000"
+  },
+  "description": " Description : Couche g\u00e9ographique repr\u00e9sentant le r\u00e9seau routier emprunt\u00e9 par les lignes de bus commerciales r\u00e9guli\u00e8res autoris\u00e9es \u00e0 circuler par Ile-de-France Mobilit\u00e9s avec cumul du nombre de passages par jour.\u200b Pour trois types de jour (jour de semaine, samedi, dimanche), la couche permet d\u2019identifier les lignes de bus empruntant le tron\u00e7on routier consid\u00e9r\u00e9 avec cumul multi-lignes du nombre de passages et contribution au total de chacune des lignes.\u200b Ce jeu de donn\u00e9es est en lien avec les jeux de donn\u00e9es : \u200b Trac\u00e9s des lignes r\u00e9guli\u00e8res commerciales de bus en Ile-de-France pour ce qui est du trac\u00e9 des lignes. Date de validit\u00e9 des trac\u00e9s utilis\u00e9s : avril 2025\u200b R\u00e9f\u00e9rentiel des lignes de transport en commun d\u2019\u00eele-de-France - lignes actives et prochainement actives pour ce qui est de l\u2019id",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "departement_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "dim": "dim",
+      "id": "id",
+      "job": "job",
+      "ligc_dim": "ligc_dim",
+      "ligc_job": "ligc_job",
+      "ligc_sam": "ligc_sam",
+      "sam": "sam",
+      "st_length": "st_length"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.offrecumuleebussurlestronconsroutier.ce867eb1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Offre cumul\u00e9e Bus sur les tron\u00e7ons routiers",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "offre-cumulee-bus-sur-les-troncons-routiers",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance-mobilites.fr/explore/dataset/offre-cumulee-bus-sur-les-troncons-routiers/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance-mobilites.fr",
+    "updateStrategy": "poll"
+  }
+}

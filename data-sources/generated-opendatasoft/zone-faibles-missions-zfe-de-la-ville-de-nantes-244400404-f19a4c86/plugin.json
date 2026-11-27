@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_zfe-nantes/exports/json?limit=5000"
+  },
+  "description": " Zone \u00e0 faibles \u00e9missions (ZFE) de la Ville de Nantes Une Zone \u00e0 faibles \u00e9missions (ZFE) est un p\u00e9rim\u00e8tre dans lequel les v\u00e9hicules les plus polluants, (class\u00e9s selon leur vignette Crit\u2019Air), sont interdits de circuler. Cette zone \u00e0 faibles \u00e9missions est une obligation r\u00e9glementaire pour toute collectivit\u00e9 territoriale de plus de 150 000 habitants, d\u00e9finie par la loi Climat et r\u00e9silience de 2021. Toutes les collectivit\u00e9s territoriales concern\u00e9es doivent les mettre en place au 1er janvier 2025. Pour y circuler, vous devez avoir une vignette Crit\u2019Air. Celle-ci permet de savoir si votre v\u00e9hicule est concern\u00e9 par les interdictions de circulation. La ZFE de Nantes M\u00e9tropole restreint la circulation des lundi au vendredi en heures de pointe, c'est \u00e0 dire de 07:00 \u00e0 09:00 et de 16:00 \u00e0 19:00, aux",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "url_site_information",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_debut": "date_debut",
+      "date_fin": "date_fin",
+      "id": "id",
+      "pl_critair": "pl_critair",
+      "vp_critair": "vp_critair",
+      "vp_horaires": "vp_horaires",
+      "vul_critair": "vul_critair",
+      "vul_horaires": "vul_horaires"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404zfenantes.f19a4c86",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Zone \u00e0 faibles \u00e9missions (ZFE) de la Ville de Nantes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_zfe-nantes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_zfe-nantes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

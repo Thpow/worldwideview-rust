@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/agenda-metropole-rouen-normandie/exports/json?limit=5000"
+  },
+  "description": " Liste des \u00e9v\u00e9nements publics planifi\u00e9s sur le territoire de la M\u00e9tropole Rouen Normandie et publi\u00e9s dans le r\u00e9seau d'agendas OpenAgenda. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "location_name",
+    "latitude": "location_coordinates.lat",
+    "longitude": "location_coordinates.lon",
+    "properties": {
+      "canonicalurl": "canonicalurl",
+      "conditions_fr": "conditions_fr",
+      "description_fr": "description_fr",
+      "location_city": "location_city",
+      "longdescription_fr": "longdescription_fr",
+      "slug": "slug",
+      "title_fr": "title_fr",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.agendametropolerouennormandie.3d69cf2d",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Agenda de la M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "agenda-metropole-rouen-normandie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location_coordinates",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/agenda-metropole-rouen-normandie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

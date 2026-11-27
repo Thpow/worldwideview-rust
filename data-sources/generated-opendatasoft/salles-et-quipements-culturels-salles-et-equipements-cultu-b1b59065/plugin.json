@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/salles-et-equipements-culturels/exports/json?limit=5000"
+  },
+  "description": "Liste des salles et \u00e9quipements culturels pr\u00e9sents dans les communes de la M\u00e9tropole Rouen Normandie. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "result_name",
+    "latitude": "coordonnees_gps.lat",
+    "longitude": "coordonnees_gps.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_insee": "code_insee",
+      "commune_de_localisation": "commune_de_localisation",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "nom_de_l_equipement": "nom_de_l_equipement",
+      "result_label": "result_label",
+      "result_score": "result_score"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sallesetequipementsculturels.b1b59065",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Salles et \u00e9quipements culturels",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "salles-et-equipements-culturels",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_gps",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/salles-et-equipements-culturels/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

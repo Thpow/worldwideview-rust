@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_itineraires-nantes-metropole-temps-parcours/exports/json?limit=5000"
+  },
+  "description": " Indication des temps de parcours en minutes sur chaque itin\u00e9raire de Nantes M\u00e9tropole Ces m\u00eames temps de parcours sont affich\u00e9s sur les P.M.V. (Panneaux \u00e0 Messages Variables) dispos\u00e9s dans l\u2019agglom\u00e9ration. Les 2 premiers chiffres de l'identifiant de l'itin\u00e9raire correspondent au num\u00e9ro du PMV et le 3\u00e8me au num\u00e9ro d'itin\u00e9raire. Exemple, l'itin\u00e9raire 032 est le 2\u00e8me itin\u00e9raire affich\u00e9 sur le PMV 03. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_origine",
+    "latitude": "location.lat",
+    "longitude": "location.lon",
+    "properties": {
+      "adresse_origine": "adresse_origine",
+      "destination": "destination",
+      "horodatage": "horodatage",
+      "identifiant": "identifiant",
+      "temps": "temps",
+      "validite": "validite"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404itinerairesnantesmetropolet.d8816660",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Temps de parcours des itin\u00e9raires de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_itineraires-nantes-metropole-temps-parcours",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_itineraires-nantes-metropole-temps-parcours/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

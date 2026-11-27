@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/parcours-de-randonnee-metropole-rouen-normandie/exports/json?limit=5000"
+  },
+  "description": "Donn\u00e9es saisies par le service D\u00e9veloppement touristique et commerce. \u00c9galement disponibles sur le site Cirkwi.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_la_trace",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "auteur_s": "auteur_s",
+      "description": "description",
+      "gml_id": "gml_id",
+      "identifiant_trace": "identifiant_trace",
+      "image_cirkwi": "image_cirkwi",
+      "lien_cirkwi": "lien_cirkwi",
+      "nom_de_la_trace": "nom_de_la_trace",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parcoursderandonneemetropolerouennor.9814d29b",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Parcours de randonn\u00e9e - M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "parcours-de-randonnee-metropole-rouen-normandie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/parcours-de-randonnee-metropole-rouen-normandie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

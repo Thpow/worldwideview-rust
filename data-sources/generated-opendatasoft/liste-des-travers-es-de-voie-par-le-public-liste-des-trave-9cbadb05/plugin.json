@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/liste-des-traversees-de-voie-par-le-public/exports/json?limit=5000"
+  },
+  "description": " Liste des travers\u00e9es de voie par le public du R\u00e9seau Ferr\u00e9 National. Les travers\u00e9es sont signal\u00e9es par un pictogramme (PI), avec de la signal\u00e9tique (PP) ou par un autre \u00e9quipement (AU). Les \u00e9l\u00e9ments d\u2019infrastructure sont localis\u00e9s par projection sur la ligne correspondante. Les coordonn\u00e9es GPS propos\u00e9es sont celles de la projection de l\u2019objet sur la ligne. De ce fait, il peut y avoir un \u00e9cart avec la g\u00e9olocalisation de l\u2019objet. Lorsqu\u2019un \u00e9l\u00e9ment se trouve \u00e0 proximit\u00e9 de plusieurs lignes, il est projet\u00e9 sur les diff\u00e9rentes lignes. Quand un objet est projet\u00e9 sur une ligne qui n\u2019est plus exploit\u00e9e, la traduction de la localisation n\u2019est pas possible. Les coordonn\u00e9es sont une conversion des coordonn\u00e9es ferroviaires en Lambert 93 et en WGS84 (EPSG:3857). Derni\u00e8re mise \u00e0 jour : 28/03/2024 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "c_geo.lat",
+    "longitude": "c_geo.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "guid": "guid",
+      "idgaia": "idgaia",
+      "idreseau": "idreseau",
+      "lib_gare": "lib_gare",
+      "lib_ligne": "lib_ligne",
+      "libelle": "libelle",
+      "rg_troncon": "rg_troncon"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedestraverseesdevoieparlepublic.9cbadb05",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Liste des travers\u00e9es de voie par le public",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-traversees-de-voie-par-le-public",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo",
+    "homepage": "https://data.sncf.com/explore/dataset/liste-des-traversees-de-voie-par-le-public/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

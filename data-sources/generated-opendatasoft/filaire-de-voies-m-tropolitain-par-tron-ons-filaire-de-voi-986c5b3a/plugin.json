@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/filaire-de-voies-metropolitain-par-troncons/exports/json?limit=5000"
+  },
+  "description": "Tron\u00e7ons du graphe routier de la voirie m\u00e9tropolitaine (r\u00e9f\u00e9rentiel routier par tron\u00e7ons)",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gest_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "contresens": "contresens",
+      "gml_id": "gml_id",
+      "idarc": "idarc",
+      "idaxe": "idaxe",
+      "idterd": "idterd",
+      "idterg": "idterg",
+      "noord": "noord",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.filairedevoiesmetropolitainpartronco.986c5b3a",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Filaire de voies m\u00e9tropolitain par tron\u00e7ons",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "filaire-de-voies-metropolitain-par-troncons",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/filaire-de-voies-metropolitain-par-troncons/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/classification-darmement-des-voies/exports/json?limit=5000"
+  },
+  "description": " \ud83d\udd39 Que repr\u00e9sente ce jeu de donn\u00e9es ? Ce jeu de donn\u00e9es recense les voies du R\u00e9seau ferr\u00e9 national selon leur groupe Demaux, de 1 \u00e0 5. Cette classification contribue \u00e0 d\u00e9terminer les conditions d\u2019admission et de circulation des mat\u00e9riels moteurs en fonction notamment de l\u2019armement de la voie, du type de rail et, dans certains cas, du rayon de courbure. Les voies class\u00e9es dans les groupes 1 \u00e0 3 peuvent faire l\u2019objet de restrictions de tonnage et de vitesse, notamment lorsque leur rayon de courbure est faible. Les voies class\u00e9es dans les groupes 4 et 5 sont accessibles sans restriction aux mat\u00e9riels moteurs respectant les exigences r\u00e9glementaires applicables, sous r\u00e9serve de leur compatibilit\u00e9 avec les sections emprunt\u00e9es. \ud83d\udce6 Information sur le format Format : Shapefile (fichiers .shp, .dbf, ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "c_geo_d.lat",
+    "longitude": "c_geo_d.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "code_voie": "code_voie",
+      "demaux": "demaux",
+      "idgaia": "idgaia",
+      "nom_voie": "nom_voie",
+      "pkd": "pkd",
+      "pkf": "pkf",
+      "rg_troncon": "rg_troncon"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.classificationdarmementdesvoies.653748b4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Classification d'armement des voies",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "classification-darmement-des-voies",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo_d",
+    "homepage": "https://data.sncf.com/explore/dataset/classification-darmement-des-voies/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

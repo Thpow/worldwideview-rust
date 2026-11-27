@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_aires-livraison-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Localisation des emplacements r\u00e9serv\u00e9s \u00e0 la livraison sur voirie dans un secteur limit\u00e9 \u00e0 Nantes M\u00e9tropole. Ces donn\u00e9es font suite \u00e0 un inventaire des aires de stationnement en 2020 - 2021. Ces aires permettent l'enl\u00e8vement et la livraison de marchandises par les professionnels et facilitent le transport des marchandises en ville. Pour obtenir davantage d'informations, veuillez consulter la page relative aux disques de livraison Information : le mod\u00e8le de donn\u00e9es a \u00e9volu\u00e9 depuis le 16/07/2026. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_pole": "code_pole",
+      "commune": "commune",
+      "debattement": "debattement",
+      "gid": "gid",
+      "largeur": "largeur",
+      "longueur": "longueur",
+      "nombre_place": "nombre_place",
+      "quartier": "quartier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404aireslivraisonnantesmetropo.acb461a9",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Aires de livraison Naolib de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_aires-livraison-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_aires-livraison-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

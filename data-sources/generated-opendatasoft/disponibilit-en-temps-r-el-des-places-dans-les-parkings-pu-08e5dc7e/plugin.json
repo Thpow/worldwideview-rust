@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_parkings-publics-nantes-disponibilites/exports/json?limit=5000"
+  },
+  "description": " Nombre de places disponibles dans tous les parkings publics de Nantes Les valeurs possibles du champ \"Statut\" sont : Code Description Affichage 0 Invalide (comptage hors service) Neutre (affichage au noir) 1 Groupe parking ferm\u00e9 pour tous clients FERME 2 Groupe parking ferm\u00e9 au client horaires et ouvert pour les abonn\u00e9s (exemple : un parking ferm\u00e9 aux clients horaires la nuit ou le dimanche) ABONNES 5 Groupe parking ouvert \u00e0 tous les clients. Le nombre de places correspond au nombre de places destin\u00e9es aux clients horaires #Nombre de places# ou COMPLET ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "grp_nom",
+    "latitude": "location.lat",
+    "longitude": "location.lon",
+    "properties": {
+      "adresse": "adresse",
+      "grp_complet": "grp_complet",
+      "grp_disponible": "grp_disponible",
+      "grp_exploitation": "grp_exploitation",
+      "grp_horodatage": "grp_horodatage",
+      "grp_identifiant": "grp_identifiant",
+      "grp_nom": "grp_nom",
+      "grp_statut": "grp_statut"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404parkingspublicsnantesdispon.08e5dc7e",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Disponibilit\u00e9 en temps r\u00e9el des places dans les parkings publics Naolib de la ville de Nantes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_parkings-publics-nantes-disponibilites",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_parkings-publics-nantes-disponibilites/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

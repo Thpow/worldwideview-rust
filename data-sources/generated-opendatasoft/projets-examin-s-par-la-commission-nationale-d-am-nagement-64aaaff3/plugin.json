@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/tableau-doctrine-cnac-2026_carto-bcom/exports/json?limit=5000"
+  },
+  "description": " Cette base de donn\u00e9es recense l'ensemble des projets commerciaux examin\u00e9s par la Commission Nationale d'Am\u00e9nagement Commerciale en 2026, \u00e0 ce jour. Pour acc\u00e9der au d\u00e9tail des d\u00e9cisions et avis, rendez-vous sur entreprises.gouv.fr ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nombre_de_pistes_avant_projet",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "avis_cnac": "avis_cnac",
+      "commune": "commune",
+      "date_cnac": "date_cnac",
+      "enseigne_petitionnaire": "enseigne_petitionnaire",
+      "nature_du_projet": "nature_du_projet",
+      "ndeg_de_dossier": "ndeg_de_dossier",
+      "type_de_projet": "type_de_projet",
+      "type_de_recours": "type_de_recours"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tableaudoctrinecnac2026cartobcom.64aaaff3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Projets examin\u00e9s par la Commission Nationale d'Am\u00e9nagement Commerciale en 2026",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "tableau-doctrine-cnac-2026_carto-bcom",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/tableau-doctrine-cnac-2026_carto-bcom/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

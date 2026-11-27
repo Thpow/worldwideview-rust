@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/defibrillateurs-de-la-commune-de-franqueville-saint-pierre/exports/json?limit=5000"
+  },
+  "description": " Les donn\u00e9es fournissent la g\u00e9o-localisation pr\u00e9cise des D\u00e9fibrillateurs Automatis\u00e9s Externes (DAE) accessibles au public ainsi que les d\u00e9fibrillateurs accessibles dans les b\u00e2timents communaux. Sont mentionn\u00e9es les \u00e9ventuelles restrictions horaires d'acc\u00e8s lorsqu'ils sont plac\u00e9s dans des b\u00e2timents communaux. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "acc": "acc",
+      "acc_lib": "acc_lib",
+      "adr_num": "adr_num",
+      "adr_voie": "adr_voie",
+      "com_cp": "com_cp",
+      "com_insee": "com_insee",
+      "com_nom": "com_nom",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.defibrillateursdelacommunedefranquev.0ec27c2a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9fibrillateurs de la Commune de Franqueville-Saint-Pierre",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "defibrillateurs-de-la-commune-de-franqueville-saint-pierre",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/defibrillateurs-de-la-commune-de-franqueville-saint-pierre/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,4 +1,4 @@
-# Référentiel des points de vente
+# Référentiel des points de vente (data.iledefrance.fr)
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

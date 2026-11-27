@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/liste-des-passages-souterrains/exports/json?limit=5000"
+  },
+  "description": " \ud83d\udd39 Que repr\u00e9sente ce jeu de donn\u00e9es ? Ce jeu de donn\u00e9es recense les passages souterrains du R\u00e9seau Ferr\u00e9 National, correspondant aux ouvrages d\u2019art d\u2019une hauteur sup\u00e9rieure \u00e0 2 m\u00e8tres. Les passages souterrains font partie de la famille des ouvrages d\u2019arts du r\u00e9seau ferroviaire. Il permet de rep\u00e9rer ces infrastructures le long du r\u00e9seau ferroviaire. Les \u00e9l\u00e9ments sont localis\u00e9s par projection sur la ou les lignes ferroviaires correspondantes. Les coordonn\u00e9es propos\u00e9es repr\u00e9sentent donc la position de l\u2019objet sur la ligne et peuvent diff\u00e9rer de sa position g\u00e9ographique r\u00e9elle. Lorsqu\u2019un ouvrage est proche de plusieurs lignes, il peut \u00eatre repr\u00e9sent\u00e9 sur chacune d\u2019elles. Pour les lignes qui ne sont plus exploit\u00e9es, la localisation ne peut pas \u00eatre traduite. \ud83d\udce6 Information sur le format Format :",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "c_geo.lat",
+    "longitude": "c_geo.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "idgaia": "idgaia",
+      "idreseau": "idreseau",
+      "libelle": "libelle",
+      "obstacle": "obstacle",
+      "pk": "pk",
+      "rg_troncon": "rg_troncon",
+      "x_l93": "x_l93"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedespassagessouterrains.3d2d7d92",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Liste des passages souterrains",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-passages-souterrains",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo",
+    "homepage": "https://data.sncf.com/explore/dataset/liste-des-passages-souterrains/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

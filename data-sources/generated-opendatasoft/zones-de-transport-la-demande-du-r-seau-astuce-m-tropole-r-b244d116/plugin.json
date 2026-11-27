@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/zones-de-transport-a-la-demande-du-reseau-astuce-metropole-rouen-normandie/exports/json?limit=5000"
+  },
+  "description": " Liste des zones de transport \u00e0 la demande du r\u00e9seau Astuce de la M\u00e9tropole Rouen Normandie. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "geo_point_2d",
+    "latitude": "coordonnees_geo.lat",
+    "longitude": "coordonnees_geo.lon",
+    "properties": {
+      "date": "date",
+      "geo_point_2d": "geo_point_2d",
+      "geo_shape": "geo_shape",
+      "objectid": "objectid",
+      "type": "type",
+      "x": "x",
+      "y": "y",
+      "zone": "zone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonesdetransportalademandedureseauas.b244d116",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Zones de transport \u00e0 la demande du r\u00e9seau Astuce M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zones-de-transport-a-la-demande-du-reseau-astuce-metropole-rouen-normandie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geo",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/zones-de-transport-a-la-demande-du-reseau-astuce-metropole-rouen-normandie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_velocistes-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " V\u00e9locistes de Nantes M\u00e9tropole Les structures indiqu\u00e9es sont des enseignes sp\u00e9cialis\u00e9es, des magasins de sport disposant d'un rayon v\u00e9lo ou des associations. La majorit\u00e9 de ces structures r\u00e9alise \u00e9galement de la vente de mat\u00e9riels. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_enseigne",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune": "commune",
+      "description_offre_pro": "description_offre_pro",
+      "lien": "lien",
+      "mail": "mail",
+      "nom_enseigne": "nom_enseigne",
+      "objectid": "objectid",
+      "telephone": "telephone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404velocistesnantesmetropole.f1f3e8aa",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "V\u00e9locistes de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_velocistes-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_velocistes-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/boites-a-livres-dlr/exports/json?limit=5000"
+  },
+  "description": " La position des boites \u00e0 livres implant\u00e9es sur la commune de D\u00e9ville -l\u00e8s-rouen. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geom.lat",
+    "longitude": "geom.lon",
+    "properties": {
+      "adresse": "adresse",
+      "cp": "cp",
+      "geo_x": "geo_x",
+      "geo_y": "geo_y",
+      "id": "id",
+      "localisation": "localisation",
+      "nom": "nom",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.boitesalivresdlr.97b0835d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Bo\u00eetes \u00e0 livres - Mairie D\u00e9ville-l\u00e8s-Rouen",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "boites-a-livres-dlr",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/boites-a-livres-dlr/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

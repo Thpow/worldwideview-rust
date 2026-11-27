@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/aire-jeux-dlr/exports/json?limit=5000"
+  },
+  "description": " La liste des aires de jeux sur le territoire de D\u00e9ville-l\u00e8s-rouen . Il consiste en une liste de points geo -localis\u00e9s, accompagn\u00e9s d\u2019informations sur l\u2019accessibilit\u00e9, les \u00e2ges minimal et maximal pour acc\u00e9der aux jeux, la photo de l\u2019aire, etc. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geom.lat",
+    "longitude": "geom.lon",
+    "properties": {
+      "acc_pmr": "acc_pmr",
+      "adresse": "adresse",
+      "equipements": "equipements",
+      "horaires": "horaires",
+      "id": "id",
+      "informations": "informations",
+      "insee": "insee",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.airejeuxdlr.9c486cd5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Aire de jeux - Mairie D\u00e9ville-l\u00e8s-Rouen",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aire-jeux-dlr",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/aire-jeux-dlr/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

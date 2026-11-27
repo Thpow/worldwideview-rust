@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/bornes-irve-metropole-rouen-normandie/exports/json?limit=5000"
+  },
+  "description": "Liste des bornes de recharge pour v\u00e9hicules \u00e9lectriques g\u00e9r\u00e9es par la M\u00e9tropole Rouen Normandie. Ce document contient les informations n\u00e9cessaires \u00e0 l'identification de chacune des bornes ainsi qu'\u00e0 leur g\u00e9olocalisation.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geolocalisation.lat",
+    "longitude": "geolocalisation.lon",
+    "properties": {
+      "etiquette": "etiquette",
+      "id": "id",
+      "nb_bornes": "nb_bornes",
+      "nb_pdc": "nb_pdc",
+      "nom": "nom",
+      "operateur": "operateur",
+      "prop_infra": "prop_infra",
+      "puiss_max": "puiss_max"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bornesirvemetropolerouennormandie.f9acfa0f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Bornes IRVE M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bornes-irve-metropole-rouen-normandie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/bornes-irve-metropole-rouen-normandie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

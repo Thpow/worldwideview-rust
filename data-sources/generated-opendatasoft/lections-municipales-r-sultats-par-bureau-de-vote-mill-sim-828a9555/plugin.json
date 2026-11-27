@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/electionref-france-resultats-municipales-bureau-vote-millesime/exports/json?limit=5000"
+  },
+  "description": " Voix obtenues par chaque liste ou candidat aux \u00e9lections municipales, bureau de vote par bureau de vote, pour les deux tours des scrutins de 2014, 2020 et 2026, avec la nuance politique. Chaque ligne correspond \u00e0 une liste ou \u00e0 un candidat dans un bureau de vote pour un tour, avec ses voix et leur part parmi les inscrits et les suffrages exprim\u00e9s. Les effectifs de participation sont publi\u00e9s dans le jeu \u00ab Participation par bureau de vote \u00bb. Enrichissements Libell\u00e9 de la nuance politique et, pour 2026, son bloc politique. Commune, EPCI, d\u00e9partement et r\u00e9gion dans la g\u00e9ographie la plus r\u00e9cente. Localisation GPS du bureau de vote, pour environ 93 % des lignes. Pr\u00e9cisions Dans les petites communes, on vote pour des candidats individuels et chaque bulletin peut porter plusieurs noms : la somme ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "com_name_scrutin",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "annee": "annee",
+      "com_code_scrutin": "com_code_scrutin",
+      "id_bureau": "id_bureau",
+      "id_election": "id_election",
+      "numero_bureau": "numero_bureau",
+      "scrutin_code": "scrutin_code",
+      "tour": "tour",
+      "type_election": "type_election"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.electionreffranceresultatsmunicipale.828a9555",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "\u00c9lections municipales - R\u00e9sultats par bureau de vote - Mill\u00e9sim\u00e9 - France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "electionref-france-resultats-municipales-bureau-vote-millesime",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/electionref-france-resultats-municipales-bureau-vote-millesime/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

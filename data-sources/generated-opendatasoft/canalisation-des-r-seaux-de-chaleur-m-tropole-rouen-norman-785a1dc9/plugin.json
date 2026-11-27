@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/canalisation-des-reseaux-de-chaleur-metropole-rouen-normandie-2022/exports/json?limit=5000"
+  },
+  "description": "Emplacement des canalisations des diff\u00e9rents r\u00e9seaux de chaleur m\u00e9tropolitain. Ces raisons sont g\u00e9r\u00e9s par diff\u00e9rents d\u00e9l\u00e9gataires ou par notre service r\u00e9seau de chaleur. Ces canalisations sont donn\u00e9s \u00e0 titre informatif et ne se substitue pas a la r\u00e9alisation de demande de DT-DICT en cas de travaux",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee_de_pose_de_la_canalisation": "annee_de_pose_de_la_canalisation",
+      "classe_de_precision_du_reseau": "classe_de_precision_du_reseau",
+      "concessionnaire_du_reseau": "concessionnaire_du_reseau",
+      "gml_id": "gml_id",
+      "objectid": "objectid",
+      "plan_source_du_trace": "plan_source_du_trace",
+      "sens_de_la_canalisation": "sens_de_la_canalisation",
+      "type_de_reseau": "type_de_reseau"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.canalisationdesreseauxdechaleurmetro.785a1dc9",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Canalisation des r\u00e9seaux de chaleur - M\u00e9tropole Rouen Normandie - 2022",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "canalisation-des-reseaux-de-chaleur-metropole-rouen-normandie-2022",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/canalisation-des-reseaux-de-chaleur-metropole-rouen-normandie-2022/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

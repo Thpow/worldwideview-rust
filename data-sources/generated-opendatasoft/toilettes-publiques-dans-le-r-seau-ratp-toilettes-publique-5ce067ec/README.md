@@ -1,4 +1,4 @@
-# Toilettes publiques dans le réseau RATP
+# Toilettes publiques dans le réseau RATP (data.iledefrance.fr)
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

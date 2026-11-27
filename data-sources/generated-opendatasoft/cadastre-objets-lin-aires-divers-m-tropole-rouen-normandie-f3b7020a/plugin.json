@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/cadastre-objets-lineaires-divers-metropole-rouen-normandie-sage-cailly-aubette-r/exports/json?limit=5000"
+  },
+  "description": "**D\u00e9finition de la DGFIP** : De\u0301tail topographique line\u0301aire repre\u0301sente\u0301 par un signe conventionnel de type line\u0301aire permettant de documenter le plan cadastral et d'en ame\u0301liorer la lisibilite\u0301.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codcomm": "codcomm",
+      "gml_id": "gml_id",
+      "nom": "nom",
+      "objectid": "objectid",
+      "shape_length": "shape_length"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cadastreobjetslineairesdiversmetropo.f3b7020a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cadastre - Objets lin\u00e9aires divers - M\u00e9tropole Rouen Normandie / SAGE Cailly Aubette Robec",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cadastre-objets-lineaires-divers-metropole-rouen-normandie-sage-cailly-aubette-r",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/cadastre-objets-lineaires-divers-metropole-rouen-normandie-sage-cailly-aubette-r/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

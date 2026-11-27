@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_patrimoine-arbore-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Patrimoine arbor\u00e9 de Nantes M\u00e9tropole Nantes m\u00e9tropole et la ville de Nantes poss\u00e8dent un patrimoine arbor\u00e9 riche et diversifi\u00e9, qui est r\u00e9guli\u00e8rement inventori\u00e9 et diagnostiqu\u00e9 par le service Arbres et Canop\u00e9e de la Direction Nature et Jardins. Les donn\u00e9es pr\u00e9sent\u00e9es concernent les 83 500 \u00ab arbres d\u2019alignement \u00bb, situ\u00e9s sur l\u2019espace public de voirie des 24 communes de Nantes M\u00e9tropole et les 40 350 arbres situ\u00e9s sur le domaine ville de Nantes : parcs, jardins, \u00e9coles... Chaque emplacement d\u2019arbre est g\u00e9olocalis\u00e9 sous la forme d\u2019un objet ponctuel. Sur la plupart de ces emplacements se trouve un arbre qui est caract\u00e9ris\u00e9 par des informations descriptives (essence, dimensions, forme, stade de d\u00e9veloppement...). Les donn\u00e9es des autres emplacements sont en cours d\u2019acquisition et seront int\u00e9gr",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee_plantation": "annee_plantation",
+      "date_inventaire": "date_inventaire",
+      "id_emplacement": "id_emplacement",
+      "lib_espece": "lib_espece",
+      "lib_genre": "lib_genre",
+      "lib_hauteur_totale": "lib_hauteur_totale",
+      "lib_sous_espece": "lib_sous_espece",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404patrimoinearborenantesmetro.b31d6044",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Patrimoine arbor\u00e9 de Nantes M\u00e9tropole et de la Ville de Nantes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_patrimoine-arbore-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_patrimoine-arbore-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

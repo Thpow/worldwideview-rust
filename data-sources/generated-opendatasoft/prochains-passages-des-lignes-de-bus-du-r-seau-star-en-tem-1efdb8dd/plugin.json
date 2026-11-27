@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/prochains-passages-des-lignes-de-bus-du-reseau-star-en-temps-reel/exports/json?limit=5000"
+  },
+  "description": " Liste des prochains passages aux points d'arr\u00eats sur les lignes de bus du r\u00e9seau STAR en temps r\u00e9el, comprenant notamment l'heure de d\u00e9part et l'heure d'arriv\u00e9e. Attention : Concernant les lignes CHRONOSTAR, qui sont des lignes \u00e0 haut niveau de service, la promesse usager est un engagement de de respect d'intervalle entre deux passages de bus et non un horaire pr\u00e9cis de passage. L'information diffus\u00e9e doit tenir compte de cette sp\u00e9cificit\u00e9. 02/02/2017 : A la demande de Rennes M\u00e9tropole, pour des raisons de s\u00e9curit\u00e9, le num\u00e9ro de bus est d\u00e9sormais \"anonymis\u00e9\" dans ce jeu de donn\u00e9es. Vous pouvez donc suivre un v\u00e9hicule sur la journ\u00e9e mais il n'est plus possible de conna\u00eetre son num\u00e9ro de parc. 01/12/2025 : Ce jeu de donn\u00e9es devrait disparaitre dans les mois \u00e0 venir. Nous vous conseillons vi",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomcourtligne",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "arriveetheorique": "arriveetheorique",
+      "departtheorique": "departtheorique",
+      "destination": "destination",
+      "idarret": "idarret",
+      "idligne": "idligne",
+      "nomarret": "nomarret",
+      "nomcourtligne": "nomcourtligne",
+      "sens": "sens"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.prochainspassagesdeslignesdebusdures.1efdb8dd",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Prochains passages des lignes de bus du r\u00e9seau STAR en temps r\u00e9el",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "prochains-passages-des-lignes-de-bus-du-reseau-star-en-temps-reel",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/prochains-passages-des-lignes-de-bus-du-reseau-star-en-temps-reel/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

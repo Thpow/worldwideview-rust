@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_occupation-sol-2012-niveau-3-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Occupation du sol 2012 de niveau 3 de Nantes M\u00e9tropole L'occupation du sol est une base de donn\u00e9es qui d\u00e9crit la nature g\u00e9ographique du sol. Elle est constitu\u00e9e \u00e0 partir de l'Orthophotographie Nantes M\u00e9tropole de 2012. L'OCS 2012 est constitu\u00e9 de 3 niveaux (du moins d\u00e9taill\u00e9 au plus d\u00e9taill\u00e9) r\u00e9partis selon 5 grands types d'occupation du territoire qui sont : Territoires artificialis\u00e9s, Territoires agricoles, For\u00eats et milieux semi-naturels, Zones humides, Surfaces en eaux. Informations compl\u00e9mentaires : Le niveau 3 est le niveau de l\u00e9gende le plus d\u00e9taill\u00e9. C'est le niveau qui est constitu\u00e9 en premier et qui est la base pour la constitution des niveaux 1 et 2. l'Unit\u00e9 Minimale de Collecte est de 2000 m\u00b2 sauf pour les postes constituant les zones urbanis\u00e9es li\u00e9es \u00e0 l'habitat o\u00f9 elle est d",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "idobj",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "c_niveau": "c_niveau",
+      "hex_color": "hex_color",
+      "idobj": "idobj",
+      "l_niveau": "l_niveau",
+      "source": "source",
+      "surface": "surface"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404occupationsol2012niveau3nan.0c442173",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Occupation du sol 2012 de niveau 3 de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_occupation-sol-2012-niveau-3-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_occupation-sol-2012-niveau-3-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

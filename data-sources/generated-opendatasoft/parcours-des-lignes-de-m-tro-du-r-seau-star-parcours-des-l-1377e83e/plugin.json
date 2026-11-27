@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/parcours-des-lignes-de-metro-du-reseau-star/exports/json?limit=5000"
+  },
+  "description": " Liste des parcours des lignes de m\u00e9tro du r\u00e9seau STAR, comprenant notamment leur nom, leurs directions et les arr\u00eats de terminus. Pour obtenir le d\u00e9tail des arr\u00eats parcourus pour un parcours donn\u00e9, veuillez consulter le jeu de donn\u00e9es \"Dessertes des parcours des lignes de m\u00e9tro du r\u00e9seau STAR\" en filtrant sur le parcours avec l'identifiant correspondant. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomcourtligne",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code": "code",
+      "id": "id",
+      "idligne": "idligne",
+      "libellecourt": "libellecourt",
+      "nomcourtligne": "nomcourtligne",
+      "sens": "sens",
+      "senscommercial": "senscommercial",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parcoursdeslignesdemetrodureseaustar.1377e83e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Parcours des lignes de m\u00e9tro du r\u00e9seau STAR",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "parcours-des-lignes-de-metro-du-reseau-star",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/parcours-des-lignes-de-metro-du-reseau-star/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

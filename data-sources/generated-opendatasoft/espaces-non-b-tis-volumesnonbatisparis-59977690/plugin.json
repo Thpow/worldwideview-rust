@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/volumesnonbatisparis/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9e vecteur qui d\u00e9crit les espaces non b\u00e2tis int\u00e9rieurs au parcellaire. Vous trouverez en pi\u00e8ce jointe une notice explicative du jeu de donn\u00e9es ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "c_nat_nb",
+    "latitude": "geom_x_y.lat",
+    "longitude": "geom_x_y.lon",
+    "properties": {
+      "c_nat_nb": "c_nat_nb",
+      "c_src": "c_src",
+      "l_nat_nb": "l_nat_nb",
+      "l_src": "l_src",
+      "m2": "m2",
+      "n_ar": "n_ar",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.volumesnonbatisparis.59977690",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Espaces non b\u00e2tis",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "volumesnonbatisparis",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom_x_y",
+    "homepage": "https://opendata.paris.fr/explore/dataset/volumesnonbatisparis/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

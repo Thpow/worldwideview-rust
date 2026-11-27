@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/fermeture-reseau-cuivre/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es issu du fichier trajectoire d'Orange sur la fermeture du r\u00e9seau cuivre alimente le module de recherche \u00e0 la commune du site d'information de l'Etat : La fermeture du r\u00e9seau cuivre dans votre commune | economie.gouv.fr . Il permet \u00e9galement aux diff\u00e9rents acteurs d'avoir une vision d'ensemble sur les dates de fermeture au niveau r\u00e9gional, d\u00e9partemental et communal. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "code_postal": "code_postal",
+      "commune_et_cp": "commune_et_cp",
+      "departement": "departement",
+      "fermeture_commerciale": "fermeture_commerciale",
+      "fermeture_technique": "fermeture_technique",
+      "nom_commune": "nom_commune",
+      "region": "region"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fermeturereseaucuivre.09022c9a",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Fermeture du r\u00e9seau cuivre",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fermeture-reseau-cuivre",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/fermeture-reseau-cuivre/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

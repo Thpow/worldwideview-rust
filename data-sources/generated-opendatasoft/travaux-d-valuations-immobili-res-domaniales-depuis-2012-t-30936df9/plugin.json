@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/travaux-devaluations-immobilieres-domaniales/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es pr\u00e9sente le nombre d\u2019\u00e9valuations immobili\u00e8res r\u00e9alis\u00e9es par les services du Domaine, sur une ann\u00e9e civile, par type des services consultants, par d\u00e9partement d\u2019intervention, par type d\u2019\u00e9valuation r\u00e9alis\u00e9e : en valeur v\u00e9nale ou en valeur locative. Le fichier \"Descriptif_Donn\u00e9e_Eval.pdf\" pr\u00e9sente le contexte de la r\u00e9alisation des \u00e9valuations immobili\u00e8res par les services du domaine, pr\u00e9sente et d\u00e9crit les diff\u00e9rentes variables, pr\u00e9sente les \u00e9ventuelles ruptures historiques. Th\u00e8me : Travaux d\u2019\u00e9valuations immobili\u00e8res, en valeur v\u00e9nale ou locative, r\u00e9alis\u00e9es par les services du Domaine R\u00e9f\u00e9rences : STY ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "dep_code",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee_reference": "annee_reference",
+      "dep_code": "dep_code",
+      "dep_ncc": "dep_ncc",
+      "dep_nccenr": "dep_nccenr",
+      "vv_autres_orga": "vv_autres_orga",
+      "vv_collec_loc": "vv_collec_loc",
+      "vv_etat": "vv_etat",
+      "vv_safer": "vv_safer"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.travauxdevaluationsimmobilieresdoman.30936df9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Travaux d\u2019\u00e9valuations immobili\u00e8res domaniales depuis 2012",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "travaux-devaluations-immobilieres-domaniales",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/travaux-devaluations-immobilieres-domaniales/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

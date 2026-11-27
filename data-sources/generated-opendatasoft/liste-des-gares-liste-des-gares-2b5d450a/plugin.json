@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/liste-des-gares/exports/json?limit=5000"
+  },
+  "description": " \ud83d\udd39 Que repr\u00e9sente ce jeu de donn\u00e9es ? Ce jeu de donn\u00e9es recense les gares du R\u00e9seau Ferr\u00e9 National et pr\u00e9cise leur type : gare voyageurs ou gare de fret. Les \u00e9l\u00e9ments d\u2019infrastructure sont localis\u00e9s par projection sur la ou les lignes ferroviaires correspondantes. Les coordonn\u00e9es propos\u00e9es repr\u00e9sentent donc la position de l\u2019objet sur la ligne et peuvent diff\u00e9rer de sa position g\u00e9ographique r\u00e9elle. Lorsqu\u2019une gare se trouve \u00e0 proximit\u00e9 de plusieurs lignes, elle peut \u00eatre repr\u00e9sent\u00e9e sur chacune d\u2019elles. \ud83d\udce6 Information sur le format Format : Shapefile (fichiers .shp, .dbf, .shx, .prj). G\u00e9om\u00e9trie : Lignes (LineString ou MultiLineString). Syst\u00e8me de coordonn\u00e9es : Lambert 93 et WGS84 (EPSG : 3857). \ud83c\udfaf Utilisations pr\u00e9conis\u00e9es et non conseill\u00e9es \u2705 Pr\u00e9conis\u00e9 : Cartographier les gares voyageurs et l",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "c_geo.lat",
+    "longitude": "c_geo.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "code_uic": "code_uic",
+      "commune": "commune",
+      "fret": "fret",
+      "libelle": "libelle",
+      "pk": "pk",
+      "rg_troncon": "rg_troncon",
+      "voyageurs": "voyageurs"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedesgares.2b5d450a",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Liste des gares",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-gares",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo",
+    "homepage": "https://data.sncf.com/explore/dataset/liste-des-gares/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

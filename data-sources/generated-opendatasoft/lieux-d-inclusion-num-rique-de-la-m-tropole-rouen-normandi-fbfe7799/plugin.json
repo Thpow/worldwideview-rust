@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/lieux-d-inclusion-numerique/exports/json?limit=5000"
+  },
+  "description": " Ces donn\u00e9es sont issues de la cartographie nationale des lieux de m\u00e9diation num\u00e9rique qui s\u2019inscrit dans le premier axe du volet \u00ab inclusion num\u00e9rique \u00bb du Plan France Relance avec pour objectif la structuration et l\u2019outillage de la fili\u00e8re de l\u2019inclusion num\u00e9rique. Ce jeu de donn\u00e9es permet d\u2019identifier sur le territoire de la M\u00e9tropole Rouen Normandie les structures de m\u00e9diation num\u00e9rique suivantes : Structures accueillant des Conseillers Num\u00e9riques France Service - CNFS (avec la possibilit\u00e9 de prendre RDV aupr\u00e8s de conseillers num\u00e9riques) Structures labellis\u00e9es France Services Structures labellis\u00e9es Aidants Connect Structures labellis\u00e9es Pass Num\u00e9rique Structures de m\u00e9diation num\u00e9riques en dehors des labellisations nationales Mais \u00e9galement toute l'offre de services de ces structures de",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geopoint.lat",
+    "longitude": "geopoint.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "id": "id",
+      "nom": "nom",
+      "pivot": "pivot",
+      "services": "services",
+      "typologie": "typologie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lieuxdinclusionnumerique.fbfe7799",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Lieux d'inclusion num\u00e9rique de la M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lieux-d-inclusion-numerique",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geopoint",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/lieux-d-inclusion-numerique/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/equipements-sportifs-dlr/exports/json?limit=5000"
+  },
+  "description": " Les donn\u00e9es g\u00e9olocalis\u00e9es permettant de dresser l'inventaire et de cartographier les \u00e9quipements sportifs implant\u00e9s sur la commune de D\u00e9ville-l\u00e8s-Rouen . L\u2019id\u00e9e est de se rapprocher du format d\u00e9finit par la base de donn\u00e9es Data ES du gouvernement accessible su r le site https://equipements.sports.gouv.fr/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_equipement_sportif",
+    "latitude": "coordonneesxy.lat",
+    "longitude": "coordonneesxy.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "identifiant_rnb": "identifiant_rnb",
+      "insee": "insee",
+      "nom_equipement_sportif": "nom_equipement_sportif",
+      "num_equipement_sportif": "num_equipement_sportif",
+      "site_internet": "site_internet",
+      "telephone": "telephone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.equipementssportifsdlr.ed09e6b0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Equipements sportifs - Mairie D\u00e9ville-l\u00e8s-rouen",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "equipements-sportifs-dlr",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonneesxy",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/equipements-sportifs-dlr/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

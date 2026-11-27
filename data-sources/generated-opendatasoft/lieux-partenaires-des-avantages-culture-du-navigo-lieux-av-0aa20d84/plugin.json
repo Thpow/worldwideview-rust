@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance-mobilites.fr/api/v2/catalog/datasets/lieux-avantages-cultures-navigo/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es liste l\u2019ensemble des lieux culturels o\u00f9 les d\u00e9tenteurs d\u2019un abonnement Navigo (Mois, Annuel, Senior, imagine R et Libert\u00e9 +) en cours de validit\u00e9, peuvent b\u00e9n\u00e9ficier d\u2019un avantage culture (r\u00e9duction tarifaire ou service exclusif). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_lieu",
+    "latitude": "geopoint.lat",
+    "longitude": "geopoint.lon",
+    "properties": {
+      "adresse": "adresse",
+      "avantage_tarifaire_service": "avantage_tarifaire_service",
+      "discipline": "discipline",
+      "discipline_masquee": "discipline_masquee",
+      "nom_du_lieu": "nom_du_lieu",
+      "numero_siret": "numero_siret",
+      "offre": "offre",
+      "type_d_avantage": "type_d_avantage"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lieuxavantagesculturesnavigo.0aa20d84",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Lieux partenaires des avantages culture du Navigo",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lieux-avantages-cultures-navigo",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geopoint",
+    "homepage": "https://data.iledefrance-mobilites.fr/explore/dataset/lieux-avantages-cultures-navigo/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance-mobilites.fr",
+    "updateStrategy": "poll"
+  }
+}

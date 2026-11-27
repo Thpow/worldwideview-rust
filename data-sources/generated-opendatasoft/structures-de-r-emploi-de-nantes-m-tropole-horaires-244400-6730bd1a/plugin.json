@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_structures-re-emploi-nantes-metropole-horaires/exports/json?limit=5000"
+  },
+  "description": " Horaires d'ouveture des structures de r\u00e9-emploi de Nantes M\u00e9tropole Les horaires sont class\u00e9s en deux cat\u00e9gories : les ouvertures dites normales qui sont sch\u00e9matis\u00e9es en \u00ab semaine type d'ouverture \u00bb du lundi au dimanche, les exceptions (ouverture ou fermeture) qui, \u00e0 une date donn\u00e9e, annulent et remplacent l'ouverture dite normale de la structure. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_debut": "date_debut",
+      "date_exception": "date_exception",
+      "date_fin": "date_fin",
+      "idobj": "idobj",
+      "jour": "jour",
+      "nom": "nom",
+      "nom_periode": "nom_periode",
+      "periode": "periode"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404structuresreemploinantesmet.6730bd1a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Structures de r\u00e9-emploi de Nantes M\u00e9tropole - Horaires",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_structures-re-emploi-nantes-metropole-horaires",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_structures-re-emploi-nantes-metropole-horaires/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

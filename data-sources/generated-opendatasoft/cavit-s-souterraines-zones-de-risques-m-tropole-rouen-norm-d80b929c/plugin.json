@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/cavites-souterraines-zones-de-risques-metropole-rouen-normandie/exports/json?limit=5000"
+  },
+  "description": " Zones de risques li\u00e9es \u00e0 la pr\u00e9sence d'indices de cavit\u00e9s souterraines sur le territoire de la M\u00e9tropole Rouen Normandie. Zone de risque est une des couches composant la BD cavit\u00e9s de la M\u00e9tropole Rouen Normandie. L\u2019information sur la pr\u00e9sence potentielle de cavit\u00e9 repose sur plusieurs sources diff\u00e9rentes. Il s\u2019agit d\u2019une information vivante qui \u00e9volue au fur et \u00e0 mesure des \u00e9v\u00e9nements survenus sur le territoire et des \u00e9tudes g\u00e9ologiques men\u00e9es. Les principales sources d\u2019information pour recenser les indices de pr\u00e9sence de cavit\u00e9s souterraines sont : Les archives anciennes communales ou d\u00e9partementales, Les photos a\u00e9riennes anciennes, Les visites de terrain permettant de rep\u00e9rer les affaissements ou effondrements de terrain et les \u00e9l\u00e9ments particulier du paysage pouvant laisser penser \u00e0 l",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "gml_id": "gml_id",
+      "id_zone_risque": "id_zone_risque",
+      "insee": "insee",
+      "objectid": "objectid",
+      "shape_area": "shape_area",
+      "shape_length": "shape_length"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cavitessouterraineszonesderisquesmet.d80b929c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cavit\u00e9s souterraines - Zones de risques - M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cavites-souterraines-zones-de-risques-metropole-rouen-normandie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/cavites-souterraines-zones-de-risques-metropole-rouen-normandie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

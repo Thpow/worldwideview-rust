@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/comptages-et-enquetes-sur-le-reseau-routier/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9es de campagnes d'enqu\u00eates et de comptages routiers. Elles se composent de : Donn\u00e9es de campagnes d'enqu\u00eates et de comptages routiers. Elles se composent de : Comptage ponctuel en section : Campagnes de comptages du trafic sur un tron\u00e7on de voirie. Comptages r\u00e9alis\u00e9s ponctuellement selon les besoins des services. La dur\u00e9e des campagnes est de g\u00e9n\u00e9ralement 1 semaine et n'exc\u00e8de pas 3 semaines. La donn\u00e9e est mise \u00e0 jour tous les jours suivant l'arriv\u00e9e des campagnes. Pour plus de d\u00e9tails consulter le service gestionnaire de la donn\u00e9e. Comptage ponctuel directionnel sur carrefour : Campagnes de comptages sur un carrefour et d\u00e9taillant les flux s'y d\u00e9pla\u00e7ant. Comptages de trafic r\u00e9alis\u00e9s ponctuellement selon les besoins des services. La donn\u00e9e est mise \u00e0 jour tous les jours suivant l'arr",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "type",
+    "latitude": "geopoint.lat",
+    "longitude": "geopoint.lon",
+    "properties": {
+      "annee": "annee",
+      "commune": "commune",
+      "commune_insee": "commune_insee",
+      "gestionnaire": "gestionnaire",
+      "id_sig": "id_sig",
+      "type": "type",
+      "type_details": "type_details",
+      "voie_rue": "voie_rue"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.comptagesetenquetessurlereseauroutie.c415e130",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Comptages et enqu\u00eates sur le r\u00e9seau routier de la M\u00e9tropole Rouen Normandie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "comptages-et-enquetes-sur-le-reseau-routier",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geopoint",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/comptages-et-enquetes-sur-le-reseau-routier/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/topologie-des-stations-le-velo-star/exports/json?limit=5000"
+  },
+  "description": " Liste des stations de v\u00e9los en libre-service du r\u00e9seau STAR, comprenant notamment leur nom, le nombre d'emplacements et la g\u00e9olocalisation. Pour obtenir la disponibilit\u00e9 en temps r\u00e9el du nombre de v\u00e9los ou d'emplacements libres, ainsi que l'\u00e9tat de la station (ouverte ou ferm\u00e9e), veuillez consulter le jeu de donn\u00e9es \"Etat des stations de v\u00e9los en libre-service en temps r\u00e9el\". ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "adressenumero": "adressenumero",
+      "adressevoie": "adressevoie",
+      "code": "code",
+      "datedebutversion": "datedebutversion",
+      "datefinversion": "datefinversion",
+      "estversionactive": "estversionactive",
+      "id": "id",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.topologiedesstationslevelostar.c229a11d",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Topologie des stations de v\u00e9los en libre-service (data.rennesmetropole.fr)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "topologie-des-stations-le-velo-star",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/topologie-des-stations-le-velo-star/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

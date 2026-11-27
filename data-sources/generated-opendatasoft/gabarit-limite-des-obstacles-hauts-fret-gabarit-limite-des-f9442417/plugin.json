@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/gabarit-limite-des-obstacles-hauts-fret/exports/json?limit=5000"
+  },
+  "description": " Gabarit limite des obstacles hauts pour le Fret sur les lignes du R\u00e9seau Ferr\u00e9 National. Le gabarit indique la classification de la voie \u00e0 la fois pour le gabarit de chargement (c\u2019est-\u00e0-dire la limite d\u2019encombrement que doit respecter le couple wagon-chargement circulant sur la portion de voie d\u00e9crite) et pour le gabarit cin\u00e9matique (c\u2019est-\u00e0-dire le gabarit \u00e0 respecter par les constructeurs de mat\u00e9riel roulant). Sur ligne, il s\u2019agit de la valeur la plus restrictive accept\u00e9e sur toutes les voies de la portion. Ce jeu publie les donn\u00e9es en l\u2019\u00e9tat des bases \u00e0 la date de publication. Les coordonn\u00e9es g\u00e9ographiques sont une conversion des coordonn\u00e9es ferroviaires en Lambert 93 et en WGS84 (EPSG:3857). Dans certains cas, la transformation de la localisation ferroviaire en coordonn\u00e9es g\u00e9ographiqu",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "code_ligne",
+    "latitude": "c_geo_d.lat",
+    "longitude": "c_geo_d.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "gabfr": "gabfr",
+      "idgaia": "idgaia",
+      "lib_ligne": "lib_ligne",
+      "pkd": "pkd",
+      "pkf": "pkf",
+      "rg_troncon": "rg_troncon",
+      "x_d_l93": "x_d_l93"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.gabaritlimitedesobstacleshautsfret.f9442417",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Gabarit limite des obstacles hauts Fret",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "gabarit-limite-des-obstacles-hauts-fret",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "c_geo_d",
+    "homepage": "https://data.sncf.com/explore/dataset/gabarit-limite-des-obstacles-hauts-fret/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

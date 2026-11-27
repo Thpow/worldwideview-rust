@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/evenements-bibliotheques-municipales-rouen/exports/json?limit=5000"
+  },
+  "description": "Les \u00e9v\u00e9nements et animations du r\u00e9seau des biblioth\u00e8ques de Rouen : heures du conte, ateliers, conf\u00e9rences et rencontres, spectacles, expositions... ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geolocalisation.lat",
+    "longitude": "geolocalisation.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_insee": "code_insee",
+      "code_postal": "code_postal",
+      "date": "date",
+      "description": "description",
+      "jeu_de_donnees": "jeu_de_donnees",
+      "lieu": "lieu",
+      "titre_evenements": "titre_evenements"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.evenementsbibliothequesmunicipalesro.ea896a3e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Ev\u00e9nements biblioth\u00e8ques municipales Rouen",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "evenements-bibliotheques-municipales-rouen",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/evenements-bibliotheques-municipales-rouen/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

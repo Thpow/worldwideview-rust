@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/technical-georef-world-countries/exports/json?limit=5000"
+  },
+  "description": "Jeu de donn\u00e9es g\u00e9ographique des pays du monde, incluant les geoshapes des fronti\u00e8res. Ce jeu de donn\u00e9es technique entre dans la composition de fonds de carte sur data.economie.gouv.fr.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "official_name_country_english",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "iso_3166_3_area_code": "iso_3166_3_area_code",
+      "official_code_country": "official_code_country",
+      "official_name_country_english": "official_name_country_english",
+      "official_name_country_french": "official_name_country_french",
+      "official_name_country_german": "official_name_country_german",
+      "official_name_country_italian": "official_name_country_italian",
+      "official_name_country_spanish": "official_name_country_spanish",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.technicalgeorefworldcountries.aec9416a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Fronti\u00e8res mondiales",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "technical-georef-world-countries",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/technical-georef-world-countries/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

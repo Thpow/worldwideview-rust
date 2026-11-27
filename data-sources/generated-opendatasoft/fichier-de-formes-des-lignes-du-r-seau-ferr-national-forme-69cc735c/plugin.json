@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sncf.com/api/v2/catalog/datasets/formes-des-lignes-du-rfn/exports/json?limit=5000"
+  },
+  "description": " \ud83d\udd39 Que repr\u00e9sente ce jeu de donn\u00e9es ? Ce jeu de donn\u00e9es repr\u00e9sente l\u2019ensemble des lignes du R\u00e9seau ferr\u00e9 national, sous forme de trac\u00e9s g\u00e9ographiques utilisables dans un syst\u00e8me d\u2019information g\u00e9ographique (SIG). Chaque ligne est d\u00e9coup\u00e9e en tron\u00e7ons physiquement continus, d\u00e9limit\u00e9s par un point d\u2019origine et un point de fin. Lorsqu\u2019une ligne pr\u00e9sente une discontinuit\u00e9, elle est r\u00e9partie en plusieurs tron\u00e7ons, identifi\u00e9s selon un rang croissant. Le champ MNEMO indique le statut de chaque ligne, notamment : en projet, exploit\u00e9e, neutralis\u00e9e, transf\u00e9r\u00e9e en voie de service, ferm\u00e9e, retranch\u00e9e ou d\u00e9class\u00e9e. \ud83d\udce6 Information sur le format Format : Shapefile (fichiers .shp, .dbf, .shx, .prj). G\u00e9om\u00e9trie : Lignes (LineString ou MultiLineString). Syst\u00e8me de coordonn\u00e9es : Lambert-93 et WGS84 (EPSG : 3857",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_ligne": "code_ligne",
+      "libelle": "libelle",
+      "mnemo": "mnemo",
+      "mnemo_type": "mnemo_type",
+      "pk_debut_r": "pk_debut_r",
+      "pk_fin_r": "pk_fin_r",
+      "rg_troncon": "rg_troncon"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.formesdeslignesdurfn.69cc735c",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Fichier de formes des lignes du R\u00e9seau Ferr\u00e9 National",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "formes-des-lignes-du-rfn",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.sncf.com/explore/dataset/formes-des-lignes-du-rfn/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.sncf.com",
+    "updateStrategy": "poll"
+  }
+}

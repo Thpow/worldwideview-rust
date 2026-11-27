@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.economie.gouv.fr/api/v2/catalog/datasets/dgt-cartographie-des-services-economiques-pays/exports/json?limit=5000"
+  },
+  "description": "OpenDataSoft geospatial dataset.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_pays",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_pays_iso2": "code_pays_iso2",
+      "code_pays_iso3": "code_pays_iso3",
+      "id_antenne_responsable": "id_antenne_responsable",
+      "id_se_responsable": "id_se_responsable",
+      "id_ser_responsable": "id_ser_responsable",
+      "nom_pays": "nom_pays",
+      "nom_structure_responsable": "nom_structure_responsable"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dgtcartographiedesserviceseconomique.43de29b0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cartographie SER, SE, Antennes - Pays",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dgt-cartographie-des-services-economiques-pays",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.economie.gouv.fr/explore/dataset/dgt-cartographie-des-services-economiques-pays/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.economie.gouv.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_salles-nantes-disponibles-location/exports/json?limit=5000"
+  },
+  "description": " Caract\u00e9ristiques des salles de la ville de Nantes disponibles \u00e0 la location Les caract\u00e9ristiques fournies contiennent les d\u00e9tails des capacit\u00e9s des salles, les conditions d'acc\u00e8s, les \u00e9quipements disponibles et les coordonn\u00e9es permettant de prendre contact avec les services de la ville de Nantes. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_salle",
+    "latitude": "location.lat",
+    "longitude": "location.lon",
+    "properties": {
+      "id_salle": "id_salle",
+      "nom_cplet_lieu": "nom_cplet_lieu",
+      "nom_salle": "nom_salle",
+      "personne_debout": "personne_debout",
+      "personne_repas": "personne_repas",
+      "personne_reunion": "personne_reunion",
+      "scene": "scene",
+      "surface_scene": "surface_scene"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404sallesnantesdisponiblesloca.284e5823",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Salles de la ville de Nantes disponibles \u00e0 la location",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_salles-nantes-disponibles-location",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_salles-nantes-disponibles-location/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

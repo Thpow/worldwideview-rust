@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance-mobilites.fr/api/v2/catalog/datasets/traces-des-lignes-de-transport-en-commun-idfm/exports/json?limit=5000"
+  },
+  "description": " Liste et trac\u00e9s des lignes de transport en commun tir\u00e9es du GTFS. Une documentation sp\u00e9cifique est disponible sur les donn\u00e9es du GTFS. Elle permet de mieux appr\u00e9hender les donn\u00e9es GTFS, leur structure, les concepts m\u00e9tiers et les \u00e9ventuelles pr\u00e9cautions d'usage. Consulter la documentation sur les donn\u00e9es Ile-de-France Mobilit\u00e9s ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "route_short_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "id_ilico": "id_ilico",
+      "operatorname": "operatorname",
+      "route_color": "route_color",
+      "route_id": "route_id",
+      "route_long_name": "route_long_name",
+      "route_short_name": "route_short_name",
+      "route_type": "route_type",
+      "route_url": "route_url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tracesdeslignesdetransportencommunid.1f940650",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Trac\u00e9s des lignes de transport en commun d'\u00cele-de-France (source GTFS)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "traces-des-lignes-de-transport-en-commun-idfm",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance-mobilites.fr/explore/dataset/traces-des-lignes-de-transport-en-commun-idfm/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance-mobilites.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.metropole-rouen-normandie.fr/api/v2/catalog/datasets/stationnements-gratuits-publics-dlr/exports/json?limit=5000"
+  },
+  "description": " Liste des emplacements de stationnement gratuit public sur le territoire de la ville. Liste de points geo-localis\u00e9s, accompagn\u00e9s d\u2019informations sur le nombre de places disponibles et r\u00e9serv\u00e9es (PMR, etc.). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geom.lat",
+    "longitude": "geom.lon",
+    "properties": {
+      "adresse": "adresse",
+      "gratuit": "gratuit",
+      "id": "id",
+      "insee": "insee",
+      "nb_places": "nb_places",
+      "nom": "nom",
+      "type_usagers": "type_usagers",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationnementsgratuitspublicsdlr.aaf730a1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stationnements gratuits publics - Mairie D\u00e9ville-l\u00e8s-Rouen",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stationnements-gratuits-publics-dlr",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom",
+    "homepage": "https://data.metropole-rouen-normandie.fr/explore/dataset/stationnements-gratuits-publics-dlr/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.metropole-rouen-normandie.fr",
+    "updateStrategy": "poll"
+  }
+}

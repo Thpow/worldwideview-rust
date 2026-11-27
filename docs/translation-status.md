@@ -112,6 +112,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Header parity now includes the upstream brand lockup with logo, hub link, alpha badge, geospatial-intelligence subtitle, and a synchronized desktop time-window selector that refreshes dynamic plugins on changes.
 
+- Dynamic plugin host-globals pantry now exposes upstream-compatible `__WWV_HOST__` entries before bundle evaluation: vendored React 19/ReactDOM/jsx-runtime, Cesium, zustand, SDK tagged-property and SVG-icon helpers, a bridge-backed plugin-manager surface, local engine URL globals, and a minimal CameraStream host component.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

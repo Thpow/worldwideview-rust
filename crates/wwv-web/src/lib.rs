@@ -9218,6 +9218,20 @@ pub fn layer_entities_json(plugin_id: &str) -> JsValue {
         .unwrap_or(JsValue::NULL)
 }
 
+#[wasm_bindgen(js_name = layerEnabled)]
+pub fn layer_enabled(plugin_id: String) -> bool {
+    APP_STATE.with(|slot| {
+        slot.borrow().as_ref().is_some_and(|state| {
+            state
+                .borrow()
+                .store
+                .layers
+                .get(&plugin_id)
+                .is_some_and(|layer| layer.enabled)
+        })
+    })
+}
+
 #[wasm_bindgen(js_name = isPlaybackMode)]
 pub fn is_playback_mode() -> bool {
     APP_STATE.with(|slot| {

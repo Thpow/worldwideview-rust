@@ -354,6 +354,132 @@ new MutationObserver(() => window.WwvHlsPlayer.sweep()).observe(document.documen
 window.WwvPluginRuntime = {
   plugins: new Map(),
 
+
+  _hostGlobalsPromise: null,
+
+  async _injectHostGlobals() {
+    if (globalThis.__WWV_HOST__) return;
+    if (!this._hostGlobalsPromise) {
+      this._hostGlobalsPromise = Promise.all([
+        import("./vendor/react/react.bundle.mjs"),
+        import("./vendor/react/react-dom.bundle.mjs"),
+        import("./vendor/react/react-dom-client.bundle.mjs"),
+        import("./vendor/react/zustand.bundle.mjs"),
+      ]).then(([ReactModule, ReactDomModule, client, zustand]) => {
+        const React = ReactModule.default || ReactModule;
+        const ReactDOM = Object.assign({}, ReactDomModule, ReactDomModule.default || {}, {
+          createRoot: client.createRoot,
+          hydrateRoot: client.hydrateRoot,
+        });
+        const jsx = (type, props, key) => {
+          const config = { ...(props || {}) };
+          if (key !== undefined) config.key = key;
+          return React.createElement(type, config);
+        };
+        const jsxRuntime = { jsx, jsxs: jsx, Fragment: React.Fragment };
+        const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+        const renderStaticMarkup = (node) => {
+          if (node === null || node === undefined || typeof node === "boolean") return "";
+          if (typeof node === "string" || typeof node === "number") return escapeHtml(node);
+          if (Array.isArray(node)) return node.map(renderStaticMarkup).join("");
+          if (typeof node !== "object") return "";
+          const type = node.type;
+          const props = node.props || {};
+          if (type === React.Fragment) return renderStaticMarkup(props.children);
+          if (typeof type === "function") return renderStaticMarkup(type(props));
+          if (type && typeof type === "object" && typeof type.render === "function") {
+            return renderStaticMarkup(type.render(props, null));
+          }
+          if (typeof type !== "string") return "";
+          const attrs = [];
+          for (const [rawName, value] of Object.entries(props)) {
+            if (rawName === "children" || rawName === "dangerouslySetInnerHTML" || value === false || value === null || value === undefined) continue;
+            const name = rawName === "className" ? "class" : rawName === "htmlFor" ? "for" : rawName;
+            if (value === true) attrs.push(` ${name}`);
+            else attrs.push(` ${name}="${escapeHtml(value)}"`);
+          }
+          const inner = props.dangerouslySetInnerHTML?.__html ?? renderStaticMarkup(props.children);
+          return `<${type}${attrs.join("")}>${inner}</${type}>`;
+        };
+        const createSvgIconUrl = (Icon, opts = {}) => {
+          const {
+            background = true,
+            backgroundColor = "rgba(15, 23, 42, 0.85)",
+            size = 32,
+            ...iconProps
+          } = opts;
+          const innerSvg = renderStaticMarkup(React.createElement(Icon, { size, ...iconProps }));
+          if (!background) return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(innerSvg)}`;
+          const padding = 6;
+          const totalSize = size + padding * 2;
+          const center = totalSize / 2;
+          const radius = totalSize / 2 - 1;
+          const wrappedSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${totalSize}" height="${totalSize}" viewBox="0 0 ${totalSize} ${totalSize}"><circle cx="${center}" cy="${center}" r="${radius}" fill="${backgroundColor}" /><g transform="translate(${padding}, ${padding})">${innerSvg}</g></svg>`;
+          return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(wrappedSvg)}`;
+        };
+        const pluginRuntime = this;
+        const pluginManager = {
+          getPlugin(pluginId) {
+            const managed = pluginRuntime.plugins.get(pluginId);
+            return managed ? { plugin: managed.instance, enabled: true, context: managed.context } : undefined;
+          },
+          getAllPlugins() {
+            return [...pluginRuntime.plugins.values()].map((managed) => ({ plugin: managed.instance, enabled: true, context: managed.context }));
+          },
+          getEntities(pluginId) {
+            const entities = window.WwvWasmBridge?.layerEntitiesJson?.(pluginId);
+            return Array.isArray(entities) ? entities : [];
+          },
+          togglePlugin(pluginId) {
+            window.WwvWasmBridge?.agentAction?.({ action: "layer_toggle", pluginId, enabled: !window.WwvWasmBridge?.layerEnabled?.(pluginId) });
+          },
+        };
+        const CameraStream = (props) => {
+          const style = { width: "100%", height: "100%", border: 0, objectFit: "cover" };
+          let media = null;
+          if (props?.embedUrl) media = React.createElement("iframe", { src: props.embedUrl, style, allow: "autoplay; fullscreen" });
+          else if (props?.imageUrl) media = React.createElement("img", { src: props.imageUrl, alt: props.label || "Camera stream", style });
+          else if (props?.videoUrl) media = React.createElement("video", { src: props.videoUrl, style, controls: true, autoPlay: true, muted: true, playsInline: true });
+          return React.createElement("div", { className: "wwv-host-camera-stream" }, media || React.createElement("div", null, props?.label || "Camera stream unavailable"));
+        };
+        const WWVPluginSDK = {
+          createSvgIconUrl,
+          DEFAULT_ICON_SIZE: 32,
+          dtProp: (iso) => iso ? `datetime:${iso}` : null,
+          urlProp: (href) => href ? `url:${href}` : null,
+          imageProp: (src) => src ? `image:${src}` : null,
+          videoProp: (href) => href ? `video:${href}` : null,
+        };
+        const useStore = (selector) => {
+          const snapshot = {
+            entities: {},
+            layers: {},
+            timeRange: pluginRuntime._timeRange(),
+            currentTime: new Date(window.WwvWasmBridge?.currentTimeMillis?.() || Date.now()),
+          };
+          return typeof selector === "function" ? selector(snapshot) : snapshot;
+        };
+        globalThis.__WWV_HOST__ = {
+          React,
+          ReactDOM,
+          jsxRuntime,
+          WWVPluginSDK,
+          Cesium: window.Cesium,
+          Resium: {},
+          zustand,
+          useStore,
+          pluginManager,
+          CameraStream,
+        };
+        const engineUrl = `${window.location.protocol}//${window.location.host}`;
+        globalThis.__WWV_ENGINE_URL__ = engineUrl;
+        globalThis.__WWV_WS_ENGINE_URL__ = `${window.location.protocol === "https:" ? "wss:" : "ws:"}//${window.location.host}/api/stream`;
+        console.log("[HostGlobals] React and SDK injected for dynamic plugins");
+      });
+    }
+    await this._hostGlobalsPromise;
+  },
+
   registerPlugin(pluginId, plugin) {
     if (typeof pluginId === "string" && plugin) this.plugins.set(pluginId, plugin);
   },
@@ -457,6 +583,7 @@ window.WwvPluginRuntime = {
     if (!manifest || typeof manifest.entry !== "string" || !manifest.entry) {
       throw new Error("Manifest does not declare an entry module");
     }
+    await this._injectHostGlobals();
     const module = await import(/* webpackIgnore: true */ manifest.entry);
     const instance = this._instantiateModule(module, manifest.entry);
     if (manifest.id) instance.id = manifest.id;
@@ -638,6 +765,7 @@ import init, {
   updateSeederHealth,
   setLayerFetchedAt,
   layerEntitiesJson,
+  layerEnabled,
   pluginDataUpdate,
   pluginError,
   pluginSettingsJson,
@@ -678,6 +806,7 @@ init()
         updateSeederHealth,
         setLayerFetchedAt,
         layerEntitiesJson,
+        layerEnabled,
         pluginDataUpdate,
         pluginError,
         pluginSettingsJson,

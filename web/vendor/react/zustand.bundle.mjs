@@ -1,0 +1,3 @@
+/* esm.sh - zustand@5.0.14 */
+var S=t=>{let e,n=new Set,c=(o,a)=>{let s=typeof o=="function"?o(e):o;if(!Object.is(s,e)){let g=e;e=a??(typeof s!="object"||s===null)?s:Object.assign({},e,s),n.forEach(m=>m(e,g))}},u=()=>e,i={setState:c,getState:u,getInitialState:()=>f,subscribe:o=>(n.add(o),()=>n.delete(o))},f=e=t(c,u,i);return i},b=(t=>t?S(t):S);import r from"./react.bundle.mjs";var p=t=>t;function x(t,e=p){let n=r.useSyncExternalStore(t.subscribe,r.useCallback(()=>e(t.getState()),[t,e]),r.useCallback(()=>e(t.getInitialState()),[t,e]));return r.useDebugValue(n),n}var l=t=>{let e=b(t),n=c=>x(e,c);return Object.assign(n,e),n},k=(t=>t?l(t):l);export{k as create,b as createStore,x as useStore};
+//# sourceMappingURL=zustand.bundle.mjs.map

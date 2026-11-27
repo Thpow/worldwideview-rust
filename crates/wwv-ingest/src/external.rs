@@ -5,6 +5,7 @@ use crate::market_microstructure::{
     parse_coinbase_orderbook, parse_deribit_options, parse_ecb_fx, parse_kraken_orderbook,
 };
 use crate::news::parse_news_rss;
+use crate::sec_edgar::parse_sec_company_filings;
 use crate::support::{
     parse_auto_csv, parse_csv_records, parse_json_bytes, BytesParser, CsvRecordMapping, HttpSource,
     JsonRecordMapping,
@@ -291,6 +292,22 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 &context,
                 limit,
                 base_url.as_deref(),
+            ))
+        }));
+    }
+
+    if format == "sec-company-filings" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "sec-company-filings sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes).map_err(|error| {
+                IngestError::Malformed(format!("invalid SEC EDGAR JSON: {error}"))
+            })?;
+            Ok(parse_sec_company_filings(
+                &payload, &plugin_id, &context, limit,
             ))
         }));
     }

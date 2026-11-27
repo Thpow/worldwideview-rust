@@ -282,6 +282,27 @@ def rss_news_source(id_, name, description, url, category, anchor_label, latitud
     )
 
 
+
+
+def sec_company_filings_source(id_, name, cik, ticker, company, anchor_label, latitude,
+                               longitude, sector, keywords, related_layers,
+                               color="#c084fc"):
+    padded_cik = str(cik).zfill(10)
+    return contextualize(
+        manifest(
+            id_, name,
+            f"Official SEC EDGAR corporate filings for {company} ({ticker}): material 8-K events, annual/quarterly results, ownership disclosures, insider filings, offering documents, report dates, accession identifiers, and filing links for event-driven trading correlation.",
+            "economic", f"https://data.sec.gov/submissions/CIK{padded_cik}.json",
+            "sec-company-filings", 3600000, color, 30,
+            headers={"user-agent": "WorldWideView data integration contact@worldwideview.dev", "accept": "application/json"},
+            homepage=f"https://www.sec.gov/edgar/browse/?CIK={cik}&owner=exclude",
+            license_name="US SEC EDGAR public filing data",
+        ),
+        anchor_label, latitude, longitude, "corporate-filings", sector, keywords,
+        related_layers,
+    )
+
+
 NEWS_AND_TRADING_SOURCES = [
     manifest(
         "earth.gdelt-global-news-events", "GDELT Global Geolocated News Events",
@@ -846,6 +867,43 @@ NEWS_AND_TRADING_SOURCES.extend(GLOBAL_MARKET_NEWS_SOURCES)
 
 NEWS_AND_TRADING_SOURCES.extend(OFFICIAL_AND_DIRECT_NEWS_SOURCES)
 NEWS_AND_TRADING_SOURCES.append(treasury_yield_source())
+
+
+
+
+SEC_COMPANY_FILINGS_SPECS = [
+    ("earth.sec-aapl-filings", "SEC Apple Corporate Filings", 320193, "AAPL", "Apple Inc.", "Apple headquarters Cupertino", 37.334, -122.009, "technology-equity", ["AAPL", "technology", "earnings", "SEC"], ["earth.options-apple-aapl", "earth.keylevels-apple-aapl"]),
+    ("earth.sec-msft-filings", "SEC Microsoft Corporate Filings", 789019, "MSFT", "Microsoft Corp.", "Microsoft headquarters Redmond", 47.642, -122.131, "technology-equity", ["MSFT", "technology", "cloud", "SEC"], ["earth.options-microsoft-msft", "earth.keylevels-microsoft-msft"]),
+    ("earth.sec-nvda-filings", "SEC Nvidia Corporate Filings", 1045810, "NVDA", "NVIDIA Corp.", "Nvidia headquarters Santa Clara", 37.370, -121.963, "semiconductor-equity", ["NVDA", "semiconductors", "AI", "SEC"], ["earth.options-nvidia-nvda", "earth.keylevels-nvidia-nvda"]),
+    ("earth.sec-amzn-filings", "SEC Amazon Corporate Filings", 1018724, "AMZN", "Amazon.com Inc.", "Amazon headquarters Seattle", 47.622, -122.336, "technology-equity", ["AMZN", "e-commerce", "cloud", "SEC"], ["earth.options-amazon-amzn", "earth.keylevels-amazon-amzn"]),
+    ("earth.sec-meta-filings", "SEC Meta Corporate Filings", 1326801, "META", "Meta Platforms Inc.", "Meta headquarters Menlo Park", 37.484, -122.148, "technology-equity", ["META", "technology", "advertising", "SEC"], ["earth.options-meta-meta", "earth.keylevels-meta-meta"]),
+    ("earth.sec-googl-filings", "SEC Alphabet Corporate Filings", 1652044, "GOOGL", "Alphabet Inc.", "Alphabet headquarters Mountain View", 37.422, -122.084, "technology-equity", ["GOOGL", "technology", "advertising", "SEC"], ["earth.options-alphabet-googl", "earth.keylevels-alphabet-googl"]),
+    ("earth.sec-jpm-filings", "SEC JPMorgan Corporate Filings", 19617, "JPM", "JPMorgan Chase & Co.", "JPMorgan headquarters New York", 40.755, -73.975, "financial-equity", ["JPM", "banks", "credit", "SEC"], ["earth.options-jpmorgan-jpm", "earth.keylevels-jpmorgan-jpm"]),
+    ("earth.sec-cvx-filings", "SEC Chevron Corporate Filings", 93410, "CVX", "Chevron Corp.", "Chevron headquarters Houston", 29.760, -95.363, "energy-equity", ["CVX", "oil", "energy", "SEC"], ["earth.cftc-wti-crude-positioning", "earth.keylevels-wti-crude"]),
+    ("earth.sec-tsla-filings", "SEC Tesla Corporate Filings", 1318605, "TSLA", "Tesla Inc.", "Tesla headquarters Austin", 30.267, -97.743, "consumer-equity", ["TSLA", "electric-vehicles", "energy", "SEC"], ["earth.options-tesla-tsla", "earth.keylevels-tesla-tsla"]),
+    ("earth.sec-avgo-filings", "SEC Broadcom Corporate Filings", 1730168, "AVGO", "Broadcom Inc.", "Broadcom headquarters Palo Alto", 37.441, -122.143, "semiconductor-equity", ["AVGO", "semiconductors", "AI", "SEC"], ["earth.options-semiconductor-smh"]),
+    ("earth.sec-lly-filings", "SEC Eli Lilly Corporate Filings", 59478, "LLY", "Eli Lilly & Co.", "Eli Lilly headquarters Indianapolis", 39.768, -86.158, "healthcare-equity", ["LLY", "healthcare", "pharma", "SEC"], ["earth.options-healthcare-xlv"]),
+    ("earth.sec-amd-filings", "SEC AMD Corporate Filings", 2488, "AMD", "Advanced Micro Devices Inc.", "AMD headquarters Santa Clara", 37.389, -121.963, "semiconductor-equity", ["AMD", "semiconductors", "AI", "SEC"], ["earth.options-amd-amd", "earth.keylevels-amd-amd"]),
+    ("earth.sec-nflx-filings", "SEC Netflix Corporate Filings", 1065280, "NFLX", "Netflix Inc.", "Netflix headquarters Los Gatos", 37.235, -121.962, "technology-equity", ["NFLX", "streaming", "media", "SEC"], ["earth.options-netflix-nflx", "earth.keylevels-netflix-nflx"]),
+    ("earth.sec-cost-filings", "SEC Costco Corporate Filings", 909832, "COST", "Costco Wholesale Corp.", "Costco headquarters Issaquah", 47.530, -122.032, "consumer-equity", ["COST", "retail", "consumer", "SEC"], ["earth.options-consumer-staples-xlp"]),
+    ("earth.sec-wmt-filings", "SEC Walmart Corporate Filings", 104169, "WMT", "Walmart Inc.", "Walmart headquarters Bentonville", 36.372, -94.208, "consumer-equity", ["WMT", "retail", "consumer", "SEC"], ["earth.options-consumer-staples-xlp"]),
+    ("earth.sec-bac-filings", "SEC Bank of America Corporate Filings", 70858, "BAC", "Bank of America Corp.", "Bank of America headquarters Charlotte", 35.227, -80.843, "financial-equity", ["BAC", "banks", "credit", "SEC"], ["earth.options-financial-xlf"]),
+    ("earth.sec-v-filings", "SEC Visa Corporate Filings", 1403161, "V", "Visa Inc.", "Visa headquarters San Francisco", 37.774, -122.419, "financial-equity", ["V", "payments", "consumer-credit", "SEC"], ["earth.options-financial-xlf"]),
+    ("earth.sec-ma-filings", "SEC Mastercard Corporate Filings", 1141391, "MA", "Mastercard Inc.", "Mastercard headquarters Purchase", 41.044, -73.714, "financial-equity", ["MA", "payments", "consumer-credit", "SEC"], ["earth.options-financial-xlf"]),
+    ("earth.sec-unh-filings", "SEC UnitedHealth Corporate Filings", 731766, "UNH", "UnitedHealth Group Inc.", "UnitedHealth headquarters Minnetonka", 44.921, -93.467, "healthcare-equity", ["UNH", "healthcare", "insurance", "SEC"], ["earth.options-healthcare-xlv"]),
+    ("earth.sec-hd-filings", "SEC Home Depot Corporate Filings", 354950, "HD", "Home Depot Inc.", "Home Depot headquarters Atlanta", 33.749, -84.388, "consumer-equity", ["HD", "retail", "housing", "SEC"], ["earth.options-consumer-discretionary-xly"]),
+    ("earth.sec-pg-filings", "SEC Procter Gamble Corporate Filings", 80424, "PG", "Procter & Gamble Co.", "Procter and Gamble headquarters Cincinnati", 39.103, -84.512, "consumer-equity", ["PG", "consumer-staples", "SEC"], ["earth.options-consumer-staples-xlp"]),
+    ("earth.sec-ko-filings", "SEC Coca Cola Corporate Filings", 21344, "KO", "Coca-Cola Co.", "Coca-Cola headquarters Atlanta", 33.749, -84.388, "consumer-equity", ["KO", "consumer-staples", "beverages", "SEC"], ["earth.options-consumer-staples-xlp"]),
+    ("earth.sec-pfe-filings", "SEC Pfizer Corporate Filings", 78003, "PFE", "Pfizer Inc.", "Pfizer headquarters New York", 40.754, -73.989, "healthcare-equity", ["PFE", "healthcare", "pharma", "SEC"], ["earth.options-healthcare-xlv"]),
+    ("earth.sec-csco-filings", "SEC Cisco Corporate Filings", 858877, "CSCO", "Cisco Systems Inc.", "Cisco headquarters San Jose", 37.338, -121.890, "technology-equity", ["CSCO", "technology", "networking", "SEC"], ["earth.options-technology-xlk"]),
+    ("earth.sec-orcl-filings", "SEC Oracle Corporate Filings", 1341439, "ORCL", "Oracle Corp.", "Oracle headquarters Austin", 30.267, -97.743, "technology-equity", ["ORCL", "technology", "cloud", "SEC"], ["earth.options-technology-xlk"]),
+    ("earth.sec-mstr-filings", "SEC Strategy Corporate Filings", 1050446, "MSTR", "Strategy Inc.", "Strategy headquarters Tysons", 38.918, -77.231, "crypto-linked-equity", ["MSTR", "Bitcoin", "crypto", "SEC"], ["earth.options-microstrategy-mstr", "earth.keylevels-bitcoin"]),
+    ("earth.sec-pltr-filings", "SEC Palantir Corporate Filings", 1321655, "PLTR", "Palantir Technologies Inc.", "Palantir headquarters Denver", 39.739, -104.990, "technology-equity", ["PLTR", "AI", "defense", "SEC"], ["earth.options-palantir-pltr", "earth.keylevels-palantir-pltr"]),
+    ("earth.sec-coin-filings", "SEC Coinbase Corporate Filings", 1679788, "COIN", "Coinbase Global Inc.", "Coinbase headquarters New York", 40.706, -74.011, "crypto-linked-equity", ["COIN", "crypto", "exchanges", "SEC"], ["earth.coinbase-bitcoin-orderbook", "earth.keylevels-bitcoin"]),
+    ("earth.sec-fcx-filings", "SEC Freeport McMoRan Corporate Filings", 831259, "FCX", "Freeport-McMoRan Inc.", "Freeport headquarters Phoenix", 33.448, -112.074, "metals-mining-equity", ["FCX", "copper", "mining", "SEC"], ["earth.cftc-copper-positioning", "earth.keylevels-copper"]),
+    ("earth.sec-nue-filings", "SEC Nucor Corporate Filings", 73309, "NUE", "Nucor Corp.", "Nucor headquarters Charlotte", 35.227, -80.843, "metals-mining-equity", ["NUE", "steel", "metals", "SEC"], ["earth.cftc-copper-positioning", "earth.usgs-mineral-resource-sites"]),
+]
+NEWS_AND_TRADING_SOURCES.extend(sec_company_filings_source(*spec) for spec in SEC_COMPANY_FILINGS_SPECS)
 
 
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)

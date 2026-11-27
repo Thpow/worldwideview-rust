@@ -148,9 +148,12 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - The vendored browser globe engine now uses Cesium 1.143, matching the upstream package-lock version and improving compatibility with Resium 1.24 host components.
 
+- AI-first market intelligence now has a server-side polling foundation: live ETF quote collection, configurable global/business/government RSS ingestion, keyword-impact classification, correlation against recent geospatial events, ranked options-oriented signals, and recommendation-only Robinhood-compatible intent payloads at `/api/ai/market-intelligence`, `/api/ai/options-signals`, and `/api/ai/robinhood-intents`.
+
+
 ## Validation performed
 
-- `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.
+- `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, `cargo check -p wwv-web --target wasm32-unknown-unknown`, `cargo build -p wwv-web --target wasm32-unknown-unknown --release`, and `python3 tools/check_wasm_bridge.py` pass locally; GitHub Rust CI has passed on recent pushes.
 - Browser smoke validation showed the Rust/WASM shell rendering 206 earthquake entities plus one ISS entity through the Cesium bridge with live websocket state.
 - PostgreSQL smoke validation performed against `postgres:17-alpine` in Docker: schema migration, sign-up/session lookup, API-key create/list/authentication, favorites persistence, entity-route 401s without auth, and MCP initialize/tools-list succeeded.
 

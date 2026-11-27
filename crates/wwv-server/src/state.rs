@@ -5,6 +5,8 @@ use std::sync::{Arc, RwLock};
 use std::time::Instant;
 use tokio::sync::broadcast;
 use wwv_core::{DataBus, EntityStore, LayerEvent, PluginManifest, SeederHealth};
+
+use crate::ai::SharedAiIntelligence;
 use wwv_persistence::{ApiKeySigner, Database};
 
 #[derive(Clone)]
@@ -38,6 +40,7 @@ pub struct AppState {
     pub geocode_user_rate: Arc<RwLock<HashMap<String, i64>>>,
     pub nominatim_gate: Arc<tokio::sync::Mutex<i64>>,
     pub seeder_health: Arc<RwLock<HashMap<String, SeederHealth>>>,
+    pub ai_intelligence: SharedAiIntelligence,
     pub started_at: Instant,
     pub http_client: reqwest::Client,
     pub database: Option<Database>,
@@ -67,6 +70,7 @@ impl AppState {
             geocode_user_rate: Arc::new(RwLock::new(HashMap::new())),
             nominatim_gate: Arc::new(tokio::sync::Mutex::new(0)),
             seeder_health: Arc::new(RwLock::new(HashMap::new())),
+            ai_intelligence: Arc::new(RwLock::new(crate::ai::AiIntelligenceSnapshot::default())),
             started_at: Instant::now(),
             http_client: reqwest::Client::new(),
             database: None,

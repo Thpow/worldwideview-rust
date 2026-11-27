@@ -1,4 +1,5 @@
 use crate::agent_routes::agent_router;
+use crate::ai_routes::ai_router;
 use crate::alert_routes::alert_router;
 use crate::auth_routes::{auth_router, authenticate_request};
 use crate::camera_proxy_routes::camera_proxy_router;
@@ -47,6 +48,7 @@ pub fn router(state: AppState) -> Router {
         .merge(user_router())
         .merge(alert_router())
         .merge(agent_router())
+        .merge(ai_router())
         .merge(marketplace_router())
         .merge(instance_router())
         .merge(public_data_router())

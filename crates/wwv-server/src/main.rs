@@ -6,7 +6,7 @@ use wwv_ingest::{
     UsgsEarthquakeSource,
 };
 use wwv_persistence::{ApiKeySigner, Database};
-use wwv_server::{router, AppState};
+use wwv_server::{ai::spawn_ai_intelligence, router, AppState};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -75,6 +75,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     state.spawn_seeder_health_collector();
+    if std::env::var("WWV_DISABLE_AI_INTELLIGENCE").as_deref() != Ok("true") {
+        spawn_ai_intelligence(state.clone());
+        info!("AI-first market intelligence enabled");
+    }
 
     if std::env::var("WWV_ENABLE_LIVE_INGEST").as_deref() == Ok("true") {
         scheduler.start(state.store.clone(), state.bus.clone());

@@ -150,6 +150,7 @@ shared_limiter!(
 );
 shared_limiter!(mcp_results_limiter, MCP_RESULTS_LIMITER, 60_000, 60);
 shared_limiter!(feedback_limiter, FEEDBACK_LIMITER, 60_000, 5);
+shared_limiter!(ai_refresh_limiter, AI_REFRESH_LIMITER, 60_000, 3);
 
 #[cfg(test)]
 mod tests {

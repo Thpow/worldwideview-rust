@@ -125,6 +125,7 @@ pub fn parse_cftc_cot(
         let mut properties = shared_correlation_properties(context);
         properties.insert("newsCategory".into(), json!("futures-positioning"));
         properties.insert("reportType".into(), json!(report_type));
+        properties.insert("positioningBasis".into(), json!("futures-only"));
         properties.insert("marketName".into(), json!(market.clone()));
         properties.insert("reportDate".into(), json!(report_date(&row).to_rfc3339()));
         if let Some(value) = open_interest {
@@ -257,6 +258,11 @@ pub fn parse_cftc_socrata(
         let Some(market) = json_text(row, "market_and_exchange_names") else {
             continue;
         };
+        if json_text(row, "futonly_or_combined")
+            .is_some_and(|basis| !basis.eq_ignore_ascii_case("FutOnly"))
+        {
+            continue;
+        }
         let market_lower = market.to_ascii_lowercase();
         if !filters.is_empty() && !filters.iter().any(|filter| market_lower.contains(filter)) {
             continue;
@@ -277,6 +283,7 @@ pub fn parse_cftc_socrata(
         let mut properties = shared_correlation_properties(context);
         properties.insert("newsCategory".into(), json!("futures-positioning"));
         properties.insert("reportType".into(), json!(report_type));
+        properties.insert("positioningBasis".into(), json!("futures-only"));
         properties.insert("marketName".into(), json!(market.clone()));
         properties.insert("reportDate".into(), json!(timestamp.to_rfc3339()));
         if let Some(value) = open_interest {
@@ -411,5 +418,46 @@ mod tests {
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].properties["managedMoneyNet"], json!(20.0));
         assert_eq!(entities[0].properties["positioningBias"], json!("net-long"));
+    }
+
+    #[test]
+    fn socrata_rows_exclude_combined_options_positions() {
+        let context = SourceContext {
+            latitude: 41.88,
+            longitude: -87.63,
+            anchor_label: "Chicago".into(),
+            theme: "rates".into(),
+            asset_class: "rates".into(),
+            keywords: vec!["Treasuries".into()],
+            related_layers: vec![],
+        };
+        let payload = json!([
+            {
+                "market_and_exchange_names": "UST 10Y NOTE - CHICAGO BOARD OF TRADE",
+                "report_date_as_yyyy_mm_dd": "2026-11-17T00:00:00.000",
+                "futonly_or_combined": "Combined",
+                "open_interest_all": "200"
+            },
+            {
+                "market_and_exchange_names": "UST 10Y NOTE - CHICAGO BOARD OF TRADE",
+                "report_date_as_yyyy_mm_dd": "2026-11-17T00:00:00.000",
+                "futonly_or_combined": "FutOnly",
+                "open_interest_all": "100"
+            }
+        ]);
+        let entities = parse_cftc_socrata(
+            &payload,
+            "test.cot",
+            &context,
+            None,
+            "financial-futures",
+            10,
+        );
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].properties["openInterest"], json!(100.0));
+        assert_eq!(
+            entities[0].properties["positioningBasis"],
+            json!("futures-only")
+        );
     }
 }

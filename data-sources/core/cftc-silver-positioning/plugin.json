@@ -13,7 +13,7 @@
     },
     "method": "GET",
     "pollInterval": 21600000,
-    "url": "https://publicreporting.cftc.gov/resource/rxbv-e226.json?$limit=500&$order=report_date_as_yyyy_mm_dd%20DESC"
+    "url": "https://publicreporting.cftc.gov/resource/rxbv-e226.json?%24limit=50&%24order=report_date_as_yyyy_mm_dd+DESC&%24where=%28%28lower%28market_and_exchange_names%29+like+%27%25silver+-+commodity%25%27%29%29+AND+%28futonly_or_combined%3D%27FutOnly%27%29"
   },
   "description": "Weekly CFTC commitments-of-traders positioning for SILVER - COMMODITY contracts: open interest plus speculative/commercial long-short-net positioning for cross-asset correlation.",
   "format": "declarative",

@@ -191,6 +191,7 @@ struct FrontendState {
     catalog_manifests: BTreeMap<String, ManifestSummary>,
     inactive_source_ids: std::collections::BTreeSet<String>,
     dynamic_plugins: BTreeMap<String, DynamicPluginMeta>,
+    poll_generations: BTreeMap<String, u64>,
     alert_rules: Vec<Value>,
     alert_definitions: BTreeMap<String, Vec<AlertFieldDefinition>>,
     alert_rules_loading: bool,
@@ -5730,7 +5731,7 @@ fn wire_data_config_panel(state: &Rc<RefCell<FrontendState>>) {
                 .dynamic_plugins
                 .contains_key(&plugin_id)
             {
-                schedule_dynamic_plugin_fetch(input_state.clone(), plugin_id, interval as u32);
+                begin_dynamic_plugin_fetch(input_state.clone(), plugin_id, interval as u32);
             }
         });
         if let Some(element) = container.dyn_ref::<web_sys::HtmlElement>() {
@@ -6368,10 +6369,32 @@ fn schedule_alert_rules_refresh(state: Rc<RefCell<FrontendState>>) {
     closure.forget();
 }
 
+fn begin_dynamic_plugin_fetch(
+    state: Rc<RefCell<FrontendState>>,
+    plugin_id: String,
+    interval_ms: u32,
+) {
+    let generation = {
+        let mut borrowed = state.borrow_mut();
+        let generation = borrowed
+            .poll_generations
+            .get(&plugin_id)
+            .copied()
+            .unwrap_or(0)
+            + 1;
+        borrowed
+            .poll_generations
+            .insert(plugin_id.clone(), generation);
+        generation
+    };
+    schedule_dynamic_plugin_fetch(state, plugin_id, interval_ms, generation);
+}
+
 fn schedule_dynamic_plugin_fetch(
     state: Rc<RefCell<FrontendState>>,
     plugin_id: String,
     interval_ms: u32,
+    generation: u64,
 ) {
     let tick_state = state.clone();
     let tick_plugin = plugin_id.clone();
@@ -6379,6 +6402,15 @@ fn schedule_dynamic_plugin_fetch(
         let next_state = tick_state.clone();
         let next_plugin = tick_plugin.clone();
         spawn_local(async move {
+            if next_state
+                .borrow()
+                .poll_generations
+                .get(&next_plugin)
+                .copied()
+                != Some(generation)
+            {
+                return;
+            }
             let (enabled, time_range) = {
                 let borrowed = next_state.borrow();
                 (
@@ -6433,7 +6465,20 @@ fn schedule_dynamic_plugin_fetch(
                 .copied()
                 .unwrap_or(interval_ms as u64)
                 .clamp(1_000, 3_600_000) as u32;
-            schedule_dynamic_plugin_fetch(next_state, next_plugin, configured_interval);
+            if next_state
+                .borrow()
+                .poll_generations
+                .get(&next_plugin)
+                .copied()
+                == Some(generation)
+            {
+                schedule_dynamic_plugin_fetch(
+                    next_state,
+                    next_plugin,
+                    configured_interval,
+                    generation,
+                );
+            }
         });
     });
     let _ = web_sys::window()
@@ -6663,7 +6708,7 @@ async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
             .get(&plugin_id)
             .map(|meta| meta.polling_interval_ms)
             .unwrap_or(interval_ms);
-        schedule_dynamic_plugin_fetch(state.clone(), plugin_id, scheduled_interval_ms);
+        begin_dynamic_plugin_fetch(state.clone(), plugin_id, scheduled_interval_ms);
         loaded_any = true;
     }
     if !new_pending.is_empty() {

@@ -102,6 +102,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - PluginContext settings and mutable fetch time ranges now follow upstream: browser plugins can read live per-plugin settings through `getPluginSettings`, and manual/scheduled fetches update the plugin context time range before invoking `fetch`.
 
+- Dynamic plugin polling now uses cancellation generations so changing a polling interval invalidates the previous timer chain instead of leaving overlapping fetch loops.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

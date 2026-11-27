@@ -70,6 +70,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Plugin-provided entity detail components now take precedence over the generic dynamic property renderer through the same narrow React host bridge, matching the upstream Intel-tab contract.
 
+- Plugin-provided settings components now render inside their active-layer configuration cards through the React host bridge, matching the upstream Overlay-tab extension point.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

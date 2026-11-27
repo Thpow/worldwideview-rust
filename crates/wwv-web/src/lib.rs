@@ -4675,15 +4675,37 @@ fn render_data_config(state: &FrontendState) {
             state.store.layers.get(*plugin_id).is_some_and(|layer| layer.enabled)
         }).map(|(plugin_id, interval)| {
             let name = state.layer_names.get(plugin_id).map(String::as_str).unwrap_or(plugin_id);
+            let settings = if has_plugin_component(plugin_id, "settings") {
+                format!(
+                    r#"<div class="plugin-settings-host" data-plugin-settings-host="{}"></div>"#,
+                    escape_html(plugin_id)
+                )
+            } else {
+                String::new()
+            };
             format!(
-                r#"<div class="active-layer-config"><div class="active-layer-config__name">{} Layer</div><label>Polling Interval (ms)<input data-polling-plugin="{}" type="number" value="{}" /></label></div>"#,
-                escape_html(name), escape_html(plugin_id), interval
+                r#"<div class="active-layer-config"><div class="active-layer-config__name">{} Layer</div><label>Polling Interval (ms)<input data-polling-plugin="{}" type="number" value="{}" /></label>{}</div>"#,
+                escape_html(name), escape_html(plugin_id), interval, settings
             )
         }).collect::<String>();
+        for old_host in selector_elements("[data-plugin-settings-host]") {
+            unmount_plugin_component(old_host.into());
+        }
         if rows.is_empty() {
             container.set_inner_html(r#"<div class="config-empty">No layers enabled. Turn on a layer to configure it.</div>"#);
         } else {
             container.set_inner_html(&rows);
+            for host in selector_elements("[data-plugin-settings-host]") {
+                let Some(plugin_id) = host.get_attribute("data-plugin-settings-host") else {
+                    continue;
+                };
+                let props = serde_wasm_bindgen::to_value(&json!({"pluginId":plugin_id}))
+                    .unwrap_or(JsValue::NULL);
+                let promise = render_plugin_component(&plugin_id, "settings", host.into(), props);
+                spawn_local(async move {
+                    let _ = wasm_bindgen_futures::JsFuture::from(promise).await;
+                });
+            }
         }
     }
 }

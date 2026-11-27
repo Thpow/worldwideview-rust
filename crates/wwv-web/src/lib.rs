@@ -71,6 +71,8 @@ extern "C" {
     fn plugin_selection_behavior(plugin_id: &str, entity: JsValue) -> JsValue;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = hasPluginComponent)]
     fn has_plugin_component(plugin_id: &str, kind: &str) -> bool;
+    #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = requiresConfiguration)]
+    fn plugin_requires_configuration(plugin_id: &str, settings: &str) -> bool;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = renderPluginComponent)]
     fn render_plugin_component(
         plugin_id: &str,
@@ -8701,8 +8703,25 @@ pub fn start() {
                             borrowed.store.highlight_layer_id = Some(plugin_id.clone());
                             borrowed.store.set_selected_entity(None);
                             borrowed.store.config_panel_open = true;
-                            borrowed.store.active_config_tab = state::ConfigTab::Intel;
-                            borrowed.active_config_tab = "intel".into();
+                            let requires_configuration = borrowed
+                                .store
+                                .data_config
+                                .plugin_settings
+                                .get(&plugin_id)
+                                .map(|settings| {
+                                    serde_json::to_string(settings).unwrap_or_else(|_| "{}".into())
+                                })
+                                .map(|settings| {
+                                    plugin_requires_configuration(&plugin_id, &settings)
+                                })
+                                .unwrap_or_else(|| plugin_requires_configuration(&plugin_id, "{}"));
+                            if requires_configuration {
+                                borrowed.store.active_config_tab = state::ConfigTab::Overlay;
+                                borrowed.active_config_tab = "overlay".into();
+                            } else {
+                                borrowed.store.active_config_tab = state::ConfigTab::Intel;
+                                borrowed.active_config_tab = "intel".into();
+                            }
                         }
                     }
                     sync_dynamic_plugin_stream(&click_state, &plugin_id);

@@ -516,6 +516,15 @@ window.WwvPluginRuntime = {
     return this._reactRuntimePromise;
   },
 
+  requiresConfiguration(pluginId, settings) {
+    if (typeof settings === "string") {
+      try { settings = JSON.parse(settings); } catch { settings = undefined; }
+    }
+    const managed = this.plugins.get(pluginId);
+    if (typeof managed?.instance?.requiresConfiguration !== "function") return false;
+    try { return Boolean(managed.instance.requiresConfiguration(settings)); } catch { return false; }
+  },
+
   hasPluginComponent(pluginId, kind) {
     const managed = this.plugins.get(pluginId);
     const method = { detail: "getDetailComponent", settings: "getSettingsComponent", bottomPanel: "getBottomPanelComponent" }[kind];

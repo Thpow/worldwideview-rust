@@ -78,6 +78,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Active-layer configuration cards now implement the upstream highlighted-layer red border/glow and click-to-clear behavior.
 
+- Dynamic plugin `requiresConfiguration` contracts now control whether enabling a layer focuses the Intel tab or the configuration Overlay tab, matching upstream layer-toggle behavior.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

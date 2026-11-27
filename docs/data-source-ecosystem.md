@@ -29,6 +29,7 @@ Supported `dataSource.format` values:
 | `arcgis-json` | ArcGIS FeatureServer/MapServer layer query JSON |
 | `gdacs-rss` | GDACS disaster alert RSS with namespaced geolocation |
 | `georss` | Generic RSS/Atom GeoRSS point items |
+| `gml` | GML/WFS feature members, including mineral and government geospatial services without GeoJSON output |
 | `kml` / `kmz` | KML placemarks, including the first KML document inside bounded KMZ archives |
 | `ndbc-xml` | NOAA NDBC active station XML |
 | `unesco-xml` | UNESCO World Heritage XML rows |

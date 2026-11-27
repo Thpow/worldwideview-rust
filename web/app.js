@@ -480,7 +480,10 @@ window.WwvPluginRuntime = {
           cacheMaxAgeMs: 3600000,
           _entities(pluginId) {
             const entities = window.WwvWasmBridge?.layerEntitiesJson?.(pluginId);
-            return Array.isArray(entities) ? entities : [];
+            return (Array.isArray(entities) ? entities : []).map((entity) => ({
+              ...entity,
+              timestamp: entity?.timestamp instanceof Date ? entity.timestamp : new Date(entity?.timestamp),
+            }));
           },
           _managed(pluginId) {
             const managed = pluginRuntime.plugins.get(pluginId);

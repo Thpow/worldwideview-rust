@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/rapid-transit-stations/exports/json?limit=5000"
+  },
+  "description": " This dataset contains the stations of the three rapid transit lines. Only those portions within the boundaries of the City of Vancouver are shown. Data currency This data in City systems is updated as required in the normal course of business. The extract on this website is updated weekly. This dataset rarely if ever changes. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "station",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "geo_local_area": "geo_local_area",
+      "station": "station"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.rapidtransitstations.3873d84f",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Rapid transit stations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "rapid-transit-stations",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/rapid-transit-stations/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

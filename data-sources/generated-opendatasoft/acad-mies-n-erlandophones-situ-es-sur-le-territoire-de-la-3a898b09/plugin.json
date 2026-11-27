@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/academies-neerlandophones-vbx/exports/json?limit=5000"
+  },
+  "description": " Acad\u00e9mies n\u00e9erlandophones situ\u00e9es sur le territoire de la Ville de Bruxelles Une acad\u00e9mie n\u00e9erlandophone est un \u00e9tablissement d'enseignement organis\u00e9 ou subventionn\u00e9 par la Communaut\u00e9 flamande qui dispense un enseignement artistique non obligatoire, pour tous les \u00e2ges et \u00e0 horaire r\u00e9duit. Plus d\u2019info : https://www.onderwijsinbrussel.be/fr/apprendre-et-etudier/structure-de-lenseignement-et-formation/enseignement-artistique-temps-partiel ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "management_fr": "management_fr",
+      "management_nl": "management_nl",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "school_network_fr": "school_network_fr",
+      "school_network_nl": "school_network_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.academiesneerlandophonesvbx.3a898b09",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Acad\u00e9mies n\u00e9erlandophones situ\u00e9es sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "academies-neerlandophones-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/academies-neerlandophones-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

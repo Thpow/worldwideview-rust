@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/road-ahead-projects-under-construction/exports/json?limit=5000"
+  },
+  "description": " This dataset is one of three that provides information on construction activity and projects that may affect the flow of traffic in the City. This dataset describes projects currently under construction. The others are for current road closures, and upcoming projects. All will affect the flow of traffic. Additional data access options Road Ahead data are also available as a data feed, updated hourly from 7am to 7pm Monday to Friday: Atom feed https://vanmapp1.vancouver.ca/georss/roadahead_atom.xml GeoRSS feed https://vanmapp1.vancouver.ca/georss/roadahead_georss.xml Data currency This data in City systems is updated in the normal course of business, however priorities and resources determine how fast a change in reality is reflected in the database. The extract on this web site is updated",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "project",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "comp_date": "comp_date",
+      "location": "location",
+      "project": "project",
+      "street": "street",
+      "url_link": "url_link"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.roadaheadprojectsunderconstruction.f202008d",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Road Ahead projects under construction",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "road-ahead-projects-under-construction",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/road-ahead-projects-under-construction/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

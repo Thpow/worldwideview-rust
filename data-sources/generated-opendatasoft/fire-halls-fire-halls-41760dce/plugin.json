@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/fire-halls/exports/json?limit=5000"
+  },
+  "description": " This dataset contains the name, address and location of each of the City's fire halls including one in the University Endowment Lands that serves the UEL and UBC. Data currency This data was provided by Fire and Rescue Department in July 2009. The extract on this website is updated weekly. Data accuracy Locations are approximate. Websites for further information Vancouver fire halls ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address": "address",
+      "geo_local_area": "geo_local_area",
+      "name": "name"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.firehalls.41760dce",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "opendatasoft"
+  ],
+  "name": "Fire halls",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fire-halls",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/fire-halls/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

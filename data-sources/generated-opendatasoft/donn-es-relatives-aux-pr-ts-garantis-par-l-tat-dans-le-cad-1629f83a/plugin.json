@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/donnees-dep-prets-garantis-par-l-etat-covid19-france/exports/json?limit=5000"
+  },
+  "description": " Les pr\u00eats garantis par l'Etat durant la crise du COVID-19 Le Gouvernement met en \u0153uvre un dispositif exceptionnel de garanties permettant de soutenir le financement bancaire des entreprises, \u00e0 hauteur de 300 milliards d\u2019euros. Jusqu\u2019au 31 d\u00e9cembre prochain, les entreprises de toute taille, quelle que soit la forme juridique de l\u2019entreprise (notamment soci\u00e9t\u00e9s, commer\u00e7ants, artisans, exploitants agricoles, professions lib\u00e9rales, micro-entrepreneurs, associations et fondations ayant une activit\u00e9 \u00e9conomique), \u00e0 l\u2019exception des soci\u00e9t\u00e9s civiles immobili\u00e8res, des \u00e9tablissements de cr\u00e9dit et des soci\u00e9t\u00e9s de financement, pourront demander \u00e0 leur banque habituelle un pr\u00eat garanti par l\u2019\u00c9tat pour soutenir leur tr\u00e9sorerie. Ce jeu de donn\u00e9es contient les donn\u00e9es pr\u00e9sent\u00e9es sur le tableau de bord off",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "centroid.lat",
+    "longitude": "centroid.lon",
+    "properties": {
+      "dep_code": "dep_code",
+      "dep_name": "dep_name",
+      "dispositif": "dispositif",
+      "naf_section_code": "naf_section_code",
+      "pge_num": "pge_num",
+      "reg_code": "reg_code",
+      "reg_name": "reg_name",
+      "total": "total"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.donneesdeppretsgarantisparletatcovid.1629f83a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Donn\u00e9es relatives aux pr\u00eats garantis par l\u2019\u00c9tat dans le cadre de l\u2019\u00e9pid\u00e9mie de COVID-19 - France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "donnees-dep-prets-garantis-par-l-etat-covid19-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "centroid",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/donnees-dep-prets-garantis-par-l-etat-covid19-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

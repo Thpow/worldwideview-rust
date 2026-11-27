@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-switzerland-kanton/exports/json?limit=5000"
+  },
+  "description": " This dataset is part of the Geographical repository maintained by Opendatasoft. This dataset contains data for Cantons in Switzerland in 2023. The data source is swissBOUNDARIES3D , produced by swisstopo . All names provided are names in the local language. Available levels Cantons Districts Municipalities Enhancements Add Swiss ISO 3166-3 code. Simplify geometries to provide better performance across the services. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "kan_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "kan_area_code": "kan_area_code",
+      "kan_code": "kan_code",
+      "kan_name": "kan_name",
+      "kan_type": "kan_type",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefswitzerlandkanton.497262f3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Kantone/Cantons - Switzerland",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-switzerland-kanton",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-switzerland-kanton/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

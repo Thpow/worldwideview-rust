@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/voting-places-2011/exports/json?limit=5000"
+  },
+  "description": " This dataset includes all of the voting places available to voters for the 2011 general election. Prior to the 2014 municipal election, the city was divided into voting divisions and voters were required to vote at a designated voting place within their assigned voting division. The City of Vancouver now uses a Vote-Anywhere model. Voters can vote at any voting place within the City. The City operates an at-large voting system. Note: UBC Lands and UEL residents are only eligible to vote for School Trustees. Data accuracy Some attribute names may change from election to election and are not directly comparable over time. Data currency These are the voting places used for the City's 2011 municipal elections during Advance Voting and on General Voting Day. Websites for further information Mu",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "civic_num": "civic_num",
+      "geo_local_area": "geo_local_area",
+      "name": "name",
+      "postal": "postal",
+      "room": "room",
+      "street": "street",
+      "voting_div": "voting_div"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.votingplaces2011.df8efd53",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Voting places 2011",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "voting-places-2011",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/voting-places-2011/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/espaces-sportifs-publics-vbx/exports/json?limit=5000"
+  },
+  "description": " Les espaces sportifs publics sont accessibles gratuitement depuis l\u2019espace public \u00e0 toute personne qui souhaitent pratiquer un sport (sports de balle, fitness, p\u00e9tanque, ping-pong, athl\u00e9tisme, skateboard, roller,\u2026). Plus d\u2019info : https://www.bruxelles.be/aires-de-jeux-et-espaces-sportifs Plus d\u2019info : https://www.bruxelles.be/aires-de-jeux-et-espaces-sportifs ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "activities_fr": "activities_fr",
+      "activities_nl": "activities_nl",
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "municipality_fr": "municipality_fr",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "postalcode": "postalcode"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.espacessportifspublicsvbx.8776416b",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Espaces sportifs publics situ\u00e9s sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "espaces-sportifs-publics-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/espaces-sportifs-publics-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/view-cones/exports/json?limit=5000"
+  },
+  "description": " This dataset contains the boundaries of the City's protected views. Development within the polygons is limited in height to maintain these public views. Note: To understand view cone implications on individual sites, please email views@vancouver.ca Data currency The extract for this dataset is updated as needed. There may be no change in data content from one week to the next because there is no change in source data. Priorities and resources will also determine how fast a change in reality is reflected in the database. Data accuracy These view corridors have been entered accurately, but the authoritative source for these is the City's bylaws. Websites for further information VanMap - View Cones Protecting Vancouver's views ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "view_cone_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "description": "description",
+      "object_id": "object_id",
+      "shape_length": "shape_length",
+      "shapre_area": "shapre_area",
+      "url": "url",
+      "view_cone_name": "view_cone_name",
+      "view_number": "view_number"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.viewcones.7e7b8685",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "View cones",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "view-cones",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/view-cones/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

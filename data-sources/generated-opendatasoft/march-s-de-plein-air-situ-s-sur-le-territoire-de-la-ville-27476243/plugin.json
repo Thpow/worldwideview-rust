@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/marches-plein-air-vbx/exports/json?limit=5000"
+  },
+  "description": " March\u00e9s de plein air situ\u00e9s sur le territoire de la Ville de Bruxelles Localisation des march\u00e9s de plein air sur le territoire de la Ville de Bruxelles. Plus d'info: https://marches.bruxelles.be/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees_geographiques.lat",
+    "longitude": "coordonnees_geographiques.lon",
+    "properties": {
+      "categorie": "categorie",
+      "categorie0": "categorie0",
+      "category": "category",
+      "horaires": "horaires",
+      "id": "id",
+      "naam": "naam",
+      "nom": "nom",
+      "statut": "statut"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.marchespleinairvbx.27476243",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "March\u00e9s de plein air situ\u00e9s sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "marches-plein-air-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geographiques",
+    "homepage": "https://opendata.brussels.be/explore/dataset/marches-plein-air-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

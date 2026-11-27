@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/heritage-sites/exports/json?limit=5000"
+  },
+  "description": " The Heritage Sites dataset is a listing of buildings and structures, streetscapes, landscape resources (parks and landscapes, trees, monuments, public works) which have been deemed to have heritage value. This dataset contains data on sites listed on the Vancouver Heritage Register by the following categories: HERITAGE BUILDINGS HERITAGE STREETSCAPES HERITAGE LANDSCAPE RESOURCES Monuments (attribute table with no map coordinates) HERITAGE LANDSCAPE RESOURCES Trees (attribute table with no map coordinates) HERITAGE LANDSCAPE RESOURCES Parks &amp; Landscapes (attribute table with no map coordinates) Please consult the Vancouver Heritage Register to view building evaluation categories, heritage designations and a full list of heritage sites Data currency This data in City systems is updated ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "streetname",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "additionallocationinformation": "additionallocationinformation",
+      "buildingnamespecifics": "buildingnamespecifics",
+      "category": "category",
+      "evaluationgroup": "evaluationgroup",
+      "id": "id",
+      "municipaldesignationm": "municipaldesignationm",
+      "streetname": "streetname",
+      "streetnumber": "streetnumber"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.heritagesites.85673682",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Heritage sites",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "heritage-sites",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/heritage-sites/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

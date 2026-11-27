@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/aires-covoiturage/exports/json?limit=5000"
+  },
+  "description": " Il existe plus de 2 000 Aires et parkings de covoiturage en France. Ils n'avaient jamais \u00e9t\u00e9 r\u00e9f\u00e9renc\u00e9s en une base unique. BlaBlaCar a donc pris l\u2019initiative de cr\u00e9er ce fichier. Nous avons contact\u00e9 tous les d\u00e9partements de France M\u00e9tropolitaine afin de consolider le 1er fichier national des Aires et des parkings de covoiturage que vous pouvez visualiser sur cette carte Contenu Ce fichier est l'agr\u00e9gation de tous les fichiers envoy\u00e9s par les collectivit\u00e9s locales. Il s'agit d'Aires de covoiturage officielles et de parkings existants identifi\u00e9s par la collectivit\u00e9 locale comme propice au covoiturage (Il peut s'agir par exemples de parkings de supermarch\u00e9 ou de places publiques) Certaines donn\u00e9es sont syst\u00e9matiques pour tous les points renseign\u00e9s: Nom, Adresse G\u00e9olocalisation lat/long en W",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_lieu",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "nom_du_lieu": "nom_du_lieu",
+      "places": "places",
+      "pmr": "pmr",
+      "source": "source",
+      "type_de_parking": "type_de_parking",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.airescovoiturage.ae7ca0ec",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Aires de covoiturage en France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aires-covoiturage",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/aires-covoiturage/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

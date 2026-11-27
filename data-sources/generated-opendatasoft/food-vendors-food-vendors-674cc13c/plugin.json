@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/food-vendors/exports/json?limit=5000"
+  },
+  "description": " The dataset contains location and information of food vendors on Vancouver streets. It does not include business with roaming food vending permit. Data currency This data is updated in June and in the normal course of business as new information is available, however priorities and resources determine how fast a change in reality is reflected in this dataset. Data accuracy The locations of street food vendors are based on the sites approved by the City. They will be very close to the exact locations but should be considered approximate. There is no known error but there may be some loss of quality from data entry error as this data set is maintained manually. Websites for further information Street food vending ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "business_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "business_name": "business_name",
+      "description": "description",
+      "geo_localarea": "geo_localarea",
+      "key": "key",
+      "location": "location",
+      "status": "status",
+      "vendor_type": "vendor_type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.foodvendors.674cc13c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Food Vendors",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "food-vendors",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/food-vendors/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

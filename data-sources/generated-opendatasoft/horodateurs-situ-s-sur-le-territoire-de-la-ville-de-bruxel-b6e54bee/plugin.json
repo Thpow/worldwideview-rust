@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/horodateurs-situes-sur-le-territoire-de-la-ville-de-bruxelles/exports/json?limit=5000"
+  },
+  "description": " Horodateurs situ\u00e9s sur le territoire de la Ville de Bruxelles Un horodateur est un automate qui permet de payer un droit de stationnement. Il enregistre l'heure de stationnement et d\u00e9livre un ticket. Chaque horodateur dispose d\u2019un num\u00e9ro d\u2019identification. Avec ce num\u00e9ro, il est possible aussi d\u2019obtenir un ticket virtuel par sms ou par app mobile. Les horodateurs sont utilis\u00e9s pour r\u00e9guler et contr\u00f4ler la pression du stationnement. Plus d\u2019info : https://www.bruxelles.be/stationnement-payant ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "address_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "id": "id",
+      "model": "model",
+      "parking_zone_en": "parking_zone_en",
+      "parking_zone_fr": "parking_zone_fr",
+      "parking_zone_nl": "parking_zone_nl",
+      "status_en": "status_en",
+      "status_fr": "status_fr",
+      "status_nl": "status_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.horodateurssituessurleterritoiredela.b6e54bee",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Horodateurs situ\u00e9s sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "horodateurs-situes-sur-le-territoire-de-la-ville-de-bruxelles",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/horodateurs-situes-sur-le-territoire-de-la-ville-de-bruxelles/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

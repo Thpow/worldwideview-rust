@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/voting-division-boundaries-2011/exports/json?limit=5000"
+  },
+  "description": " Voting division boundaries for the city\u2019s 2011 municipal elections. Prior to the 2014 municipal election, the City was divided into voting divisions and voters were required to vote at a designated voting place within their assigned voting division. The City operates an at-large voting system. Note: In 2014, voters can vote at any voting place within the city of Vancouver, eliminating the need for voting divisions. University Endowment Lands residents are not eligible to vote for Mayor, Councillors and Park Commissioners, but are eligible to vote for School Trustees at any Advance Voting place or at either of the two UEL/UBC voting places on Election Day. Data currency \u200bThis is a static dataset. Data accuracy \u200bDivision boundaries change from election to election and are not directly compa",
+  "fieldMapping": {
+    "id": "__index__",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "division": "division"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.votingdivisionboundaries2011.c6abe638",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Voting division boundaries 2011",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "voting-division-boundaries-2011",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/voting-division-boundaries-2011/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

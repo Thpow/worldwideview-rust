@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/rental-standards-current-issues/exports/json?limit=5000"
+  },
+  "description": " This dataset contains data of licensed rental properties with 5 or more units that have current (unresolved) by-law issues. These issues relate to the enforcement of the: Building By-law Electrical By-law Gas Fitting By-law Plumbing Services (Building By-law - Part 7) Sewer and Watercourse By-law Sign By-law Standards of Maintenance By-law Tree Protection By-law Untidy Premise By-law Zoning and Development Bylaw Data currency The extract on this website is updated daily. Note: Data for rental standards comes from a number of City sources- There is a delay of 48 hours between when most data is updated and published to the rental standards database and Open Data feed. Data accuracy The rental standards database data comes from a number of sources. Some information may not be up-to-date beca",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "businessoperator",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "businessoperator": "businessoperator",
+      "detailurl": "detailurl",
+      "geo_local_area": "geo_local_area",
+      "street": "street",
+      "streetnumber": "streetnumber",
+      "totaloutstanding": "totaloutstanding",
+      "totalunits": "totalunits"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.rentalstandardscurrentissues.097b6b9c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Rental standards - current issues",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "rental-standards-current-issues",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/rental-standards-current-issues/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

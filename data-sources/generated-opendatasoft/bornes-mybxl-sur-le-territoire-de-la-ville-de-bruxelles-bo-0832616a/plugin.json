@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/bornes-mybxl-vbx/exports/json?limit=5000"
+  },
+  "description": " Bornes MyBXL sur le territoire de la Ville de Bruxelles Le portail citoyen MyBXL offre \u00e0 chaque citoyen son espace personnel s\u00e9curis\u00e9 en ligne. Il permet un acc\u00e8s, en quelques clics, \u00e0 plusieurs d\u00e9marches couramment effectu\u00e9es \u00e0 la Ville, ainsi qu\u2019\u00e0 la prise de rendez-vous avec de nombreux services. Chaque citoyen peut y suivre le statut de son dossier et re\u00e7oit une notification par e-mail lorsque ce statut a \u00e9volu\u00e9 ou qu\u2019une action de sa part est requise. MyBXL est un site \u00ab mobile responsive \u00bb. A terme, ce portail sera aussi accessible via une application mobile \u00ab MyBXL \u00bb. Pour les citoyens qui n'ont pas n\u00e9cessairement acc\u00e8s \u00e0 un ordinateur, la Ville de Bruxelles a install\u00e9 sur son territoire des bornes publiques pour pouvoir acc\u00e9der \u00e0 MyBXL (portail citoyen) et \u00e0 l'outil ' prendre rend",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "address_fr",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "description_fr": "description_fr",
+      "description_nl": "description_nl",
+      "id": "id",
+      "inclusive_fr": "inclusive_fr",
+      "inclusive_nl": "inclusive_nl",
+      "status_en": "status_en",
+      "status_fr": "status_fr",
+      "status_nl": "status_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bornesmybxlvbx.0832616a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Bornes MyBXL sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bornes-mybxl-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://opendata.brussels.be/explore/dataset/bornes-mybxl-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

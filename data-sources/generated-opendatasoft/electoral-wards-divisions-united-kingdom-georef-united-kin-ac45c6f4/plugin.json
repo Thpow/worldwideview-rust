@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-united-kingdom-ward-electoral-division/exports/json?limit=5000"
+  },
+  "description": " This dataset is part of the Geographical repository maintained by Opendatasoft. This dataset contains data for wards/electoral divisions in the United Kingdom. Electoral wards (and electoral divisions) are the key building blocks of UK administrative geography. They are the spatial units used to elect local government councillors in metropolitan and non-metropolitan districts, UAs and the London boroughs in England; UAs in Wales; council areas in Scotland; and local government districts (LGD) in Northern Ireland. Electoral wards are found in Scotland, Wales, Northern Ireland and most of England. In the Isle of Wight and several of the UAs created as part of the Local Government Reorganisation in 2009, the equivalent areas are legally termed 'electoral divisions', although they are frequen",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ctry_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "ctry_code": "ctry_code",
+      "ctry_name": "ctry_name",
+      "ctyua_code": "ctyua_code",
+      "ctyua_name": "ctyua_name",
+      "lad_code": "lad_code",
+      "rgn_code": "rgn_code",
+      "rgn_name": "rgn_name",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefunitedkingdomwardelectoraldivi.ac45c6f4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Electoral Wards/Divisions - United Kingdom",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-united-kingdom-ward-electoral-division",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-united-kingdom-ward-electoral-division/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

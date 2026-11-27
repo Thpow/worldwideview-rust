@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/description-des-batiments-de-la-grand-place/exports/json?limit=5000"
+  },
+  "description": " La Grand-Place est la place centrale de la Ville de Bruxelles. Mondialement renomm\u00e9e pour sa richesse ornementale et esth\u00e9tique, elle est bord\u00e9e par les maisons des corporations, l'H\u00f4tel de Ville et la Maison du Roi. La Grand-Place est consid\u00e9r\u00e9e comme l'une des plus belles places du monde (selon Victor Hugo, entre autres, qui s\u00e9journa \u00e0 Bruxelles). La Grand-Place de Bruxelles a \u00e9t\u00e9 inscrite en 1998 sur la liste du patrimoine mondial de l'UNESCO . Plus d'info: https://www.bruxelles.be/grand-place-de-bruxelles ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "adres": "adres",
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "id": "id",
+      "naam": "naam",
+      "name": "name",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.descriptiondesbatimentsdelagrandplac.7344820c",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Description des b\u00e2timents de la Grand-Place de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "description-des-batiments-de-la-grand-place",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://opendata.brussels.be/explore/dataset/description-des-batiments-de-la-grand-place/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/water-hydrants/exports/json?limit=5000"
+  },
+  "description": " This dataset includes all in service water (fire) hydrants on the Dedicated Fire Protection, Distribution, and Transmission water subsystems. Some hydrants maybe out of commission and this is indicated on the dataset. Data currency The extract on this website is updated weekly. Data accuracy Data is accurate at the time of data extract to the best of record keeping ability. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code": "code",
+      "covwaterhydrantunittype": "covwaterhydrantunittype",
+      "dir": "dir",
+      "distancefromcorner": "distancefromcorner",
+      "feederlen": "feederlen",
+      "id": "id",
+      "line": "line",
+      "subsystem": "subsystem"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.waterhydrants.ee8a637a",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Water hydrants",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "water-hydrants",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/water-hydrants/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

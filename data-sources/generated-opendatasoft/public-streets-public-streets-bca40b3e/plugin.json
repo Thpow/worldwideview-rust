@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/public-streets/exports/json?limit=5000"
+  },
+  "description": " The public streets dataset is one of several that describe streets in Vancouver. The others are: Lanes Non-City streets One way streets Right-of-way widths Street intersections Street centerline and names are included. The street centerline network includes linear street objects that reflect the approximate center of the dedicated street right-of-way. Street names are typically displayed for each segment of the street centerline network. The linear network is broken at the intersection of two or more City streets or alleyways. Data currency This data in City systems is updated frequently in the normal course of business, however priorities and resources determine how fast a change in reality is reflected in the database. The extract on this website is updated weekly. Data accuracy Some of",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "hblock",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "hblock": "hblock",
+      "streetuse": "streetuse"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.publicstreets.bca40b3e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Public streets",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "public-streets",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/public-streets/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

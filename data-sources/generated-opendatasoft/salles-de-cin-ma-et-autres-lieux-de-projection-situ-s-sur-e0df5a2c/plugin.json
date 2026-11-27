@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/salles-de-cinema-et-autres-lieux-de-projection/exports/json?limit=5000"
+  },
+  "description": " Salles de cin\u00e9ma et autres lieux de projection situ\u00e9s sur le territoire de la Ville de Bruxelles Plusieurs salles de cin\u00e9ma et de projection sont implant\u00e9es sur le territoire de la Ville de Bruxelles. Toute l'ann\u00e9e un grand nombre de festivals d\u00e9di\u00e9s au cin\u00e9ma s'organisent \u00e9galement \u00e0 Bruxelles. Plus d'info: https://www.bruxelles.be/film-et-cinemas ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "category_en": "category_en",
+      "category_fr": "category_fr",
+      "category_nl": "category_nl",
+      "municipality_fr": "municipality_fr",
+      "name_fr": "name_fr",
+      "postalcode": "postalcode"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sallesdecinemaetautreslieuxdeproject.e0df5a2c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Salles de cin\u00e9ma et autres lieux de projection situ\u00e9s sur le territoire de la Ville de",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "salles-de-cinema-et-autres-lieux-de-projection",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/salles-de-cinema-et-autres-lieux-de-projection/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

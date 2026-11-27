@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/3-1-1-service-requests-2009-2021/exports/json?limit=5000"
+  },
+  "description": " Customer initiated service requests received by 3-1-1 Contact Centre from 2009 to 2021. Service requests refer only to those call types that generate a request to a City of Vancouver department to provide service. This dataset contains location information such as address or intersection where service was requested and the local area corresponding to the case (incident) location.\u200b Due to the volume of records, we segmented the service requests data into multiple datasets. See 3-1-1 service requests for records since 2022. Note \u200bThe 3-1-1 case management system started collecting case service requests data on June 1, 2009. The system was upgraded on August 17, 2022. Department, Division or Call Types beginning with ZZ \u2013 OLD refers to obsolete types used in the past. Generally, another call",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "address",
+    "latitude": "geom.lat",
+    "longitude": "geom.lon",
+    "properties": {
+      "address": "address",
+      "closure_reason": "closure_reason",
+      "department": "department",
+      "last_modified_timestamp": "last_modified_timestamp",
+      "service_request_close_date": "service_request_close_date",
+      "service_request_open_timestamp": "service_request_open_timestamp",
+      "service_request_type": "service_request_type",
+      "status": "status"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.311servicerequests20092021.b0fb153c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "3-1-1 service requests 2009-2021",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "3-1-1-service-requests-2009-2021",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/3-1-1-service-requests-2009-2021/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

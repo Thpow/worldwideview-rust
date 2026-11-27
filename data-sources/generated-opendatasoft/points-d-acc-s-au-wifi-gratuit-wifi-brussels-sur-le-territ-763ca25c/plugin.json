@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/points-acces-wifi-gratuit-wifibrussels-vbx/exports/json?limit=5000"
+  },
+  "description": " Points d\u2019acc\u00e8s au wifi gratuit \u00ab wifi.brussels \u00bb sur le territoire de la Ville de Bruxelles wifi.brussels (anciennement Urbizone) est un r\u00e9seau wifi public qui d\u2019acc\u00e9der gratuitement \u00e0 Internet dans les zones de couverture. Plus d\u2019info : https://be.brussels/fr/propos-de-la-region/valeurs-budget-et-strategie/transparence-libre-acces-linformation/wifi-gratuit-bruxelles#Ou-consulter-gratuitement-Internet-5864 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address": "address",
+      "category": "category",
+      "client": "client",
+      "localisation_fr": "localisation_fr",
+      "localisation_nl": "localisation_nl",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointsacceswifigratuitwifibrusselsvb.763ca25c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Points d\u2019acc\u00e8s au wifi gratuit \u00ab wifi.brussels \u00bb sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "points-acces-wifi-gratuit-wifibrussels-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/points-acces-wifi-gratuit-wifibrussels-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

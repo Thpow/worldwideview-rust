@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/bureaux-accueil-primo-arrivants-vbx/exports/json?limit=5000"
+  },
+  "description": " Bureaux d'accueil pour les primo-arrivants situ\u00e9s sur le territoire de la Ville de Bruxelles Un bureau d'accueil pour les primo-arrivants est un lieu d'accueil offrant diff\u00e9rents services tels que soutien et accompagnement dans des d\u00e9marches administratives, orientation dans le secteur de l\u2019insertion socio-professionnelle, information sur les droits et devoirs de toute personne r\u00e9sidant en Belgique, formation et programme d'int\u00e9gration. Plus d\u2019info : https://www.bruxelles.be/nouvel-arrivant ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "municipality_fr": "municipality_fr",
+      "municipality_nl": "municipality_nl",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "postalcode": "postalcode",
+      "url_fr": "url_fr"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bureauxaccueilprimoarrivantsvbx.0af59a98",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Bureaux d'accueil pour les primo-arrivants situ\u00e9s sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bureaux-accueil-primo-arrivants-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/bureaux-accueil-primo-arrivants-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

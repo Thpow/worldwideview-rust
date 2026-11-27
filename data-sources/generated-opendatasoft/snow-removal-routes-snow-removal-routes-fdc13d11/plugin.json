@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/snow-removal-routes/exports/json?limit=5000"
+  },
+  "description": " These are priority routes for Streets Operations drivers to salt/brine and clear snow from City streets and bike lanes in winter weather conditions.\u200b\u200b Note This dataset is for information only. Routes are subject to change and may not reflect current operational conditions. Data currency The extract for this dataset is updated weekly. Data accuracy The dataset is complete for lanes where data was collected and extrapolated to represent the entire network. Websites for further information Sno\u200bw removal ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "length": "length",
+      "name": "name",
+      "object_id": "object_id",
+      "priority": "priority",
+      "route_type": "route_type",
+      "shape_length": "shape_length"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.snowremovalroutes.fdc13d11",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Snow removal routes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "snow-removal-routes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/snow-removal-routes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/historique-chantiers-a-paris-en-2024/exports/json?limit=5000"
+  },
+  "description": " Historique \u2013 chantiers \u00e0 Paris en 2024 Jeu de donn\u00e9es des chantiers en cours en 2024 , de la Ville de Paris, des op\u00e9rateurs de r\u00e9seaux ainsi que des chantiers priv\u00e9s qui occupent l'espace public parisien. Chaque enregistrement d\u00e9signe une emprise de chantier. Un chantier peut contenir plusieurs emprises. L\u2019emprise d\u2019un chantier d\u00e9signe une surface occup\u00e9e temporairement par des travaux sur l\u2019espace public. Elle correspond \u00e0 l\u2019espace d\u00e9clar\u00e9 par le demandeur (particulier riverain, concessionnaire de service public, ma\u00eetre d'\u0153uvre ou conducteur de travaux, entreprise de BTP...) \u00e0 l\u2019occasion d\u2019une demande d\u2019autorisation d\u2019occupation temporaire du domaine public. Ce jeu de donn\u00e9es contient : Les chantiers de la Ville de Paris, Les chantiers des op\u00e9rateurs de r\u00e9seau (eau de Paris, chauffage, \u00e9",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "localisation_stationnement",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "chantier_categorie": "chantier_categorie",
+      "chantier_synthese": "chantier_synthese",
+      "cp_arrondissement": "cp_arrondissement",
+      "date_debut": "date_debut",
+      "date_fin": "date_fin",
+      "moa_principal": "moa_principal",
+      "num_emprise": "num_emprise",
+      "surface": "surface"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.historiquechantiersaparisen2024.e8a9d582",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Historique \u2013 chantiers \u00e0 Paris en 2024",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "historique-chantiers-a-paris-en-2024",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/historique-chantiers-a-paris-en-2024/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/flux-velos-et-trottinettes-en-temps-reel-capteurs-geres-par-bruxelles-mobilite/exports/json?limit=5000"
+  },
+  "description": " Capteurs de flux v\u00e9los et trottinettes g\u00e9r\u00e9s par Bruxelles Mobilit\u00e9 Plus d\u2019info : https://data.mobility.brussels/home/fr/observatoire/le-velo/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "active": "active",
+      "data_cnt_time": "data_cnt_time",
+      "data_day_cnt": "data_day_cnt",
+      "data_hour_cnt": "data_hour_cnt",
+      "data_year_cnt": "data_year_cnt",
+      "feature": "feature",
+      "id": "id",
+      "requestdate": "requestdate"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fluxvelosettrottinettesentempsreelca.9dd511c8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Flux v\u00e9los et trottinettes en temps r\u00e9el (capteurs g\u00e9r\u00e9s par Bruxelles Mobilit\u00e9)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "flux-velos-et-trottinettes-en-temps-reel-capteurs-geres-par-bruxelles-mobilite",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/flux-velos-et-trottinettes-en-temps-reel-capteurs-geres-par-bruxelles-mobilite/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

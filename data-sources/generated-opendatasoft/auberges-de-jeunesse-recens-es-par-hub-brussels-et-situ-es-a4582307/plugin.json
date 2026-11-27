@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/auberges-de-jeunesse-recensees-par-hub-brussels/exports/json?limit=5000"
+  },
+  "description": " Auberges de jeunesse recens\u00e9es par hub.brussels situ\u00e9s sur le territoire de la Ville de Bruxelles Plus d\u2019info : https://hub.brussels/fr/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "municipality_fr": "municipality_fr",
+      "name_en": "name_en",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "objectid": "objectid",
+      "postalcode": "postalcode"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aubergesdejeunesserecenseesparhubbru.a4582307",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Auberges de jeunesse recens\u00e9es par hub.brussels et situ\u00e9es sur le territoire de la Ville de",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "auberges-de-jeunesse-recensees-par-hub-brussels",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/auberges-de-jeunesse-recensees-par-hub-brussels/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

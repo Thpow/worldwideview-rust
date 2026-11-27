@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/institutions_europeennes_ue/exports/json?limit=5000"
+  },
+  "description": " Visiter une institution europ\u00e9enne Les institutions europ\u00e9ennes sont ouvertes aux visiteurs du monde entier pour leur permettre d\u2019en savoir plus sur l\u2019UE et ses activit\u00e9s. Avec des sites dans plusieurs grandes villes europ\u00e9ennes, elles offrent diverses possibilit\u00e9s aux visiteurs. Certaines institutions disposent de centres de visite interactifs sur place, d\u2019autres permettent l\u2019acc\u00e8s physique \u00e0 leurs b\u00e2timents, tandis que d\u2019autres organisent des pr\u00e9sentations et des discussions sur mesure auxquelles participent des membres de leur personnel. Quelle que soit la forme de la visite, les visiteurs ont la garantie de vivre une exp\u00e9rience interactive et \u00e9ducative. Qu\u2019ils soient \u00e9tudiants ou touristes, ils d\u00e9couvriront de mani\u00e8re directe le fonctionnement de l\u2019UE tout en s\u2019amusant. Plus d\u2019info: h",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_fr_en",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "adresse_fr_en": "adresse_fr_en",
+      "descr_en": "descr_en",
+      "descr_fr": "descr_fr",
+      "descr_nl": "descr_nl",
+      "id_fr": "id_fr",
+      "instit_en": "instit_en",
+      "instit_fr": "instit_fr",
+      "instit_nl": "instit_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.institutionseuropeennesue.325815e9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Visiter une institution europ\u00e9enne",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "institutions_europeennes_ue",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://opendata.brussels.be/explore/dataset/institutions_europeennes_ue/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/zones-de-police-rbc/exports/json?limit=5000"
+  },
+  "description": " Zones de police de la R\u00e9gion de Bruxelles-Capitale Autrefois g\u00e9r\u00e9e par les communes, la police a \u00e9t\u00e9 restructur\u00e9e en janvier 2001. La Belgique est ainsi subdivis\u00e9e en 196 zones de police, appel\u00e9es \u00e9galement zones interpolices ou ZIP. La R\u00e9gion de Bruxelles-Capitale compte 6 zones de police. Chacune regroupe plusieurs communes et dispose de ses propres r\u00e8glements de police. Plus d\u2019info : https://be.brussels/fr/aide-social-sante/aide-durgence-et-prevention/police https://www.bruxelles.be/police ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "inspire_id": "inspire_id",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "ogc_fid": "ogc_fid",
+      "polnc": "polnc",
+      "urbis_id": "urbis_id",
+      "versionid": "versionid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonesdepolicerbc.441fdefe",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "opendatasoft"
+  ],
+  "name": "Zones de police de la R\u00e9gion de Bruxelles-Capitale",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zones-de-police-rbc",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/zones-de-police-rbc/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

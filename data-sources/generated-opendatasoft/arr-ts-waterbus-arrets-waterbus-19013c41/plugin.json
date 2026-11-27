@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/arrets-waterbus/exports/json?limit=5000"
+  },
+  "description": " \u00ab Le Waterbus est un transport en commun interr\u00e9gional agr\u00e9able, confortable et hors embouteillages qui permet de se d\u00e9placer sans stress dans la zone fortement encombr\u00e9e du \u2018canal de la Senne\u2019 entre Bruxelles, Schaerbeek, Neder-over-Heembeek et Vilvoorde. A l\u2019image du tram de la c\u00f4te, le Waterbus est un transport en commun multifonctionnel qui combine les d\u00e9placements professionnels, les d\u00e9placements pour les loisirs et pour le tourisme. Il favorise la mobilit\u00e9 cycliste dans la zone du canal en permettant d'embarquer avec son v\u00e9lo et il encourage une nouvelle mobilit\u00e9 pi\u00e9tonne en \u2018raccourcissant\u2019 les distances. A bord, il est possible de d\u00e9jeuner, travailler, lire son journal ou profiter d'un court moment de r\u00e9pit. 7 arr\u00eats, connect\u00e9s aux transports en commun classiques, permettent d'emb",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees_geographiques.lat",
+    "longitude": "coordonnees_geographiques.lon",
+    "properties": {
+      "image": "image",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arretswaterbus.19013c41",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Arr\u00eats Waterbus",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arrets-waterbus",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geographiques",
+    "homepage": "https://opendata.brussels.be/explore/dataset/arrets-waterbus/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

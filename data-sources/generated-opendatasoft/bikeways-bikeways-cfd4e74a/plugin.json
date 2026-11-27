@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/bikeways/exports/json?limit=5000"
+  },
+  "description": " This dataset contains information about bikeways in City of Vancouver. Note Some fields may be blank or have zero values if the information is not available. Data currency This data are updated frequently in the normal course of business, however priorities and resources determine how fast a change in reality is reflected in the database. The extract on this website is updated weekly. Data accuracy These bikeways follow street centrelines so their placement in the street right of way is approximate. This dataset is maintained manually. This dataset includes data on shorter bikeway segments which can be different than how the bikeways are displayed in the Vancouver Cycling Map. Websites for further information Cycling routes and maps ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "bike_route_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "bike_route_name": "bike_route_name",
+      "bikeway_type": "bikeway_type",
+      "object_id": "object_id",
+      "overall_direction": "overall_direction",
+      "status": "status",
+      "street_name": "street_name",
+      "street_segment_type": "street_segment_type",
+      "subtype": "subtype"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bikeways.cfd4e74a",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Bikeways",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bikeways",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/bikeways/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

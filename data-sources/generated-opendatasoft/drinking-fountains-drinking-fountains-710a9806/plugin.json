@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/drinking-fountains/exports/json?limit=5000"
+  },
+  "description": " This dataset includes locations of permanent and temporary public drinking fountains (and bottle filling station) in the City that are managed by Parks and Recreation and Engineering Services Water Design departments. Note Field may be blank if related information is not available Data currency The extract for this dataset is updated weekly. There may be no change in data content from one week to the next because there is no change in source data. Priorities and resources will also determine how fast a change in reality is reflected in the database. Data accuracy The locations shown are approximate locations of the fountains. There is no known error. This dataset is manually maintained by respective business departments. Websites for further information Drinking water fountains ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "geo_local_area": "geo_local_area",
+      "in_operation": "in_operation",
+      "location": "location",
+      "maintainer": "maintainer",
+      "mapid": "mapid",
+      "name": "name",
+      "pet_friendly": "pet_friendly",
+      "photo_name": "photo_name"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.drinkingfountains.710a9806",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Drinking fountains",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "drinking-fountains",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/drinking-fountains/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

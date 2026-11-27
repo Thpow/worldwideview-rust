@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/lidar-2022/exports/json?limit=5000"
+  },
+  "description": " LiDAR (Light Detection and Ranging) data of the City of Vancouver and UBC Endowment Lands with an Area of Interest (AOI) covering a total of 134 square kilometers.\u200b Data products includes a classification that defines \"bare earth\" ground surface, water and of the upper most surface defined by vegetation cover, buildings and other structures. Data access Each of the 181 polygons on the map or rows in the table provides corresponding link to the data in LAS format (zipped, file sizes range from 16.45MB to 2.74GB). Attributes Point data was classified as: Unclassified; Bare-earth and low grass; Low vegetation (height &lt;2m); High vegetation (height &gt;2m); Water; Buildings; Other; and Noise (noise points, blunders, outliners, etc) Note \u200bThe 2022 LiDAR data is being utilized for initiatives",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "lidar_url": "lidar_url",
+      "name": "name"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lidar2022.af8b69b7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Lidar 2022",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lidar-2022",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/lidar-2022/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

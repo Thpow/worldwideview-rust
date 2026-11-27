@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/poubellesintelligentes/exports/json?limit=5000"
+  },
+  "description": " Poubelles intelligentes de la Ville de Bruxelles. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "lieu",
+    "latitude": "geocoordinates.lat",
+    "longitude": "geocoordinates.lon",
+    "properties": {
+      "latitude": "latitude",
+      "lieu": "lieu",
+      "longitude": "longitude",
+      "plaats": "plaats",
+      "place": "place"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.poubellesintelligentes.31e536c1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Poubelles intelligentes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "poubellesintelligentes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geocoordinates",
+    "homepage": "https://opendata.brussels.be/explore/dataset/poubellesintelligentes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

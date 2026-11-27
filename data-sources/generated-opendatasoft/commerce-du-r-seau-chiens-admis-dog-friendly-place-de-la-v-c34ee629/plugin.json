@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/reseau-chiens-admis-de-la-ville-de-bruxelles/exports/json?limit=5000"
+  },
+  "description": " Commerces du r\u00e9seau \"Chiens admis - Dog Friendly Place\" de la Ville de Bruxelles Le r\u00e9seau \"Chien admis - Dog Friendly Place\" valorise les commerces qui ouvrent leurs portes aux chiens, dans le respect de tous. Parce que cela transmet instantan\u00e9ment des valeurs porteuses d'une image positive et inclusive , telles que la bienveillance, le respect du vivant, l'hospitalit\u00e9, la s\u00e9r\u00e9nit\u00e9,... Parce qu' accueillir un chien, c'est accueillir son ma\u00eetre. La R\u00e9gion de Bruxelles-Capitale compte plus de 88.000 chiens enregistr\u00e9s. Ils font partie int\u00e9grante de la vie urbaine et de la client\u00e8le locale. Ainsi, les commerces participent \u00e0 faire de Bruxelles la capitale europ\u00e9enne la plus \"dog friendly\". Plus d\u2019info: https://www.bruxelles.be/chiens-admis ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "category_en": "category_en",
+      "category_fr": "category_fr",
+      "category_nl": "category_nl",
+      "name_fr": "name_fr",
+      "type_en": "type_en",
+      "type_fr": "type_fr",
+      "type_nl": "type_nl",
+      "url_fr": "url_fr"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.reseauchiensadmisdelavilledebruxelle.c34ee629",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Commerce du r\u00e9seau \"Chiens admis - Dog friendly Place\" de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "reseau-chiens-admis-de-la-ville-de-bruxelles",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/reseau-chiens-admis-de-la-ville-de-bruxelles/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

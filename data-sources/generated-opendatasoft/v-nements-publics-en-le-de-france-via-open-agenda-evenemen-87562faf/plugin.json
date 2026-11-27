@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/evenements-publics-cibul/exports/json?limit=5000"
+  },
+  "description": " Liste des \u00e9v\u00e9nements publics publi\u00e9s dans les agendas Open Agenda, et qui se d\u00e9roulent dans la R\u00e9gion \u00cele-de-France. Open agenda est une solution pour tout organisateur qui souhaite recenser et diffuser \u00e0 un public ses \u00e9v\u00e9nements (https://openagenda.com/). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "location_name",
+    "latitude": "location_coordinates.lat",
+    "longitude": "location_coordinates.lon",
+    "properties": {
+      "canonicalurl": "canonicalurl",
+      "conditions_fr": "conditions_fr",
+      "description_fr": "description_fr",
+      "keywords_fr": "keywords_fr",
+      "longdescription_fr": "longdescription_fr",
+      "slug": "slug",
+      "title_fr": "title_fr",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.evenementspublicscibul.87562faf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9v\u00e9nements publics en \u00cele-de-France (via Open Agenda)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "evenements-publics-cibul",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location_coordinates",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/evenements-publics-cibul/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

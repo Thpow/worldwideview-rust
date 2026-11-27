@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/lidar-2018/exports/json?limit=5000"
+  },
+  "description": " LiDAR (Light Detection and Ranging) data collected in 2018 of the City of Vancouver and UBC Endowment Lands with an Area of Interest (AOI) covering a total of 134 square kilometers.\u200b Data products include \"bare earth\" ground surface and of the upper most surface defined by vegetation cover, build\u200bings and other structures. Note \u200b\u200bThe 2018 LiDAR data is being utilized for initiatives including land management and planning including hazard assessment, floods, landslides, lava flows, and tsunamis), forestry, agriculture, geologic mapping, and watershed and river modelling and analysis. Data access Each of the 181 polygons on the map or rows in the table provides corresponding link to the data in LAS format (zipped, file sizes range from 7KB to 950MB). Attributes Point data was classified as:",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "lidar_url": "lidar_url",
+      "name": "name"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lidar2018.f9f2f2a1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Lidar 2018",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lidar-2018",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/lidar-2018/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

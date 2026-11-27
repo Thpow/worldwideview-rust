@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/orthophoto-imagery-2013/exports/json?limit=5000"
+  },
+  "description": " An orthophoto is an aerial photograph that has been processed (via a scanning and rectification process) in such a way as to eliminate image displacement due to camera tilt and terrain relief, so that it represents every object as if viewed directly from above, as in a map which is usually in an orthographic projection. An orthophoto combines the visual properties of a photograph with the geometric qualities of a map and offers a realistic visualization of the landscape. The City's orthophoto coverage includes the City, UBC, and the University Endowment Lands and parts of Richmond and the Vancouver International Airport (YVR) as well. The 2013 orthophotos are our highest resolution imagery to date (7.5 cm). These were acquired as part of the Pictometry image collection. Their quality, col",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "ecw_url": "ecw_url",
+      "mrsid_url": "mrsid_url",
+      "name": "name"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.orthophotoimagery2013.489715aa",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Orthophoto imagery 2013",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "orthophoto-imagery-2013",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/orthophoto-imagery-2013/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

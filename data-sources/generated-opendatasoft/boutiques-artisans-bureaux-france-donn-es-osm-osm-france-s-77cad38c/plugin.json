@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/osm-france-shop-craft-office/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es g\u00e9olocalise les boutiques, artisans et bureaux en France. On peut lister par exemple les banques, les restaurants, agences de voyages, magasins de v\u00eatements, ... Il se base sur les donn\u00e9es OpenStreetMap, qui sont ensuite compil\u00e9es et trait\u00e9es par Opendatasoft. Il est mis \u00e0 jour de mani\u00e8re mensuel afin de r\u00e9cup\u00e9rer les \u00e9l\u00e9ments OpenStreetMap les plus r\u00e9cents. Les champs pr\u00e9fix\u00e9s avec 'meta_' sont des informations suppl\u00e9mentaires produites par ODS. On y trouve des donn\u00e9es relatives \u00e0 l'historique des \u00e9l\u00e9ments ainsi qu'\u00e0 leurs divisions administratives. Les autres champs sont bas\u00e9s sur l'impl\u00e9mentation de Geodatamine . Tags Les tags OSM utilis\u00e9s pour extraire ces donn\u00e9es sont : amenity avec des valeurs comme 'pharmacy', 'restaurant', 'bar', 'cafe', 'cinema', 'nightclub', 'b",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "meta_geo_point.lat",
+    "longitude": "meta_geo_point.lon",
+    "properties": {
+      "brand": "brand",
+      "level": "level",
+      "name": "name",
+      "opening_hours": "opening_hours",
+      "operator": "operator",
+      "type": "type",
+      "wheelchair": "wheelchair",
+      "wikidata": "wikidata"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.osmfranceshopcraftoffice.77cad38c",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Boutiques, artisans, bureaux - France - donn\u00e9es OSM",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "osm-france-shop-craft-office",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "meta_geo_point",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/osm-france-shop-craft-office/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

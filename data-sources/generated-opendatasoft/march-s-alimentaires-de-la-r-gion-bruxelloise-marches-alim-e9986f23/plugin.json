@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/marches-alimentaires-region-bruxelloise/exports/json?limit=5000"
+  },
+  "description": " R\u00e9union p\u00e9riodique de marchands de denr\u00e9es alimentaires sur le territoire de la r\u00e9gion bruxelloise ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "coordonnees_geographiques.lat",
+    "longitude": "coordonnees_geographiques.lon",
+    "properties": {
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "number_box_source": "number_box_source",
+      "postalcode_source": "postalcode_source",
+      "street_source_fr": "street_source_fr",
+      "street_source_nl": "street_source_nl",
+      "type_infrastructure_fr": "type_infrastructure_fr",
+      "type_infrastructure_nl": "type_infrastructure_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.marchesalimentairesregionbruxelloise.e9986f23",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "March\u00e9s alimentaires de la r\u00e9gion bruxelloise",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "marches-alimentaires-region-bruxelloise",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geographiques",
+    "homepage": "https://opendata.brussels.be/explore/dataset/marches-alimentaires-region-bruxelloise/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

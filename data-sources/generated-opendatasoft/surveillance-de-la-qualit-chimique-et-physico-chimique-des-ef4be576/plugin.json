@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/surveillance-de-la-qualite-chimique-et-physico-chimique-des-eaux-de-surface-en-r/exports/json?limit=5000"
+  },
+  "description": " Surveillance de la qualit\u00e9 chimique et physico-chimique des eaux de surface en R\u00e9gion de Bruxelles-Capitale Localisation des diff\u00e9rents sites de surveillance de la qualit\u00e9 des eaux de surface en vertu de l'ordonnance et de la directive-cadre sur l'eau. Les eaux de surface concern\u00e9es sont les masses d'eau de surface : Canal, Senne et Woluwe. La surveillance porte sur une s\u00e9rie de param\u00e8tres chimiques, physico-chimiques... Le code et le nom du site de surveillance sont indiqu\u00e9s. Plus d\u2019info: https://environnement.brussels/pro/outils-et-donnees/sites-web-et-outils/bruwater-donnees-sur-les-eaux-de-surface-et-les-eaux-souterraines-en-region-bruxelloise https://hydria.be/fr/flowbru-fr/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cat": "cat",
+      "code": "code",
+      "commune_fr": "commune_fr",
+      "commune_nl": "commune_nl",
+      "gid": "gid",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.surveillancedelaqualitechimiqueetphy.ef4be576",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Surveillance de la qualit\u00e9 chimique et physico-chimique des eaux de surface en R\u00e9gion de",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "surveillance-de-la-qualite-chimique-et-physico-chimique-des-eaux-de-surface-en-r",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/surveillance-de-la-qualite-chimique-et-physico-chimique-des-eaux-de-surface-en-r/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

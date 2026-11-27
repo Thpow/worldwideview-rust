@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/points-postaux0/exports/json?limit=5000"
+  },
+  "description": " L'Institut Belge des Services Postaux et des T\u00e9l\u00e9communications (IBPT) met \u00e0 jour une liste avec les points postaux en Belgique. Les donn\u00e9es pour la R\u00e9gion de Bruxelles-Capitale sont mises \u00e0 jour tous les jours. Plus d' info: hhttps://www.bipt.be/consumenten/e-commerce ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "postaloperator": "postaloperator",
+      "rue_": "rue_",
+      "straat_": "straat_",
+      "type_code": "type_code",
+      "type_fr": "type_fr",
+      "type_nl": "type_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointspostaux0.fe1ad482",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Boites aux lettres rouges, distributeurs automatiques de colis, points postaux avec du personnel",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "points-postaux0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/points-postaux0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

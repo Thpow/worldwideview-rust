@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/real-time-air-quality-ozone-o3/exports/json?limit=5000"
+  },
+  "description": " Concentration moyenne horaire d\u2019ozone O3 (qualit\u00e9 de l'air en R\u00e9gion de Bruxelles-Capitale) Les valeurs pr\u00e9sent\u00e9es couvrent les 3 derniers jours. Il s\u2019agit de concentrations moyennes par heure, exprim\u00e9es en \u00b5g/m\u00b3 (microgrammes par m3). La source IRCELINE nous fournit parfois des valeurs en erreur, tel que \"-9999\". Celles-ci sont automatiquement supprim\u00e9es (remplac\u00e9es par un vide) afin de ne pas fausser les moyennes globales. Les donn\u00e9es figurant dans la colonne \u00ab Commune \u00bb ne proviennent pas de la source IRCELINE. Elles ont \u00e9t\u00e9 calcul\u00e9es par nos soins sur base du point g\u00e9ographique. Plus d\u2019info : https://www.irceline.be/fr/documentation/faq/qu2019est-ce-que-l2019ozone ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ab_name",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "ab_eoi_code": "ab_eoi_code",
+      "ab_name": "ab_name",
+      "device_id": "device_id",
+      "fid": "fid",
+      "nom_commune": "nom_commune",
+      "status": "status",
+      "timestamp": "timestamp",
+      "value": "value"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.realtimeairqualityozoneo3.4845e6a0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Concentration moyenne horaire d\u2019ozone O3 (qualit\u00e9 de l'air en R\u00e9gion de Bruxelles-Capitale)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "real-time-air-quality-ozone-o3",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://opendata.brussels.be/explore/dataset/real-time-air-quality-ozone-o3/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

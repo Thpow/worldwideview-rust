@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/aires-de-jeux-et-espaces-sportifs-geres-par-la-ville-de-bruxelles/exports/json?limit=5000"
+  },
+  "description": " Une aire de jeux publique est un terrain public comportant au moins un \u00e9quipement destin\u00e9 \u00e0 l'amusement et \u00e0 la d\u00e9tente des enfants et adolescents de moins de 18 ans (balan\u00e7oire, toboggan, bac \u00e0 sable, engin \u00e0 ressort,\u2026). Un espace sportif public est accessible gratuitement depuis l\u2019espace public \u00e0 toute personne qui souhaite pratiquer un sport (sports de balle, fitness, p\u00e9tanque, ping-pong, athl\u00e9tisme, skateboard, rollers,\u2026). Plus d\u2019info : https://www.bruxelles.be/aires-de-jeux-et-espaces-sportifs ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address": "address",
+      "address_fr": "address_fr",
+      "elementid": "elementid",
+      "geometryid": "geometryid",
+      "name": "name",
+      "postalcode": "postalcode",
+      "statut": "statut",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.airesdejeuxetespacessportifsgerespar.036ea87a",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Aires de jeux et espaces sportifs publics g\u00e9r\u00e9s par la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aires-de-jeux-et-espaces-sportifs-geres-par-la-ville-de-bruxelles",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/aires-de-jeux-et-espaces-sportifs-geres-par-la-ville-de-bruxelles/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/ecoles-scholen-fr-vbx/exports/json?limit=5000"
+  },
+  "description": " Ecoles francophones situ\u00e9es sur le territoire de la Ville de Bruxelles Donn\u00e9es signal\u00e9tiques g\u00e9o-localis\u00e9es par implantation scolaire en F\u00e9d\u00e9ration Wallonie-Bruxelles sur le territoire de la Ville de Bruxelles. Notons qu'un m\u00eame \u00e9tablissement scolaire peut regrouper plusieurs implantations de diff\u00e9rentes localisations ou de diff\u00e9rents niveaux d'enseignement. Plus d\u2019info: https://instructionpublique.bruxelles.be/fr/ecoles/ecoles-francophones ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_d_etablissement",
+    "latitude": "pointgeo.lat",
+    "longitude": "pointgeo.lon",
+    "properties": {
+      "adresse_de_l_etablissement": "adresse_de_l_etablissement",
+      "genre": "genre",
+      "ndeg_fase_de_l_etablissement": "ndeg_fase_de_l_etablissement",
+      "niveau": "niveau",
+      "nom_d_etablissement": "nom_d_etablissement",
+      "numero_bce_de_l_etablissement": "numero_bce_de_l_etablissement",
+      "reseau": "reseau",
+      "type_d_enseignement": "type_d_enseignement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ecolesscholenfrvbx.a187e7bd",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Ecoles francophones situ\u00e9es sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ecoles-scholen-fr-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "pointgeo",
+    "homepage": "https://opendata.brussels.be/explore/dataset/ecoles-scholen-fr-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

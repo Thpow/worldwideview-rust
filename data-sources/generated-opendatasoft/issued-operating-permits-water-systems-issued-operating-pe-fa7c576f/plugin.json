@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/issued-operating-permits-water-systems-/exports/json?limit=5000"
+  },
+  "description": " This dataset encompasses all issued permits since the start of the operating permit program (2019-present). Operating permits are required for new and existing cooling towers, decorative water features, building water treatment systems and rainwater harvesting/non-\u200bpotable water systems. It includes water quality reports and current system status. Withdrawn or cancelled permits are not included. Once through cooling operating permits are not included. Operating permits for water systems allow the City and health authorities to respond more effectively to incidents, mitigate health risks by pathogens (such as Legionella pneumophila ) and ensure on-going compliance with public health protection standards. See the Operating Permit webpage for more details. \u200bPlease refer to the companion data",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "address",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address": "address",
+      "current_system_status": "current_system_status",
+      "date_of_most_recent_report": "date_of_most_recent_report",
+      "legionella_pneumophila": "legionella_pneumophila",
+      "mechanical_system_type": "mechanical_system_type",
+      "operating_permit_number": "operating_permit_number",
+      "permit_renewal_date": "permit_renewal_date",
+      "voluntary_participant": "voluntary_participant"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.issuedoperatingpermitswatersystems.fa7c576f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Issued operating permits \u2013 water systems",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "issued-operating-permits-water-systems-",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/issued-operating-permits-water-systems-/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

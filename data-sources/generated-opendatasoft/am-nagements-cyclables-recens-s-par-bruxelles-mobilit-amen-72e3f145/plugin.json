@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/amenagements-cyclables-par-type-rencenses-par-bruxelles-mobilite/exports/json?limit=5000"
+  },
+  "description": " Am\u00e9nagements cyclables par type recens\u00e9s par Bruxelles Mobilit\u00e9 Les am\u00e9nagements cyclables sont une indication des pistes cyclables, des bandes cyclables marqu\u00e9es, des goulottes/rampes pour v\u00e9los et des couloirs v\u00e9lo/bus. Les donn\u00e9es sont cr\u00e9\u00e9es dans le cadre de la carte v\u00e9lo et peuvent parfois montrer de grands \u00e9carts du fait de la structuration g\u00e9ographique de cette carte. Plus d\u2019info: https://data.mobility.brussels/home/fr/observatoire/le-velo/les-amenagements-cyclables/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gid": "gid",
+      "gml_id": "gml_id",
+      "status_code": "status_code",
+      "status_fr": "status_fr",
+      "status_nl": "status_nl",
+      "type_code": "type_code",
+      "type_fr": "type_fr",
+      "type_nl": "type_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.amenagementscyclablespartyperencense.72e3f145",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Am\u00e9nagements cyclables recens\u00e9s par Bruxelles Mobilit\u00e9",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "amenagements-cyclables-par-type-rencenses-par-bruxelles-mobilite",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/amenagements-cyclables-par-type-rencenses-par-bruxelles-mobilite/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

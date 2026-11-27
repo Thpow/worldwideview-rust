@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/subdivision-category-areas/exports/json?limit=5000"
+  },
+  "description": " This dataset contains subdivision categories that apply to these single family zones, namely RS-1, RS-3, RS-3A, RS-5, and RS-6 zoning districts. Subdivision is the division of land into two or more parcels. It can also include a plan to consolidate two or more parcels into a single site, the adjustment of an existing property line, the dedication of land for road or lane purposes, and volumetric subdivisions to create air space parcels \u200bVancouver City Council approves the bylaws that regulate subdivision of land in Vancouver. The Subdivision Bylaw regulates the width, area and configuration of the proposed parcels. This is to ensure that subsequent development can occur compatibly with that of surrounding parcels. The Subdivision Bylaw also sets standards for services required for a parce",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "category",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "category": "category"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.subdivisioncategoryareas.ef95a7bd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Subdivision category areas",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "subdivision-category-areas",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/subdivision-category-areas/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/parking-meters/exports/json?limit=5000"
+  },
+  "description": " This dataset contains information on the rates and time limits for parking meters in the City. Information is shown at the block level rather than for the individual meter. Data currency This data in City systems is updated in the normal course of business, however priorities and resources determine how fast a change in reality is reflected in the database. The extract on this web site is updated weekly. Data accuracy Locations are shown for entire block faces however that does not mean that there are parking meters along the entire block face. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "object_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "credit_card": "credit_card",
+      "local_area": "local_area",
+      "meter_head": "meter_head",
+      "meter_id": "meter_id",
+      "mobile_payment_number": "mobile_payment_number",
+      "object_id": "object_id",
+      "sector": "sector",
+      "service_status": "service_status"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parkingmeters.a3d02ef6",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Parking meters",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "parking-meters",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/parking-meters/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

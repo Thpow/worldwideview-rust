@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-germany-wahlkreis/exports/json?limit=5000"
+  },
+  "description": " This dataset provides official, curated German federal electoral district boundaries (Wahlkreise) for the latest available date, maintained as part of the Huwise Geographical Reference Repository (Georef). Key Use Cases Electoral Spatial Joins: Easily map, cross-reference, and aggregate polling station results or local demographic data into their respective federal voting districts. Political Data Enrichment: Contains official names, short names, and unique identifiers (such as wkr_code and lan_code ) to structure and clean up political analysis and socio-economic reporting by constituency. Enhancements &amp; Data Quality Unlike raw geographic data, this dataset has been specifically optimized for web performance and data consistency: Enriched Identifiers: Added ISO 3166-3 Area codes to g",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "lan_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "lan_code": "lan_code",
+      "lan_name": "lan_name",
+      "wkr_area_code": "wkr_area_code",
+      "wkr_code": "wkr_code",
+      "wkr_name": "wkr_name",
+      "wkr_name_short": "wkr_name_short",
+      "wkr_type": "wkr_type",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefgermanywahlkreis.359bc138",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Electoral Districts (Wahlkreise) - Germany",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-germany-wahlkreis",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-germany-wahlkreis/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

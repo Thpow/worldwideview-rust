@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/election-presidentielle-2017-resultats-par-bureaux-de-vote-tour-2/exports/json?limit=5000"
+  },
+  "description": " R\u00e9sultats du 2nd tour de l\u2019\u00e9lection pr\u00e9sidentielle 2017, par bureaux de vote. Ces r\u00e9sultats sont d\u00e9finitifs. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "code_de_la_circonscription": "code_de_la_circonscription",
+      "code_de_la_commune": "code_de_la_commune",
+      "code_du_b_vote": "code_du_b_vote",
+      "code_du_departement": "code_du_departement",
+      "inscrits": "inscrits",
+      "libelle_de_la_circonscription": "libelle_de_la_circonscription",
+      "libelle_de_la_commune": "libelle_de_la_commune",
+      "libelle_du_departement": "libelle_du_departement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.electionpresidentielle2017resultatsp.6590b40f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Election pr\u00e9sidentielle 2017 R\u00e9sultats par bureaux de vote \u2013 Tour 2",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "election-presidentielle-2017-resultats-par-bureaux-de-vote-tour-2",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/election-presidentielle-2017-resultats-par-bureaux-de-vote-tour-2/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

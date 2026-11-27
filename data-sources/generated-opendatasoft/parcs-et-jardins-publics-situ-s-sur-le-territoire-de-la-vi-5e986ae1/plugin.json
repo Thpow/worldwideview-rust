@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/parcs_et_jardins_publics/exports/json?limit=5000"
+  },
+  "description": " Parcs et jardins publics situ\u00e9s sur le territoire de la Ville de Bruxelles Bruxelles est l'une des capitales europ\u00e9ennes les plus vertes. Une multitude de parcs et de jardins, des plus majestueux aux plus discrets sont pr\u00e9sents aux 4 coins de la Ville. Chacun d'eux poss\u00e8de une histoire, un agencement, des sculptures, une architecture, des essences particuli\u00e8res... Plus d\u2019info : https://www.bruxelles.be/parcs-et-jardins ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_coord_wgs84.lat",
+    "longitude": "geo_coord_wgs84.lon",
+    "properties": {
+      "category_fr": "category_fr",
+      "category_nl": "category_nl",
+      "name": "name",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "postalcode": "postalcode",
+      "type": "type",
+      "type_txt": "type_txt"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parcsetjardinspublics.5e986ae1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Parcs et jardins publics situ\u00e9s sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "parcs_et_jardins_publics",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_coord_wgs84",
+    "homepage": "https://opendata.brussels.be/explore/dataset/parcs_et_jardins_publics/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

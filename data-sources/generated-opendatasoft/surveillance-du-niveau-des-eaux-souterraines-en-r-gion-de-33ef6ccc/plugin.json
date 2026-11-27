@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/surveillance-du-niveau-des-eaux-souterraines-en-rbc/exports/json?limit=5000"
+  },
+  "description": " Surveillance du niveau des eaux souterraines en R\u00e9gion de Bruxelles-Capitale Localisation des diff\u00e9rents sites de surveillance du niveau des eaux souterraines (ou sites pi\u00e9zom\u00e9triques) g\u00e9r\u00e9s par Bruxelles Environnement dans le cadre de la surveillance de l'\u00e9tat des eaux souterraines conform\u00e9ment \u00e0 l'Ordonnance et \u00e0 la Directive Cadre sur l'Eau. Indication de la masse d'eau analys\u00e9e, du code europ\u00e9en et du code bruxellois du site de surveillance. Plus d\u2019info: https://environnement.brussels/pro/outils-et-donnees/sites-web-et-outils/bruwater-donnees-sur-les-eaux-de-surface-et-les-eaux-souterraines-en-region-bruxelloise https://hydria.be/fr/flowbru-fr/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_gwb_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune_fr": "commune_fr",
+      "gid": "gid",
+      "naam_gw_ref": "naam_gw_ref",
+      "naam_gwb_nl": "naam_gwb_nl",
+      "nom_gw_ref": "nom_gw_ref",
+      "nom_gwb_fr": "nom_gwb_fr",
+      "postalcode": "postalcode"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.surveillanceduniveaudeseauxsouterrai.33ef6ccc",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Surveillance du niveau des eaux souterraines en R\u00e9gion de Bruxelles-Capitale",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "surveillance-du-niveau-des-eaux-souterraines-en-rbc",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/surveillance-du-niveau-des-eaux-souterraines-en-rbc/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

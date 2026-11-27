@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/street-lighting-poles/exports/json?limit=5000"
+  },
+  "description": " The City's Street Lighting network includes: street lighting poles (nodes) conduits (ducts) abandoned conduits junction boxes service panels Data currency This data is updated frequently in the normal course of business, however priorities and resources determine how fast a change in reality is reflected in the database. The extract of this website is updated weekly. Data accuracy Street lighting features are generally created with survey accuracy. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "block_number",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "block_number": "block_number",
+      "geo_local_area": "geo_local_area",
+      "node_number": "node_number"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.streetlightingpoles.a7f34481",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Street lighting poles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "street-lighting-poles",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/street-lighting-poles/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

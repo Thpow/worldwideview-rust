@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/espaces-publics-de-sejour-vbx/exports/json?limit=5000"
+  },
+  "description": " Espaces publics de s\u00e9jour situ\u00e9s sur le territoire de la Ville de Bruxelles Un espace public d\u00e9di\u00e9 au s\u00e9jour est un espace min\u00e9ral ouvert ayant une fonction de s\u00e9jour/repos avec la pr\u00e9sence d\u2019ombrage et de bancs et, accessoirement, la pr\u00e9sence de toilettes publiques, d'urinoirs, de fontaines, d\u2019espaces ludiques, de couverture v\u00e9g\u00e9tale importante, de poubelles, de wifi, etc. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "categorie_en": "categorie_en",
+      "category_fr": "category_fr",
+      "category_nl": "category_nl",
+      "municipality_fr": "municipality_fr",
+      "municipality_nl": "municipality_nl",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "postalcode": "postalcode"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.espacespublicsdesejourvbx.9aa65fa0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Espaces publics de s\u00e9jour situ\u00e9s sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "espaces-publics-de-sejour-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/espaces-publics-de-sejour-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

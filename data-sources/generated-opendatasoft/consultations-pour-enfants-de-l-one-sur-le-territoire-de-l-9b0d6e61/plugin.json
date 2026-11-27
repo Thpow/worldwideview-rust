@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/consultations-pour-enfants-one-vbx/exports/json?limit=5000"
+  },
+  "description": " Consultations pour enfants de l'ONE sur le territoire de la Ville de Bruxelles L\u2019ONE (Office de la Naissance et de l\u2019Enfance) est un organisme francophone qui propose des consultations gratuites pour tous les enfants de 0 \u00e0 6 ans accomplis dans le cadre d'un programme d'accompagnement pr\u00e9ventif pour le bien-\u00eatre de l'enfant, ainsi que des activit\u00e9s collectives de soutien \u00e0 la parentalit\u00e9, de promotion de la sant\u00e9 et de pr\u00e9vention m\u00e9dico-sociale. Plus d\u2019info : https://www.one.be/public/0-1-an/consultations-peps/consultations-pour-enfants/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "category_fr": "category_fr",
+      "category_nl": "category_nl",
+      "municipality_fr": "municipality_fr",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "postalcode": "postalcode"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.consultationspourenfantsonevbx.9b0d6e61",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Consultations pour enfants de l'ONE sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "consultations-pour-enfants-one-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/consultations-pour-enfants-one-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

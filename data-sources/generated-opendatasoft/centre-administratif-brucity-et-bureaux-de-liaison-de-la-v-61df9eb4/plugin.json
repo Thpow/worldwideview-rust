@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/bruxelles_centre_administratif_et_bureaux_de_liaison/exports/json?limit=5000"
+  },
+  "description": " Centre administratif \u00ab Brucity \u00bb et bureaux de liaison de la Ville de Bruxelles Brucity, le nouveau Centre administratif de la Ville de Bruxelles , a ouvert ses portes le lundi 12 d\u00e9cembre 2022 au num\u00e9ro 4 de la rue des Halles. La Ville de Bruxelles y a emm\u00e9nag\u00e9 ses bureaux afin d\u2019offrir aux citoyens des services administratifs am\u00e9lior\u00e9s, performants et accessibles \u00e0 tous, sur site ou en ligne (plateforme num\u00e9rique MyBXL ). L'utilisation de ce nouveau b\u00e2timent moderne et passif d\u00e9passe le cadre purement administratif. En effet, Brucity propose aussi des espaces, des salles d'\u00e9tude ou de r\u00e9union disponibles \u00e0 l'occupation des usagers (associations, \u00e9tudiants, start-ups,...) et un toit-terrasse offrant une vue panoramique sur Bruxelles. Les bureaux de liaison sont les antennes d\u00e9centralis\u00e9e",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "municipality_fr": "municipality_fr",
+      "municipality_nl": "municipality_nl",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "phone": "phone",
+      "postalcode": "postalcode"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bruxellescentreadministratifetbureau.61df9eb4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Centre administratif \u00ab Brucity \u00bb et bureaux de liaison de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bruxelles_centre_administratif_et_bureaux_de_liaison",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/bruxelles_centre_administratif_et_bureaux_de_liaison/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/olympic-transportation-plan-venue-closure-areas/exports/json?limit=5000"
+  },
+  "description": " This dataset contains the venue closure areas as part of the 2010 Olympic Transportation Plan. \u200bThe Olympic Transportation Plan areas are only in effect for the Olympic period\u2014specific dates vary from area to area. Data accuracy \u200bTransportation Plan components follow streets or other areas so they are approximate. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "bi_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "bi_id": "bi_id",
+      "in_effect": "in_effect"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.olympictransportationplanvenueclosur.ee8869ed",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Olympic transportation plan venue closure areas",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "olympic-transportation-plan-venue-closure-areas",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/olympic-transportation-plan-venue-closure-areas/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

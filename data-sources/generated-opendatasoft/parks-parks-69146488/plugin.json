@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/parks/exports/json?limit=5000"
+  },
+  "description": " The Vancouver Board of Parks and Recreation maintains over 220 parks and 40 major facilities throughout the City of Vancouver. This dataset provides information of the parks and facilities that are available in them. Additional details are found in related datasets: Parks washrooms Parks facilities Parks special features The parks - polygon representation dataset shows the boundaries of the parks. Note For advisories, please consult the press release or the official website of the Vancouver Board of Parks and Recreation. Data currency The extract on this website is updated weekly Websites for further information \u200bParks and recreation\u200b \u200b ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "googlemapdest.lat",
+    "longitude": "googlemapdest.lon",
+    "properties": {
+      "advisories": "advisories",
+      "facilities": "facilities",
+      "name": "name",
+      "official": "official",
+      "parkid": "parkid",
+      "specialfeatures": "specialfeatures",
+      "streetnumber": "streetnumber",
+      "washrooms": "washrooms"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parks.69146488",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Parks (opendata.vancouver.ca)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "parks",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "googlemapdest",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/parks/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

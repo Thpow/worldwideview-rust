@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/potagers-collectifs-collectieve-moestuinen/exports/json?limit=5000"
+  },
+  "description": " Potagers collectifs situ\u00e9s sur le territoire de la Ville de Bruxelles Ce jeu de donn\u00e9es recense l\u2019ensemble des potagers collectifs situ\u00e9s sur le territoire de la Ville de Bruxelles. Ces projets sont g\u00e9r\u00e9s soit par des collectifs de riverains, soit par des associations sans but lucratif (ASBL). Chaque potager dispose de son propre mode de fonctionnement, g\u00e9n\u00e9ralement d\u00e9fini dans une charte ou un r\u00e8glement \u00e9labor\u00e9 par ses membres. Les potagers collectifs contribuent \u00e0 de nombreux b\u00e9n\u00e9fices en milieu urbain, notamment en favorisant le lien social, la production alimentaire locale, la biodiversit\u00e9, ainsi que l\u2019adaptation aux effets du changement climatique, notamment par la r\u00e9duction des \u00eelots de chaleur urbains. Le jeu de donn\u00e9es met \u00e9galement \u00e0 disposition les informations de contact des po",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "_goid": "_goid",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "operations_fr": "operations_fr",
+      "operations_nl": "operations_nl",
+      "public_contact": "public_contact",
+      "url_fr": "url_fr",
+      "url_nl": "url_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.potagerscollectifscollectievemoestui.aefd27bc",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Potagers collectifs situ\u00e9s sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "potagers-collectifs-collectieve-moestuinen",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/potagers-collectifs-collectieve-moestuinen/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

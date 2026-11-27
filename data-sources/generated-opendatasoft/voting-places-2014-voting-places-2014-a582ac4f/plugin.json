@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/voting-places-2014/exports/json?limit=5000"
+  },
+  "description": " This dataset includes all of the voting places available to voters for the 2014 general election. This was the first election using a Vote-Anywhere model. Voters can vote at any voting place within the City. Prior to the 2014 municipal election, the city was divided into voting divisions and voters were required to vote at a designated voting place within their assigned voting division. The City operates an at-large voting system. Note: UBC Lands and UEL residents are only eligible to vote for School Trustees. Data currency \u200bThese are the voting places used for the City's 2014 municipal elections during Advance Voting and on General Voting Day. Data accuracy \u200bVoting places change from election to election and are not directly comparable over time. Websites for further information \u200b Munici",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "facility_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "advance_only": "advance_only",
+      "facility_address": "facility_address",
+      "facility_name": "facility_name",
+      "local_area": "local_area",
+      "location": "location",
+      "vd": "vd"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.votingplaces2014.a582ac4f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Voting places 2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "voting-places-2014",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/voting-places-2014/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

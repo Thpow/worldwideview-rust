@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/bornes-eau-potable-gratuite-des-gares-sncb-gratis-drinkwatertappunten-van-nmbs-stations/exports/json?limit=5000"
+  },
+  "description": " Bornes \u00e0 eau potable gratuite dans les gares SNCB situ\u00e9es sur le territoire de la Ville de Bruxelles ou \u00e0 proximit\u00e9 Plus d\u2019info : https://www.belgiantrain.be/fr/about-sncb/corporate/2023/water-dispensers ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "location_en": "location_en",
+      "location_fr": "location_fr",
+      "location_nl": "location_nl",
+      "name": "name",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "postal_code": "postal_code",
+      "taf_tap_code": "taf_tap_code"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.borneseaupotablegratuitedesgaressncb.f54df835",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Bornes \u00e0 eau potable gratuite dans les gares SNCB situ\u00e9es sur le territoire de la Ville de",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bornes-eau-potable-gratuite-des-gares-sncb-gratis-drinkwatertappunten-van-nmbs-stations",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/bornes-eau-potable-gratuite-des-gares-sncb-gratis-drinkwatertappunten-van-nmbs-stations/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

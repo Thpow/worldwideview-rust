@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/plub_oap_perim/exports/json?limit=5000"
+  },
+  "description": " Plan Local d'Urbanisme Bioclimatique de Paris - OAP - P\u00e9rim\u00e8tres Version du PLU vot\u00e9e par le Conseil de Paris le 20 novembre 2024. Documentation compl\u00e8te : cf. \"OAP - P\u00e9rim\u00e8tres.pdf\" en pi\u00e8ce jointe. Donn\u00e9es disponibles pour information et sans valeur r\u00e9glementaire. Pour acc\u00e9der au PLU officiel, consulter le Portail des R\u00e8gles d'Urbanisme de Paris. Pour acc\u00e9der aux autres donn\u00e9es du PLU disponibles sur l'Opendata, consulter cette page . Les documents et donn\u00e9es du PLU sont \u00e9galement t\u00e9l\u00e9chargeables sur le G\u00e9oportail National de l'Urbanisme . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_oap",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "n_sq_oap": "n_sq_oap",
+      "nom_oap": "nom_oap",
+      "objectid": "objectid",
+      "st_area_shape": "st_area_shape",
+      "st_perimeter_shape": "st_perimeter_shape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pluboapperim.0a283311",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PLU bioclimatique - OAP - P\u00e9rim\u00e8tres",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plub_oap_perim",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/plub_oap_perim/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/entrees-stations-souterraines-metro-premetro-ingangen-ondergrondse-metro-premetro-stations/exports/json?limit=5000"
+  },
+  "description": " Entr\u00e9es des stations souterraines de m\u00e9tro et pr\u00e9m\u00e9tro sur le territoire de la Ville de Bruxelles ou \u00e0 proximit\u00e9 La localisation des entr\u00e9es peut parfois manquer de pr\u00e9cision. Ces anomalies sont corrig\u00e9es progressivement \u00e0 la source par la STIB et sont automatiquement r\u00e9percut\u00e9es dans ce jeu de donn\u00e9es. Source : https://data.belgianmobility.io/en/data.html ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "stop_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "municipality_fr": "municipality_fr",
+      "municipality_nl": "municipality_nl",
+      "postal_code": "postal_code",
+      "station_fr": "station_fr",
+      "station_nl": "station_nl",
+      "stop_id": "stop_id",
+      "stop_name": "stop_name",
+      "territory_fr": "territory_fr"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.entreesstationssouterrainesmetroprem.c1f793de",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Entr\u00e9es des stations souterraines de m\u00e9tro et pr\u00e9m\u00e9tro sur le territoire de la Ville de",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "entrees-stations-souterraines-metro-premetro-ingangen-ondergrondse-metro-premetro-stations",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/entrees-stations-souterraines-metro-premetro-ingangen-ondergrondse-metro-premetro-stations/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

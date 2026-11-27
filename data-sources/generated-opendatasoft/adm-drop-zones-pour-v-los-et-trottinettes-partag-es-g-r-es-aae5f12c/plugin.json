@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/drop-zones-polygones-vbx/exports/json?limit=5000"
+  },
+  "description": " Drop zones pour v\u00e9los et trottinettes partag\u00e9es g\u00e9r\u00e9es par la Ville de Bruxelles Les dropzones sont des p\u00e9rim\u00e8tres o\u00f9 il est permis de stationner les v\u00e9hicules des services de cyclopartage en flotte libre; \u00e0 savoir les v\u00e9los, trottinettes et scooters partag\u00e9s en flotte libre. Les dropzones sont marqu\u00e9es et mat\u00e9rialis\u00e9es dans l\u2019espace public afin d\u2019informer et sensibiliser les usagers sur l\u2019obligation d\u2019y stationner leur v\u00e9hicule partag\u00e9. Les donn\u00e9es sont g\u00e9r\u00e9es par la R\u00e9gion pour les dropzones situ\u00e9es sur les voiries r\u00e9gionales et par les 19 communes pour les dropzones situ\u00e9es sur les voiries communales. Les donn\u00e9es sont accessibles et utilis\u00e9es par les op\u00e9rateurs de cyclopartage en flotte libre par le biais d\u2019une plateforme collaborative; une mise \u00e0 jour des donn\u00e9es est r\u00e9alis\u00e9e quotidie",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "capacity": "capacity",
+      "id": "id",
+      "length_m": "length_m",
+      "management_fr": "management_fr",
+      "management_nl": "management_nl",
+      "marqued_en": "marqued_en",
+      "status_en": "status_en",
+      "type_en": "type_en"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dropzonespolygonesvbx.aae5f12c",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "adm Drop zones pour v\u00e9los et trottinettes partag\u00e9es g\u00e9r\u00e9es par la Ville de Bruxelles (polygones)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "drop-zones-polygones-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/drop-zones-polygones-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

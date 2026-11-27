@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/stationnement-sur-voie-publique-stationnement-interdit/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es pr\u00e9sente les emplacements de stationnement interdit. Ces donn\u00e9es \u00e9voluant rapidement, la Ville de Paris ne peut en garantir l\u2019exhaustivit\u00e9. Ce jeu de donn\u00e9es est associ\u00e9 aux jeux de donn\u00e9es Stationnement sur voie publique - emplacements et Stationnement sur voie publique - emprises ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomvoie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arrond": "arrond",
+      "id": "id",
+      "id_old": "id_old",
+      "regpar": "regpar",
+      "regpri": "regpri",
+      "tar": "tar",
+      "typevoie": "typevoie",
+      "zoneres": "zoneres"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationnementsurvoiepubliquestationn.c9179a14",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stationnement sur voie publique - Stationnement interdit",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stationnement-sur-voie-publique-stationnement-interdit",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/stationnement-sur-voie-publique-stationnement-interdit/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

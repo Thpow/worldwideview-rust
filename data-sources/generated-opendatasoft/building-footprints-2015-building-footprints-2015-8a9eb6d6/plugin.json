@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/building-footprints-2015/exports/json?limit=5000"
+  },
+  "description": " \u200bThe building outlines is a 2D data set defined by the generalized outermost exterior outline of main building components generated from the City of Vancouver\u2019s 2015 orthophotos. Contiguous building outlines are split at parcel lines, where required, to reflect ownership. Also included are larger accessory buildings such as garages. Note \u200bData are approximate. Care must be taken in using them because of the significant number of changes since collected year. They are best used for comparison purposes only. Data currency \u200bThis dataset reflects conditions in 2015 and is not being updated. Data accuracy \u200bThe dataset reflects the approximate building footprints in 2015 and are best used for comparison purposes only. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "object_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "object_id": "object_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.buildingfootprints2015.8a9eb6d6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Building Footprints 2015",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "building-footprints-2015",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/building-footprints-2015/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

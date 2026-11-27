@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/voting-places-2022/exports/json?limit=5000"
+  },
+  "description": " This dataset includes all of the voting places available to voters for the 2022 general election. The City of Vancouver uses a Vote-Anywhere model.\u200b\u200b Since 2014, voters can vote at any voting place within the City.\u200b\u200b \u200bThe City operates an at-large \u200b\u200bvoting system.\u200b\u200b \u200b\u200b\u200b\u200bAdvance voting days: Octobe\u200b\u200br 1, 5, 8, 11, 13\u200b\u200b\u200b \u200b\u200bElection day: October 15\u200b\u200b \u200b\u200b\u200b\u200b\u200b\u200b\u200bVoting hours for all locations are 8am to 8pm. Note: \u200bUBC \u200band UEL residents are only eligible to vote for School trustees. Data currency \u200b\u200bThese are the voting places used for the \u200bCity's 2022 municipal general election during advance voting and on general voting day.\u200b\u200b Websites for further information Municipal elections\u200b \u200b ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "facility_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "accessbility": "accessbility",
+      "advance_only": "advance_only",
+      "facility_address": "facility_address",
+      "facility_name": "facility_name",
+      "local_area": "local_area",
+      "location": "location",
+      "supercentre": "supercentre",
+      "voting_place_id": "voting_place_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.votingplaces2022.0849f74a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Voting places 2022",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "voting-places-2022",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/voting-places-2022/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

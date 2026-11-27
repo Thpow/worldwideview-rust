@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/bibliotheques_publiques_francophones_vbx/exports/json?limit=5000"
+  },
+  "description": " Biblioth\u00e8ques publiques n\u00e9erlandophones situ\u00e9es sur le territoire de la Ville de Bruxelles Une biblioth\u00e8que publique est un lieu o\u00f9 l'on conserve une collection organis\u00e9e de livres et mat\u00e9riels de r\u00e9f\u00e9rence, g\u00e9r\u00e9e par un organisme public qui a pour mission d'ouvrir les collections (g\u00e9n\u00e9ralistes ou sp\u00e9cialis\u00e9es) \u00e0 l'ensemble de la population dans un but d'information, d'\u00e9ducation permanente et de divertissement. Plus d\u2019info : https://www.bruxelles.be/bibliotheques ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "data_fr": "data_fr",
+      "data_nl": "data_nl",
+      "management_fr": "management_fr",
+      "management_nl": "management_nl",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bibliothequespubliquesfrancophonesvb.839eee2a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Biblioth\u00e8ques publiques francophones situ\u00e9es sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bibliotheques_publiques_francophones_vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/bibliotheques_publiques_francophones_vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

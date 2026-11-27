@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/parcours_street_art/exports/json?limit=5000"
+  },
+  "description": " \u0152uvres du Parcours Street Art de la Ville de Bruxelles Dans le but de cr\u00e9er un parcours sur son territoire, la Ville de Bruxelles recense des \u0153uvres d\u2019art urbain existantes et en initie de nouvelles, via des commandes ou des appels \u00e0 projet. Ces \u0153uvres sont r\u00e9alis\u00e9es par des artistes belges et internationaux. Plus d\u2019info : https://parcoursstreetart.brussels/ https://www.bruxelles.be/arts-dans-la-ville ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "artist_name": "artist_name",
+      "description_fr": "description_fr",
+      "description_nl": "description_nl",
+      "id": "id",
+      "name_en": "name_en",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "real_date": "real_date"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parcoursstreetart.6175f15c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u0152uvres du Parcours Street Art de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "parcours_street_art",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/parcours_street_art/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

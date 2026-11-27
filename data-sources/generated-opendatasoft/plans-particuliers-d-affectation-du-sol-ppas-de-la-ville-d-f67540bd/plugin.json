@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/ppas/exports/json?limit=5000"
+  },
+  "description": " Plans Particuliers d'Affectation du Sol (PPAS) de la Ville de Bruxelles Le Plan Particulier d\u2019Affectation du Sol (PPAS) est un outil communal qui d\u00e9finit les r\u00e8gles d'am\u00e9nagement \u00e0 l\u2019\u00e9chelle d\u2019un quartier (un ou plusieurs \u00eelots). Chaque commune de la R\u00e9gion de Bruxelles-Capitale peut adopter un PPAS, applicable \u00e0 une partie de son territoire, le modifier ou m\u00eame l\u2019abroger ( art.40 \u00e0 68 du CoBAT ). Acc\u00e8s aux fichiers num\u00e9ris\u00e9s : https://www.bruxelles.be/plans-reglements-urbanisme Plus d\u2019info : https://perspective.brussels/fr/outils-de-planification/plans-communaux/ppas ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "namefr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cityref": "cityref",
+      "dateapp": "dateapp",
+      "namedut": "namedut",
+      "namefr": "namefr",
+      "status_fr": "status_fr",
+      "status_nl": "status_nl",
+      "territory_fr": "territory_fr",
+      "territory_nl": "territory_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ppas.f67540bd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Plans Particuliers d'Affectation du Sol (PPAS) de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ppas",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/ppas/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/points-de-collecte-des-huiles-usagees-oliobox-vbx/exports/json?limit=5000"
+  },
+  "description": " Points de collecte \u00ab Oliobox \u00bb pour huiles usag\u00e9es, situ\u00e9s sur le territoire de la Ville de Bruxelles \u00ab Toute l'huile collect\u00e9e via l'OlioBox est recycl\u00e9e ; rien ne part \u00e0 la d\u00e9charge. L'huile de friture r\u00e9cup\u00e9r\u00e9e est transform\u00e9e en mati\u00e8re premi\u00e8re pour la production de biodiesel de deuxi\u00e8me g\u00e9n\u00e9ration, qui permet de r\u00e9duire d'au moins 87 % les \u00e9missions de gaz \u00e0 effet de serre par rapport aux combustibles fossiles ! Les plastiques et autres emballages sont lav\u00e9s et tri\u00e9s avant d'\u00eatre valoris\u00e9s \u00e9galement. \u00bb Plus d\u2019info : https://www.oliobox.be/fr https://www.bruxelles.be/81-conteneurs-pour-huiles-usagees ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_open_data.lat",
+    "longitude": "geo_point_open_data.lon",
+    "properties": {
+      "google_maps": "google_maps",
+      "google_street_view": "google_street_view",
+      "id": "id",
+      "name_fr": "name_fr"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointsdecollectedeshuilesusageesolio.e4fd13a9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Points de collecte \u00ab Oliobox \u00bb pour huiles usag\u00e9es, situ\u00e9s sur le territoire de la Ville de",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "points-de-collecte-des-huiles-usagees-oliobox-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_open_data",
+    "homepage": "https://opendata.brussels.be/explore/dataset/points-de-collecte-des-huiles-usagees-oliobox-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

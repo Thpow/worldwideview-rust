@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/pistes-cyclables-marquees/exports/json?limit=5000"
+  },
+  "description": " Piste cyclable marqu\u00e9e (PCM) recens\u00e9es par Bruxelles Mobilit\u00e9 La piste cyclable marqu\u00e9e (PCM) est d\u00e9limit\u00e9e par deux lignes blanches discontinues au sol. Elle ne fait pas partie de la chauss\u00e9e: les voitures ne peuvent pas s'y arr\u00eater, stationner ou circuler (sauf man\u0153uvres). Plus d\u2019info: https://data.mobility.brussels/home/fr/observatoire/le-velo/les-amenagements-cyclables/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gid": "gid",
+      "status_code": "status_code",
+      "status_fr": "status_fr",
+      "status_nl": "status_nl",
+      "type_code": "type_code",
+      "type_fr": "type_fr",
+      "type_nl": "type_nl",
+      "width": "width"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pistescyclablesmarquees.ad397cdf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Piste cyclable marqu\u00e9e (PCM) recens\u00e9es par Bruxelles Mobilit\u00e9",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pistes-cyclables-marquees",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/pistes-cyclables-marquees/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

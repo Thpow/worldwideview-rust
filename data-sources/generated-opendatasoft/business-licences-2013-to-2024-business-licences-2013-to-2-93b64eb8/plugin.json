@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/business-licences-2013-to-2024/exports/json?limit=5000"
+  },
+  "description": " This dataset includes business licence records from 2013 to May 3, 2024 with original categories (BusinessType). \u200bUnder Licence By-Law No.4450, a valid business licence is required in order to operate a business in the City of Vancouver. A business licence can be obtained from the City's Licence Office and is valid for the remainder of the\u200b calendar year unless stated otherwise. Note \u200b\u200bThis is a new dataset containing busine\u200b\u200b\u200b\u200bss licence records from 2013 to May 5, 2024 with original categories (BusinessType). Business licences dataset includes business licence records from 2024 onwards with their new categories (BusinessType). Business licences 1997 to 2012 dataset remains the same. Effective May 6, 2024, the City streamlined its business licence categories, consolidating over 500 categ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "businessname",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "businessname": "businessname",
+      "businesstradename": "businesstradename",
+      "folderyear": "folderyear",
+      "issueddate": "issueddate",
+      "licencenumber": "licencenumber",
+      "licencerevisionnumber": "licencerevisionnumber",
+      "licencersn": "licencersn",
+      "status": "status"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.businesslicences2013to2024.93b64eb8",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Business licences 2013 to 2024",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "business-licences-2013-to-2024",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/business-licences-2013-to-2024/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

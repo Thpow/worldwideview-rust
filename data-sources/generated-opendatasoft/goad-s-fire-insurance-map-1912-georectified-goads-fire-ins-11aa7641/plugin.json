@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/goads-fire-insurance-map-1912-georectified/exports/json?limit=5000"
+  },
+  "description": " This map shows the location, building materials and footprint of buildings; the original water line where it differs from the 1912 shoreline; some proposed developments; electoral wards; legal land descriptions; lot sizes; street and lane widths; and old street names that had been recently changed. In 1912, Vancouver, Point Grey and South Vancouver were three separate municipalities District Lot 301 and Hastings Townsite had both been annexed by the City of Vancouver in 1911. All three municipalities are included in the map, but Stanley Park was not included. The original paper map includes a third volume which covers New Westminster: this volume is not included in the dataset. Data Access The digitized maps are available in ECW and TIFF format. Links to individual tiles are available fro",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "sdl_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "ecw_url": "ecw_url",
+      "sdl_id": "sdl_id",
+      "tiff_url": "tiff_url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.goadsfireinsurancemap1912georectifie.11aa7641",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "opendatasoft"
+  ],
+  "name": "Goad's Fire Insurance Map 1912 (georectified)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "goads-fire-insurance-map-1912-georectified",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/goads-fire-insurance-map-1912-georectified/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

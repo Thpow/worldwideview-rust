@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/mountain-view-cemetery-burial-index/exports/json?limit=5000"
+  },
+  "description": " This dataset lists the name and grave location of those buried at the Mountain View Cemetery. The cemetery is owned and operated by the City of Vancouver since 1887. It is made up of 106 acres of land and it is located west of Fraser Street between 31st and 43rd Avenues. Note The Freedom of Information and Protection of Privacy Act (RSBC 1996) allows public institutions to disclose personal information for historical purposes if \"the information is about someone who has been dead or buried for 20 or more years.\" For people who do not meet these criteria, the first names have been substituted with a unique cemetery identification number. Other name related fields are also masked with \"PRIVATE\" value to provide privacy protection. If you are searching for someone within this time frame or i",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "lastname",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "alias": "alias",
+      "dateinterred": "dateinterred",
+      "dateofdeath": "dateofdeath",
+      "firstname": "firstname",
+      "lastname": "lastname",
+      "maidenname": "maidenname",
+      "personid": "personid",
+      "referencenumberinter": "referencenumberinter"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.mountainviewcemeteryburialindex.7eae3eea",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Mountain View Cemetery burial index",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mountain-view-cemetery-burial-index",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/mountain-view-cemetery-burial-index/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/water-bottle-network-of-the-city-of-brussels/exports/json?limit=5000"
+  },
+  "description": " \u00c9tablissements faisant partie du \"R\u00e9seau gourde\" de la Ville de Bruxelles Votre gourde est la bienvenue ! Dans le cadre de son Plan Climat, la Ville de Bruxelles s'engage \u00e0 diversifier et faciliter l'acc\u00e8s \u00e0 l'eau potable en valorisant les points d'eau disponibles. Pour ce faire, la Ville a cr\u00e9\u00e9 un r\u00e9seau d'\u00e9tablissements dans lesquels vous pouvez y remplir gratuitement vos gourdes. Ces \u00e9tablissements bruxellois, anim\u00e9s par une conscience environnementale et soucieux de favoriser un acc\u00e8s \u00e0 cette ressource essentielle, participent activement \u00e0 cette initiative. N'h\u00e9sitez pas \u00e0 pousser leur porte pour remplir vos gourdes et pourquoi pas d\u00e9couvrir ces \u00e9tablissements lors de vos d\u00e9placements en ville. Rep\u00e9rez-les facilement gr\u00e2ce au logo affich\u00e9 \u00e0 l'entr\u00e9e. Plus d\u2019info: https://www.bruxelles",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "id": "id",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "type_fr": "type_fr",
+      "type_nl": "type_nl",
+      "url_fr": "url_fr",
+      "url_nl": "url_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.waterbottlenetworkofthecityofbrussel.0ff993ee",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "\u00c9tablissements faisant partie du \u00ab R\u00e9seau gourde \u00bb de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "water-bottle-network-of-the-city-of-brussels",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/water-bottle-network-of-the-city-of-brussels/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

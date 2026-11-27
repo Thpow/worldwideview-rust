@@ -533,9 +533,19 @@ window.WwvPluginRuntime = {
     try {
       this.unmountPluginComponent(container);
       const { React, createRoot } = await this._reactRuntime();
+      class PluginErrorBoundary extends React.Component {
+        constructor(props) { super(props); this.state = { hasError: false }; }
+        static getDerivedStateFromError() { return { hasError: true }; }
+        componentDidCatch(error) { console.error(`[PluginErrorBoundary] Plugin component '${this.props.pluginId}' crashed during render and was isolated:`, error); }
+        render() { return this.state.hasError ? null : this.props.children; }
+      }
       const root = createRoot(container);
       this._componentRoots.set(container, root);
-      root.render(React.createElement(Component, props || {}));
+      root.render(React.createElement(
+        PluginErrorBoundary,
+        { pluginId },
+        React.createElement(Component, props || {}),
+      ));
       return true;
     } catch (error) {
       console.error(`plugin ${kind} component failed for ${pluginId}`, error);

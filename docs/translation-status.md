@@ -74,6 +74,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Plugin component props now cross the WASM/JS boundary as JSON text and are parsed back into plain JavaScript objects, browser-validated to preserve `pluginId` and `enabled` values.
 
+- Dynamic plugin component rendering is isolated with the upstream PluginErrorBoundary contract: render crashes are logged and null-rendered without taking down the globe shell.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

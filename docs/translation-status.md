@@ -80,6 +80,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Dynamic plugin `requiresConfiguration` contracts now control whether enabling a layer focuses the Intel tab or the configuration Overlay tab, matching upstream layer-toggle behavior.
 
+- Selected-entity intelligence actions now include upstream Face, Go To, and camera Lock controls, including plugin selection-behavior fly-to distances and exact face-towards camera transform semantics.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

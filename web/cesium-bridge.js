@@ -1076,6 +1076,14 @@ function cameraGoTo(lat, lon, alt, distanceOpt, maxPitchOpt, headingOpt) {
     });
   }, 50);
 }
+function cameraFaceTowards(lat, lon, alt) {
+  if (!viewer || viewer.isDestroyed() || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
+  const target = Cesium.Cartesian3.fromDegrees(lon, lat, alt || 0);
+  const offset = Cesium.Cartesian3.subtract(viewer.camera.positionWC, target, new Cesium.Cartesian3());
+  viewer.camera.lookAt(target, offset);
+  viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+}
+
 function cameraFlyToBbox(west, south, east, north) {
   if (!viewer || viewer.isDestroyed()) return;
   setTimeout(() => {
@@ -1396,6 +1404,9 @@ window.WwvCesiumBridge = {
   },
   cameraGoTo(lat, lon, alt, distance, maxPitch, heading) {
     cameraGoTo(lat, lon, alt, distance, maxPitch, heading);
+  },
+  cameraFaceTowards(lat, lon, alt) {
+    cameraFaceTowards(lat, lon, alt);
   },
   flyToBbox(west, south, east, north) {
     cameraFlyToBbox(west, south, east, north);

@@ -47,6 +47,8 @@ extern "C" {
     fn render_selection_trail(entity: JsValue, behavior: JsValue, key: &str);
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = cameraGoTo)]
     fn camera_go_to(lat: f64, lon: f64, alt: f64, distance: f64, max_pitch: f64, heading: f64);
+    #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = cameraFaceTowards)]
+    fn camera_face_towards(lat: f64, lon: f64, alt: f64);
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = flyToBbox)]
     fn fly_to_bbox(west: f64, south: f64, east: f64, north: f64);
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = flyTo)]
@@ -314,7 +316,7 @@ impl FrontendState {
                     continue;
                 }
                 self.alert_last_fired.insert(key, now);
-                let summary = format!(
+                let mut summary = format!(
                     "{} matched {} entity {}",
                     rule.get("name").and_then(Value::as_str).unwrap_or("Alert"),
                     plugin_id,
@@ -4595,7 +4597,7 @@ fn set_config_tab(tab: &str) {
 fn render_data_config(state: &FrontendState) {
     if let Some(intel) = document().get_element_by_id("configIntelContent") {
         if let Some(entity) = &state.store.selected_entity {
-            let summary = format!(
+            let mut summary = format!(
                 r#"<div class="intel-entity-title">{}</div><div class="intel-entity-plugin">{}</div>{}{}{}{}"#,
                 escape_html(entity.label.as_deref().unwrap_or("Unnamed entity")),
                 escape_html(&entity.plugin_id),
@@ -4618,6 +4620,14 @@ fn render_data_config(state: &FrontendState) {
                     dynamic_property_rows(entity)
                 },
             );
+            let locked = state.store.locked_entity_id.as_deref() == Some(entity.id.as_str());
+            summary.push_str(&format!(
+                r#"<div class="intel-panel__actions"><button class="intel-panel__action-btn" data-intel-action="face" type="button" title="Face towards">◉<span>Face</span></button><button class="intel-panel__action-btn" data-intel-action="goto" type="button" title="Go to entity">⌖<span>Go To</span></button><button class="intel-panel__action-btn{}" data-intel-action="lock" type="button" title="{}">{}<span>{}</span></button></div>"#,
+                if locked { " intel-panel__action-btn--active" } else { "" },
+                if locked { "Unlock camera" } else { "Lock camera to entity" },
+                if locked { "🔓" } else { "🔒" },
+                if locked { "Unlock" } else { "Lock" },
+            ));
             if let Some(existing) = document().get_element_by_id("pluginDetailHost") {
                 unmount_plugin_component(existing.into());
             }
@@ -5008,6 +5018,78 @@ pub fn feedback_add_screenshot(data_url: String) {
 }
 
 fn wire_data_config_panel(state: &Rc<RefCell<FrontendState>>) {
+    if let Some(intel) = document()
+        .get_element_by_id("configIntelContent")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let click_state = state.clone();
+        let onclick =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                let Some(target) = event.target() else { return };
+                let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+                    return;
+                };
+                let Ok(Some(button)) = element.closest("[data-intel-action]") else {
+                    return;
+                };
+                let Some(action) = button.get_attribute("data-intel-action") else {
+                    return;
+                };
+                let Some(entity) = click_state.borrow().store.selected_entity.clone() else {
+                    return;
+                };
+                match action.as_str() {
+                    "face" => camera_face_towards(
+                        entity.latitude,
+                        entity.longitude,
+                        entity.altitude.unwrap_or(0.0),
+                    ),
+                    "goto" => {
+                        let behavior = if click_state
+                            .borrow()
+                            .dynamic_plugins
+                            .contains_key(&entity.plugin_id)
+                        {
+                            serde_wasm_bindgen::from_value::<Value>(plugin_selection_behavior(
+                                &entity.plugin_id,
+                                entity_to_js(&entity),
+                            ))
+                            .unwrap_or(Value::Null)
+                        } else {
+                            Value::Null
+                        };
+                        let distance = behavior
+                            .get("flyToBaseDistance")
+                            .and_then(Value::as_f64)
+                            .unwrap_or(f64::NAN);
+                        camera_go_to(
+                            entity.latitude,
+                            entity.longitude,
+                            entity.altitude.unwrap_or(0.0),
+                            distance,
+                            f64::NAN,
+                            f64::NAN,
+                        );
+                    }
+                    "lock" => {
+                        let mut borrowed = click_state.borrow_mut();
+                        borrowed.store.locked_entity_id =
+                            if borrowed.store.locked_entity_id.as_deref()
+                                == Some(entity.id.as_str())
+                            {
+                                None
+                            } else {
+                                Some(entity.id.clone())
+                            };
+                        drop(borrowed);
+                        render_data_config(&click_state.borrow());
+                    }
+                    _ => {}
+                }
+            });
+        intel.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
     if let Some(tabs) = document()
         .query_selector(".config-tabs")
         .ok()

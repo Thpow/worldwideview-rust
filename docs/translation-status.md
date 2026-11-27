@@ -140,6 +140,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Regional camera-preset controls now include upstream Lucide globe icons and compact flex layout.
 
+- The signed-in sign-out control now includes the upstream Lucide logout icon treatment.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

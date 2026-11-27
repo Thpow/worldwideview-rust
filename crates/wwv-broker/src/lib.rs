@@ -948,6 +948,14 @@ impl BrokerRuntime {
                         .and_then(Value::as_str)
                         .map(|state| state == "active")
                         .unwrap_or(true)
+                    && !account
+                        .get("deactivated")
+                        .and_then(Value::as_bool)
+                        .unwrap_or(false)
+                    && matches!(
+                        account.get("option_level").and_then(Value::as_str),
+                        Some("option_level_2") | Some("option_level_3")
+                    )
             })
             .cloned()
             .ok_or_else(|| {
@@ -1007,6 +1015,16 @@ impl BrokerRuntime {
             })
             .cloned()
             .ok_or_else(|| format!("no openable option chain for {}", signal.underlying))?;
+        let chain_id = chain
+            .get("id")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_owned();
+        let chain_symbol = chain
+            .get("symbol")
+            .and_then(Value::as_str)
+            .unwrap_or(&signal.underlying)
+            .to_owned();
         let underlying_type = chain
             .get("underlying_type")
             .and_then(Value::as_str)
@@ -1057,13 +1075,23 @@ impl BrokerRuntime {
         let instruments = self
             .mcp_call(
                 "get_option_instruments",
-                json!({
-                    "chain_symbol":signal.underlying,
-                    "expiration_dates":expiration,
-                    "type":option_type,
-                    "state":"active",
-                    "tradability":"tradable"
-                }),
+                if chain_id.is_empty() {
+                    json!({
+                        "chain_symbol":chain_symbol,
+                        "expiration_dates":expiration,
+                        "type":option_type,
+                        "state":"active",
+                        "tradability":"tradable"
+                    })
+                } else {
+                    json!({
+                        "chain_id":chain_id,
+                        "expiration_dates":expiration,
+                        "type":option_type,
+                        "state":"active",
+                        "tradability":"tradable"
+                    })
+                },
             )
             .await?;
         let underlying_price = signal.underlying_price.unwrap_or(100.0).max(1.0);
@@ -1198,7 +1226,7 @@ impl BrokerRuntime {
             "price":format!("{fill_price:.2}"),
             "time_in_force":"gfd",
             "market_hours":"regular_hours",
-            "chain_symbol":signal.underlying,
+            "chain_symbol":chain_symbol,
             "underlying_type":underlying_type
         });
         let review = self
@@ -1208,10 +1236,15 @@ impl BrokerRuntime {
         let checks = review_data
             .get("order_checks")
             .or_else(|| review_data.get("checks"))
-            .and_then(Value::as_array)
             .cloned()
-            .unwrap_or_default();
-        if !checks.is_empty() {
+            .unwrap_or_else(|| json!({}));
+        let checks_nonempty = match &checks {
+            Value::Object(map) => !map.is_empty(),
+            Value::Array(items) => !items.is_empty(),
+            Value::Null => false,
+            _ => true,
+        };
+        if checks_nonempty {
             return Err(format!(
                 "review_option_order returned order checks: {}",
                 serde_json::to_string(&checks).unwrap_or_default()

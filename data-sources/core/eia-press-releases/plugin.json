@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.eia.gov/rss/press_rss.xml"
+  },
+  "description": "US Energy Information Administration press releases covering petroleum, natural gas, electricity, inventories, and energy-market data relevant to commodity trading.",
+  "format": "declarative",
+  "id": "earth.eia-press-releases",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "EIA Official Energy Releases",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US Energy Information Administration Washington DC",
+    "anchorLatitude": 38.895,
+    "anchorLongitude": -77.036,
+    "assetClass": "energy-commodity",
+    "correlationKeywords": [
+      "EIA",
+      "oil",
+      "natural-gas",
+      "inventories"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.eia.gov",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-wti-crude",
+      "earth.keylevels-natural-gas",
+      "earth.cftc-wti-crude-positioning"
+    ],
+    "theme": "energy",
+    "updateStrategy": "poll"
+  }
+}

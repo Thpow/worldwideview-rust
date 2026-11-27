@@ -174,6 +174,20 @@ fn string_list(entity: &wwv_core::GeoEntity, key: &str) -> Vec<String> {
         .unwrap_or_default()
 }
 
+fn item_identity(entity: &wwv_core::GeoEntity) -> String {
+    entity
+        .properties
+        .get("link")
+        .and_then(Value::as_str)
+        .filter(|link| !link.is_empty())
+        .map(str::to_owned)
+        .unwrap_or_else(|| format!("{}:{}", entity.plugin_id, entity.id))
+}
+
+fn same_underlying_item(left: &wwv_core::GeoEntity, right: &wwv_core::GeoEntity) -> bool {
+    item_identity(left) == item_identity(right)
+}
+
 fn compact_entity(entity: &wwv_core::GeoEntity, distance: Option<f64>) -> Value {
     let mut row = json!({
         "id": entity.id,
@@ -1281,14 +1295,22 @@ async fn mcp_post(
                         .unwrap_or(5)
                         .clamp(1, 10) as usize;
                     let matches = state.store.search(query, None);
+                    let mut seen_items = std::collections::HashSet::new();
                     let mut signals = matches
                         .iter()
                         .filter(|entity| is_trading_signal(entity))
+                        .filter(|entity| seen_items.insert(item_identity(entity)))
                         .take(limit)
                         .cloned()
                         .collect::<Vec<_>>();
                     if signals.is_empty() {
-                        signals = matches.iter().take(limit.min(3)).cloned().collect();
+                        let mut fallback_items = std::collections::HashSet::new();
+                        signals = matches
+                            .iter()
+                            .filter(|entity| fallback_items.insert(item_identity(entity)))
+                            .take(limit.min(3))
+                            .cloned()
+                            .collect();
                     }
                     let all = state.store.all_entities();
                     let correlations = signals
@@ -1300,6 +1322,7 @@ async fn mcp_post(
                             let mut nearby = all
                                 .iter()
                                 .filter(|entity| entity.id != signal.id || entity.plugin_id != signal.plugin_id)
+                                .filter(|entity| !same_underlying_item(signal, entity))
                                 .filter_map(|entity| {
                                     let distance = distance_km(
                                         signal.latitude,
@@ -1329,6 +1352,7 @@ async fn mcp_post(
                             let mut shared_key_matches = all
                                 .iter()
                                 .filter(|entity| entity.id != signal.id || entity.plugin_id != signal.plugin_id)
+                                .filter(|entity| !same_underlying_item(signal, entity))
                                 .filter_map(|entity| {
                                     let shared = string_list(entity, "correlationKeys")
                                         .into_iter()
@@ -1350,6 +1374,7 @@ async fn mcp_post(
                                     let count = layer_entities.len();
                                     let mut matching = layer_entities
                                         .iter()
+                                        .filter(|entity| !same_underlying_item(signal, entity))
                                         .filter(|entity| {
                                             let keys = string_list(entity, "correlationKeys")
                                                 .into_iter()

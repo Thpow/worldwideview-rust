@@ -3,7 +3,8 @@ use crate::support::{
     JsonRecordMapping,
 };
 use crate::xml_feeds::{
-    parse_gdacs_rss, parse_georss, parse_kml, parse_ndbc_stations, parse_unesco_world_heritage,
+    parse_gdacs_rss, parse_georss, parse_gml_features, parse_kml, parse_ndbc_stations,
+    parse_unesco_world_heritage,
 };
 use crate::{EntitySource, IngestError};
 use serde_json::Value;
@@ -163,13 +164,14 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
 
     if matches!(
         format.as_str(),
-        "gdacs-rss" | "georss" | "ndbc-xml" | "unesco-xml"
+        "gdacs-rss" | "georss" | "gml" | "ndbc-xml" | "unesco-xml"
     ) {
         return Ok(Arc::new(move |bytes| {
             let text = decode_xml_bytes(bytes);
             Ok(match format.as_str() {
                 "gdacs-rss" => parse_gdacs_rss(&text, &plugin_id, limit),
                 "georss" => parse_georss(&text, &plugin_id, limit),
+                "gml" => parse_gml_features(&text, &plugin_id, limit),
                 "ndbc-xml" => parse_ndbc_stations(&text, &plugin_id, limit),
                 "unesco-xml" => parse_unesco_world_heritage(&text, &plugin_id, limit),
                 _ => vec![],

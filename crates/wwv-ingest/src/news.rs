@@ -193,12 +193,9 @@ pub fn parse_news_rss(
         entity.properties = properties;
         entities.push(entity);
     }
-    let mut id_counts = std::collections::HashMap::<String, usize>::new();
-    for entity in &entities {
-        *id_counts.entry(entity.id.clone()).or_default() += 1;
-    }
+    let mut seen_ids = std::collections::HashSet::new();
     for entity in &mut entities {
-        if id_counts.get(&entity.id).is_some_and(|count| *count > 1) {
+        if !seen_ids.insert(entity.id.clone()) {
             let label = entity.label.clone().unwrap_or_default();
             entity.id = format!("{}-{:x}", entity.id, stable_hash(&label));
         }

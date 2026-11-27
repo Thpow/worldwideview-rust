@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/issued-building-permits/exports/json?limit=5000"
+  },
+  "description": " \u200bBuilding permits are required for new buildings, additions or alterations to existing buildings, and for demolitions or salvage and abatement work. As permit application processing is a collaboration between the customer / applicant and the City, this dataset has been updated with the elapsed time from the date at which an application generated a permit number to when the permit was first issued. Specifically, the fields PermitNumberCreatedDate and PermitElapsedDays (includes weekends and holidays) are available in all views as well as through data exports and API access. In addition to existing fields that allow this data to be grouped (PropertyUse, TypeofWork, SpecificUseCategory) we have created a new group field, PermitCategory, that focuses on higher volume, lower complexity project",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "address",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address": "address",
+      "issuedate": "issuedate",
+      "permitelapseddays": "permitelapseddays",
+      "permitnumber": "permitnumber",
+      "permitnumbercreateddate": "permitnumbercreateddate",
+      "projectdescription": "projectdescription",
+      "projectvalue": "projectvalue",
+      "typeofwork": "typeofwork"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.issuedbuildingpermits.a83c7aa0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Issued building permits",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "issued-building-permits",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/issued-building-permits/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

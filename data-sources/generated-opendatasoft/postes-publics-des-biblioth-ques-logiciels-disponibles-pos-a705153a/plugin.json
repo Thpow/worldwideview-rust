@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/postes-publics-logiciels-disponibles/exports/json?limit=5000"
+  },
+  "description": " Logiciels pr\u00e9sents sur les postes publics des biblioth\u00e8ques de pr\u00eat et sp\u00e9cialis\u00e9es. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "etablissement",
+    "latitude": "position.lat",
+    "longitude": "position.lon",
+    "properties": {
+      "adobe_acrobat_reader_dc_lecteur_de_fichiers_pdf": "adobe_acrobat_reader_dc_lecteur_de_fichiers_pdf",
+      "audacity_editeur_de_sons": "audacity_editeur_de_sons",
+      "bdnf_pour_realiser_des_bds_des_romans_graphiques_et_tout_recit_melant_illustration_et_texte": "bdnf_pour_realiser_des_bds_des_romans_graphiques_et_tout_recit_melant_illustration_et_texte",
+      "blender_dessin_3d": "blender_dessin_3d",
+      "bluegriffon_editeur_html": "bluegriffon_editeur_html",
+      "cc_pdf_converter_generateur_de_fichier_pdf_gerant_les_licences_creative_commons": "cc_pdf_converter_generateur_de_fichier_pdf_gerant_les_licences_creative_commons",
+      "clam_chordata_pour_voir_les_accords_des_fichiers_musicaux": "clam_chordata_pour_voir_les_accords_des_fichiers_musicaux",
+      "etablissement": "etablissement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.postespublicslogicielsdisponibles.a705153a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Postes publics des biblioth\u00e8ques \u2014 logiciels disponibles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "postes-publics-logiciels-disponibles",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position",
+    "homepage": "https://opendata.paris.fr/explore/dataset/postes-publics-logiciels-disponibles/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

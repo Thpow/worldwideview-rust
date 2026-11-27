@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/fontaines-ou-pieces-d-eau-voiries-regionales-rbc/exports/json?limit=5000"
+  },
+  "description": " Recensement des fontaines ou pi\u00e8ces d'eau situ\u00e9es le long des voiries r\u00e9gionales. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "fr_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arch": "arch",
+      "artist": "artist",
+      "build_year": "build_year",
+      "du_name": "du_name",
+      "fr_name": "fr_name",
+      "gid": "gid",
+      "stijl": "stijl",
+      "style": "style"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fontainesoupiecesdeauvoiriesregional.72418d43",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Fontaines ou pi\u00e8ces d'eau situ\u00e9es le long des voiries r\u00e9gionales en R\u00e9gion de Bruxelles-Capitale",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fontaines-ou-pieces-d-eau-voiries-regionales-rbc",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/fontaines-ou-pieces-d-eau-voiries-regionales-rbc/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

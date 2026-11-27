@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/bruxelles_bureaux_de_police/exports/json?limit=5000"
+  },
+  "description": " Bureaux de police de la zone Bruxelles CAPITALE Ixelles Plus d\u2019info : https://www.bruxelles.be/police https://be.brussels/fr/aide-social-sante/aide-durgence-et-prevention/police ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "src_name_fr",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "id": "id",
+      "municipality_fr": "municipality_fr",
+      "municipality_nl": "municipality_nl",
+      "postalcode": "postalcode",
+      "src_name_fr": "src_name_fr",
+      "src_name_nl": "src_name_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bruxellesbureauxdepolice.3c501911",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Bureaux de police de la zone Bruxelles Capitale Ixelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bruxelles_bureaux_de_police",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://opendata.brussels.be/explore/dataset/bruxelles_bureaux_de_police/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/cimetieres/exports/json?limit=5000"
+  },
+  "description": " Cimeti\u00e8res de la Ville de Bruxelles avec la localisation de l'entr\u00e9e, les jours et heures d'ouverture et les coordonn\u00e9es t\u00e9l\u00e9phoniques. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "commune",
+    "latitude": "coordonnees_geographiques.lat",
+    "longitude": "coordonnees_geographiques.lon",
+    "properties": {
+      "commune": "commune",
+      "gemeente": "gemeente",
+      "jours_et_heures_d_ouverture": "jours_et_heures_d_ouverture",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "ndeg_de_telephone": "ndeg_de_telephone",
+      "x_lambert_72": "x_lambert_72",
+      "y_lambert_72": "y_lambert_72"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cimetieres.97119afe",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cimeti\u00e8res",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cimetieres",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geographiques",
+    "homepage": "https://opendata.brussels.be/explore/dataset/cimetieres/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

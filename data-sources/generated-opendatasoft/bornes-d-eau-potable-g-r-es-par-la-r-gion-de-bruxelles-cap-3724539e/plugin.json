@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/bornes-d-eau-potable-gerees-par-la-region-drinkwatertappunten-beheerd-door-het-gewest-vivaqua/exports/json?limit=5000"
+  },
+  "description": " Bornes d\u2019eau potable g\u00e9r\u00e9es par la R\u00e9gion de Bruxelles-Capitale et situ\u00e9es sur le territoire de la Ville de Bruxelles ou \u00e0 proximit\u00e9 (source : Vivaqua) Ce jeu de donn\u00e9es ne contient que les bornes actives renseign\u00e9es par Vivaqua. Plus d\u2019info: https://www.bruxelles.be/boire-eau ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id_vivaqua",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "district_fr": "district_fr",
+      "id_vivaqua": "id_vivaqua",
+      "municipality_fr": "municipality_fr",
+      "municipality_nl": "municipality_nl",
+      "postal_code": "postal_code",
+      "ref": "ref",
+      "territory_fr": "territory_fr",
+      "territory_nl": "territory_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bornesdeaupotablegereesparlaregiondr.3724539e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Bornes d\u2019eau potable g\u00e9r\u00e9es par la R\u00e9gion de Bruxelles-Capitale et situ\u00e9es sur le territoire de",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bornes-d-eau-potable-gerees-par-la-region-drinkwatertappunten-beheerd-door-het-gewest-vivaqua",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://opendata.brussels.be/explore/dataset/bornes-d-eau-potable-gerees-par-la-region-drinkwatertappunten-beheerd-door-het-gewest-vivaqua/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/cultural-spaces/exports/json?limit=5000"
+  },
+  "description": " This data set provides locations and attributes of cultural spaces in the City of Vancouver, University Endowment Lands and Musqueam Community. The majority of cultural spaces are privately-owned. Office spaces are excluded for privacy reasons. This data set is maintained manually. Note This dataset is published as part of the City of Vancouver Cultural Spaces Map Pilot Project. The data is verified and updated through a survey of stakeholders in the cultural community annually in June. In order for a space to be included, information associated with the space such as a website and contact information must be publically available. Data currency The extract on this website will be updated annually or as necessary. Data accuracy Data is drawn primarily from public sources such as websites a",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "cultural_space_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address": "address",
+      "cultural_space_name": "cultural_space_name",
+      "local_area": "local_area",
+      "ownership": "ownership",
+      "primary_use": "primary_use",
+      "type": "type",
+      "website": "website",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.culturalspaces.b6e3b4b4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cultural Spaces",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cultural-spaces",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/cultural-spaces/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

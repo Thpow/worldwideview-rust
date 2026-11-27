@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/commerces-bruxellois-acceptant-la-zinne-monnaie-locale-bruxelloise/exports/json?limit=5000"
+  },
+  "description": " La Zinne, c\u2019est une monnaie citoyenne pour consommer autrement dans tout Bruxelles. Les prestataires membres du r\u00e9seau acceptent les paiements en Zinne et font circuler la monnaie locale dans la R\u00e9gion Bruxelles-Capitale. Plus d'info: https://www.zinne.brussels/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees_geographiques.lat",
+    "longitude": "coordonnees_geographiques.lon",
+    "properties": {
+      "adres": "adres",
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "description": "description",
+      "gemeente": "gemeente",
+      "index": "index",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.commercesbruxelloisacceptantlazinnem.6a93db3e",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Commerces bruxellois acceptant la Zinne (monnaie locale bruxelloise)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "commerces-bruxellois-acceptant-la-zinne-monnaie-locale-bruxelloise",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geographiques",
+    "homepage": "https://opendata.brussels.be/explore/dataset/commerces-bruxellois-acceptant-la-zinne-monnaie-locale-bruxelloise/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

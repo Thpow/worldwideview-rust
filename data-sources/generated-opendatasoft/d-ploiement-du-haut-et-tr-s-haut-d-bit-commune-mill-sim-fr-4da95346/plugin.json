@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/buildingref-france-arcep-ffth-commune-millesime/exports/json?limit=5000"
+  },
+  "description": " Taux de couverture fibre, nombre de logements raccordables, op\u00e9rateurs d'investissement : ce jeu de donn\u00e9es d\u00e9taille l'avanc\u00e9e du d\u00e9ploiement du haut et tr\u00e8s haut d\u00e9bit par commune en France. Les donn\u00e9es sont issues de la collecte trimestrielle 'Observatoire de gros HD/THD' au titre de la d\u00e9cision n\u00b02012-1503 et sont mises \u00e0 jour de mani\u00e8re trimestrielle. Il pr\u00e9sente notamment : Le nombre de logements raccordables ; Le taux de logements raccordables (le nombre total de logements est issu des bases de l'INSEE : le taux est parfois sup\u00e9rieur \u00e0 100% en raison d'incoh\u00e9rences entre les donn\u00e9es INSEE et ARCEP) ; Les diff\u00e9rents op\u00e9rateurs d'investissements pr\u00e9sents dans la commune. Certaines colonnes non document\u00e9es dans les jeux de donn\u00e9es originels ne sont pas reprises. Enrichissement ajout de",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "com_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "com_code": "com_code",
+      "com_name": "com_name",
+      "connect_housing_cat": "connect_housing_cat",
+      "connect_housing_cat_name": "connect_housing_cat_name",
+      "l3313_op_name": "l3313_op_name",
+      "period": "period",
+      "year": "year",
+      "zone_type": "zone_type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.buildingreffrancearcepffthcommunemil.4da95346",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9ploiement du haut et tr\u00e8s haut d\u00e9bit - Commune - Mill\u00e9sim\u00e9 - France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "buildingref-france-arcep-ffth-commune-millesime",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/buildingref-france-arcep-ffth-commune-millesime/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

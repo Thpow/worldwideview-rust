@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/bureaux-cpas-bruxelles-vbx/exports/json?limit=5000"
+  },
+  "description": " Bureau principal et antennes du Centre Public d'Action Social (CPAS) de la Ville de Bruxelles Un Centre Public d'Action Social (CPAS) est un lieu qui assure la prestation d'un certain nombre de services sociaux et veille au bien-\u00eatre de chaque citoyen. Chaque commune ou ville a son propre CPAS offrant un large \u00e9ventail de services. Plus d\u2019info : https://www.bruxelles.be/centre-public-daction-sociale-cpas-de-bruxelles https://cpasbxl.brussels/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "municipality_fr": "municipality_fr",
+      "municipality_nl": "municipality_nl",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "phone": "phone",
+      "postalcode": "postalcode"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bureauxcpasbruxellesvbx.3bb03694",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Bureau principal et antennes du Centre Public d'Action Social (CPAS) de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bureaux-cpas-bruxelles-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/bureaux-cpas-bruxelles-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

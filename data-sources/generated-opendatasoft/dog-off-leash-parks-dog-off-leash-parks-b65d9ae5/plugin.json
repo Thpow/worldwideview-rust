@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/dog-off-leash-parks/exports/json?limit=5000"
+  },
+  "description": " The dog off-leash parks dataset is one of several that describe Public places. Data currency This data in City systems is updated in the normal course of business. The extract on this website is updated weekly. These data features do not change often. Data accuracy Most locations are shown based on addresses. Boundaries are not to survey accuracy. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "park_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address": "address",
+      "fenced": "fenced",
+      "geo_local_area": "geo_local_area",
+      "hours": "hours",
+      "object_id": "object_id",
+      "park_name": "park_name",
+      "seating": "seating",
+      "surface_type": "surface_type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dogoffleashparks.b65d9ae5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Dog off leash parks",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dog-off-leash-parks",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/dog-off-leash-parks/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

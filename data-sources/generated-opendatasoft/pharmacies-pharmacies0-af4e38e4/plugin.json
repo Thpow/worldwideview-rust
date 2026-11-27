@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/pharmacies0/exports/json?limit=5000"
+  },
+  "description": " Pharmacies sur le territoire de la Ville de Bruxelles. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_chaine",
+    "latitude": "coordonnee_geographiques.lat",
+    "longitude": "coordonnee_geographiques.lon",
+    "properties": {
+      "annee_reference": "annee_reference",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "id_shop": "id_shop",
+      "numero": "numero",
+      "quartier_baro": "quartier_baro",
+      "quartier_ibsa": "quartier_ibsa",
+      "rue": "rue"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pharmacies0.af4e38e4",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Pharmacies (opendata.brussels.be)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pharmacies0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnee_geographiques",
+    "homepage": "https://opendata.brussels.be/explore/dataset/pharmacies0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

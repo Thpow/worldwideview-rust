@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/places-de-parking-kiss-and-ride-recencees-par-bruxelles-mobilite-vbx/exports/json?limit=5000"
+  },
+  "description": " Liste des places de parking Kiss and Ride recens\u00e9es par Bruxelles Mobilit\u00e9 et situ\u00e9es sur le territoire de la Ville de Bruxelles La zone Kiss and Ride est fr\u00e9quemment situ\u00e9e pr\u00e8s des gares, stations de m\u00e9tro, \u00e9coles\u2026. La dur\u00e9e du stationnement est pr\u00e9cis\u00e9e par la signalisation routi\u00e8re (souvent 15 minutes). La redevance pour tout v\u00e9hicule en infraction dans la zone Kiss and Ride est fix\u00e9e \u00e0 100,00 \u20ac. Attention, seule la carte de d\u00e9rogation prestations de soins m\u00e9dicaux urgents est valable en Kiss and Ride. Plus d\u2019info : https://parking.brussels/fr/reglementations/politique-regionale/zones-de-stationnement ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "evp": "evp",
+      "gid": "gid",
+      "type_en": "type_en",
+      "type_fr": "type_fr",
+      "type_nl": "type_nl",
+      "zone_en": "zone_en",
+      "zone_fr": "zone_fr",
+      "zone_nl": "zone_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.placesdeparkingkissandriderecenceesp.68e7ff8b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Places de parking Kiss and Ride recens\u00e9es par Bruxelles Mobilit\u00e9 (Ville de Bruxelles)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "places-de-parking-kiss-and-ride-recencees-par-bruxelles-mobilite-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/places-de-parking-kiss-and-ride-recencees-par-bruxelles-mobilite-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/milieux-accueil-petite-enfance-one-kindengezin-vbx/exports/json?limit=5000"
+  },
+  "description": " Milieux d'accueil de la petite enfance situ\u00e9s sur le territoire de la Ville de Bruxelles Plus d\u2019info : https://www.bruxelles.be/creches-et-pregardiennats-de-la-ville-de-bruxelles ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "data_fr": "data_fr",
+      "data_nl": "data_nl",
+      "institution": "institution",
+      "language_fr": "language_fr",
+      "language_nl": "language_nl",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "pricing_fr": "pricing_fr"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.milieuxaccueilpetiteenfanceonekinden.d05b4638",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Milieux d'accueil de la petite enfance situ\u00e9s sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "milieux-accueil-petite-enfance-one-kindengezin-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/milieux-accueil-petite-enfance-one-kindengezin-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

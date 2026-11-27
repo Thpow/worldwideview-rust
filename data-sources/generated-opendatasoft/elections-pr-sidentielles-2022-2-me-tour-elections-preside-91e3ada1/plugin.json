@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/elections-presidentielles-2022-2emetour/exports/json?limit=5000"
+  },
+  "description": " R\u00e9sultats du 2\u00e8me tour des \u00e9lections pr\u00e9sidentielles du 24 avril 2022 par bureau de vote. Vous retrouverez : Nombre d\u2019inscrits Nombre de votants Nombre de blancs Nombre de nuls Nombre d\u2019exprim\u00e9s Les r\u00e9sultats pour chaque candidat Un identifiant ID_BVOTE permet de r\u00e9aliser une jointure avec les jeux de donn\u00e9es g\u00e9ographiques des secteurs de bureaux de vote Ces r\u00e9sultats correspondent aux extraits le soir de scrutin du Syst\u00e8me d'information \u00e9lection de la Ville de Paris (\"Paris Vote\" depuis 2017). Nous attirons l'attention des utilisateurs sur le fait que des \u00e9carts peuvent exister entre les r\u00e9sultats de ces fichiers et ceux publi\u00e9s par le Minist\u00e8re de l\u2019Int\u00e9rieur. Pour l\u2019\u00e9lection pr\u00e9sidentielle, le minist\u00e8re de l\u2019Int\u00e9rieur int\u00e8gre le vote des personnes d\u00e9tenues au 1er arrondissement de Pari",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id_bvote",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee": "annee",
+      "arr_bv": "arr_bv",
+      "circ_bv": "circ_bv",
+      "date_tour": "date_tour",
+      "id_bvote": "id_bvote",
+      "numero_tour": "numero_tour",
+      "quartier_bv": "quartier_bv",
+      "type_election": "type_election"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.electionspresidentielles20222emetour.91e3ada1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Elections - Pr\u00e9sidentielles 2022 - 2\u00e8me Tour",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "elections-presidentielles-2022-2emetour",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/elections-presidentielles-2022-2emetour/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

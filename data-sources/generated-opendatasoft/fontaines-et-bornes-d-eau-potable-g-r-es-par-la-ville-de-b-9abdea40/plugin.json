@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/fontaines-d-eau-potable-gerees-par-la-ville-de-bruxelles/exports/json?limit=5000"
+  },
+  "description": " Fontaines et bornes d'eau potable g\u00e9r\u00e9es par la Ville de Bruxelles Les fontaines et bornes d'eau potable sont op\u00e9rationnelles d'avril \u00e0 septembre inclus. Plus d'info: https://www.bruxelles.be/bornes-a-eau ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "category_fr": "category_fr",
+      "category_nl": "category_nl",
+      "id_opendata": "id_opendata",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "status_fr": "status_fr",
+      "status_nl": "status_nl",
+      "type_fr": "type_fr"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fontainesdeaupotablegereesparlaville.9abdea40",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Fontaines et bornes d'eau potable g\u00e9r\u00e9es par la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fontaines-d-eau-potable-gerees-par-la-ville-de-bruxelles",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/fontaines-d-eau-potable-gerees-par-la-ville-de-bruxelles/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

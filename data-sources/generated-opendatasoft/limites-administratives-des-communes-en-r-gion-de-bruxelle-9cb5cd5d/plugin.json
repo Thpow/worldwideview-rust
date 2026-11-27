@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/limites-administratives-des-communes-en-region-de-bruxelles-capitale/exports/json?limit=5000"
+  },
+  "description": "OpenDataSoft geospatial dataset.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "inspire_id": "inspire_id",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "national_code": "national_code",
+      "ogc_fid": "ogc_fid",
+      "re_id": "re_id",
+      "urbis_id": "urbis_id",
+      "versionid": "versionid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.limitesadministrativesdescommunesenr.9cb5cd5d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Limites administratives des communes en R\u00e9gion de Bruxelles-Capitale",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "limites-administratives-des-communes-en-region-de-bruxelles-capitale",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/limites-administratives-des-communes-en-region-de-bruxelles-capitale/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

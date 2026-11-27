@@ -26,6 +26,8 @@ DOMAINS = [
     "data.metropole-rouen-normandie.fr",
     "data.economie.gouv.fr",
     "data.iledefrance-mobilites.fr",
+    "opendata.vancouver.ca",
+    "opendata.brussels.be",
 ]
 
 COLORS = {

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/cours-alphabetisation-vbx/exports/json?limit=5000"
+  },
+  "description": " Cours d'alphab\u00e9tisation sur le territoire de la Ville de Bruxelles Apprendre \u00e0 parler, \u00e9crire, lire et calculer en fran\u00e7ais/n\u00e9erlandais \u00e0 des adultes n'ayant jamais \u00e9t\u00e9 scolaris\u00e9s ou n'ayant acquis aucun dipl\u00f4me scolaire, ni en Belgique, ni \u00e0 l'\u00e9tranger et/ou ne ma\u00eetrisant, dans aucune langue, les comp\u00e9tences \u00e9quivalentes au Certificat d'Etudes de Base (CEB). Plus d\u2019info : https://social.brussels/category/615 https://social.brussels/category/616 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "municipality_fr": "municipality_fr",
+      "municipality_nl": "municipality_nl",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "postalcode": "postalcode",
+      "url_fr": "url_fr"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.coursalphabetisationvbx.bc31cac3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cours d'alphab\u00e9tisation sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cours-alphabetisation-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/cours-alphabetisation-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

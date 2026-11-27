@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/voting-places-2017/exports/json?limit=5000"
+  },
+  "description": " This dataset includes all of the voting places available to voters for the 2017 by-election. Since 2014, voters can vote at any voting place within the City. Prior to the 2014 municipal election, the city was divided into voting divisions and voters were required to vote at a designated voting place within their assigned voting division. The City operates an at-large voting system. Note: UBC Lands and UEL residents are only eligible to vote for School Trustees. Data currency \u200b\u200bThese are the voting places used for the City's 2017 municipal by-election during Advance Voting and on General Voting Day. Websites for further information \u200b Municipal election results ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "facility_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "advance_only": "advance_only",
+      "facility_address": "facility_address",
+      "facility_name": "facility_name",
+      "local_area": "local_area",
+      "location": "location",
+      "voting_place_id": "voting_place_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.votingplaces2017.1d5c7d7b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Voting places 2017",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "voting-places-2017",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/voting-places-2017/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

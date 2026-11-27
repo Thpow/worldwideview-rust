@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/logements-passifs-et-basse-energie-regie-fonciere-vbx/exports/json?limit=5000"
+  },
+  "description": " Logements passifs et basse \u00e9nergie (PEB A, B et C) de la R\u00e9gie Fonci\u00e8re de la Ville de Bruxelles D\u00e9finition des cat\u00e9gories de logements : Typede logements | R\u00e9gie Fonci\u00e8re de la Ville de Bruxelles Proc\u00e9dures d\u2019attribution : Proc\u00e9duresd\u2019attribution | R\u00e9gie Fonci\u00e8re de la Ville de Bruxelles Plus d'info : https://regiefonciere.bruxelles.be/fr/biens-immobiliers ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "biens_et_peb_classe_energetique",
+    "latitude": "biens_et_peb_gps.lat",
+    "longitude": "biens_et_peb_gps.lon",
+    "properties": {
+      "biens_et_peb_aard_van_de_huisvesting": "biens_et_peb_aard_van_de_huisvesting",
+      "biens_et_peb_categorie_de_logement": "biens_et_peb_categorie_de_logement",
+      "biens_et_peb_categorie_van_het_goed": "biens_et_peb_categorie_van_het_goed",
+      "biens_et_peb_classe_energetique": "biens_et_peb_classe_energetique",
+      "biens_et_peb_emission_c02": "biens_et_peb_emission_c02",
+      "biens_et_peb_type_de_bien": "biens_et_peb_type_de_bien",
+      "classe_peb_principale": "classe_peb_principale",
+      "type_en": "type_en"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.logementspassifsetbasseenergieregief.e7899f8e",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Logements passifs et basse \u00e9nergie de la R\u00e9gie Fonci\u00e8re de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "logements-passifs-et-basse-energie-regie-fonciere-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "biens_et_peb_gps",
+    "homepage": "https://opendata.brussels.be/explore/dataset/logements-passifs-et-basse-energie-regie-fonciere-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

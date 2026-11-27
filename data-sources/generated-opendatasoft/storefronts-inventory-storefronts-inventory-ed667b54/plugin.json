@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/storefronts-inventory/exports/json?limit=5000"
+  },
+  "description": " The annual Storefronts inventory documents change and conditions of storefronts in the City of Vancouver to monitor retail health. Note All inventory years are shown in one layer. To consider only the latest data, filter on the latest \u201cYear Recorded\u201d field. Data currency The inventory is conducted annually in the springtime (March/April) and this dataset is refreshed over the summer. Data accuracy The address for each storefront is mapped to the centre of the property parcels connected to that address. On larger parcels, multiple stores are mapped to the same location. Thus, spatially the data is accurate to the block, and there are instances (e.g. in downtown and Yaletown), where stores from parallel streets are mapped to the same point location. Websites for further information \u200bThis in",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "business_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address": "address",
+      "address_above_door": "address_above_door",
+      "business_name": "business_name",
+      "civic_number": "civic_number",
+      "store_id": "store_id",
+      "street": "street",
+      "unit": "unit",
+      "year_recorded": "year_recorded"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.storefrontsinventory.ed667b54",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Storefronts inventory",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "storefronts-inventory",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/storefronts-inventory/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

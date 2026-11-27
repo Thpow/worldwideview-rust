@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/maisons-de-quartier-ville-de-bruxelles-buurthuizen-stad-brussel/exports/json?limit=5000"
+  },
+  "description": " Infrastructures g\u00e9r\u00e9es par les Maisons de Quartier de la Ville de Bruxelles Les Maisons de Quartier proposent aux habitants de la Ville de Bruxelles, des espaces d\u2019accueil polyvalents et de proximit\u00e9, offrant \u00e0 chacun la possibilit\u00e9 d\u2019\u00e9changer, de cr\u00e9er du lien autour d\u2019activit\u00e9s, d\u2019ateliers, de visites ou encore de projets \u00e0 caract\u00e8re social. Plus d\u2019info: https://www.lesmaisonsdequartier.brussels/fr/ https://www.bruxelles.be/maisons-de-quartier/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "category_en": "category_en",
+      "category_fr": "category_fr",
+      "category_nl": "category_nl",
+      "id": "id",
+      "name_en": "name_en",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "url_fr": "url_fr"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.maisonsdequartiervilledebruxellesbuu.71f641e6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Infrastructures g\u00e9r\u00e9es par les Maisons de Quartier de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "maisons-de-quartier-ville-de-bruxelles-buurthuizen-stad-brussel",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://opendata.brussels.be/explore/dataset/maisons-de-quartier-ville-de-bruxelles-buurthuizen-stad-brussel/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

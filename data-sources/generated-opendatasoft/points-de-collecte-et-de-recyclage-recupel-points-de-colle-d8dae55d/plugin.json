@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/points-de-collecte-et-de-recyclage-recupel/exports/json?limit=5000"
+  },
+  "description": " Recupel est l'asbl qui collecte et recycle les lampes et appareils \u00e9lectr(on)iques usag\u00e9s. Recupel encourage \u00e0 faire r\u00e9parer les appareils et veille \u00e0 ce que les appareils r\u00e9utilisables arrivent dans les magasins de seconde main ou ressourceries. Ils sont totalement inutilisables ? Recupel les envoie alors dans des centres de recyclage locaux et sp\u00e9cialis\u00e9s pour r\u00e9cup\u00e9rer un maximum de mati\u00e8res premi\u00e8res. Plus d'info: https://www.recupel.be/fr/voila-ce-que-fait-recupel ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "coordonnees_geographiques.lat",
+    "longitude": "coordonnees_geographiques.lon",
+    "properties": {
+      "adresse": "adresse",
+      "json_deplie_item_cityfr": "json_deplie_item_cityfr",
+      "json_deplie_item_citynl": "json_deplie_item_citynl",
+      "json_deplie_item_postalcode": "json_deplie_item_postalcode",
+      "name": "name",
+      "region_en": "region_en",
+      "region_fr": "region_fr",
+      "region_nl": "region_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointsdecollecteetderecyclagerecupel.d8dae55d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Points de collecte et de recyclage Recupel",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "points-de-collecte-et-de-recyclage-recupel",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geographiques",
+    "homepage": "https://opendata.brussels.be/explore/dataset/points-de-collecte-et-de-recyclage-recupel/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

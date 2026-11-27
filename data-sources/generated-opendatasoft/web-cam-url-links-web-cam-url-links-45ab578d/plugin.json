@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/web-cam-url-links/exports/json?limit=5000"
+  },
+  "description": " The dataset includes only official publicly-available web cams focusing mostly on traffic cameras. The dataset contains links to these cameras and we do not control what is displayed by the cameras. Data currency The data for web cam locations is updated from time to time in the normal course of business, however priorities and resources determine how fast a change in reality is reflected in the database. The web cam images themselves are updated approximately every 5 minutes. Data accuracy The dataset reflects the approximate locations of web cams. As the camera may be at different places in different intersections, the locations should not be regarded as exact. The images show what the camera sees. Websites for further information Traffic cameras ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "geo_local_area": "geo_local_area",
+      "mapid": "mapid",
+      "name": "name",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.webcamurllinks.45ab578d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Web Cam (URL links)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "web-cam-url-links",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/web-cam-url-links/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

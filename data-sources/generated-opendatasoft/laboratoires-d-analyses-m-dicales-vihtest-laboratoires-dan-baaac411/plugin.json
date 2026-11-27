@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/laboratoires-danalyses-medicales/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es localisant les Laboratoire d'analyses m\u00e9dicales participant \u00e0 l'op\u00e9ration VIHTEST, le d\u00e9pistage en laboratoire sans ordonnance. Depuis le 1er juillet 2019, il est possible de faire un test du VIH sans ordonnance et sans frais dans tous les laboratoires de Paris. En 2020 l\u2019op\u00e9ration est reconduite et il possible de faire un test du VIH sans ordonnance pris en charge \u00e0 100 % sans avance de frais, sur simple demande et sans rendez-vous, dans tous les laboratoires d\u2019analyses m\u00e9dicales de Paris. Cette nouvelle offre vise \u00e0 simplifier le r\u00e9flexe du d\u00e9pistage du VIH dans la population, en particulier chez les populations expos\u00e9es, pour atteindre l\u2019objectif de fin de l\u2019\u00e9pid\u00e9mie d\u2019ici \u00e0 2030. Plus d\u2019information sur paris.fr \u00ab VIH TEST : un d\u00e9pistage sans frais et sans ordonnance \u00bb C",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_cpam": "code_cpam",
+      "code_postal": "code_postal",
+      "laboratoire": "laboratoire",
+      "liste": "liste",
+      "num_finess": "num_finess",
+      "telephone": "telephone",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.laboratoiresdanalysesmedicales.baaac411",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Laboratoires d'analyses m\u00e9dicales Vihtest",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "laboratoires-danalyses-medicales",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/laboratoires-danalyses-medicales/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

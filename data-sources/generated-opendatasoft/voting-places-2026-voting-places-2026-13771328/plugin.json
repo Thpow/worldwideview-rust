@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/voting-places-2026/exports/json?limit=5000"
+  },
+  "description": " This dataset includes all of the voting places available to voters for the 2026 general election. The City of Vancouver uses a Vote-Anywhere model. Since 2014, Vancouver voters can vote at any voting place within the City. The City operates an at-large voting system. Advance voting days: October 3, 7, 10 and 13, 2026 Election day: October 17, 2026 Voting hours for all locations are 8am to 8pm. Note UBC and UEL voters are only eligible to vote for School Trustees. They can vote at the 59 advance voting places on October 3, 7, 10 and 13. On October 7 and 13, they can also vote at the UBC AMS Student Nest. On election day, October 17, they can vote at either the UBC AMS Student Nest or University Hill Secondary School. Data currency These are the voting places used for the City's 2026 local ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "facility_name",
+    "latitude": "geometry.lat",
+    "longitude": "geometry.lon",
+    "properties": {
+      "accessbility": "accessbility",
+      "advance_only": "advance_only",
+      "facility_address": "facility_address",
+      "facility_name": "facility_name",
+      "ice": "ice",
+      "location": "location",
+      "supercentre": "supercentre",
+      "voting_place_id": "voting_place_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.votingplaces2026.13771328",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Voting places 2026",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "voting-places-2026",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geometry",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/voting-places-2026/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

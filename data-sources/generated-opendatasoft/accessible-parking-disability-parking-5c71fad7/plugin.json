@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/disability-parking/exports/json?limit=5000"
+  },
+  "description": " Designated accessibility parking zones and accessibility meter spaces are located in commercial districts and high-density residential areas throughout Vancouver, with new spaces being added every year. In deciding where to install accessibility zones, we look for spaces or metered spaces that are easier for people with accessibility issues to access. Any vehicle displaying a permit for people with accessibility issues (a SPARC placard or recognized equivalent) may use them. Accessibility zones are identified with signs displaying the universal disability symbol and disability meters are identified with blue meter heads as well as signs. Data currency The extract for this dataset is updated weekly. There may be no change in data content from one week to the next because there is no change",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "street_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "block": "block",
+      "description": "description",
+      "geo_local_area": "geo_local_area",
+      "location": "location",
+      "object_id": "object_id",
+      "spaces": "spaces",
+      "street_name": "street_name",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.disabilityparking.5c71fad7",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Accessible parking (opendata.vancouver.ca)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "disability-parking",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/disability-parking/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

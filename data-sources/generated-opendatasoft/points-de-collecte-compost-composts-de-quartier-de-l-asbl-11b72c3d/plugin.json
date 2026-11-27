@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/points-de-collecte-compost-composts-de-quartier-worms-vbx/exports/json?limit=5000"
+  },
+  "description": " Qu'est-ce qu'un compost collectif? Un compost partag\u00e9 (collectif ou de quartier) est un projet b\u00e9n\u00e9vole port\u00e9 par un groupe de citoyens. Chacun y apporte ses mati\u00e8res organiques et contribue \u00e0 la bonne gestion du site. C\u2019est l\u2019occasion de r\u00e9cup\u00e9rer gratuitement du terreau 100% naturel et de participer avec vos voisins \u00e0 un projet convivial. Plus d'info: https://www.wormsasbl.org/reseau-compost-collectif/ et https://environnement.brussels/blog-citoyen/conseils-pratiques/comment-diminuer-la-taille-de-sa-poubelle-grace-au-compost-guide-pratique-pour-bien-debuter ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "management_fr": "management_fr",
+      "management_nl": "management_nl",
+      "municipality_fr": "municipality_fr",
+      "municipality_nl": "municipality_nl",
+      "nom_fr": "nom_fr",
+      "postalcode": "postalcode"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointsdecollectecompostcompostsdequa.11b72c3d",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Points de collecte compost / composts de quartier de l'asbl Worms (R\u00e9gion de Bruxelles-Capitale)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "points-de-collecte-compost-composts-de-quartier-worms-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/points-de-collecte-compost-composts-de-quartier-worms-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/panneaux-affichage-publicitaire-vbx/exports/json?limit=5000"
+  },
+  "description": " Panneaux d'affichage publicitaire situ\u00e9s sur le territoire de la Ville de Bruxelles Plus d\u2019info : ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "address_fr",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "category_en": "category_en",
+      "category_fr": "category_fr",
+      "category_nl": "category_nl",
+      "id": "id",
+      "manager_en": "manager_en",
+      "manager_fr": "manager_fr",
+      "manager_nl": "manager_nl",
+      "network": "network"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.panneauxaffichagepublicitairevbx.45cc469b",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Panneaux d'affichage publicitaire situ\u00e9s sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "panneaux-affichage-publicitaire-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://opendata.brussels.be/explore/dataset/panneaux-affichage-publicitaire-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

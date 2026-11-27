@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/places-de-parking-velos-rencensees-par-parking-brussels-vbx/exports/json?limit=5000"
+  },
+  "description": " Liste des places de parking pour v\u00e9los, recens\u00e9es par parking.brussels et situ\u00e9es sur le territoire de la Ville de Bruxelles Plus d\u2019info : https://www.bruxelles.be/velo ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "rack_operator_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "covered_fr": "covered_fr",
+      "gid": "gid",
+      "rack_operator_en": "rack_operator_en",
+      "rack_operator_fr": "rack_operator_fr",
+      "rack_operator_nl": "rack_operator_nl",
+      "rack_type_en": "rack_type_en",
+      "rack_type_fr": "rack_type_fr",
+      "rack_type_nl": "rack_type_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.placesdeparkingvelosrencenseesparpar.7e3e1d96",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Places de parking pour v\u00e9los recens\u00e9es par parking.brussels (Ville de Bruxelles)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "places-de-parking-velos-rencensees-par-parking-brussels-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/places-de-parking-velos-rencensees-par-parking-brussels-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

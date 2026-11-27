@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/fietsvelo-fietspaden-in-park-bandes-cyclables-dans-les-parcs/exports/json?limit=5000"
+  },
+  "description": " Chemins cyclo-pi\u00e9tons et chemins forestiers cyclables recens\u00e9s par Bruxelles Mobilit\u00e9 Plus d\u2019info : https://data.mobility.brussels/fr/info/b837c712-f452-4d13-8335-871befca498d/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gid",
+    "latitude": "coordonnees_geographiques.lat",
+    "longitude": "coordonnees_geographiques.lon",
+    "properties": {
+      "begin_date": "begin_date",
+      "commune": "commune",
+      "gid": "gid",
+      "gml_id": "gml_id",
+      "type_code": "type_code",
+      "type_fr": "type_fr",
+      "type_nl": "type_nl",
+      "width": "width"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fietsvelofietspadeninparkbandescycla.a02f0f2c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Chemins pi\u00e9tons et forestiers cyclables recens\u00e9s par Bruxelles Mobilit\u00e9",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fietsvelo-fietspaden-in-park-bandes-cyclables-dans-les-parcs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geographiques",
+    "homepage": "https://opendata.brussels.be/explore/dataset/fietsvelo-fietspaden-in-park-bandes-cyclables-dans-les-parcs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

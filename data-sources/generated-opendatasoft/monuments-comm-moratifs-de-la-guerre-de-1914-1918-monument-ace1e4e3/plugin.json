@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/monuments-commemoratifs-de-la-guerre-de-1914-1918/exports/json?limit=5000"
+  },
+  "description": " Monuments de la Ville de Bruxelles comm\u00e9morant la Premi\u00e8re Guerre mondiale. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "coord_wgs84.lat",
+    "longitude": "coord_wgs84.lon",
+    "properties": {
+      "monument_type": "monument_type",
+      "monument_type0": "monument_type0",
+      "naam": "naam",
+      "name": "name",
+      "nom": "nom",
+      "reference": "reference",
+      "referentie": "referentie",
+      "type_de_monument": "type_de_monument"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.monumentscommemoratifsdelaguerrede19.ace1e4e3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Monuments comm\u00e9moratifs de la guerre de 1914-1918",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "monuments-commemoratifs-de-la-guerre-de-1914-1918",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coord_wgs84",
+    "homepage": "https://opendata.brussels.be/explore/dataset/monuments-commemoratifs-de-la-guerre-de-1914-1918/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

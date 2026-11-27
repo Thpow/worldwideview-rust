@@ -10,12 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--target", type=int, default=30000)
+    parser.add_argument("--target", type=int, default=32000)
     parser.add_argument("--skip-generated", action="store_true")
     parser.add_argument("--pages-per-term", type=int, default=2)
     parser.add_argument("--socrata-target", type=int, default=1500)
     parser.add_argument("--skip-socrata", action="store_true")
-    parser.add_argument("--opendatasoft-target", type=int, default=3000)
+    parser.add_argument("--opendatasoft-target", type=int, default=3200)
     parser.add_argument("--ckan-arcgis-target", type=int, default=300)
     parser.add_argument("--ckan-open-target", type=int, default=1800)
     parser.add_argument("--europa-target", type=int, default=1000)

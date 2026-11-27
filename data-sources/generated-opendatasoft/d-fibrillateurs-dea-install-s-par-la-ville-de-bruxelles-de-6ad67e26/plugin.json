@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/defibrillateurs-installes-par-la-ville-de-bruxelles/exports/json?limit=5000"
+  },
+  "description": " Localisation des d\u00e9fibrillateurs (DEA) install\u00e9s par la Ville de Bruxelles \u00ab Face \u00e0 un arr\u00eat cardiaque, la cl\u00e9 de la survie et d'un bon r\u00e9tablissement r\u00e9side dans la rapidit\u00e9 de r\u00e9action. En effet, \u00e0 chaque minute qui passe sans massage cardiaque ni choc externe pour relancer le c\u0153ur, les chances de survie diminuent de 10%. Si la victime reste sans aide durant les 4 \u00e0 6 minutes qui suivent l'arr\u00eat cardiaque, le risque de d\u00e9c\u00e8s grimpe \u00e0 90 ou 95%. En cas d\u2019arr\u00eat cardiaque, votre plus grande chance de survie n'est pas le meilleur m\u00e9decin l\u2019h\u00f4pital, mais les personnes qui vous entourent. \u00bb OSEZ INTERVENIR ! 1. Avertissez les services de secours au num\u00e9ro d\u2019urgence 112 2. R\u00e9animez la victime 3. Cherchez un d\u00e9fibrillateur (DEA) et utilisez-le Lien vid\u00e9o : https://www.youtube.com/watch?v=I1tWDB",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "coordonnees_geographiques.lat",
+    "longitude": "coordonnees_geographiques.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "gemeente": "gemeente",
+      "model": "model",
+      "naam_van_het_gebouw": "naam_van_het_gebouw",
+      "registratienummer": "registratienummer",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.defibrillateursinstallesparlavillede.6ad67e26",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9fibrillateurs (DEA) install\u00e9s par la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "defibrillateurs-installes-par-la-ville-de-bruxelles",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geographiques",
+    "homepage": "https://opendata.brussels.be/explore/dataset/defibrillateurs-installes-par-la-ville-de-bruxelles/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/surveillance-de-la-qualite-des-eaux-souterraines-en-rbc/exports/json?limit=5000"
+  },
+  "description": " Surveillance de la qualit\u00e9 des eaux souterraines en R\u00e9gion de Bruxelles-Capitale Localisation des diff\u00e9rents sites de surveillance de la qualit\u00e9 des eaux souterraines g\u00e9r\u00e9s par Bruxelles Environnement et dont les r\u00e9sultats sont transmis par le biais du reporting \u00e0 l'Europe (en vertu de l'article 8 de la directive-cadre sur l'eau). Indication de la masse d'eau analys\u00e9e, du code europ\u00e9en et du code bruxellois du site de surveillance. Distinction entre deux types de suivi : le suivi de surveillance pour toutes les masses d'eau souterraines (type_monitoring = 1) et le suivi op\u00e9rationnel pour les masses d'eau souterraines identifi\u00e9es comme risquant de ne pas atteindre les objectifs de bon \u00e9tat (type_monitoring = 2). Plus d\u2019info: https://environnement.brussels/pro/outils-et-donnees/sites-web-et",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_gwb_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune_fr": "commune_fr",
+      "gid": "gid",
+      "naam_gw_ref": "naam_gw_ref",
+      "naam_gwb_nl": "naam_gwb_nl",
+      "nom_gw_ref": "nom_gw_ref",
+      "nom_gwb_fr": "nom_gwb_fr",
+      "postalcode": "postalcode"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.surveillancedelaqualitedeseauxsouter.7614c656",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Surveillance de la qualit\u00e9 des eaux souterraines en R\u00e9gion de Bruxelles-Capitale",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "surveillance-de-la-qualite-des-eaux-souterraines-en-rbc",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/surveillance-de-la-qualite-des-eaux-souterraines-en-rbc/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

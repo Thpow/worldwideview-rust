@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/monuments-funeraires-du-cimetiere-de-laeken/exports/json?limit=5000"
+  },
+  "description": " Quelques monuments et tombeaux du cimeti\u00e8re de Laeken \u00e0 Bruxelles. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "monument",
+    "latitude": "geocoordinates.lat",
+    "longitude": "geocoordinates.lon",
+    "properties": {
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "monument": "monument"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.monumentsfunerairesducimetieredelaek.4f5560ba",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Monuments fun\u00e9raires du cimeti\u00e8re de Laeken",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "monuments-funeraires-du-cimetiere-de-laeken",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geocoordinates",
+    "homepage": "https://opendata.brussels.be/explore/dataset/monuments-funeraires-du-cimetiere-de-laeken/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

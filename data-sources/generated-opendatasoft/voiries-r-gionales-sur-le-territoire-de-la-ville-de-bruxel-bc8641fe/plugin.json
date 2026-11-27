@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/voiries-regionales/exports/json?limit=5000"
+  },
+  "description": " Voiries g\u00e9r\u00e9es par la R\u00e9gion de Bruxelles-Capitale. Certaines voiries (chemins, rues, chauss\u00e9es, avenues, boulevards, places\u2026) sont situ\u00e9es sur le territoire de la Ville de Bruxelles (BXL); d'autres peuvent le jouxter. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "type",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "road_manager": "road_manager",
+      "soort": "soort",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.voiriesregionales.bc8641fe",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Voiries r\u00e9gionales sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "voiries-regionales",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/voiries-regionales/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

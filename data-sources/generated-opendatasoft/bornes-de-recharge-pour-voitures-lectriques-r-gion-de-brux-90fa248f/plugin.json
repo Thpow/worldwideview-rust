@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/bornes-de-recharge-pour-voitures-electriques-rbc/exports/json?limit=5000"
+  },
+  "description": " Bornes de recharge pour voitures \u00e9lectriques (R\u00e9gion de Bruxelles-Capitale) Ce jeu de donn\u00e9es comprend tous les emplacements des bornes de recharge (semi-)publiques, pour les voitures \u00e9lectriques, situ\u00e9s en R\u00e9gion bruxelloise. Les donn\u00e9es sont collect\u00e9es par Paradigm, par l'interm\u00e9diaire d'un agr\u00e9gateur de donn\u00e9es. Cet agr\u00e9gateur de donn\u00e9es recueille les donn\u00e9es des diff\u00e9rents op\u00e9rateurs actifs en R\u00e9gion bruxelloise. Le jeu de donn\u00e9es contient les diff\u00e9rents emplacements o\u00f9 les bornes de recharge sont regroup\u00e9es. Toutefois, cette localisation n'est pr\u00e9cise que jusqu'\u00e0 30 m\u00e8tres. Le jeu de donn\u00e9es est mis \u00e0 jour quotidiennement. Plus d\u2019info : https://data.mobility.brussels/fr/info/f09083bd-1ba0-4f27-86e5-eea4c9f58d13/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "operator_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "charging_points": "charging_points",
+      "connector_format": "connector_format",
+      "connector_standard": "connector_standard",
+      "connector_type": "connector_type",
+      "gid": "gid",
+      "location_type": "location_type",
+      "operator_name": "operator_name",
+      "power": "power"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bornesderechargepourvoitureselectriq.90fa248f",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Bornes de recharge pour voitures \u00e9lectriques (R\u00e9gion de Bruxelles-Capitale)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bornes-de-recharge-pour-voitures-electriques-rbc",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/bornes-de-recharge-pour-voitures-electriques-rbc/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

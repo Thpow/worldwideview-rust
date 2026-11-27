@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/population-francaise-communes-2014/exports/json?limit=5000"
+  },
+  "description": " Les populations l\u00e9gales mill\u00e9sim\u00e9es 2014 entrent en vigueur le 1 er janvier 2017. Leur date de r\u00e9f\u00e9rence statistique est le 1 er janvier 2014. Population municipale : La population municipale comprend les personnes ayant leur r\u00e9sidence habituelle sur le territoire de la commune, dans un logement ou une communaut\u00e9, les personnes d\u00e9tenues dans les \u00e9tablissements p\u00e9nitentiaires de la commune, les personnes sans abri recens\u00e9es sur le territoire de la commune et les personnes r\u00e9sidant habituellement dans une habitation mobile recens\u00e9es sur le territoire de la commune. Population compt\u00e9e \u00e0 part : La population compt\u00e9e \u00e0 part comprend certaines personnes dont la r\u00e9sidence habituelle est dans une autre commune mais qui ont conserv\u00e9 une r\u00e9sidence sur le territoire de la commune : les personnes min",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_la_region",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "code_arrondissement": "code_arrondissement",
+      "code_canton": "code_canton",
+      "code_commune": "code_commune",
+      "code_departement": "code_departement",
+      "code_region": "code_region",
+      "nom_de_la_commune": "nom_de_la_commune",
+      "nom_de_la_region": "nom_de_la_region",
+      "population_municipale": "population_municipale"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.populationfrancaisecommunes2014.c056818b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Population fran\u00e7aise - Communes - 2014 (public.opendatasoft.com)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "population-francaise-communes-2014",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/population-francaise-communes-2014/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

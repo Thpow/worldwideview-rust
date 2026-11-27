@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/electric-vehicle-charging-stations/exports/json?limit=5000"
+  },
+  "description": " This dataset shows the locations of electric vehicle charging stations. Note This dataset is for information only. Data is subject to change and may not reflect current infrastructure. Data currency The extract for this dataset is updated weekly. There may be no change in data content from one week to the next because there is no change in source data. Priorities and resources will also determine how fast a change, in reality, is reflected in the database. Data accuracy Most locations are shown based on addresses. This data has not been created with survey accuracy. Websites for further information Electric charging stations location map ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "address",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address": "address",
+      "connectors": "connectors",
+      "cost": "cost",
+      "local_area": "local_area",
+      "location": "location",
+      "ports": "ports",
+      "status": "status",
+      "voltage": "voltage"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.electricvehiclechargingstations.b0e2a630",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Electric vehicle charging stations (opendata.vancouver.ca)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "electric-vehicle-charging-stations",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/electric-vehicle-charging-stations/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

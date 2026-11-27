@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/water-distribution-mains/exports/json?limit=5000"
+  },
+  "description": " The water distribution mains dataset is one of several in the water network. Others include: Water transmission mains Dedicated Fire protection network DFPS mains Water abandoned mains Water control valves Water (fire) hydrants Water pressure zones Commercial and residential connections to the mains are not available. Data currency This data is updated frequently in the normal course of business, however priorities and resources determine how fast a change in reality is reflected in the database. The extract on this website is updated weekly. Data accuracy These features are generally created with survey accuracy. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "lining_material",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "diameter_mm": "diameter_mm",
+      "installation_date": "installation_date",
+      "lining_material": "lining_material",
+      "material": "material"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.waterdistributionmains.517a569b",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Water distribution mains",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "water-distribution-mains",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/water-distribution-mains/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

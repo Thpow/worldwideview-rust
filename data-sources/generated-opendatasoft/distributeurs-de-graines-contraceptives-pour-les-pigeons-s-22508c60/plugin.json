@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/distributeurs_graines_contraceptives_pigeons_vbx/exports/json?limit=5000"
+  },
+  "description": " La Ville de Bruxelles teste une nouvelle m\u00e9thode de contr\u00f4le des populations de pigeons : la contraception. Il s'agit de distribuer \u00e0 heure fixe, chaque jour de l'ann\u00e9e une dose de grains de ma\u00efs contraceptifs. Plus d\u2019info : https://www.bruxelles.be/pigeons ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "address_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "id": "id",
+      "municipality_fr": "municipality_fr",
+      "municipality_nl": "municipality_nl",
+      "postalcode": "postalcode",
+      "territory_fr": "territory_fr",
+      "territory_nl": "territory_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.distributeursgrainescontraceptivespi.22508c60",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Distributeurs de graines contraceptives pour les pigeons sur le territoire de la Ville de",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "distributeurs_graines_contraceptives_pigeons_vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/distributeurs_graines_contraceptives_pigeons_vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

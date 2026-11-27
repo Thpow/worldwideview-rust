@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/ecoles-devoirs-fr-one-vbx/exports/json?limit=5000"
+  },
+  "description": " \u00c9coles de devoirs francophones subventionn\u00e9es par l\u2019ONE et situ\u00e9es sur le territoire de la Ville de Bruxelles Une \u00e9cole de devoirs subventionn\u00e9e par l'Office de la Naissance et de l'Enfance (ONE) est une structure d'accueil \u00e0 destination des enfants et des jeunes de 6 \u00e0 18 ans, ouverte apr\u00e8s les heures scolaires et ind\u00e9pendantes des \u00e9coles. Plus d\u2019info : https://my.one.be/information/ecoles-de-devoirs ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "municipality_fr": "municipality_fr",
+      "municipality_nl": "municipality_nl",
+      "name_fr": "name_fr",
+      "openinghours_fr": "openinghours_fr",
+      "postalcode": "postalcode",
+      "url_fr": "url_fr"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ecolesdevoirsfronevbx.3ad0b311",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9coles de devoirs francophones subventionn\u00e9es par l\u2019ONE et situ\u00e9es sur le territoire de la",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ecoles-devoirs-fr-one-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/ecoles-devoirs-fr-one-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

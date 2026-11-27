@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/voting-places-2025/exports/json?limit=5000"
+  },
+  "description": " This dataset includes all of the voting places available to voters for the 2025 general election. The City of Vancouver uses a Vote-Anywhere model.\u200b\u200b Since 2014, voters can vote at any voting place within the City.\u200b\u200b \u200bThe City operates an at-large \u200b\u200bvoting system.\u200b\u200b \u200b\u200b\u200b\u200bAdvance voting days: March 26 and April 1, 2025 \u200b\u200bElection day: April 5, 2025 \u200b\u200b\u200b\u200b\u200b\u200b\u200bVoting hours for all locations are 8am to 8pm. Note Residents of UBC and the University Endowment Lands were not eligible to vote in this by-election as there was no School Trustee contest. Data currency \u200b\u200bThese are the voting places used for the \u200bCity's 2025 local by-election during advance voting and on general voting day.\u200b\u200b Websites for further information Municipal elections\u200b ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "facility_name",
+    "latitude": "geom.lat",
+    "longitude": "geom.lon",
+    "properties": {
+      "accessibility": "accessibility",
+      "advance_only": "advance_only",
+      "facility_address": "facility_address",
+      "facility_name": "facility_name",
+      "local_area": "local_area",
+      "location": "location",
+      "supercentre": "supercentre",
+      "vp_id": "vp_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.votingplaces2025.fdf13f61",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Voting places 2025",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "voting-places-2025",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/voting-places-2025/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

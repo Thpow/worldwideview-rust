@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/aide-numerique-sur-le-territoire-de-la-ville-de-bruxelles/exports/json?limit=5000"
+  },
+  "description": " Divers ateliers/formations mais aussi permanences d\u2019aide num\u00e9rique sont en place \u00e0 la Ville de Bruxelles. Plus d\u2019info : https://smartcity.bruxelles.be/projets/aide-numerique-dans-la-ville-de-bruxelles https://www.bruxelles.be/aide-numerique-bruxelles L'observatoire des aides num\u00e9riques ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_fr_en",
+    "latitude": "geo_point_31370.lat",
+    "longitude": "geo_point_31370.lon",
+    "properties": {
+      "id": "id",
+      "langue": "langue",
+      "public_cible_en": "public_cible_en",
+      "public_cible_fr": "public_cible_fr",
+      "public_cible_nl": "public_cible_nl",
+      "type_aide_en": "type_aide_en",
+      "type_aide_fr": "type_aide_fr",
+      "type_aide_nl": "type_aide_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aidenumeriquesurleterritoiredelavill.7deb5461",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Aide num\u00e9rique sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aide-numerique-sur-le-territoire-de-la-ville-de-bruxelles",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_31370",
+    "homepage": "https://opendata.brussels.be/explore/dataset/aide-numerique-sur-le-territoire-de-la-ville-de-bruxelles/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

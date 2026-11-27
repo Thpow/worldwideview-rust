@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/maisons-medicales-vbx/exports/json?limit=5000"
+  },
+  "description": " Maisons m\u00e9dicales / centres de soins de sant\u00e9 situ\u00e9s sur le territoire de la Ville de Bruxelles Les maisons m\u00e9dicales / centres de soins de sant\u00e9 ont pour objectif de r\u00e9pondre aux besoins des patients par une offre de soins de sant\u00e9 primaires de qualit\u00e9, accessibles et continus. Les maisons m\u00e9dicales regroupent g\u00e9n\u00e9ralement sous un m\u00eame toit plusieurs prestataires de soins individuels* (m\u00e9decins g\u00e9n\u00e9ralistes, infirmiers, kin\u00e9s, etc.). Ils offrent des soins qu'on appelle commun\u00e9ment de \"premi\u00e8re ligne\", et travaillent de mani\u00e8re multidisciplinaire. Plus d\u2019info : https://www.health.belgium.be/fr/sante/prenez-soin-de-vous/themes-pour-les-patients/soins-de-sante-transfrontaliers/normes-6 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "municipality_fr": "municipality_fr",
+      "municipality_nl": "municipality_nl",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "postalcode": "postalcode",
+      "url_fr": "url_fr"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.maisonsmedicalesvbx.f6ab2e7f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Maisons m\u00e9dicales / centres de soins de sant\u00e9 situ\u00e9s sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "maisons-medicales-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/maisons-medicales-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

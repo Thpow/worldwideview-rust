@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/public-washrooms/exports/json?limit=5000"
+  },
+  "description": " This dataset contains locations and attributes of all public washrooms that are on city streets and in public parks. Data currency \u200bThis data set is scheduled to be updated daily.\u200b Data accuracy There is no known error but there may be some loss of quality from data entry errors. This list is manually maintained. The locations and coordinates shown are approximate locations of the washrooms. Please report any errors to staff via 3-1-1. Websites for further information Sidewalk fixtures and amenities ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "park_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "geo_local_area": "geo_local_area",
+      "location": "location",
+      "note": "note",
+      "park_name": "park_name",
+      "summer_hours": "summer_hours",
+      "type": "type",
+      "wheelchair_access": "wheelchair_access",
+      "winter_hours": "winter_hours"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.publicwashrooms.4331ff61",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Public washrooms",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "public-washrooms",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/public-washrooms/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/infrastructures-sportives-gerees-par-la-ville-de-bruxelles/exports/json?limit=5000"
+  },
+  "description": " Les infrastructures sportives de la Ville de Bruxelles regroupent des complexes et centres sportifs, des terrains de sport en ext\u00e9rieur, des terrains de tennis, des salles omnisports, des gymnases, des salles d\u2019arts martiaux et des piscines. Plus d\u2019info : https://www.bruxelles.be/installations-sportives ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "data_fr": "data_fr",
+      "data_nl": "data_nl",
+      "management_fr": "management_fr",
+      "management_nl": "management_nl",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.infrastructuressportivesgereesparlav.537aa75a",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Infrastructures sportives g\u00e9r\u00e9es par la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "infrastructures-sportives-gerees-par-la-ville-de-bruxelles",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/infrastructures-sportives-gerees-par-la-ville-de-bruxelles/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

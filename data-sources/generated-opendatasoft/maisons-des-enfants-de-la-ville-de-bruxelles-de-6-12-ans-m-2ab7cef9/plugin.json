@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/maisons-des-enfants-huizen-voor-het-kind/exports/json?limit=5000"
+  },
+  "description": " Maisons des enfants de la Ville de Bruxelles (de 6 \u00e0 12 ans) Les Maisons des Enfants accueillent vos enfants \u00e2g\u00e9s de 6 \u00e0 12 ans apr\u00e8s l\u2019\u00e9cole et pendant les p\u00e9riodes de vacances scolaires. Vous y trouverez des activit\u00e9s \u00e9ducatives, ludiques, culturelles et sportives pour d\u00e9velopper la socialisation et l'autonomie de vos enfants. L'objectif est de les sensibiliser \u00e0 leur environnement social et culturel, de stimuler leur curiosit\u00e9 et leur sens critique pour en faire des citoyens responsables. Les activit\u00e9s se d\u00e9roulent en fran\u00e7ais. Plus d'info: https://www.bruxelles.be/maisons-des-enfants-6-12-ans ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "municipality_fr": "municipality_fr",
+      "municipality_nl": "municipality_nl",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "openinghours_fr": "openinghours_fr",
+      "postalcode": "postalcode"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.maisonsdesenfantshuizenvoorhetkind.2ab7cef9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Maisons des enfants de la Ville de Bruxelles (de 6 \u00e0 12 ans)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "maisons-des-enfants-huizen-voor-het-kind",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/maisons-des-enfants-huizen-voor-het-kind/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

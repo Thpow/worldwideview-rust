@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/pompes-a-velo/exports/json?limit=5000"
+  },
+  "description": " Pompes \u00e0 v\u00e9lo et bornes de r\u00e9parations publiques recens\u00e9es par Bruxelles Mobilit\u00e9 Les pompes \u00e0 v\u00e9lo et bornes de r\u00e9parations publiques disponibles et connues de Bruxelles Mobilit\u00e9. Plus d\u2019info : https://data.mobility.brussels/home/fr/observatoire/le-velo/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune_gemeente": "commune_gemeente",
+      "gid": "gid",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "type_en": "type_en",
+      "type_fr": "type_fr",
+      "type_nl": "type_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pompesavelo.d9378bb8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Pompes \u00e0 v\u00e9lo et bornes de r\u00e9parations publiques recens\u00e9es par Bruxelles Mobilit\u00e9",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pompes-a-velo",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/pompes-a-velo/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

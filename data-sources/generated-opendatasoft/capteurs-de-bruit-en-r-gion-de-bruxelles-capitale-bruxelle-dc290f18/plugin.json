@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/capteurs-de-bruit-en-region-de-bruxelles-capitale/exports/json?limit=5000"
+  },
+  "description": " Capteurs de bruit en R\u00e9gion de Bruxelles-Capitale (Bruxelles Environnement) Localisation des diff\u00e9rentes stations de mesure des niveaux sonores, g\u00e9r\u00e9es par Bruxelles Environnement. Les stations de mesure sont d\u00e9di\u00e9es au bruit ambiant, routier, ferroviaire et/ou a\u00e9rien. Indication du nom (correspondant \u00e0 la localisation) et de la source sonore dominante. Les r\u00e9sultats des mesures sont disponibles via le module WebNoise sur le site de Bruxelles Environnement. Plus d\u2019info : https://environnement.brussels/pro/gestion-environnementale/garantir-la-sante-et-la-securite/quelles-sources-de-bruit-bruxelles https://geodata.environnement.brussels/client/view/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "gemeentenaam": "gemeentenaam",
+      "gid": "gid",
+      "gml_id": "gml_id",
+      "google_maps": "google_maps",
+      "google_street_view": "google_street_view",
+      "new_nom": "new_nom",
+      "nom_commune": "nom_commune",
+      "source_principale": "source_principale"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.capteursdebruitenregiondebruxellesca.dc290f18",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Capteurs de bruit en R\u00e9gion de Bruxelles-Capitale (Bruxelles Environnement)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "capteurs-de-bruit-en-region-de-bruxelles-capitale",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://opendata.brussels.be/explore/dataset/capteurs-de-bruit-en-region-de-bruxelles-capitale/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

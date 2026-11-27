@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/pandemie-covid-19-statistiques-hospitalisations-traitement-arretees-au-27-juin-2023/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es est bas\u00e9 sur le \"Dataset of hospitalisations by date and provinces\" publi\u00e9 par Sciensano \u00e0 partir du 31 mars 2020. Nous avons ajout\u00e9 des points g\u00e9ographiques pour afficher les donn\u00e9es sur une carte, en nous basant sur le nom des provinces. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "province",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "date": "date",
+      "number_of_new_hospital_intakes": "number_of_new_hospital_intakes",
+      "number_of_new_patients_in_icu": "number_of_new_patients_in_icu",
+      "number_of_reporting_hospitals": "number_of_reporting_hospitals",
+      "province": "province",
+      "region": "region",
+      "total_in_icu": "total_in_icu",
+      "total_of_hospitalized_patients": "total_of_hospitalized_patients"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pandemiecovid19statistiqueshospitali.c0c46552",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Pand\u00e9mie COVID-19 \u2014 statistiques hospitalisations / traitement arr\u00eat\u00e9es au 27 juin 2023",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pandemie-covid-19-statistiques-hospitalisations-traitement-arretees-au-27-juin-2023",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://opendata.brussels.be/explore/dataset/pandemie-covid-19-statistiques-hospitalisations-traitement-arretees-au-27-juin-2023/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

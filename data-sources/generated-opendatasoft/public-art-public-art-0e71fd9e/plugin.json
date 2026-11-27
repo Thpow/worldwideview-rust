@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/public-art/exports/json?limit=5000"
+  },
+  "description": " This package contains information on the location of public art and corresponding artist(s) in the City. Note \u200bSee also Public \u200bart - Artists\u200b . Data currency This data in City systems is updated in the normal course of business, however priorities and resources determine how fast a change in reality is reflected in the database. The extract on this web site is updated weekly. Data accuracy For the most part, these locations are based on address and are therefore approximate. There is no known error but there may be some loss of quality from data entry errors. Information is accurate as of the time the information is provided by the artist and/or owner. Information related to artist may or may not be current. Websites for further information Explore public art ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "sitename",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "artistprojectstatement": "artistprojectstatement",
+      "primarymaterial": "primarymaterial",
+      "registryid": "registryid",
+      "siteaddress": "siteaddress",
+      "sitename": "sitename",
+      "status": "status",
+      "title_of_work": "title_of_work",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.publicart.0e71fd9e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Public art",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "public-art",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/public-art/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

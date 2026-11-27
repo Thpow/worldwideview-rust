@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/bruxelles_arbres_remarquables/exports/json?limit=5000"
+  },
+  "description": " Arbres remarquables situ\u00e9s sur le territoire de la Ville de Bruxelles La Direction du Patrimoine culturel de Bruxelles Urbanisme et Patrimoine (Urban) effectue, depuis 2002, un inventaire scientifique des arbres remarquables de la R\u00e9gion. Cet inventaire a pour objet la d\u00e9couverte et la protection du patrimoine ligneux bruxellois. Pour r\u00e9aliser \u00e0 terme un inventaire du territoire r\u00e9gional aussi exhaustif que possible, les prospections s\u2019op\u00e8rent aussi bien en espace priv\u00e9 (jardins et int\u00e9rieurs d\u2019\u00eelot) qu\u2019en espace public. Les r\u00e9sultats des prospections sont encod\u00e9s dans une base de donn\u00e9es qui permet de classer les arbres par crit\u00e8res (esp\u00e8ce, raret\u00e9, circonf\u00e9rence, int\u00e9r\u00eat historique, impact paysager, etc.) et de s\u00e9lectionner les sujets \u00e0 haute valeur patrimoniale. Certaines donn\u00e9es sont ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "firstimage": "firstimage",
+      "id_arbres_cms": "id_arbres_cms",
+      "nom_fr": "nom_fr",
+      "nom_la": "nom_la",
+      "nom_nl": "nom_nl",
+      "rarete": "rarete",
+      "statuts_fr": "statuts_fr",
+      "statuts_nl": "statuts_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bruxellesarbresremarquables.1ad487b9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Arbres remarquables situ\u00e9s sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bruxelles_arbres_remarquables",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/bruxelles_arbres_remarquables/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

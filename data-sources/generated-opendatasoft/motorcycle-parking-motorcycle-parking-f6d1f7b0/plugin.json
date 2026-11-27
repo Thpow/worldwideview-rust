@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/motorcycle-parking/exports/json?limit=5000"
+  },
+  "description": " This data shows the approximate locations of on-street parking for motorcycles. Data currency This data in City systems is updated in the normal course of business, however priorities and resources determine how fast a change in reality is reflected in the database. The extract on this web site is updated weekly. Data accuracy The locations shown are approximate; some icons may show as being in a parcel but the actual location of the motorcycle parking is on the street. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "street",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "block": "block",
+      "credit_card": "credit_card",
+      "local_area": "local_area",
+      "meter_id": "meter_id",
+      "rush_hour_regulation": "rush_hour_regulation",
+      "service_status": "service_status",
+      "street": "street",
+      "time_limit": "time_limit"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.motorcycleparking.f6d1f7b0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Motorcycle parking",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "motorcycle-parking",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/motorcycle-parking/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/recycleries-ressourceries-repaircafes-vbx/exports/json?limit=5000"
+  },
+  "description": " Recycleries, ressourceries et Repair Caf\u00e9\u2019s situ\u00e9s sur le territoire de la Ville de Bruxelles Une recyclerie est un lieu o\u00f9 sont collect\u00e9s des biens ou \u00e9quipements encore en \u00e9tat de fonctionnement mais dont les propri\u00e9taires souhaitent se s\u00e9parer. Ils y sont remis en \u00e9tat pour les revendre d\u2019occasion \u00e0 toute personne qui souhaite leur redonner une seconde vie. Les mat\u00e9riaux des biens ou \u00e9quipements qui ne peuvent pas \u00eatre revendus sont r\u00e9cup\u00e9r\u00e9s pour l\u2019industrie du recyclage. Une ressourcerie est une recyclerie faisant partie de la f\u00e9d\u00e9ration RESSOURCES (f\u00e9d\u00e9ration des entreprises sociales et circulaires) qui a pour activit\u00e9 au minimum la collecte pr\u00e9servante et la r\u00e9utilisation d\u2019objets en fin de vie dits \u00ab encombrants \u00bb. Un Repair Caf\u00e9 est un atelier organis\u00e9 r\u00e9guli\u00e8rement, rassemblant ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "municipality_fr": "municipality_fr",
+      "name_fr": "name_fr",
+      "postalcode": "postalcode",
+      "type_en": "type_en",
+      "type_fr": "type_fr",
+      "type_nl": "type_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.recycleriesressourceriesrepaircafesv.6a2d07ae",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Recycleries, ressourceries et Repair Caf\u00e9\u2019s situ\u00e9s sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "recycleries-ressourceries-repaircafes-vbx",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/recycleries-ressourceries-repaircafes-vbx/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

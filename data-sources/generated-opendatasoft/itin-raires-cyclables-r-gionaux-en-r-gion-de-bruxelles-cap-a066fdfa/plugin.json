@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/itineraires-cyclables-regionaux-rbc/exports/json?limit=5000"
+  },
+  "description": " Itin\u00e9raires cyclables r\u00e9gionaux (ICR) en R\u00e9gion de Bruxelles-Capitale Les itin\u00e9raires cyclables r\u00e9gionaux (ICR) sont des cheminements recommand\u00e9s pour des d\u00e9placements \u00e0 v\u00e9lo de moyenne et longue distance \u00e0 travers plusieurs communes. En r\u00e8gle g\u00e9n\u00e9rale, ces itin\u00e9raires empruntent des voiries locales, o\u00f9 le trafic est moins dense, moins rapide, et donc moins stressant que sur les voiries principales. Mais le franchissement de certains obstacles naturels ou artificiels (pont franchissant une vall\u00e9e, le canal, une autoroute, passage sous une ligne de chemin de fer, etc.) ram\u00e8ne parfois les itin\u00e9raires sur les grands axes. Plus d\u2019info: https://mobilite-mobiliteit.brussels/fr/se-deplacer/velo/choisir-son-trajet/les-itineraires-cyclables-regionaux ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ogc_fid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "balises": "balises",
+      "colour": "colour",
+      "commune_gemeente": "commune_gemeente",
+      "icr": "icr",
+      "ogc_fid": "ogc_fid",
+      "part": "part",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.itinerairescyclablesregionauxrbc.a066fdfa",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Itin\u00e9raires cyclables r\u00e9gionaux en R\u00e9gion de Bruxelles-Capitale",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "itineraires-cyclables-regionaux-rbc",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/itineraires-cyclables-regionaux-rbc/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

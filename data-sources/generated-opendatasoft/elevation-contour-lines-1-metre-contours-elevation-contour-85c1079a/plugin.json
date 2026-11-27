@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/elevation-contour-lines-1-metre-contours/exports/json?limit=5000"
+  },
+  "description": " \u200bThe 1 metre contours were generated from data acquired as part of the acquisition of orthophotos in 2002. Contours at 2 and 10 metre intervals are available as separate datasets. They have not been updated since they were created and do not reflect changes that have occurred since they were created. Note \u200bThis dataset was created in 2002 and reflects conditions in 2002. This data has not changed Data accuracy \u200bThese must be considered as approximate because they were digitized from orthophotos rather than being created using survey techniques. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "elevation": "elevation"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.elevationcontourlines1metrecontours.85c1079a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Elevation contour lines - 1-metre contours",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "elevation-contour-lines-1-metre-contours",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/elevation-contour-lines-1-metre-contours/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

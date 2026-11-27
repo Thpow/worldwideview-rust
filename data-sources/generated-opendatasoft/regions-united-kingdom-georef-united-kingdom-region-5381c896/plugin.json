@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-united-kingdom-region/exports/json?limit=5000"
+  },
+  "description": " This dataset is part of the Geographical repository maintained by Opendatasoft. This dataset contains data for regions in the United Kingdom. Government offices for the regions (GOR) were established across England in 1994. Reflecting a number of government departments, their aim was to work in partnership with local people and organisations in order to maximise prosperity and the quality of life within their area. In 1996 the GORs became the primary classification for the presentation of regional statistics. GORs were built up of complete counties/unitary authorities, so although they were subject to change, they always reflected administrative boundaries as at the end of the previous year. Scotland, Wales and Northern Ireland were not subdivided into GORs but are listed with them as reg",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ctry_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "ctry_code": "ctry_code",
+      "ctry_name": "ctry_name",
+      "rgn_area_code": "rgn_area_code",
+      "rgn_code": "rgn_code",
+      "rgn_name": "rgn_name",
+      "rgn_type": "rgn_type",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefunitedkingdomregion.5381c896",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Regions - United Kingdom",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-united-kingdom-region",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-united-kingdom-region/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

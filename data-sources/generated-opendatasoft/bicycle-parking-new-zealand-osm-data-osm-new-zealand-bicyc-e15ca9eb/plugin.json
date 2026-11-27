@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/osm-new-zealand-bicycle-parking/exports/json?limit=5000"
+  },
+  "description": " This dataset geolocates bicycle parking in New Zealand. It is based on OpenStreetMap data, which is then compiled and processed by Opendatasoft. It is updated monthly to retrieve the most recent OpenStreetMap elements. Fields prefixed with 'meta_' are additional information produced by ODS. These include data about the history of elements as well as their administrative divisions. Other fields are based on the Geodatamine implementation. Tags The OSM tags used to extract this data are: amenity has a value of 'bicycle_parking' the value of bicycle_parking to retrieve information about the attachment type, furniture or protection access for different possible access modes capacity for capacity fee to determine if it is free or not owner and operator for the owner and operator Please note th",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "meta_geo_point.lat",
+    "longitude": "meta_geo_point.lon",
+    "properties": {
+      "access_type": "access_type",
+      "attachment_type": "attachment_type",
+      "capacity": "capacity",
+      "capacity_cargo": "capacity_cargo",
+      "furniture_type": "furniture_type",
+      "is_covered": "is_covered",
+      "is_free": "is_free",
+      "name": "name"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.osmnewzealandbicycleparking.e15ca9eb",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Bicycle Parking - New Zealand - OSM data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "osm-new-zealand-bicycle-parking",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "meta_geo_point",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/osm-new-zealand-bicycle-parking/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

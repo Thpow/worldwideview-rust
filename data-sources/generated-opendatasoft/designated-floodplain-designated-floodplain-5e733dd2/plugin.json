@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/designated-floodplain/exports/json?limit=5000"
+  },
+  "description": " This dataset includes the coastal floodplain and Still Creek floodplain within the City of Vancouver. A floodplain is a lowland area that is susceptible to flooding from an adjoining watercourse, ocean, lake or other body of water. Sea level has increased over the last century and is expected to rise at an accelerated rate over the next century. In 2014, the City of Vancouver (the City) assessed the potential for present and future flooding along the shorelines of Vancouver in response to the Province of British Columbia\u2019s sea level rise planning recommendations to all local governments in British Columbia. Fraser Risk Today delineates the potential for coastal flooding under present (year 2013) conditions caused by a current 500-year return period ocean event. A 500-year return period oc",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "are_in_sq_meters": "are_in_sq_meters",
+      "description": "description",
+      "name": "name",
+      "object_id": "object_id",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.designatedfloodplain.5e733dd2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "opendatasoft"
+  ],
+  "name": "Designated floodplain",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "designated-floodplain",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/designated-floodplain/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

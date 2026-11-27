@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/property-addresses/exports/json?limit=5000"
+  },
+  "description": " The property addresses dataset contains addresses used for parcel polygon display. Please note : these addresses are the primary addresses displayed in VanMap and do not represent a complete set of all addresses. Some addresses are duplicated because they appear more than once on VanMap. For other related property datasets, such as property parcel polygons and property cadastral boundaries, you may wish to filter datasets on the property keyword. Data currency This data in City systems is updated frequently in the normal course of business, however priorities and resources determine how fast a change in reality is reflected in the database. The extract on this website is updated weekly. Data accuracy Much of the City's land base is created using survey accuracy however some features are n",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "site_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "civic_number": "civic_number",
+      "geo_local_area": "geo_local_area",
+      "note": "note",
+      "p_parcel_id": "p_parcel_id",
+      "pcoord": "pcoord",
+      "site_id": "site_id",
+      "std_street": "std_street"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.propertyaddresses.9921aba0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Property addresses",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "property-addresses",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/property-addresses/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

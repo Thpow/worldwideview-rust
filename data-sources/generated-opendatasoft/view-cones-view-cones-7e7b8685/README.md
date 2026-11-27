@@ -1,0 +1,11 @@
+# View cones
+
+WorldWideView data-source package generated from an OpenDataSoft portal.
+
+- Plugin ID: `opendatasoft.viewcones.7e7b8685`
+- Portal: `opendata.vancouver.ca`
+- Dataset: `view-cones`
+- Source: https://opendata.vancouver.ca/explore/dataset/view-cones/
+- Adapter: explicit OpenDataSoft JSON export mapping (`json-mapped`)
+
+This package is repo-ready: copy it into a private repository and mount or vendor it beneath a directory listed in `WWV_DATA_SOURCE_DIRS`.

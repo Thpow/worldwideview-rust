@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/points-de-collecte-parcs-a-containers-recypark/exports/json?limit=5000"
+  },
+  "description": " Avant toute venue au Recypark , il est essentiel de trier les d\u00e9chets que vous apporterez. Les Recyparks sont ouverts 7/7, \u00e0 l\u2019exception des jours f\u00e9ri\u00e9s. Plus d\u2019info et heures d\u2019ouverture : https://arp-gan.be/fr/recypark ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees_geographiques.lat",
+    "longitude": "coordonnees_geographiques.lon",
+    "properties": {
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "gemeente": "gemeente",
+      "info_et_horaires_d_ouverture": "info_et_horaires_d_ouverture",
+      "naam": "naam",
+      "nom": "nom",
+      "rue": "rue",
+      "straat": "straat"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointsdecollecteparcsacontainersrecy.1902db43",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Points de collecte / parcs \u00e0 conteneurs Recypark (R\u00e9gion de Bruxelles-Capitale)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "points-de-collecte-parcs-a-containers-recypark",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geographiques",
+    "homepage": "https://opendata.brussels.be/explore/dataset/points-de-collecte-parcs-a-containers-recypark/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

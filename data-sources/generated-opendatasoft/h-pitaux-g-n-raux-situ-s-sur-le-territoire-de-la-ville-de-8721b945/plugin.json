@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/hopitaux-generaux/exports/json?limit=5000"
+  },
+  "description": " H\u00f4pitaux g\u00e9n\u00e9raux situ\u00e9s sur le territoire de la Ville de Bruxelles Un h\u00f4pital g\u00e9n\u00e9ral est un lieu qui accueille les patients aussi bien de jour que de nuit pour une aide m\u00e9dicale sp\u00e9cialis\u00e9e et offre des traitements de chirurgie et de m\u00e9decine interne, compl\u00e9t\u00e9s par diverses autres disciplines telles que la g\u00e9riatrie, la maternit\u00e9, la p\u00e9diatrie, la neuropsychiatrie ou la revalidation par exemple. Plus d\u2019info : https://www.bruxelles.be/hopitaux-generaux ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "municipality_fr": "municipality_fr",
+      "municipality_nl": "municipality_nl",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "network": "network",
+      "postalcode": "postalcode"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.hopitauxgeneraux.8721b945",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "H\u00f4pitaux g\u00e9n\u00e9raux situ\u00e9s sur le territoire de la Ville de Bruxelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "hopitaux-generaux",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/hopitaux-generaux/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

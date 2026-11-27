@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/bruxelles_distributeurs_bancaires/exports/json?limit=5000"
+  },
+  "description": " Guichets automatiques bancaires / distributeurs de billets (ATM) situ\u00e9s sur le territoire de la Ville de Bruxelles Un guichet automatique bancaire (GAB) est un appareil permettant au titulaire d'une carte bancaire d'effectuer des transactions en libre-service. Diff\u00e9rents mod\u00e8les de GAB permettent de faire des retraits/d\u00e9p\u00f4ts de billets, de consulter son compte, de modifier le code pin de sa carte bancaire,\u2026 Plus d\u2019info : https://economie.fgov.be/fr/themes/services-financiers/services-de-paiement/acces-aux-distributeurs ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "address_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "google_maps": "google_maps",
+      "google_street_view": "google_street_view",
+      "municipality_fr": "municipality_fr",
+      "municipality_nl": "municipality_nl",
+      "postalcode": "postalcode",
+      "source": "source"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bruxellesdistributeursbancaires.5caaa2b6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Guichets automatiques bancaires / distributeurs de billets (ATM) situ\u00e9s sur le territoire de la",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bruxelles_distributeurs_bancaires",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/bruxelles_distributeurs_bancaires/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/gares-arrets-de-train-et-departs-temps-reel-treinstations-stopplaatsen-en-realtime-vertrekken/exports/json?limit=5000"
+  },
+  "description": " Gares et arr\u00eats de train situ\u00e9s en R\u00e9gion de Bruxelles-Capitale et lien vers les d\u00e9parts en temps r\u00e9el Source principale : https://opendata.infrabel.be/explore/dataset/operationele-punten-van-het-netwerk/ Source du champ reprenant le lien vers les d\u00e9parts en temps r\u00e9el : https://github.com/iRail/stations Plus d\u2019info : Site web de la SNCB : https://www.belgiantrain.be/fr Site web iRail: https://irail.be/ Portail Open Data des transports publics belges : https://data.belgianmobility.io/fr/index.html Portail Open Data d\u2019Infrabel : https://opendata.infrabel.be/pages/home/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "departs_en_temps_reel": "departs_en_temps_reel",
+      "name": "name",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "postalcode": "postalcode",
+      "taf_tap_code": "taf_tap_code",
+      "uri": "uri",
+      "vertrekken_in_realtime": "vertrekken_in_realtime"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.garesarretsdetrainetdepartstempsreel.cfb575c3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Gares, arr\u00eats de train et d\u00e9parts en temps r\u00e9el en R\u00e9gion de Bruxelles-Capitale",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "gares-arrets-de-train-et-departs-temps-reel-treinstations-stopplaatsen-en-realtime-vertrekken",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/gares-arrets-de-train-et-departs-temps-reel-treinstations-stopplaatsen-en-realtime-vertrekken/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

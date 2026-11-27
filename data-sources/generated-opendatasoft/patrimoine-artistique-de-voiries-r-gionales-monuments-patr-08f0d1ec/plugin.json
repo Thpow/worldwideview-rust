@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/patrimoine-artistique-de-voiries-regionales-monuments/exports/json?limit=5000"
+  },
+  "description": " Recensement g\u00e9olocalis\u00e9 des monuments et \u0153uvres d'art situ\u00e9s le long des voiries r\u00e9gionales. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "fr_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arch": "arch",
+      "artist": "artist",
+      "build_year": "build_year",
+      "du_name": "du_name",
+      "fr_name": "fr_name",
+      "gid": "gid",
+      "stijl": "stijl",
+      "style": "style"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.patrimoineartistiquedevoiriesregiona.08f0d1ec",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Patrimoine artistique de voiries r\u00e9gionales - Monuments",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "patrimoine-artistique-de-voiries-regionales-monuments",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/patrimoine-artistique-de-voiries-regionales-monuments/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

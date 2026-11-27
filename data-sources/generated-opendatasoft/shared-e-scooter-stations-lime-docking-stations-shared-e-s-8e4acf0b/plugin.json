@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/shared-e-scooter-stations-lime-docking-stations/exports/json?limit=5000"
+  },
+  "description": " This dataset displays the station locations for the Shared E-Scooter System in Vancouver operated by Lime Technology Inc. Note The City of Vancouver (COV) reserves all rights in the GIS database and any data contained therein, and the end user\u2019s use of the data does not constitute a transfer of, nor does the end user receive, any title or interest in the database. The user of this data will assume complete responsibility for any and all occurrences resulting from its use or display and will hold the COV harmless from any and all claims, demands, liabilities, obligations, damages, suits, judgments or settlements, including reasonable costs and attorneys' fees, that arise from use of this data. Data currency Data will be updated bi-weekly or monthly. Data accuracy The COV makes no represent",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "station_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "fid": "fid",
+      "jurisdiction": "jurisdiction",
+      "placement": "placement",
+      "station_id": "station_id",
+      "station_location": "station_location",
+      "station_name": "station_name",
+      "station_number": "station_number",
+      "station_size": "station_size"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sharedescooterstationslimedockingsta.8e4acf0b",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Shared e-scooter stations (Lime docking stations)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "shared-e-scooter-stations-lime-docking-stations",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/shared-e-scooter-stations-lime-docking-stations/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

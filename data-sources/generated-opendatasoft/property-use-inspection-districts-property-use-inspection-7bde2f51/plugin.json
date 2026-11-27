@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/property-use-inspection-districts/exports/json?limit=5000"
+  },
+  "description": " The Property Use Inspections Branch enforces a number of bylaws. In addition, inspectors serve on \"Neighbourhood Integrated Service Teams\", and also enforce a number of other programs, such as the Secondary Suite Program. The division has come to be a catch-all for solving community problems of many types. Inspectors are assigned a field district and are responsible for all bylaw enforcement in that district. In particular, the City of Vancouver is divided into 23 Property Use Inspection Districts. Each district is unique, depending on the type of neighbourhood and the types of issues that typically arise there. The bylaw enforcement conducted by this branch normally results from complaints, re-check of permit conditions, or routine observation by the inspectors. Enforcement is carried ou",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "name": "name"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.propertyuseinspectiondistricts.7bde2f51",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Property use inspection districts",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "property-use-inspection-districts",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/property-use-inspection-districts/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

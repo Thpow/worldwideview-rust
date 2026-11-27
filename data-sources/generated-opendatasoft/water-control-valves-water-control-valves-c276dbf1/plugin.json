@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/water-control-valves/exports/json?limit=5000"
+  },
+  "description": " Water control valves is one dataset among several that describe the water network. These are: Water distribution mains Water transmission mains Dedicated Fire protection network DFPS mains Water abandoned mains Water control valves Water (fire) hydrants Water pressure zones Commercial and residential connections to the mains are not available. Data currency This data is updated frequently in the normal course of business, however priorities and resources determine how fast a change in reality is reflected in the database. The extract on this website is updated weekly. Data accuracy These features are generally created with survey accuracy. Websites for further information \u200b How the water and sewer system works ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "subsystem",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "geo_local_area": "geo_local_area",
+      "open_ind": "open_ind",
+      "size": "size",
+      "subsystem": "subsystem",
+      "x_offset_direction": "x_offset_direction",
+      "x_offset_from_prop_line_m": "x_offset_from_prop_line_m",
+      "y_offset_direction": "y_offset_direction",
+      "y_offset_from_prop_line_m": "y_offset_from_prop_line_m"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.watercontrolvalves.c276dbf1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Water control valves",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "water-control-valves",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/water-control-valves/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

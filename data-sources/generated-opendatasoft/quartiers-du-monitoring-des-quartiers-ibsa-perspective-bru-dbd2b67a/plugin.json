@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/quartiers-du-monitoring-des-quartiers-ibsa-perspective-rbc/exports/json?limit=5000"
+  },
+  "description": " Quartiers du \"Monitoring des Quartiers\" (IBSA / perspective.brussels) en R\u00e9gion de Bruxelles-Capitale Plus d\u2019info : https://monitoringdesquartiers.brussels/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "namefre",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "area": "area",
+      "google_maps": "google_maps",
+      "google_street_view": "google_street_view",
+      "inspire_id": "inspire_id",
+      "mdzone": "mdzone",
+      "name_fr_nl": "name_fr_nl",
+      "namedut": "namedut",
+      "namefre": "namefre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.quartiersdumonitoringdesquartiersibs.dbd2b67a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Quartiers du \"Monitoring des Quartiers\" (IBSA / perspective.brussels) en R\u00e9gion de",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "quartiers-du-monitoring-des-quartiers-ibsa-perspective-rbc",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/quartiers-du-monitoring-des-quartiers-ibsa-perspective-rbc/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

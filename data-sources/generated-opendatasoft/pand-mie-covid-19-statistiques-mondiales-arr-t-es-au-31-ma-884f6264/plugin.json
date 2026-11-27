@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/pandemie-covid-19-statistiques-mondiales-arretees-au-31-mars-2023/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9es du \"2019 Novel Coronavirus Visual Dashboard, g\u00e9r\u00e9 par Johns Hopkins University Center for Systems Science and Engineering\" (JHU CSSE). Il est \u00e9galement soutenu par l'\u00e9quipe \"ESRI Living Atlas\" et \"Johns Hopkins University Applied Physics Lab\" (JHU APL). Sources de donn\u00e9es: World Health Organization (WHO): https://www.who.int/ DXY.cn. Pneumonia. 2020. http://3g.dxy.cn/newh5/view/pneumonia . BNO News: https://bnonews.com/index.php/2020/02/the-latest-coronavirus-cases/ National Health Commission of the People\u2019s Republic of China (NHC): http://www.nhc.gov.cn/xcs/yqtb/list_gzbd.shtml China CDC (CCDC): http://weekly.chinacdc.cn/news/TrackingtheEpidemic.htm Hong Kong Department of Health: https://www.chp.gov.hk/en/features/102465.html Macau Government: https://www.ssm.gov.mo/portal/ Taiw",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "zone",
+    "latitude": "location.lat",
+    "longitude": "location.lon",
+    "properties": {
+      "category": "category",
+      "date": "date",
+      "sub_zone": "sub_zone",
+      "total_for_month": "total_for_month",
+      "zone": "zone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pandemiecovid19statistiquesmondiales.884f6264",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Pand\u00e9mie COVID-19 \u2014 statistiques mondiales arr\u00eat\u00e9es au 31 mars 2023",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pandemie-covid-19-statistiques-mondiales-arretees-au-31-mars-2023",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location",
+    "homepage": "https://opendata.brussels.be/explore/dataset/pandemie-covid-19-statistiques-mondiales-arretees-au-31-mars-2023/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

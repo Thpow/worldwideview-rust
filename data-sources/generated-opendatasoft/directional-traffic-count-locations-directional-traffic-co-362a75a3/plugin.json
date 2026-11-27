@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/directional-traffic-count-locations/exports/json?limit=5000"
+  },
+  "description": " \u200bThis dataset contains the locations of automated counters where directional traffic volume data was collected between 2004 to 2013. Note The counts are available for viewing only in Legacy VanMap . Data currency \u200bThis is a static dataset. Data accuracy \u200bThe locations are approximate, either in the intersection of two or more streets or along a block between intersections. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "location",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "location": "location"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.directionaltrafficcountlocations.362a75a3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Directional traffic count locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "directional-traffic-count-locations",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/directional-traffic-count-locations/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

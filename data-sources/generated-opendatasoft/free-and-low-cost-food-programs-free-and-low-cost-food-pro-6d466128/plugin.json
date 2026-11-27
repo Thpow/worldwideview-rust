@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.vancouver.ca/api/v2/catalog/datasets/free-and-low-cost-food-programs/exports/json?limit=5000"
+  },
+  "description": " \u200bFind out where you can access free or low cost food programs including meals, grocery hampers, food bank programs, low cost groceries, or grocery vouchers in the City of Vancouver. Note \u200bCity staff updates this data on a regular basis in consultation wit\u200bh organizations operating food programs. We do our best to keep the program as accurate as possible, but recommend contacting organizations directly to verify the program information. If you notice data that is inaccurate, please contact staff at foodpolicy@vancouver.ca so that an update can be made.\u200b Data currency \u200bCity staff update this data on a regular basis in consultation with organizations operating food programs, however priorities and resources determine how fast program changes are reflected in the database. Records include a l",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "program_name",
+    "latitude": "geom.lat",
+    "longitude": "geom.lon",
+    "properties": {
+      "address": "address",
+      "delivery_available": "delivery_available",
+      "description": "description",
+      "organization_name": "organization_name",
+      "program_name": "program_name",
+      "program_population_served": "program_population_served",
+      "provides_hampers": "provides_hampers",
+      "provides_meals": "provides_meals"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.freeandlowcostfoodprograms.6d466128",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Free and low cost food programs",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "free-and-low-cost-food-programs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom",
+    "homepage": "https://opendata.vancouver.ca/explore/dataset/free-and-low-cost-food-programs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.vancouver.ca",
+    "updateStrategy": "poll"
+  }
+}

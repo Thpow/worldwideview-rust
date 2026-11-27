@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/capteurs-de-qualite-de-lair-en-belgique/exports/json?limit=5000"
+  },
+  "description": " Capteurs de qualit\u00e9 de l'air en Belgique (IRCELINE) Les donn\u00e9es figurant dans les colonnes R\u00e9gion et Commune ne proviennent pas de la source IRCELINE. Elles ont \u00e9t\u00e9 calcul\u00e9es sur base du point g\u00e9ographique. Plus d\u2019info : https://www.irceline.be/fr ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ab_name",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "ab_area_type_of_station": "ab_area_type_of_station",
+      "ab_eoi_code": "ab_eoi_code",
+      "ab_local_code": "ab_local_code",
+      "ab_name": "ab_name",
+      "fid": "fid",
+      "gemeentenaam": "gemeentenaam",
+      "nom_commune": "nom_commune",
+      "station_id": "station_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.capteursdequalitedelairenbelgique.5a871cc7",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Capteurs de qualit\u00e9 de l'air en Belgique (Irceline)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "capteurs-de-qualite-de-lair-en-belgique",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://opendata.brussels.be/explore/dataset/capteurs-de-qualite-de-lair-en-belgique/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

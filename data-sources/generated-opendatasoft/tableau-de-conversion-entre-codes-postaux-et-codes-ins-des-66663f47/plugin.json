@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/codes-postaux-et-codes-ins-communes-belges-20250101/exports/json?limit=5000"
+  },
+  "description": " Tableau de conversion entre codes postaux et codes INS des communes belges (nomenclature \u00e0 partir du 01/01/2025) M\u00e9thode : le traitement est bas\u00e9 sur la comparaison de deux jeux de donn\u00e9es, \u00e0 savoir le recouvrement du jeu de donn\u00e9es des cantons postaux de Bpost et du jeu de donn\u00e9es Unit\u00e9s administratives \u2013 Communes de l'Administration G\u00e9n\u00e9rale de la Documentation Patrimoniale du SPF Finances. Contraintes : dans la plupart des cas, il existe une relation biunivoque entre les codes postaux et les codes des communes, \u00e0 l'exception de 1040 (Etterbeek), 1050 (Ixelles) et 1804 (Cargovil). Pour des question techniques concernant ce tableau de conversion, vous pouvez envoyer un e-mail \u00e0 gis@economie.fgov.be Plus d\u2019info : https://statbel.fgov.be/fr/propos-de-statbel/methodologie/classifications/ge",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune_fr_nl": "commune_fr_nl",
+      "gemeentenaam": "gemeentenaam",
+      "nom_commune": "nom_commune",
+      "postal_code": "postal_code",
+      "refnis_code": "refnis_code",
+      "region": "region",
+      "region_fr_nl": "region_fr_nl",
+      "region_nl": "region_nl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.codespostauxetcodesinscommunesbelges.66663f47",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Tableau de conversion entre codes postaux et codes INS des communes belges (nomenclature \u00e0",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "codes-postaux-et-codes-ins-communes-belges-20250101",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/codes-postaux-et-codes-ins-communes-belges-20250101/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

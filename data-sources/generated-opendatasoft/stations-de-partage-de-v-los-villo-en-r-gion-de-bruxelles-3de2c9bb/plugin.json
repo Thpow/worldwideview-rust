@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.brussels.be/api/v2/catalog/datasets/stations-villo-bruxelles-rbc/exports/json?limit=5000"
+  },
+  "description": " Stations de partage de v\u00e9los \"Villo\" en R\u00e9gion de Bruxelles-Capitale Le syst\u00e8me de v\u00e9lo en libre-service Villo est \u00e0 votre disposition sur toute la R\u00e9gion de Bruxelles-Capitale. Simple d'utilisation, le syst\u00e8me vous permet de retirer ou de d\u00e9poser un v\u00e9lo en quelques instants, o\u00f9 vous voulez, quand vous voulez. Plus d\u2019info : https://www.villo.be/fr/home ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address_fr": "address_fr",
+      "address_nl": "address_nl",
+      "mu_fr": "mu_fr",
+      "mu_nl": "mu_nl",
+      "name_fr": "name_fr",
+      "name_nl": "name_nl",
+      "pccp": "pccp",
+      "villo_id": "villo_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationsvillobruxellesrbc.3de2c9bb",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stations de partage de v\u00e9los \"Villo\" en R\u00e9gion de Bruxelles-Capitale",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stations-villo-bruxelles-rbc",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.brussels.be/explore/dataset/stations-villo-bruxelles-rbc/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.brussels.be",
+    "updateStrategy": "poll"
+  }
+}

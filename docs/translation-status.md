@@ -96,6 +96,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - The no-selection intelligence state now renders an upstream-style highlighted-layer panel with plugin metadata, optional sidebar components, and legend/color entries reflecting configured overrides.
 
+- Highlighted-layer legends now support upstream color picking, reset-to-default, per-entry select-filter toggling, inactive-state opacity, and immediate entity re-rendering through plugin settings.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

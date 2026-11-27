@@ -4657,6 +4657,56 @@ fn json_string_field(value: &Value, key: &str) -> Option<String> {
         .map(str::to_owned)
 }
 
+fn color_input_value(color: &str) -> String {
+    if color.starts_with('#') {
+        color.into()
+    } else {
+        "#3b82f6".into()
+    }
+}
+
+fn update_legend_color(
+    state: &Rc<RefCell<FrontendState>>,
+    plugin_id: &str,
+    original: Option<&str>,
+    is_default: bool,
+    color: Option<String>,
+) {
+    let mut patch = serde_json::Map::new();
+    if is_default {
+        patch.insert(
+            "customLayerColor".into(),
+            color.map(Value::String).unwrap_or(Value::Null),
+        );
+    } else {
+        let mut overrides = state
+            .borrow()
+            .store
+            .data_config
+            .plugin_settings
+            .get(plugin_id)
+            .and_then(|settings| settings.get("colorOverrides"))
+            .and_then(Value::as_object)
+            .cloned()
+            .unwrap_or_default();
+        match (original, color) {
+            (Some(original), Some(color)) => {
+                overrides.insert(original.into(), Value::String(color));
+            }
+            (Some(original), None) => {
+                overrides.remove(original);
+            }
+            _ => {}
+        }
+        patch.insert("colorOverrides".into(), Value::Object(overrides));
+    }
+    state
+        .borrow_mut()
+        .store
+        .update_plugin_settings(plugin_id, patch);
+    sync(state);
+}
+
 fn highlighted_layer_panel(state: &FrontendState, plugin_id: &str) -> String {
     let mut name = state
         .layer_names
@@ -4705,7 +4755,16 @@ fn highlighted_layer_panel(state: &FrontendState, plugin_id: &str) -> String {
     let mut rows = String::new();
     if legend.is_empty() {
         let color = custom.unwrap_or(&default_color);
-        rows.push_str(&format!(r#"<div class="legend-item"><span class="legend-item__swatch" style="background:{}"></span><span class="legend-item__text"><span>Default Layer Color</span><small>{}</small></span></div>"#, escape_html(color), escape_html(&color.to_uppercase())));
+        let input_color = color_input_value(color);
+        let reset = if custom.is_some() {
+            format!(
+                r#"<button type="button" data-intel-action="legend-reset" data-plugin="{}" data-default="true" title="Reset to default">↺</button>"#,
+                escape_html(plugin_id)
+            )
+        } else {
+            String::new()
+        };
+        rows.push_str(&format!(r#"<div class="legend-item" data-legend-item="1"><input type="color" class="legend-item__input" data-legend-input="1" data-plugin="{}" data-default="true" value="{}" /><span class="legend-item__swatch" style="background:{}"></span><span class="legend-item__text"><span>Default Layer Color</span><small>{}</small></span>{}</div>"#, escape_html(plugin_id), escape_html(&input_color), escape_html(color), escape_html(&color.to_uppercase()), reset));
     } else {
         for item in &legend {
             let label = json_string_field(item, "label").unwrap_or_else(|| "Legend item".into());
@@ -4714,7 +4773,49 @@ fn highlighted_layer_panel(state: &FrontendState, plugin_id: &str) -> String {
                 .and_then(|map| map.get(&color))
                 .and_then(Value::as_str)
                 .unwrap_or(&color);
-            rows.push_str(&format!(r#"<div class="legend-item"><span class="legend-item__swatch" style="background:{}"></span><span class="legend-item__text"><span>{}</span><small>{}</small></span></div>"#, escape_html(display), escape_html(&label), escape_html(&display.to_uppercase())));
+            let input_color = color_input_value(display);
+            let filter_id = json_string_field(item, "filterId");
+            let filter_value = json_string_field(item, "filterValue");
+            let mut active = true;
+            if let (Some(filter_id), Some(filter_value)) = (&filter_id, &filter_value) {
+                if let Some(FilterValue::Select { values }) = state
+                    .store
+                    .filters
+                    .get(plugin_id)
+                    .and_then(|filters| filters.get(filter_id))
+                {
+                    if !values.is_empty() {
+                        active = values.iter().any(|value| value == filter_value);
+                    }
+                }
+            }
+            let filter_button = if let (Some(filter_id), Some(filter_value)) =
+                (&filter_id, &filter_value)
+            {
+                format!(
+                    r#"<button type="button" class="legend-item__filter{}" data-intel-action="legend-filter" data-plugin="{}" data-filter-id="{}" data-filter-value="{}">Filter</button>"#,
+                    if active {
+                        " legend-item__filter--active"
+                    } else {
+                        ""
+                    },
+                    escape_html(plugin_id),
+                    escape_html(filter_id),
+                    escape_html(filter_value)
+                )
+            } else {
+                String::new()
+            };
+            let reset = if overrides.is_some_and(|map| map.contains_key(&color)) {
+                format!(
+                    r#"<button type="button" data-intel-action="legend-reset" data-plugin="{}" data-original="{}" title="Reset to default">↺</button>"#,
+                    escape_html(plugin_id),
+                    escape_html(&color)
+                )
+            } else {
+                String::new()
+            };
+            rows.push_str(&format!(r#"<div class="legend-item{}" data-legend-item="1"><input type="color" class="legend-item__input" data-legend-input="1" data-plugin="{}" data-original="{}" value="{}" /><span class="legend-item__swatch" style="background:{}"></span><span class="legend-item__text"><span>{}</span><small>{}</small></span>{}{}</div>"#, if active { "" } else { " legend-item--inactive" }, escape_html(plugin_id), escape_html(&color), escape_html(&input_color), escape_html(display), escape_html(&label), escape_html(&display.to_uppercase()), filter_button, reset));
         }
     }
     let sidebar = if dynamic && has_plugin_component(plugin_id, "sidebar") {
@@ -5240,12 +5341,83 @@ fn wire_data_config_panel(state: &Rc<RefCell<FrontendState>>) {
                 let Ok(element) = target.dyn_into::<web_sys::Element>() else {
                     return;
                 };
-                let Ok(Some(button)) = element.closest("[data-intel-action]") else {
+                let button = element.closest("[data-intel-action]").ok().flatten();
+                if button.is_none() {
+                    if element
+                        .closest("input[data-legend-input]")
+                        .ok()
+                        .flatten()
+                        .is_none()
+                    {
+                        if let Ok(Some(row)) = element.closest("[data-legend-item]") {
+                            if let Ok(Some(input)) = row.query_selector("[data-legend-input]") {
+                                if let Ok(input) = input.dyn_into::<web_sys::HtmlElement>() {
+                                    input.click();
+                                }
+                            }
+                        }
+                    }
                     return;
-                };
+                }
+                let Some(button) = button else { return };
                 let Some(action) = button.get_attribute("data-intel-action") else {
                     return;
                 };
+                if action == "legend-filter" {
+                    let (Some(plugin_id), Some(filter_id), Some(filter_value)) = (
+                        button.get_attribute("data-plugin"),
+                        button.get_attribute("data-filter-id"),
+                        button.get_attribute("data-filter-value"),
+                    ) else {
+                        return;
+                    };
+                    let mut borrowed = click_state.borrow_mut();
+                    let current = borrowed
+                        .store
+                        .filters
+                        .get(&plugin_id)
+                        .and_then(|filters| filters.get(&filter_id))
+                        .cloned();
+                    let current_values = match current {
+                        Some(FilterValue::Select { values }) => values,
+                        _ => Vec::new(),
+                    };
+                    let next_values = if current_values.is_empty() {
+                        vec![filter_value.clone()]
+                    } else if current_values.iter().any(|value| value == &filter_value) {
+                        current_values
+                            .into_iter()
+                            .filter(|value| value != &filter_value)
+                            .collect()
+                    } else {
+                        let mut values = current_values;
+                        values.push(filter_value);
+                        values
+                    };
+                    borrowed.store.set_filter(
+                        &plugin_id,
+                        &filter_id,
+                        FilterValue::Select {
+                            values: next_values,
+                        },
+                    );
+                    drop(borrowed);
+                    sync(&click_state);
+                    return;
+                }
+                if action == "legend-reset" {
+                    let Some(plugin_id) = button.get_attribute("data-plugin") else {
+                        return;
+                    };
+                    update_legend_color(
+                        &click_state,
+                        &plugin_id,
+                        button.get_attribute("data-original").as_deref(),
+                        button.get_attribute("data-default").as_deref() == Some("true"),
+                        None,
+                    );
+                    return;
+                }
                 let Some(entity) = click_state.borrow().store.selected_entity.clone() else {
                     return;
                 };
@@ -5318,6 +5490,31 @@ fn wire_data_config_panel(state: &Rc<RefCell<FrontendState>>) {
             });
         intel.set_onclick(Some(onclick.as_ref().unchecked_ref()));
         onclick.forget();
+        let input_state = state.clone();
+        let oninput = Closure::<dyn FnMut(web_sys::Event)>::new(move |event: web_sys::Event| {
+            let Some(target) = event.target() else { return };
+            let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+                return;
+            };
+            let Ok(Some(input_element)) = element.closest("[data-legend-input]") else {
+                return;
+            };
+            let Ok(input) = input_element.dyn_into::<web_sys::HtmlInputElement>() else {
+                return;
+            };
+            let Some(plugin_id) = input.get_attribute("data-plugin") else {
+                return;
+            };
+            update_legend_color(
+                &input_state,
+                &plugin_id,
+                input.get_attribute("data-original").as_deref(),
+                input.get_attribute("data-default").as_deref() == Some("true"),
+                Some(input.value()),
+            );
+        });
+        let _ = intel.add_event_listener_with_callback("input", oninput.as_ref().unchecked_ref());
+        oninput.forget();
     }
     if let Some(tabs) = document()
         .query_selector(".config-tabs")

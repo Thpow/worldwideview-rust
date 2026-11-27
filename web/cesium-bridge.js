@@ -425,7 +425,7 @@ function computeGroups(gridSize) {
   const groups = new Map();
   const clusterDisabledCache = new Map();
   for (const item of rendered.values()) {
-    if (item.options?.disableClustering) continue;
+    if (item.options?.disableClustering || item.options?.clusterEnabled === false) continue;
     const pluginId = item.entity.pluginId;
     if (!clusterDisabledCache.has(pluginId)) {
       const managed = window.WwvPluginRuntime?.plugins?.get(pluginId);

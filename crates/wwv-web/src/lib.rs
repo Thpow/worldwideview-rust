@@ -515,6 +515,7 @@ fn fallback_render_options(entity: &GeoEntity, rendering: Option<&RenderingConfi
         "iconScale": rendering.and_then(|config| config.icon_scale),
         "modelUrl": rendering.and_then(|config| config.model_url.clone()),
         "labelText": entity.label,
+        "clusterEnabled": rendering.map(|config| config.cluster_enabled).unwrap_or(true),
     })
 }
 

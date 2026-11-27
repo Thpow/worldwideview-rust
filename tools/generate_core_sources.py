@@ -22,7 +22,7 @@ def slugify(value):
 
 def manifest(id_, name, description, category, url, fmt, poll_ms, color, max_entities,
              mapping=None, headers=None, auth=None, requires=None, array_path=None,
-             license_name="public/open data", homepage=None, trust="built-in"):
+             license_name="public/open data", homepage=None, trust="built-in", cluster_enabled=None):
     data_source = {
         "url": url,
         "method": "GET",
@@ -49,7 +49,7 @@ def manifest(id_, name, description, category, url, fmt, poll_ms, color, max_ent
         "rendering": {
             "entityType": "point",
             "color": color,
-            "clusterEnabled": max_entities > 100,
+            "clusterEnabled": (max_entities > 100) if cluster_enabled is None else cluster_enabled,
             "clusterDistance": 48,
             "maxEntities": max_entities,
         },
@@ -627,7 +627,7 @@ def fred_series_source(series, name, theme, asset_class, keywords, related_layer
             "economic", url, "fred-series", 21600000, color, 1,
             headers={"user-agent": "curl/8.0 (compatible; WorldWideView data integration)"},
             homepage=f"https://fred.stlouisfed.org/series/{series}",
-            license_name="FRED public graph data; series-specific source terms apply",
+            license_name="FRED public graph data; series-specific source terms apply", cluster_enabled=True,
         ),
         anchor_label, latitude, longitude, theme, asset_class, keywords, related_layers,
     )

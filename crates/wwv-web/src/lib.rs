@@ -2154,6 +2154,12 @@ fn render_camera_stats(state: &FrontendState) {
     let _ = panel
         .class_list()
         .toggle_with_force("camera-stats--collapsed", state.camera_stats_collapsed);
+    if let Some(mobile) = document().get_element_by_id("mobileCameraStats") {
+        let _ = mobile.class_list().toggle_with_force(
+            "mobile-camera-stats--collapsed",
+            state.camera_stats_collapsed,
+        );
+    }
     let values = [
         (
             "cameraLat",
@@ -2196,20 +2202,44 @@ fn render_camera_stats(state: &FrontendState) {
             element.set_text_content(Some(&value));
         }
     }
+    let mobile_values = [
+        ("mobileCameraLat", format!("{:.4}", state.store.camera_lat)),
+        ("mobileCameraLon", format!("{:.4}", state.store.camera_lon)),
+        (
+            "mobileCameraAlt",
+            if state.store.camera_alt > 10_000.0 {
+                format!("{:.1}km", state.store.camera_alt / 1000.0)
+            } else {
+                format!("{:.0}m", state.store.camera_alt)
+            },
+        ),
+        (
+            "mobileCameraHeading",
+            format!("{:.1}°", state.store.camera_heading),
+        ),
+        ("mobileCameraFps", format!("{:.0}", state.store.fps)),
+    ];
+    for (id, value) in mobile_values {
+        if let Some(element) = document().get_element_by_id(id) {
+            element.set_text_content(Some(&value));
+        }
+    }
 }
 
 fn wire_camera_stats(state: &Rc<RefCell<FrontendState>>) {
-    if let Some(panel) = document().get_element_by_id("cameraStats") {
-        let click_state = state.clone();
-        let onclick = Closure::<dyn FnMut()>::new(move || {
-            let mut borrowed = click_state.borrow_mut();
-            borrowed.camera_stats_collapsed = !borrowed.camera_stats_collapsed;
-            render_camera_stats(&borrowed);
-        });
-        if let Some(element) = panel.dyn_ref::<web_sys::HtmlElement>() {
-            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+    for panel_id in ["cameraStats", "mobileCameraStats"] {
+        if let Some(panel) = document().get_element_by_id(panel_id) {
+            let click_state = state.clone();
+            let onclick = Closure::<dyn FnMut()>::new(move || {
+                let mut borrowed = click_state.borrow_mut();
+                borrowed.camera_stats_collapsed = !borrowed.camera_stats_collapsed;
+                render_camera_stats(&borrowed);
+            });
+            if let Some(element) = panel.dyn_ref::<web_sys::HtmlElement>() {
+                element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+            }
+            onclick.forget();
         }
-        onclick.forget();
     }
 }
 

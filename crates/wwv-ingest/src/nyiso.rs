@@ -34,6 +34,23 @@ fn slug(value: &str) -> String {
         .to_ascii_lowercase()
 }
 
+fn is_internal_zone(zone: &str) -> bool {
+    matches!(
+        zone,
+        "WEST"
+            | "GENESE"
+            | "CENTRL"
+            | "NORTH"
+            | "MHK VL"
+            | "CAPITL"
+            | "HUD VL"
+            | "MILLWD"
+            | "DUNWOD"
+            | "N.Y.C."
+            | "LONGIL"
+    )
+}
+
 fn zone_profile(zone: &str, context: &SourceContext) -> (String, String, f64, f64, bool) {
     let (display, location, latitude, longitude, internal) = match zone {
         "WEST" => (
@@ -365,15 +382,17 @@ pub fn parse_nyiso_lbmp(
 
 fn nodes_min(zones: &HashMap<String, ZoneObservation>) -> Option<f64> {
     zones
-        .values()
-        .filter_map(|observation| observation.latest_price)
+        .iter()
+        .filter(|(zone, _)| is_internal_zone(zone))
+        .filter_map(|(_, observation)| observation.latest_price)
         .reduce(f64::min)
 }
 
 fn nodes_max(zones: &HashMap<String, ZoneObservation>) -> Option<f64> {
     zones
-        .values()
-        .filter_map(|observation| observation.latest_price)
+        .iter()
+        .filter(|(zone, _)| is_internal_zone(zone))
+        .filter_map(|(_, observation)| observation.latest_price)
         .reduce(f64::max)
 }
 
@@ -400,9 +419,10 @@ mod tests {
 "11/28/2026 12:00","WEST",61752,25.0,-1.5,0.0
 "11/28/2026 00:00","N.Y.C.",61761,40.0,1.0,5.0
 "11/28/2026 12:00","N.Y.C.",61761,45.0,1.0,6.0
+"11/28/2026 12:00","PJM",61847,20.0,-0.5,0.0
 "#;
         let entities = parse_nyiso_lbmp(data, "test", &ctx(), 10);
-        assert_eq!(entities.len(), 2);
+        assert_eq!(entities.len(), 3);
         let nyc = entities
             .iter()
             .find(|entity| entity.properties["zone"] == json!("N.Y.C."))

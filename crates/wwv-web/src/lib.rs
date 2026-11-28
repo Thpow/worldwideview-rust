@@ -96,6 +96,8 @@ extern "C" {
     fn cache_plugin_set(plugin_id: &str, entities: JsValue, ttl_ms: f64);
     #[wasm_bindgen(js_namespace = WwvPluginCache, js_name = get)]
     fn cache_plugin_get(plugin_id: &str) -> js_sys::Promise;
+    #[wasm_bindgen(js_namespace = WwvPluginCache, js_name = invalidate)]
+    fn cache_plugin_invalidate(plugin_id: &str);
     #[wasm_bindgen(js_namespace = WwvPluginStreamClient, js_name = subscribe)]
     fn subscribe_plugin_stream(plugin_id: &str, url: &str);
     #[wasm_bindgen(js_namespace = WwvPluginStreamClient, js_name = unsubscribe)]
@@ -6246,6 +6248,7 @@ async fn refresh_plugin_management(state: Rc<RefCell<FrontendState>>) {
 
 fn unload_dynamic_plugin(state: &Rc<RefCell<FrontendState>>, plugin_id: &str) {
     unregister_plugin(plugin_id);
+    cache_plugin_invalidate(plugin_id);
     let mut borrowed = state.borrow_mut();
     borrowed.dynamic_plugins.remove(plugin_id);
     borrowed.store.remove_layer(plugin_id);

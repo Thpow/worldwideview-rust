@@ -90,10 +90,24 @@ window.WwvPluginCache = {
         const request = db.transaction("entities", "readonly").objectStore("entities").get(pluginId);
         request.onsuccess = () => {
           const entry = request.result;
-          resolve(entry && Date.now() - entry.timestamp <= entry.ttl ? entry.entities : null);
+          if (entry && Date.now() - entry.timestamp <= entry.ttl) { this.memory.set(pluginId, entry); resolve(entry.entities); } else { resolve(null); }
         };
         request.onerror = () => resolve(null);
       } catch { resolve(null); }
+    });
+  },
+  invalidate(pluginId) {
+    this.memory.delete(pluginId);
+    this.open().then((db) => {
+      if (!db) return;
+      try { db.transaction("entities", "readwrite").objectStore("entities").delete(pluginId); } catch {}
+    });
+  },
+  clear() {
+    this.memory.clear();
+    this.open().then((db) => {
+      if (!db) return;
+      try { db.transaction("entities", "readwrite").objectStore("entities").clear(); } catch {}
     });
   },
 };

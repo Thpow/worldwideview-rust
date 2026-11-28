@@ -341,7 +341,11 @@ fn elexon_generation_payload_has_rows_for_date(bytes: &[u8], date: NaiveDate) ->
 }
 
 fn render_url_template(url: &str) -> Cow<'_, str> {
-    if !url.contains("{year}") && !url.contains("{caiso-date}") && !url.contains("{utc-date}") {
+    if !url.contains("{year}")
+        && !url.contains("{caiso-date}")
+        && !url.contains("{utc-date}")
+        && !url.contains("{isone-eastern-date}")
+    {
         return Cow::Borrowed(url);
     }
     let mut rendered = url.to_owned();
@@ -361,6 +365,15 @@ fn render_url_template(url: &str) -> Cow<'_, str> {
         rendered = rendered.replace(
             "{utc-date}",
             &Utc::now().date_naive().format("%Y-%m-%d").to_string(),
+        );
+    }
+    if rendered.contains("{isone-eastern-date}") {
+        rendered = rendered.replace(
+            "{isone-eastern-date}",
+            &Utc::now()
+                .with_timezone(&New_York)
+                .format("%Y%m%d")
+                .to_string(),
         );
     }
     Cow::Owned(rendered)
@@ -402,7 +415,10 @@ impl EntitySource for HttpSource {
             self.fetch_elexon_system_prices_bytes().await?
         } else if format == "elexon-generation-mix" && self.url.contains("{elexon-publish-date}") {
             self.fetch_elexon_generation_bytes().await?
-        } else if format == "isone-fiveminute-lmp" {
+        } else if format == "isone-fiveminute-lmp"
+            || format == "isone-single-source-contingency"
+            || format == "isone-transfer-capability"
+        {
             self.fetch_isone_csv_bytes().await?
         } else if format == "nyiso-lbmp" && self.url.contains("{nyiso-date}") {
             self.fetch_nyiso_lbmp_bytes().await?

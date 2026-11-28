@@ -156,7 +156,10 @@ fn number(value: Option<&str>) -> Option<f64> {
 }
 
 fn parse_eastern_time(value: &str) -> Option<DateTime<Utc>> {
-    let naive = NaiveDateTime::parse_from_str(value.trim(), "%Y-%m-%d %H:%M:%S").ok()?;
+    let value = value.trim();
+    let naive = NaiveDateTime::parse_from_str(value, "%Y-%m-%d %H:%M:%S")
+        .or_else(|_| NaiveDateTime::parse_from_str(value, "%m/%d/%Y %H:%M:%S"))
+        .ok()?;
     match New_York.from_local_datetime(&naive) {
         chrono::LocalResult::Single(timestamp) => Some(timestamp.with_timezone(&Utc)),
         chrono::LocalResult::Ambiguous(first, second) => {
@@ -335,6 +338,645 @@ pub fn parse_isone_fiveminute_lmp(
     entities
 }
 
+struct ContingencyInterfaceProfile {
+    interface_name: &'static str,
+    slug: &'static str,
+    label: &'static str,
+    latitude: f64,
+    longitude: f64,
+}
+
+const CONTINGENCY_INTERFACES: &[ContingencyInterfaceProfile] = &[
+    ContingencyInterfaceProfile {
+        interface_name: "Millstone 3",
+        slug: "millstone-3",
+        label: "Millstone 3 Single-Source Contingency Interface",
+        latitude: 41.310,
+        longitude: -72.168,
+    },
+    ContingencyInterfaceProfile {
+        interface_name: "NY Central-East",
+        slug: "ny-central-east",
+        label: "New York Central-East Contingency Interface",
+        latitude: 42.500,
+        longitude: -73.700,
+    },
+    ContingencyInterfaceProfile {
+        interface_name: "NY Oakdale 230KV",
+        slug: "ny-oakdale-230kv",
+        label: "New York Oakdale 230 kV Contingency Interface",
+        latitude: 41.000,
+        longitude: -73.050,
+    },
+    ContingencyInterfaceProfile {
+        interface_name: "NY Oakdale 345KV",
+        slug: "ny-oakdale-345kv",
+        label: "New York Oakdale 345 kV Contingency Interface",
+        latitude: 41.000,
+        longitude: -73.050,
+    },
+    ContingencyInterfaceProfile {
+        interface_name: "NY Rochester 345KV",
+        slug: "ny-rochester-345kv",
+        label: "New York Rochester 345 kV Contingency Interface",
+        latitude: 43.150,
+        longitude: -77.600,
+    },
+    ContingencyInterfaceProfile {
+        interface_name: "PJM 5004/5005",
+        slug: "pjm-5004-5005",
+        label: "PJM 5004/5005 Contingency Interface",
+        latitude: 41.000,
+        longitude: -74.500,
+    },
+    ContingencyInterfaceProfile {
+        interface_name: "PJM Central",
+        slug: "pjm-central",
+        label: "PJM Central Contingency Interface",
+        latitude: 40.300,
+        longitude: -74.800,
+    },
+    ContingencyInterfaceProfile {
+        interface_name: "PJM East",
+        slug: "pjm-east",
+        label: "PJM East Contingency Interface",
+        latitude: 40.700,
+        longitude: -74.200,
+    },
+    ContingencyInterfaceProfile {
+        interface_name: "PJM West",
+        slug: "pjm-west",
+        label: "PJM West Contingency Interface",
+        latitude: 40.500,
+        longitude: -75.500,
+    },
+    ContingencyInterfaceProfile {
+        interface_name: "Seabrook",
+        slug: "seabrook",
+        label: "Seabrook Single-Source Contingency Interface",
+        latitude: 42.898,
+        longitude: -70.851,
+    },
+];
+
+#[derive(Clone, Copy)]
+struct ContingencyRow {
+    timestamp: DateTime<Utc>,
+    actual_margin: Option<f64>,
+    authorized_margin: Option<f64>,
+    base_limit: Option<f64>,
+    single_source_contingency: Option<f64>,
+    lowest_limit: Option<f64>,
+    phase_ii_rt_flow: Option<f64>,
+}
+
+fn contingency_margin_state(actual_margin: Option<f64>) -> &'static str {
+    match actual_margin {
+        Some(margin) if margin <= 0.0 => "contingency-margin-exhausted",
+        Some(margin) if margin <= 100.0 => "critical-contingency-margin",
+        Some(margin) if margin <= 500.0 => "tight-contingency-margin",
+        Some(_) => "adequate-contingency-margin",
+        None => "contingency-margin-unavailable",
+    }
+}
+
+pub fn parse_isone_single_source_contingency(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(text) = std::str::from_utf8(bytes) else {
+        return vec![];
+    };
+    let mut rows = HashMap::<String, Vec<ContingencyRow>>::new();
+    for line in text.lines() {
+        if !line.starts_with("D,") && !line.starts_with("\"D\",") {
+            continue;
+        }
+        let fields = line.split(',').collect::<Vec<_>>();
+        if fields.len() < 8 {
+            continue;
+        }
+        let fields = fields
+            .iter()
+            .map(|value| value.trim().trim_matches('"'))
+            .collect::<Vec<_>>();
+        let interface_name = fields[1].to_owned();
+        let Some(timestamp) = parse_eastern_time(fields[2]) else {
+            continue;
+        };
+        rows.entry(interface_name)
+            .or_default()
+            .push(ContingencyRow {
+                timestamp,
+                actual_margin: number(fields.get(3).copied()),
+                authorized_margin: number(fields.get(4).copied()),
+                base_limit: number(fields.get(5).copied()),
+                single_source_contingency: number(fields.get(6).copied()),
+                lowest_limit: number(fields.get(7).copied()),
+                phase_ii_rt_flow: number(fields.get(8).copied()),
+            });
+    }
+    let latest_timestamp = rows.values().flatten().map(|row| row.timestamp).max();
+    let Some(latest_timestamp) = latest_timestamp else {
+        return vec![];
+    };
+    let latest_market_date = latest_timestamp.with_timezone(&New_York).date_naive();
+    let mut selected = Vec::new();
+    for profile in CONTINGENCY_INTERFACES {
+        let Some(series) = rows.get(profile.interface_name) else {
+            continue;
+        };
+        let Some(latest) = series
+            .iter()
+            .copied()
+            .filter(|row| row.timestamp == latest_timestamp)
+            .last()
+        else {
+            continue;
+        };
+        let operating_series = series
+            .iter()
+            .copied()
+            .filter(|row| {
+                row.timestamp.with_timezone(&New_York).date_naive() == latest_market_date
+                    && row.timestamp <= latest_timestamp
+            })
+            .collect::<Vec<_>>();
+        selected.push((profile, latest, operating_series));
+    }
+    let actual_margins = selected
+        .iter()
+        .filter_map(|(_, row, _)| row.actual_margin)
+        .collect::<Vec<_>>();
+    let cross_low = actual_margins.iter().copied().reduce(f64::min);
+    let cross_high = actual_margins.iter().copied().reduce(f64::max);
+    let cross_midpoint = cross_low
+        .zip(cross_high)
+        .map(|(low, high)| (low + high) / 2.0);
+    let mut entities = Vec::new();
+    for (profile, latest, series) in selected.into_iter().take(limit) {
+        let margins = series
+            .iter()
+            .filter_map(|row| row.actual_margin)
+            .collect::<Vec<_>>();
+        let operating_low = margins.iter().copied().reduce(f64::min);
+        let operating_high = margins.iter().copied().reduce(f64::max);
+        let operating_midpoint = operating_low
+            .zip(operating_high)
+            .map(|(low, high)| (low + high) / 2.0);
+        let margin_change_30m = latest.actual_margin.and_then(|latest_margin| {
+            series
+                .iter()
+                .filter(|row| row.timestamp <= latest.timestamp - chrono::Duration::minutes(30))
+                .filter_map(|row| row.actual_margin)
+                .last()
+                .map(|prior| latest_margin - prior)
+        });
+        let range_position = operating_low.zip(operating_high).and_then(|(low, high)| {
+            latest.actual_margin.and_then(|margin| {
+                let range = high - low;
+                (range > 0.0).then_some((margin - low) / range)
+            })
+        });
+        let stress_state = contingency_margin_state(latest.actual_margin);
+        let authorized_ratio =
+            latest
+                .actual_margin
+                .zip(latest.authorized_margin)
+                .and_then(|(actual, authorized)| {
+                    (authorized.abs() > 0.0).then_some(actual / authorized)
+                });
+        let mut entity = entity_with_context(
+            format!("isone-ssc-{}", profile.slug),
+            plugin_id,
+            context,
+            latest.timestamp,
+            profile.label.to_owned(),
+        );
+        entity.latitude = profile.latitude;
+        entity.longitude = profile.longitude;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-grid-stress"));
+        properties.insert(
+            "market".into(),
+            json!("ISO-NE transmission contingency monitoring"),
+        );
+        properties.insert("interfaceName".into(), json!(profile.interface_name));
+        properties.insert("interfaceLabel".into(), json!(profile.label));
+        properties.insert("actualMarginMw".into(), json!(latest.actual_margin));
+        properties.insert("authorizedMarginMw".into(), json!(latest.authorized_margin));
+        properties.insert("baseLimitMw".into(), json!(latest.base_limit));
+        properties.insert(
+            "singleSourceContingencyMw".into(),
+            json!(latest.single_source_contingency),
+        );
+        properties.insert("lowestLimitMw".into(), json!(latest.lowest_limit));
+        properties.insert(
+            "phaseIiRealTimeFlowMw".into(),
+            json!(latest.phase_ii_rt_flow),
+        );
+        properties.insert(
+            "actualToAuthorizedMarginRatio".into(),
+            json!(authorized_ratio),
+        );
+        properties.insert("marginChange30mMw".into(), json!(margin_change_30m));
+        properties.insert("operatingDayLowMw".into(), json!(operating_low));
+        properties.insert("operatingDayHighMw".into(), json!(operating_high));
+        properties.insert("operatingDayMidpointMw".into(), json!(operating_midpoint));
+        properties.insert("operatingDayRangePosition".into(), json!(range_position));
+        properties.insert("crossInterfaceMarginLowMw".into(), json!(cross_low));
+        properties.insert("crossInterfaceMarginHighMw".into(), json!(cross_high));
+        properties.insert(
+            "crossInterfaceMarginMidpointMw".into(),
+            json!(cross_midpoint),
+        );
+        properties.insert("contingencyStressState".into(), json!(stress_state));
+        properties.insert(
+            "keyLevels".into(),
+            json!([
+                {"type":"margin-exhaustion","label":"Zero actual contingency margin","value":0.0,"unit":"MW"},
+                {"type":"critical-margin","label":"Critical contingency margin threshold","value":100.0,"unit":"MW"},
+                {"type":"tight-margin","label":"Tight contingency margin threshold","value":500.0,"unit":"MW"},
+                {"type":"operating-day-low","label":"Operating-day actual margin low","value":operating_low,"unit":"MW"},
+                {"type":"operating-day-midpoint","label":"Operating-day actual margin midpoint","value":operating_midpoint,"unit":"MW"},
+                {"type":"operating-day-high","label":"Operating-day actual margin high","value":operating_high,"unit":"MW"}
+            ]),
+        );
+        properties.insert(
+            "marketStructureAnalysis".into(),
+            json!({
+                "alias":"MSA",
+                "scope":"ISO-NE current operating-day single-source contingency margins",
+                "trendState":stress_state,
+                "supportLevel":operating_low,
+                "resistanceLevel":operating_high,
+                "midpointLevel":operating_midpoint,
+                "rangePosition":range_position,
+                "momentum30mMw":margin_change_30m,
+                "crossInterfaceMarginLowMw":cross_low,
+                "crossInterfaceMarginHighMw":cross_high,
+                "interpretation":"Lower actual contingency margin indicates less room before a monitored interface reaches its contingency limit; the 0, 100, and 500 MW levels are analytical stress references rather than ISO-NE violation thresholds."
+            }),
+        );
+        properties.insert(
+            "marginSemantics".into(),
+            json!("Actual, authorized, base, contingency, lowest-limit, and Phase II flow values are exposed in ISO-NE source-native orientation. Exact enforcement semantics can vary by interface, so derived stress states are analytical aids rather than operator reliability determinations."),
+        );
+        properties.insert(
+            "timestampMeaning".into(),
+            json!("ISO-NE Local Time values are America/New_York market-local timestamps with daylight-saving transitions, converted to UTC."),
+        );
+        properties.insert("locationName".into(), json!(profile.label));
+        properties.insert("isEventLocation".into(), json!(false));
+        properties.insert(
+            "geographicMeaning".into(),
+            json!("Coordinates are approximate interface, substation, or plant reference points because ISO-NE contingency interfaces are electrical constraints rather than point assets."),
+        );
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:isone-power"));
+            keys.push(json!("market:us-energy"));
+            keys.push(json!("commodity:natural-gas"));
+            keys.push(json!(format!("power-interface:isone-{}", profile.slug)));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
+struct TransferCapabilityProfile {
+    column_prefix: &'static str,
+    slug: &'static str,
+    label: &'static str,
+    latitude: f64,
+    longitude: f64,
+}
+
+const TRANSFER_CAPABILITY_INTERFACES: &[TransferCapabilityProfile] = &[
+    TransferCapabilityProfile {
+        column_prefix: "New York North",
+        slug: "new-york-north",
+        label: "ISO-NE New York North Transfer Capability",
+        latitude: 42.650,
+        longitude: -73.750,
+    },
+    TransferCapabilityProfile {
+        column_prefix: "New York Northport",
+        slug: "new-york-northport",
+        label: "ISO-NE New York Northport Transfer Capability",
+        latitude: 40.900,
+        longitude: -73.350,
+    },
+    TransferCapabilityProfile {
+        column_prefix: "New York Cross Sound Cable",
+        slug: "new-york-cross-sound-cable",
+        label: "ISO-NE Cross Sound Cable Transfer Capability",
+        latitude: 41.100,
+        longitude: -72.850,
+    },
+    TransferCapabilityProfile {
+        column_prefix: "New Brunswick",
+        slug: "new-brunswick",
+        label: "ISO-NE New Brunswick Transfer Capability",
+        latitude: 46.500,
+        longitude: -67.300,
+    },
+    TransferCapabilityProfile {
+        column_prefix: "HydroQuebec Highgate",
+        slug: "hydroquebec-highgate",
+        label: "ISO-NE Hydro-Quebec Highgate Transfer Capability",
+        latitude: 44.980,
+        longitude: -72.800,
+    },
+    TransferCapabilityProfile {
+        column_prefix: "HydroQuebec Phase II",
+        slug: "hydroquebec-phase-ii",
+        label: "ISO-NE Hydro-Quebec Phase II Transfer Capability",
+        latitude: 45.000,
+        longitude: -73.000,
+    },
+    TransferCapabilityProfile {
+        column_prefix: "HydroQuebec New England Clean Energy Connect",
+        slug: "hydroquebec-necec",
+        label: "ISO-NE Hydro-Quebec NECEC Transfer Capability",
+        latitude: 45.250,
+        longitude: -70.300,
+    },
+];
+
+#[derive(Clone, Copy)]
+struct TransferCapabilityRow {
+    timestamp: DateTime<Utc>,
+    import_limit: Option<f64>,
+    export_limit: Option<f64>,
+}
+
+fn parse_transfer_capability_time(date: &str, hour_ending: &str) -> Option<DateTime<Utc>> {
+    let date = chrono::NaiveDate::parse_from_str(date.trim(), "%m/%d/%Y").ok()?;
+    let repeated_hour = hour_ending.trim().ends_with('X');
+    let hour = hour_ending
+        .trim()
+        .trim_end_matches('X')
+        .parse::<u32>()
+        .ok()?;
+    if !(1..=24).contains(&hour) {
+        return None;
+    }
+    let naive = date.and_hms_opt(0, 0, 0)? + chrono::Duration::hours(i64::from(hour));
+    let fall_back_day = matches!(
+        New_York.from_local_datetime(&date.and_hms_opt(1, 30, 0)?),
+        chrono::LocalResult::Ambiguous(_, _)
+    );
+    if fall_back_day && hour == 2 {
+        let standard_time = match New_York.from_local_datetime(&naive) {
+            chrono::LocalResult::Single(timestamp) => timestamp.with_timezone(&Utc),
+            chrono::LocalResult::Ambiguous(first, second) => {
+                first.with_timezone(&Utc).max(second.with_timezone(&Utc))
+            }
+            chrono::LocalResult::None => return None,
+        };
+        return Some(if repeated_hour {
+            standard_time
+        } else {
+            standard_time - chrono::Duration::hours(1)
+        });
+    }
+    match New_York.from_local_datetime(&naive) {
+        chrono::LocalResult::Single(timestamp) => Some(timestamp.with_timezone(&Utc)),
+        chrono::LocalResult::Ambiguous(first, second) => {
+            let first = first.with_timezone(&Utc);
+            let second = second.with_timezone(&Utc);
+            Some(if repeated_hour {
+                first.max(second)
+            } else {
+                first.min(second)
+            })
+        }
+        chrono::LocalResult::None => (1..=120).find_map(|minutes| {
+            match New_York.from_local_datetime(&(naive + chrono::Duration::minutes(minutes))) {
+                chrono::LocalResult::Single(timestamp) => Some(timestamp.with_timezone(&Utc)),
+                _ => None,
+            }
+        }),
+    }
+}
+
+fn transfer_capability_state(import_limit: Option<f64>, export_limit: Option<f64>) -> &'static str {
+    match (import_limit, export_limit) {
+        (Some(import), Some(export)) if import <= 0.0 && export <= 0.0 => "no-transfer-capability",
+        (Some(import), _) if import <= 100.0 => "limited-import-capability",
+        (_, Some(export)) if export <= 100.0 => "limited-export-capability",
+        (Some(_), Some(_)) => "transfer-capability-available",
+        _ => "transfer-capability-incomplete",
+    }
+}
+
+pub fn parse_isone_transfer_capability(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(text) = std::str::from_utf8(bytes) else {
+        return vec![];
+    };
+    let mut lines = text.lines();
+    let Some(header) = lines.find(|line| line.starts_with("\"H\",") || line.starts_with("H,"))
+    else {
+        return vec![];
+    };
+    let headers = header
+        .split(',')
+        .map(|value| value.trim().trim_matches('"').trim())
+        .collect::<Vec<_>>();
+    let mut interface_rows = HashMap::<String, Vec<TransferCapabilityRow>>::new();
+    for line in lines {
+        if !line.starts_with("D,") && !line.starts_with("\"D\",") {
+            continue;
+        }
+        let fields = line
+            .split(',')
+            .map(|value| value.trim().trim_matches('"'))
+            .collect::<Vec<_>>();
+        if fields.len() < 4 {
+            continue;
+        }
+        for profile in TRANSFER_CAPABILITY_INTERFACES {
+            let import_header = format!("{} Import Limit MW", profile.column_prefix);
+            let export_header = format!("{} Export Limit MW", profile.column_prefix);
+            let Some(import_index) = headers.iter().position(|value| *value == import_header)
+            else {
+                continue;
+            };
+            let Some(export_index) = headers.iter().position(|value| *value == export_header)
+            else {
+                continue;
+            };
+            let Some(timestamp) = parse_transfer_capability_time(fields[1], fields[2]) else {
+                continue;
+            };
+            interface_rows
+                .entry(profile.slug.to_owned())
+                .or_default()
+                .push(TransferCapabilityRow {
+                    timestamp,
+                    import_limit: number(fields.get(import_index).copied()),
+                    export_limit: number(fields.get(export_index).copied()),
+                });
+        }
+    }
+    let now = Utc::now();
+    let mut entities = Vec::new();
+    for profile in TRANSFER_CAPABILITY_INTERFACES {
+        let Some(series) = interface_rows.get(profile.slug) else {
+            continue;
+        };
+        let Some(latest) = series
+            .iter()
+            .copied()
+            .filter(|row| row.timestamp > now)
+            .min_by_key(|row| row.timestamp)
+            .or_else(|| series.iter().copied().last())
+        else {
+            continue;
+        };
+        let import_values = series
+            .iter()
+            .filter_map(|row| row.import_limit)
+            .collect::<Vec<_>>();
+        let export_values = series
+            .iter()
+            .filter_map(|row| row.export_limit)
+            .collect::<Vec<_>>();
+        let import_low = import_values.iter().copied().reduce(f64::min);
+        let import_high = import_values.iter().copied().reduce(f64::max);
+        let export_low = export_values.iter().copied().reduce(f64::min);
+        let export_high = export_values.iter().copied().reduce(f64::max);
+        let import_midpoint = import_low
+            .zip(import_high)
+            .map(|(low, high)| (low + high) / 2.0);
+        let export_midpoint = export_low
+            .zip(export_high)
+            .map(|(low, high)| (low + high) / 2.0);
+        let import_range_position = import_low.zip(import_high).and_then(|(low, high)| {
+            latest.import_limit.and_then(|value| {
+                let range = high - low;
+                (range > 0.0).then_some((value - low) / range)
+            })
+        });
+        let export_range_position = export_low.zip(export_high).and_then(|(low, high)| {
+            latest.export_limit.and_then(|value| {
+                let range = high - low;
+                (range > 0.0).then_some((value - low) / range)
+            })
+        });
+        let state = transfer_capability_state(latest.import_limit, latest.export_limit);
+        let mut entity = entity_with_context(
+            format!("isone-ttc-{}", profile.slug),
+            plugin_id,
+            context,
+            latest.timestamp,
+            profile.label.to_owned(),
+        );
+        entity.latitude = profile.latitude;
+        entity.longitude = profile.longitude;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-transmission"));
+        properties.insert("market".into(), json!("ISO-NE transfer capability"));
+        properties.insert("interfaceName".into(), json!(profile.column_prefix));
+        properties.insert("interfaceLabel".into(), json!(profile.label));
+        properties.insert("hourEndingImportLimitMw".into(), json!(latest.import_limit));
+        properties.insert("hourEndingExportLimitMw".into(), json!(latest.export_limit));
+        properties.insert("operatingDayImportLowMw".into(), json!(import_low));
+        properties.insert("operatingDayImportHighMw".into(), json!(import_high));
+        properties.insert(
+            "operatingDayImportMidpointMw".into(),
+            json!(import_midpoint),
+        );
+        properties.insert("operatingDayExportLowMw".into(), json!(export_low));
+        properties.insert("operatingDayExportHighMw".into(), json!(export_high));
+        properties.insert(
+            "operatingDayExportMidpointMw".into(),
+            json!(export_midpoint),
+        );
+        properties.insert("importRangePosition".into(), json!(import_range_position));
+        properties.insert("exportRangePosition".into(), json!(export_range_position));
+        properties.insert("transferCapabilityState".into(), json!(state));
+        properties.insert(
+            "keyLevels".into(),
+            json!([
+                {"type":"zero-capability","label":"No transfer capability","value":0.0,"unit":"MW"},
+                {"type":"limited-capability-reference","label":"Limited capability analytical threshold","value":100.0,"unit":"MW"},
+                {"type":"import-day-low","label":"Operating-day import capability low","value":import_low,"unit":"MW"},
+                {"type":"import-day-high","label":"Operating-day import capability high","value":import_high,"unit":"MW"},
+                {"type":"export-day-low","label":"Operating-day export capability low","value":export_low,"unit":"MW"},
+                {"type":"export-day-high","label":"Operating-day export capability high","value":export_high,"unit":"MW"}
+            ]),
+        );
+        properties.insert(
+            "marketStructureAnalysis".into(),
+            json!({
+                "alias":"MSA",
+                "scope":"ISO-NE operating-day hourly total transfer capability",
+                "trendState":state,
+                "supportLevel":import_low,
+                "resistanceLevel":import_high,
+                "midpointLevel":import_midpoint,
+                "rangePosition":import_range_position,
+                "exportSupportLevel":export_low,
+                "exportResistanceLevel":export_high,
+                "interpretation":"Transfer capability defines the maximum interchange envelope across each external seam; low or zero capability can amplify price separation and power-spread volatility. These are capability limits rather than measured flows or utilization."
+            }),
+        );
+        properties.insert(
+            "capabilitySemantics".into(),
+            json!("ISO-NE labels directional columns as import/export limits. This source exposes them source-natively and does not infer real-time flow or utilization because the report contains capability limits only."),
+        );
+        properties.insert(
+            "timestampMeaning".into(),
+            json!("ISO-NE hourly capability rows are keyed by America/New_York hour-ending and converted to UTC; the entity uses the current or next hour-ending row in the operating-day report."),
+        );
+        properties.insert("locationName".into(), json!(profile.label));
+        properties.insert("isEventLocation".into(), json!(false));
+        properties.insert(
+            "geographicMeaning".into(),
+            json!("Coordinates are approximate external-interface reference points because total transfer capability is an electrical seam aggregate rather than a point asset."),
+        );
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:isone-power"));
+            keys.push(json!("market:us-energy"));
+            keys.push(json!("commodity:natural-gas"));
+            keys.push(json!(format!("power-interface:isone-{}", profile.slug)));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+        if entities.len() >= limit {
+            break;
+        }
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -382,5 +1024,70 @@ T,5 lines
             .as_f64()
             .unwrap();
         assert!((basis + 2.11).abs() < 1e-9);
+    }
+    #[test]
+    fn parses_latest_single_source_contingency_interfaces() {
+        let payload = br#"C,Single-Source Contingency Report
+H,Interface Name,Local Time,Actual Margin,Authorized Margin,Base Limit,Single-Source Contingency,Lowest Limit,Phase II RT Flow
+H,Label,Time,MW,MW,MW,MW,MW,MW
+"D","Millstone 3","11/28/2026 15:20:30","25.0","100.0","0.0","868.0","-2000.0","423.0"
+"D",NY Central-East,11/28/2026 15:20:30,650.0,9999.0,0.0,-5874.0,-2000.0,423.0
+"D",PJM Central,11/28/2026 15:20:30,1200.0,600.0,1400.0,-2000.0,-2000.0,423.0
+T,5 lines
+"#;
+        let entities = parse_isone_single_source_contingency(payload, "test", &ctx(), 10);
+        assert_eq!(entities.len(), 3);
+        let millstone = entities
+            .iter()
+            .find(|entity| entity.properties["interfaceName"] == json!("Millstone 3"))
+            .unwrap();
+        assert_eq!(millstone.properties["actualMarginMw"], json!(25.0));
+        assert_eq!(
+            millstone.properties["contingencyStressState"],
+            json!("critical-contingency-margin")
+        );
+        assert_eq!(
+            millstone.timestamp.to_rfc3339(),
+            "2026-11-28T20:20:30+00:00"
+        );
+    }
+
+    #[test]
+    fn parses_transfer_capability_interfaces() {
+        let payload = br#""C","Total Transfer Capability Report"
+"H","Day","Hour Ending","New York North Import Limit MW","New York North Export Limit MW","New Brunswick Import Limit MW","New Brunswick Export Limit MW"
+"D","11/28/2026",01,1600,1200,1000,200
+"D","11/28/2026",02,1500,1100,900,150
+"#;
+        let entities = parse_isone_transfer_capability(payload, "test", &ctx(), 10);
+        assert_eq!(entities.len(), 2);
+        let ny = entities
+            .iter()
+            .find(|entity| entity.properties["interfaceName"] == json!("New York North"))
+            .unwrap();
+        assert_eq!(ny.properties["operatingDayImportLowMw"], json!(1500.0));
+        assert_eq!(ny.properties["operatingDayExportHighMw"], json!(1200.0));
+    }
+
+    #[test]
+    fn transfer_capability_preserves_dst_transition_hours() {
+        assert_eq!(
+            parse_transfer_capability_time("03/08/2026", "02")
+                .unwrap()
+                .to_rfc3339(),
+            "2026-03-08T07:00:00+00:00"
+        );
+        assert_eq!(
+            parse_transfer_capability_time("11/01/2026", "02")
+                .unwrap()
+                .to_rfc3339(),
+            "2026-11-01T06:00:00+00:00"
+        );
+        assert_eq!(
+            parse_transfer_capability_time("11/01/2026", "02X")
+                .unwrap()
+                .to_rfc3339(),
+            "2026-11-01T07:00:00+00:00"
+        );
     }
 }

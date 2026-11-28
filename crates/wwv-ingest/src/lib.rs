@@ -14,6 +14,7 @@ mod market_microstructure;
 pub mod miso;
 mod miso_ancillary;
 mod miso_generation;
+mod miso_renewables;
 pub mod news;
 pub mod news_geo;
 mod nyiso;

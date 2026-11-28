@@ -1480,6 +1480,134 @@ function setCameraLock(key) {
   });
 }
 
+
+/* Direct translation of upstream frustumGeometry.ts + FrustumRenderer.ts. */
+const FRUSTUM_DEFAULTS = { alt: 8, pitchDeg: -10, hFovDeg: 50, vFovDeg: 35, rangeMtrs: 200 };
+const FRUSTUM_DEG2RAD = Math.PI / 180;
+const FRUSTUM_EARTH_RADIUS = 6371000;
+const frustumLines = new Map();
+
+function frustumNumber(value, fallback) {
+  if (typeof value === "number" && !Number.isNaN(value)) return value;
+  if (typeof value === "string") {
+    const parsed = parseFloat(value);
+    if (!Number.isNaN(parsed)) return parsed;
+  }
+  return fallback;
+}
+
+function frustumHeading(entity) {
+  const properties = entity.properties || {};
+  if (typeof properties.heading === "number") return properties.heading;
+  if (typeof properties.azimuth === "number") return properties.azimuth;
+  if (typeof properties.heading === "string") return parseFloat(properties.heading) || undefined;
+  return entity.heading;
+}
+
+function frustumDestination(latDeg, lonDeg, distMetres, bearingRad) {
+  const lat1 = latDeg * FRUSTUM_DEG2RAD;
+  const lon1 = lonDeg * FRUSTUM_DEG2RAD;
+  const angularDist = distMetres / FRUSTUM_EARTH_RADIUS;
+  const sinLat1 = Math.sin(lat1);
+  const cosLat1 = Math.cos(lat1);
+  const sinD = Math.sin(angularDist);
+  const cosD = Math.cos(angularDist);
+  const lat2 = Math.asin(sinLat1 * cosD + cosLat1 * sinD * Math.cos(bearingRad));
+  const lon2 = lon1 + Math.atan2(
+    Math.sin(bearingRad) * sinD * cosLat1,
+    cosD - sinLat1 * Math.sin(lat2),
+  );
+  return { lat: lat2 / FRUSTUM_DEG2RAD, lon: lon2 / FRUSTUM_DEG2RAD };
+}
+
+function frustumProjectCorner(latDeg, lonDeg, altM, headingRad, pitchRad, hOffRad, vOffRad, range) {
+  const bearing = headingRad + hOffRad;
+  const elevation = pitchRad + vOffRad;
+  const groundDist = range * Math.cos(elevation);
+  const altDelta = range * Math.sin(elevation);
+  const dest = frustumDestination(latDeg, lonDeg, Math.abs(groundDist), bearing);
+  return { lat: dest.lat, lon: dest.lon, alt: Math.max(0, altM + altDelta) };
+}
+
+function computeFrustumEdges(entity, headingDeg) {
+  const properties = entity.properties || {};
+  const lat = entity.latitude;
+  const lon = entity.longitude;
+  const alt = frustumNumber(properties.altitude, frustumNumber(properties.alt, FRUSTUM_DEFAULTS.alt));
+  const pitchDeg = frustumNumber(properties.pitch, FRUSTUM_DEFAULTS.pitchDeg);
+  const hFovDeg = frustumNumber(properties.fov, frustumNumber(properties.hFov, FRUSTUM_DEFAULTS.hFovDeg));
+  const vFovDeg = frustumNumber(properties.vFov, FRUSTUM_DEFAULTS.vFovDeg);
+  const rangeMtrs = frustumNumber(properties.range, FRUSTUM_DEFAULTS.rangeMtrs);
+  const halfH = (hFovDeg / 2) * FRUSTUM_DEG2RAD;
+  const halfV = (vFovDeg / 2) * FRUSTUM_DEG2RAD;
+  const heading = headingDeg * FRUSTUM_DEG2RAD;
+  const pitch = pitchDeg * FRUSTUM_DEG2RAD;
+  const corners = [[-halfH, halfV], [halfH, halfV], [-halfH, -halfV], [halfH, -halfV]];
+  const [topLeft, topRight, bottomLeft, bottomRight] = corners.map(([hOff, vOff]) =>
+    frustumProjectCorner(lat, lon, alt, heading, pitch, hOff, vOff, rangeMtrs));
+  return { apex: { lat, lon, alt }, topLeft, topRight, bottomLeft, bottomRight };
+}
+
+function frustumPositions(from, to) {
+  return [
+    Cesium.Cartesian3.fromDegrees(from.lon, from.lat, from.alt),
+    Cesium.Cartesian3.fromDegrees(to.lon, to.lat, to.alt),
+  ];
+}
+
+function addFrustumEdge(parentId, from, to) {
+  return viewer.entities.add({
+    id: `frustum-${parentId}-${Math.random().toString(36).slice(2, 8)}`,
+    polyline: {
+      positions: frustumPositions(from, to),
+      width: 2,
+      material: new Cesium.PolylineGlowMaterialProperty({
+        glowPower: 0.15,
+        color: Cesium.Color.fromCssColorString("#00ccff").withAlpha(0.6),
+      }),
+      clampToGround: false,
+    },
+  });
+}
+
+function removeFrustum(key) {
+  const lines = frustumLines.get(key);
+  if (!lines || !viewer || viewer.isDestroyed()) return;
+  for (const line of lines) viewer.entities.remove(line);
+  frustumLines.delete(key);
+}
+
+function syncFrustums(rows, prune = true) {
+  if (!viewer || viewer.isDestroyed()) return;
+  const active = new Set();
+  for (const row of rows || []) {
+    const entity = row.entity || row;
+    if (!entity || entity.pluginId !== "camera") continue;
+    const heading = frustumHeading(entity);
+    if (heading === undefined || !Number.isFinite(entity.latitude) || !Number.isFinite(entity.longitude)) continue;
+    const key = row.key || keyFor(entity);
+    active.add(key);
+    const edges = computeFrustumEdges(entity, heading);
+    const corners = [edges.topLeft, edges.topRight, edges.bottomLeft, edges.bottomRight];
+    if (!frustumLines.has(key)) {
+      frustumLines.set(key, corners.map((corner) => addFrustumEdge(key, edges.apex, corner)));
+    } else {
+      const lines = frustumLines.get(key);
+      for (let i = 0; i < 4; i += 1) {
+        lines[i].polyline.positions = frustumPositions(edges.apex, corners[i]);
+      }
+    }
+  }
+  if (!prune) return;
+  for (const key of Array.from(frustumLines.keys())) {
+    if (!active.has(key)) removeFrustum(key);
+  }
+}
+
+function clearFrustums() {
+  for (const key of Array.from(frustumLines.keys())) removeFrustum(key);
+}
+
 window.WwvCesiumBridge = {
   getViewer() { return viewer; },
   renderSelectionTrail,
@@ -1598,6 +1726,7 @@ window.WwvCesiumBridge = {
       }
       rebuildStacks(true);
       tickStackAnimation();
+      syncFrustums(rows);
       viewer.scene.requestRender();
     };
     const current = new Set(rows.map((row) => row.key || keyFor(row.entity)));
@@ -1618,6 +1747,7 @@ window.WwvCesiumBridge = {
     if (!viewer) return;
     entityChunkProcessor.cancel();
     upsertPrimitive(row);
+    syncFrustums([row], false);
     viewer.scene.requestRender();
   },
   cameraGoTo(lat, lon, alt, distance, maxPitch, heading) {
@@ -1666,6 +1796,7 @@ window.WwvCesiumBridge = {
     spiderOffsets.clear();
     entityStackMembership.clear();
     expandedStackId = null;
+    clearFrustums();
     viewer.scene.requestRender();
   },
 };

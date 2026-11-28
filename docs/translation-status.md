@@ -167,6 +167,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Physical 3D borders and labels now follow the upstream low-level `useBorders` architecture: `/borders.geojson` is parsed into batched asynchronous wall primitives plus one label collection, exposed as the built-in Borders & Labels layer.
 
+- Camera frustum rendering now follows the upstream `frustumGeometry`/`FrustumRenderer` math: camera entities with heading/azimuth metadata produce four glowing apex-to-corner polylines with default FOV, pitch, altitude, and range fallbacks plus stale-line cleanup.
+
 ## Known parity gaps
 
 - Dynamic ES-module bundle plugin execution is not yet embedded in Rust; the runtime currently exposes Rust-native lifecycle contracts.

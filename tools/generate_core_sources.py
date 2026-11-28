@@ -573,6 +573,23 @@ def isone_fiveminute_lmp_source():
     )
 
 
+def isone_single_source_contingency_source():
+    return contextualize(
+        manifest(
+            "earth.isone-single-source-contingency", "ISO-NE Single-Source Contingency Margins",
+            "Official ISO New England five-minute single-source contingency monitoring by nuclear plant and external transmission interface, with actual/authorized margins, real-time Phase II flow, operating-day key levels, margin stress states, and market-structure analysis for power-grid-risk trading.",
+            "energy", "https://www.iso-ne.com/transform/csv/ssc?start={isone-eastern-date}", "isone-single-source-contingency", 300000,
+            "#f97316", 10,
+            headers={"accept": "text/csv,*/*"},
+            homepage="https://www.iso-ne.com/isoexpress/web/reports/operations",
+            license_name="ISO New England public operations data",
+        ),
+        "ISO-NE contingency interfaces", 42.360, -71.060, "power-markets", "energy",
+        ["power", "electricity", "transmission", "contingency", "grid-stress", "iso-ne", "new-england", "energy-trading"],
+        ["earth.isone-real-time-power-prices", "earth.nyiso-real-time-power-prices", "earth.miso-real-time-binding-constraints", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def miso_area_control_error_source():
     return contextualize(
         manifest(
@@ -1388,6 +1405,7 @@ NEWS_AND_TRADING_SOURCES.append(miso_scheduled_interchange_source())
 NEWS_AND_TRADING_SOURCES.append(miso_regional_transfer_source())
 NEWS_AND_TRADING_SOURCES.append(miso_area_control_error_source())
 NEWS_AND_TRADING_SOURCES.append(isone_fiveminute_lmp_source())
+NEWS_AND_TRADING_SOURCES.append(isone_single_source_contingency_source())
 
 
 

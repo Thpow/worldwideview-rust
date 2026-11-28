@@ -175,6 +175,7 @@ window.WwvPluginStreamClient = {
       clearTimeout(engine.stableTimer);
       engine.stableTimer = null;
       if (!engine.subscriptions.size || engine.frozen) return;
+      if (engine.ws && engine.ws.readyState <= WebSocket.OPEN) return;
       const delay = Math.min(5000 * Math.pow(2, engine.reconnectAttempts++), 60000) + Math.random() * 4000;
       clearTimeout(engine.reconnectTimer);
       engine.reconnectTimer = setTimeout(() => this.connect(url), delay);
@@ -202,6 +203,8 @@ window.WwvPluginStreamClient = {
       engine.cleanupTimer = setTimeout(() => {
         clearTimeout(engine.reconnectTimer);
         clearTimeout(engine.stableTimer);
+        clearTimeout(engine.authTimeoutTimer);
+        engine.authTimeoutTimer = null;
         engine.ws?.close();
         this.engines.delete(url);
       }, 30000);
@@ -248,7 +251,13 @@ window.addEventListener("pagehide", (event) => {
   for (const engine of window.WwvPluginStreamClient.engines.values()) {
     engine.frozen = true;
     clearTimeout(engine.reconnectTimer);
-    engine.ws?.close();
+    engine.reconnectTimer = null;
+    clearTimeout(engine.stableTimer);
+    engine.stableTimer = null;
+    clearTimeout(engine.authTimeoutTimer);
+    engine.authTimeoutTimer = null;
+    engine.awaitingWelcome = false;
+    if (engine.ws && engine.ws.readyState <= WebSocket.OPEN) engine.ws.close();
   }
 });
 function restorePluginStreams() {
@@ -267,6 +276,20 @@ window.addEventListener("pageshow", (event) => {
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") restorePluginStreams();
 });
+
+window.wwvDebugConnections = () => {
+  const rows = [];
+  for (const [url, engine] of window.WwvPluginStreamClient.engines.entries()) {
+    rows.push({
+      "Engine URL": url,
+      Status: engine.ws ? ["CONNECTING", "OPEN", "CLOSING", "CLOSED"][engine.ws.readyState] || "UNKNOWN" : "DISCONNECTED",
+      "Plugins Subscribed": [...engine.subscriptions].join(", ") || "(None)",
+    });
+  }
+  console.groupCollapsed("[WSClient] Active Engine Connections Matrix");
+  console.table(rows);
+  console.groupEnd();
+};
 
 
 

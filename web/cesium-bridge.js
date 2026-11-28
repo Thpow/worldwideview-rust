@@ -1550,11 +1550,28 @@ function frustumNumber(value, fallback) {
   return fallback;
 }
 
+function frustumCardinalToHeading(direction) {
+  const map = {
+    n: 0, north: 0, nb: 0, northbound: 0,
+    ne: 45, northeast: 45, neb: 45,
+    e: 90, east: 90, eb: 90, eastbound: 90,
+    se: 135, southeast: 135, seb: 135,
+    s: 180, south: 180, sb: 180, southbound: 180,
+    sw: 225, southwest: 225, swb: 225,
+    w: 270, west: 270, wb: 270, westbound: 270,
+    nw: 315, northwest: 315, nwb: 315,
+  };
+  return map[String(direction || "").trim().toLowerCase()];
+}
+
 function frustumHeading(entity) {
   const properties = entity.properties || {};
   if (typeof properties.heading === "number") return properties.heading;
   if (typeof properties.azimuth === "number") return properties.azimuth;
-  if (typeof properties.heading === "string") return parseFloat(properties.heading) || undefined;
+  if (typeof properties.heading === "string") {
+    return parseFloat(properties.heading) || frustumCardinalToHeading(properties.heading);
+  }
+  if (typeof properties.direction === "string") return frustumCardinalToHeading(properties.direction);
   return entity.heading;
 }
 

@@ -175,6 +175,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Dynamic plugin stream routing now implements the upstream local-engine discovery contract: localhost `/manifest` probing with timeout/retry semantics, per-plugin local/cloud split routing, blocklist bypasses, declared `streamUrl` precedence, cloud fallback URL normalization, and resubscription when resolution changes.
 
+- Plugin stream lifecycle edge cases now match upstream more closely: BFCache cleanup clears stable/auth timers, superseded socket-close events cannot schedule duplicate reconnects, cleanup clears auth timers, `wwDebugConnections` exposes the upstream connection matrix, and camera frustums accept cardinal direction strings.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

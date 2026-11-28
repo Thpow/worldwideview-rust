@@ -556,6 +556,23 @@ def miso_renewable_generation_source():
     )
 
 
+def miso_realtime_load_source():
+    return contextualize(
+        manifest(
+            "earth.miso-real-time-system-load", "MISO Real-Time System Load",
+            "Official MISO real-time five-minute system electricity demand with operating-day key levels, ramp rates, forecast and cleared-demand comparisons, load scarcity states, and market-structure analysis for power and natural-gas trading.",
+            "energy", "https://public-api.misoenergy.org/api/RealTimeTotalLoad", "miso-realtime-load", 300000,
+            "#fb923c", 1,
+            headers={"user-agent": "Mozilla/5.0", "accept": "application/json"},
+            homepage="https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+            license_name="MISO public market data",
+        ),
+        "MISO system electricity demand", 41.878, -87.630, "power-markets", "energy",
+        ["power", "electricity", "load", "demand", "miso", "natural-gas", "power-volatility", "energy-trading"],
+        ["earth.miso-real-time-power-prices", "earth.miso-renewable-generation-forecast", "earth.miso-generation-fuel-mix", "earth.miso-ancillary-service-prices", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def spp_power_price_source():
     return contextualize(
         manifest(
@@ -1244,6 +1261,7 @@ NEWS_AND_TRADING_SOURCES.append(miso_generation_mix_source())
 NEWS_AND_TRADING_SOURCES.append(spp_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(miso_ancillary_price_source())
 NEWS_AND_TRADING_SOURCES.append(miso_renewable_generation_source())
+NEWS_AND_TRADING_SOURCES.append(miso_realtime_load_source())
 
 
 

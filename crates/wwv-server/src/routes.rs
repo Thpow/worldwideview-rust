@@ -796,7 +796,7 @@ fn catalog_body_valid(body: &Value) -> bool {
 async fn publish_mcp_catalog(
     State(state): State<AppState>,
     headers: HeaderMap,
-    Json(body): Json<Value>,
+    body_bytes: axum::body::Bytes,
 ) -> (StatusCode, Json<Value>) {
     if state.demo_mode {
         return (
@@ -810,13 +810,22 @@ async fn publish_mcp_catalog(
             Json(json!({"error":"Unauthorized"})),
         );
     };
-    if serde_json::to_string(&body)
-        .map(|text| text.len() > 64 * 1024)
-        .unwrap_or(true)
-    {
+    if body_bytes.len() > 64 * 1024 {
         return (
             StatusCode::PAYLOAD_TOO_LARGE,
             Json(json!({"error":"Payload too large"})),
+        );
+    }
+    let Ok(body) = serde_json::from_slice::<Value>(&body_bytes) else {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"Invalid JSON body"})),
+        );
+    };
+    if !body.is_object() {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"Body must be a JSON object"})),
         );
     }
     if let Some(error) = catalog_body_error(&body) {
@@ -993,7 +1002,7 @@ async fn drain_mcp_invocations(
 async fn write_mcp_result(
     State(state): State<AppState>,
     headers: HeaderMap,
-    Json(body): Json<Value>,
+    body_bytes: axum::body::Bytes,
 ) -> (StatusCode, Json<Value>) {
     if state.demo_mode {
         return (
@@ -1007,6 +1016,24 @@ async fn write_mcp_result(
             Json(json!({"error":"Unauthorized"})),
         );
     };
+    if body_bytes.len() > 1024 * 1024 {
+        return (
+            StatusCode::PAYLOAD_TOO_LARGE,
+            Json(json!({"error":"Payload too large"})),
+        );
+    }
+    let Ok(body) = serde_json::from_slice::<Value>(&body_bytes) else {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"invalid JSON body"})),
+        );
+    };
+    if !body.is_object() {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"invalid request body"})),
+        );
+    }
     let Some(session_id) = body.get("sessionId").and_then(Value::as_str) else {
         return (
             StatusCode::BAD_REQUEST,

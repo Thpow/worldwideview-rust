@@ -16,6 +16,7 @@ mod miso_ancillary;
 mod miso_constraints;
 mod miso_generation;
 mod miso_load;
+mod miso_outages;
 mod miso_renewables;
 mod miso_reserve_margin;
 pub mod news;

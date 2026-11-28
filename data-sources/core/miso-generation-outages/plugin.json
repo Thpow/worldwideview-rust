@@ -1,0 +1,70 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "miso-generation-outages",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://public-api.misoenergy.org/api/GenerationOutages/GetGenerationOutagesPlusMinusFiveDays"
+  },
+  "description": "Official MISO generation outage volumes for five days before through five days after the current market day, with planned, unplanned, forced, and derated capacity, forward outage ramps, window key levels, and market-structure analysis for power scarcity trading.",
+  "format": "declarative",
+  "id": "earth.miso-generation-outages",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "MISO Generation Outages",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "MISO generation outages",
+    "anchorLatitude": 39.978,
+    "anchorLongitude": -86.118,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "generation-outages",
+      "capacity",
+      "scarcity",
+      "miso",
+      "power-volatility",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+    "license": "MISO public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.miso-real-time-power-prices",
+      "earth.miso-real-time-reserve-margin",
+      "earth.miso-real-time-system-load",
+      "earth.miso-real-time-binding-constraints",
+      "earth.eia-weekly-natural-gas-storage",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

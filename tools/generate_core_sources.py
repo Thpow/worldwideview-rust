@@ -556,6 +556,23 @@ def miso_renewable_generation_source():
     )
 
 
+def miso_generation_outages_source():
+    return contextualize(
+        manifest(
+            "earth.miso-generation-outages", "MISO Generation Outages",
+            "Official MISO generation outage volumes for five days before through five days after the current market day, with planned, unplanned, forced, and derated capacity, forward outage ramps, window key levels, and market-structure analysis for power scarcity trading.",
+            "energy", "https://public-api.misoenergy.org/api/GenerationOutages/GetGenerationOutagesPlusMinusFiveDays", "miso-generation-outages", 3600000,
+            "#dc2626", 1,
+            headers={"user-agent": "Mozilla/5.0", "accept": "application/json"},
+            homepage="https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+            license_name="MISO public market data",
+        ),
+        "MISO generation outages", 39.978, -86.118, "power-markets", "energy",
+        ["power", "electricity", "generation-outages", "capacity", "scarcity", "miso", "power-volatility", "energy-trading"],
+        ["earth.miso-real-time-power-prices", "earth.miso-real-time-reserve-margin", "earth.miso-real-time-system-load", "earth.miso-real-time-binding-constraints", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def miso_reserve_margin_source():
     return contextualize(
         manifest(
@@ -1298,6 +1315,7 @@ NEWS_AND_TRADING_SOURCES.append(miso_renewable_generation_source())
 NEWS_AND_TRADING_SOURCES.append(miso_realtime_load_source())
 NEWS_AND_TRADING_SOURCES.append(miso_binding_constraints_source())
 NEWS_AND_TRADING_SOURCES.append(miso_reserve_margin_source())
+NEWS_AND_TRADING_SOURCES.append(miso_generation_outages_source())
 
 
 

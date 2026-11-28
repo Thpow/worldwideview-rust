@@ -2190,6 +2190,406 @@ async fn leave_organization(
     Ok(Json(json!({"success":true})))
 }
 
+type InvitationRow = (
+    String,
+    String,
+    String,
+    String,
+    String,
+    chrono::DateTime<Utc>,
+    String,
+);
+
+fn invitation_json(row: InvitationRow) -> Value {
+    json!({
+        "id": row.0,
+        "organizationId": row.1,
+        "email": row.2,
+        "role": row.3,
+        "status": row.4,
+        "expiresAt": row.5,
+        "inviterId": row.6,
+    })
+}
+
+async fn invitation_row_by_id(pool: &sqlx::PgPool, invitation_id: &str) -> Option<InvitationRow> {
+    sqlx::query_as::<_, InvitationRow>(r#"SELECT id,"organizationId",email,role,status,"expiresAt","inviterId" FROM invitation WHERE id=$1"#)
+        .bind(invitation_id)
+        .fetch_optional(pool)
+        .await
+        .ok()
+        .flatten()
+}
+
+async fn user_email_by_id(pool: &sqlx::PgPool, user_id: &str) -> Option<String> {
+    sqlx::query_scalar::<_, String>(r#"SELECT email FROM "user" WHERE id=$1"#)
+        .bind(user_id)
+        .fetch_optional(pool)
+        .await
+        .ok()
+        .flatten()
+}
+
+fn parse_invitation_roles(value: Option<&Value>) -> Vec<String> {
+    match value {
+        Some(Value::String(role)) => role
+            .split(',')
+            .map(str::trim)
+            .filter(|role| !role.is_empty())
+            .map(str::to_owned)
+            .collect(),
+        Some(Value::Array(roles)) => roles
+            .iter()
+            .filter_map(Value::as_str)
+            .map(str::to_owned)
+            .collect(),
+        _ => Vec::new(),
+    }
+}
+
+async fn invite_member(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (user_id, token, db) = organization_session_context(&state, &headers).await?;
+    let Some(organization_id) = resolve_organization_id(
+        db.pool(),
+        &token,
+        body.get("organizationId").and_then(Value::as_str),
+        None,
+    )
+    .await?
+    else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "ORGANIZATION_NOT_FOUND",
+            "Organization not found",
+        ));
+    };
+    let Some(member_role) = organization_member_role(db.pool(), &organization_id, &user_id).await
+    else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "MEMBER_NOT_FOUND",
+            "Member not found",
+        ));
+    };
+    if !organization_admin_role(&member_role) {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "YOU_ARE_NOT_ALLOWED_TO_INVITE_USERS_TO_THIS_ORGANIZATION",
+            "You are not allowed to invite users to this organization",
+        ));
+    }
+    let email = body
+        .get("email")
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+        .trim()
+        .to_lowercase();
+    if !email.contains('@') || email.starts_with('@') || email.ends_with('@') {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_EMAIL",
+            "Invalid email",
+        ));
+    }
+    let roles = parse_invitation_roles(body.get("role"));
+    if roles.is_empty()
+        || roles
+            .iter()
+            .any(|role| !matches!(role.as_str(), "owner" | "admin" | "member"))
+    {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "ROLE_NOT_FOUND",
+            "Role not found",
+        ));
+    }
+    if roles.iter().any(|role| role == "owner")
+        && !member_role.split(',').any(|part| part.trim() == "owner")
+    {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "YOU_ARE_NOT_ALLOWED_TO_INVITE_USER_WITH_THIS_ROLE",
+            "You are not allowed to invite user with this role",
+        ));
+    }
+    let existing_member: Option<String> = sqlx::query_scalar(r#"SELECT m.id FROM member m JOIN "user" u ON u.id=m."userId" WHERE lower(u.email)=$1 AND m."organizationId"=$2"#)
+        .bind(&email).bind(&organization_id).fetch_optional(db.pool()).await
+        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "MEMBER_LOOKUP_FAILED", &err.to_string()))?;
+    if existing_member.is_some() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "USER_IS_ALREADY_A_MEMBER_OF_THIS_ORGANIZATION",
+            "User is already a member of this organization",
+        ));
+    }
+    let pending: Option<InvitationRow> = sqlx::query_as::<_, InvitationRow>(r#"SELECT id,"organizationId",email,role,status,"expiresAt","inviterId" FROM invitation WHERE lower(email)=$1 AND "organizationId"=$2 AND status='pending' ORDER BY "expiresAt" DESC LIMIT 1"#)
+        .bind(&email).bind(&organization_id).fetch_optional(db.pool()).await
+        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "INVITATION_LOOKUP_FAILED", &err.to_string()))?;
+    if let Some(existing) = pending {
+        if body.get("resend").and_then(Value::as_bool) == Some(true) {
+            let expires = Utc::now() + Duration::hours(48);
+            sqlx::query(r#"UPDATE invitation SET "expiresAt"=$1 WHERE id=$2"#)
+                .bind(expires)
+                .bind(&existing.0)
+                .execute(db.pool())
+                .await
+                .ok();
+            let mut row = existing;
+            row.5 = expires;
+            return Ok(Json(invitation_json(row)));
+        }
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "USER_IS_ALREADY_INVITED_TO_THIS_ORGANIZATION",
+            "User is already invited to this organization",
+        ));
+    }
+    let id = Uuid::new_v4().to_string();
+    let role = roles.join(",");
+    let expires = Utc::now() + Duration::hours(48);
+    sqlx::query(r#"INSERT INTO invitation (id,"organizationId",email,role,status,"expiresAt","inviterId") VALUES ($1,$2,$3,$4,'pending',$5,$6)"#)
+        .bind(&id).bind(&organization_id).bind(&email).bind(&role).bind(expires).bind(&user_id)
+        .execute(db.pool()).await
+        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "INVITATION_CREATE_FAILED", &err.to_string()))?;
+    Ok(Json(invitation_json((
+        id,
+        organization_id,
+        email,
+        role,
+        "pending".into(),
+        expires,
+        user_id,
+    ))))
+}
+
+async fn list_invitations(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (user_id, token, db) = organization_session_context(&state, &headers).await?;
+    let Some(organization_id) = resolve_organization_id(
+        db.pool(),
+        &token,
+        query.get("organizationId").map(String::as_str),
+        query.get("organizationSlug").map(String::as_str),
+    )
+    .await?
+    else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "NO_ACTIVE_ORGANIZATION",
+            "No active organization",
+        ));
+    };
+    let Some(role) = organization_member_role(db.pool(), &organization_id, &user_id).await else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "USER_IS_NOT_A_MEMBER_OF_THE_ORGANIZATION",
+            "User is not a member of the organization",
+        ));
+    };
+    if !organization_admin_role(&role) {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "YOU_ARE_NOT_ALLOWED_TO_LIST_INVITATIONS",
+            "You are not allowed to list invitations",
+        ));
+    }
+    let rows: Vec<InvitationRow> = sqlx::query_as(r#"SELECT id,"organizationId",email,role,status,"expiresAt","inviterId" FROM invitation WHERE "organizationId"=$1 ORDER BY "expiresAt" DESC"#)
+        .bind(&organization_id).fetch_all(db.pool()).await
+        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "INVITATION_LIST_FAILED", &err.to_string()))?;
+    Ok(Json(Value::Array(
+        rows.into_iter().map(invitation_json).collect(),
+    )))
+}
+
+async fn list_user_invitations(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(user_id) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(&state)?;
+    let Some(email) = user_email_by_id(db.pool(), &user_id).await else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "USER_NOT_FOUND",
+            "User not found",
+        ));
+    };
+    let rows: Vec<InvitationRow> = sqlx::query_as(r#"SELECT id,"organizationId",email,role,status,"expiresAt","inviterId" FROM invitation WHERE lower(email)=lower($1) AND status='pending' ORDER BY "expiresAt" DESC"#)
+        .bind(email).fetch_all(db.pool()).await
+        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "INVITATION_LIST_FAILED", &err.to_string()))?;
+    Ok(Json(Value::Array(
+        rows.into_iter().map(invitation_json).collect(),
+    )))
+}
+
+async fn cancel_invitation(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (user_id, _, db) = organization_session_context(&state, &headers).await?;
+    let Some(invitation_id) = body.get("invitationId").and_then(Value::as_str) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVITATION_NOT_FOUND",
+            "Invitation not found",
+        ));
+    };
+    let Some(row) = invitation_row_by_id(db.pool(), invitation_id).await else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVITATION_NOT_FOUND",
+            "Invitation not found",
+        ));
+    };
+    let role = organization_member_role(db.pool(), &row.1, &user_id)
+        .await
+        .unwrap_or_default();
+    if row.6 != user_id && !organization_admin_role(&role) {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "YOU_ARE_NOT_ALLOWED_TO_CANCEL_THIS_INVITATION",
+            "You are not allowed to cancel this invitation",
+        ));
+    }
+    sqlx::query("UPDATE invitation SET status='canceled' WHERE id=$1")
+        .bind(invitation_id)
+        .execute(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "INVITATION_UPDATE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    Ok(Json(json!({"success":true})))
+}
+
+async fn accept_invitation(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (user_id, token, db) = organization_session_context(&state, &headers).await?;
+    let Some(invitation_id) = body.get("invitationId").and_then(Value::as_str) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVITATION_NOT_FOUND",
+            "Invitation not found",
+        ));
+    };
+    let Some(row) = invitation_row_by_id(db.pool(), invitation_id).await else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVITATION_NOT_FOUND",
+            "Invitation not found",
+        ));
+    };
+    if row.4 != "pending" || row.5 <= Utc::now() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVITATION_NOT_FOUND",
+            "Invitation not found",
+        ));
+    }
+    let email = user_email_by_id(db.pool(), &user_id)
+        .await
+        .unwrap_or_default();
+    if !email.eq_ignore_ascii_case(&row.2) {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "YOU_ARE_NOT_THE_RECIPIENT_OF_THE_INVITATION",
+            "You are not the recipient of the invitation",
+        ));
+    }
+    sqlx::query("UPDATE invitation SET status='accepted' WHERE id=$1")
+        .bind(invitation_id)
+        .execute(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "INVITATION_UPDATE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    let member_id = Uuid::new_v4().to_string();
+    sqlx::query(r#"INSERT INTO member (id,"organizationId","userId",role) VALUES ($1,$2,$3,$4) ON CONFLICT ("organizationId","userId") DO NOTHING"#)
+        .bind(&member_id).bind(&row.1).bind(&user_id).bind(&row.3).execute(db.pool()).await
+        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "MEMBER_CREATE_FAILED", &err.to_string()))?;
+    sqlx::query(r#"UPDATE session SET "activeOrganizationId"=$1 WHERE token=$2"#)
+        .bind(&row.1)
+        .bind(&token)
+        .execute(db.pool())
+        .await
+        .ok();
+    let mut invitation = invitation_json(row.clone());
+    invitation["status"] = json!("accepted");
+    Ok(Json(
+        json!({"invitation":invitation,"member":{"id":member_id,"organizationId":row.1,"userId":user_id,"role":row.3}}),
+    ))
+}
+
+async fn reject_invitation(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (user_id, _, db) = organization_session_context(&state, &headers).await?;
+    let Some(invitation_id) = body.get("invitationId").and_then(Value::as_str) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVITATION_NOT_FOUND",
+            "Invitation not found",
+        ));
+    };
+    let Some(row) = invitation_row_by_id(db.pool(), invitation_id).await else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVITATION_NOT_FOUND",
+            "Invitation not found",
+        ));
+    };
+    let email = user_email_by_id(db.pool(), &user_id)
+        .await
+        .unwrap_or_default();
+    if !email.eq_ignore_ascii_case(&row.2) {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "YOU_ARE_NOT_THE_RECIPIENT_OF_THE_INVITATION",
+            "You are not the recipient of the invitation",
+        ));
+    }
+    sqlx::query("UPDATE invitation SET status='rejected' WHERE id=$1 AND status='pending'")
+        .bind(invitation_id)
+        .execute(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "INVITATION_UPDATE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    let mut invitation = invitation_json(row);
+    invitation["status"] = json!("rejected");
+    Ok(Json(json!({"invitation":invitation})))
+}
+
 async fn plugin_ticket(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -2263,6 +2663,27 @@ pub fn auth_router() -> Router<AppState> {
         .route("/api/ba/organization/update", post(update_organization))
         .route("/api/ba/organization/delete", post(delete_organization))
         .route("/api/ba/organization/leave", post(leave_organization))
+        .route("/api/ba/organization/invite-member", post(invite_member))
+        .route(
+            "/api/ba/organization/list-invitations",
+            get(list_invitations),
+        )
+        .route(
+            "/api/ba/organization/list-user-invitations",
+            get(list_user_invitations),
+        )
+        .route(
+            "/api/ba/organization/cancel-invitation",
+            post(cancel_invitation),
+        )
+        .route(
+            "/api/ba/organization/accept-invitation",
+            post(accept_invitation),
+        )
+        .route(
+            "/api/ba/organization/reject-invitation",
+            post(reject_invitation),
+        )
         .route("/api/ba/api-key/create", post(create_better_auth_api_key))
         .route("/api/ba/api-key/verify", post(verify_better_auth_api_key))
         .route("/api/ba/api-key/get", get(get_better_auth_api_key))

@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""End-to-end organization and invitation smoke against a running server."""
+import argparse,http.cookiejar,json,sys,time,urllib.error,urllib.request
+p=argparse.ArgumentParser();p.add_argument('--url',default='http://127.0.0.1:18099');a=p.parse_args()
+checks=[]
+def check(name,ok,detail=''):checks.append({'name':name,'pass':bool(ok),'detail':detail})
+def client():
+ jar=http.cookiejar.CookieJar();op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+ def req(path,method='GET',body=None):
+  data=None if body is None else json.dumps(body).encode();r=urllib.request.Request(a.url+path,data=data,method=method,headers={'Content-Type':'application/json'})
+  try:
+   with op.open(r,timeout=15) as x:return x.status,json.loads(x.read() or b'null')
+  except urllib.error.HTTPError as e:
+   raw=e.read()
+   try:payload=json.loads(raw or b'null')
+   except Exception:payload=raw.decode(errors='replace')
+   return e.code,payload
+ return req
+stamp=int(time.time()*1000);password='Sm0ke-Trail-923x'
+owner=client();member=client();rejecter=client()
+owner_email=f'org-owner-{stamp}@example.com';member_email=f'org-member-{stamp}@example.com';reject_email=f'org-reject-{stamp}@example.com';slug=f'org-invite-{stamp}'
+s,b=owner('/api/ba/sign-up/email','POST',{'name':'Owner Smoke','email':owner_email,'password':password});check('owner signs up',s==200,f'status={s}')
+s,b=owner('/api/ba/organization/create','POST',{'name':'Invitation Smoke Org','slug':slug});check('owner creates organization',s==200 and bool(b.get('id')),f'status={s}');org_id=b.get('id','')
+s,b=owner('/api/ba/organization/invite-member','POST',{'organizationId':org_id,'email':member_email,'role':'member'});check('owner creates member invitation',s==200 and b.get('email')==member_email and b.get('status')=='pending',f'status={s}');invite_id=b.get('id','')
+s,b=owner('/api/ba/organization/invite-member','POST',{'organizationId':org_id,'email':member_email,'role':'member'});check('duplicate pending invitation rejected',s==400,f'status={s}')
+s,b=owner('/api/ba/organization/invite-member','POST',{'organizationId':org_id,'email':member_email,'role':'member','resend':True});check('resend refreshes pending invitation',s==200 and b.get('id')==invite_id,f'status={s}')
+s,b=owner('/api/ba/organization/list-invitations');check('owner lists organization invitations',s==200 and any(i.get('id')==invite_id for i in b),f'status={s}')
+s,b=member('/api/ba/sign-up/email','POST',{'name':'Member Smoke','email':member_email,'password':password});check('invitee signs up',s==200,f'status={s}')
+s,b=member('/api/ba/organization/list-user-invitations');check('invitee lists pending invitations',s==200 and any(i.get('id')==invite_id for i in b),f'status={s}')
+s,b=member('/api/ba/organization/accept-invitation','POST',{'invitationId':invite_id});check('invitee accepts invitation',s==200 and b.get('invitation',{}).get('status')=='accepted' and b.get('member',{}).get('organizationId')==org_id,f'status={s}')
+s,b=member('/api/ba/organization/get-organization');check('accepted invitation activates organization',s==200 and b.get('id')==org_id,f'status={s}')
+s,b=owner('/api/ba/organization/list-members');check('organization lists owner and accepted member',s==200 and b.get('total')==2,f'status={s}')
+s,b=owner('/api/ba/organization/invite-member','POST',{'organizationId':org_id,'email':reject_email,'role':'member'});reject_id=b.get('id','') if s==200 else '';check('owner creates rejectable invitation',s==200 and bool(reject_id),f'status={s}')
+s,b=rejecter('/api/ba/sign-up/email','POST',{'name':'Reject Smoke','email':reject_email,'password':password});check('rejecting invitee signs up',s==200,f'status={s}')
+s,b=rejecter('/api/ba/organization/reject-invitation','POST',{'invitationId':reject_id});check('invitee rejects invitation',s==200 and b.get('invitation',{}).get('status')=='rejected',f'status={s}')
+s,b=rejecter('/api/ba/organization/list-user-invitations');check('rejected invitation no longer pending',s==200 and not any(i.get('id')==reject_id for i in b),f'status={s}')
+s,b=owner('/api/ba/organization/invite-member','POST',{'organizationId':org_id,'email':f'org-cancel-{stamp}@example.com','role':'member'});cancel_id=b.get('id','') if s==200 else ''
+s,b=owner('/api/ba/organization/cancel-invitation','POST',{'invitationId':cancel_id});check('owner cancels pending invitation',s==200 and b.get('success') is True,f'status={s}')
+out={'pass':all(x['pass'] for x in checks),'checks':checks};print(json.dumps(out,indent=2));sys.exit(0 if out['pass'] else 1)

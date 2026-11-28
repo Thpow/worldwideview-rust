@@ -658,6 +658,40 @@ def ercot_power_price_source():
     )
 
 
+def ieso_fuel_mix_source():
+    return contextualize(
+        manifest(
+            "earth.ieso-generation-fuel-mix", "IESO Ontario Generation Fuel Mix",
+            "Official IESO hourly generator output by fuel type with nuclear/gas/hydro/wind/solar output, output-quality flags, operating-day key levels, output shares, and market-structure analysis for Ontario power and gas trading.",
+            "energy", "https://reports-public.ieso.ca/public/GenOutputbyFuelHourly/PUB_GenOutputbyFuelHourly.xml", "ieso-fuel-mix", 900000,
+            "#84cc16", 7,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/xml,text/xml,*/*"},
+            homepage="https://reports-public.ieso.ca/public/GenOutputbyFuelHourly/",
+            license_name="IESO public market data",
+        ),
+        "IESO system operations", 43.653, -79.383, "power-markets", "energy",
+        ["power", "electricity", "fuel-mix", "nuclear", "hydro", "natural-gas", "ontario", "energy-trading"],
+        ["earth.ieso-ontario-zonal-power-prices", "earth.ieso-intertie-flows", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
+def ieso_intertie_flows_source():
+    return contextualize(
+        manifest(
+            "earth.ieso-intertie-flows", "IESO Ontario Intertie Flows",
+            "Official IESO five-minute actual intertie flows versus hourly schedules across Manitoba, Michigan, Minnesota, New York, and Quebec interfaces with signed flow ranges, reversals, key levels, and market-structure analysis for regional power arbitrage.",
+            "energy", "https://reports-public.ieso.ca/public/IntertieScheduleFlow/PUB_IntertieScheduleFlow.xml", "ieso-intertie-flows", 300000,
+            "#38bdf8", 14,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/xml,text/xml,*/*"},
+            homepage="https://reports-public.ieso.ca/public/IntertieScheduleFlow/",
+            license_name="IESO public market data",
+        ),
+        "IESO system operations", 43.653, -79.383, "power-markets", "energy",
+        ["power", "electricity", "intertie", "interchange", "transmission", "ontario", "energy-trading"],
+        ["earth.ieso-ontario-zonal-power-prices", "earth.ieso-generation-fuel-mix", "earth.nyiso-real-time-power-prices", "earth.gdelt-global-news-events"],
+    )
+
+
 def miso_power_price_source():
     return contextualize(
         manifest(
@@ -1736,6 +1770,8 @@ NEWS_AND_TRADING_SOURCES.append(elexon_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(elexon_system_prices_source())
 NEWS_AND_TRADING_SOURCES.append(elexon_generation_mix_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_power_price_source())
+NEWS_AND_TRADING_SOURCES.append(ieso_fuel_mix_source())
+NEWS_AND_TRADING_SOURCES.append(ieso_intertie_flows_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_fuel_mix_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_supply_demand_source())

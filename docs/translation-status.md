@@ -163,6 +163,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Cesium viewer initialization now translates upstream request-render scheduling, terrain depth testing, exact tilt/zoom input bindings including Ctrl-drag tilt, touch manipulation factors, and render-error diagnostics.
 
+- Mobile HUD parity now includes the upstream separate collapsible camera-stats notch with compact latitude, longitude, altitude, heading, and FPS rows while desktop retains the full camera statistics panel.
+
 ## Known parity gaps
 
 - Dynamic ES-module bundle plugin execution is not yet embedded in Rust; the runtime currently exposes Rust-native lifecycle contracts.

@@ -4522,6 +4522,34 @@ async fn change_password(
     Ok((response_headers, Json(json!({"token":token,"user":user}))))
 }
 
+async fn update_session(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(_) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    if body.get("activeOrganizationId").is_some_and(|value| {
+        !value.is_null() && value != &json!(false) && value != &json!(0) && value != &json!("")
+    }) {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "FIELD_NOT_ALLOWED",
+            "activeOrganizationId is not allowed to be set",
+        ));
+    }
+    Err(error(
+        StatusCode::BAD_REQUEST,
+        "BAD_REQUEST",
+        "No fields to update",
+    ))
+}
+
 async fn list_sessions(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -5130,11 +5158,22 @@ async fn update_user(
             "Unauthorized",
         ));
     };
-    if body.get("email").is_some() {
+    if body.get("email").is_some_and(|value| {
+        !value.is_null() && value != &json!(false) && value != &json!(0) && value != &json!("")
+    }) {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "EMAIL_CAN_NOT_BE_UPDATED",
             "Email can not be updated",
+        ));
+    }
+    if body.get("role").is_some_and(|value| {
+        !value.is_null() && value != &json!(false) && value != &json!(0) && value != &json!("")
+    }) {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "FIELD_NOT_ALLOWED",
+            "role is not allowed to be set",
         ));
     }
     let has_name = body.get("name").is_some();
@@ -5314,6 +5353,7 @@ pub fn auth_router() -> Router<AppState> {
         .route("/api/ba/revoke-sessions", post(revoke_sessions))
         .route("/api/ba/revoke-other-sessions", post(revoke_other_sessions))
         .route("/api/ba/update-user", post(update_user))
+        .route("/api/ba/update-session", post(update_session))
         .route("/api/ba/list-accounts", get(list_accounts))
         .route("/api/ba/verify-password", post(verify_user_password))
         .route("/api/ba/ok", get(ba_ok))

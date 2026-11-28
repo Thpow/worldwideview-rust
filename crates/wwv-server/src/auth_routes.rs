@@ -1,5 +1,6 @@
 use crate::marketplace_routes::{marketplace_cors, marketplace_plugin_ticket};
 use crate::rate_limit::{enforce_rate_limit, key_verify_limiter};
+use crate::resolve_server_edition;
 use crate::state::AppState;
 use aes_gcm::{aead::Aead, Aes256Gcm, KeyInit, Nonce};
 use axum::extract::State;
@@ -1386,7 +1387,9 @@ async fn verify_key(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    if authenticate_session(&state, &headers).await.is_none() {
+    if resolve_server_edition() != wwv_core::Edition::Demo
+        && authenticate_session(&state, &headers).await.is_none()
+    {
         return Err((
             StatusCode::UNAUTHORIZED,
             Json(json!({"error":"Unauthorized"})),

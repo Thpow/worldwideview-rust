@@ -1,5 +1,6 @@
 use crate::auth_routes::authenticate_session;
 use crate::rate_limit::{camera_proxy_limiter, enforce_rate_limit};
+use crate::resolve_server_edition;
 use crate::safe_fetch::{safe_bytes, safe_response};
 use crate::state::AppState;
 use axum::body::Body;
@@ -23,6 +24,9 @@ async fn require_user(
     state: &AppState,
     headers: &HeaderMap,
 ) -> Result<(), (StatusCode, Json<Value>)> {
+    if resolve_server_edition() == wwv_core::Edition::Demo {
+        return Ok(());
+    }
     authenticate_session(state, headers)
         .await
         .map(|_| ())

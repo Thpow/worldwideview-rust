@@ -1,0 +1,68 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "ieso-zonal-prices",
+    "headers": {
+      "accept": "application/xml",
+      "user-agent": "WorldWideView-Rust/0.1"
+    },
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://reports-public.ieso.ca/public/RealtimeZonalEnergyPrices/PUB_RealtimeZonalEnergyPrices.xml"
+  },
+  "description": "Official IESO real-time five-minute virtual zonal electricity prices across nine Ontario transaction zones, including loss/congestion components, same-interval cross-zone spreads, current-hour key levels, and market-structure analysis for Canadian energy trading.",
+  "format": "declarative",
+  "id": "earth.ieso-ontario-zonal-power-prices",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "IESO Ontario Energy Zonal Prices",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 9
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Ontario electricity market",
+    "anchorLatitude": 43.653,
+    "anchorLongitude": -79.383,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "ontario",
+      "canada",
+      "zonal-price",
+      "natural-gas",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://reports-public.ieso.ca/public/RealtimeZonalEnergyPrices/",
+    "license": "IESO public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.nyiso-real-time-power-prices",
+      "earth.caiso-real-time-power-prices",
+      "earth.elexon-uk-power-market-index",
+      "earth.eia-weekly-natural-gas-storage",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

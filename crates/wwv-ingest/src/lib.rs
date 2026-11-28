@@ -7,6 +7,7 @@ pub mod external;
 mod finra;
 pub mod fred;
 pub mod gdelt;
+mod ieso;
 pub mod iss;
 pub mod market_microstructure;
 pub mod news;

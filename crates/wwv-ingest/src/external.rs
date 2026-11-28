@@ -8,6 +8,7 @@ use crate::energy::{parse_eia_natgas_storage, parse_eia_wpsr_table};
 use crate::finra::parse_finra_short_volume;
 use crate::fred::parse_fred_series;
 use crate::gdelt::parse_gdelt_events;
+use crate::ieso::parse_ieso_zonal_prices;
 use crate::market_microstructure::{
     parse_coinbase_orderbook, parse_deribit_options, parse_ecb_fx, parse_kraken_orderbook,
 };
@@ -313,6 +314,17 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_nyiso_lbmp(bytes, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "ieso-zonal-prices" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "ieso-zonal-prices sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_ieso_zonal_prices(bytes, &plugin_id, &context, limit))
         }));
     }
 

@@ -454,6 +454,23 @@ def elexon_generation_mix_source():
     )
 
 
+def ieso_power_price_source():
+    return contextualize(
+        manifest(
+            "earth.ieso-ontario-zonal-power-prices", "IESO Ontario Energy Zonal Prices",
+            "Official IESO real-time five-minute virtual zonal electricity prices across nine Ontario transaction zones, including loss/congestion components, same-interval cross-zone spreads, current-hour key levels, and market-structure analysis for Canadian energy trading.",
+            "energy", "https://reports-public.ieso.ca/public/RealtimeZonalEnergyPrices/PUB_RealtimeZonalEnergyPrices.xml", "ieso-zonal-prices", 300000,
+            "#fb923c", 9,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/xml"},
+            homepage="https://reports-public.ieso.ca/public/RealtimeZonalEnergyPrices/",
+            license_name="IESO public market data",
+        ),
+        "Ontario electricity market", 43.653, -79.383, "power-markets", "energy",
+        ["power", "electricity", "ontario", "canada", "zonal-price", "natural-gas", "energy-trading"],
+        ["earth.nyiso-real-time-power-prices", "earth.caiso-real-time-power-prices", "earth.elexon-uk-power-market-index", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def cboe_daily_options_statistics_source():
     return contextualize(
         manifest(
@@ -1118,6 +1135,7 @@ NEWS_AND_TRADING_SOURCES.append(nyiso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(elexon_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(elexon_system_prices_source())
 NEWS_AND_TRADING_SOURCES.append(elexon_generation_mix_source())
+NEWS_AND_TRADING_SOURCES.append(ieso_power_price_source())
 
 
 

@@ -595,7 +595,7 @@ def isone_transfer_capability_source():
         manifest(
             "earth.isone-total-transfer-capability", "ISO-NE Total Transfer Capability",
             "Official ISO New England hourly total transfer capability for New York, New Brunswick, Cross Sound Cable, Highgate, Phase II, and NECEC interfaces, with directional import/export key levels, operating-day ranges, capability stress states, and market-structure analysis for power-seam trading.",
-            "energy", "https://www.iso-ne.com/transform/csv/totaltransfercapability?start={isone-eastern-date}", "isone-transfer-capability", 3600000,
+            "energy", "https://www.iso-ne.com/transform/csv/totaltransfercapability?start={isone-eastern-date}", "isone-transfer-capability", 300000,
             "#0ea5e9", 7,
             headers={"accept": "text/csv,*/*"},
             homepage="https://www.iso-ne.com/isoexpress/web/reports/operations",

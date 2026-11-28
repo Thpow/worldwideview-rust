@@ -37,6 +37,7 @@ use tower::Layer as _;
 use tower_http::services::ServeDir;
 use tower_http::set_header::SetResponseHeaderLayer;
 use tower_http::trace::TraceLayer;
+use wwv_core::globe_command::is_valid_globe_command;
 use wwv_core::{BoundingBox, EntitySummary, GeoEntity, PluginManifest};
 use wwv_ingest::{
     external_source_roots, load_external_sources, spawn_source_polling, EntitySource,
@@ -593,7 +594,7 @@ async fn write_globe_state(
 }
 
 fn valid_session_id(value: &str) -> bool {
-    uuid::Uuid::parse_str(value).is_ok()
+    value.len() == 36 && value.chars().all(|ch| ch.is_ascii_hexdigit() || ch == '-')
 }
 
 async fn drain_commands(
@@ -654,26 +655,38 @@ async fn stream_globe_commands(
     }
     let started = std::time::Instant::now();
     let events = futures_util::stream::unfold(
-        (state, user_id, session_id, started, started),
-        |(state, user_id, session_id, started, mut last_keepalive)| async move {
+        (
+            state,
+            user_id,
+            session_id,
+            started,
+            started,
+            std::collections::VecDeque::new(),
+        ),
+        |(state, user_id, session_id, started, mut last_keepalive, mut pending)| async move {
             if started.elapsed() >= std::time::Duration::from_millis(16_000) {
                 return None;
             }
-            tokio::time::sleep(std::time::Duration::from_millis(200)).await;
-            let commands = state.drain_globe_commands(&user_id, &session_id).await;
-            let event = if commands.is_empty() {
-                if last_keepalive.elapsed() >= std::time::Duration::from_secs(15) {
-                    last_keepalive = std::time::Instant::now();
-                    Some(Event::default().comment("keepalive"))
+            if pending.is_empty() {
+                tokio::time::sleep(std::time::Duration::from_millis(200)).await;
+                let commands = state.drain_globe_commands(&user_id, &session_id).await;
+                if commands.is_empty() {
+                    if last_keepalive.elapsed() >= std::time::Duration::from_secs(15) {
+                        last_keepalive = std::time::Instant::now();
+                        pending.push_back(Event::default().comment("keepalive"));
+                    }
                 } else {
-                    None
+                    for command in commands {
+                        pending.push_back(
+                            Event::default().data(json!({"commands":[command]}).to_string()),
+                        );
+                    }
                 }
-            } else {
-                Some(Event::default().data(json!({"commands":commands}).to_string()))
-            };
+            }
+            let event = pending.pop_front().map(Ok);
             Some((
-                event.map(Ok),
-                (state, user_id, session_id, started, last_keepalive),
+                event,
+                (state, user_id, session_id, started, last_keepalive, pending),
             ))
         },
     )
@@ -685,42 +698,9 @@ async fn stream_globe_commands(
     ))
 }
 
-fn valid_number(value: Option<&Value>, min: f64, max: f64) -> bool {
-    value
-        .and_then(Value::as_f64)
-        .is_some_and(|number| (min..=max).contains(&number))
-}
-
 fn valid_globe_command(command: &Value) -> bool {
-    let Some(kind) = command.get("type").and_then(Value::as_str) else {
-        return false;
-    };
-    match kind {
-        "flyTo" => {
-            valid_number(command.get("lat"), -90.0, 90.0)
-                && valid_number(command.get("lng"), -180.0, 180.0)
-        }
-        "pan" => {
-            valid_number(command.get("lat"), -90.0, 90.0)
-                && valid_number(command.get("lon"), -180.0, 180.0)
-                && command
-                    .get("alt")
-                    .and_then(Value::as_f64)
-                    .is_some_and(|alt| alt > 0.0)
-        }
-        "toggleLayer" => command
-            .get("layerId")
-            .and_then(Value::as_str)
-            .is_some_and(|id| !id.is_empty() && id.len() <= 64),
-        "setTimeline" | "focusEntity" | "clearFilter" => true,
-        "setFilter" => {
-            command.get("pluginId").and_then(Value::as_str).is_some()
-                && command.get("filters").is_some_and(Value::is_object)
-        }
-        _ => false,
-    }
+    is_valid_globe_command(command)
 }
-
 async fn submit_command(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -937,4 +917,18 @@ async fn write_mcp_result(
         .write_tool_result(&user_id, session_id, request_id, result)
         .await;
     (StatusCode::OK, Json(json!({"ok":true})))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::valid_session_id;
+
+    #[test]
+    fn session_id_matches_upstream_36_character_alphabet() {
+        assert!(valid_session_id("550e8400-e29b-41d4-a716-446655440000"));
+        assert!(valid_session_id(&"a".repeat(36)));
+        assert!(!valid_session_id(&"a".repeat(32)));
+        assert!(!valid_session_id(&"g".repeat(36)));
+        assert!(!valid_session_id(""));
+    }
 }

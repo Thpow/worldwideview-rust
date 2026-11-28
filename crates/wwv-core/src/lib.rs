@@ -2,6 +2,7 @@
 pub mod bus;
 pub mod entity;
 pub mod filters;
+pub mod globe_command;
 pub mod health;
 pub mod manifest;
 pub mod spatial;

@@ -704,6 +704,7 @@ impl AppState {
                 .map(|(raw,)| {
                     raw.into_iter()
                         .filter_map(|entry| serde_json::from_str::<Value>(&entry).ok())
+                        .filter(|entry| wwv_core::globe_command::is_valid_globe_command(entry))
                         .collect()
                 })
                 .unwrap_or_default();

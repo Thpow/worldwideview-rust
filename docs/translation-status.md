@@ -243,6 +243,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Dense-rendering stack parity now includes upstream-style fading of entities outside the expanded spiderifier stack while preserving selected/hover highlight precedence.
 
+- Static browser asset versioning now covers vendored Cesium, hls.js, the Cesium bridge, application JavaScript, and stylesheet URLs so engine/bridge upgrades cannot be masked by stale cache entries.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

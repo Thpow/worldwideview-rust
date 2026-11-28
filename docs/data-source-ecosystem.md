@@ -45,6 +45,7 @@ Supported `dataSource.format` values:
 | `treasury-yield-curve` | Official US Treasury daily yield-curve CSV converted into benchmark yields, curve spreads, shape classification, and macro key levels; `{year}` URL templates resolve to the current US calendar year at each poll |
 | `eia-wpsr-table` | Official EIA Weekly Petroleum Status Report CSV tables converted into inventory/refinery/production/trade observations with PADD/country geography, week/year changes, key levels, units, and energy-market MSA |
 | `eia-natural-gas-storage` | Official EIA Weekly Natural Gas Storage Report JSON converted into regional inventory observations with prior-week/year/five-year-average levels, net injections/withdrawals, implied flows, storage surpluses, key levels, and energy-market MSA |
+| `cboe-daily-options-statistics` | Official Cboe daily options market-statistics pages decoded from React Flight data into product volume/open interest, put/call positioning ratios, key thresholds, and options-market MSA |
 
 Invalid or unlocated rows are skipped rather than allowing one malformed record to disable an entire long-tail source. Required-key packages are skipped cleanly until their declared environment variables are present.
 
@@ -139,7 +140,7 @@ When the Rust entity, manifest, validation, rendering, or streaming contract cha
 
 ## Current package families
 
-Current synchronized catalog: **27118 packages** (421 curated core + 19175 generated ArcGIS + 1347 validated Socrata + 168 generated USGS water + 3073 validated OpenDataSoft + 269 CKAN ArcGIS + 1972 validated CKAN open resources + 693 validated data.europa.eu distributions), generated from 22444 discovered candidate ArcGIS services, 4038 geospatial-looking Socrata datasets, 2912 OpenDataSoft geospatial candidates, 30388 CKAN open-resource candidates, and 2140 European resource candidates. 27116 are loadable without optional API keys; NASA FIRMS and OpenAQ are key-gated.
+Current synchronized catalog: **27119 packages** (422 curated core + 19175 generated ArcGIS + 1347 validated Socrata + 168 generated USGS water + 3073 validated OpenDataSoft + 269 CKAN ArcGIS + 1972 validated CKAN open resources + 693 validated data.europa.eu distributions), generated from 22444 discovered candidate ArcGIS services, 4038 geospatial-looking Socrata datasets, 2912 OpenDataSoft geospatial candidates, 30388 CKAN open-resource candidates, and 2140 European resource candidates. 27117 are loadable without optional API keys; NASA FIRMS and OpenAQ are key-gated.
 
 
 - `data-sources/core`: curated high-value global/near-global feeds such as geolocated GDELT news events, thematic Google/Yahoo market news, commodity/index key levels, options positioning, earthquakes/ISS (native built-ins), NASA EONET, NOAA alerts/buoys/tides/aurora, GDACS, OpenSky, ADS-B aggregators, Launch Library, PeeringDB, RIPE Atlas, OurAirports, WRI power plants, Natural Earth, submarine cable landing points, UNESCO, World Bank, optional NASA FIRMS, and optional OpenAQ.

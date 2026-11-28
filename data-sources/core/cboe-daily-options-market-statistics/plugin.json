@@ -1,0 +1,65 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "cboe-daily-options-statistics",
+    "headers": {
+      "accept": "text/html,application/xhtml+xml,*/*",
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://www.cboe.com/markets/us/options/market-statistics/daily"
+  },
+  "description": "Official Cboe daily options market statistics covering total/index/ETF/equity market segments and major index products, including call/put/total volume and open interest, product-level positioning ratios, market-wide put/call ratios, key thresholds, and market-structure analysis.",
+  "format": "declarative",
+  "id": "earth.cboe-daily-options-market-statistics",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Cboe Daily Options Market Statistics",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 60
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Cboe Chicago options market",
+    "anchorLatitude": 41.876,
+    "anchorLongitude": -87.632,
+    "assetClass": "options",
+    "correlationKeywords": [
+      "options",
+      "put-call-ratio",
+      "open-interest",
+      "volatility",
+      "positioning"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.cboe.com/markets/us/options/market-statistics/",
+    "license": "Cboe public market statistics",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.options-sp500-spy",
+      "earth.keylevels-sp500",
+      "earth.keylevels-vix",
+      "earth.options-vix"
+    ],
+    "theme": "options-positioning",
+    "updateStrategy": "poll"
+  }
+}

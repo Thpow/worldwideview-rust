@@ -1502,7 +1502,27 @@ window.WwvCesiumBridge = {
       infoBox: false,
       selectionIndicator: false,
     });
+    viewer.scene.requestRenderMode = true;
+    viewer.scene.maximumRenderTimeChange = 0.5;
+    viewer.scene.globe.depthTestAgainstTerrain = true;
     viewer.scene.globe.enableLighting = false;
+    const sscc = viewer.scene.screenSpaceCameraController;
+    sscc.tiltEventTypes = [
+      Cesium.CameraEventType.MIDDLE_DRAG,
+      Cesium.CameraEventType.RIGHT_DRAG,
+      Cesium.CameraEventType.PINCH,
+      { eventType: Cesium.CameraEventType.LEFT_DRAG, modifier: Cesium.KeyboardEventModifier.CTRL },
+      { eventType: Cesium.CameraEventType.RIGHT_DRAG, modifier: Cesium.KeyboardEventModifier.CTRL },
+    ];
+    sscc.zoomEventTypes = [Cesium.CameraEventType.WHEEL, Cesium.CameraEventType.PINCH];
+    if ("ontouchstart" in window || navigator.maxTouchPoints > 0) {
+      sscc._zoomFactor = 5;
+      sscc._translateFactor = 2;
+      sscc._tiltFactor = 50;
+    }
+    viewer.scene.renderError.addEventListener((scene, error) => {
+      console.error("[Cesium Render Error]", error);
+    });
     points = viewer.scene.primitives.add(new Cesium.PointPrimitiveCollection());
     billboards = viewer.scene.primitives.add(new Cesium.BillboardCollection({ scene: viewer.scene }));
     labels = viewer.scene.primitives.add(new Cesium.LabelCollection({ scene: viewer.scene }));

@@ -161,6 +161,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Browser smoke validation showed the Rust/WASM shell rendering 206 earthquake entities plus one ISS entity through the Cesium bridge with live websocket state.
 - PostgreSQL smoke validation performed against `postgres:17-alpine` in Docker: schema migration, sign-up/session lookup, API-key create/list/authentication, favorites persistence, entity-route 401s without auth, and MCP initialize/tools-list succeeded.
 
+- Cesium viewer initialization now translates upstream request-render scheduling, terrain depth testing, exact tilt/zoom input bindings including Ctrl-drag tilt, touch manipulation factors, and render-error diagnostics.
+
 ## Known parity gaps
 
 - Dynamic ES-module bundle plugin execution is not yet embedded in Rust; the runtime currently exposes Rust-native lifecycle contracts.

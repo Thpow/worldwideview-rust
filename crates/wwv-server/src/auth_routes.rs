@@ -3233,16 +3233,18 @@ async fn invite_member(
         ));
     }
     let roles = parse_invitation_roles(body.get("role"));
-    if roles.is_empty()
-        || roles
-            .iter()
-            .any(|role| !matches!(role.as_str(), "owner" | "admin" | "member"))
-    {
-        return Err(error(
-            StatusCode::BAD_REQUEST,
-            "ROLE_NOT_FOUND",
-            "Role not found",
-        ));
+    let invalid_roles = roles
+        .iter()
+        .filter(|role| !matches!(role.as_str(), "owner" | "admin" | "member"))
+        .cloned()
+        .collect::<Vec<_>>();
+    if roles.is_empty() || !invalid_roles.is_empty() {
+        let message = if invalid_roles.is_empty() {
+            "Role not found".to_owned()
+        } else {
+            format!("Role not found: {}", invalid_roles.join(", "))
+        };
+        return Err(error(StatusCode::BAD_REQUEST, "ROLE_NOT_FOUND", &message));
     }
     if roles.iter().any(|role| role == "owner")
         && !member_role.split(',').any(|part| part.trim() == "owner")
@@ -3250,7 +3252,7 @@ async fn invite_member(
         return Err(error(
             StatusCode::FORBIDDEN,
             "YOU_ARE_NOT_ALLOWED_TO_INVITE_USER_WITH_THIS_ROLE",
-            "You are not allowed to invite user with this role",
+            "You are not allowed to invite a user with this role",
         ));
     }
     let existing_member: Option<String> = sqlx::query_scalar(r#"SELECT m.id FROM member m JOIN "user" u ON u.id=m."userId" WHERE lower(u.email)=$1 AND m."organizationId"=$2"#)
@@ -3263,7 +3265,7 @@ async fn invite_member(
             "User is already a member of this organization",
         ));
     }
-    let pending: Option<InvitationRow> = sqlx::query_as::<_, InvitationRow>(r#"SELECT id,"organizationId",email,role,status,"expiresAt","inviterId" FROM invitation WHERE lower(email)=$1 AND "organizationId"=$2 AND status='pending' ORDER BY "expiresAt" DESC LIMIT 1"#)
+    let pending: Option<InvitationRow> = sqlx::query_as::<_, InvitationRow>(r#"SELECT id,"organizationId",email,role,status,"expiresAt","inviterId" FROM invitation WHERE lower(email)=$1 AND "organizationId"=$2 AND status='pending' AND "expiresAt" > now() ORDER BY "expiresAt" DESC LIMIT 1"#)
         .bind(&email).bind(&organization_id).fetch_optional(db.pool()).await
         .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "INVITATION_LOOKUP_FAILED", &err.to_string()))?;
     if let Some(existing) = pending {
@@ -3283,6 +3285,26 @@ async fn invite_member(
             StatusCode::BAD_REQUEST,
             "USER_IS_ALREADY_INVITED_TO_THIS_ORGANIZATION",
             "User is already invited to this organization",
+        ));
+    }
+    let pending_count: i64 = sqlx::query_scalar(
+        r#"SELECT count(*) FROM invitation WHERE "organizationId"=$1 AND status='pending' AND "expiresAt" > now()"#,
+    )
+    .bind(&organization_id)
+    .fetch_one(db.pool())
+    .await
+    .map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "INVITATION_LOOKUP_FAILED",
+            &err.to_string(),
+        )
+    })?;
+    if pending_count >= 100 {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "INVITATION_LIMIT_REACHED",
+            "Invitation limit reached",
         ));
     }
     let id = Uuid::new_v4().to_string();
@@ -3392,10 +3414,14 @@ async fn cancel_invitation(
             "Invitation not found",
         ));
     };
-    let role = organization_member_role(db.pool(), &row.1, &user_id)
-        .await
-        .unwrap_or_default();
-    if row.6 != user_id && !organization_admin_role(&role) {
+    let Some(role) = organization_member_role(db.pool(), &row.1, &user_id).await else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "MEMBER_NOT_FOUND",
+            "Member not found",
+        ));
+    };
+    if !organization_admin_role(&role) {
         return Err(error(
             StatusCode::FORBIDDEN,
             "YOU_ARE_NOT_ALLOWED_TO_CANCEL_THIS_INVITATION",
@@ -3413,7 +3439,9 @@ async fn cancel_invitation(
                 &err.to_string(),
             )
         })?;
-    Ok(Json(json!({"success":true})))
+    let mut invitation = invitation_json(row);
+    invitation["status"] = json!("canceled");
+    Ok(Json(invitation))
 }
 
 async fn accept_invitation(
@@ -3501,6 +3529,13 @@ async fn reject_invitation(
             "Invitation not found",
         ));
     };
+    if row.4 != "pending" {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVITATION_NOT_FOUND",
+            "Invitation not found!",
+        ));
+    }
     let email = user_email_by_id(db.pool(), &user_id)
         .await
         .unwrap_or_default();
@@ -3524,7 +3559,7 @@ async fn reject_invitation(
         })?;
     let mut invitation = invitation_json(row);
     invitation["status"] = json!("rejected");
-    Ok(Json(json!({"invitation":invitation})))
+    Ok(Json(json!({"invitation":invitation,"member":null})))
 }
 
 async fn member_row_by_id(

@@ -446,6 +446,12 @@ pub fn parse_ercot_fuel_mix(
     fuels.sort_by_key(|(fuel, _)| fuel.clone());
     let positive_total = fuels
         .iter()
+        .filter(|(fuel, _)| {
+            !matches!(
+                fuel.as_str(),
+                "Power Storage Charging" | "Power Storage Discharging"
+            )
+        })
         .filter_map(|(_, rows)| {
             rows.iter()
                 .filter(|row| Some(row.1) == latest_date)

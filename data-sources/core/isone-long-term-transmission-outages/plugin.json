@@ -1,0 +1,67 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "isone-transmission-outages",
+    "headers": {
+      "accept": "text/csv,*/*"
+    },
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.iso-ne.com/transform/csv/outages?outageType=long-term&start={isone-eastern-date}"
+  },
+  "description": "Official ISO New England long-term transmission outages aggregated by equipment type with active/emergency/economic/overrun counts, high-voltage concentration, key thresholds, and market-structure analysis for congestion and power-spread trading.",
+  "format": "declarative",
+  "id": "earth.isone-long-term-transmission-outages",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ISO-NE Long-Term Transmission Outages",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 12
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "ISO-NE transmission operations",
+    "anchorLatitude": 42.36,
+    "anchorLongitude": -71.06,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "transmission-outages",
+      "grid-outages",
+      "congestion",
+      "iso-ne",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.iso-ne.com/isoexpress/web/reports/operations",
+    "license": "ISO New England public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.isone-dayahead-realtime-spreads",
+      "earth.isone-real-time-power-prices",
+      "earth.isone-total-transfer-capability",
+      "earth.isone-single-source-contingency",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

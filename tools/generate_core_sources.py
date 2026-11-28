@@ -743,6 +743,23 @@ def isone_dart_lmp_source():
     )
 
 
+def isone_transmission_outage_source(outage_type, title, slug):
+    return contextualize(
+        manifest(
+            f"earth.isone-{slug}-transmission-outages", title,
+            f"Official ISO New England {outage_type} transmission outages aggregated by equipment type with active/emergency/economic/overrun counts, high-voltage concentration, key thresholds, and market-structure analysis for congestion and power-spread trading.",
+            "energy", f"https://www.iso-ne.com/transform/csv/outages?outageType={outage_type}&start={{isone-eastern-date}}", "isone-transmission-outages", 3600000,
+            "#f59e0b", 12,
+            headers={"accept": "text/csv,*/*"},
+            homepage="https://www.iso-ne.com/isoexpress/web/reports/operations",
+            license_name="ISO New England public market data",
+        ),
+        "ISO-NE transmission operations", 42.360, -71.060, "power-markets", "energy",
+        ["power", "electricity", "transmission-outages", "grid-outages", "congestion", "iso-ne", "energy-trading"],
+        ["earth.isone-dayahead-realtime-spreads", "earth.isone-real-time-power-prices", "earth.isone-total-transfer-capability", "earth.isone-single-source-contingency", "earth.gdelt-global-news-events"],
+    )
+
+
 def miso_area_control_error_source():
     return contextualize(
         manifest(
@@ -1568,6 +1585,8 @@ NEWS_AND_TRADING_SOURCES.append(isone_dispatch_fuel_mix_source())
 NEWS_AND_TRADING_SOURCES.append(isone_reliability_load_forecast_source())
 NEWS_AND_TRADING_SOURCES.append(isone_hourly_system_demand_source())
 NEWS_AND_TRADING_SOURCES.append(isone_dart_lmp_source())
+NEWS_AND_TRADING_SOURCES.append(isone_transmission_outage_source("short-term", "ISO-NE Short-Term Transmission Outages", "short-term"))
+NEWS_AND_TRADING_SOURCES.append(isone_transmission_outage_source("long-term", "ISO-NE Long-Term Transmission Outages", "long-term"))
 
 
 

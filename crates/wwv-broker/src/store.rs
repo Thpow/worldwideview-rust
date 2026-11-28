@@ -179,3 +179,45 @@ impl PgBrokerStore {
         Ok(())
     }
 }
+
+impl PgBrokerStore {
+    pub async fn load_recent_orders(&self, limit: i64) -> Result<Vec<BrokerOrderRecord>, String> {
+        let rows = sqlx::query_as::<_, (serde_json::Value,)>(
+            r#"SELECT jsonb_build_object(
+              'id',id,'refId',ref_id,'signalId',signal_id,'broker',broker,'underlying',underlying,
+              'optionType',option_type,'strategy',strategy,'quantity',quantity,'limitPrice',limit_price,
+              'estimatedPremiumUsd',estimated_premium_usd,'status',status,'mode',mode,'thesis',thesis,
+              'request',request,'response',response,'error',error,'createdAt',created_at,'updatedAt',updated_at
+            ) FROM broker_orders ORDER BY created_at DESC LIMIT $1"#,
+        )
+        .bind(limit)
+        .fetch_all(&self.pool)
+        .await
+        .map_err(|error| format!("broker order load failed: {error}"))?;
+        rows.into_iter()
+            .map(|(value,)| {
+                serde_json::from_value(value)
+                    .map_err(|error| format!("broker order decode failed: {error}"))
+            })
+            .collect()
+    }
+
+    pub async fn load_recent_audit(&self, limit: i64) -> Result<Vec<BrokerAuditEvent>, String> {
+        let rows = sqlx::query_as::<_, (serde_json::Value,)>(
+            r#"SELECT jsonb_build_object(
+              'id',id,'eventType',event_type,'message',message,'signalId',signal_id,'orderId',order_id,
+              'details',details,'createdAt',created_at
+            ) FROM broker_audit_events ORDER BY created_at DESC LIMIT $1"#,
+        )
+        .bind(limit)
+        .fetch_all(&self.pool)
+        .await
+        .map_err(|error| format!("broker audit load failed: {error}"))?;
+        rows.into_iter()
+            .map(|(value,)| {
+                serde_json::from_value(value)
+                    .map_err(|error| format!("broker audit decode failed: {error}"))
+            })
+            .collect()
+    }
+}

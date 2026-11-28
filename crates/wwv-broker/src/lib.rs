@@ -687,6 +687,31 @@ fn object_array<'a>(value: &'a Value, name: &str) -> Vec<&'a Value> {
 
 impl BrokerRuntime {
     pub async fn attach_store(&self, store: PgBrokerStore) {
+        let orders = store.load_recent_orders(100).await.unwrap_or_default();
+        let audit = store.load_recent_audit(200).await.unwrap_or_default();
+        if !orders.is_empty() || !audit.is_empty() {
+            let mut state = self.state.write().expect("broker state poisoned");
+            state.orders = orders;
+            state.audit = audit;
+            let today = Utc::now().date_naive();
+            state.daily_premium_usd = state
+                .orders
+                .iter()
+                .filter(|order| order.created_at.date_naive() == today)
+                .map(|order| order.estimated_premium_usd)
+                .sum();
+            state.open_positions = state
+                .orders
+                .iter()
+                .filter(|order| {
+                    matches!(
+                        order.status.as_str(),
+                        "paper_accepted" | "queued" | "confirmed" | "partially_filled" | "filled"
+                    )
+                })
+                .count();
+            state.updated_at = Some(Utc::now());
+        }
         match store.load_credential("robinhood").await {
             Ok(Some(credential)) => {
                 *self.credential.write().expect("broker credential poisoned") = Some(credential);

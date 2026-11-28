@@ -28,7 +28,7 @@ use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
 use axum::middleware::Next;
 use axum::response::sse::{Event, Sse};
 use axum::response::{IntoResponse, Json, Redirect, Response};
-use axum::routing::{get, post};
+use axum::routing::{any, get, post};
 use axum::Router;
 use chrono::{SecondsFormat, Utc};
 use futures_util::StreamExt;
@@ -260,6 +260,10 @@ async fn auth_gate(State(state): State<AppState>, request: Request, next: Next) 
     Redirect::temporary("/login").into_response()
 }
 
+async fn unknown_better_auth_endpoint() -> (StatusCode, &'static str) {
+    (StatusCode::NOT_FOUND, "Not Found")
+}
+
 pub fn router(state: AppState) -> Router {
     Router::new()
         .merge(auth_router())
@@ -336,6 +340,8 @@ pub fn router(state: AppState) -> Router {
                         enforce_rate_limit,
                     )),
                 )
+                .route("/api/ba", any(unknown_better_auth_endpoint))
+                .route("/api/ba/{*auth_path}", any(unknown_better_auth_endpoint))
                 .route("/api/stream", get(stream_events))
                 .route("/api/public-config.js", get(public_config_js))
                 .route(

@@ -646,7 +646,7 @@ def isone_dayahead_demand_source():
         manifest(
             "earth.isone-dayahead-cleared-demand", "ISO-NE Day-Ahead Cleared Demand",
             "Official ISO New England day-ahead hourly cleared demand curve with peak/trough timing, operating-day key levels, hourly ramp analytics, forward demand structure, and market-structure analysis for power and natural-gas trading.",
-            "energy", "https://www.iso-ne.com/transform/csv/hourlydayaheaddemand?start={isone-eastern-date}&end={isone-eastern-date}", "isone-dayahead-demand", 3600000,
+            "energy", "https://www.iso-ne.com/transform/csv/hourlydayaheaddemand?start={isone-eastern-date}&end={isone-eastern-date-plus1}", "isone-dayahead-demand", 3600000,
             "#84cc16", 1,
             headers={"accept": "text/csv,*/*"},
             homepage="https://www.iso-ne.com/isoexpress/web/reports/load-and-demand",

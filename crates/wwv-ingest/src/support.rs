@@ -346,6 +346,7 @@ fn render_url_template(url: &str) -> Cow<'_, str> {
         && !url.contains("{utc-date}")
         && !url.contains("{isone-eastern-date}")
         && !url.contains("{isone-eastern-date-minus1}")
+        && !url.contains("{isone-eastern-date-plus1}")
     {
         return Cow::Borrowed(url);
     }
@@ -381,6 +382,14 @@ fn render_url_template(url: &str) -> Cow<'_, str> {
         rendered = rendered.replace(
             "{isone-eastern-date-minus1}",
             &(Utc::now().with_timezone(&New_York).date_naive() - chrono::Duration::days(1))
+                .format("%Y%m%d")
+                .to_string(),
+        );
+    }
+    if rendered.contains("{isone-eastern-date-plus1}") {
+        rendered = rendered.replace(
+            "{isone-eastern-date-plus1}",
+            &(Utc::now().with_timezone(&New_York).date_naive() + chrono::Duration::days(1))
                 .format("%Y%m%d")
                 .to_string(),
         );

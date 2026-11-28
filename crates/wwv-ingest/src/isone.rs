@@ -746,8 +746,15 @@ struct TransferCapabilityRow {
     export_limit: Option<f64>,
 }
 
+fn parse_isone_report_date(value: &str) -> Option<chrono::NaiveDate> {
+    let value = value.trim();
+    chrono::NaiveDate::parse_from_str(value, "%m/%d/%Y")
+        .or_else(|_| chrono::NaiveDate::parse_from_str(value, "%Y-%m-%d"))
+        .ok()
+}
+
 fn parse_transfer_capability_time(date: &str, hour_ending: &str) -> Option<DateTime<Utc>> {
-    let date = chrono::NaiveDate::parse_from_str(date.trim(), "%m/%d/%Y").ok()?;
+    let date = parse_isone_report_date(date)?;
     let repeated_hour = hour_ending.trim().ends_with('X');
     let hour = hour_ending
         .trim()
@@ -1385,9 +1392,10 @@ pub fn parse_isone_zonal_load(
     entities
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 struct HourlyDemandRow {
     timestamp: DateTime<Utc>,
+    operating_date: chrono::NaiveDate,
     demand_mwh: f64,
 }
 
@@ -1421,13 +1429,21 @@ pub fn parse_isone_dayahead_demand(
         let Some(demand_mwh) = number(fields.get(3).copied()) else {
             continue;
         };
+        let Some(operating_date) = parse_isone_report_date(fields[1]) else {
+            continue;
+        };
         rows.push(HourlyDemandRow {
             timestamp,
+            operating_date,
             demand_mwh,
         });
     }
+    let Some(target_operating_date) = rows.iter().map(|row| row.operating_date).max() else {
+        return vec![];
+    };
+    rows.retain(|row| row.operating_date == target_operating_date);
     rows.sort_by_key(|row| row.timestamp);
-    let Some(latest) = rows.last().copied() else {
+    let Some(latest) = rows.last().cloned() else {
         return vec![];
     };
     let values = rows.iter().map(|row| row.demand_mwh).collect::<Vec<_>>();
@@ -1474,12 +1490,17 @@ pub fn parse_isone_dayahead_demand(
     properties.insert("operatingDayAverageMwh".into(), json!(average));
     properties.insert("peakToTroughMwh".into(), json!(peak_to_trough));
     properties.insert(
+        "operatingDate".into(),
+        json!(target_operating_date.to_string()),
+    );
+    properties.insert("finalHourEnding".into(), json!(latest.hour_ending));
+    properties.insert(
         "peakHourEnding".into(),
-        json!(peak_row.map(|row| row.timestamp.with_timezone(&New_York).hour())),
+        json!(peak_row.map(|row| row.hour_ending.clone())),
     );
     properties.insert(
         "troughHourEnding".into(),
-        json!(trough_row.map(|row| row.timestamp.with_timezone(&New_York).hour())),
+        json!(trough_row.map(|row| row.hour_ending.clone())),
     );
     properties.insert("maxHourlyRampMwh".into(), json!(morning_ramp));
     properties.insert("maxHourlyDropMwh".into(), json!(evening_drop.map(f64::abs)));
@@ -1590,6 +1611,22 @@ T,5 lines
             millstone.timestamp.to_rfc3339(),
             "2026-11-28T20:20:30+00:00"
         );
+    }
+
+    #[test]
+    fn dayahead_demand_selects_latest_operating_day_and_preserves_hour_labels() {
+        let payload = br#""C","Day-Ahead Energy Market Hourly Demand Report"
+"H","Date","Hour Ending","Day-Ahead Cleared Demand"
+"D","11/28/2026","24",12000.0
+"D","11/29/2026","01",9000.0
+"D","11/29/2026","24",13000.0
+"#;
+        let entities = parse_isone_dayahead_demand(payload, "test", &ctx(), 1);
+        assert_eq!(entities.len(), 1);
+        let entity = &entities[0];
+        assert_eq!(entity.properties["operatingDate"], json!("2026-11-29"));
+        assert_eq!(entity.properties["operatingDayHighMwh"], json!(13000.0));
+        assert_eq!(entity.properties["operatingDayLowMwh"], json!(9000.0));
     }
 
     #[test]

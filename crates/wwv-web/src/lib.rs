@@ -1841,6 +1841,11 @@ fn render_search(state: &FrontendState) {
         }
     }
     dropdown.set_inner_html(&html);
+    if let Ok(Some(selected)) = dropdown.query_selector(r#"[data-selected='true']"#) {
+        let options = web_sys::ScrollIntoViewOptions::new();
+        options.set_block(web_sys::ScrollLogicalPosition::Nearest);
+        selected.scroll_into_view_with_scroll_into_view_options(&options);
+    }
 }
 
 fn persist_search_history(history: &[SearchResultItem]) {

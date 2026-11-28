@@ -738,7 +738,7 @@ function updateModelLOD() {
       if (item) {
         item._modelPromoted = false;
         item.promotedModel = undefined;
-        if (item.primitive && !item.primitive.isDestroyed?.()) item.primitive.show = !item._occluded;
+        if (item.primitive && !item.primitive.isDestroyed?.()) item.primitive.show = true;
       }
     }
   }
@@ -789,7 +789,7 @@ function updateModelLOD() {
       if (refreshed) {
         refreshed._modelPromoted = false;
         refreshed.promotedModel = undefined;
-        if (refreshed.primitive && !refreshed.primitive.isDestroyed?.()) refreshed.primitive.show = !refreshed._occluded;
+        if (refreshed.primitive && !refreshed.primitive.isDestroyed?.()) refreshed.primitive.show = true;
       }
     });
   }
@@ -1803,7 +1803,8 @@ window.WwvCesiumBridge = {
         fpsLastTime = now;
       }
     });
-    viewer.scene.preRender.addEventListener(() => { updateEntityAnimation(); updateHorizonCulling(); updateTrailRendering(); if (++modelLodFrameCount % 10 === 0) updateModelLOD(); if (tickStackAnimation()) viewer.scene.requestRender(); });
+    viewer.scene.preRender.addEventListener(() => { updateEntityAnimation(); updateHorizonCulling(); updateTrailRendering(); if (tickStackAnimation()) viewer.scene.requestRender(); });
+    viewer.scene.preUpdate.addEventListener(() => { if (++modelLodFrameCount % 10 === 0) updateModelLOD(); });
     lastClusterAltitude = Math.max(0, viewer.camera?.positionCartographic?.height || 0);
     viewer.scene.preUpdate.addEventListener(() => {
       if (viewer.isDestroyed() || !viewer.camera) return;

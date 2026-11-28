@@ -51,7 +51,7 @@ fn session_cookie_name(secure: bool) -> &'static str {
 
 fn session_cookie(token: &str, secure: bool) -> String {
     format!(
-        "{}={token}; Path=/; HttpOnly; SameSite=Lax{}",
+        "{}={token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=604800{}",
         session_cookie_name(secure),
         if secure { "; Secure" } else { "" }
     )
@@ -66,6 +66,13 @@ async fn sign_up_email(
     Json(body): Json<EmailCredentials>,
 ) -> Result<(StatusCode, [(header::HeaderName, String); 1], Json<Value>), (StatusCode, Json<Value>)>
 {
+    if resolve_server_edition() == wwv_core::Edition::Demo {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "SIGN_UP_DISABLED",
+            "Sign up is disabled",
+        ));
+    }
     let db = database(&state)?;
     let name = body
         .name

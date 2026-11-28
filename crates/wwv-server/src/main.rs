@@ -88,7 +88,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         let secure_cookies = std::env::var("NEXT_PUBLIC_APP_URL")
             .or_else(|_| std::env::var("BETTER_AUTH_URL"))
             .map(|url| url.starts_with("https://"))
-            .unwrap_or(false);
+            .unwrap_or_else(|_| std::env::var("NODE_ENV").is_ok_and(|value| value == "production"));
         let broker_store = wwv_broker::PgBrokerStore::new(database.pool().clone());
         state = state.with_auth(database, signer, secure_cookies);
         state.broker_runtime.attach_store(broker_store).await;

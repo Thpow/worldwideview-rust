@@ -1064,7 +1064,7 @@ async fn write_mcp_result(
     {
         return (
             StatusCode::FORBIDDEN,
-            Json(json!({"error":"requestId is not owned by this session"})),
+            Json(json!({"error":"requestId not owned by this session"})),
         );
     }
     let result = body.get("result").cloned().unwrap_or(Value::Null);

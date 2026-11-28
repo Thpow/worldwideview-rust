@@ -274,6 +274,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - MCP catalog validation errors now preserve upstream field-specific response messages.
 - MCP invocation polling now enforces upstream tier-aware per-key/user Redis sliding-window budgets with retry-after responses.
 - MCP catalog/result routes now enforce upstream pre-parse byte caps and malformed/non-object JSON errors.
+- MCP relay ownership rejection now preserves the upstream exact error string.
 
 ## Known parity gaps
 

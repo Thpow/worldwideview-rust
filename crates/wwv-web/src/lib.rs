@@ -3221,9 +3221,12 @@ fn render_ui(state: &FrontendState) {
             || entry.starts_with("http://localhost")
             || entry.starts_with("http://127.0.0.1")
         {
-            r#"<span class="layer-item__local-icon" title="Local plugin">🔧</span>"#.to_owned()
+            format!(
+                r#"<span class="layer-item__local-icon" data-tooltip="Local plugin: {}" title="Local plugin">🔧</span>"#,
+                escape_html(name)
+            )
         } else if manifest.and_then(|manifest| manifest.trust.as_deref()) == Some("unverified") {
-            r#"<span class="layer-item__unverified-icon" title="Unverified plugin, use at your own risk">⚠</span>"#.to_owned()
+            r#"<span class="layer-item__unverified-icon" data-tooltip="Unverified plugin, use at your own risk" title="Unverified plugin, use at your own risk">⚠</span>"#.to_owned()
         } else {
             String::new()
         };
@@ -3248,8 +3251,9 @@ fn render_ui(state: &FrontendState) {
                     "stale"
                 };
                 Some(format!(
-                    r#"<span class="layer-item__freshness layer-item__freshness--{tier}" title="Data fetched at {} (server time)">{}</span>"#,
-                    escape_html(fetched),
+                    r#"<span class="layer-item__freshness layer-item__freshness--{tier}" data-tooltip="Data fetched at {} (server time)" title="Data fetched at {} (server time)">{}</span>"#,
+                    parsed.to_rfc3339_opts(chrono::SecondsFormat::Millis, true),
+                    parsed.to_rfc3339_opts(chrono::SecondsFormat::Millis, true),
                     parsed.format("%H:%M:%SZ")
                 ))
             })
@@ -3334,7 +3338,8 @@ fn render_ui(state: &FrontendState) {
                 )
             };
             format!(
-                r#"<span class="{class}" title="{}">{label}</span>"#,
+                r#"<span class="{class}" data-tooltip="{}" title="{}">{label}</span>"#,
+                escape_html(&title_text),
                 escape_html(&title_text)
             )
         } else {

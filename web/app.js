@@ -1114,6 +1114,63 @@ document.addEventListener("error", (event) => {
   container.querySelector("[data-error-stream]")?.classList.remove("hidden");
 }, true);
 
+
+/* Direct translation of upstream ui/Tooltip.tsx behavior using event delegation
+   for Rust-rendered layer badges: 300ms delayed hover/focus portal positioned
+   six pixels above the target. */
+(function initWwvTooltips() {
+  let tooltip = null;
+  let timer = null;
+  let target = null;
+
+  function hideTooltip() {
+    if (timer) clearTimeout(timer);
+    timer = null;
+    target = null;
+    if (tooltip) tooltip.remove();
+    tooltip = null;
+  }
+
+  function renderTooltip() {
+    if (!target || !target.isConnected) return hideTooltip();
+    const rect = target.getBoundingClientRect();
+    tooltip = document.createElement("div");
+    tooltip.className = "wwv-tooltip-portal";
+    tooltip.textContent = target.getAttribute("data-tooltip") || "";
+    document.body.appendChild(tooltip);
+    tooltip.style.top = `${rect.top - 6}px`;
+    tooltip.style.left = `${rect.left + rect.width / 2}px`;
+  }
+
+  function scheduleTooltip(nextTarget) {
+    if (target === nextTarget) return;
+    hideTooltip();
+    target = nextTarget;
+    timer = setTimeout(renderTooltip, 300);
+  }
+
+  function targetFromEvent(event) {
+    return event.target instanceof Element ? event.target.closest("[data-tooltip]") : null;
+  }
+
+  document.addEventListener("mouseover", (event) => {
+    const next = targetFromEvent(event);
+    if (next) scheduleTooltip(next);
+  });
+  document.addEventListener("mouseout", (event) => {
+    if (!target) return;
+    const next = event.relatedTarget instanceof Element ? event.relatedTarget.closest("[data-tooltip]") : null;
+    if (next !== target) hideTooltip();
+  });
+  document.addEventListener("focusin", (event) => {
+    const next = targetFromEvent(event);
+    if (next) scheduleTooltip(next);
+  });
+  document.addEventListener("focusout", hideTooltip);
+  window.addEventListener("scroll", hideTooltip, true);
+  window.addEventListener("resize", hideTooltip);
+})();
+
 init()
   .then(() => {
     window.WwvWasmBridge = {

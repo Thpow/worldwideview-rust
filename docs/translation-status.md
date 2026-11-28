@@ -171,6 +171,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Satellite selection now follows upstream `useSatelliteFrustum`: selected satellite or surveillance-satellite entities render a moving nadir-oriented sensor-footprint cone with altitude-derived radius and plugin-specific cyan/red coloring.
 
+- Layer trust, local-plugin, freshness, and seeder-health badges now use the upstream delayed portal tooltip interaction (300ms hover/focus trigger, fixed above-target positioning, and fade-in animation) rather than relying only on native `title` hints.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

@@ -77,7 +77,7 @@ export interface InitOutput {
     readonly updateFps: (a: number) => void;
     readonly updatePluginSettings: (a: number, b: number, c: any) => void;
     readonly updateSeederHealth: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_2464: (a: number, b: number, c: number, d: any) => void;
+    readonly __wasm_bindgen_func_elem_2465: (a: number, b: number, c: number, d: any) => void;
     readonly __wasm_bindgen_func_elem_502: (a: number, b: number, c: any) => void;
     readonly __wasm_bindgen_func_elem_502_26: (a: number, b: number, c: any) => void;
     readonly __wasm_bindgen_func_elem_502_27: (a: number, b: number, c: any) => void;

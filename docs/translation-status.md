@@ -346,3 +346,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned disabled change-email and delete-user surfaces, including authenticated error behavior and callback not-found semantics.
 - Translated password-reset disabled/request, callback redirect, single-use token consumption, credential repair, and password length behavior.
 - Translated email-verification disabled/send behavior and HS256 token verification, including expiry, user lookup, verified updates, and callback error redirects.
+- Updated auth/organization smoke harnesses for origin-enforced mutations and exact invitation cancellation responses; both end-to-end smoke suites pass.

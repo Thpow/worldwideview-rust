@@ -7,7 +7,7 @@ def check(name,ok,detail=''):checks.append({'name':name,'pass':bool(ok),'detail'
 def client():
  jar=http.cookiejar.CookieJar();op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
  def req(path,method='GET',body=None):
-  data=None if body is None else json.dumps(body).encode();r=urllib.request.Request(a.url+path,data=data,method=method,headers={'Content-Type':'application/json'})
+  data=None if body is None else json.dumps(body).encode();r=urllib.request.Request(a.url+path,data=data,method=method,headers={'Content-Type':'application/json','Origin':a.url})
   try:
    with op.open(r,timeout=15) as x:return x.status,json.loads(x.read() or b'null')
   except urllib.error.HTTPError as e:
@@ -43,5 +43,5 @@ s,b=rejecter('/api/ba/sign-up/email','POST',{'name':'Reject Smoke','email':rejec
 s,b=rejecter('/api/ba/organization/reject-invitation','POST',{'invitationId':reject_id});check('invitee rejects invitation',s==200 and b.get('invitation',{}).get('status')=='rejected',f'status={s}')
 s,b=rejecter('/api/ba/organization/list-user-invitations');check('rejected invitation no longer pending',s==200 and not any(i.get('id')==reject_id for i in b),f'status={s}')
 s,b=owner('/api/ba/organization/invite-member','POST',{'organizationId':org_id,'email':f'org-cancel-{stamp}@example.com','role':'member'});cancel_id=b.get('id','') if s==200 else ''
-s,b=owner('/api/ba/organization/cancel-invitation','POST',{'invitationId':cancel_id});check('owner cancels pending invitation',s==200 and b.get('success') is True,f'status={s}')
+s,b=owner('/api/ba/organization/cancel-invitation','POST',{'invitationId':cancel_id});check('owner cancels pending invitation',s==200 and b.get('status')=='canceled',f'status={s}')
 out={'pass':all(x['pass'] for x in checks),'checks':checks};print(json.dumps(out,indent=2));sys.exit(0 if out['pass'] else 1)

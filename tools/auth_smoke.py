@@ -4,7 +4,7 @@ import argparse,base64,http.cookiejar,json,sys,time,urllib.error,urllib.request
 p=argparse.ArgumentParser();p.add_argument('--url',default='http://127.0.0.1:18099');a=p.parse_args()
 jar=http.cookiejar.CookieJar();op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
 def req(path,method='GET',body=None):
- data=None if body is None else json.dumps(body).encode();r=urllib.request.Request(a.url+path,data=data,method=method,headers={'Content-Type':'application/json'})
+ data=None if body is None else json.dumps(body).encode();r=urllib.request.Request(a.url+path,data=data,method=method,headers={'Content-Type':'application/json','Origin':a.url})
  try:
   with op.open(r,timeout=15) as x:return x.status,json.loads(x.read() or b'null')
  except urllib.error.HTTPError as e:

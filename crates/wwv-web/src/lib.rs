@@ -232,6 +232,7 @@ struct FrontendState {
     imported_layers: Vec<ImportedLayer>,
     geojson_preview: Option<NormalizeResult>,
     geojson_error: Option<String>,
+    geojson_method: String,
     layer_search_query: String,
     source_catalog_search_query: String,
     marketplace_plugins: Vec<Value>,
@@ -8767,6 +8768,44 @@ fn render_geojson_import(state: &FrontendState) {
                 .ok();
         }
     }
+    let method = if state.geojson_method.is_empty() {
+        "file"
+    } else {
+        state.geojson_method.as_str()
+    };
+    for (id, active) in [
+        ("geojsonMethodFile", method == "file"),
+        ("geojsonMethodPaste", method == "paste"),
+        ("geojsonMethodCustom", method == "custom"),
+    ] {
+        if let Some(button) = document().get_element_by_id(id) {
+            button
+                .class_list()
+                .toggle_with_force("geojson-tab--active", active)
+                .ok();
+        }
+    }
+    for (id, visible) in [
+        ("geojsonFilePane", method == "file"),
+        ("geojsonTextPane", method != "file"),
+    ] {
+        if let Some(element) = document().get_element_by_id(id) {
+            element
+                .class_list()
+                .toggle_with_force("hidden", !visible)
+                .ok();
+        }
+    }
+    if let Some(textarea) = document()
+        .get_element_by_id("geojsonText")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlTextAreaElement>().ok())
+    {
+        textarea.set_placeholder(if method == "custom" {
+            "Paste custom JSON array (with lat/lon fields)..."
+        } else {
+            "Paste GeoJSON here..."
+        });
+    }
     if let Some(button) = document().get_element_by_id("geojsonConfirm") {
         if let Ok(button) = button.dyn_into::<web_sys::HtmlButtonElement>() {
             button.set_disabled(state.geojson_preview.is_none());
@@ -8855,6 +8894,36 @@ fn confirm_geojson_import(state: Rc<RefCell<FrontendState>>) {
     sync(&state);
 }
 
+fn process_geojson_file(state: Rc<RefCell<FrontendState>>, file: web_sys::File) {
+    let name = file.name().replace(".geojson", "").replace(".json", "");
+    if let Some(name_input) = document()
+        .get_element_by_id("geojsonName")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+    {
+        name_input.set_value(&name);
+    }
+    if let Ok(reader) = web_sys::FileReader::new() {
+        let reader_clone = reader.clone();
+        let parse_state = state.clone();
+        let onload = Closure::<dyn FnMut()>::new(move || {
+            if let Ok(result) = reader_clone.result() {
+                if let Some(raw) = result.as_string() {
+                    if let Some(textarea) = document()
+                        .get_element_by_id("geojsonText")
+                        .and_then(|e| e.dyn_into::<web_sys::HtmlTextAreaElement>().ok())
+                    {
+                        textarea.set_value(&raw);
+                    }
+                    parse_geojson_input(parse_state.clone(), raw);
+                }
+            }
+        });
+        reader.set_onload(Some(onload.as_ref().unchecked_ref()));
+        onload.forget();
+        let _ = reader.read_as_text(&file);
+    }
+}
+
 fn wire_geojson_import(state: &Rc<RefCell<FrontendState>>) {
     if let Some(button) = document()
         .get_element_by_id("openGeojsonImport")
@@ -8880,6 +8949,116 @@ fn wire_geojson_import(state: &Rc<RefCell<FrontendState>>) {
             element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
             onclick.forget();
         }
+    }
+    for (id, method) in [
+        ("geojsonMethodFile", "file"),
+        ("geojsonMethodPaste", "paste"),
+        ("geojsonMethodCustom", "custom"),
+    ] {
+        if let Some(element) = document()
+            .get_element_by_id(id)
+            .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+        {
+            let tab_state = state.clone();
+            let onclick = Closure::<dyn FnMut()>::new(move || {
+                let mut borrowed = tab_state.borrow_mut();
+                borrowed.geojson_method = method.to_owned();
+                borrowed.geojson_preview = None;
+                borrowed.geojson_error = None;
+                render_geojson_import(&borrowed);
+            });
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+            onclick.forget();
+        }
+    }
+    if let Some(overlay) = document()
+        .get_element_by_id("geojsonModal")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let overlay_state = state.clone();
+        let onclick =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                let Some(target) = event
+                    .target()
+                    .and_then(|target| target.dyn_into::<web_sys::Element>().ok())
+                else {
+                    return;
+                };
+                if target.id() == "geojsonModal" {
+                    close_geojson_modal(&overlay_state);
+                }
+            });
+        overlay.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Some(dropzone) = document()
+        .get_element_by_id("geojsonDropZone")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let click = Closure::<dyn FnMut()>::new(move || {
+            if let Some(input) = document()
+                .get_element_by_id("geojsonFile")
+                .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+            {
+                input.click();
+            }
+        });
+        dropzone.set_onclick(Some(click.as_ref().unchecked_ref()));
+        click.forget();
+        let keydown = Closure::<dyn FnMut(web_sys::KeyboardEvent)>::new(
+            move |event: web_sys::KeyboardEvent| {
+                if event.key() == "Enter" || event.key() == " " {
+                    if let Some(input) = document()
+                        .get_element_by_id("geojsonFile")
+                        .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+                    {
+                        input.click();
+                    }
+                }
+            },
+        );
+        dropzone.set_onkeydown(Some(keydown.as_ref().unchecked_ref()));
+        keydown.forget();
+        let dragover =
+            Closure::<dyn FnMut(web_sys::DragEvent)>::new(move |event: web_sys::DragEvent| {
+                event.prevent_default();
+                if let Some(element) = document().get_element_by_id("geojsonDropZone") {
+                    element.class_list().add_1("geojson-dropzone--active").ok();
+                }
+            });
+        dropzone.set_ondragover(Some(dragover.as_ref().unchecked_ref()));
+        dragover.forget();
+        let dragleave =
+            Closure::<dyn FnMut(web_sys::DragEvent)>::new(move |_event: web_sys::DragEvent| {
+                if let Some(element) = document().get_element_by_id("geojsonDropZone") {
+                    element
+                        .class_list()
+                        .remove_1("geojson-dropzone--active")
+                        .ok();
+                }
+            });
+        dropzone.set_ondragleave(Some(dragleave.as_ref().unchecked_ref()));
+        dragleave.forget();
+        let drop_state = state.clone();
+        let drop =
+            Closure::<dyn FnMut(web_sys::DragEvent)>::new(move |event: web_sys::DragEvent| {
+                event.prevent_default();
+                if let Some(element) = document().get_element_by_id("geojsonDropZone") {
+                    element
+                        .class_list()
+                        .remove_1("geojson-dropzone--active")
+                        .ok();
+                }
+                if let Some(file) = event
+                    .data_transfer()
+                    .and_then(|transfer| transfer.files())
+                    .and_then(|files| files.item(0))
+                {
+                    process_geojson_file(drop_state.clone(), file);
+                }
+            });
+        dropzone.set_ondrop(Some(drop.as_ref().unchecked_ref()));
+        drop.forget();
     }
     if let Some(element) = document()
         .get_element_by_id("geojsonParse")
@@ -8954,34 +9133,7 @@ fn wire_geojson_import(state: &Rc<RefCell<FrontendState>>) {
             let Some(file) = input.files().and_then(|files| files.item(0)) else {
                 return;
             };
-            let name = file.name().replace(".geojson", "").replace(".json", "");
-            if let Some(name_input) = document()
-                .get_element_by_id("geojsonName")
-                .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
-            {
-                name_input.set_value(&name);
-            }
-            if let Ok(reader) = web_sys::FileReader::new() {
-                let read_state = file_state.clone();
-                let reader_clone = reader.clone();
-                let parse_state = read_state.clone();
-                let onload = Closure::<dyn FnMut()>::new(move || {
-                    if let Ok(result) = reader_clone.result() {
-                        if let Some(raw) = result.as_string() {
-                            if let Some(textarea) = document()
-                                .get_element_by_id("geojsonText")
-                                .and_then(|e| e.dyn_into::<web_sys::HtmlTextAreaElement>().ok())
-                            {
-                                textarea.set_value(&raw);
-                            }
-                            parse_geojson_input(parse_state.clone(), raw);
-                        }
-                    }
-                });
-                reader.set_onload(Some(onload.as_ref().unchecked_ref()));
-                onload.forget();
-                let _ = reader.read_as_text(&file);
-            }
+            process_geojson_file(file_state.clone(), file);
         });
         input.set_onchange(Some(onchange.as_ref().unchecked_ref()));
         onchange.forget();

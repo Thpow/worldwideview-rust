@@ -231,10 +231,12 @@
       </div>
       <div id="geojsonModal" class="geojson-modal-overlay hidden">
         <div class="geojson-modal glass-panel">
-          <div class="geojson-modal__header"><h3>Import GeoJSON</h3><button id="geojsonClose" type="button">×</button></div>
-          <input id="geojsonFile" type="file" accept=".json,.geojson,application/geo+json,application/json" />
-          <textarea id="geojsonText" placeholder="Paste GeoJSON or a JSON array with latitude/longitude fields"></textarea>
-          <button id="geojsonParse" class="geojson-btn" type="button">Parse Input</button>
+          <div class="geojson-modal__header"><h3>Import GeoJSON</h3><button id="geojsonClose" type="button" aria-label="Close">×</button></div>
+          <div class="geojson-modal__tabs"><button id="geojsonMethodFile" class="geojson-tab geojson-tab--active" data-geojson-method="file" type="button">File</button><button id="geojsonMethodPaste" class="geojson-tab" data-geojson-method="paste" type="button">Paste</button><button id="geojsonMethodCustom" class="geojson-tab" data-geojson-method="custom" type="button">Custom JSON</button></div>
+          <div id="geojsonFilePane" class="geojson-file-pane">
+            <div id="geojsonDropZone" class="geojson-dropzone" role="button" tabindex="0"><div class="geojson-dropzone__icon" aria-hidden="true">⇪</div><p>Drag &amp; drop a .geojson or .json file</p><p class="geojson-dropzone__sub">or click to browse</p><input id="geojsonFile" type="file" accept=".geojson,.json" hidden /></div>
+          </div>
+          <div id="geojsonTextPane" class="geojson-text-pane hidden"><textarea id="geojsonText" class="geojson-textarea" rows="8" placeholder="Paste GeoJSON here..."></textarea><button id="geojsonParse" class="geojson-btn" type="button">Parse</button></div>
           <div id="geojsonError" class="geojson-error hidden"></div>
           <div id="geojsonPreview" class="geojson-preview hidden"></div>
           <div id="geojsonMetadata" class="geojson-metadata hidden"><input id="geojsonName" type="text" placeholder="Layer name" /><input id="geojsonDescription" type="text" placeholder="Description" /><input id="geojsonColor" type="color" value="#00e5ff" /></div>
@@ -257,10 +259,10 @@
       <div id="mobileCameraStats" class="mobile-camera-stats glass-panel mobile-camera-stats--collapsed" title="Toggle camera HUD"><div class="mobile-camera-stats__tab"><span>HUD</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div><div class="mobile-camera-stats__row"><div class="mobile-camera-stats__item"><span class="mobile-camera-stats__label">LAT</span><span id="mobileCameraLat" class="mobile-camera-stats__value">0.0000</span></div><div class="mobile-camera-stats__item"><span class="mobile-camera-stats__label">LON</span><span id="mobileCameraLon" class="mobile-camera-stats__value">0.0000</span></div><div class="mobile-camera-stats__item"><span class="mobile-camera-stats__label">ALT</span><span id="mobileCameraAlt" class="mobile-camera-stats__value">0m</span></div><div class="mobile-camera-stats__sep"></div><div class="mobile-camera-stats__item"><span class="mobile-camera-stats__label">HDG</span><span id="mobileCameraHeading" class="mobile-camera-stats__value">0.0°</span></div><div class="mobile-camera-stats__item"><span class="mobile-camera-stats__label">FPS</span><span id="mobileCameraFps" class="mobile-camera-stats__value">0</span></div></div></div>
       <footer class="legal-footer"><a href="https://worldwideview.dev/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a><a href="https://worldwideview.dev/legal/cloud-terms-of-service" target="_blank" rel="noopener noreferrer">Terms of Service</a></footer>
     </main>
-    <script src="/vendor/cesium/Cesium.js?v=0.204.0"></script>
+    <script src="/vendor/cesium/Cesium.js?v=0.205.0"></script>
     <script src="/vendor/hls/hls.min.js"></script>
-    <script src="/cesium-bridge.js?v=0.204.0"></script>
+    <script src="/cesium-bridge.js?v=0.205.0"></script>
     <script src="/api/public-config.js"></script>
-    <script type="module" src="/app.js?v=0.204.0"></script>
+    <script type="module" src="/app.js?v=0.205.0"></script>
   </body>
 </html>

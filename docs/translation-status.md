@@ -217,6 +217,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Alert toast parity now includes upstream `role="status"` live-region cards, manual dismiss controls, unread-badge preservation, and the existing eight-second auto-dismiss lifecycle.
 
+- GeoJSON import parity now includes upstream file/paste/custom-method tabs, drag-and-drop activation, browse keyboard semantics, file-derived layer names, overlay dismissal, and browser smoke coverage.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

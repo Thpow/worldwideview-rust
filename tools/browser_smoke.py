@@ -184,6 +184,15 @@ def main():
   const configText = await fetch('/api/public-config.js').then((r) => r.text()).catch(() => '');
   check('engine config emitted', configText.includes('WWV_ENGINE_CONFIG') && configText.includes('localEnginePort'));
 
+  q('#openGeojsonImport').click();
+  await sleep(100);
+  check('geojson file method default', !q('#geojsonFilePane').classList.contains('hidden') && q('#geojsonTextPane').classList.contains('hidden'));
+  q('#geojsonMethodPaste').click();
+  await sleep(80);
+  check('geojson paste method switches pane', q('#geojsonFilePane').classList.contains('hidden') && !q('#geojsonTextPane').classList.contains('hidden'));
+  q('#geojsonCancel').click();
+  await sleep(80);
+
   q('#openFeedback').click();
   await sleep(150);
   check('feedback dialog opens', !q('#feedbackOverlay').classList.contains('hidden'));

@@ -175,6 +175,16 @@ fn add_correlation_keys(properties: &mut Map<String, Value>, keys: Vec<String>) 
     }
 }
 
+fn ratio_product_key(name: &str) -> Option<&str> {
+    let base = name.strip_suffix(" PUT/CALL RATIO")?;
+    Some(match base {
+        "TOTAL" => "SUM OF ALL PRODUCTS",
+        "INDEX" => "INDEX OPTIONS",
+        "EQUITY" => "EQUITY OPTIONS",
+        other => other,
+    })
+}
+
 fn base_properties(
     context: &SourceContext,
     selected_date: &str,
@@ -312,27 +322,47 @@ pub fn parse_cboe_daily_options_statistics(
                 timestamp,
                 label.clone(),
             );
+            let product_rows = ratio_product_key(name)
+                .and_then(|key| options.get(key))
+                .and_then(Value::as_array);
+            let exact_volume_ratio = ratio(product_rows, 0);
+            let volume_total = product_rows
+                .and_then(|rows| rows.first())
+                .and_then(|row| as_number(row.get("total")));
             let mut properties = base_properties(context, selected_date, "put-call-ratio", name);
             properties.insert("value".into(), json!(value));
             properties.insert("unit".into(), json!("put/call ratio"));
             properties.insert("valueKind".into(), json!("options-sentiment-ratio"));
+            properties.insert("exactVolumePutCallRatio".into(), json!(exact_volume_ratio));
+            properties.insert("volumeTotal".into(), json!(volume_total));
             properties.insert("keyLevels".into(), json!([
-                {"type":"put-call-ratio","label":name,"value":value},
+                {"type":"put-call-ratio","label":name,"value":exact_volume_ratio.or(value)},
                 {"type":"balanced-threshold","label":"Balanced positioning threshold","value":1.0},
                 {"type":"call-heavy-threshold","label":"Call-heavy positioning threshold","value":0.8},
             ]));
-            let bias = match value {
-                Some(number) if number > 1.0 => "put-heavy",
-                Some(number) if number < 0.8 => "call-heavy",
-                Some(_) => "balanced",
-                None => "unknown",
+            let bias = if volume_total == Some(0.0) {
+                "no-volume"
+            } else if let Some(number) = exact_volume_ratio.or(value) {
+                if number == 0.0 && volume_total.is_none() {
+                    "no-signal"
+                } else if number > 1.0 {
+                    "put-heavy"
+                } else if number < 0.8 {
+                    "call-heavy"
+                } else {
+                    "balanced"
+                }
+            } else {
+                "unknown"
             };
             properties.insert("marketStructureAnalysis".into(), json!({
                 "alias":"MSA",
                 "scope":"Cboe daily options sentiment",
                 "positioningBias":bias,
-                "putCallRatio":value,
-                "interpretation":"Values above one indicate more put than call activity; values below 0.8 indicate call-heavy positioning."
+                "putCallRatio":exact_volume_ratio.or(value),
+                "displayedPutCallRatio":value,
+                "volumeTotal":volume_total,
+                "interpretation":"Values above one indicate more put than call activity; values below 0.8 indicate call-heavy positioning. Zero-volume and ratio-only zero rows are treated as no-signal rather than directional positioning."
             }));
             add_correlation_keys(
                 &mut properties,
@@ -395,5 +425,22 @@ mod tests {
             .as_array()
             .unwrap()
             .contains(&json!("options-ratio:total-put-call-ratio")));
+    }
+
+    #[test]
+    fn zero_volume_ratio_is_not_directional() {
+        let flight = r#"25:["$","$L33",null,{"data":{"optionsData":{"ratios":[{"name":"OEX PUT/CALL RATIO","value":"0.00"}],"OEX":[{"name":"VOLUME","call":0,"put":0,"total":0},{"name":"OPEN INTEREST","call":10,"put":20,"total":30}]},"selectedDate":"2026-11-27"}}]"#;
+        let encoded = serde_json::to_string(flight).unwrap();
+        let html = format!("<script>self.__next_f.push([1,{encoded}])</script>");
+        let entities =
+            parse_cboe_daily_options_statistics(html.as_bytes(), "test.cboe", &context(), 60);
+        let ratio = entities
+            .iter()
+            .find(|entity| entity.id.contains("ratio-oex"))
+            .unwrap();
+        assert_eq!(
+            ratio.properties["marketStructureAnalysis"]["positioningBias"],
+            json!("no-volume")
+        );
     }
 }

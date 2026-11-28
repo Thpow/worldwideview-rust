@@ -428,6 +428,7 @@ impl EntitySource for HttpSource {
             || format == "isone-single-source-contingency"
             || format == "isone-transfer-capability"
             || format == "isone-fiveminute-system-load"
+            || format == "isone-zonal-load"
         {
             self.fetch_isone_csv_bytes().await?
         } else if format == "nyiso-lbmp" && self.url.contains("{nyiso-date}") {

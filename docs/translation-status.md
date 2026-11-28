@@ -177,6 +177,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Plugin stream lifecycle edge cases now match upstream more closely: BFCache cleanup clears stable/auth timers, superseded socket-close events cannot schedule duplicate reconnects, cleanup clears auth timers, `wwDebugConnections` exposes the upstream connection matrix, and camera frustums accept cardinal direction strings.
 
+- `tools/browser_smoke.py` validates the live browser shell through Chrome DevTools Protocol: boot dismissal, WASM/Cesium bridges, grouped layers, tab switching, graphics settings, layer toggles, search suggestions, AI/cache tabs, manifests/config APIs, resize/timeline controls, and absence of page errors.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

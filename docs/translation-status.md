@@ -340,3 +340,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned organization member listing and role lookup contracts, including slug resolution errors, membership error codes, target-user role lookup, pagination, sorting, and filters.
 - Aligned organization leave behavior, including required organization ids, exact owner counting, member-shaped responses, active-org clearing, and slug error wording.
 - Aligned invitation lifecycle edge behavior, including role errors, owner invitations, unexpired pending reuse, invitation limits, cancellation authorization/responses, and rejection status/member shape.
+- Aligned invitation acceptance transactional behavior, membership limits, organization validation, duplicate prevention, active organization updates, and member creation shape.

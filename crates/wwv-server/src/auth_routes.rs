@@ -3481,32 +3481,94 @@ async fn accept_invitation(
             "You are not the recipient of the invitation",
         ));
     }
-    sqlx::query("UPDATE invitation SET status='accepted' WHERE id=$1")
-        .bind(invitation_id)
-        .execute(db.pool())
-        .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "INVITATION_UPDATE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+    let organization_exists: bool =
+        sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM organization WHERE id=$1)")
+            .bind(&row.1)
+            .fetch_one(db.pool())
+            .await
+            .unwrap_or(false);
+    if !organization_exists {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "ORGANIZATION_NOT_FOUND",
+            "Organization not found",
+        ));
+    }
+    let members_count: i64 =
+        sqlx::query_scalar(r#"SELECT count(*) FROM member WHERE "organizationId"=$1"#)
+            .bind(&row.1)
+            .fetch_one(db.pool())
+            .await
+            .unwrap_or(0);
+    if members_count >= 100 {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "ORGANIZATION_MEMBERSHIP_LIMIT_REACHED",
+            "Organization membership limit reached",
+        ));
+    }
+    let mut tx = db.pool().begin().await.map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "INVITATION_TRANSACTION_FAILED",
+            &err.to_string(),
+        )
+    })?;
+    let updated =
+        sqlx::query("UPDATE invitation SET status='accepted' WHERE id=$1 AND status='pending'")
+            .bind(invitation_id)
+            .execute(&mut *tx)
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "INVITATION_UPDATE_FAILED",
+                    &err.to_string(),
+                )
+            })?;
+    if updated.rows_affected() == 0 {
+        tx.rollback().await.ok();
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVITATION_NOT_FOUND",
+            "Invitation not found",
+        ));
+    }
     let member_id = Uuid::new_v4().to_string();
-    sqlx::query(r#"INSERT INTO member (id,"organizationId","userId",role) VALUES ($1,$2,$3,$4) ON CONFLICT ("organizationId","userId") DO NOTHING"#)
-        .bind(&member_id).bind(&row.1).bind(&user_id).bind(&row.3).execute(db.pool()).await
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "MEMBER_CREATE_FAILED", &err.to_string()))?;
-    sqlx::query(r#"UPDATE session SET "activeOrganizationId"=$1 WHERE token=$2"#)
+    let created_at = Utc::now();
+    if let Err(err) = sqlx::query(r#"INSERT INTO member (id,"organizationId","userId",role,"createdAt") VALUES ($1,$2,$3,$4,$5)"#)
+        .bind(&member_id).bind(&row.1).bind(&user_id).bind(&row.3).bind(created_at)
+        .execute(&mut *tx).await
+    {
+        tx.rollback().await.ok();
+        return Err(error(StatusCode::INTERNAL_SERVER_ERROR, "MEMBER_CREATE_FAILED", &err.to_string()));
+    }
+    if let Err(err) = sqlx::query(r#"UPDATE session SET "activeOrganizationId"=$1 WHERE token=$2"#)
         .bind(&row.1)
         .bind(&token)
-        .execute(db.pool())
+        .execute(&mut *tx)
         .await
-        .ok();
+    {
+        tx.rollback().await.ok();
+        return Err(error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "SESSION_UPDATE_FAILED",
+            &err.to_string(),
+        ));
+    }
+    tx.commit().await.map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "INVITATION_TRANSACTION_FAILED",
+            &err.to_string(),
+        )
+    })?;
     let mut invitation = invitation_json(row.clone());
     invitation["status"] = json!("accepted");
-    Ok(Json(
-        json!({"invitation":invitation,"member":{"id":member_id,"organizationId":row.1,"userId":user_id,"role":row.3}}),
-    ))
+    Ok(Json(json!({
+        "invitation":invitation,
+        "member":{"id":member_id,"organizationId":row.1,"userId":user_id,"role":row.3,"createdAt":created_at}
+    })))
 }
 
 async fn reject_invitation(

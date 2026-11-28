@@ -2287,14 +2287,34 @@ async fn set_active_organization(
             "Unauthorized",
         ));
     };
-    let mut organization_id = body
+    if body.get("organizationId").is_some_and(Value::is_null) {
+        sqlx::query(r#"UPDATE session SET "activeOrganizationId"=NULL WHERE token=$1"#)
+            .bind(&token)
+            .execute(db.pool())
+            .await
+            .ok();
+        return Ok(Json(Value::Null));
+    }
+    let organization_id_input = body
         .get("organizationId")
         .and_then(Value::as_str)
+        .filter(|value| !value.is_empty())
         .map(str::to_owned);
+    let organization_slug = body
+        .get("organizationSlug")
+        .and_then(Value::as_str)
+        .filter(|value| !value.is_empty());
+    let mut organization_id = organization_id_input;
+    if organization_id.is_none() && organization_slug.is_none() {
+        let Some(active) = active_organization_id(db.pool(), &token).await else {
+            return Ok(Json(Value::Null));
+        };
+        organization_id = Some(active);
+    }
     if organization_id.is_none() {
-        if let Some(slug) = body.get("organizationSlug").and_then(Value::as_str) {
-            let row: Option<(String,)> =
-                sqlx::query_as("SELECT id FROM organization WHERE slug=$1")
+        if let Some(slug) = organization_slug {
+            organization_id =
+                sqlx::query_scalar::<_, String>("SELECT id FROM organization WHERE slug=$1")
                     .bind(slug)
                     .fetch_optional(db.pool())
                     .await
@@ -2305,18 +2325,7 @@ async fn set_active_organization(
                             &err.to_string(),
                         )
                     })?;
-            organization_id = row.map(|row| row.0);
         }
-    }
-    if body.get("organizationId").is_some_and(Value::is_null)
-        || (organization_id.is_none() && body.get("organizationSlug").is_none())
-    {
-        sqlx::query(r#"UPDATE session SET "activeOrganizationId"=NULL WHERE token=$1"#)
-            .bind(&token)
-            .execute(db.pool())
-            .await
-            .ok();
-        return Ok(Json(Value::Null));
     }
     let Some(organization_id) = organization_id else {
         return Err(error(
@@ -2339,24 +2348,17 @@ async fn set_active_organization(
                 )
             })?;
     if member.is_none() {
+        sqlx::query(r#"UPDATE session SET "activeOrganizationId"=NULL WHERE token=$1"#)
+            .bind(&token)
+            .execute(db.pool())
+            .await
+            .ok();
         return Err(error(
             StatusCode::FORBIDDEN,
             "USER_IS_NOT_A_MEMBER_OF_THE_ORGANIZATION",
             "User is not a member of the organization",
         ));
     }
-    sqlx::query(r#"UPDATE session SET "activeOrganizationId"=$1 WHERE token=$2"#)
-        .bind(&organization_id)
-        .bind(&token)
-        .execute(db.pool())
-        .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "SESSION_UPDATE_FAILED",
-                &err.to_string(),
-            )
-        })?;
     let row: Option<(
         String,
         String,
@@ -2377,10 +2379,28 @@ async fn set_active_organization(
             &err.to_string(),
         )
     })?;
-    Ok(Json(
-        row.map(|row| organization_json(row.0, row.1, row.2, row.3, row.4, row.5))
-            .unwrap_or(Value::Null),
-    ))
+    let Some(row) = row else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "ORGANIZATION_NOT_FOUND",
+            "Organization not found",
+        ));
+    };
+    sqlx::query(r#"UPDATE session SET "activeOrganizationId"=$1 WHERE token=$2"#)
+        .bind(&organization_id)
+        .bind(&token)
+        .execute(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "SESSION_UPDATE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    Ok(Json(organization_json(
+        row.0, row.1, row.2, row.3, row.4, row.5,
+    )))
 }
 
 async fn active_organization_id(pool: &sqlx::PgPool, token: &str) -> Option<String> {

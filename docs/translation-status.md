@@ -207,6 +207,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Better Auth session responses now expose upstream-style `set-auth-jwt` headers and `Access-Control-Expose-Headers` when a valid session is present; private JWKS keys are encrypted with `BETTER_AUTH_SECRET` (with legacy `ENCRYPTION_MASTER_KEY` decryption fallback).
 
+- Better Auth secure-cookie behavior now derives the `__Secure-better-auth.session_token` name and `Secure` attribute from the configured HTTPS app URL, matching the upstream protocol-based cookie contract.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

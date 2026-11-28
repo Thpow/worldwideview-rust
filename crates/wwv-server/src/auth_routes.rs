@@ -40,9 +40,18 @@ fn database(state: &AppState) -> Result<&wwv_persistence::Database, (StatusCode,
     })
 }
 
+fn session_cookie_name(secure: bool) -> &'static str {
+    if secure {
+        "__Secure-better-auth.session_token"
+    } else {
+        "better-auth.session_token"
+    }
+}
+
 fn session_cookie(token: &str, secure: bool) -> String {
     format!(
-        "better-auth.session_token={token}; Path=/; HttpOnly; SameSite=Lax{}",
+        "{}={token}; Path=/; HttpOnly; SameSite=Lax{}",
+        session_cookie_name(secure),
         if secure { "; Secure" } else { "" }
     )
 }
@@ -166,7 +175,7 @@ async fn get_session(
     headers: HeaderMap,
 ) -> Result<Response, (StatusCode, Json<Value>)> {
     let db = database(&state)?;
-    let Some(token) = cookie_value(&headers, "better-auth.session_token") else {
+    let Some(token) = cookie_value(&headers, session_cookie_name(state.secure_cookies)) else {
         return Ok(Json(Value::Null).into_response());
     };
     let Some(user) = get_session_user(db.pool(), &token).await.ok().flatten() else {
@@ -193,7 +202,7 @@ async fn sign_out(
     headers: HeaderMap,
 ) -> Result<([(header::HeaderName, String); 1], Json<Value>), (StatusCode, Json<Value>)> {
     let db = database(&state)?;
-    if let Some(token) = cookie_value(&headers, "better-auth.session_token") {
+    if let Some(token) = cookie_value(&headers, session_cookie_name(state.secure_cookies)) {
         delete_session_by_token(db.pool(), &token)
             .await
             .map_err(|err| {
@@ -205,7 +214,8 @@ async fn sign_out(
             })?;
     }
     let clear = format!(
-        "better-auth.session_token=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0{}",
+        "{}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0{}",
+        session_cookie_name(state.secure_cookies),
         if state.secure_cookies { "; Secure" } else { "" }
     );
     Ok(([(header::SET_COOKIE, clear)], Json(json!({"success":true}))))
@@ -213,7 +223,7 @@ async fn sign_out(
 
 pub async fn authenticate_session(state: &AppState, headers: &HeaderMap) -> Option<String> {
     let db = state.database.as_ref()?;
-    let token = cookie_value(headers, "better-auth.session_token")?;
+    let token = cookie_value(headers, session_cookie_name(state.secure_cookies))?;
     get_session_user(db.pool(), &token)
         .await
         .ok()
@@ -228,7 +238,7 @@ pub async fn authenticate_request(
     headers: &HeaderMap,
 ) -> Option<(String, Option<String>)> {
     let db = state.database.as_ref()?;
-    if let Some(token) = cookie_value(headers, "better-auth.session_token") {
+    if let Some(token) = cookie_value(headers, session_cookie_name(state.secure_cookies)) {
         if let Ok(Some(user)) = get_session_user(db.pool(), &token).await {
             return Some((user.id, None));
         }
@@ -451,7 +461,7 @@ async fn get_auth_jwt(
     headers: HeaderMap,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
     let db = database(&state)?;
-    let Some(token) = cookie_value(&headers, "better-auth.session_token") else {
+    let Some(token) = cookie_value(&headers, session_cookie_name(state.secure_cookies)) else {
         return Err(error(
             StatusCode::UNAUTHORIZED,
             "UNAUTHORIZED",
@@ -654,4 +664,23 @@ pub fn auth_router() -> Router<AppState> {
             )),
         )
         .route("/api/auth/ticket", get(plugin_ticket))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::session_cookie;
+
+    #[test]
+    fn secure_session_cookie_uses_better_auth_prefix() {
+        let cookie = session_cookie("token", true);
+        assert!(cookie.starts_with("__Secure-better-auth.session_token=token;"));
+        assert!(cookie.contains("; Secure"));
+    }
+
+    #[test]
+    fn insecure_session_cookie_uses_plain_prefix() {
+        let cookie = session_cookie("token", false);
+        assert!(cookie.starts_with("better-auth.session_token=token;"));
+        assert!(!cookie.contains("; Secure"));
+    }
 }

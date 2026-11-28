@@ -335,8 +335,14 @@ pub fn parse_cboe_daily_options_statistics(
             properties.insert("valueKind".into(), json!("options-sentiment-ratio"));
             properties.insert("exactVolumePutCallRatio".into(), json!(exact_volume_ratio));
             properties.insert("volumeTotal".into(), json!(volume_total));
+            let key_ratio =
+                if volume_total == Some(0.0) || (volume_total.is_none() && value == Some(0.0)) {
+                    None
+                } else {
+                    exact_volume_ratio.or(value)
+                };
             properties.insert("keyLevels".into(), json!([
-                {"type":"put-call-ratio","label":name,"value":exact_volume_ratio.or(value)},
+                {"type":"put-call-ratio","label":name,"value":key_ratio},
                 {"type":"balanced-threshold","label":"Balanced positioning threshold","value":1.0},
                 {"type":"call-heavy-threshold","label":"Call-heavy positioning threshold","value":0.8},
             ]));
@@ -442,5 +448,6 @@ mod tests {
             ratio.properties["marketStructureAnalysis"]["positioningBias"],
             json!("no-volume")
         );
+        assert_eq!(ratio.properties["keyLevels"][0]["value"], json!(null));
     }
 }

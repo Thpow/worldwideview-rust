@@ -420,6 +420,23 @@ def elexon_power_price_source():
     )
 
 
+def elexon_system_prices_source():
+    return contextualize(
+        manifest(
+            "earth.elexon-gb-system-prices", "Elexon GB Energy System Prices",
+            "Official Elexon Great Britain balancing-system Sell and Buy Prices with net imbalance volume, accepted offer/bid volumes, scarcity/defaulting flags, settlement-period key levels, and market-structure analysis for UK power and gas trading correlation.",
+            "energy", "https://data.elexon.co.uk/bmrs/api/v1/balancing/settlement/system-prices/{elexon-settlement-date}", "elexon-system-prices", 900000,
+            "#fb923c", 2,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/json"},
+            homepage="https://bmrs.elexon.co.uk/system-prices",
+            license_name="Elexon public market data",
+        ),
+        "Great Britain balancing market", 51.507, -0.128, "power-markets", "energy",
+        ["power", "electricity", "system-price", "balancing-market", "united-kingdom", "natural-gas", "energy-trading"],
+        ["earth.elexon-uk-power-market-index", "earth.eia-weekly-natural-gas-storage", "earth.nyiso-real-time-power-prices", "earth.gdelt-global-news-events"],
+    )
+
+
 def cboe_daily_options_statistics_source():
     return contextualize(
         manifest(
@@ -1082,6 +1099,7 @@ NEWS_AND_TRADING_SOURCES.append(finra_short_volume_source())
 NEWS_AND_TRADING_SOURCES.append(caiso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(nyiso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(elexon_power_price_source())
+NEWS_AND_TRADING_SOURCES.append(elexon_system_prices_source())
 
 
 

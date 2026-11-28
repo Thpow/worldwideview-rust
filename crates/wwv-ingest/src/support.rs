@@ -2,6 +2,7 @@ use crate::{EntitySource, IngestError};
 use async_trait::async_trait;
 use chrono::{DateTime, Datelike, NaiveDate, NaiveDateTime, TimeZone, Utc};
 use chrono_tz::America::New_York;
+use chrono_tz::Europe::London;
 use serde_json::{Map, Value};
 use std::borrow::Cow;
 use std::sync::{Arc, OnceLock};
@@ -157,6 +158,43 @@ impl HttpSource {
         }))
     }
 
+    async fn fetch_elexon_system_prices_bytes(&self) -> Result<Vec<u8>, IngestError> {
+        let mut date = London
+            .from_utc_datetime(&Utc::now().naive_utc())
+            .date_naive();
+        let mut empty_fallback = None;
+        let mut last_error = None;
+        for _ in 0..3 {
+            let url = self.url.replace(
+                "{elexon-settlement-date}",
+                &date.format("%Y-%m-%d").to_string(),
+            );
+            match self.fetch_bytes(&url).await {
+                Ok(bytes) => {
+                    let has_rows = serde_json::from_slice::<Value>(&bytes)
+                        .ok()
+                        .and_then(|payload| payload.get("data").cloned())
+                        .and_then(|data| data.as_array().map(|rows| !rows.is_empty()))
+                        .unwrap_or(false);
+                    if has_rows {
+                        return Ok(bytes);
+                    }
+                    if empty_fallback.is_none() {
+                        empty_fallback = Some(bytes);
+                    }
+                }
+                Err(error) => last_error = Some(error),
+            }
+            date -= chrono::Duration::days(1);
+        }
+        if let Some(bytes) = empty_fallback {
+            return Ok(bytes);
+        }
+        Err(last_error.unwrap_or_else(|| {
+            IngestError::Malformed("no recent Elexon system-price data was available".into())
+        }))
+    }
+
     async fn fetch_nyiso_lbmp_bytes(&self) -> Result<Vec<u8>, IngestError> {
         let mut date = New_York
             .from_utc_datetime(&Utc::now().naive_utc())
@@ -290,6 +328,9 @@ impl EntitySource for HttpSource {
             }
         } else if format == "finra-short-volume" && self.url.contains("{finra-short-volume-date}") {
             self.fetch_finra_short_volume_bytes().await?
+        } else if format == "elexon-system-prices" && self.url.contains("{elexon-settlement-date}")
+        {
+            self.fetch_elexon_system_prices_bytes().await?
         } else if format == "nyiso-lbmp" && self.url.contains("{nyiso-date}") {
             self.fetch_nyiso_lbmp_bytes().await?
         } else {

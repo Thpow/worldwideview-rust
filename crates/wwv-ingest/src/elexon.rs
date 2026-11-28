@@ -494,6 +494,302 @@ pub fn parse_elexon_system_prices(
     entities
 }
 
+#[derive(Deserialize)]
+struct GenerationPayload {
+    #[serde(default)]
+    data: Vec<GenerationRow>,
+}
+
+#[derive(Clone, Deserialize)]
+struct GenerationRow {
+    #[serde(rename = "publishTime", default)]
+    publish_time: Option<String>,
+    #[serde(rename = "startTime")]
+    start_time: String,
+    #[serde(rename = "settlementDate", default)]
+    settlement_date: String,
+    #[serde(rename = "settlementPeriod", default)]
+    settlement_period: u32,
+    #[serde(rename = "fuelType")]
+    fuel_type: String,
+    generation: f64,
+}
+
+fn fuel_type_name(fuel_type: &str) -> String {
+    match fuel_type {
+        "BIOMASS" => "Biomass".into(),
+        "CCGT" => "Combined-Cycle Gas Turbine".into(),
+        "COAL" => "Coal".into(),
+        "INTELEC" => "ElecLink Interconnector".into(),
+        "INTEW" => "East-West Interconnector".into(),
+        "INTFR" => "France Interconnector (IFA)".into(),
+        "INTGRNL" => "Greenlink Interconnector".into(),
+        "INTIFA2" => "IFA2 Interconnector".into(),
+        "INTIRL" => "Ireland Interconnector".into(),
+        "INTNED" => "Netherlands Interconnector".into(),
+        "INTNEM" => "Nemo Link Interconnector".into(),
+        "INTNSL" => "North Sea Link Interconnector".into(),
+        "INTVKL" => "Viking Link Interconnector".into(),
+        "NPSHYD" => "Non-Pumped Storage Hydro".into(),
+        "NUCLEAR" => "Nuclear".into(),
+        "OCGT" => "Open-Cycle Gas Turbine".into(),
+        "OIL" => "Oil".into(),
+        "OTHER" => "Other generation".into(),
+        "PS" => "Pumped Storage".into(),
+        "SOLAR" => "Solar".into(),
+        "WIND" => "Wind".into(),
+        other => other
+            .chars()
+            .enumerate()
+            .map(|(index, c)| {
+                if index == 0 {
+                    c.to_ascii_uppercase()
+                } else {
+                    c.to_ascii_lowercase()
+                }
+            })
+            .collect(),
+    }
+}
+
+fn fuel_category(fuel_type: &str) -> &'static str {
+    match fuel_type {
+        "CCGT" | "OCGT" => "gas-fired-generation",
+        "COAL" => "coal-fired-generation",
+        "OIL" => "oil-fired-generation",
+        "NUCLEAR" => "nuclear-generation",
+        "WIND" => "wind-generation",
+        "SOLAR" => "solar-generation",
+        "NPSHYD" => "hydro-generation",
+        "BIOMASS" => "biomass-generation",
+        "PS" => "pumped-storage",
+        _ if fuel_type.starts_with("INT") => "interconnector-flow",
+        _ => "other-generation",
+    }
+}
+
+fn generation_operating_state(fuel_type: &str, generation: f64) -> &'static str {
+    if fuel_type.starts_with("INT") {
+        if generation > 0.0 {
+            "importing-to-great-britain"
+        } else if generation < 0.0 {
+            "exporting-from-great-britain"
+        } else {
+            "no-flow"
+        }
+    } else if fuel_type == "PS" {
+        if generation > 0.0 {
+            "generating"
+        } else if generation < 0.0 {
+            "pumping"
+        } else {
+            "idle"
+        }
+    } else if generation > 0.0 {
+        "generating"
+    } else if generation < 0.0 {
+        "net-consuming"
+    } else {
+        "no-output"
+    }
+}
+
+pub fn parse_elexon_generation_mix(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) {
+        return vec![];
+    }
+    let Ok(payload) = serde_json::from_slice::<GenerationPayload>(bytes) else {
+        return vec![];
+    };
+    let mut fuels: HashMap<String, Vec<(DateTime<Utc>, GenerationRow)>> = HashMap::new();
+    let mut net_generation_by_time: HashMap<DateTime<Utc>, f64> = HashMap::new();
+    for row in payload.data {
+        let Some(timestamp) = parse_time(&row.start_time) else {
+            continue;
+        };
+        *net_generation_by_time.entry(timestamp).or_insert(0.0) += row.generation;
+        fuels
+            .entry(row.fuel_type.clone())
+            .or_default()
+            .push((timestamp, row));
+    }
+
+    let mut fuel_types = fuels.keys().cloned().collect::<Vec<_>>();
+    fuel_types.sort();
+    let mut entities = Vec::new();
+    for fuel_type in fuel_types {
+        let Some(rows) = fuels.get_mut(&fuel_type) else {
+            continue;
+        };
+        rows.sort_by_key(|(timestamp, _)| *timestamp);
+        rows.dedup_by_key(|(timestamp, _)| *timestamp);
+        if let Some(latest_date) = rows.last().map(|(timestamp, _)| timestamp.date_naive()) {
+            rows.retain(|(timestamp, _)| timestamp.date_naive() == latest_date);
+        }
+        let Some((latest_timestamp, latest_row)) = rows.last() else {
+            continue;
+        };
+        let latest_generation = latest_row.generation;
+        let first_generation = rows
+            .first()
+            .map(|(_, row)| row.generation)
+            .unwrap_or(latest_generation);
+        let values = rows
+            .iter()
+            .map(|(_, row)| row.generation)
+            .collect::<Vec<_>>();
+        let day_low = values.iter().copied().reduce(f64::min);
+        let day_high = values.iter().copied().reduce(f64::max);
+        let day_midpoint = day_low.zip(day_high).map(|(low, high)| (low + high) / 2.0);
+        let day_range = day_low.zip(day_high).map(|(low, high)| high - low);
+        let day_average =
+            (!values.is_empty()).then_some(values.iter().sum::<f64>() / values.len() as f64);
+        let range_position = day_low
+            .zip(day_range)
+            .and_then(|(low, range)| (range > 0.0).then_some((latest_generation - low) / range));
+        let generation_change = latest_generation - first_generation;
+        let generation_change_pct =
+            (first_generation != 0.0).then_some(generation_change / first_generation.abs());
+        let trend_state = if rows.len() < 3 {
+            "insufficient-history"
+        } else if range_position.is_some_and(|position| position > 0.75) && generation_change > 0.0
+        {
+            "output-strengthening"
+        } else if range_position.is_some_and(|position| position < 0.25) && generation_change < 0.0
+        {
+            "output-weakening"
+        } else if day_range.is_some_and(|range| generation_change.abs() <= range * 0.15) {
+            "range-bound"
+        } else if generation_change > 0.0 {
+            "output-recovering"
+        } else {
+            "output-fading"
+        };
+        let net_generation_total = net_generation_by_time.get(latest_timestamp).copied();
+        let net_generation_share_pct = net_generation_total
+            .and_then(|total| (total != 0.0).then_some(latest_generation / total * 100.0));
+        let category = fuel_category(&fuel_type);
+        let fuel_name = fuel_type_name(&fuel_type);
+        let display_name = if category == "interconnector-flow" {
+            format!("{fuel_name} GB Flow")
+        } else {
+            format!("{fuel_name} GB Generation")
+        };
+        let operating_state = generation_operating_state(&fuel_type, latest_generation);
+        let interpretation = if category == "interconnector-flow" {
+            "Positive generation represents net imports into Great Britain and negative generation represents net exports; interconnector flows affect UK power prices, gas demand, and cross-border energy correlation."
+        } else if fuel_type == "PS" {
+            "Positive generation represents pumped-storage discharge and negative generation represents pumping consumption; the shape of storage dispatch is a short-term power-price signal."
+        } else {
+            "Nationally aggregated generation output by fuel type is a physical supply signal for UK power prices, natural-gas demand, renewable-curtailment risk, and energy-market news correlation."
+        };
+        let mut entity = entity_with_context(
+            slug(&fuel_type),
+            plugin_id,
+            context,
+            *latest_timestamp,
+            display_name.clone(),
+        );
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-generation-mix"));
+        properties.insert("market".into(), json!("GB electricity generation mix"));
+        properties.insert("fuelType".into(), json!(fuel_type));
+        properties.insert("fuelName".into(), json!(fuel_name));
+        properties.insert("fuelCategory".into(), json!(category));
+        properties.insert("operatingState".into(), json!(operating_state));
+        properties.insert("settlementDate".into(), json!(latest_row.settlement_date));
+        properties.insert(
+            "settlementPeriod".into(),
+            json!(latest_row.settlement_period),
+        );
+        properties.insert("publishTime".into(), json!(latest_row.publish_time));
+        properties.insert("currentGenerationMw".into(), json!(latest_generation));
+        properties.insert("generationUnit".into(), json!("MW"));
+        properties.insert("netGenerationTotalMw".into(), json!(net_generation_total));
+        properties.insert(
+            "shareOfNetGenerationPct".into(),
+            json!(net_generation_share_pct),
+        );
+        properties.insert("utcDayOpenGenerationMw".into(), json!(first_generation));
+        properties.insert("utcDayLowGenerationMw".into(), json!(day_low));
+        properties.insert("utcDayHighGenerationMw".into(), json!(day_high));
+        properties.insert("utcDayAverageGenerationMw".into(), json!(day_average));
+        properties.insert("generationChangeMw".into(), json!(generation_change));
+        properties.insert("generationChangePct".into(), json!(generation_change_pct));
+        properties.insert("utcDayRangePosition".into(), json!(range_position));
+        properties.insert("observationCount".into(), json!(rows.len()));
+        properties.insert(
+            "keyLevels".into(),
+            json!([
+                {"type":"utc-day-low","label":"UTC day low generation","value":day_low,"unit":"MW"},
+                {"type":"utc-day-midpoint","label":"UTC day midpoint generation","value":day_midpoint,"unit":"MW"},
+                {"type":"utc-day-average","label":"UTC day average generation","value":day_average,"unit":"MW"},
+                {"type":"latest-generation","label":"Latest generation","value":latest_generation,"unit":"MW"},
+                {"type":"utc-day-high","label":"UTC day high generation","value":day_high,"unit":"MW"}
+            ]),
+        );
+        properties.insert(
+            "marketStructureAnalysis".into(),
+            json!({
+                "alias":"MSA",
+                "scope":"Elexon GB generation output by fuel type",
+                "trendState":trend_state,
+                "supportLevel":day_low,
+                "resistanceLevel":day_high,
+                "midpointLevel":day_midpoint,
+                "averageLevel":day_average,
+                "rangePosition":range_position,
+                "momentum":generation_change,
+                "operatingState":operating_state,
+                "interpretation":interpretation
+            }),
+        );
+        properties.insert(
+            "timestampMeaning".into(),
+            json!("Start time in UTC of the five-minute generation averaging interval reported by Elexon; rows are published at five-minute intervals."),
+        );
+        properties.insert(
+            "locationName".into(),
+            json!("Great Britain electricity generation fleet"),
+        );
+        properties.insert("locationType".into(), json!("power-generation-mix"));
+        properties.insert("isEventLocation".into(), json!(false));
+        properties.insert(
+            "geographicMeaning".into(),
+            json!("Coordinates anchor nationally aggregated Great Britain generation in London; they do not represent a particular power plant, interconnector landing point, or substation."),
+        );
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:gb-generation-mix"));
+            keys.push(json!(format!("power-fuel:{}", slug(&fuel_type))));
+            keys.push(json!("region:great-britain"));
+            if matches!(fuel_type.as_str(), "CCGT" | "OCGT") {
+                keys.push(json!("energy:natural-gas-demand"));
+            }
+            if matches!(fuel_type.as_str(), "WIND" | "SOLAR" | "NPSHYD") {
+                keys.push(json!("weather:renewable-generation"));
+            }
+            if category == "interconnector-flow" {
+                keys.push(json!("market:cross-border-power"));
+            }
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities.truncate(limit);
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -612,5 +908,45 @@ mod tests {
             .find(|entity| entity.properties["priceSide"] == json!("buy"))
             .unwrap();
         assert_eq!(buy.properties["settlementDayLow"], json!(110.0));
+    }
+
+    #[test]
+    fn parses_generation_mix_levels_shares_and_operating_states() {
+        let data = br#"{"data":[
+            {"publishTime":"2026-11-28T00:00:00Z","startTime":"2026-11-27T23:55:00Z","settlementDate":"2026-11-27","settlementPeriod":48,"fuelType":"WIND","generation":90.0},
+            {"publishTime":"2026-11-28T00:05:00Z","startTime":"2026-11-28T00:00:00Z","settlementDate":"2026-11-28","settlementPeriod":1,"fuelType":"WIND","generation":100.0},
+            {"publishTime":"2026-11-28T00:05:00Z","startTime":"2026-11-28T00:00:00Z","settlementDate":"2026-11-28","settlementPeriod":1,"fuelType":"CCGT","generation":300.0},
+            {"publishTime":"2026-11-28T00:10:00Z","startTime":"2026-11-28T00:05:00Z","settlementDate":"2026-11-28","settlementPeriod":1,"fuelType":"WIND","generation":120.0},
+            {"publishTime":"2026-11-28T00:10:00Z","startTime":"2026-11-28T00:05:00Z","settlementDate":"2026-11-28","settlementPeriod":1,"fuelType":"CCGT","generation":280.0},
+            {"publishTime":"2026-11-28T00:10:00Z","startTime":"2026-11-28T00:05:00Z","settlementDate":"2026-11-28","settlementPeriod":1,"fuelType":"PS","generation":-50.0},
+            {"publishTime":"2026-11-28T00:10:00Z","startTime":"2026-11-28T00:05:00Z","settlementDate":"2026-11-28","settlementPeriod":1,"fuelType":"INTFR","generation":-100.0}
+        ]}"#;
+        let entities = parse_elexon_generation_mix(data, "test", &ctx(), 20);
+        assert_eq!(entities.len(), 4);
+        let wind = entities
+            .iter()
+            .find(|entity| entity.properties["fuelType"] == json!("WIND"))
+            .unwrap();
+        assert_eq!(wind.properties["currentGenerationMw"], json!(120.0));
+        assert_eq!(wind.properties["utcDayLowGenerationMw"], json!(100.0));
+        assert_eq!(wind.properties["utcDayHighGenerationMw"], json!(120.0));
+        assert_eq!(wind.properties["generationChangePct"], json!(0.2));
+        assert_eq!(
+            wind.properties["shareOfNetGenerationPct"],
+            json!(120.0 / 250.0 * 100.0)
+        );
+        let storage = entities
+            .iter()
+            .find(|entity| entity.properties["fuelType"] == json!("PS"))
+            .unwrap();
+        assert_eq!(storage.properties["operatingState"], json!("pumping"));
+        let interconnector = entities
+            .iter()
+            .find(|entity| entity.properties["fuelType"] == json!("INTFR"))
+            .unwrap();
+        assert_eq!(
+            interconnector.properties["operatingState"],
+            json!("exporting-from-great-britain")
+        );
     }
 }

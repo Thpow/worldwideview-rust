@@ -158,17 +158,24 @@ impl HttpSource {
         }))
     }
 
-    async fn fetch_elexon_system_prices_bytes(&self) -> Result<Vec<u8>, IngestError> {
-        let mut date = London
-            .from_utc_datetime(&Utc::now().naive_utc())
-            .date_naive();
+    async fn fetch_elexon_json_with_fallback(
+        &self,
+        placeholder: &str,
+        use_london_settlement_date: bool,
+    ) -> Result<Vec<u8>, IngestError> {
+        let mut date = if use_london_settlement_date {
+            London
+                .from_utc_datetime(&Utc::now().naive_utc())
+                .date_naive()
+        } else {
+            Utc::now().date_naive()
+        };
         let mut empty_fallback = None;
         let mut last_error = None;
         for _ in 0..3 {
-            let url = self.url.replace(
-                "{elexon-settlement-date}",
-                &date.format("%Y-%m-%d").to_string(),
-            );
+            let url = self
+                .url
+                .replace(placeholder, &date.format("%Y-%m-%d").to_string());
             match self.fetch_bytes(&url).await {
                 Ok(bytes) => {
                     let has_rows = serde_json::from_slice::<Value>(&bytes)
@@ -191,8 +198,18 @@ impl HttpSource {
             return Ok(bytes);
         }
         Err(last_error.unwrap_or_else(|| {
-            IngestError::Malformed("no recent Elexon system-price data was available".into())
+            IngestError::Malformed("no recent Elexon data was available".into())
         }))
+    }
+
+    async fn fetch_elexon_system_prices_bytes(&self) -> Result<Vec<u8>, IngestError> {
+        self.fetch_elexon_json_with_fallback("{elexon-settlement-date}", true)
+            .await
+    }
+
+    async fn fetch_elexon_generation_bytes(&self) -> Result<Vec<u8>, IngestError> {
+        self.fetch_elexon_json_with_fallback("{elexon-publish-date}", false)
+            .await
     }
 
     async fn fetch_nyiso_lbmp_bytes(&self) -> Result<Vec<u8>, IngestError> {
@@ -331,6 +348,8 @@ impl EntitySource for HttpSource {
         } else if format == "elexon-system-prices" && self.url.contains("{elexon-settlement-date}")
         {
             self.fetch_elexon_system_prices_bytes().await?
+        } else if format == "elexon-generation-mix" && self.url.contains("{elexon-publish-date}") {
+            self.fetch_elexon_generation_bytes().await?
         } else if format == "nyiso-lbmp" && self.url.contains("{nyiso-date}") {
             self.fetch_nyiso_lbmp_bytes().await?
         } else {

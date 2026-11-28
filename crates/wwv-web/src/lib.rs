@@ -267,6 +267,7 @@ struct FrontendState {
     floating_drag: Option<(String, bool, f64, f64)>,
     floating_stream_playing: BTreeSet<String>,
     mounted_bottom_panel: Option<String>,
+    session_user_role: Option<String>,
 }
 
 impl FrontendState {
@@ -636,9 +637,14 @@ fn runtime_edition() -> String {
         .unwrap_or_else(|| "local".into())
 }
 
+fn is_demo_admin_role(role: Option<&str>) -> bool {
+    matches!(role, Some("demo-admin") | Some("admin"))
+}
+
 fn render_timeline(state: &FrontendState) {
     let playback = state.store.is_playback_mode;
-    let history_enabled = runtime_edition() != "demo";
+    let history_enabled =
+        runtime_edition() != "demo" || is_demo_admin_role(state.session_user_role.as_deref());
     if let Some(label) = document().get_element_by_id("playbackModeLabel") {
         if history_enabled {
             let _ = label.remove_attribute("hidden");
@@ -6627,9 +6633,20 @@ fn update_auth_ui(session: Option<&Value>) {
     set_hidden("authPanel", session.is_some());
 }
 
-async fn refresh_session_ui() {
+fn apply_auth_session(state: &Rc<RefCell<FrontendState>>, session: Option<&Value>) {
+    let role = session
+        .and_then(|session| session.get("user"))
+        .and_then(|user| user.get("role"))
+        .and_then(Value::as_str)
+        .map(str::to_owned);
+    state.borrow_mut().session_user_role = role;
+    update_auth_ui(session);
+    render_timeline(&state.borrow());
+}
+
+async fn refresh_session_ui(state: Rc<RefCell<FrontendState>>) {
     if let Ok(value) = fetch_json("/api/ba/get-session").await {
-        update_auth_ui(if value.is_null() { None } else { Some(&value) });
+        apply_auth_session(&state, if value.is_null() { None } else { Some(&value) });
     }
 }
 
@@ -6654,9 +6671,12 @@ fn submit_auth(state: Rc<RefCell<FrontendState>>, session_id: String, sign_up: b
         match post_json(url, body).await {
             Ok(value) => {
                 set_text("authMessage", "");
-                update_auth_ui(Some(
-                    &serde_json::json!({"user":value.get("user").cloned().unwrap_or(Value::Null)}),
-                ));
+                apply_auth_session(
+                    &state,
+                    Some(
+                        &serde_json::json!({"user":value.get("user").cloned().unwrap_or(Value::Null)}),
+                    ),
+                );
                 push_globe_state(state, session_id).await;
             }
             Err(error) => set_text("authMessage", &error),
@@ -6664,17 +6684,19 @@ fn submit_auth(state: Rc<RefCell<FrontendState>>, session_id: String, sign_up: b
     });
 }
 
-fn wire_sign_out() {
+fn wire_sign_out(state: &Rc<RefCell<FrontendState>>) {
     let Some(button) = document()
         .get_element_by_id("signOutButton")
         .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
     else {
         return;
     };
+    let click_state = state.clone();
     let onclick = Closure::<dyn FnMut()>::new(move || {
+        let click_state = click_state.clone();
         spawn_local(async move {
             let _ = post_json("/api/ba/sign-out", json!({})).await;
-            update_auth_ui(None);
+            apply_auth_session(&click_state, None);
             set_hidden("authPanel", false);
         });
     });
@@ -6792,7 +6814,8 @@ fn wire_auth(state: &Rc<RefCell<FrontendState>>, session_id: &str) {
             onclick.forget();
         }
     }
-    spawn_local(async move { refresh_session_ui().await });
+    let refresh_state = state.clone();
+    spawn_local(async move { refresh_session_ui(refresh_state).await });
 }
 
 async fn publish_mcp_catalog(
@@ -10802,7 +10825,7 @@ pub fn start() {
     connect_command_stream(state.clone(), session_id.clone());
     schedule_mcp_relay(session_id.clone());
     wire_auth(&state, &session_id);
-    wire_sign_out();
+    wire_sign_out(&state);
     wire_keys_modal();
     if let Some(storage) =
         web_sys::window().and_then(|window| window.local_storage().ok().flatten())

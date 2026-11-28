@@ -518,6 +518,44 @@ pub async fn organization_name_by_id(
         .await
 }
 
+/// Atomically activate a provisioned cloud user, translated from upstream
+/// `activateProvisionedAccount`'s Prisma transaction.
+pub async fn activate_provisioned_user(
+    pool: &PgPool,
+    user_id: &str,
+    name: &str,
+    email: &str,
+    password_hash: &str,
+) -> Result<(), sqlx::Error> {
+    let mut tx = pool.begin().await?;
+    sqlx::query(
+        r#"UPDATE "user" SET name=$2,email=$3,"emailVerified"=true,"updatedAt"=now() WHERE id=$1"#,
+    )
+    .bind(user_id)
+    .bind(name)
+    .bind(email)
+    .execute(&mut *tx)
+    .await?;
+    let updated = sqlx::query(
+        r#"UPDATE account SET password=$2 WHERE "userId"=$1 AND "providerId"='credential'"#,
+    )
+    .bind(user_id)
+    .bind(password_hash)
+    .execute(&mut *tx)
+    .await?
+    .rows_affected();
+    if updated == 0 {
+        sqlx::query(r#"INSERT INTO account (id,"userId","accountId","providerId",password) VALUES ($1,$2,$3,'credential',$4)"#)
+            .bind(Uuid::new_v4().to_string())
+            .bind(user_id)
+            .bind(email)
+            .bind(password_hash)
+            .execute(&mut *tx)
+            .await?;
+    }
+    tx.commit().await
+}
+
 pub async fn activate_credential_account(
     pool: &PgPool,
     user_id: &str,

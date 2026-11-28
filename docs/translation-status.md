@@ -316,3 +316,4 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - PostgreSQL-backed auth integration, browser shell parity, API, load, and security smoke harnesses now exist and pass locally; broader load profiles, deeper accessibility/browser matrices, comprehensive security review, and exhaustive end-to-end parity coverage remain incomplete.
 
 Do not make this repository public until these gaps are closed or explicitly accepted and the full parity validation passes.
+- Translated the upstream login/setup surfaces into the Rust/WASM shell, including safe post-login redirects, first-run manual admin creation, setup-page auto-seeding, cloud token validation/activation, atomic provisioned-user updates, and upstream auth-page copy/styling.

@@ -375,6 +375,44 @@ pub async fn seed_initial_admin(
     Ok(true)
 }
 
+/// Create the first interactive admin account translated from upstream
+/// `createAdminAccount`. Returns `false` when any user already exists.
+pub async fn create_initial_admin_user(
+    pool: &PgPool,
+    name: &str,
+    email: &str,
+    password: &str,
+    role: &str,
+) -> Result<bool, CredentialError> {
+    if count_users(pool).await? > 0 {
+        return Ok(false);
+    }
+    let password_hash = hash_password(password)?;
+    let user_id = Uuid::new_v4().to_string();
+    let account_id = Uuid::new_v4().to_string();
+    let mut tx = pool.begin().await?;
+    sqlx::query(
+        r#"INSERT INTO "user" (id,name,email,"emailVerified",role) VALUES ($1,$2,$3,false,$4)"#,
+    )
+    .bind(&user_id)
+    .bind(name)
+    .bind(email)
+    .bind(role)
+    .execute(&mut *tx)
+    .await?;
+    sqlx::query(
+        r#"INSERT INTO account (id,"userId","accountId","providerId",password) VALUES ($1,$2,$3,'credential',$4)"#,
+    )
+    .bind(account_id)
+    .bind(&user_id)
+    .bind(email)
+    .bind(password_hash)
+    .execute(&mut *tx)
+    .await?;
+    tx.commit().await?;
+    Ok(true)
+}
+
 /// Demo login-page seeding translated from upstream `seedDemoAdminIfNeeded`.
 /// Unlike generic first-run setup, this is keyed by the fixed demo admin email
 /// and uses only the legacy demo-secret environment variable.

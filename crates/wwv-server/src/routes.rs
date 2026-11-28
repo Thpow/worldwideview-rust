@@ -35,7 +35,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::time::Duration;
 use tower::Layer as _;
-use tower_http::services::ServeDir;
+use tower_http::services::{ServeDir, ServeFile};
 use tower_http::set_header::SetResponseHeaderLayer;
 use tower_http::trace::TraceLayer;
 use wwv_core::globe_command::is_valid_globe_command;
@@ -135,7 +135,7 @@ pub fn router(state: AppState) -> Router {
                         header::CACHE_CONTROL,
                         HeaderValue::from_static("no-cache"),
                     )
-                    .layer(ServeDir::new("web")),
+                    .layer(ServeDir::new("web").fallback(ServeFile::new("web/index.html"))),
                 )
                 .layer(TraceLayer::new_for_http()),
         )

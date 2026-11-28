@@ -6622,6 +6622,363 @@ fn input_value(id: &str) -> String {
         .unwrap_or_default()
 }
 
+fn current_path() -> String {
+    web_sys::window()
+        .and_then(|window| window.location().pathname().ok())
+        .unwrap_or_else(|| "/".into())
+}
+
+fn query_param(name: &str) -> Option<String> {
+    let search = web_sys::window()?.location().search().ok()?;
+    for pair in search.trim_start_matches('?').split('&') {
+        let Some((key, value)) = pair.split_once('=') else {
+            continue;
+        };
+        if key == name {
+            return urlencoding::decode(value)
+                .ok()
+                .map(|value| value.into_owned());
+        }
+    }
+    None
+}
+
+fn prepare_auth_page() {
+    set_hidden("bootOverlay", true);
+    if let Some(app) = document().get_element_by_id("app") {
+        let _ = app.set_attribute("style", "display:none");
+    }
+    if let Some(body) = document().body() {
+        let _ = body.style().set_property("overflow", "auto");
+        if document().get_element_by_id("authPage").is_none() {
+            let _ = body.insert_adjacent_html("beforeend", r#"<div class="auth-page" id="authPage"><div class="auth-card" id="authCard"></div></div>"#);
+        }
+    }
+}
+
+fn set_auth_card(title: &str, subtitle: &str, content: &str) {
+    prepare_auth_page();
+    if let Some(card) = document().get_element_by_id("authCard") {
+        card.set_inner_html(&format!(
+            r#"<div class="auth-logo">W</div><h1 class="auth-title">{}</h1><p class="auth-subtitle">{}</p>{}"#,
+            escape_html(title),
+            escape_html(subtitle),
+            content
+        ));
+    }
+}
+
+fn set_auth_error(message: &str) {
+    set_text("authError", message);
+}
+
+fn set_auth_loading(button_id: &str, loading: bool, idle: &str, busy: &str) {
+    if let Some(button) = document()
+        .get_element_by_id(button_id)
+        .and_then(|element| element.dyn_into::<web_sys::HtmlButtonElement>().ok())
+    {
+        button.set_disabled(loading);
+        button.set_text_content(Some(if loading { busy } else { idle }));
+    }
+}
+
+fn wire_form_submit(id: &str, mut submit: impl FnMut() + 'static) {
+    let Some(form) = document()
+        .get_element_by_id(id)
+        .and_then(|element| element.dyn_into::<web_sys::HtmlFormElement>().ok())
+    else {
+        return;
+    };
+    let closure = Closure::<dyn FnMut(web_sys::Event)>::new(move |event: web_sys::Event| {
+        event.prevent_default();
+        submit();
+    });
+    form.set_onsubmit(Some(closure.as_ref().unchecked_ref()));
+    closure.forget();
+}
+
+fn safe_login_redirect(next: Option<String>) -> String {
+    let Some(next) = next.filter(|value| !value.is_empty()) else {
+        return "/".into();
+    };
+    if next.starts_with('/') {
+        let bytes = next.as_bytes();
+        if bytes.get(1) != Some(&b'/') && bytes.get(1) != Some(&b'\\') {
+            return next;
+        }
+    }
+    if let (Ok(parsed), Some(window)) = (url::Url::parse(&next), web_sys::window()) {
+        if let Ok(origin) = window.location().origin() {
+            if parsed.origin().ascii_serialization() == origin {
+                return next;
+            }
+        }
+    }
+    "/".into()
+}
+
+fn render_login_page() {
+    let demo = runtime_edition() == "demo";
+    let placeholder = if demo {
+        "admin@worldwideview.local"
+    } else {
+        "admin@example.com"
+    };
+    set_auth_card(
+        "Sign in to WorldWideView",
+        "Enter your credentials to continue",
+        &format!(
+            r#"<form id="loginForm" class="auth-form" method="post"><label class="auth-label" for="loginEmail">Email<input id="loginEmail" name="email" type="email" required class="auth-input" placeholder="{placeholder}" /></label><label class="auth-label" for="loginPassword">Password<input id="loginPassword" name="password" type="password" required class="auth-input" /></label><p id="authError" class="auth-error" role="alert"></p><button id="loginSubmit" type="submit" class="auth-submit">Sign In</button></form>"#
+        ),
+    );
+    let next = query_param("next");
+    wire_form_submit("loginForm", move || {
+        let redirect = safe_login_redirect(next.clone());
+        let email = input_value("loginEmail");
+        let password = input_value("loginPassword");
+        set_auth_error("");
+        set_auth_loading("loginSubmit", true, "Sign In", "Signing in...");
+        spawn_local(async move {
+            match post_json(
+                "/api/ba/sign-in/email",
+                json!({"email":email,"password":password}),
+            )
+            .await
+            {
+                Ok(_) => {
+                    if let Some(window) = web_sys::window() {
+                        let _ = window.location().set_href(&redirect);
+                    }
+                }
+                Err(error) => {
+                    let message = if error == "fetch failed" {
+                        "Could not reach the sign-in service. Check your connection and try again."
+                    } else {
+                        "Sign in failed. Check your credentials and try again."
+                    };
+                    set_auth_error(message);
+                    set_auth_loading("loginSubmit", false, "Sign In", "Signing in...");
+                }
+            }
+        });
+    });
+}
+
+fn setup_input(label: &str, id: &str, input_type: &str, placeholder: &str, extra: &str) -> String {
+    format!(
+        r#"<label class="auth-label" for="{id}">{}<input id="{id}" name="{id}" type="{input_type}" required class="auth-input" placeholder="{}" {extra}/></label>"#,
+        escape_html(label),
+        escape_html(placeholder)
+    )
+}
+
+fn render_setup_error_page(error: &str) {
+    set_auth_card(
+        "Invalid Setup Link",
+        "",
+        &format!(
+            r#"<p class="auth-error" role="alert">{}</p>"#,
+            escape_html(if error.is_empty() {
+                "This setup link is invalid or has expired."
+            } else {
+                error
+            })
+        ),
+    );
+}
+
+fn render_cloud_activation_form(token: String, email: String, name: String) {
+    let email_html = escape_html(&email);
+    let name_html = escape_html(&name);
+    set_auth_card(
+        "Activate Your Account",
+        "Set up your password to activate your WorldWideView account",
+        &format!(
+            r#"<form id="setupForm" class="auth-form" method="post">{}<label class="auth-label" for="setupEmail">Email<input id="setupEmail" name="email" type="email" required class="auth-input" value="{email_html}" readonly /></label>{}{}<p id="authError" class="auth-error" role="alert"></p><button id="setupSubmit" type="submit" class="auth-submit">Activate Account</button></form>"#,
+            setup_input(
+                "Display Name",
+                "setupName",
+                "text",
+                "Your name",
+                &format!(r#"value="{name_html}""#)
+            ),
+            setup_input(
+                "Password",
+                "setupPassword",
+                "password",
+                "Min. 8 characters",
+                r#"minlength="8""#
+            ),
+            setup_input(
+                "Confirm Password",
+                "setupConfirm",
+                "password",
+                "",
+                r#"minlength="8""#
+            )
+        ),
+    );
+    wire_form_submit("setupForm", move || {
+        let token = token.clone();
+        let name = input_value("setupName");
+        let email = input_value("setupEmail");
+        let password = input_value("setupPassword");
+        set_auth_error("");
+        set_auth_loading("setupSubmit", true, "Activate Account", "Activating...");
+        spawn_local(async move {
+            match post_json(
+                "/api/setup/activate",
+                json!({"token":token,"name":name,"email":email,"password":password}),
+            )
+            .await
+            {
+                Ok(_) => {
+                    if let Some(window) = web_sys::window() {
+                        let _ = window.location().set_href("/login");
+                    }
+                }
+                Err(error) => {
+                    set_auth_error(&error);
+                    set_auth_loading("setupSubmit", false, "Activate Account", "Activating...");
+                }
+            }
+        });
+    });
+}
+
+async fn drive_cloud_setup(token: String) {
+    match post_json("/api/setup/validate", json!({"token":token})).await {
+        Ok(value) if value.get("valid").and_then(Value::as_bool) == Some(true) => {
+            render_cloud_activation_form(
+                token,
+                value
+                    .get("email")
+                    .and_then(Value::as_str)
+                    .unwrap_or_default()
+                    .to_owned(),
+                value
+                    .get("name")
+                    .and_then(Value::as_str)
+                    .unwrap_or_default()
+                    .to_owned(),
+            );
+        }
+        Ok(_) => render_setup_error_page("This setup link is invalid or has expired."),
+        Err(error) => render_setup_error_page(&error),
+    }
+}
+
+fn render_manual_setup_form(initial_error: String) {
+    set_auth_card(
+        "Welcome to WorldWideView",
+        "Create your admin account to get started",
+        &format!(
+            r#"<form id="setupForm" class="auth-form" method="post">{}{}{}{}<p id="authError" class="auth-error" role="alert">{}</p><button id="setupSubmit" type="submit" class="auth-submit">Create Admin Account</button></form>"#,
+            setup_input("Display Name", "setupName", "text", "Admin", ""),
+            setup_input("Email", "setupEmail", "email", "admin@example.com", ""),
+            setup_input(
+                "Password",
+                "setupPassword",
+                "password",
+                "Min. 8 characters",
+                r#"minlength="8""#
+            ),
+            setup_input(
+                "Confirm Password",
+                "setupConfirm",
+                "password",
+                "",
+                r#"minlength="8""#
+            ),
+            escape_html(&initial_error)
+        ),
+    );
+    wire_form_submit("setupForm", move || {
+        let name = input_value("setupName");
+        let email = input_value("setupEmail");
+        let password = input_value("setupPassword");
+        let confirm = input_value("setupConfirm");
+        set_auth_error("");
+        set_auth_loading("setupSubmit", true, "Create Admin Account", "Creating...");
+        spawn_local(async move {
+            match post_json(
+                "/api/setup/create-admin",
+                json!({"name":name,"email":email,"password":password,"confirm":confirm}),
+            )
+            .await
+            {
+                Ok(_) => {
+                    if let Some(window) = web_sys::window() {
+                        let _ = window.location().set_href("/login");
+                    }
+                }
+                Err(error) => {
+                    set_auth_error(&error);
+                    set_auth_loading("setupSubmit", false, "Create Admin Account", "Creating...");
+                }
+            }
+        });
+    });
+}
+
+async fn drive_local_setup() {
+    match post_json("/api/setup/ensure-admin", json!({})).await {
+        Ok(value) => {
+            if value.get("seeded").and_then(Value::as_bool) == Some(true) {
+                let email = value
+                    .get("email")
+                    .and_then(Value::as_str)
+                    .unwrap_or("admin@worldwideview.local");
+                set_auth_card(
+                    "Admin Account Ready",
+                    "An admin account was auto-seeded successfully.",
+                    &format!(
+                        r#"<p class="auth-note">Sign in with <strong>{}</strong> and the configured admin password.</p><a href="/login" class="auth-link">Go to Login</a>"#,
+                        escape_html(email)
+                    ),
+                );
+            } else {
+                render_manual_setup_form(
+                    value
+                        .get("error")
+                        .and_then(Value::as_str)
+                        .unwrap_or_default()
+                        .to_owned(),
+                );
+            }
+        }
+        Err(error) => render_manual_setup_form(error),
+    }
+}
+
+fn render_setup_page() {
+    let token = query_param("token");
+    if let Some(token) = token.clone().filter(|value| !value.is_empty()) {
+        prepare_auth_page();
+        if let Some(card) = document().get_element_by_id("authCard") {
+            card.set_inner_html(r#"<p class="auth-subtitle">Validating setup link...</p>"#);
+        }
+        spawn_local(async move { drive_cloud_setup(token).await });
+    } else {
+        set_auth_card("Welcome to WorldWideView", "Checking setup state...", "");
+        spawn_local(async move { drive_local_setup().await });
+    }
+}
+
+fn render_auth_route_page() -> bool {
+    match current_path().as_str() {
+        "/login" => {
+            render_login_page();
+            true
+        }
+        "/setup" => {
+            render_setup_page();
+            true
+        }
+        _ => false,
+    }
+}
+
 fn update_auth_ui(session: Option<&Value>) {
     let label = session
         .and_then(|session| session.get("user"))
@@ -10625,6 +10982,9 @@ pub fn agent_action(action: JsValue) {
 
 #[wasm_bindgen(start)]
 pub fn start() {
+    if render_auth_route_page() {
+        return;
+    }
     init_globe();
     let state = Rc::new(RefCell::new(FrontendState::default()));
     if is_mobile_viewport() {

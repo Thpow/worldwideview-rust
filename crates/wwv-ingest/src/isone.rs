@@ -1826,6 +1826,8 @@ pub fn parse_isone_dispatch_fuel_mix(
             .map(|row| latest.generation_mw - row.generation_mw);
         let trend_state = if latest.marginal {
             "marginal-setting-fuel"
+        } else if hour_change.is_none() {
+            "output-change-unavailable"
         } else if hour_change.is_some_and(|change| change >= 250.0) {
             "rising-output"
         } else if hour_change.is_some_and(|change| change <= -250.0) {
@@ -2068,6 +2070,10 @@ T,5 lines
         assert_eq!(
             entities[0].properties["oneHourGenerationChangeMw"],
             json!(null)
+        );
+        assert_eq!(
+            entities[0].properties["trendState"],
+            json!("output-change-unavailable")
         );
     }
 

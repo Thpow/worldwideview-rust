@@ -746,6 +746,14 @@ async fn get_session(
     Ok(response)
 }
 
+async fn post_get_session_without_defer() -> (StatusCode, Json<Value>) {
+    error(
+        StatusCode::METHOD_NOT_ALLOWED,
+        "METHOD_NOT_ALLOWED_DEFER_SESSION_REQUIRED",
+        "POST method requires deferSessionRefresh to be enabled in session config",
+    )
+}
+
 async fn sign_out(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -4694,7 +4702,10 @@ pub fn auth_router() -> Router<AppState> {
         .route("/api/ba/sign-up/email", post(sign_up_email))
         .route("/api/ba/sign-in/email", post(sign_in_email))
         .route("/api/auth/migrate-legacy", post(migrate_legacy_account))
-        .route("/api/ba/get-session", get(get_session))
+        .route(
+            "/api/ba/get-session",
+            get(get_session).post(post_get_session_without_defer),
+        )
         .route("/api/ba/sign-out", post(sign_out))
         .route("/api/ba/change-password", post(change_password))
         .route("/api/ba/list-sessions", get(list_sessions))

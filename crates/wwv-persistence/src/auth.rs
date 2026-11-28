@@ -665,7 +665,7 @@ pub async fn delete_user_api_key(
 
 #[cfg(test)]
 mod password_strength_tests {
-    use super::evaluate_password_strength;
+    use super::{evaluate_password_strength, hash_password, verify_password};
 
     #[test]
     fn zxcvbn_contract_scores_empty_common_and_strong_passwords() {
@@ -677,5 +677,17 @@ mod password_strength_tests {
         let (strong_score, strong_feedback) = evaluate_password_strength("vX7!mQ29#zL84$raP0wE");
         assert!(strong_score >= 3);
         assert_eq!(strong_feedback, "Password is strong.");
+    }
+    #[test]
+    fn better_auth_scrypt_hash_contract_and_legacy_bcrypt_verify() {
+        let hash = hash_password("vX7!mQ29#zL84$raP0wE").expect("hash");
+        let parts = hash.split(':').collect::<Vec<_>>();
+        assert_eq!(parts.len(), 2);
+        assert_eq!(parts[0].len(), 32);
+        assert_eq!(parts[1].len(), 128);
+        assert!(verify_password("vX7!mQ29#zL84$raP0wE", &hash).expect("verify"));
+        assert!(!verify_password("wrong", &hash).expect("verify wrong"));
+        let legacy = bcrypt::hash("legacy-pass-123", bcrypt::DEFAULT_COST).expect("bcrypt");
+        assert!(verify_password("legacy-pass-123", &legacy).expect("legacy verify"));
     }
 }

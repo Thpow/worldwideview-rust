@@ -1,0 +1,69 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "ercot-realtime-prices",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://www.ercot.com/api/1/services/read/dashboards/systemWidePrices.json"
+  },
+  "description": "Official ERCOT real-time fifteen-minute hub electricity settlement prices across Texas trading hubs, including hub-average benchmarks, cross-hub congestion spreads, negative-price renewable stress, operating-day key levels, volatility, and market-structure analysis for US energy trading.",
+  "format": "declarative",
+  "id": "earth.ercot-real-time-power-prices",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ERCOT Texas Energy Hub Prices",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 6
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "ERCOT Texas electricity market",
+    "anchorLatitude": 30.267,
+    "anchorLongitude": -97.743,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "ercot",
+      "texas",
+      "hub-price",
+      "natural-gas",
+      "renewables",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.ercot.com/marketinfo/prices",
+    "license": "ERCOT public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.caiso-real-time-power-prices",
+      "earth.nyiso-real-time-power-prices",
+      "earth.ieso-ontario-zonal-power-prices",
+      "earth.eia-weekly-natural-gas-storage",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

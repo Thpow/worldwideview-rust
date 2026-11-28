@@ -471,6 +471,23 @@ def ieso_power_price_source():
     )
 
 
+def ercot_power_price_source():
+    return contextualize(
+        manifest(
+            "earth.ercot-real-time-power-prices", "ERCOT Texas Energy Hub Prices",
+            "Official ERCOT real-time fifteen-minute hub electricity settlement prices across Texas trading hubs, including hub-average benchmarks, cross-hub congestion spreads, negative-price renewable stress, operating-day key levels, volatility, and market-structure analysis for US energy trading.",
+            "energy", "https://www.ercot.com/api/1/services/read/dashboards/systemWidePrices.json", "ercot-realtime-prices", 300000,
+            "#fb923c", 6,
+            headers={"user-agent": "Mozilla/5.0", "accept": "application/json"},
+            homepage="https://www.ercot.com/marketinfo/prices",
+            license_name="ERCOT public market data",
+        ),
+        "ERCOT Texas electricity market", 30.267, -97.743, "power-markets", "energy",
+        ["power", "electricity", "ercot", "texas", "hub-price", "natural-gas", "renewables", "energy-trading"],
+        ["earth.caiso-real-time-power-prices", "earth.nyiso-real-time-power-prices", "earth.ieso-ontario-zonal-power-prices", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def cboe_daily_options_statistics_source():
     return contextualize(
         manifest(
@@ -1136,6 +1153,7 @@ NEWS_AND_TRADING_SOURCES.append(elexon_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(elexon_system_prices_source())
 NEWS_AND_TRADING_SOURCES.append(elexon_generation_mix_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_power_price_source())
+NEWS_AND_TRADING_SOURCES.append(ercot_power_price_source())
 
 
 

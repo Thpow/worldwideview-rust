@@ -1,0 +1,394 @@
+use crate::support::valid_coordinates;
+use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
+use chrono::{DateTime, NaiveDate, Utc};
+use serde::Deserialize;
+use serde_json::{json, Value};
+use wwv_core::GeoEntity;
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ErcotPayload {
+    last_updated: String,
+    rt_spp_data: Vec<ErcotPriceRow>,
+}
+
+#[derive(Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ErcotPriceRow {
+    interval_ending: String,
+    dst_flag: String,
+    timestamp: String,
+    hb_bus_avg: Option<f64>,
+    hb_hub_avg: Option<f64>,
+    hb_houston: Option<f64>,
+    hb_north: Option<f64>,
+    hb_pan: Option<f64>,
+    hb_south: Option<f64>,
+    hb_west: Option<f64>,
+}
+
+impl ErcotPriceRow {
+    fn price(&self, key: &str) -> Option<f64> {
+        match key {
+            "hbBusAvg" => self.hb_bus_avg,
+            "hbHubAvg" => self.hb_hub_avg,
+            "hbHouston" => self.hb_houston,
+            "hbNorth" => self.hb_north,
+            "hbPan" => self.hb_pan,
+            "hbSouth" => self.hb_south,
+            "hbWest" => self.hb_west,
+            _ => None,
+        }
+    }
+}
+
+struct HubProfile {
+    key: &'static str,
+    slug: &'static str,
+    label: &'static str,
+    latitude: f64,
+    longitude: f64,
+    aggregate: bool,
+}
+
+const HUBS: &[HubProfile] = &[
+    HubProfile {
+        key: "hbHubAvg",
+        slug: "hub-average",
+        label: "Hub Average",
+        latitude: 30.267,
+        longitude: -97.743,
+        aggregate: true,
+    },
+    HubProfile {
+        key: "hbHouston",
+        slug: "houston-hub",
+        label: "Houston Hub",
+        latitude: 29.760,
+        longitude: -95.363,
+        aggregate: false,
+    },
+    HubProfile {
+        key: "hbNorth",
+        slug: "north-hub",
+        label: "North Hub",
+        latitude: 32.777,
+        longitude: -96.797,
+        aggregate: false,
+    },
+    HubProfile {
+        key: "hbPan",
+        slug: "panhandle-hub",
+        label: "Panhandle Hub",
+        latitude: 35.222,
+        longitude: -101.831,
+        aggregate: false,
+    },
+    HubProfile {
+        key: "hbSouth",
+        slug: "south-hub",
+        label: "South Hub",
+        latitude: 29.424,
+        longitude: -98.494,
+        aggregate: false,
+    },
+    HubProfile {
+        key: "hbWest",
+        slug: "west-hub",
+        label: "West Hub",
+        latitude: 31.997,
+        longitude: -102.078,
+        aggregate: false,
+    },
+];
+
+fn parse_ercot_timestamp(value: &str) -> Option<(DateTime<Utc>, NaiveDate)> {
+    for format in ["%Y-%m-%d %H:%M:%S%z", "%Y-%m-%d %H:%M:%S%:z"] {
+        if let Ok(timestamp) = DateTime::parse_from_str(value, format) {
+            return Some((timestamp.with_timezone(&Utc), timestamp.date_naive()));
+        }
+    }
+    None
+}
+
+pub fn parse_ercot_realtime_prices(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) {
+        return vec![];
+    }
+    let Ok(payload) = serde_json::from_slice::<ErcotPayload>(bytes) else {
+        return vec![];
+    };
+    let mut rows = payload
+        .rt_spp_data
+        .iter()
+        .filter_map(|row| {
+            parse_ercot_timestamp(&row.timestamp)
+                .map(|(timestamp, operating_date)| (timestamp, operating_date, row))
+        })
+        .collect::<Vec<_>>();
+    rows.sort_by_key(|(timestamp, _, _)| *timestamp);
+    rows.dedup_by_key(|(timestamp, _, _)| *timestamp);
+    if let Some(latest_operating_date) = rows.last().map(|(_, operating_date, _)| *operating_date) {
+        rows.retain(|(_, operating_date, _)| *operating_date == latest_operating_date);
+    }
+    let Some((latest_timestamp, operating_date, latest_row)) = rows.last().copied() else {
+        return vec![];
+    };
+
+    let hub_average = latest_row.price("hbHubAvg");
+    let latest_hub_prices = HUBS
+        .iter()
+        .filter(|hub| !hub.aggregate)
+        .filter_map(|hub| latest_row.price(hub.key).map(|price| (hub.label, price)))
+        .collect::<Vec<_>>();
+    let highest_hub = latest_hub_prices
+        .iter()
+        .max_by(|(_, left), (_, right)| left.total_cmp(right));
+    let lowest_hub = latest_hub_prices
+        .iter()
+        .min_by(|(_, left), (_, right)| left.total_cmp(right));
+    let cross_hub_spread = highest_hub
+        .zip(lowest_hub)
+        .map(|((_, high), (_, low))| high - low);
+
+    let mut entities = Vec::new();
+    for hub in HUBS {
+        let observations = rows
+            .iter()
+            .filter_map(|(timestamp, _, row)| row.price(hub.key).map(|price| (*timestamp, price)))
+            .collect::<Vec<_>>();
+        let Some((latest_observation_timestamp, latest_price)) = observations.last().copied()
+        else {
+            continue;
+        };
+        if latest_observation_timestamp != latest_timestamp {
+            continue;
+        }
+        let first_price = observations
+            .first()
+            .map(|(_, price)| *price)
+            .unwrap_or(latest_price);
+        let prices = observations
+            .iter()
+            .map(|(_, price)| *price)
+            .collect::<Vec<_>>();
+        let day_low = prices.iter().copied().reduce(f64::min);
+        let day_high = prices.iter().copied().reduce(f64::max);
+        let day_midpoint = day_low.zip(day_high).map(|(low, high)| (low + high) / 2.0);
+        let day_range = day_low.zip(day_high).map(|(low, high)| high - low);
+        let day_average =
+            (!prices.is_empty()).then_some(prices.iter().sum::<f64>() / prices.len() as f64);
+        let range_position = day_low
+            .zip(day_range)
+            .and_then(|(low, range)| (range > 0.0).then_some((latest_price - low) / range));
+        let price_change = latest_price - first_price;
+        let price_change_pct = (first_price != 0.0).then_some(price_change / first_price.abs());
+        let negative_interval_count = prices.iter().filter(|price| **price < 0.0).count();
+        let negative_interval_share_pct = (!prices.is_empty())
+            .then_some(negative_interval_count as f64 / prices.len() as f64 * 100.0);
+        let variance = day_average.map(|average| {
+            prices
+                .iter()
+                .map(|price| (price - average).powi(2))
+                .sum::<f64>()
+                / prices.len() as f64
+        });
+        let price_std_dev = variance.map(f64::sqrt);
+        let price_state = if latest_price < 0.0 {
+            "negative-price-renewable-congestion"
+        } else if latest_price == 0.0 {
+            "zero-price"
+        } else {
+            "positive-price"
+        };
+        let trend_state = if observations.len() < 3 {
+            "insufficient-history"
+        } else if range_position.is_some_and(|position| position > 0.75) && price_change > 0.0 {
+            "price-strengthening"
+        } else if range_position.is_some_and(|position| position < 0.25) && price_change < 0.0 {
+            "price-weakening"
+        } else if day_range.is_some_and(|range| price_change.abs() <= range * 0.15) {
+            "range-bound"
+        } else if price_change > 0.0 {
+            "price-recovering"
+        } else {
+            "price-fading"
+        };
+        let premium_to_hub_average = hub_average.map(|average| latest_price - average);
+        let mut hub_context = context.clone();
+        hub_context.latitude = hub.latitude;
+        hub_context.longitude = hub.longitude;
+        hub_context.anchor_label = format!("ERCOT {} Texas", hub.label);
+        let display_name = format!("ERCOT {} Real-Time Power Price", hub.label);
+        let mut entity = entity_with_context(
+            hub.slug.to_owned(),
+            plugin_id,
+            &hub_context,
+            latest_timestamp,
+            display_name.clone(),
+        );
+        let mut properties = shared_correlation_properties(&hub_context);
+        properties.insert("newsCategory".into(), json!("power-market-price"));
+        properties.insert("market".into(), json!("ERCOT Texas electricity market"));
+        properties.insert("hubKey".into(), json!(hub.key));
+        properties.insert("hubName".into(), json!(hub.label));
+        properties.insert(
+            "hubType".into(),
+            json!(if hub.aggregate {
+                "system-hub-average"
+            } else {
+                "trading-hub"
+            }),
+        );
+        properties.insert("currentRealTimePrice".into(), json!(latest_price));
+        properties.insert("priceUnit".into(), json!("USD/MWh"));
+        properties.insert("settlementPointType".into(), json!("hub"));
+        properties.insert("ercotLastUpdated".into(), json!(payload.last_updated));
+        properties.insert("operatingDate".into(), json!(operating_date.to_string()));
+        properties.insert("intervalEnding".into(), json!(latest_row.interval_ending));
+        properties.insert("dstFlag".into(), json!(latest_row.dst_flag));
+        properties.insert("ercotHubAveragePrice".into(), json!(hub_average));
+        properties.insert(
+            "premiumToErcotHubAverage".into(),
+            json!(premium_to_hub_average),
+        );
+        properties.insert(
+            "highestPricedHub".into(),
+            json!(highest_hub.map(|(hub, _)| hub)),
+        );
+        properties.insert(
+            "lowestPricedHub".into(),
+            json!(lowest_hub.map(|(hub, _)| hub)),
+        );
+        properties.insert("crossHubPriceSpread".into(), json!(cross_hub_spread));
+        properties.insert("operatingDayOpenPrice".into(), json!(first_price));
+        properties.insert("operatingDayLow".into(), json!(day_low));
+        properties.insert("operatingDayHigh".into(), json!(day_high));
+        properties.insert("operatingDayAveragePrice".into(), json!(day_average));
+        properties.insert("operatingDayPriceStdDev".into(), json!(price_std_dev));
+        properties.insert("priceChange".into(), json!(price_change));
+        properties.insert("priceChangePct".into(), json!(price_change_pct));
+        properties.insert("operatingDayRangePosition".into(), json!(range_position));
+        properties.insert(
+            "negativeIntervalCount".into(),
+            json!(negative_interval_count),
+        );
+        properties.insert(
+            "negativeIntervalSharePct".into(),
+            json!(negative_interval_share_pct),
+        );
+        properties.insert("priceState".into(), json!(price_state));
+        properties.insert("observationCount".into(), json!(observations.len()));
+        properties.insert(
+            "keyLevels".into(),
+            json!([
+                {"type":"operating-day-low","label":"ERCOT operating-day low","value":day_low,"unit":"USD/MWh"},
+                {"type":"operating-day-midpoint","label":"ERCOT operating-day midpoint","value":day_midpoint,"unit":"USD/MWh"},
+                {"type":"operating-day-average","label":"ERCOT operating-day average","value":day_average,"unit":"USD/MWh"},
+                {"type":"latest-real-time-price","label":"Latest real-time price","value":latest_price,"unit":"USD/MWh"},
+                {"type":"operating-day-high","label":"ERCOT operating-day high","value":day_high,"unit":"USD/MWh"}
+            ]),
+        );
+        properties.insert(
+            "marketStructureAnalysis".into(),
+            json!({
+                "alias":"MSA",
+                "scope":"ERCOT fifteen-minute real-time hub settlement prices",
+                "trendState":trend_state,
+                "supportLevel":day_low,
+                "resistanceLevel":day_high,
+                "midpointLevel":day_midpoint,
+                "rangePosition":range_position,
+                "priceChange":price_change,
+                "priceChangePct":price_change_pct,
+                "negativePriceState":price_state,
+                "interpretation":"ERCOT real-time hub prices expose Texas power scarcity, renewable congestion, natural-gas generation demand, and negative-price stress; cross-hub spreads are transmission congestion and regional energy-flow signals."
+            }),
+        );
+        properties.insert(
+            "timestampMeaning".into(),
+            json!("End time of the ERCOT fifteen-minute real-time settlement interval in Central market time, converted to UTC."),
+        );
+        properties.insert("locationName".into(), json!(hub.label));
+        properties.insert("locationType".into(), json!("power-trading-hub"));
+        properties.insert("isEventLocation".into(), json!(false));
+        properties.insert(
+            "geographicMeaning".into(),
+            json!(if hub.aggregate {
+                "Coordinates anchor the calculated ERCOT hub-average benchmark near the Texas power-market control center; it is not a physical trading point."
+            } else {
+                "Coordinates are an approximate representative centroid of the named ERCOT trading hub, not a physical power plant or substation."
+            }),
+        );
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:ercot-power"));
+            keys.push(json!(format!("power-hub:{}", hub.slug)));
+            keys.push(json!("region:texas"));
+            keys.push(json!("market:us-energy"));
+            keys.push(json!("commodity:natural-gas"));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities.truncate(limit);
+    entities
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn ctx() -> SourceContext {
+        SourceContext {
+            latitude: 30.267,
+            longitude: -97.743,
+            anchor_label: "Austin".into(),
+            theme: "power-markets".into(),
+            asset_class: "energy".into(),
+            keywords: vec![],
+            related_layers: vec![],
+        }
+    }
+
+    #[test]
+    fn parses_hub_levels_spreads_offsets_and_negative_prices() {
+        let data = br#"{
+            "lastUpdated":"2026-11-28 12:32:00-0600",
+            "rtSppData":[
+                {"intervalEnding":"00:15","dstFlag":"N","timestamp":"2026-11-28 00:15:00-0600","hbBusAvg":16.71,"hbHubAvg":16.72,"hbHouston":16.7,"hbNorth":16.7,"hbPan":16.75,"hbSouth":16.69,"hbWest":16.77},
+                {"intervalEnding":"12:30","dstFlag":"N","timestamp":"2026-11-28 12:30:00-0600","hbBusAvg":0.19,"hbHubAvg":-0.19,"hbHouston":-0.24,"hbNorth":0.64,"hbPan":-2.23,"hbSouth":0.37,"hbWest":-1.55}
+            ],
+            "damSppData":[]
+        }"#;
+        let entities = parse_ercot_realtime_prices(data, "test", &ctx(), 10);
+        assert_eq!(entities.len(), 6);
+        let west = entities
+            .iter()
+            .find(|entity| entity.properties["hubName"] == json!("West Hub"))
+            .unwrap();
+        assert_eq!(west.properties["currentRealTimePrice"], json!(-1.55));
+        assert_eq!(west.properties["operatingDayLow"], json!(-1.55));
+        assert_eq!(west.properties["operatingDayHigh"], json!(16.77));
+        assert_eq!(
+            west.properties["priceState"],
+            json!("negative-price-renewable-congestion")
+        );
+        assert_eq!(west.properties["crossHubPriceSpread"], json!(2.87));
+        assert_eq!(west.timestamp.to_rfc3339(), "2026-11-28T18:30:00+00:00");
+        assert!(west.properties["correlationKeys"]
+            .as_array()
+            .unwrap()
+            .contains(&json!("energy:ercot-power")));
+    }
+}

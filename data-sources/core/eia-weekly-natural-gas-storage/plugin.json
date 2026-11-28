@@ -1,0 +1,65 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "eia-natural-gas-storage",
+    "headers": {
+      "accept": "application/json,text/plain,*/*",
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://ir.eia.gov/ngs/wngsr.json"
+  },
+  "description": "Official EIA Weekly Natural Gas Storage Report observations by Lower-48 and regional storage geography, including current stocks, prior-week/year-ago/five-year-average levels, net injections or withdrawals, implied flows, storage surpluses/deficits, key levels, and market-structure analysis for natural-gas trading correlation.",
+  "format": "declarative",
+  "id": "earth.eia-weekly-natural-gas-storage",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "EIA Weekly Natural Gas Storage",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 8
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Lower 48 US natural-gas market",
+    "anchorLatitude": 39.828,
+    "anchorLongitude": -98.579,
+    "assetClass": "energy-commodity",
+    "correlationKeywords": [
+      "natural-gas",
+      "storage",
+      "energy",
+      "inventories",
+      "weather-demand"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://ir.eia.gov/ngs/ngs.html",
+    "license": "US EIA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-natural-gas",
+      "earth.options-natural-gas-ung",
+      "earth.cftc-combined-naturalgas-positioning",
+      "earth.eia-today-energy"
+    ],
+    "theme": "energy-storage",
+    "updateStrategy": "poll"
+  }
+}

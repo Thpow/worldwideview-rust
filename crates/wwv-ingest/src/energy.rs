@@ -512,6 +512,323 @@ pub fn parse_eia_wpsr_table(
     entities
 }
 
+fn title_case_series(value: &str) -> String {
+    value
+        .split_whitespace()
+        .map(|word| {
+            if word.eq_ignore_ascii_case("usa") || word.eq_ignore_ascii_case("lng") {
+                word.to_ascii_uppercase()
+            } else {
+                let mut characters = word.chars();
+                match characters.next() {
+                    Some(first) => format!("{}{}", first.to_uppercase(), characters.as_str()),
+                    None => String::new(),
+                }
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+fn natural_gas_anchor(text: &str) -> Option<(f64, f64, &'static str, String)> {
+    let lower = text.to_ascii_lowercase();
+    if lower.contains("nonsalt") {
+        return Some((
+            32.0,
+            -97.0,
+            "market-region",
+            "South Central nonsalt storage region".into(),
+        ));
+    }
+    if lower.contains("salt") && lower.contains("south central") {
+        return Some((
+            29.5,
+            -91.0,
+            "market-region",
+            "South Central salt storage region".into(),
+        ));
+    }
+    if lower.contains("south central") {
+        return Some((
+            29.9,
+            -92.1,
+            "market-region",
+            "South Central storage region".into(),
+        ));
+    }
+    if lower.contains("east region") {
+        return Some((
+            40.44,
+            -79.996,
+            "market-region",
+            "East natural-gas storage region".into(),
+        ));
+    }
+    if lower.contains("midwest") {
+        return Some((
+            41.878,
+            -87.632,
+            "market-region",
+            "Midwest natural-gas storage region".into(),
+        ));
+    }
+    if lower.contains("mountain") {
+        return Some((
+            39.739,
+            -104.990,
+            "market-region",
+            "Mountain natural-gas storage region".into(),
+        ));
+    }
+    if lower.contains("pacific") {
+        return Some((
+            34.052,
+            -118.243,
+            "market-region",
+            "Pacific natural-gas storage region".into(),
+        ));
+    }
+    if lower.contains("lower 48") {
+        return Some((
+            39.828,
+            -98.579,
+            "market-region",
+            "Lower 48 US natural-gas storage aggregate".into(),
+        ));
+    }
+    regional_anchor(text)
+}
+
+fn parse_eia_release_date(value: &str) -> Option<NaiveDate> {
+    let date_part = value.split_whitespace().next()?;
+    let mut parts = date_part.split('-');
+    let year = parts.next()?.parse().ok()?;
+    let month = match parts.next()? {
+        "Jan" => 1,
+        "Feb" => 2,
+        "Mar" => 3,
+        "Apr" => 4,
+        "May" => 5,
+        "Jun" => 6,
+        "Jul" => 7,
+        "Aug" => 8,
+        "Sep" => 9,
+        "Oct" => 10,
+        "Nov" => 11,
+        "Dec" => 12,
+        _ => return None,
+    };
+    let day = parts.next()?.parse().ok()?;
+    NaiveDate::from_ymd_opt(year, month, day)
+}
+
+fn natgas_release_time(
+    release_date: Option<&str>,
+    week_ending: NaiveDate,
+) -> chrono::DateTime<Utc> {
+    let release = release_date
+        .and_then(parse_eia_release_date)
+        .unwrap_or_else(|| week_ending + chrono::Duration::days(6));
+    let dst_start = nth_sunday(release.year(), 3, 2);
+    let mut dst_end = NaiveDate::from_ymd_opt(release.year(), 11, 1).unwrap();
+    while dst_end.weekday() != chrono::Weekday::Sun {
+        dst_end += chrono::Duration::days(1);
+    }
+    let utc_offset = if release >= dst_start && release < dst_end {
+        4
+    } else {
+        5
+    };
+    // EIA's standard Thursday/Friday slot is 10:30am Eastern. Holiday-alternate
+    // releases on other weekdays (for example Thanksgiving-week Wednesday) are noon.
+    let (eastern_hour, eastern_minute) = match release.weekday() {
+        chrono::Weekday::Thu | chrono::Weekday::Fri => (10, 30),
+        _ => (12, 0),
+    };
+    chrono::DateTime::<Utc>::from_naive_utc_and_offset(
+        release
+            .and_hms_opt(eastern_hour + utc_offset, eastern_minute, 0)
+            .unwrap(),
+        Utc,
+    )
+}
+
+fn numeric(value: Option<&Value>) -> Option<f64> {
+    value.and_then(|value| {
+        value
+            .as_f64()
+            .or_else(|| value.as_str()?.trim().parse().ok())
+    })
+}
+
+fn json_text(value: Option<&Value>) -> Option<&str> {
+    value.and_then(Value::as_str)
+}
+
+/// Parse the official EIA Weekly Natural Gas Storage Report JSON. The payload
+/// already contains current/prior/year rows plus derived five-year-average and
+/// implied-flow comparisons for each storage region.
+pub fn parse_eia_natgas_storage(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) {
+        return vec![];
+    }
+    let text = String::from_utf8_lossy(bytes);
+    let text = text.trim_start_matches('\u{feff}');
+    let Ok(payload) = serde_json::from_str::<Value>(text) else {
+        return vec![];
+    };
+    let Some(series_rows) = payload.get("series").and_then(Value::as_array) else {
+        return vec![];
+    };
+    let week_ending = json_text(payload.get("current_week"))
+        .and_then(|value| NaiveDate::parse_from_str(value, "%Y-%m-%d").ok())
+        .unwrap_or_else(|| Utc::now().date_naive());
+    let timestamp = natgas_release_time(json_text(payload.get("release_date")), week_ending);
+    let mut entities = Vec::new();
+    for series in series_rows.iter().take(limit) {
+        let Some(name) = json_text(series.get("name")) else {
+            continue;
+        };
+        let label = title_case_series(name);
+        let data = series.get("data").and_then(Value::as_array);
+        let row_value = |index: usize| {
+            data.and_then(|rows| rows.get(index))
+                .and_then(Value::as_array)
+                .and_then(|row| row.get(1))
+                .and_then(Value::as_f64)
+        };
+        let current = row_value(0);
+        let prior = row_value(1);
+        let year_ago = row_value(2);
+        if current.is_none() && prior.is_none() {
+            continue;
+        }
+        let calculated = series
+            .get("calculated")
+            .cloned()
+            .unwrap_or_else(|| json!({}));
+        let calc = |key: &str| numeric(calculated.get(key));
+        let five_year_average = calc("5yr-avg");
+        let net_change = calc("net_change");
+        let implied_flow = calc("implied_flow");
+        let year_change_pct = calc("pct-change_yrago");
+        let five_year_change_pct = calc("pct-chg_5yr-avg");
+        let storage_vs_average = match (current, five_year_average) {
+            (Some(current), Some(average)) => Some(current - average),
+            _ => None,
+        };
+        let storage_vs_year_ago = match (current, year_ago) {
+            (Some(current), Some(year_ago)) => Some(current - year_ago),
+            _ => None,
+        };
+        let anchor = natural_gas_anchor(name);
+        let mut entity = entity_with_context(
+            format!("{}-{}", slug(&label), week_ending),
+            plugin_id,
+            context,
+            timestamp,
+            label.clone(),
+        );
+        if let Some((latitude, longitude, _, _)) = anchor {
+            entity.latitude = latitude;
+            entity.longitude = longitude;
+        }
+        let mut properties = shared_correlation_properties(context);
+        properties.insert(
+            "newsCategory".into(),
+            json!("natural-gas-storage-observation"),
+        );
+        properties.insert("reportWeekEnding".into(), json!(week_ending.to_string()));
+        properties.insert(
+            "releaseDate".into(),
+            json!(json_text(payload.get("release_date"))),
+        );
+        properties.insert("seriesId".into(), json!(json_text(series.get("series_id"))));
+        properties.insert("series".into(), json!(name));
+        properties.insert("value".into(), json!(current));
+        properties.insert("unit".into(), json!(json_text(series.get("units"))));
+        properties.insert(
+            "unitShort".into(),
+            json!(json_text(series.get("unitsshort"))),
+        );
+        properties.insert("valueKind".into(), json!("natural-gas-storage-stock"));
+        properties.insert("priorWeekValue".into(), json!(prior));
+        properties.insert("yearAgoValue".into(), json!(year_ago));
+        properties.insert("fiveYearAverageValue".into(), json!(five_year_average));
+        properties.insert("netChange".into(), json!(net_change));
+        properties.insert("impliedFlow".into(), json!(implied_flow));
+        properties.insert("yearOverYearChangePct".into(), json!(year_change_pct));
+        properties.insert(
+            "fiveYearAverageChangePct".into(),
+            json!(five_year_change_pct),
+        );
+        properties.insert("storageVsFiveYearAverage".into(), json!(storage_vs_average));
+        properties.insert("storageVsYearAgo".into(), json!(storage_vs_year_ago));
+        properties.insert(
+            "keyLevels".into(),
+            json!([
+                {"type":"current-week","label":"Current week","value":current},
+                {"type":"prior-week","label":"Prior week","value":prior},
+                {"type":"year-ago","label":"Year ago","value":year_ago},
+                {"type":"five-year-average","label":"Five-year average","value":five_year_average},
+            ]),
+        );
+        // Implied flow excludes reportable reclassifications, so it is the
+        // correct physical injection/withdrawal direction when both values exist.
+        let flow_basis = implied_flow.or(net_change);
+        let flow_state = match flow_basis {
+            Some(change) if change > 0.0 => "injection",
+            Some(change) if change < 0.0 => "withdrawal",
+            Some(_) => "unchanged",
+            None => "unknown",
+        };
+        properties.insert("marketStructureAnalysis".into(), json!({
+            "alias":"MSA",
+            "scope":"weekly natural-gas fundamentals",
+            "storageFlowState":flow_state,
+            "storageFlowBasis":flow_basis,
+            "netChangeBcf":net_change,
+            "impliedFlowBcf":implied_flow,
+            "storageVsFiveYearAverageBcf":storage_vs_average,
+            "yearOverYearChangePct":year_change_pct,
+            "fiveYearAverageChangePct":five_year_change_pct,
+            "interpretation":"Weekly EIA gas storage observations are fundamental inputs for natural-gas trading and weather/news correlation; negative implied flow denotes withdrawals and positive implied flow denotes injections; net change can differ because of reportable reclassifications."
+        }));
+        properties.insert("timestampMeaning".into(), json!("Approximate Weekly Natural Gas Storage Report release time using EIA's 10:30am US Eastern standard Thursday/Friday slot and noon holiday-alternate weekday schedule; reportWeekEnding is the authoritative observation date."));
+        if let Some((_, _, kind, location_name)) = anchor {
+            properties.insert("locationName".into(), json!(location_name));
+            properties.insert("locationType".into(), json!(kind));
+            properties.insert("isEventLocation".into(), json!(false));
+            properties.insert("geographicMeaning".into(), json!("Coordinates are a representative point for the EIA natural-gas storage region, not a discrete physical event or individual storage facility."));
+        } else {
+            properties.insert("isEventLocation".into(), json!(false));
+            properties.insert(
+                "geographicMeaning".into(),
+                json!("Aggregate row anchored to the configured natural-gas market hub."),
+            );
+        }
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:eia-natural-gas-storage"));
+            keys.push(json!(format!("energy-series:{}", slug(name))));
+            keys.push(json!("commodity:natural-gas"));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -608,6 +925,71 @@ Refiner Inputs and Utilization ,Gulf Coast (PADD 3),99.0,98.0,1.0,96.0,3.1
         assert_eq!(entities.len(), 2);
         assert_eq!(entities[1].properties["unit"], json!("percent"));
     }
+    #[test]
+    fn parses_natgas_storage_regions_and_holiday_release_date() {
+        let payload = br#"{
+            "release_date":"2026-Nov-25 00:00:00",
+            "current_week":"2026-11-20",
+            "series":[
+                {
+                    "series_id":"png.nw2_epg0_swo_r48_bcf.w",
+                    "name":"total lower 48 states",
+                    "units":"billion cubic feet",
+                    "unitsshort":"bcf",
+                    "calculated":{"5yr-avg":3778,"net_change":-24,"implied_flow":-24,"pct-change_yrago":-2.0,"pct-chg_5yr-avg":2.1},
+                    "data":[["2026-11-20",3858],["2026-11-13",3882],["2025-11-20",3937]]
+                },
+                {
+                    "series_id":"png.nw2_epg0_sno_r33_bcf.w",
+                    "name":"south central nonsalt region",
+                    "units":"billion cubic feet",
+                    "unitsshort":"bcf",
+                    "calculated":{"5yr-avg":913,"net_change":-1,"implied_flow":-1},
+                    "data":[["2026-11-20",924],["2026-11-13",925],["2025-11-20",950]]
+                }
+            ]
+        }"#;
+        let entities = parse_eia_natgas_storage(payload, "test.energy", &context(), 10);
+        assert_eq!(entities.len(), 2);
+        assert_eq!(
+            entities[0].timestamp.to_rfc3339(),
+            "2026-11-25T17:00:00+00:00"
+        );
+        assert_eq!(entities[0].properties["value"], json!(3858.0));
+        assert_eq!(
+            entities[0].properties["storageVsFiveYearAverage"],
+            json!(80.0)
+        );
+        assert_eq!(entities[1].latitude, 32.0);
+        assert_eq!(entities[1].longitude, -97.0);
+    }
+
+    #[test]
+    fn natgas_flow_direction_uses_implied_flow_over_reclassified_net_change() {
+        let payload = br#"{
+            "release_date":"2026-Dec-03 00:00:00",
+            "current_week":"2026-11-27",
+            "series":[{
+                "series_id":"test",
+                "name":"east region",
+                "units":"billion cubic feet",
+                "unitsshort":"bcf",
+                "calculated":{"net_change":5,"implied_flow":-3},
+                "data":[["2026-11-27",900],["2026-11-20",895],["2025-11-27",850]]
+            }]
+        }"#;
+        let entities = parse_eia_natgas_storage(payload, "test.energy", &context(), 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(
+            entities[0].properties["marketStructureAnalysis"]["storageFlowState"],
+            json!("withdrawal")
+        );
+        assert_eq!(
+            entities[0].properties["marketStructureAnalysis"]["storageFlowBasis"],
+            json!(-3.0)
+        );
+    }
+
     #[test]
     fn gasoline_adjustment_is_not_conventional() {
         let csv = b"STUB_1,STUB_2,11/20/26,11/13/26,Difference,11/21/25,Percent Change

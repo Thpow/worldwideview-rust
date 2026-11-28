@@ -1,0 +1,68 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "caiso-net-demand",
+    "headers": {
+      "accept": "text/csv,*/*",
+      "user-agent": "WorldWideView-Rust/0.1"
+    },
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://www.caiso.com/outlook/current/netdemand.csv"
+  },
+  "description": "Official CAISO five-minute current demand and net demand with hour-ahead forecast error, renewable demand reduction, demand response, duck-curve ramps, operating-day key levels, and market-structure analysis for California power and natural-gas trading.",
+  "format": "declarative",
+  "id": "earth.caiso-demand-net-demand",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "CAISO Demand and Net Demand",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "California ISO system operations",
+    "anchorLatitude": 38.582,
+    "anchorLongitude": -121.493,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "demand",
+      "net-demand",
+      "duck-curve",
+      "renewables",
+      "california",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.caiso.com/todays-outlook/demand",
+    "license": "CAISO public outlook data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.caiso-real-time-power-prices",
+      "earth.caiso-generation-fuel-mix",
+      "earth.eia-weekly-natural-gas-storage",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,4 +1,4 @@
-use crate::caiso::parse_caiso_lmp;
+use crate::caiso::{parse_caiso_fuel_mix, parse_caiso_lmp, parse_caiso_net_demand};
 use crate::cboe::parse_cboe_daily_options_statistics;
 use crate::cftc::{parse_cftc_cot, parse_cftc_socrata};
 use crate::elexon::{
@@ -323,6 +323,28 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_caiso_lmp(bytes, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "caiso-net-demand" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "caiso-net-demand sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_caiso_net_demand(bytes, &plugin_id, &context))
+        }));
+    }
+
+    if format == "caiso-fuel-mix" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "caiso-fuel-mix sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_caiso_fuel_mix(bytes, &plugin_id, &context, limit))
         }));
     }
 

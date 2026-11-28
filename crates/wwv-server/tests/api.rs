@@ -108,3 +108,65 @@ async fn region_search_rejects_unauthenticated_requests() {
         .unwrap();
     assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
 }
+
+#[tokio::test]
+async fn layers_endpoint_returns_registered_manifest() {
+    let response = router(test_state())
+        .oneshot(
+            Request::builder()
+                .uri("/api/layers")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let body = to_bytes(response.into_body(), usize::MAX).await.unwrap();
+    let json: serde_json::Value = serde_json::from_slice(&body).unwrap();
+    assert_eq!(json[0]["id"], "earthquakes");
+}
+
+#[tokio::test]
+async fn entity_summary_is_public_and_counts_entities() {
+    let state = test_state();
+    state.store.upsert(GeoEntity::new(
+        "eq-1",
+        "earthquakes",
+        35.0,
+        -78.0,
+        Utc::now(),
+    ));
+    let response = router(state)
+        .oneshot(
+            Request::builder()
+                .uri("/api/entities/summary")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let body = to_bytes(response.into_body(), usize::MAX).await.unwrap();
+    let json: serde_json::Value = serde_json::from_slice(&body).unwrap();
+    assert_eq!(json["total_entities"], 1);
+    assert_eq!(json["layers"]["earthquakes"], 1);
+}
+
+#[tokio::test]
+async fn public_config_contains_engine_discovery_contract() {
+    let response = router(test_state())
+        .oneshot(
+            Request::builder()
+                .uri("/api/public-config.js")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let body = to_bytes(response.into_body(), usize::MAX).await.unwrap();
+    let text = String::from_utf8(body.to_vec()).unwrap();
+    assert!(text.contains("WWV_ENGINE_CONFIG"));
+    assert!(text.contains("localEnginePort"));
+    assert!(text.contains("discoveryTimeoutMs"));
+}

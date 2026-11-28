@@ -584,10 +584,12 @@ impl AppState {
                 .flatten()
                 .and_then(|text| serde_json::from_str::<Value>(&text).ok());
         }
+        let now = Utc::now().timestamp_millis();
         self.globe_states
             .read()
             .expect("globe state poisoned")
             .get(&(user_id.into(), session_id.into()))
+            .filter(|state| now - state.last_seen_ms < 30_000)
             .map(|state| state.snapshot.clone())
     }
 
@@ -718,6 +720,7 @@ impl AppState {
             .into_iter()
             .filter(|entry| now - entry.queued_at_ms < 60_000)
             .map(|entry| entry.command)
+            .filter(|entry| wwv_core::globe_command::is_valid_globe_command(entry))
             .collect()
     }
 
@@ -730,5 +733,44 @@ impl AppState {
             let excess = commands.len() - 256;
             commands.drain(..excess);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::AppState;
+    use serde_json::json;
+
+    #[tokio::test]
+    async fn memory_command_drain_filters_invalid_commands() {
+        let state = AppState::new(vec![]);
+        state
+            .enqueue_globe_command(
+                "user",
+                "session",
+                json!({"type":"pan","lat":91,"lon":0,"alt":1000}),
+            )
+            .await;
+        assert!(state
+            .drain_globe_commands("user", "session")
+            .await
+            .is_empty());
+    }
+
+    #[tokio::test]
+    async fn memory_globe_state_expires_after_thirty_seconds() {
+        let state = AppState::new(vec![]);
+        state
+            .write_globe_state("user", "session", json!({"ok":true}))
+            .await;
+        assert!(state.read_globe_state("user", "session").await.is_some());
+        state
+            .globe_states
+            .write()
+            .expect("globe state poisoned")
+            .get_mut(&("user".into(), "session".into()))
+            .expect("state inserted")
+            .last_seen_ms -= 31_000;
+        assert!(state.read_globe_state("user", "session").await.is_none());
     }
 }

@@ -25,7 +25,7 @@ use crate::user_routes::user_router;
 use crate::ws::stream_events;
 use axum::extract::{Path, Query, State};
 use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
-use axum::response::sse::{Event, KeepAlive, Sse};
+use axum::response::sse::{Event, Sse};
 use axum::response::Json;
 use axum::routing::{get, post};
 use axum::Router;
@@ -563,6 +563,12 @@ async fn write_globe_state(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> (StatusCode, Json<Value>) {
+    if state.demo_mode {
+        return (
+            StatusCode::FORBIDDEN,
+            Json(json!({"error":"Not available in demo edition"})),
+        );
+    }
     let Some((user_id, _key_id)) = authenticate_request(&state, &headers).await else {
         return (
             StatusCode::UNAUTHORIZED,
@@ -602,6 +608,9 @@ async fn drain_commands(
     headers: HeaderMap,
     Query(query): Query<std::collections::HashMap<String, String>>,
 ) -> (StatusCode, Json<Value>) {
+    if state.demo_mode {
+        return (StatusCode::FORBIDDEN, Json(json!({"error":"Demo mode"})));
+    }
     let Some((user_id, _key_id)) = authenticate_request(&state, &headers).await else {
         return (
             StatusCode::UNAUTHORIZED,
@@ -668,20 +677,17 @@ async fn stream_globe_commands(
                 return None;
             }
             if pending.is_empty() {
-                tokio::time::sleep(std::time::Duration::from_millis(200)).await;
                 let commands = state.drain_globe_commands(&user_id, &session_id).await;
-                if commands.is_empty() {
-                    if last_keepalive.elapsed() >= std::time::Duration::from_secs(15) {
-                        last_keepalive = std::time::Instant::now();
-                        pending.push_back(Event::default().comment("keepalive"));
-                    }
-                } else {
-                    for command in commands {
-                        pending.push_back(
-                            Event::default().data(json!({"commands":[command]}).to_string()),
-                        );
-                    }
+                for command in commands {
+                    pending.push_back(
+                        Event::default().data(json!({"commands":[command]}).to_string()),
+                    );
                 }
+                if last_keepalive.elapsed() >= std::time::Duration::from_secs(15) {
+                    last_keepalive = std::time::Instant::now();
+                    pending.push_back(Event::default().comment("keepalive"));
+                }
+                tokio::time::sleep(std::time::Duration::from_millis(200)).await;
             }
             let event = pending.pop_front().map(Ok);
             Some((
@@ -691,11 +697,7 @@ async fn stream_globe_commands(
         },
     )
     .filter_map(|event| async move { event });
-    Ok(Sse::new(events).keep_alive(
-        KeepAlive::new()
-            .interval(std::time::Duration::from_secs(15))
-            .text("keepalive"),
-    ))
+    Ok(Sse::new(events))
 }
 
 fn valid_globe_command(command: &Value) -> bool {

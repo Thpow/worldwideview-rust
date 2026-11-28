@@ -48,7 +48,7 @@ pub fn build_globe_snapshot(state: &AppStore) -> GlobeStateSnapshot {
         },
         layers: state.layers.clone(),
         timeline: json!({
-            "currentTime": state.current_time.to_rfc3339(),
+            "currentTime": state.current_time.to_rfc3339_opts(chrono::SecondsFormat::Millis, true),
             "timeWindow": time_window_value(state.time_window),
             "isPlaybackMode": state.is_playback_mode,
             "playbackTime": state.playback_time,
@@ -81,6 +81,11 @@ mod tests {
         let value = serde_json::to_value(build_globe_snapshot(&store)).unwrap();
         assert_eq!(value["viewport"]["lat"], 37.7);
         assert_eq!(value["timeline"]["timeWindow"], "24h");
+        assert!(value["timeline"]["currentTime"]
+            .as_str()
+            .unwrap()
+            .ends_with("Z"));
+        assert_eq!(value["timeline"]["currentTime"].as_str().unwrap().len(), 24);
         assert_eq!(value["selectedEntity"], "plugin:entity");
         assert!(value["lastUpdate"].is_number());
     }

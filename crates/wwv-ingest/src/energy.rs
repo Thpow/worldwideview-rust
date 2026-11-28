@@ -599,29 +599,56 @@ fn natural_gas_anchor(text: &str) -> Option<(f64, f64, &'static str, String)> {
     regional_anchor(text)
 }
 
+fn parse_eia_release_date(value: &str) -> Option<NaiveDate> {
+    let date_part = value.split_whitespace().next()?;
+    let mut parts = date_part.split('-');
+    let year = parts.next()?.parse().ok()?;
+    let month = match parts.next()? {
+        "Jan" => 1,
+        "Feb" => 2,
+        "Mar" => 3,
+        "Apr" => 4,
+        "May" => 5,
+        "Jun" => 6,
+        "Jul" => 7,
+        "Aug" => 8,
+        "Sep" => 9,
+        "Oct" => 10,
+        "Nov" => 11,
+        "Dec" => 12,
+        _ => return None,
+    };
+    let day = parts.next()?.parse().ok()?;
+    NaiveDate::from_ymd_opt(year, month, day)
+}
+
 fn natgas_release_time(
     release_date: Option<&str>,
     week_ending: NaiveDate,
 ) -> chrono::DateTime<Utc> {
     let release = release_date
-        .and_then(|value| {
-            chrono::NaiveDateTime::parse_from_str(value, "%Y-%b-%d %H:%M:%S")
-                .ok()
-                .map(|value| value.date())
-        })
+        .and_then(parse_eia_release_date)
         .unwrap_or_else(|| week_ending + chrono::Duration::days(6));
     let dst_start = nth_sunday(release.year(), 3, 2);
     let mut dst_end = NaiveDate::from_ymd_opt(release.year(), 11, 1).unwrap();
     while dst_end.weekday() != chrono::Weekday::Sun {
         dst_end += chrono::Duration::days(1);
     }
-    let utc_hour = if release >= dst_start && release < dst_end {
-        14
+    let utc_offset = if release >= dst_start && release < dst_end {
+        4
     } else {
-        15
+        5
+    };
+    // EIA's standard Thursday/Friday slot is 10:30am Eastern. Holiday-alternate
+    // releases on other weekdays (for example Thanksgiving-week Wednesday) are noon.
+    let (eastern_hour, eastern_minute) = match release.weekday() {
+        chrono::Weekday::Thu | chrono::Weekday::Fri => (10, 30),
+        _ => (12, 0),
     };
     chrono::DateTime::<Utc>::from_naive_utc_and_offset(
-        release.and_hms_opt(utc_hour, 30, 0).unwrap(),
+        release
+            .and_hms_opt(eastern_hour + utc_offset, eastern_minute, 0)
+            .unwrap(),
         Utc,
     )
 }
@@ -768,7 +795,7 @@ pub fn parse_eia_natgas_storage(
             "fiveYearAverageChangePct":five_year_change_pct,
             "interpretation":"Weekly EIA gas storage observations are fundamental inputs for natural-gas trading and weather/news correlation; negative net change denotes withdrawals and positive net change denotes injections."
         }));
-        properties.insert("timestampMeaning".into(), json!("Approximate Weekly Natural Gas Storage Report release time at 10:30am US Eastern on the official release date; reportWeekEnding is the authoritative observation date."));
+        properties.insert("timestampMeaning".into(), json!("Approximate Weekly Natural Gas Storage Report release time using EIA's 10:30am US Eastern standard Thursday/Friday slot and noon holiday-alternate weekday schedule; reportWeekEnding is the authoritative observation date."));
         if let Some((_, _, kind, location_name)) = anchor {
             properties.insert("locationName".into(), json!(location_name));
             properties.insert("locationType".into(), json!(kind));
@@ -922,7 +949,7 @@ Refiner Inputs and Utilization ,Gulf Coast (PADD 3),99.0,98.0,1.0,96.0,3.1
         assert_eq!(entities.len(), 2);
         assert_eq!(
             entities[0].timestamp.to_rfc3339(),
-            "2026-11-25T15:30:00+00:00"
+            "2026-11-25T17:00:00+00:00"
         );
         assert_eq!(entities[0].properties["value"], json!(3858.0));
         assert_eq!(

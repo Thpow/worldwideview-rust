@@ -46,13 +46,18 @@ pub fn time_range_for(window: TimeWindow, now: DateTime<Utc>) -> TimeRange {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct LayerState {
     pub enabled: bool,
     pub entity_count: usize,
     pub loading: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub fetched_at: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub budget_cap: Option<usize>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub rendered_count: Option<usize>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub budget_exceeded: Option<bool>,
 }
 

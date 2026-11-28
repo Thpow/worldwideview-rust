@@ -88,5 +88,11 @@ mod tests {
         assert_eq!(value["timeline"]["currentTime"].as_str().unwrap().len(), 24);
         assert_eq!(value["selectedEntity"], "plugin:entity");
         assert!(value["lastUpdate"].is_number());
+        store.init_layer("test-layer", true);
+        let value = serde_json::to_value(build_globe_snapshot(&store)).unwrap();
+        let layer = &value["layers"]["test-layer"];
+        assert!(layer.get("entityCount").is_some());
+        assert!(layer.get("entity_count").is_none());
+        assert!(layer.get("fetchedAt").is_none());
     }
 }

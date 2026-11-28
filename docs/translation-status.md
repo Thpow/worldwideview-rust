@@ -266,6 +266,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Globe command validation is now shared across browser/server boundaries, Redis drains revalidate queued commands, session IDs use the upstream gate, and SSE emits upstream per-command frames.
 - Globe command/state edge parity now includes demo-edition guards, in-memory queue revalidation, 30-second snapshot expiry, immediate first SSE drains, and upstream-independent keepalive emission.
 - Globe state snapshots now serialize `currentTime` with upstream JavaScript ISO millisecond/`Z` formatting.
+- Globe state layer snapshots now use upstream camelCase keys and omit unset optional freshness/budget fields.
 
 ## Known parity gaps
 

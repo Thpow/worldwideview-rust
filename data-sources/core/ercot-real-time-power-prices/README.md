@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.ercot-real-time-power-prices`.
 
-Official ERCOT real-time five-minute hub electricity prices across Texas trading hubs, including hub-average benchmarks, cross-hub congestion spreads, negative-price renewable stress, operating-day key levels, volatility, and market-structure analysis for US energy trading.
+Official ERCOT real-time fifteen-minute hub electricity settlement prices across Texas trading hubs, including hub-average benchmarks, cross-hub congestion spreads, negative-price renewable stress, operating-day key levels, volatility, and market-structure analysis for US energy trading.
 
 - Upstream: https://www.ercot.com/marketinfo/prices
 - Runtime contract: `plugin.json`

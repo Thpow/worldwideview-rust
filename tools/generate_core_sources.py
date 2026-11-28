@@ -475,7 +475,7 @@ def ercot_power_price_source():
     return contextualize(
         manifest(
             "earth.ercot-real-time-power-prices", "ERCOT Texas Energy Hub Prices",
-            "Official ERCOT real-time five-minute hub electricity prices across Texas trading hubs, including hub-average benchmarks, cross-hub congestion spreads, negative-price renewable stress, operating-day key levels, volatility, and market-structure analysis for US energy trading.",
+            "Official ERCOT real-time fifteen-minute hub electricity settlement prices across Texas trading hubs, including hub-average benchmarks, cross-hub congestion spreads, negative-price renewable stress, operating-day key levels, volatility, and market-structure analysis for US energy trading.",
             "energy", "https://www.ercot.com/api/1/services/read/dashboards/systemWidePrices.json", "ercot-realtime-prices", 300000,
             "#fb923c", 6,
             headers={"user-agent": "Mozilla/5.0", "accept": "application/json"},

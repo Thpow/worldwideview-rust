@@ -298,7 +298,7 @@ pub fn parse_ercot_realtime_prices(
             "marketStructureAnalysis".into(),
             json!({
                 "alias":"MSA",
-                "scope":"ERCOT five-minute real-time hub prices",
+                "scope":"ERCOT fifteen-minute real-time hub settlement prices",
                 "trendState":trend_state,
                 "supportLevel":day_low,
                 "resistanceLevel":day_high,
@@ -312,7 +312,7 @@ pub fn parse_ercot_realtime_prices(
         );
         properties.insert(
             "timestampMeaning".into(),
-            json!("End time of the ERCOT five-minute real-time dispatch interval in Central market time, converted to UTC."),
+            json!("End time of the ERCOT fifteen-minute real-time settlement interval in Central market time, converted to UTC."),
         );
         properties.insert("locationName".into(), json!(hub.label));
         properties.insert("locationType".into(), json!("power-trading-hub"));

@@ -1540,6 +1540,166 @@ pub fn parse_isone_dayahead_demand(
     vec![entity]
 }
 
+pub fn parse_isone_dayahead_lmp(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(text) = std::str::from_utf8(bytes) else {
+        return vec![];
+    };
+    let mut rows = HashMap::new();
+    let mut latest_timestamp = None;
+    for line in text.lines() {
+        if !line.starts_with("D,") && !line.starts_with("\"D\",") {
+            continue;
+        }
+        let fields = line
+            .split(',')
+            .map(|value| value.trim().trim_matches('"').trim())
+            .collect::<Vec<_>>();
+        if fields.len() < 8 {
+            continue;
+        }
+        let Some(timestamp) = parse_transfer_capability_time(fields[1], fields[2]) else {
+            continue;
+        };
+        let Some(location_id) = fields[3].parse::<u32>().ok() else {
+            continue;
+        };
+        let Some(lmp) = number(fields.get(7).copied()) else {
+            continue;
+        };
+        latest_timestamp = latest_timestamp.max(Some(timestamp));
+        rows.insert(
+            location_id,
+            LmpRow {
+                timestamp,
+                energy: number(fields.get(4).copied()),
+                congestion: number(fields.get(5).copied()),
+                loss: number(fields.get(6).copied()),
+                lmp,
+            },
+        );
+    }
+    let Some(latest_timestamp) = latest_timestamp else {
+        return vec![];
+    };
+    let mut selected = Vec::new();
+    for profile in LOCATIONS {
+        let Some(row) = rows.get(&profile.location_id).copied() else {
+            continue;
+        };
+        if row.timestamp == latest_timestamp {
+            selected.push((profile, row));
+        }
+    }
+    let prices = selected.iter().map(|(_, row)| row.lmp).collect::<Vec<_>>();
+    let low = prices.iter().copied().reduce(f64::min);
+    let high = prices.iter().copied().reduce(f64::max);
+    let midpoint = low.zip(high).map(|(low, high)| (low + high) / 2.0);
+    let spread = low.zip(high).map(|(low, high)| high - low);
+    let hub_price = selected
+        .iter()
+        .find(|(profile, _)| profile.location_id == 4000)
+        .map(|(_, row)| row.lmp);
+    let mut entities = Vec::new();
+    for (profile, row) in selected.into_iter().take(limit) {
+        let basis_to_hub = hub_price.map(|hub| row.lmp - hub);
+        let range_position = low.zip(high).and_then(|(low, high)| {
+            let range = high - low;
+            (range > 0.0).then_some((row.lmp - low) / range)
+        });
+        let congestion_state = match row.congestion {
+            Some(congestion) if congestion.abs() >= 10.0 => "large-congestion-component",
+            Some(congestion) if congestion.abs() >= 2.0 => "elevated-congestion-component",
+            Some(_) => "low-congestion-component",
+            None => "congestion-component-unavailable",
+        };
+        let mut entity = entity_with_context(
+            format!("isone-dayahead-lmp-{}", profile.slug),
+            plugin_id,
+            context,
+            row.timestamp,
+            format!("{} Day-Ahead LMP", profile.label),
+        );
+        entity.latitude = profile.latitude;
+        entity.longitude = profile.longitude;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-prices"));
+        properties.insert("market".into(), json!("ISO-NE day-ahead electricity"));
+        properties.insert("locationId".into(), json!(profile.location_id));
+        properties.insert("locationLabel".into(), json!(profile.label));
+        properties.insert("locationType".into(), json!(profile.location_type));
+        properties.insert("dayAheadLmpUsdMwh".into(), json!(row.lmp));
+        properties.insert("energyComponentUsdMwh".into(), json!(row.energy));
+        properties.insert("congestionComponentUsdMwh".into(), json!(row.congestion));
+        properties.insert("lossComponentUsdMwh".into(), json!(row.loss));
+        properties.insert("basisToInternalHubUsdMwh".into(), json!(basis_to_hub));
+        properties.insert("crossLocationLowUsdMwh".into(), json!(low));
+        properties.insert("crossLocationHighUsdMwh".into(), json!(high));
+        properties.insert("crossLocationMidpointUsdMwh".into(), json!(midpoint));
+        properties.insert("crossLocationSpreadUsdMwh".into(), json!(spread));
+        properties.insert("crossLocationRangePosition".into(), json!(range_position));
+        properties.insert("congestionState".into(), json!(congestion_state));
+        properties.insert("final".into(), json!(true));
+        properties.insert(
+            "keyLevels".into(),
+            json!([
+                {"type":"cross-location-low","label":"Cross-location day-ahead LMP low","value":low,"unit":"USD/MWh"},
+                {"type":"cross-location-midpoint","label":"Cross-location day-ahead LMP midpoint","value":midpoint,"unit":"USD/MWh"},
+                {"type":"internal-hub","label":"ISO-NE Internal Hub day-ahead LMP","value":hub_price,"unit":"USD/MWh"},
+                {"type":"location-lmp","label":"Location day-ahead LMP","value":row.lmp,"unit":"USD/MWh"},
+                {"type":"cross-location-high","label":"Cross-location day-ahead LMP high","value":high,"unit":"USD/MWh"}
+            ]),
+        );
+        properties.insert(
+            "marketStructureAnalysis".into(),
+            json!({
+                "alias":"MSA",
+                "scope":"ISO-NE current final day-ahead hourly LMPs across hub, load zones, and external interfaces",
+                "trendState":congestion_state,
+                "supportLevel":low,
+                "resistanceLevel":high,
+                "midpointLevel":midpoint,
+                "rangePosition":range_position,
+                "crossLocationSpreadUsdMwh":spread,
+                "basisToInternalHubUsdMwh":basis_to_hub,
+                "interpretation":"Day-ahead price separation and hub basis frame expected congestion, power-spread value, and real-time price risk. Values are final day-ahead market outcomes for the current hour rather than real-time settlement prices."
+            }),
+        );
+        properties.insert(
+            "timestampMeaning".into(),
+            json!("ISO-NE hourly Local Date/Local Time values are America/New_York market-local hour-ending values converted to UTC, including HE02X fall-back handling."),
+        );
+        properties.insert("locationName".into(), json!(profile.label));
+        properties.insert("isEventLocation".into(), json!(false));
+        properties.insert(
+            "geographicMeaning".into(),
+            json!("Coordinates are approximate load-zone, hub, or interface reference points because ISO-NE zonal prices are electrical market aggregates rather than point assets."),
+        );
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:isone-power"));
+            keys.push(json!("market:us-energy"));
+            keys.push(json!("commodity:natural-gas"));
+            keys.push(json!(format!("power-zone:isone-{}", profile.slug)));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

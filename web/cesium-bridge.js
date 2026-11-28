@@ -428,6 +428,14 @@ function updateHorizonCulling() {
     const shouldCull = !item.options?.disableManualHorizonCulling
       || primitive.disableDepthTestDistance === Number.POSITIVE_INFINITY;
     if (!shouldCull) continue;
+    const stackId = entityStackMembership.get(key);
+    const hubPosition = stackId ? stacks.get(stackId)?.hubItem?.posRef : undefined;
+    const targetPosition = hubPosition || item.posRef;
+    if (targetPosition && primitive.position && !Cesium.Cartesian3.equals(primitive.position, targetPosition)) {
+      primitive.position = targetPosition;
+      const clusteredLabel = labelRendered.get(key);
+      if (clusteredLabel) clusteredLabel.position = targetPosition;
+    }
     const occluded = Cesium.Cartesian3.dot(primitive.position, cameraPosition) <= R2;
     item._occluded = occluded;
     const targetShow = !occluded && !item._modelPromoted;

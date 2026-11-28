@@ -553,7 +553,10 @@ pub fn parse_isone_single_source_contingency(
         let margin_change_30m = latest.actual_margin.and_then(|latest_margin| {
             series
                 .iter()
-                .filter(|row| row.timestamp <= latest.timestamp - chrono::Duration::minutes(30))
+                .filter(|row| {
+                    let age = latest.timestamp - chrono::Duration::minutes(30) - row.timestamp;
+                    age >= chrono::Duration::zero() && age <= chrono::Duration::minutes(5)
+                })
                 .filter_map(|row| row.actual_margin)
                 .last()
                 .map(|prior| latest_margin - prior)
@@ -1223,13 +1226,13 @@ pub fn parse_isone_zonal_load(
         let Some(naive) = parse_eastern_naive(fields[1]) else {
             continue;
         };
-        let occurrence = ambiguous_rows.entry(naive).or_insert(0);
+        let Some(zone_id) = fields[2].parse::<u32>().ok() else {
+            continue;
+        };
+        let occurrence = ambiguous_rows.entry((naive, zone_id)).or_insert(0);
         let repeated_hour = *occurrence > 0;
         *occurrence += 1;
         let Some(timestamp) = parse_eastern_time_fold(fields[1], repeated_hour) else {
-            continue;
-        };
-        let Some(zone_id) = fields[2].parse::<u32>().ok() else {
             continue;
         };
         let Some(native_load) = number(fields.get(4).copied()) else {
@@ -1294,7 +1297,10 @@ pub fn parse_isone_zonal_load(
             .map(|row| latest.native_load - row.native_load);
         let change_60m = rolling_rows
             .iter()
-            .filter(|row| row.timestamp <= latest.timestamp - chrono::Duration::hours(1))
+            .filter(|row| {
+                let age = latest.timestamp - chrono::Duration::hours(1) - row.timestamp;
+                age >= chrono::Duration::zero() && age <= chrono::Duration::minutes(5)
+            })
             .last()
             .map(|row| latest.native_load - row.native_load);
         let range_position = low.zip(high).and_then(|(low, high)| {

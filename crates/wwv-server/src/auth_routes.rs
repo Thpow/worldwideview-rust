@@ -4144,10 +4144,32 @@ async fn plugin_ticket(
     }
 }
 
+async fn migrate_legacy_account(
+    State(state): State<AppState>,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let email = body.get("email").and_then(Value::as_str).unwrap_or("");
+    let password = body.get("password").and_then(Value::as_str).unwrap_or("");
+    if email.is_empty() || password.is_empty() {
+        return Ok(Json(json!({"migrated":false})));
+    }
+    let migrated =
+        wwv_persistence::migrate_legacy_user_if_needed(database(&state)?.pool(), email, password)
+            .await
+            .map_err(|_| {
+                (
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    Json(json!({"error":"migration_failed"})),
+                )
+            })?;
+    Ok(Json(json!({"migrated":migrated.is_some()})))
+}
+
 pub fn auth_router() -> Router<AppState> {
     Router::new()
         .route("/api/ba/sign-up/email", post(sign_up_email))
         .route("/api/ba/sign-in/email", post(sign_in_email))
+        .route("/api/auth/migrate-legacy", post(migrate_legacy_account))
         .route("/api/ba/get-session", get(get_session))
         .route("/api/ba/sign-out", post(sign_out))
         .route("/api/ba/change-password", post(change_password))

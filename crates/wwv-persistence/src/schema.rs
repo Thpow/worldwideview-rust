@@ -2,6 +2,16 @@
 /// names intentionally match Prisma's wire/database names so existing data can
 /// be reused without a conceptual migration.
 pub const SCHEMA_SQL: &str = r#"
+CREATE TABLE IF NOT EXISTS users (
+  id TEXT PRIMARY KEY,
+  email TEXT NOT NULL,
+  name TEXT NOT NULL,
+  "hashedPassword" TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'user',
+  "sessionVersion" INTEGER NOT NULL DEFAULT 0,
+  "createdAt" TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE(email)
+);
 CREATE TABLE IF NOT EXISTS "user" (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL,

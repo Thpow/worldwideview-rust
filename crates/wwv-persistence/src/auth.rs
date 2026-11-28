@@ -413,6 +413,63 @@ pub async fn create_initial_admin_user(
     Ok(true)
 }
 
+/// Migrate a legacy NextAuth user after password verification, translated
+/// from upstream `migrateLegacyUserIfNeeded`.
+pub async fn migrate_legacy_user_if_needed(
+    pool: &PgPool,
+    email: &str,
+    password: &str,
+) -> Result<Option<String>, CredentialError> {
+    if email == "admin@worldwideview.local" {
+        return Ok(None);
+    }
+    let better_exists =
+        sqlx::query_scalar::<_, bool>(r#"SELECT EXISTS(SELECT 1 FROM "user" WHERE email=$1)"#)
+            .bind(email)
+            .fetch_one(pool)
+            .await?;
+    if better_exists {
+        return Ok(None);
+    }
+    let Some((legacy_email, legacy_name, legacy_hash, legacy_role)) =
+        sqlx::query_as::<_, (String, String, String, String)>(
+            r#"SELECT email,name,"hashedPassword",role FROM users WHERE email=$1"#,
+        )
+        .bind(email)
+        .fetch_optional(pool)
+        .await?
+    else {
+        return Ok(None);
+    };
+    if !verify_password(password, &legacy_hash).unwrap_or(false) {
+        return Ok(None);
+    }
+    let user_id = Uuid::new_v4().to_string();
+    let account_id = Uuid::new_v4().to_string();
+    let password_hash = bcrypt::hash(password, bcrypt::DEFAULT_COST)?;
+    let mut tx = pool.begin().await?;
+    sqlx::query(
+        r#"INSERT INTO "user" (id,name,email,"emailVerified",role) VALUES ($1,$2,$3,true,$4)"#,
+    )
+    .bind(&user_id)
+    .bind(legacy_name)
+    .bind(&legacy_email)
+    .bind(legacy_role)
+    .execute(&mut *tx)
+    .await?;
+    sqlx::query(
+        r#"INSERT INTO account (id,"userId","accountId","providerId",password) VALUES ($1,$2,$3,'credential',$4)"#,
+    )
+    .bind(account_id)
+    .bind(&user_id)
+    .bind(legacy_email)
+    .bind(password_hash)
+    .execute(&mut *tx)
+    .await?;
+    tx.commit().await?;
+    Ok(Some(user_id))
+}
+
 /// Demo login-page seeding translated from upstream `seedDemoAdminIfNeeded`.
 /// Unlike generic first-run setup, this is keyed by the fixed demo admin email
 /// and uses only the legacy demo-secret environment variable.

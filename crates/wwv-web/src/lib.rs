@@ -6739,25 +6739,61 @@ fn render_login_page() {
         set_auth_error("");
         set_auth_loading("loginSubmit", true, "Sign In", "Signing in...");
         spawn_local(async move {
-            match post_json(
-                "/api/ba/sign-in/email",
-                json!({"email":email,"password":password}),
-            )
-            .await
-            {
+            let sign_in = || {
+                post_json(
+                    "/api/ba/sign-in/email",
+                    json!({"email":email.clone(),"password":password.clone()}),
+                )
+            };
+            match sign_in().await {
                 Ok(_) => {
                     if let Some(window) = web_sys::window() {
                         let _ = window.location().set_href(&redirect);
                     }
                 }
-                Err(error) => {
-                    let message = if error == "fetch failed" {
-                        "Could not reach the sign-in service. Check your connection and try again."
-                    } else {
-                        "Sign in failed. Check your credentials and try again."
-                    };
-                    set_auth_error(message);
+                Err(error) if error == "fetch failed" => {
+                    set_auth_error(
+                        "Could not reach the sign-in service. Check your connection and try again.",
+                    );
                     set_auth_loading("loginSubmit", false, "Sign In", "Signing in...");
+                }
+                Err(_) => {
+                    let migrated = match post_json(
+                        "/api/auth/migrate-legacy",
+                        json!({"email":email,"password":password}),
+                    )
+                    .await
+                    {
+                        Ok(value) => value.get("migrated").and_then(Value::as_bool) == Some(true),
+                        Err(_) => {
+                            set_auth_error(
+                                "Could not reach the sign-in service. Check your connection and try again.",
+                            );
+                            set_auth_loading("loginSubmit", false, "Sign In", "Signing in...");
+                            return;
+                        }
+                    };
+                    if !migrated {
+                        set_auth_error("Sign in failed. Check your credentials and try again.");
+                        set_auth_loading("loginSubmit", false, "Sign In", "Signing in...");
+                        return;
+                    }
+                    match post_json(
+                        "/api/ba/sign-in/email",
+                        json!({"email":email,"password":password}),
+                    )
+                    .await
+                    {
+                        Ok(_) => {
+                            if let Some(window) = web_sys::window() {
+                                let _ = window.location().set_href(&redirect);
+                            }
+                        }
+                        Err(_) => {
+                            set_auth_error("Sign in failed after migration. Try again.");
+                            set_auth_loading("loginSubmit", false, "Sign In", "Signing in...");
+                        }
+                    }
                 }
             }
         });

@@ -598,7 +598,7 @@ pub fn parse_nyiso_load_forecast(
         } else {
             "normal-load-shape"
         };
-        let (_, location, lat, lon, _) = zone_profile(zone, context);
+        let (_, location, lat, lon, _) = zone_profile(&zone.to_ascii_uppercase(), context);
         let mut entity = entity_with_context(
             format!("nyiso-load-{}", slug(zone)),
             plugin_id,

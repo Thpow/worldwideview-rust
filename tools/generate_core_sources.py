@@ -352,6 +352,23 @@ def eia_wpsr_source(id_, name, table, description, anchor_label, latitude, longi
     return source
 
 
+def cboe_daily_options_statistics_source():
+    return contextualize(
+        manifest(
+            "earth.cboe-daily-options-market-statistics", "Cboe Daily Options Market Statistics",
+            "Official Cboe daily options market statistics covering total/index/ETF/equity market segments and major index products, including call/put/total volume and open interest, product-level positioning ratios, market-wide put/call ratios, key thresholds, and market-structure analysis.",
+            "economic", "https://www.cboe.com/markets/us/options/market-statistics/daily", "cboe-daily-options-statistics", 21600000,
+            "#facc15", 60,
+            headers={"user-agent": "Mozilla/5.0", "accept": "text/html,application/xhtml+xml,*/*"},
+            homepage="https://www.cboe.com/markets/us/options/market-statistics/",
+            license_name="Cboe public market statistics",
+        ),
+        "Cboe Chicago options market", 41.876, -87.632, "options-positioning", "options",
+        ["options", "put-call-ratio", "open-interest", "volatility", "positioning"],
+        ["earth.options-sp500-spy", "earth.keylevels-sp500", "earth.keylevels-vix", "earth.options-vix"],
+    )
+
+
 def eia_natgas_storage_source():
     return contextualize(
         manifest(
@@ -992,6 +1009,7 @@ for source in EIA_WPSR_SOURCES:
 
 NEWS_AND_TRADING_SOURCES.extend(EIA_WPSR_SOURCES)
 NEWS_AND_TRADING_SOURCES.append(eia_natgas_storage_source())
+NEWS_AND_TRADING_SOURCES.append(cboe_daily_options_statistics_source())
 
 
 

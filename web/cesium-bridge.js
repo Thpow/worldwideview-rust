@@ -408,6 +408,7 @@ function updateEntityAnimation() {
 function updateHorizonCulling() {
   if (!viewer || viewer.isDestroyed()) return;
   frameCount += 1;
+  window._wwvFrameCount = frameCount;
   const cameraPosition = viewer.camera.positionWC;
   const staticPass = frameCount % STATIC_HORIZON_INTERVAL === 0;
   for (const [key, item] of rendered.entries()) {

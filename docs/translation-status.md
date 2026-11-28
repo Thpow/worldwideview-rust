@@ -326,3 +326,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Translated Better Auth mutation origin enforcement, including trusted-origin resolution, edition-aware same-host behavior, missing/null-origin rejection, and cross-site navigation login protection.
 - Translated Better Auth signed session-cookie values, HMAC verification, seven-day cookie lifetime propagation, and secure-cookie-aware tier session resolution.
 - Aligned Better Auth email sign-up/sign-in edge behavior, including demo signup rejection, password length errors, duplicate-account status, callbackURL validation, redirect metadata, and Location headers.
+- Translated Better Auth rememberMe session behavior, including one-day non-persistent sessions, signed dont_remember cookies, seven-day remembered sessions, and sign-out cleanup.

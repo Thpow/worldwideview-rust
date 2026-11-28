@@ -34,7 +34,6 @@ struct EmailCredentials {
     #[serde(rename = "callbackURL")]
     callback_url: Option<String>,
     #[serde(rename = "rememberMe")]
-    #[allow(dead_code)]
     remember_me: Option<bool>,
 }
 
@@ -57,6 +56,14 @@ fn session_cookie_name(secure: bool) -> &'static str {
         "__Secure-better-auth.session_token"
     } else {
         "better-auth.session_token"
+    }
+}
+
+fn dont_remember_cookie_name(secure: bool) -> &'static str {
+    if secure {
+        "__Secure-better-auth.dont_remember"
+    } else {
+        "better-auth.dont_remember"
     }
 }
 
@@ -84,11 +91,33 @@ fn verify_cookie_value(value: &str) -> Option<String> {
     Some(raw.to_owned())
 }
 
-fn session_cookie(token: &str, secure: bool) -> String {
+fn session_cookie_with_memory(token: &str, secure: bool, remember: bool) -> String {
     let signed = sign_cookie_value(token);
     format!(
-        "{}={signed}; Path=/; HttpOnly; SameSite=Lax; Max-Age=604800{}",
+        "{}={signed}; Path=/; HttpOnly; SameSite=Lax{}{}",
         session_cookie_name(secure),
+        if remember { "; Max-Age=604800" } else { "" },
+        if secure { "; Secure" } else { "" }
+    )
+}
+
+fn session_cookie(token: &str, secure: bool) -> String {
+    session_cookie_with_memory(token, secure, true)
+}
+
+fn dont_remember_cookie(secure: bool) -> String {
+    format!(
+        "{}={}; Path=/; HttpOnly; SameSite=Lax{}",
+        dont_remember_cookie_name(secure),
+        sign_cookie_value("true"),
+        if secure { "; Secure" } else { "" }
+    )
+}
+
+fn expired_dont_remember_cookie(secure: bool) -> String {
+    format!(
+        "{}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0{}",
+        dont_remember_cookie_name(secure),
         if secure { "; Secure" } else { "" }
     )
 }
@@ -351,8 +380,7 @@ async fn sign_up_email(
     State(state): State<AppState>,
     headers: HeaderMap,
     Json(body): Json<EmailCredentials>,
-) -> Result<(StatusCode, [(header::HeaderName, String); 1], Json<Value>), (StatusCode, Json<Value>)>
-{
+) -> Result<Response, (StatusCode, Json<Value>)> {
     if let Some(callback_url) = body.callback_url.as_deref() {
         if !trusted_callback_url(&headers, callback_url) {
             return Err(invalid_callback_error());
@@ -421,23 +449,39 @@ async fn sign_up_email(
         .await
         .map_err(|err| error(StatusCode::BAD_REQUEST, "SIGN_UP_FAILED", &err.to_string()))?;
     let token = random_session_token();
-    create_session(db.pool(), &user.id, &token, Utc::now() + Duration::days(7))
-        .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "SESSION_CREATE_FAILED",
-                &err.to_string(),
-            )
-        })?;
-    Ok((
+    let remember = body.remember_me != Some(false);
+    create_session(
+        db.pool(),
+        &user.id,
+        &token,
+        Utc::now() + Duration::days(if remember { 7 } else { 1 }),
+    )
+    .await
+    .map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "SESSION_CREATE_FAILED",
+            &err.to_string(),
+        )
+    })?;
+    let mut response = (
         StatusCode::OK,
-        [(
-            header::SET_COOKIE,
-            session_cookie(&token, state.secure_cookies),
-        )],
         Json(json!({ "token": token, "user": user })),
-    ))
+    )
+        .into_response();
+    if let Ok(value) = HeaderValue::from_str(&session_cookie_with_memory(
+        &token,
+        state.secure_cookies,
+        remember,
+    )) {
+        response.headers_mut().append(header::SET_COOKIE, value);
+    }
+    if !remember {
+        if let Ok(value) = HeaderValue::from_str(&dont_remember_cookie(state.secure_cookies)) {
+            response.headers_mut().append(header::SET_COOKIE, value);
+        }
+    }
+    Ok(response)
 }
 
 async fn sign_in_email(
@@ -494,15 +538,21 @@ async fn sign_in_email(
         ));
     }
     let token = random_session_token();
-    create_session(db.pool(), &user_id, &token, Utc::now() + Duration::days(7))
-        .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "SESSION_CREATE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+    let remember = body.remember_me != Some(false);
+    create_session(
+        db.pool(),
+        &user_id,
+        &token,
+        Utc::now() + Duration::days(if remember { 7 } else { 1 }),
+    )
+    .await
+    .map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "SESSION_CREATE_FAILED",
+            &err.to_string(),
+        )
+    })?;
     let user = get_session_user(db.pool(), &token)
         .await
         .ok()
@@ -523,8 +573,17 @@ async fn sign_in_email(
         payload["url"] = json!(callback_url);
     }
     let mut response = (StatusCode::OK, Json(payload)).into_response();
-    if let Ok(value) = HeaderValue::from_str(&session_cookie(&token, state.secure_cookies)) {
-        response.headers_mut().insert(header::SET_COOKIE, value);
+    if let Ok(value) = HeaderValue::from_str(&session_cookie_with_memory(
+        &token,
+        state.secure_cookies,
+        remember,
+    )) {
+        response.headers_mut().append(header::SET_COOKIE, value);
+    }
+    if !remember {
+        if let Ok(value) = HeaderValue::from_str(&dont_remember_cookie(state.secure_cookies)) {
+            response.headers_mut().append(header::SET_COOKIE, value);
+        }
     }
     if let Some(callback_url) = body.callback_url.as_deref() {
         if let Ok(value) = HeaderValue::from_str(callback_url) {
@@ -595,7 +654,7 @@ async fn get_session(
 async fn sign_out(
     State(state): State<AppState>,
     headers: HeaderMap,
-) -> Result<([(header::HeaderName, String); 1], Json<Value>), (StatusCode, Json<Value>)> {
+) -> Result<Response, (StatusCode, Json<Value>)> {
     let db = database(&state)?;
     if let Some(token) = session_token_from_headers(&headers, state.secure_cookies) {
         delete_session_by_token(db.pool(), &token)
@@ -613,7 +672,14 @@ async fn sign_out(
         session_cookie_name(state.secure_cookies),
         if state.secure_cookies { "; Secure" } else { "" }
     );
-    Ok(([(header::SET_COOKIE, clear)], Json(json!({"success":true}))))
+    let mut response = (StatusCode::OK, Json(json!({"success":true}))).into_response();
+    if let Ok(value) = HeaderValue::from_str(&clear) {
+        response.headers_mut().append(header::SET_COOKIE, value);
+    }
+    if let Ok(value) = HeaderValue::from_str(&expired_dont_remember_cookie(state.secure_cookies)) {
+        response.headers_mut().append(header::SET_COOKIE, value);
+    }
+    Ok(response)
 }
 
 pub async fn authenticate_session_user(

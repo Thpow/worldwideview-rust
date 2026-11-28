@@ -4534,18 +4534,43 @@ async fn list_sessions(
         ));
     };
     let db = database(&state)?;
-    let rows: Vec<(String,String,String,chrono::DateTime<Utc>,Option<String>,Option<String>,chrono::DateTime<Utc>,chrono::DateTime<Utc>)> = sqlx::query_as(
-        r#"SELECT id,"userId",token,"expiresAt","ipAddress","userAgent","createdAt","updatedAt" FROM session WHERE "userId"=$1 ORDER BY "createdAt" DESC"#,
+    let Some(token) = session_token_from_headers(&headers, state.secure_cookies) else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let current_created: Option<chrono::DateTime<Utc>> =
+        sqlx::query_scalar(r#"SELECT "createdAt" FROM session WHERE token=$1"#)
+            .bind(&token)
+            .fetch_optional(db.pool())
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "SESSION_LOOKUP_FAILED",
+                    &err.to_string(),
+                )
+            })?;
+    if current_created.is_none_or(|created| Utc::now() - created >= Duration::days(1)) {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "SESSION_NOT_FRESH",
+            "Session is not fresh",
+        ));
+    }
+    let rows: Vec<(String,String,String,chrono::DateTime<Utc>,Option<String>,Option<String>,Option<String>,chrono::DateTime<Utc>,chrono::DateTime<Utc>)> = sqlx::query_as(
+        r#"SELECT id,"userId",token,"expiresAt","ipAddress","userAgent","activeOrganizationId","createdAt","updatedAt" FROM session WHERE "userId"=$1 AND "expiresAt">now() ORDER BY "createdAt" ASC"#,
     )
     .bind(&user_id)
     .fetch_all(db.pool())
     .await
     .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "SESSION_LIST_FAILED", &err.to_string()))?;
-    let current = session_token_from_headers(&headers, state.secure_cookies);
     let sessions: Vec<Value> = rows
         .into_iter()
         .map(|row| {
-            json!({"id":row.0,"userId":row.1,"token":row.2,"expiresAt":row.3,"ipAddress":row.4,"userAgent":row.5,"createdAt":row.6,"updatedAt":row.7,"current":current.as_deref()==Some(row.2.as_str())})
+            json!({"id":row.0,"userId":row.1,"token":row.2,"expiresAt":row.3,"ipAddress":row.4,"userAgent":row.5,"activeOrganizationId":row.6,"createdAt":row.7,"updatedAt":row.8})
         })
         .collect();
     Ok(Json(Value::Array(sessions)))
@@ -4588,7 +4613,7 @@ async fn revoke_session(
                 &err.to_string(),
             )
         })?;
-    Ok(Json(json!({"success":true})))
+    Ok(Json(json!({"status":true})))
 }
 
 async fn revoke_sessions(
@@ -4614,7 +4639,7 @@ async fn revoke_sessions(
                 &err.to_string(),
             )
         })?;
-    Ok(Json(json!({"success":true})))
+    Ok(Json(json!({"status":true})))
 }
 
 async fn revoke_other_sessions(
@@ -4636,7 +4661,7 @@ async fn revoke_other_sessions(
             "Session not found",
         ));
     };
-    sqlx::query(r#"DELETE FROM session WHERE "userId"=$1 AND token<>$2"#)
+    sqlx::query(r#"DELETE FROM session WHERE "userId"=$1 AND token<>$2 AND "expiresAt">now()"#)
         .bind(&user_id)
         .bind(current)
         .execute(db.pool())
@@ -4648,7 +4673,7 @@ async fn revoke_other_sessions(
                 &err.to_string(),
             )
         })?;
-    Ok(Json(json!({"success":true})))
+    Ok(Json(json!({"status":true})))
 }
 
 fn auth_secret() -> String {

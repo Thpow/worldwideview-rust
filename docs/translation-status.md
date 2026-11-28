@@ -341,3 +341,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned organization leave behavior, including required organization ids, exact owner counting, member-shaped responses, active-org clearing, and slug error wording.
 - Aligned invitation lifecycle edge behavior, including role errors, owner invitations, unexpired pending reuse, invitation limits, cancellation authorization/responses, and rejection status/member shape.
 - Aligned invitation acceptance transactional behavior, membership limits, organization validation, duplicate prevention, active organization updates, and member creation shape.
+- Aligned session listing/revocation contracts, including active-session filtering, fresh-session enforcement, upstream session output fields, active organization metadata, and status response shapes.

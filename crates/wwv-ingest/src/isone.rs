@@ -1852,6 +1852,181 @@ pub fn parse_isone_hourly_system_demand(
     vec![entity]
 }
 
+#[derive(Clone, Copy)]
+struct DartLmpRow {
+    timestamp: DateTime<Utc>,
+    dayahead_lmp: f64,
+    realtime_lmp: f64,
+    dayahead_congestion: Option<f64>,
+    realtime_congestion: Option<f64>,
+}
+
+pub fn parse_isone_dart_lmp(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(text) = std::str::from_utf8(bytes) else {
+        return vec![];
+    };
+    let mut rows = HashMap::new();
+    let mut latest_timestamp = None;
+    for line in text.lines() {
+        if !line.starts_with("D,") && !line.starts_with("\"D\",") {
+            continue;
+        }
+        let fields = line
+            .split(',')
+            .map(|v| v.trim().trim_matches('"').trim())
+            .collect::<Vec<_>>();
+        if fields.len() < 14 {
+            continue;
+        }
+        let Some(timestamp) = parse_transfer_capability_time(fields[1], fields[2]) else {
+            continue;
+        };
+        let Some(location_id) = fields[3].parse::<u32>().ok() else {
+            continue;
+        };
+        let (Some(da), Some(rt)) = (
+            number(fields.get(6).copied()),
+            number(fields.get(10).copied()),
+        ) else {
+            continue;
+        };
+        latest_timestamp = latest_timestamp.max(Some(timestamp));
+        rows.insert(
+            location_id,
+            DartLmpRow {
+                timestamp,
+                dayahead_lmp: da,
+                realtime_lmp: rt,
+                dayahead_congestion: number(fields.get(8).copied()),
+                realtime_congestion: number(fields.get(12).copied()),
+            },
+        );
+    }
+    let Some(latest_timestamp) = latest_timestamp else {
+        return vec![];
+    };
+    let mut selected = Vec::new();
+    for profile in LOCATIONS {
+        if let Some(row) = rows
+            .get(&profile.location_id)
+            .copied()
+            .filter(|row| row.timestamp == latest_timestamp)
+        {
+            selected.push((profile, row))
+        }
+    }
+    let spreads = selected
+        .iter()
+        .map(|(_, r)| r.realtime_lmp - r.dayahead_lmp)
+        .collect::<Vec<_>>();
+    let low = spreads.iter().copied().reduce(f64::min);
+    let high = spreads.iter().copied().reduce(f64::max);
+    let midpoint = low.zip(high).map(|(l, h)| (l + h) / 2.0);
+    let width = low.zip(high).map(|(l, h)| h - l);
+    let hub_spread = selected
+        .iter()
+        .find(|(p, _)| p.location_id == 4000)
+        .map(|(_, r)| r.realtime_lmp - r.dayahead_lmp);
+    let mut entities = Vec::new();
+    for (profile, row) in selected.into_iter().take(limit) {
+        let spread = row.realtime_lmp - row.dayahead_lmp;
+        let abs = spread.abs();
+        let state = if abs >= 10.0 {
+            "extreme-dart-spread"
+        } else if abs >= 3.0 {
+            "wide-dart-spread"
+        } else if spread > 0.0 {
+            "realtime-premium"
+        } else if spread < 0.0 {
+            "dayahead-premium"
+        } else {
+            "flat-dart-spread"
+        };
+        let range_position = low.zip(high).and_then(|(l, h)| {
+            let w = h - l;
+            (w > 0.0).then_some((spread - l) / w)
+        });
+        let mut entity = entity_with_context(
+            format!("isone-dart-lmp-{}", profile.slug),
+            plugin_id,
+            context,
+            row.timestamp,
+            format!("{} DA/RT Spread", profile.label),
+        );
+        entity.latitude = profile.latitude;
+        entity.longitude = profile.longitude;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-spreads"));
+        properties.insert(
+            "market".into(),
+            json!("ISO-NE day-ahead versus real-time electricity"),
+        );
+        properties.insert("locationId".into(), json!(profile.location_id));
+        properties.insert("locationLabel".into(), json!(profile.label));
+        properties.insert("locationType".into(), json!(profile.location_type));
+        properties.insert("dayaheadLmpUsdMwh".into(), json!(row.dayahead_lmp));
+        properties.insert("realtimeLmpUsdMwh".into(), json!(row.realtime_lmp));
+        properties.insert("dartSpreadUsdMwh".into(), json!(spread));
+        properties.insert("absoluteDartSpreadUsdMwh".into(), json!(abs));
+        properties.insert(
+            "dayaheadCongestionUsdMwh".into(),
+            json!(row.dayahead_congestion),
+        );
+        properties.insert(
+            "realtimeCongestionUsdMwh".into(),
+            json!(row.realtime_congestion),
+        );
+        properties.insert(
+            "basisToHubSpreadUsdMwh".into(),
+            json!(hub_spread.map(|hub| spread - hub)),
+        );
+        properties.insert("crossLocationSpreadLowUsdMwh".into(), json!(low));
+        properties.insert("crossLocationSpreadHighUsdMwh".into(), json!(high));
+        properties.insert("crossLocationSpreadMidpointUsdMwh".into(), json!(midpoint));
+        properties.insert("crossLocationSpreadWidthUsdMwh".into(), json!(width));
+        properties.insert(
+            "crossLocationSpreadRangePosition".into(),
+            json!(range_position),
+        );
+        properties.insert("spreadState".into(), json!(state));
+        properties.insert("keyLevels".into(),json!([
+          {"type":"cross-location-spread-low","label":"Cross-location DA/RT spread low","value":low,"unit":"USD/MWh"},
+          {"type":"cross-location-spread-midpoint","label":"Cross-location DA/RT spread midpoint","value":midpoint,"unit":"USD/MWh"},
+          {"type":"hub-spread","label":"Internal Hub DA/RT spread","value":hub_spread,"unit":"USD/MWh"},
+          {"type":"location-spread","label":"Location DA/RT spread","value":spread,"unit":"USD/MWh"},
+          {"type":"cross-location-spread-high","label":"Cross-location DA/RT spread high","value":high,"unit":"USD/MWh"}
+        ]));
+        properties.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"ISO-NE current-hour day-ahead versus preliminary real-time LMP spread","trendState":state,"supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"rangePosition":range_position,"crossLocationSpreadWidthUsdMwh":width,"interpretation":"DA/RT spreads frame congestion forecast error, real-time scarcity premiums, virtual trading opportunities, and power-market risk. Real-time rows are preliminary and spread values are USD/MWh real-time minus day-ahead."}));
+        properties.insert("timestampMeaning".into(),json!("ISO-NE Date/Hour Ending values are America/New_York market-local hour-ending values converted to UTC, including HE02X fall-back handling."));
+        properties.insert("locationName".into(), json!(profile.label));
+        properties.insert("isEventLocation".into(), json!(false));
+        properties.insert("geographicMeaning".into(),json!("Coordinates are approximate load-zone, hub, or interface reference points because ISO-NE zonal prices are electrical market aggregates rather than point assets."));
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:isone-power"));
+            keys.push(json!("market:us-energy"));
+            keys.push(json!("commodity:natural-gas"));
+            keys.push(json!("theme:power-spreads"));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
 #[derive(Clone)]
 struct FuelMixRow {
     timestamp: DateTime<Utc>,

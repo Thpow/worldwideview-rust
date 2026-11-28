@@ -726,6 +726,23 @@ def isone_hourly_system_demand_source():
     )
 
 
+def isone_dart_lmp_source():
+    return contextualize(
+        manifest(
+            "earth.isone-dayahead-realtime-spreads", "ISO-NE DA/RT Power Spreads",
+            "Official ISO New England hourly day-ahead versus preliminary real-time LMP spreads for hubs, load zones, and interfaces with congestion components, cross-location key levels, spread width, and market-structure analysis for power and virtual trading.",
+            "energy", "https://www.iso-ne.com/transform/csv/hourlydartlmp?start={isone-eastern-date-minus1}&end={isone-eastern-date}", "isone-dart-lmp", 300000,
+            "#dc2626", 15,
+            headers={"accept": "text/csv,*/*"},
+            homepage="https://www.iso-ne.com/isoexpress/web/reports/pricing",
+            license_name="ISO New England public market data",
+        ),
+        "ISO-NE DA/RT spreads", 42.360, -71.060, "power-markets", "energy",
+        ["power", "electricity", "dart-spread", "day-ahead", "real-time", "congestion", "virtual-trading", "energy-trading"],
+        ["earth.isone-dayahead-power-prices", "earth.isone-real-time-power-prices", "earth.isone-dispatch-fuel-mix", "earth.isone-realtime-hourly-demand", "earth.eia-weekly-natural-gas-storage"],
+    )
+
+
 def miso_area_control_error_source():
     return contextualize(
         manifest(
@@ -1550,6 +1567,7 @@ NEWS_AND_TRADING_SOURCES.append(isone_dayahead_lmp_source())
 NEWS_AND_TRADING_SOURCES.append(isone_dispatch_fuel_mix_source())
 NEWS_AND_TRADING_SOURCES.append(isone_reliability_load_forecast_source())
 NEWS_AND_TRADING_SOURCES.append(isone_hourly_system_demand_source())
+NEWS_AND_TRADING_SOURCES.append(isone_dart_lmp_source())
 
 
 

@@ -1,0 +1,68 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "isone-dart-lmp",
+    "headers": {
+      "accept": "text/csv,*/*"
+    },
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://www.iso-ne.com/transform/csv/hourlydartlmp?start={isone-eastern-date-minus1}&end={isone-eastern-date}"
+  },
+  "description": "Official ISO New England hourly day-ahead versus preliminary real-time LMP spreads for hubs, load zones, and interfaces with congestion components, cross-location key levels, spread width, and market-structure analysis for power and virtual trading.",
+  "format": "declarative",
+  "id": "earth.isone-dayahead-realtime-spreads",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ISO-NE DA/RT Power Spreads",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 15
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "ISO-NE DA/RT spreads",
+    "anchorLatitude": 42.36,
+    "anchorLongitude": -71.06,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "dart-spread",
+      "day-ahead",
+      "real-time",
+      "congestion",
+      "virtual-trading",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.iso-ne.com/isoexpress/web/reports/pricing",
+    "license": "ISO New England public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.isone-dayahead-power-prices",
+      "earth.isone-real-time-power-prices",
+      "earth.isone-dispatch-fuel-mix",
+      "earth.isone-realtime-hourly-demand",
+      "earth.eia-weekly-natural-gas-storage"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

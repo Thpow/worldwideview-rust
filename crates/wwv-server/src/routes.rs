@@ -23,10 +23,11 @@ use crate::system_routes::system_router;
 use crate::tier_routes::tier_router;
 use crate::user_routes::user_router;
 use crate::ws::stream_events;
-use axum::extract::{Path, Query, State};
+use axum::extract::{Path, Query, Request, State};
 use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
+use axum::middleware::Next;
 use axum::response::sse::{Event, Sse};
-use axum::response::{IntoResponse, Json, Response};
+use axum::response::{IntoResponse, Json, Redirect, Response};
 use axum::routing::{get, post};
 use axum::Router;
 use chrono::{SecondsFormat, Utc};
@@ -44,6 +45,129 @@ use wwv_ingest::{
     external_source_roots, load_external_sources, spawn_source_polling, EntitySource,
     SourceRegistration,
 };
+
+const STATIC_ASSET_EXTENSIONS: &[&str] = &[
+    "js",
+    "mjs",
+    "cjs",
+    "css",
+    "map",
+    "json",
+    "geojson",
+    "txt",
+    "xml",
+    "webmanifest",
+    "ico",
+    "png",
+    "jpg",
+    "jpeg",
+    "gif",
+    "svg",
+    "webp",
+    "avif",
+    "bmp",
+    "woff",
+    "woff2",
+    "ttf",
+    "otf",
+    "eot",
+    "wasm",
+    "mp4",
+    "webm",
+    "glb",
+    "gltf",
+];
+
+const PUBLIC_API_PREFIXES: &[&str] = &[
+    "/api/auth",
+    "/api/ba",
+    "/api/billing/webhook",
+    "/api/build",
+    "/api/dev",
+    "/api/glitchtip-tunnel",
+    "/api/globe",
+    "/api/health",
+    "/api/instance",
+    "/api/internal/workspace",
+    "/api/marketplace",
+    "/api/mcp",
+    "/api/places",
+    "/api/provision",
+    "/api/public-config.js",
+    "/api/service",
+    "/api/setup",
+    "/api/v1/entities",
+];
+
+fn is_static_asset_path(path: &str) -> bool {
+    path.rsplit_once('.').is_some_and(|(_, extension)| {
+        !extension.is_empty()
+            && STATIC_ASSET_EXTENSIONS.contains(&extension.to_ascii_lowercase().as_str())
+    })
+}
+
+fn is_public_api_path(path: &str) -> bool {
+    PUBLIC_API_PREFIXES
+        .iter()
+        .any(|prefix| path == *prefix || path.starts_with(&format!("{prefix}/")))
+}
+
+fn has_better_auth_cookie(headers: &HeaderMap) -> bool {
+    headers
+        .get(header::COOKIE)
+        .and_then(|value| value.to_str().ok())
+        .is_some_and(|cookies| {
+            cookies.split(';').any(|cookie| {
+                let cookie = cookie.trim_start();
+                cookie.starts_with("better-auth.session_token=")
+                    || cookie.starts_with("__Secure-better-auth.session_token=")
+            })
+        })
+}
+
+async fn auth_gate(State(state): State<AppState>, request: Request, next: Next) -> Response {
+    let path = request.uri().path().to_owned();
+    if resolve_server_edition() == wwv_core::Edition::Demo {
+        return next.run(request).await;
+    }
+    if path.starts_with("/api") {
+        if request.method() == axum::http::Method::OPTIONS
+            || is_public_api_path(&path)
+            || has_better_auth_cookie(request.headers())
+        {
+            return next.run(request).await;
+        }
+        return (
+            StatusCode::UNAUTHORIZED,
+            [(header::WWW_AUTHENTICATE, "Bearer")],
+            Json(json!({"error":"Unauthorized"})),
+        )
+            .into_response();
+    }
+    if path.starts_with("/_next")
+        || path.starts_with("/data")
+        || path.starts_with("/cesium")
+        || is_static_asset_path(&path)
+        || path.starts_with("/setup")
+        || path.starts_with("/login")
+        || path.starts_with("/locked")
+    {
+        return next.run(request).await;
+    }
+    if has_better_auth_cookie(request.headers()) {
+        return next.run(request).await;
+    }
+    if let Some(database) = state.database.as_ref() {
+        if wwv_persistence::count_users(database.pool())
+            .await
+            .unwrap_or(1)
+            == 0
+        {
+            return Redirect::temporary("/setup").into_response();
+        }
+    }
+    Redirect::temporary("/login").into_response()
+}
 
 pub fn router(state: AppState) -> Router {
     Router::new()
@@ -139,6 +263,10 @@ pub fn router(state: AppState) -> Router {
                 )
                 .layer(TraceLayer::new_for_http()),
         )
+        .layer(axum::middleware::from_fn_with_state(
+            state.clone(),
+            auth_gate,
+        ))
         .with_state(state)
 }
 

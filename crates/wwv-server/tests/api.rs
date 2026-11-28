@@ -37,6 +37,34 @@ fn test_state() -> AppState {
 }
 
 #[tokio::test]
+async fn protected_api_rejects_missing_session_cookie() {
+    let response = router(test_state())
+        .oneshot(
+            Request::builder()
+                .uri("/api/layers")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
+    assert_eq!(
+        response.headers().get("www-authenticate").unwrap(),
+        "Bearer"
+    );
+}
+
+#[tokio::test]
+async fn unauthenticated_html_root_redirects_to_login() {
+    let response = router(test_state())
+        .oneshot(Request::builder().uri("/").body(Body::empty()).unwrap())
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::TEMPORARY_REDIRECT);
+    assert_eq!(response.headers().get("location").unwrap(), "/login");
+}
+
+#[tokio::test]
 async fn health_endpoint_reports_unhealthy_without_database() {
     let response = router(test_state())
         .oneshot(
@@ -117,6 +145,7 @@ async fn layers_endpoint_returns_registered_manifest() {
         .oneshot(
             Request::builder()
                 .uri("/api/layers")
+                .header("cookie", "better-auth.session_token=test")
                 .body(Body::empty())
                 .unwrap(),
         )
@@ -129,7 +158,7 @@ async fn layers_endpoint_returns_registered_manifest() {
 }
 
 #[tokio::test]
-async fn entity_summary_is_public_and_counts_entities() {
+async fn entity_summary_requires_session_and_counts_entities() {
     let state = test_state();
     state.store.upsert(GeoEntity::new(
         "eq-1",
@@ -142,6 +171,7 @@ async fn entity_summary_is_public_and_counts_entities() {
         .oneshot(
             Request::builder()
                 .uri("/api/entities/summary")
+                .header("cookie", "better-auth.session_token=test")
                 .body(Body::empty())
                 .unwrap(),
         )

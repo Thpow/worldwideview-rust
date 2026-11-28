@@ -1,11 +1,12 @@
 use crate::rate_limit::{enforce_rate_limit, mcp_limiter};
 use crate::state::AppState;
 use axum::extract::State;
-use axum::http::{header, HeaderMap, StatusCode};
+use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
 use axum::response::Json;
-use axum::routing::post;
+use axum::routing::get;
 use axum::Router;
 use serde_json::{json, Value};
+use tower_http::set_header::SetResponseHeaderLayer;
 use wwv_core::filters::{match_filter_value, FilterValue};
 use wwv_core::BoundingBox;
 
@@ -504,6 +505,41 @@ Step 6 -- Drill into specific entities
     template
         .replace("%SUFFIX%", &suffix)
         .replace("%TARGET%", target)
+}
+
+async fn mcp_get(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<([(header::HeaderName, &'static str); 1], &'static str), (StatusCode, Json<Value>)> {
+    if state.demo_mode {
+        return Err(gate_error(
+            StatusCode::FORBIDDEN,
+            "MCP is not available in demo mode",
+        ));
+    }
+    if authenticate(&state, &headers).await.is_none() {
+        return Err(gate_error(StatusCode::UNAUTHORIZED, "Unauthorized"));
+    }
+    Ok((
+        [(header::CONTENT_TYPE, "text/event-stream")],
+        ": connected\n\n",
+    ))
+}
+
+async fn mcp_delete(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<StatusCode, (StatusCode, Json<Value>)> {
+    if state.demo_mode {
+        return Err(gate_error(
+            StatusCode::FORBIDDEN,
+            "MCP is not available in demo mode",
+        ));
+    }
+    if authenticate(&state, &headers).await.is_none() {
+        return Err(gate_error(StatusCode::UNAUTHORIZED, "Unauthorized"));
+    }
+    Ok(StatusCode::OK)
 }
 
 async fn mcp_post(
@@ -1725,11 +1761,23 @@ async fn mcp_post(
 }
 
 pub fn mcp_router() -> Router<AppState> {
-    Router::new().route(
-        "/api/mcp",
-        post(mcp_post).route_layer(axum::middleware::from_fn_with_state(
-            mcp_limiter(),
-            enforce_rate_limit,
-        )),
-    )
+    Router::new()
+        .route(
+            "/api/mcp",
+            get(mcp_get).post(mcp_post).delete(mcp_delete).route_layer(
+                axum::middleware::from_fn_with_state(mcp_limiter(), enforce_rate_limit),
+            ),
+        )
+        .layer(SetResponseHeaderLayer::overriding(
+            header::CONNECTION,
+            HeaderValue::from_static("keep-alive"),
+        ))
+        .layer(SetResponseHeaderLayer::overriding(
+            header::CACHE_CONTROL,
+            HeaderValue::from_static("no-cache, no-transform"),
+        ))
+        .layer(SetResponseHeaderLayer::overriding(
+            header::HeaderName::from_static("x-accel-buffering"),
+            HeaderValue::from_static("no"),
+        ))
 }

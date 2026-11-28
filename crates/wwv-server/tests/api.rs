@@ -170,3 +170,25 @@ async fn public_config_contains_engine_discovery_contract() {
     assert!(text.contains("localEnginePort"));
     assert!(text.contains("discoveryTimeoutMs"));
 }
+
+#[tokio::test]
+async fn mcp_get_and_delete_are_auth_gated_with_streaming_headers() {
+    for method in ["GET", "DELETE"] {
+        let response = router(test_state())
+            .oneshot(
+                Request::builder()
+                    .method(method)
+                    .uri("/api/mcp")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
+        assert_eq!(response.headers().get("x-accel-buffering").unwrap(), "no");
+        assert_eq!(
+            response.headers().get("cache-control").unwrap(),
+            "no-cache, no-transform"
+        );
+    }
+}

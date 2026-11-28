@@ -191,10 +191,12 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - `tools/mobile_smoke.py` validates a 390px mobile viewport through CDP: mobile HUD substitution, collapsed/expanded tap behavior, compact timeline sizing, hidden desktop-only controls, entity rendering, boot completion, and absence of page errors.
 
+- The MCP endpoint now exposes upstream-shaped GET/POST/DELETE streamable-HTTP methods with `X-Accel-Buffering: no`, `Cache-Control: no-cache, no-transform`, and authenticated stateless GET/DELETE behavior.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.
-- Dynamic ES-module bundle plugins execute through deliberate browser-hosted React/Cesium interop rather than an embedded Rust JavaScript runtime; Rust/WASM remains authoritative for state. Redis-backed production command queues, MCP prompts, geocoding/proximity/regional analytics tools, and exact Streamable HTTP transport details remain incomplete.
+- Dynamic ES-module bundle plugins execute through deliberate browser-hosted React/Cesium interop rather than an embedded Rust JavaScript runtime; Rust/WASM remains authoritative for state. Redis-backed production command queues and some exact Streamable HTTP framing/session edge behavior remain incomplete; MCP prompts, geocoding, proximity, regional analytics, and GET/POST/DELETE streaming headers are now translated.
 - Better Auth is structurally translated for email sign-in/sign-up/session/sign-out plus API-key/session-backed endpoints, but the complete upstream catch-all surface, organization/admin plugin surfaces, and some exact cookie/CORS edge behavior remain incomplete.
 - Marketplace sideload/update checks and complete CORS behavior remain incomplete even though signed registry trust, auto-seeding, local scanning, install/uninstall/update/load lifecycle, unverified batch approval, and hot reload notifications are implemented.
 - Upstream production data-engine architecture is not yet fully reproduced: local ingestion uses native earthquake/ISS channels plus an additive external-package runtime, while upstream primarily uses external data-engine plugins.

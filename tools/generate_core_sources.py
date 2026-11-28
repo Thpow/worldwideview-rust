@@ -386,6 +386,40 @@ def caiso_power_price_source():
     )
 
 
+def caiso_net_demand_source():
+    return contextualize(
+        manifest(
+            "earth.caiso-demand-net-demand", "CAISO Demand and Net Demand",
+            "Official CAISO five-minute current demand and net demand with hour-ahead forecast error, renewable demand reduction, demand response, duck-curve ramps, operating-day key levels, and market-structure analysis for California power and natural-gas trading.",
+            "energy", "https://www.caiso.com/outlook/current/netdemand.csv", "caiso-net-demand", 300000,
+            "#0f766e", 1,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "text/csv,*/*"},
+            homepage="https://www.caiso.com/todays-outlook/demand",
+            license_name="CAISO public outlook data",
+        ),
+        "California ISO system operations", 38.582, -121.493, "power-markets", "energy",
+        ["power", "electricity", "demand", "net-demand", "duck-curve", "renewables", "california", "energy-trading"],
+        ["earth.caiso-real-time-power-prices", "earth.caiso-generation-fuel-mix", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
+def caiso_fuel_mix_source():
+    return contextualize(
+        manifest(
+            "earth.caiso-generation-fuel-mix", "CAISO Generation Fuel Mix",
+            "Official CAISO five-minute generation output by fuel type with solar/wind/gas/battery/import levels, operating-day key levels, output shares, renewable and storage correlation metadata, and market-structure analysis for power and gas trading.",
+            "energy", "https://www.caiso.com/outlook/current/fuelsource.csv", "caiso-fuel-mix", 300000,
+            "#84cc16", 13,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "text/csv,*/*"},
+            homepage="https://www.caiso.com/todays-outlook/supply",
+            license_name="CAISO public outlook data",
+        ),
+        "California ISO system operations", 38.582, -121.493, "power-markets", "energy",
+        ["power", "electricity", "fuel-mix", "solar", "wind", "natural-gas", "batteries", "california", "energy-trading"],
+        ["earth.caiso-real-time-power-prices", "earth.caiso-demand-net-demand", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def nyiso_power_price_source():
     return contextualize(
         manifest(
@@ -1556,6 +1590,8 @@ NEWS_AND_TRADING_SOURCES.append(eia_natgas_storage_source())
 NEWS_AND_TRADING_SOURCES.append(cboe_daily_options_statistics_source())
 NEWS_AND_TRADING_SOURCES.append(finra_short_volume_source())
 NEWS_AND_TRADING_SOURCES.append(caiso_power_price_source())
+NEWS_AND_TRADING_SOURCES.append(caiso_net_demand_source())
+NEWS_AND_TRADING_SOURCES.append(caiso_fuel_mix_source())
 NEWS_AND_TRADING_SOURCES.append(nyiso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(elexon_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(elexon_system_prices_source())

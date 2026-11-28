@@ -428,12 +428,14 @@ pub fn parse_caiso_net_demand(
     let net_forecast_error = net_forecast.map(|forecast| net_demand - forecast);
     let ramps = actual
         .windows(2)
+        .filter(|pair| pair[1].0 - pair[0].0 == chrono::Duration::minutes(5))
         .map(|pair| pair[1].1 - pair[0].1)
         .collect::<Vec<_>>();
     let max_ramp = ramps.iter().copied().filter(|v| *v > 0.0).reduce(f64::max);
     let max_drop = ramps.iter().copied().filter(|v| *v < 0.0).reduce(f64::min);
     let net_ramps = actual
         .windows(2)
+        .filter(|pair| pair[1].0 - pair[0].0 == chrono::Duration::minutes(5))
         .map(|pair| pair[1].2 - pair[0].2)
         .collect::<Vec<_>>();
     let max_net_ramp = net_ramps

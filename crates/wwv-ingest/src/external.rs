@@ -18,6 +18,7 @@ use crate::miso_generation::parse_miso_generation_mix;
 use crate::news::parse_news_rss;
 use crate::nyiso::parse_nyiso_lbmp;
 use crate::sec_edgar::{parse_sec_company_filings, parse_sec_current_filings_atom};
+use crate::spp::parse_spp_realtime_prices;
 use crate::support::{
     parse_auto_csv, parse_csv_records, parse_json_bytes, BytesParser, CsvRecordMapping, HttpSource,
     JsonRecordMapping,
@@ -328,6 +329,19 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_ieso_zonal_prices(bytes, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "spp-realtime-prices" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "spp-realtime-prices sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_spp_realtime_prices(
+                bytes, &plugin_id, &context, limit,
+            ))
         }));
     }
 

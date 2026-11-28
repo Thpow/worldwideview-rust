@@ -18,6 +18,7 @@ pub mod news_geo;
 mod nyiso;
 pub mod scheduler;
 mod sec_edgar;
+mod spp;
 pub mod support;
 pub mod treasury;
 pub mod usgs;

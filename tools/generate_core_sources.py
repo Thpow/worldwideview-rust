@@ -522,6 +522,23 @@ def miso_generation_mix_source():
     )
 
 
+def spp_power_price_source():
+    return contextualize(
+        manifest(
+            "earth.spp-real-time-power-prices", "SPP Energy Hub Prices",
+            "Official Southwest Power Pool real-time five-minute hub and seam-interface electricity prices, including loss/congestion/energy components, north-south hub spreads, ERCOT and MISO seam divergence, spatial key levels, and market-structure analysis for Plains power and natural-gas trading.",
+            "energy", "https://portal.spp.org/file-browser-api/download/rtbm-lmp-by-location?path=%2FRTBM-LMP-SL-latestInterval.csv", "spp-realtime-prices", 300000,
+            "#fb923c", 5,
+            headers={"user-agent": "Mozilla/5.0", "accept": "text/csv,*/*"},
+            homepage="https://portal.spp.org/pages/rtbm-lmp-by-location",
+            license_name="SPP public market data",
+        ),
+        "SPP Plains electricity market", 35.500, -97.500, "power-markets", "energy",
+        ["power", "electricity", "spp", "plains", "hub-price", "ercot-seam", "miso-seam", "wind-congestion", "natural-gas", "energy-trading"],
+        ["earth.ercot-real-time-power-prices", "earth.miso-real-time-power-prices", "earth.miso-generation-fuel-mix", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def cboe_daily_options_statistics_source():
     return contextualize(
         manifest(
@@ -1190,6 +1207,7 @@ NEWS_AND_TRADING_SOURCES.append(ieso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(miso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(miso_generation_mix_source())
+NEWS_AND_TRADING_SOURCES.append(spp_power_price_source())
 
 
 

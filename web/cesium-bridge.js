@@ -358,7 +358,7 @@ function resetMotion(item, position, entity) {
 
 function extrapolatePrimitive(item, nowMs) {
   const entity = item.entity;
-  if (!entity?.timestamp || !item.basePosition) return;
+  if (!entity?.timestamp || entity.heading === undefined || !item.basePosition) return;
   const timestampMs = new Date(entity.timestamp).getTime();
   if (!Number.isFinite(timestampMs)) return;
   const dtSec = (nowMs - timestampMs) / 1000;

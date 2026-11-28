@@ -10,14 +10,16 @@ fn number(value: Option<&str>) -> Option<f64> {
     value?.trim().parse().ok()
 }
 
-fn parse_time(value: Option<&str>) -> Option<DateTime<Utc>> {
+fn parse_time(value: Option<&str>, occurrence: usize) -> Option<DateTime<Utc>> {
     let value = value?.trim();
     let naive = NaiveDateTime::parse_from_str(value, "%m/%d/%Y %H:%M:%S")
         .or_else(|_| NaiveDateTime::parse_from_str(value, "%m/%d/%Y %H:%M"))
         .ok()?;
     match New_York.from_local_datetime(&naive) {
         chrono::LocalResult::Single(timestamp) => Some(timestamp.with_timezone(&Utc)),
-        chrono::LocalResult::Ambiguous(first, _) => Some(first.with_timezone(&Utc)),
+        chrono::LocalResult::Ambiguous(first, second) => {
+            Some((if occurrence == 0 { first } else { second }).with_timezone(&Utc))
+        }
         chrono::LocalResult::None => None,
     }
 }
@@ -198,8 +200,19 @@ pub fn parse_nyiso_lbmp(
     }
     let mut reader = csv::ReaderBuilder::new().flexible(true).from_reader(bytes);
     let mut zones: HashMap<String, ZoneObservation> = HashMap::new();
+    let mut local_time_occurrences: HashMap<(String, String), usize> = HashMap::new();
     for row in reader.records().flatten() {
-        let timestamp = parse_time(row.get(0));
+        let occurrence_key = (
+            row.get(1).unwrap_or_default().to_owned(),
+            row.get(0).unwrap_or_default().to_owned(),
+        );
+        let occurrence = {
+            let count = local_time_occurrences.entry(occurrence_key).or_insert(0);
+            let occurrence = *count;
+            *count += 1;
+            occurrence
+        };
+        let timestamp = parse_time(row.get(0), occurrence);
         let zone = row.get(1).unwrap_or("").trim();
         let price = number(row.get(3));
         if zone.is_empty() {
@@ -446,7 +459,25 @@ mod tests {
 
     #[test]
     fn converts_eastern_timestamps_to_utc() {
-        let timestamp = parse_time(Some("11/28/2026 12:00")).unwrap();
+        let timestamp = parse_time(Some("11/28/2026 12:00"), 0).unwrap();
         assert_eq!(timestamp.to_rfc3339(), "2026-11-28T17:00:00+00:00");
+    }
+
+    #[test]
+    fn repeated_fallback_hour_rows_keep_distinct_utc_timestamps() {
+        let data = br#""Time Stamp","Name","PTID","LBMP ($/MWHr)","Marginal Cost Losses ($/MWHr)","Marginal Cost Congestion ($/MWHr)"
+"11/01/2026 00:00","WEST",61752,30.0,-1.0,0.0
+"11/01/2026 01:00","WEST",61752,31.0,-1.0,0.0
+"11/01/2026 01:00","WEST",61752,32.0,-1.0,0.0
+"#;
+        let entities = parse_nyiso_lbmp(data, "test", &ctx(), 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(
+            entities[0].timestamp.to_rfc3339(),
+            "2026-11-01T06:00:00+00:00"
+        );
+        assert_eq!(entities[0].properties["observationCount"], json!(3));
+        assert_eq!(entities[0].properties["easternDayLow"], json!(30.0));
+        assert_eq!(entities[0].properties["easternDayHigh"], json!(32.0));
     }
 }

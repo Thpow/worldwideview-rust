@@ -394,7 +394,6 @@ pub fn parse_ieso_fuel_mix(
     else {
         return vec![];
     };
-    let mut rows: HashMap<String, Vec<(DateTime<Utc>, f64, Option<i64>)>> = HashMap::new();
     let mut latest_day: Option<String> = None;
     for daily in document
         .descendants()
@@ -405,8 +404,23 @@ pub fn parse_ieso_fuel_mix(
         };
         latest_day = Some(match latest_day {
             Some(existing) if existing >= day => existing,
-            _ => day.clone(),
+            _ => day,
         });
+    }
+    let Some(latest_day) = latest_day else {
+        return vec![];
+    };
+    let mut rows: HashMap<String, Vec<(DateTime<Utc>, f64, Option<i64>)>> = HashMap::new();
+    for daily in document
+        .descendants()
+        .filter(|n| n.is_element() && n.tag_name().name() == "DailyData")
+    {
+        let Some(day) = child_text(daily, "Day") else {
+            continue;
+        };
+        if day != latest_day {
+            continue;
+        }
         for hourly in daily
             .children()
             .filter(|n| n.is_element() && n.tag_name().name() == "HourlyData")
@@ -439,10 +453,6 @@ pub fn parse_ieso_fuel_mix(
             }
         }
     }
-    let Some(latest_day) = latest_day else {
-        return vec![];
-    };
-    let latest_day_date = NaiveDate::parse_from_str(&latest_day, "%Y-%m-%d").ok();
     let mut fuels = rows.into_iter().collect::<Vec<_>>();
     fuels.sort_by_key(|(fuel, _)| fuel.clone());
     let latest_time = fuels.iter().flat_map(|(_, r)| r.iter().map(|x| x.0)).max();
@@ -457,11 +467,8 @@ pub fn parse_ieso_fuel_mix(
         .filter(|v| *v > 0.0)
         .sum::<f64>();
     let mut entities = Vec::new();
-    for (fuel, mut rows) in fuels.into_iter().take(limit) {
+    for (fuel, mut rows) in fuels.into_iter() {
         rows.sort_by_key(|r| r.0);
-        rows.retain(|(time, _, _)| {
-            latest_day_date.is_some_and(|d| time.with_timezone(&Toronto).date_naive() == d)
-        });
         let Some((latest_time, latest, quality)) = rows.last().copied() else {
             continue;
         };
@@ -526,6 +533,7 @@ pub fn parse_ieso_fuel_mix(
         entity.properties = properties;
         entities.push(entity);
     }
+    entities.truncate(limit);
     entities
 }
 
@@ -715,6 +723,19 @@ mod tests {
         assert_eq!(gas.properties["operatingDayLowMw"], json!(1000.0));
         assert_eq!(gas.properties["operatingDayHighMw"], json!(1200.0));
         assert_eq!(gas.properties["positiveOutputShare"], json!(0.75));
+    }
+
+    #[test]
+    fn ieso_fuel_mix_uses_latest_delivery_day_and_keeps_hour_24() {
+        let xml = br#"<Document><DocBody><DailyData><Day>2026-11-26</Day><HourlyData><Hour>1</Hour><FuelTotal><Fuel>CONTROL ACTIONS</Fuel><EnergyValue><OutputQuality>0</OutputQuality><Output>9999</Output></EnergyValue></FuelTotal></HourlyData></DailyData><DailyData><Day>2026-11-27</Day><HourlyData><Hour>24</Hour><FuelTotal><Fuel>WIND</Fuel><EnergyValue><OutputQuality>0</OutputQuality><Output>500</Output></EnergyValue></FuelTotal></HourlyData></DailyData></DocBody></Document>"#;
+        let entities = parse_ieso_fuel_mix(xml, "test", &ctx(), 1);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].label.as_deref(), Some("IESO WIND Output"));
+        assert_eq!(
+            entities[0].timestamp.to_rfc3339(),
+            "2026-11-28T05:00:00+00:00"
+        );
+        assert_eq!(entities[0].properties["latestOutputMw"], json!(500.0));
     }
 
     #[test]

@@ -67,6 +67,26 @@ async fn redis_backed_globe_state_sessions_and_commands_round_trip() {
         Some(catalog)
     );
 
+    let invocation = json!({"requestId":"req-1","tool":"demo.tool","args":{}});
+    state
+        .enqueue_tool_invocation(&user, &session, invocation.clone())
+        .await;
+    assert!(state.owns_tool_invocation(&user, &session, "req-1").await);
+    assert_eq!(
+        state.drain_tool_invocations(&user, &session).await,
+        vec![invocation]
+    );
+    let result = json!({"ok":true});
+    state
+        .write_tool_result(&user, &session, "req-1", result.clone())
+        .await;
+    assert_eq!(
+        state
+            .wait_tool_result(&user, &session, "req-1", std::time::Duration::from_secs(1))
+            .await,
+        Some(result)
+    );
+
     if let Some(redis) = state.redis.as_ref() {
         let mut connection = redis.clone();
         let _: redis::RedisResult<()> = redis::cmd("DEL")
@@ -76,6 +96,9 @@ async fn redis_backed_globe_state_sessions_and_commands_round_trip() {
             .arg("test:cache")
             .arg(format!("test:ratelimit:{suffix}"))
             .arg(format!("mcp:catalog:{user}:{session}"))
+            .arg(format!("mcp:invocations:{user}:{session}"))
+            .arg(format!("mcp:inv-owner:{user}:{session}:req-1"))
+            .arg(format!("mcp:result:{user}:{session}:req-1"))
             .query_async(&mut connection)
             .await;
     }

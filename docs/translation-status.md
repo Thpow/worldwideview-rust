@@ -199,6 +199,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Browser-published MCP plugin catalogs now use upstream `mcp:catalog:{userId}:{sessionId}` Redis keys, 120-second expiry, 64 KiB payload rejection, and catalog shape validation, with in-memory local-development fallback.
 
+- Plugin MCP tool relay now uses upstream Redis keys and semantics: session-scoped invocation queues with 120-second expiry, ownership records with 300-second expiry, size-capped result lists, atomic queue draining, and bounded BLPOP result waits, with in-memory local-development fallback.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

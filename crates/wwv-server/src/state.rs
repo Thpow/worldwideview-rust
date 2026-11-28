@@ -212,7 +212,43 @@ impl AppState {
             .map(|(catalog, _)| catalog.clone())
     }
 
-    pub fn enqueue_tool_invocation(&self, user_id: &str, session_id: &str, invocation: Value) {
+    pub async fn enqueue_tool_invocation(
+        &self,
+        user_id: &str,
+        session_id: &str,
+        invocation: Value,
+    ) {
+        let serialized = serde_json::to_string(&invocation).unwrap_or_else(|_| "{}".into());
+        if let Some(redis) = self.redis.as_ref() {
+            let request_id = invocation
+                .get("requestId")
+                .and_then(Value::as_str)
+                .unwrap_or_default();
+            let queue_key = format!("mcp:invocations:{user_id}:{session_id}");
+            let owner_key = format!("mcp:inv-owner:{user_id}:{session_id}:{request_id}");
+            let mut connection = redis.clone();
+            let result: redis::RedisResult<()> = redis::pipe()
+                .cmd("RPUSH")
+                .arg(queue_key.clone())
+                .arg(serialized)
+                .ignore()
+                .cmd("EXPIRE")
+                .arg(queue_key)
+                .arg(120)
+                .ignore()
+                .cmd("SET")
+                .arg(owner_key)
+                .arg("1")
+                .arg("EX")
+                .arg(300)
+                .ignore()
+                .query_async(&mut connection)
+                .await;
+            if let Err(error) = result {
+                tracing::warn!(%error, "Redis tool invocation enqueue failed");
+            }
+            return;
+        }
         if let Some(request_id) = invocation.get("requestId").and_then(Value::as_str) {
             self.invocation_owners
                 .write()
@@ -230,7 +266,34 @@ impl AppState {
             .push(invocation);
     }
 
-    pub fn drain_tool_invocations(&self, user_id: &str, session_id: &str) -> Vec<Value> {
+    pub async fn drain_tool_invocations(&self, user_id: &str, session_id: &str) -> Vec<Value> {
+        if let Some(redis) = self.redis.as_ref() {
+            let key = format!("mcp:invocations:{user_id}:{session_id}");
+            let mut connection = redis.clone();
+            let result: redis::RedisResult<(Vec<String>,)> = redis::pipe()
+                .atomic()
+                .cmd("LRANGE")
+                .arg(&key)
+                .arg(0)
+                .arg(-1)
+                .cmd("DEL")
+                .arg(key)
+                .ignore()
+                .query_async(&mut connection)
+                .await;
+            return result
+                .map(|(raw,)| {
+                    raw.into_iter()
+                        .filter_map(|entry| serde_json::from_str::<Value>(&entry).ok())
+                        .filter(|entry| {
+                            entry.get("requestId").is_some_and(Value::is_string)
+                                && entry.get("tool").is_some_and(Value::is_string)
+                                && entry.get("args").is_some_and(Value::is_object)
+                        })
+                        .collect()
+                })
+                .unwrap_or_default();
+        }
         self.tool_invocations
             .write()
             .expect("tool invocations poisoned")
@@ -238,7 +301,22 @@ impl AppState {
             .unwrap_or_default()
     }
 
-    pub fn owns_tool_invocation(&self, user_id: &str, session_id: &str, request_id: &str) -> bool {
+    pub async fn owns_tool_invocation(
+        &self,
+        user_id: &str,
+        session_id: &str,
+        request_id: &str,
+    ) -> bool {
+        if let Some(redis) = self.redis.as_ref() {
+            let key = format!("mcp:inv-owner:{user_id}:{session_id}:{request_id}");
+            let mut connection = redis.clone();
+            return redis::cmd("EXISTS")
+                .arg(key)
+                .query_async::<usize>(&mut connection)
+                .await
+                .map(|count| count == 1)
+                .unwrap_or(false);
+        }
         let now = Utc::now().timestamp_millis();
         self.invocation_owners
             .read()
@@ -247,13 +325,33 @@ impl AppState {
             .is_some_and(|owned_at| now - *owned_at < 300_000)
     }
 
-    pub fn write_tool_result(
+    pub async fn write_tool_result(
         &self,
         user_id: &str,
         session_id: &str,
         request_id: &str,
         result: Value,
     ) {
+        if let Some(redis) = self.redis.as_ref() {
+            let key = format!("mcp:result:{user_id}:{session_id}:{request_id}");
+            let serialized = serde_json::to_string(&result).unwrap_or_else(|_| "null".into());
+            let mut connection = redis.clone();
+            let write: redis::RedisResult<()> = redis::pipe()
+                .cmd("RPUSH")
+                .arg(key.clone())
+                .arg(serialized)
+                .ignore()
+                .cmd("EXPIRE")
+                .arg(key)
+                .arg(120)
+                .ignore()
+                .query_async(&mut connection)
+                .await;
+            if let Err(error) = write {
+                tracing::warn!(%error, "Redis tool result write failed");
+            }
+            return;
+        }
         self.tool_results
             .write()
             .expect("tool results poisoned")
@@ -263,17 +361,41 @@ impl AppState {
             );
     }
 
-    pub fn take_tool_result(
+    pub async fn wait_tool_result(
         &self,
         user_id: &str,
         session_id: &str,
         request_id: &str,
+        timeout: std::time::Duration,
     ) -> Option<Value> {
-        self.tool_results
-            .write()
-            .expect("tool results poisoned")
-            .remove(&(user_id.into(), session_id.into(), request_id.into()))
-            .map(|(result, _)| result)
+        if let Some(redis) = self.redis.as_ref() {
+            let key = format!("mcp:result:{user_id}:{session_id}:{request_id}");
+            let mut connection = redis.clone();
+            let seconds = timeout.as_secs().max(1);
+            let result: redis::RedisResult<Option<Vec<String>>> = redis::cmd("BLPOP")
+                .arg(key)
+                .arg(seconds)
+                .query_async(&mut connection)
+                .await;
+            return result.ok().flatten().and_then(|reply| {
+                reply
+                    .get(1)
+                    .and_then(|raw| serde_json::from_str::<Value>(raw).ok())
+            });
+        }
+        let started = std::time::Instant::now();
+        loop {
+            let existing = self
+                .tool_results
+                .write()
+                .expect("tool results poisoned")
+                .remove(&(user_id.into(), session_id.into(), request_id.into()))
+                .map(|(result, _)| result);
+            if existing.is_some() || started.elapsed() >= timeout {
+                return existing;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(250)).await;
+        }
     }
 
     pub async fn redis_get_string(&self, key: &str) -> Option<String> {

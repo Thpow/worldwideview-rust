@@ -872,7 +872,7 @@ async fn drain_mcp_invocations(
             Json(json!({"error":"invalid sessionId"})),
         );
     }
-    let invocations = state.drain_tool_invocations(&user_id, session_id);
+    let invocations = state.drain_tool_invocations(&user_id, session_id).await;
     (StatusCode::OK, Json(json!({"invocations":invocations})))
 }
 
@@ -905,7 +905,10 @@ async fn write_mcp_result(
             Json(json!({"error":"invalid sessionId"})),
         );
     }
-    if !state.owns_tool_invocation(&user_id, session_id, request_id) {
+    if !state
+        .owns_tool_invocation(&user_id, session_id, request_id)
+        .await
+    {
         return (
             StatusCode::FORBIDDEN,
             Json(json!({"error":"requestId is not owned by this session"})),
@@ -921,6 +924,8 @@ async fn write_mcp_result(
             Json(json!({"error":"result payload too large"})),
         );
     }
-    state.write_tool_result(&user_id, session_id, request_id, result);
+    state
+        .write_tool_result(&user_id, session_id, request_id, result)
+        .await;
     (StatusCode::OK, Json(json!({"ok":true})))
 }

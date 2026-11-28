@@ -1861,22 +1861,24 @@ async fn mcp_post(
                         .and_then(Value::as_str)
                         .unwrap_or_default()
                         .to_owned();
-                    state.enqueue_tool_invocation(&user_id, &session_id, invocation);
-                    let started = std::time::Instant::now();
-                    loop {
-                        if let Some(result) =
-                            state.take_tool_result(&user_id, &session_id, &request_id)
-                        {
-                            return Ok(text_result(id, result));
-                        }
-                        if started.elapsed() >= std::time::Duration::from_secs(10) {
-                            return Ok(text_result(
-                                id,
-                                json!({"success":false,"error":"Plugin tool did not respond before the deadline."}),
-                            ));
-                        }
-                        tokio::time::sleep(std::time::Duration::from_millis(250)).await;
+                    state
+                        .enqueue_tool_invocation(&user_id, &session_id, invocation)
+                        .await;
+                    if let Some(result) = state
+                        .wait_tool_result(
+                            &user_id,
+                            &session_id,
+                            &request_id,
+                            std::time::Duration::from_secs(10),
+                        )
+                        .await
+                    {
+                        return Ok(text_result(id, result));
                     }
+                    return Ok(text_result(
+                        id,
+                        json!({"success":false,"error":"Plugin tool did not respond before the deadline."}),
+                    ));
                 }
             }
         }

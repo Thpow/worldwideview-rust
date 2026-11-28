@@ -735,8 +735,34 @@ async fn submit_command(
     )
 }
 
+fn catalog_tool_entry_valid(entry: &Value) -> bool {
+    let Some(name) = entry.get("namespacedName").and_then(Value::as_str) else {
+        return false;
+    };
+    if name.len() > 128
+        || !name.split_once("__").is_some_and(|(plugin, tool)| {
+            !plugin.is_empty()
+                && !tool.is_empty()
+                && plugin
+                    .chars()
+                    .all(|ch| ch.is_ascii_alphanumeric() || ch == '_' || ch == '-')
+                && tool
+                    .chars()
+                    .all(|ch| ch.is_ascii_alphanumeric() || ch == '_' || ch == '-')
+        })
+    {
+        return false;
+    }
+    entry.get("description").is_some_and(Value::is_string)
+        && entry.get("inputSchema").is_some_and(Value::is_object)
+}
+
 fn catalog_body_valid(body: &Value) -> bool {
     body.get("tools").is_some_and(Value::is_array)
+        && body
+            .get("tools")
+            .and_then(Value::as_array)
+            .is_some_and(|tools| tools.iter().all(catalog_tool_entry_valid))
         && body.get("capabilities").is_some_and(Value::is_array)
         && body
             .get("filterDefinitions")
@@ -748,6 +774,12 @@ async fn publish_mcp_catalog(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> (StatusCode, Json<Value>) {
+    if state.demo_mode {
+        return (
+            StatusCode::FORBIDDEN,
+            Json(json!({"error":"MCP catalog is not available in demo mode"})),
+        );
+    }
     let Some((user_id, _key_id)) = authenticate_request(&state, &headers).await else {
         return (
             StatusCode::UNAUTHORIZED,
@@ -799,10 +831,7 @@ async fn publish_mcp_catalog(
     state
         .publish_session_catalog(&user_id, &session_id, catalog)
         .await;
-    (
-        StatusCode::OK,
-        Json(json!({"ok":true,"sessionId":session_id})),
-    )
+    (StatusCode::OK, Json(json!({"ok":true})))
 }
 
 async fn read_mcp_catalog(
@@ -845,6 +874,12 @@ async fn drain_mcp_invocations(
     headers: HeaderMap,
     Query(query): Query<std::collections::HashMap<String, String>>,
 ) -> (StatusCode, Json<Value>) {
+    if state.demo_mode {
+        return (
+            StatusCode::FORBIDDEN,
+            Json(json!({"error":"MCP is not available in demo mode"})),
+        );
+    }
     let Some((user_id, _key_id)) = authenticate_request(&state, &headers).await else {
         return (
             StatusCode::UNAUTHORIZED,
@@ -872,6 +907,12 @@ async fn write_mcp_result(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> (StatusCode, Json<Value>) {
+    if state.demo_mode {
+        return (
+            StatusCode::FORBIDDEN,
+            Json(json!({"error":"MCP is not available in demo mode"})),
+        );
+    }
     let Some((user_id, _key_id)) = authenticate_request(&state, &headers).await else {
         return (
             StatusCode::UNAUTHORIZED,
@@ -890,10 +931,16 @@ async fn write_mcp_result(
             Json(json!({"error":"requestId is required"})),
         );
     };
-    if !valid_session_id(session_id) || request_id.is_empty() {
+    if !valid_session_id(session_id) {
         return (
             StatusCode::BAD_REQUEST,
             Json(json!({"error":"invalid sessionId"})),
+        );
+    }
+    if !valid_session_id(request_id) {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"invalid requestId"})),
         );
     }
     if !state
@@ -911,7 +958,7 @@ async fn write_mcp_result(
         .unwrap_or(true)
     {
         return (
-            StatusCode::PAYLOAD_TOO_LARGE,
+            StatusCode::FORBIDDEN,
             Json(json!({"error":"result payload too large"})),
         );
     }
@@ -932,5 +979,22 @@ mod tests {
         assert!(!valid_session_id(&"a".repeat(32)));
         assert!(!valid_session_id(&"g".repeat(36)));
         assert!(!valid_session_id(""));
+    }
+
+    #[test]
+    fn catalog_tools_follow_upstream_shape_validation() {
+        use serde_json::json;
+        assert!(super::catalog_body_valid(&json!({
+            "tools":[{"namespacedName":"plugin__tool","description":"Tool","inputSchema":{}}],
+            "capabilities":[]
+        })));
+        assert!(!super::catalog_body_valid(&json!({
+            "tools":[{"namespacedName":"missing-namespace","description":"Tool","inputSchema":{}}],
+            "capabilities":[]
+        })));
+        assert!(!super::catalog_body_valid(&json!({
+            "tools":[{"namespacedName":"plugin__tool","inputSchema":{}}],
+            "capabilities":[]
+        })));
     }
 }

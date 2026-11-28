@@ -268,6 +268,9 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Globe state snapshots now serialize `currentTime` with upstream JavaScript ISO millisecond/`Z` formatting.
 - Globe state layer snapshots now use upstream camelCase keys and omit unset optional freshness/budget fields.
 - Globe state synchronization now uses upstream resetting 500ms debounce semantics and includes camera/timeline state changes.
+- MCP catalog publishing now enforces upstream demo gating, strict namespaced tool-entry validation, and exact success response shape.
+- MCP relay edge parity now includes demo guards and upstream 36-character request-id validation/error separation.
+- Oversized MCP tool results now follow upstream relay rejection status semantics.
 
 ## Known parity gaps
 

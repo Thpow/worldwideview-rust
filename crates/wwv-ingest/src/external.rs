@@ -1,3 +1,4 @@
+use crate::caiso::parse_caiso_lmp;
 use crate::cboe::parse_cboe_daily_options_statistics;
 use crate::cftc::{parse_cftc_cot, parse_cftc_socrata};
 use crate::energy::{parse_eia_natgas_storage, parse_eia_wpsr_table};
@@ -286,6 +287,17 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_finra_short_volume(bytes, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "caiso-lmp" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "caiso-lmp sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_caiso_lmp(bytes, &plugin_id, &context, limit))
         }));
     }
 

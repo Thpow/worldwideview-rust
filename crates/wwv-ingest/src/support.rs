@@ -213,13 +213,23 @@ impl HttpSource {
 }
 
 fn render_url_template(url: &str) -> Cow<'_, str> {
-    if !url.contains("{year}") {
+    if !url.contains("{year}") && !url.contains("{caiso-date}") {
         return Cow::Borrowed(url);
     }
-    // At the UTC year boundary it is still the prior evening in US Eastern time;
-    // Treasury archives are organized by the US calendar year.
-    let year = (Utc::now() - chrono::Duration::hours(5)).year().to_string();
-    Cow::Owned(url.replace("{year}", &year))
+    let mut rendered = url.to_owned();
+    if rendered.contains("{year}") {
+        // At the UTC year boundary it is still the prior evening in US Eastern time;
+        // Treasury archives are organized by the US calendar year.
+        let year = (Utc::now() - chrono::Duration::hours(5)).year().to_string();
+        rendered = rendered.replace("{year}", &year);
+    }
+    if rendered.contains("{caiso-date}") {
+        rendered = rendered.replace(
+            "{caiso-date}",
+            &Utc::now().date_naive().format("%Y%m%d").to_string(),
+        );
+    }
+    Cow::Owned(rendered)
 }
 
 #[async_trait]

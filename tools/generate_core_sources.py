@@ -369,6 +369,23 @@ def finra_short_volume_source():
     )
 
 
+def caiso_power_price_source():
+    return contextualize(
+        manifest(
+            "earth.caiso-real-time-power-prices", "CAISO Real-Time Power Prices",
+            "Official CAISO five-minute real-time locational marginal prices for the NP15, SP15, and ZP26 California trading hubs, including energy/congestion/loss components, UTC-day ranges, latest price levels, power-market key levels, and market-structure analysis for energy trading correlation.",
+            "energy", "https://oasis.caiso.com/oasisapi/SingleZip?resultformat=6&queryname=PRC_INTVL_LMP&version=1&market_run_id=RTM&startdatetime={caiso-date}T00:00-0000&enddatetime={caiso-date}T23:59-0000&node=TH_NP15_GEN-APND%2CTH_SP15_GEN-APND%2CTH_ZP26_GEN-APND", "caiso-lmp", 300000,
+            "#fb923c", 3,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/zip,text/csv,*/*"},
+            homepage="https://oasis.caiso.com/mrioasis/logon.do",
+            license_name="CAISO public OASIS data",
+        ),
+        "California ISO power market", 36.778, -119.418, "power-markets", "energy",
+        ["power", "electricity", "lmp", "congestion", "natural-gas", "california", "energy-trading"],
+        ["earth.eia-weekly-natural-gas-storage", "earth.eia-weekly-petroleum-balance", "earth.wri-power-plants", "earth.gdelt-global-news-events"],
+    )
+
+
 def cboe_daily_options_statistics_source():
     return contextualize(
         manifest(
@@ -1028,6 +1045,7 @@ NEWS_AND_TRADING_SOURCES.extend(EIA_WPSR_SOURCES)
 NEWS_AND_TRADING_SOURCES.append(eia_natgas_storage_source())
 NEWS_AND_TRADING_SOURCES.append(cboe_daily_options_statistics_source())
 NEWS_AND_TRADING_SOURCES.append(finra_short_volume_source())
+NEWS_AND_TRADING_SOURCES.append(caiso_power_price_source())
 
 
 

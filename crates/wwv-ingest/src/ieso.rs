@@ -344,11 +344,13 @@ fn ieso_hour_timestamp(date: &str, hour: u32) -> Option<DateTime<Utc>> {
         return None;
     }
     let naive = date.and_hms_opt(0, 0, 0)? + chrono::Duration::hours(hour as i64);
-    match Toronto.from_local_datetime(&naive) {
-        chrono::LocalResult::Single(value) => Some(value.with_timezone(&Utc)),
-        chrono::LocalResult::Ambiguous(first, _) => Some(first.with_timezone(&Utc)),
-        chrono::LocalResult::None => None,
-    }
+    let eastern_standard = FixedOffset::west_opt(5 * 60 * 60)?;
+    Some(
+        eastern_standard
+            .from_local_datetime(&naive)
+            .single()?
+            .with_timezone(&Utc),
+    )
 }
 
 fn ieso_interval_timestamp(date: &str, hour: u32, interval: u32) -> Option<DateTime<Utc>> {
@@ -359,11 +361,13 @@ fn ieso_interval_timestamp(date: &str, hour: u32, interval: u32) -> Option<DateT
     let naive = date.and_hms_opt(0, 0, 0)?
         + chrono::Duration::hours((hour - 1) as i64)
         + chrono::Duration::minutes(interval as i64 * 5);
-    match Toronto.from_local_datetime(&naive) {
-        chrono::LocalResult::Single(value) => Some(value.with_timezone(&Utc)),
-        chrono::LocalResult::Ambiguous(first, _) => Some(first.with_timezone(&Utc)),
-        chrono::LocalResult::None => None,
-    }
+    let eastern_standard = FixedOffset::west_opt(5 * 60 * 60)?;
+    Some(
+        eastern_standard
+            .from_local_datetime(&naive)
+            .single()?
+            .with_timezone(&Utc),
+    )
 }
 
 fn ieso_stats(values: &[f64]) -> (Option<f64>, Option<f64>, Option<f64>, Option<f64>) {
@@ -498,7 +502,7 @@ pub fn parse_ieso_fuel_mix(
         properties.insert("trendState".into(), json!(trend));
         properties.insert("keyLevels".into(),json!([{"type":"operating-day-low","label":"Operating-day output low","value":low,"unit":"MW"},{"type":"operating-day-midpoint","label":"Operating-day output midpoint","value":midpoint,"unit":"MW"},{"type":"latest-output","label":"Latest output","value":latest,"unit":"MW"},{"type":"operating-day-high","label":"Operating-day output high","value":high,"unit":"MW"}]));
         properties.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"IESO hourly generator output by fuel type","trendState":trend,"supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"rangePosition":range_position,"positiveOutputShare":share,"operatingDayChangeMw":day_change,"outputQuality":quality,"interpretation":"Ontario fuel-level output frames power-price formation, natural-gas burn, nuclear baseload, hydro flexibility, wind/solar ramp risk, and intertie value."}));
-        properties.insert("timestampMeaning".into(),json!("IESO hour-ending timestamps are America/Toronto local times converted to UTC. OutputQuality is preserved because some reported values are estimates."));
+        properties.insert("timestampMeaning".into(),json!("IESO hour-ending values use fixed Eastern Standard Time (UTC-5) throughout the year and are converted to UTC. OutputQuality is preserved because some reported values are estimates."));
         properties.insert("locationName".into(), json!(context.anchor_label));
         properties.insert("locationType".into(), json!("power-generation-fuel-mix"));
         properties.insert("isEventLocation".into(), json!(false));
@@ -655,7 +659,7 @@ pub fn parse_ieso_intertie_flows(
         properties.insert("flowState".into(), json!(state));
         properties.insert("keyLevels".into(),json!([{"type":"flow-low","label":"Operating-day flow low","value":low,"unit":"MW"},{"type":"flow-midpoint","label":"Operating-day flow midpoint","value":midpoint,"unit":"MW"},{"type":"latest-flow","label":"Latest flow","value":latest_flow,"unit":"MW"},{"type":"flow-high","label":"Operating-day flow high","value":high,"unit":"MW"}]));
         properties.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"IESO five-minute actual intertie flow versus hourly schedule","trendState":state,"supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"rangePosition":range_position,"flowReversalCount":reversal_count,"scheduledNetImportMw":scheduled_net,"interpretation":"Ontario intertie flows reveal regional power arbitrage, scarcity imports/exports, transmission stress, and price convergence or divergence with neighboring markets. Signs are preserved exactly as published by IESO."}));
-        properties.insert("timestampMeaning".into(),json!("IESO hour/interval values are America/Toronto local five-minute interval-ending times converted to UTC; flow sign conventions are preserved without reinterpretation."));
+        properties.insert("timestampMeaning".into(),json!("IESO hour/interval values use fixed Eastern Standard Time (UTC-5) throughout the year and are converted to UTC; flow sign conventions are preserved without reinterpretation."));
         properties.insert("locationType".into(), json!("power-intertie"));
         properties.insert("isEventLocation".into(), json!(false));
         if let Some(keys) = properties

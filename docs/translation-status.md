@@ -219,7 +219,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - GeoJSON import parity now includes upstream file/paste/custom-method tabs, drag-and-drop activation, browse keyboard semantics, file-derived layer names, overlay dismissal, and browser smoke coverage.
 
-- Browser validation now includes a desktop/tablet/small-phone/phone viewport matrix covering HUD mode switching, mobile navigation, search visibility, timeline fit, boot completion, live entity rendering, and page-error absence.
+- Browser validation now includes a desktop/tablet/small-phone/phone viewport matrix covering HUD mode switching, mobile navigation, search visibility, timeline fit, sidebar pull-tab/open-state behavior, boot completion, live entity rendering, and page-error absence.
 
 - Mobile header parity now preserves the upstream compact persistent search field while moving time-window and region controls into the mobile HUD/navigation surfaces.
 

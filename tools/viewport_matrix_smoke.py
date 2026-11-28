@@ -36,6 +36,7 @@ check('mobile navigation visibility matches viewport',mobileLayout?visible('.mob
 check('search visibility matches upstream shell',visible('.search-bar'),getComputedStyle(q('.search-bar')).display);
 check('timeline fits viewport',q('.timeline').getBoundingClientRect().width<=innerWidth+1,`${q('.timeline').getBoundingClientRect().width}/${innerWidth}`);
 const resizeVisible=visible('#leftPanelResizeHandle');check('resize handles desktop-only',mobileLayout?!resizeVisible:resizeVisible,String(resizeVisible));
+if(mobileLayout){const closed=q('#leftPanel').classList.contains('sidebar-closed');check('mobile sidebars start closed',closed);q('#leftPanelToggle').click();await sleep(250);check('mobile left pull tab opens sidebar',!q('#leftPanel').classList.contains('sidebar-closed'));q('#rightPanelToggle').click();await sleep(250);check('mobile right pull tab opens config',!q('#configPanel').classList.contains('sidebar-closed'));check('mobile panels are mutually exclusive',q('#leftPanel').classList.contains('sidebar-closed'));}else{check('desktop sidebars default open',!q('#leftPanel').classList.contains('sidebar-closed')&&!q('#configPanel').classList.contains('sidebar-closed'));}
 const errors=window.__WWV_ERRORS__||[];check('no page errors',errors.length===0,errors.join('|')||'none');
 return{pass:checks.every(c=>c.pass),checks,viewport:`${innerWidth}x${innerHeight}`}})()
 ''')

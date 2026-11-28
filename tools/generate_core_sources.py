@@ -437,6 +437,40 @@ def nyiso_power_price_source():
     )
 
 
+def ercot_fuel_mix_source():
+    return contextualize(
+        manifest(
+            "earth.ercot-generation-fuel-mix", "ERCOT Texas Generation Fuel Mix",
+            "Official ERCOT five-minute generation output by fuel type with wind/solar/gas/storage output, monthly capacity utilization, operating-day key levels, output shares, and market-structure analysis for Texas power and natural-gas trading.",
+            "energy", "https://www.ercot.com/api/1/services/read/dashboards/fuel-mix.json", "ercot-fuel-mix", 300000,
+            "#84cc16", 10,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/json"},
+            homepage="https://www.ercot.com/gridinfo/fuelmix",
+            license_name="ERCOT public dashboard data",
+        ),
+        "ERCOT system operations", 30.267, -97.743, "power-markets", "energy",
+        ["power", "electricity", "fuel-mix", "wind", "solar", "natural-gas", "storage", "texas", "energy-trading"],
+        ["earth.ercot-real-time-power-prices", "earth.ercot-supply-demand-balance", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
+def ercot_supply_demand_source():
+    return contextualize(
+        manifest(
+            "earth.ercot-supply-demand-balance", "ERCOT Texas Supply-Demand Balance",
+            "Official ERCOT five-minute demand, committed capacity, reserve margin, and seven-day hourly supply-demand forecast with scarcity state, forward reserve floors, demand key levels, and market-structure analysis for power and gas trading.",
+            "energy", "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json", "ercot-supply-demand", 300000,
+            "#ef4444", 1,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/json"},
+            homepage="https://www.ercot.com/gridinfo/supply-demand",
+            license_name="ERCOT public dashboard data",
+        ),
+        "ERCOT system operations", 30.267, -97.743, "power-markets", "energy",
+        ["power", "electricity", "demand", "reserve-margin", "scarcity", "texas", "energy-trading"],
+        ["earth.ercot-real-time-power-prices", "earth.ercot-generation-fuel-mix", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def elexon_power_price_source():
     return contextualize(
         manifest(
@@ -1598,6 +1632,8 @@ NEWS_AND_TRADING_SOURCES.append(elexon_system_prices_source())
 NEWS_AND_TRADING_SOURCES.append(elexon_generation_mix_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_power_price_source())
+NEWS_AND_TRADING_SOURCES.append(ercot_fuel_mix_source())
+NEWS_AND_TRADING_SOURCES.append(ercot_supply_demand_source())
 NEWS_AND_TRADING_SOURCES.append(miso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(miso_generation_mix_source())
 NEWS_AND_TRADING_SOURCES.append(spp_power_price_source())

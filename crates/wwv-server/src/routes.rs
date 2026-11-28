@@ -154,11 +154,19 @@ async fn public_config_js() -> ([(header::HeaderName, &'static str); 1], String)
         })
         .map(|(key, value)| (key, Value::String(value)))
         .collect::<serde_json::Map<String, Value>>();
+    let engine_config = json!({
+        "localEnginePort": std::env::var("NEXT_PUBLIC_WWV_LOCAL_ENGINE_PORT").unwrap_or_else(|_| "5000".into()),
+        "localEngineBlocklist": std::env::var("NEXT_PUBLIC_WWV_LOCAL_ENGINE_BLOCKLIST").unwrap_or_default(),
+        "pluginDataEngineUrl": std::env::var("NEXT_PUBLIC_WWV_PLUGIN_DATA_ENGINE_URL").ok(),
+        "discoveryTimeoutMs": std::env::var("WWV_ENGINE_DISCOVERY_TIMEOUT_MS").ok().and_then(|v| v.parse::<u32>().ok()).unwrap_or(2_000),
+        "discoveryRetryMs": 30_000,
+    });
     let body = format!(
-        "window.WWV_TICKET_AUTH_PLUGINS={};window.WWV_AGENT_BUS_ENABLED={};window.WWV_PLUGIN_ENV={};",
+        "window.WWV_TICKET_AUTH_PLUGINS={};window.WWV_AGENT_BUS_ENABLED={};window.WWV_PLUGIN_ENV={};window.WWV_ENGINE_CONFIG={};",
         serde_json::to_string(&plugins).unwrap_or_else(|_| "[]".into()),
         std::env::var("NEXT_PUBLIC_WWV_AGENT_BUS_ENABLED").is_ok_and(|v| v == "true"),
-        Value::Object(plugin_env)
+        Value::Object(plugin_env),
+        engine_config
     );
     (
         [(

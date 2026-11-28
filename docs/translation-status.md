@@ -173,6 +173,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Layer trust, local-plugin, freshness, and seeder-health badges now use the upstream delayed portal tooltip interaction (300ms hover/focus trigger, fixed above-target positioning, and fade-in animation) rather than relying only on native `title` hints.
 
+- Dynamic plugin stream routing now implements the upstream local-engine discovery contract: localhost `/manifest` probing with timeout/retry semantics, per-plugin local/cloud split routing, blocklist bypasses, declared `streamUrl` precedence, cloud fallback URL normalization, and resubscription when resolution changes.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

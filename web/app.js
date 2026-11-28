@@ -831,17 +831,29 @@ window.WwvPluginRuntime = {
     throw new Error(`Failed to load valid WorldPlugin from bundle: ${entry}`);
   },
 
-  _resolveStreamUrl(plugin, manifest) {
-    const explicit = (typeof plugin.getServerConfig === "function" && plugin.getServerConfig()?.streamUrl)
-      || manifest?.dataSource?.streamUrl
-      || manifest?.streamUrl;
-    const fallback = `${window.location.protocol === "https:" ? "wss:" : "ws:"}//${window.location.host}/api/stream`;
-    const raw = explicit || fallback;
-    let normalized = raw;
+  _normalizeStreamUrl(raw) {
+    let normalized = String(raw || "");
     if (/^https:\/\//.test(normalized)) normalized = normalized.replace(/^https:\/\//, "wss://");
     if (/^http:\/\//.test(normalized)) normalized = normalized.replace(/^http:\/\//, "ws://");
     if (!normalized.endsWith("/stream")) normalized = `${normalized.replace(/\/+$/, "")}/stream`;
     return normalized;
+  },
+
+  _resolveExplicitStreamUrl(plugin, manifest) {
+    const explicit = (typeof plugin.getServerConfig === "function" && plugin.getServerConfig()?.streamUrl)
+      || manifest?.dataSource?.streamUrl
+      || manifest?.streamUrl;
+    return explicit ? this._normalizeStreamUrl(explicit) : "";
+  },
+
+  _resolveStreamUrl(plugin, manifest) {
+    const explicit = this._resolveExplicitStreamUrl(plugin, manifest);
+    if (explicit) return explicit;
+    try {
+      const resolved = resolveEngineUrl(plugin.id || manifest?.id || "");
+      if (resolved) return this._normalizeStreamUrl(resolved);
+    } catch {}
+    return this._normalizeStreamUrl("wss://dataenginev2.worldwideview.dev/stream");
   },
 
   _httpBaseFromStream(streamUrl) {
@@ -907,7 +919,7 @@ window.WwvPluginRuntime = {
       id: instance.id,
       name: instance.name || manifest.name || instance.id,
       pollingInterval: typeof instance.getPollingInterval === "function" ? instance.getPollingInterval() : 30000,
-      streamUrl: this._resolveStreamUrl(instance, manifest),
+      streamUrl: this._resolveExplicitStreamUrl(instance, manifest),
       apiBasePath: serverConfig.apiBasePath || "",
       availabilityEnabled: Boolean(serverConfig.availabilityEnabled),
     };
@@ -1077,6 +1089,7 @@ import init, {
   setLayerFetchedAt,
   layerEntitiesJson,
   layerEnabled,
+  resolveEngineUrl,
   pluginDataUpdate,
   pluginError,
   pluginSettingsJson,
@@ -1181,6 +1194,7 @@ init()
         setLayerFetchedAt,
         layerEntitiesJson,
         layerEnabled,
+        resolveEngineUrl,
         pluginDataUpdate,
         pluginError,
         pluginSettingsJson,

@@ -192,6 +192,7 @@ struct DynamicPluginMeta {
     stream_url: Option<String>,
     api_base_path: Option<String>,
     availability_enabled: bool,
+    subscribed_stream_url: Option<String>,
 }
 
 #[derive(Default)]
@@ -203,6 +204,9 @@ struct FrontendState {
     catalog_manifests: BTreeMap<String, ManifestSummary>,
     inactive_source_ids: std::collections::BTreeSet<String>,
     dynamic_plugins: BTreeMap<String, DynamicPluginMeta>,
+    local_engine_plugins: Option<std::collections::BTreeSet<String>>,
+    local_engine_manifest_fetched: bool,
+    local_engine_last_failure_ms: f64,
     poll_generations: BTreeMap<String, u64>,
     alert_rules: Vec<Value>,
     alert_definitions: BTreeMap<String, Vec<AlertFieldDefinition>>,
@@ -6683,26 +6687,213 @@ fn time_range_js(state: &FrontendState) -> JsValue {
     .unwrap_or(JsValue::NULL)
 }
 
-fn sync_dynamic_plugin_stream(state: &Rc<RefCell<FrontendState>>, plugin_id: &str) {
-    let (stream_url, active) = {
+const CLOUD_ENGINE_URL: &str = "wss://dataenginev2.worldwideview.dev/stream";
+
+fn engine_config_value(key: &str) -> Option<String> {
+    let window = web_sys::window()?;
+    let config = js_sys::Reflect::get(&window, &JsValue::from_str("WWV_ENGINE_CONFIG")).ok()?;
+    js_sys::Reflect::get(&config, &JsValue::from_str(key))
+        .ok()
+        .and_then(|value| value.as_string())
+        .filter(|value| !value.is_empty())
+}
+
+fn engine_config_u32(key: &str, fallback: u32) -> u32 {
+    let window = web_sys::window();
+    window
+        .and_then(|window| {
+            js_sys::Reflect::get(&window, &JsValue::from_str("WWV_ENGINE_CONFIG")).ok()
+        })
+        .and_then(|config| js_sys::Reflect::get(&config, &JsValue::from_str(key)).ok())
+        .and_then(|value| value.as_f64())
+        .filter(|value| *value > 0.0)
+        .map(|value| value as u32)
+        .unwrap_or(fallback)
+}
+
+fn normalize_ws_stream_url(url: &str) -> String {
+    let mut normalized = url
+        .trim()
+        .replace("https://", "wss://")
+        .replace("http://", "ws://");
+    while normalized.ends_with('/') {
+        normalized.pop();
+    }
+    if !normalized.ends_with("/stream") {
+        normalized = format!("{normalized}/stream");
+    }
+    normalized
+}
+
+fn default_engine_url() -> String {
+    engine_config_value("pluginDataEngineUrl")
+        .map(|url| normalize_ws_stream_url(&url))
+        .unwrap_or_else(|| CLOUD_ENGINE_URL.into())
+}
+
+fn local_engine_port() -> String {
+    engine_config_value("localEnginePort").unwrap_or_else(|| "5000".into())
+}
+
+fn local_engine_http_url() -> String {
+    let window = web_sys::window().expect("window");
+    let location = window.location();
+    let protocol = location.protocol().unwrap_or_else(|_| "http:".into());
+    let hostname = location.hostname().unwrap_or_else(|_| "localhost".into());
+    format!("{protocol}//{hostname}:{}/manifest", local_engine_port())
+}
+
+fn local_engine_ws_url() -> String {
+    let window = web_sys::window().expect("window");
+    let location = window.location();
+    let secure = location.protocol().as_deref() == Ok("https:");
+    let hostname = location.hostname().unwrap_or_else(|_| "localhost".into());
+    format!(
+        "{}//{}:{}/stream",
+        if secure { "wss:" } else { "ws:" },
+        hostname,
+        local_engine_port()
+    )
+}
+
+fn local_engine_blocklisted(plugin_id: &str) -> bool {
+    engine_config_value("localEngineBlocklist")
+        .map(|list| list.split(',').map(str::trim).any(|id| id == plugin_id))
+        .unwrap_or(false)
+}
+
+fn resolve_dynamic_stream_url(state: &FrontendState, plugin_id: &str) -> Option<String> {
+    let local_available = state
+        .local_engine_plugins
+        .as_ref()
+        .is_some_and(|plugins| plugins.contains(plugin_id));
+    if local_available && !local_engine_blocklisted(plugin_id) {
+        return Some(local_engine_ws_url());
+    }
+    state
+        .dynamic_plugins
+        .get(plugin_id)
+        .and_then(|meta| meta.stream_url.clone())
+        .or_else(|| Some(default_engine_url()))
+}
+
+fn start_local_engine_manifest_discovery(state: Rc<RefCell<FrontendState>>) {
+    {
         let borrowed = state.borrow();
-        let meta = borrowed.dynamic_plugins.get(plugin_id);
-        (
-            meta.and_then(|meta| meta.stream_url.clone()),
-            borrowed
-                .store
-                .layers
-                .get(plugin_id)
-                .is_some_and(|layer| layer.enabled),
-        )
-    };
-    let Some(url) = stream_url else {
+        if borrowed.local_engine_manifest_fetched {
+            return;
+        }
+        let retry_ms = engine_config_u32("discoveryRetryMs", 30_000) as f64;
+        if borrowed.local_engine_last_failure_ms > 0.0
+            && js_sys::Date::now() - borrowed.local_engine_last_failure_ms < retry_ms
+        {
+            return;
+        }
+    }
+    spawn_local(async move {
+        let result = async {
+            let window = web_sys::window().ok_or("missing window")?;
+            let controller = web_sys::AbortController::new().map_err(|_| "abort unavailable")?;
+            let signal = controller.signal();
+            let headers = web_sys::Headers::new().map_err(|_| "headers unavailable")?;
+            let init = web_sys::RequestInit::new();
+            init.set_method("GET");
+            init.set_headers(&headers);
+            init.set_signal(Some(&signal));
+            let timeout_ms = engine_config_u32("discoveryTimeoutMs", 2_000) as i32;
+            let abort_controller = controller.clone();
+            let abort = Closure::<dyn FnMut()>::new(move || abort_controller.abort());
+            let _ = window.set_timeout_with_callback_and_timeout_and_arguments_0(
+                abort.as_ref().unchecked_ref(),
+                timeout_ms,
+            );
+            abort.forget();
+            let response_value = wasm_bindgen_futures::JsFuture::from(
+                window.fetch_with_str_and_init(&local_engine_http_url(), &init),
+            )
+            .await
+            .map_err(|_| "manifest fetch failed".to_string())?;
+            let response: web_sys::Response =
+                response_value.dyn_into().map_err(|_| "invalid response")?;
+            if !response.ok() {
+                return Err("manifest fetch rejected".to_string());
+            }
+            let json_promise = response.json().map_err(|_| "json unavailable")?;
+            let value = wasm_bindgen_futures::JsFuture::from(json_promise)
+                .await
+                .map_err(|_| "json parse failed")?;
+            let value: Value =
+                serde_wasm_bindgen::from_value(value).map_err(|err| err.to_string())?;
+            let plugins = value
+                .get("plugins")
+                .and_then(Value::as_array)
+                .cloned()
+                .unwrap_or_default()
+                .into_iter()
+                .filter_map(|id| id.as_str().map(str::to_owned))
+                .collect::<std::collections::BTreeSet<_>>();
+            Ok(plugins)
+        }
+        .await;
+        match result {
+            Ok(plugins) => {
+                let mut borrowed = state.borrow_mut();
+                borrowed.local_engine_plugins = Some(plugins);
+                borrowed.local_engine_manifest_fetched = true;
+                borrowed.local_engine_last_failure_ms = 0.0;
+            }
+            Err(_) => {
+                state.borrow_mut().local_engine_last_failure_ms = js_sys::Date::now();
+            }
+        }
+        let plugin_ids = state
+            .borrow()
+            .dynamic_plugins
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>();
+        for plugin_id in plugin_ids {
+            sync_dynamic_plugin_stream(&state, &plugin_id);
+        }
+    });
+}
+
+fn sync_dynamic_plugin_stream(state: &Rc<RefCell<FrontendState>>, plugin_id: &str) {
+    let active = state
+        .borrow()
+        .store
+        .layers
+        .get(plugin_id)
+        .is_some_and(|layer| layer.enabled);
+    let Some(resolved_url) = resolve_dynamic_stream_url(&state.borrow(), plugin_id) else {
         return;
     };
+    let previous_url = {
+        let mut borrowed = state.borrow_mut();
+        let Some(meta) = borrowed.dynamic_plugins.get_mut(plugin_id) else {
+            return;
+        };
+        let previous = meta.subscribed_stream_url.clone();
+        if active {
+            if previous.as_deref() != Some(resolved_url.as_str()) {
+                meta.subscribed_stream_url = Some(resolved_url.clone());
+            }
+        } else {
+            meta.subscribed_stream_url = None;
+        }
+        previous
+    };
     if active {
-        subscribe_plugin_stream(plugin_id, &url);
+        if previous_url.as_deref() != Some(resolved_url.as_str()) {
+            if let Some(previous) = previous_url {
+                unsubscribe_plugin_stream(plugin_id, &previous);
+            }
+            subscribe_plugin_stream(plugin_id, &resolved_url);
+        }
+    } else if let Some(previous) = previous_url {
+        unsubscribe_plugin_stream(plugin_id, &previous);
     } else {
-        unsubscribe_plugin_stream(plugin_id, &url);
+        unsubscribe_plugin_stream(plugin_id, &resolved_url);
     }
     if state.borrow().store.is_playback_mode {
         if active {
@@ -7148,6 +7339,7 @@ async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
                     stream_url,
                     api_base_path,
                     availability_enabled,
+                    subscribed_stream_url: None,
                 },
             );
             borrowed.store.init_layer(&plugin_id, false);
@@ -9816,6 +10008,16 @@ pub fn layer_entities_json(plugin_id: &str) -> JsValue {
         .unwrap_or(JsValue::NULL)
 }
 
+#[wasm_bindgen(js_name = resolveEngineUrl)]
+pub fn resolve_engine_url_export(plugin_id: String) -> String {
+    APP_STATE.with(|slot| {
+        slot.borrow()
+            .as_ref()
+            .and_then(|state| resolve_dynamic_stream_url(&state.borrow(), &plugin_id))
+            .unwrap_or_else(default_engine_url)
+    })
+}
+
 #[wasm_bindgen(js_name = layerEnabled)]
 pub fn layer_enabled(plugin_id: String) -> bool {
     APP_STATE.with(|slot| {
@@ -9986,6 +10188,7 @@ pub fn start() {
     }
     load_persisted_map_config(&mut state.borrow_mut());
     APP_STATE.with(|slot| *slot.borrow_mut() = Some(state.clone()));
+    start_local_engine_manifest_discovery(state.clone());
     wire_imagery_panel(&state);
     wire_favorites(&state);
     wire_geojson_import(&state);
@@ -10216,4 +10419,25 @@ pub fn start() {
     render_timeline(&state.borrow());
     schedule_timeline_tick(state.clone());
     connect(state);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::normalize_ws_stream_url;
+
+    #[test]
+    fn test_normalize_ws_stream_url() {
+        assert_eq!(
+            normalize_ws_stream_url("https://engine.example.com/"),
+            "wss://engine.example.com/stream"
+        );
+        assert_eq!(
+            normalize_ws_stream_url("http://localhost:5000/stream"),
+            "ws://localhost:5000/stream"
+        );
+        assert_eq!(
+            normalize_ws_stream_url("wss://engine.example.com/stream"),
+            "wss://engine.example.com/stream"
+        );
+    }
 }

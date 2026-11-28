@@ -1,6 +1,7 @@
 use crate::{EntitySource, IngestError};
 use async_trait::async_trait;
-use chrono::{DateTime, Datelike, NaiveDate, NaiveDateTime, Utc};
+use chrono::{DateTime, Datelike, NaiveDate, NaiveDateTime, TimeZone, Utc};
+use chrono_tz::America::New_York;
 use serde_json::{Map, Value};
 use std::borrow::Cow;
 use std::sync::{Arc, OnceLock};
@@ -156,6 +157,26 @@ impl HttpSource {
         }))
     }
 
+    async fn fetch_nyiso_lbmp_bytes(&self) -> Result<Vec<u8>, IngestError> {
+        let mut date = New_York
+            .from_utc_datetime(&Utc::now().naive_utc())
+            .date_naive();
+        let mut last_error = None;
+        for _ in 0..4 {
+            let url = self
+                .url
+                .replace("{nyiso-date}", &date.format("%Y%m%d").to_string());
+            match self.fetch_bytes(&url).await {
+                Ok(bytes) => return Ok(bytes),
+                Err(error) => last_error = Some(error),
+            }
+            date -= chrono::Duration::days(1);
+        }
+        Err(last_error.unwrap_or_else(|| {
+            IngestError::Malformed("no recent NYISO LBMP file was available".into())
+        }))
+    }
+
     async fn prepare_yahoo_options_url(&self) -> Result<String, IngestError> {
         let mut cached = yahoo_crumb_cache().lock().await;
         if cached.is_none() {
@@ -263,6 +284,8 @@ impl EntitySource for HttpSource {
             }
         } else if format == "finra-short-volume" && self.url.contains("{finra-short-volume-date}") {
             self.fetch_finra_short_volume_bytes().await?
+        } else if format == "nyiso-lbmp" && self.url.contains("{nyiso-date}") {
+            self.fetch_nyiso_lbmp_bytes().await?
         } else {
             self.fetch_bytes(render_url_template(&self.url).as_ref())
                 .await?

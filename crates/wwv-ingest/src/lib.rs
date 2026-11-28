@@ -10,6 +10,7 @@ pub mod iss;
 pub mod market_microstructure;
 pub mod news;
 pub mod news_geo;
+mod nyiso;
 pub mod scheduler;
 mod sec_edgar;
 pub mod support;

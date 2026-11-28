@@ -386,6 +386,23 @@ def caiso_power_price_source():
     )
 
 
+def nyiso_power_price_source():
+    return contextualize(
+        manifest(
+            "earth.nyiso-real-time-power-prices", "NYISO Real-Time Power Prices",
+            "Official NYISO integrated hourly real-time zonal LBMP for New York power zones and neighboring market interfaces, including marginal loss/congestion components, cross-zone spreads, operating-day key levels, and market-structure analysis for power trading correlation.",
+            "energy", "https://mis.nyiso.com/public/csv/rtlbmp/{nyiso-date}rtlbmp_zone.csv", "nyiso-lbmp", 300000,
+            "#fde047", 15,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "text/csv,*/*"},
+            homepage="https://mis.nyiso.com/public/P-24Alist.htm",
+            license_name="NYISO public market information",
+        ),
+        "New York ISO power market", 42.65, -73.76, "power-markets", "energy",
+        ["power", "electricity", "lbmp", "congestion", "natural-gas", "new-york", "energy-trading"],
+        ["earth.caiso-real-time-power-prices", "earth.eia-weekly-natural-gas-storage", "earth.wri-power-plants", "earth.gdelt-global-news-events"],
+    )
+
+
 def cboe_daily_options_statistics_source():
     return contextualize(
         manifest(
@@ -1046,6 +1063,7 @@ NEWS_AND_TRADING_SOURCES.append(eia_natgas_storage_source())
 NEWS_AND_TRADING_SOURCES.append(cboe_daily_options_statistics_source())
 NEWS_AND_TRADING_SOURCES.append(finra_short_volume_source())
 NEWS_AND_TRADING_SOURCES.append(caiso_power_price_source())
+NEWS_AND_TRADING_SOURCES.append(nyiso_power_price_source())
 
 
 

@@ -3,8 +3,8 @@ use crate::rate_limit::{enforce_rate_limit, key_verify_limiter};
 use crate::state::AppState;
 use aes_gcm::{aead::Aead, Aes256Gcm, KeyInit, Nonce};
 use axum::extract::State;
-use axum::http::{header, HeaderMap, StatusCode};
-use axum::response::Json;
+use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
+use axum::response::{IntoResponse, Json, Response};
 use axum::routing::{get, post};
 use axum::{middleware, Router};
 use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine as _};
@@ -142,21 +142,50 @@ fn cookie_value(headers: &HeaderMap, name: &str) -> Option<String> {
         })
 }
 
+async fn issue_session_jwt(
+    db: &wwv_persistence::Database,
+    user: &wwv_persistence::User,
+) -> Result<String, (StatusCode, Json<Value>)> {
+    let (kid, _public, signing_key) = ensure_jwks_key(db.pool()).await?;
+    let now = Utc::now().timestamp();
+    let base = jwt_base_url();
+    let mut payload = serde_json::to_value(user).unwrap_or_else(|_| json!({}));
+    payload["iat"] = json!(now);
+    payload["sub"] = json!(user.id);
+    payload["exp"] = json!(now + 15 * 60);
+    if !base.is_empty() {
+        payload["iss"] = json!(base);
+        payload["aud"] = json!(base);
+    }
+    sign_eddsa_jwt(&signing_key, &kid, payload)
+        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "JWT_SIGN_FAILED", &err))
+}
+
 async fn get_session(
     State(state): State<AppState>,
     headers: HeaderMap,
-) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+) -> Result<Response, (StatusCode, Json<Value>)> {
     let db = database(&state)?;
     let Some(token) = cookie_value(&headers, "better-auth.session_token") else {
-        return Ok(Json(Value::Null));
+        return Ok(Json(Value::Null).into_response());
     };
     let Some(user) = get_session_user(db.pool(), &token).await.ok().flatten() else {
-        return Ok(Json(Value::Null));
+        return Ok(Json(Value::Null).into_response());
     };
-    Ok(Json(json!({
+    let jwt = issue_session_jwt(db, &user).await?;
+    let mut response = Json(json!({
         "session": { "token": token },
         "user": user,
-    })))
+    }))
+    .into_response();
+    if let Ok(value) = HeaderValue::from_str(&jwt) {
+        response.headers_mut().insert("set-auth-jwt", value);
+        response.headers_mut().insert(
+            "access-control-expose-headers",
+            HeaderValue::from_static("set-auth-jwt"),
+        );
+    }
+    Ok(response)
 }
 
 async fn sign_out(
@@ -215,9 +244,27 @@ fn base64url(data: &[u8]) -> String {
     URL_SAFE_NO_PAD.encode(data)
 }
 
+fn jwt_encryption_keys() -> Result<Vec<String>, String> {
+    let mut keys = Vec::new();
+    if let Ok(secret) = std::env::var("BETTER_AUTH_SECRET") {
+        keys.push(secret);
+    }
+    if let Ok(secret) = std::env::var("ENCRYPTION_MASTER_KEY") {
+        if !keys.contains(&secret) {
+            keys.push(secret);
+        }
+    }
+    if keys.is_empty() {
+        return Err("BETTER_AUTH_SECRET env var is required".to_owned());
+    }
+    Ok(keys)
+}
+
 fn encrypt_jwk_private(plaintext: &str) -> Result<String, String> {
-    let master = std::env::var("ENCRYPTION_MASTER_KEY")
-        .map_err(|_| "ENCRYPTION_MASTER_KEY env var is required".to_owned())?;
+    let master = jwt_encryption_keys()?
+        .into_iter()
+        .next()
+        .expect("encryption key checked");
     let mut salt = [0u8; 16];
     let mut nonce_bytes = [0u8; 12];
     rand::rng().fill_bytes(&mut salt);
@@ -239,8 +286,7 @@ fn encrypt_jwk_private(plaintext: &str) -> Result<String, String> {
 fn decrypt_jwk_private(stored: &str) -> Result<String, String> {
     let envelope: Value =
         serde_json::from_str(stored).map_err(|_| "invalid private key envelope")?;
-    let master = std::env::var("ENCRYPTION_MASTER_KEY")
-        .map_err(|_| "ENCRYPTION_MASTER_KEY env var is required".to_owned())?;
+    let masters = jwt_encryption_keys()?;
     let salt = URL_SAFE_NO_PAD
         .decode(
             envelope
@@ -265,12 +311,20 @@ fn decrypt_jwk_private(stored: &str) -> Result<String, String> {
                 .unwrap_or_default(),
         )
         .map_err(|_| "invalid ciphertext")?;
-    let mut key = [0u8; 32];
-    pbkdf2::pbkdf2_hmac::<sha2::Sha256>(master.as_bytes(), &salt, 100_000, &mut key);
-    let cipher = Aes256Gcm::new_from_slice(&key).map_err(|_| "invalid encryption key")?;
-    let plaintext = cipher
-        .decrypt(Nonce::from_slice(&nonce_bytes), ciphertext.as_ref())
-        .map_err(|_| "decryption failed")?;
+    let mut plaintext = None;
+    for master in masters {
+        let mut key = [0u8; 32];
+        pbkdf2::pbkdf2_hmac::<sha2::Sha256>(master.as_bytes(), &salt, 100_000, &mut key);
+        if let Ok(cipher) = Aes256Gcm::new_from_slice(&key) {
+            if let Ok(decrypted) =
+                cipher.decrypt(Nonce::from_slice(&nonce_bytes), ciphertext.as_ref())
+            {
+                plaintext = Some(decrypted);
+                break;
+            }
+        }
+    }
+    let plaintext = plaintext.ok_or_else(|| "decryption failed".to_owned())?;
     String::from_utf8(plaintext).map_err(|_| "invalid utf8".to_owned())
 }
 
@@ -411,19 +465,7 @@ async fn get_auth_jwt(
             "Unauthorized",
         ));
     };
-    let (kid, _public, signing_key) = ensure_jwks_key(db.pool()).await?;
-    let now = Utc::now().timestamp();
-    let base = jwt_base_url();
-    let mut payload = serde_json::to_value(&user).unwrap_or_else(|_| json!({}));
-    payload["iat"] = json!(now);
-    payload["sub"] = json!(user.id);
-    payload["exp"] = json!(now + 15 * 60);
-    if !base.is_empty() {
-        payload["iss"] = json!(base);
-        payload["aud"] = json!(base);
-    }
-    let token = sign_eddsa_jwt(&signing_key, &kid, payload)
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "JWT_SIGN_FAILED", &err))?;
+    let token = issue_session_jwt(db, &user).await?;
     Ok(Json(json!({"token":token})))
 }
 

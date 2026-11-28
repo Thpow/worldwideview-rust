@@ -1,0 +1,67 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "nyiso-lbmp",
+    "headers": {
+      "accept": "text/csv,*/*",
+      "user-agent": "WorldWideView-Rust/0.1"
+    },
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://mis.nyiso.com/public/csv/rtlbmp/{nyiso-date}rtlbmp_zone.csv"
+  },
+  "description": "Official NYISO integrated hourly real-time zonal LBMP for New York power zones and neighboring market interfaces, including marginal loss/congestion components, cross-zone spreads, operating-day key levels, and market-structure analysis for power trading correlation.",
+  "format": "declarative",
+  "id": "earth.nyiso-real-time-power-prices",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NYISO Real-Time Power Prices",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 15
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York ISO power market",
+    "anchorLatitude": 42.65,
+    "anchorLongitude": -73.76,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "lbmp",
+      "congestion",
+      "natural-gas",
+      "new-york",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://mis.nyiso.com/public/P-24Alist.htm",
+    "license": "NYISO public market information",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.caiso-real-time-power-prices",
+      "earth.eia-weekly-natural-gas-storage",
+      "earth.wri-power-plants",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

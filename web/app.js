@@ -234,7 +234,10 @@ window.WwvPluginStreamClient = {
       window.WwvWasmBridge?.setLayerFetchedAt?.(pluginId, frame.payload.fetchedAt);
     }
     let entities = frame.payload;
-    const existing = window.WwvWasmBridge?.layerEntitiesJson?.(pluginId) || [];
+    const existing = (window.WwvWasmBridge?.layerEntitiesJson?.(pluginId) || []).map((entity) => ({
+      ...entity,
+      timestamp: entity?.timestamp instanceof Date ? entity.timestamp : new Date(entity?.timestamp),
+    }));
     if (plugin && typeof plugin.mapWebsocketPayload === "function") {
       entities = plugin.mapWebsocketPayload(frame.payload, existing);
     } else if (!Array.isArray(frame.payload)) {

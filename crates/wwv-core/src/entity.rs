@@ -1,5 +1,5 @@
 use chrono::{DateTime, Utc};
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{Map, Value};
 
 pub type Properties = Map<String, Value>;
@@ -41,6 +41,34 @@ pub enum PositionError {
     InvalidLongitude(f64),
 }
 
+fn default_entity_timestamp() -> DateTime<Utc> {
+    Utc::now()
+}
+
+fn deserialize_entity_timestamp<'de, D>(deserializer: D) -> Result<DateTime<Utc>, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    let value = Value::deserialize(deserializer)?;
+    match value {
+        Value::String(text) => DateTime::parse_from_rfc3339(&text)
+            .map(|time| time.with_timezone(&Utc))
+            .map_err(serde::de::Error::custom),
+        Value::Number(number) => {
+            let milliseconds = number
+                .as_i64()
+                .or_else(|| number.as_u64().and_then(|value| i64::try_from(value).ok()))
+                .or_else(|| number.as_f64().map(|value| value as i64))
+                .ok_or_else(|| serde::de::Error::custom("invalid timestamp number"))?;
+            DateTime::from_timestamp_millis(milliseconds)
+                .ok_or_else(|| serde::de::Error::custom("timestamp out of range"))
+        }
+        _ => Err(serde::de::Error::custom(
+            "timestamp must be a string or number",
+        )),
+    }
+}
+
 /// Direct Rust translation of the upstream `GeoEntity` wire/data contract.
 ///
 /// The upstream TypeScript shape intentionally uses flat WGS84 fields and
@@ -59,6 +87,10 @@ pub struct GeoEntity {
     pub heading: Option<f64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub speed: Option<f64>,
+    #[serde(
+        default = "default_entity_timestamp",
+        deserialize_with = "deserialize_entity_timestamp"
+    )]
     pub timestamp: DateTime<Utc>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
@@ -115,6 +147,20 @@ mod tests {
         assert_eq!(json["pluginId"], "plugin");
         assert!(json.get("layerId").is_none());
         assert!(json.get("position").is_none());
+    }
+
+    #[test]
+    fn entity_deserializes_upstream_timestamp_fallbacks() {
+        let missing = serde_json::from_value::<GeoEntity>(serde_json::json!({
+            "id":"id","pluginId":"plugin","latitude":1.0,"longitude":2.0
+        }))
+        .unwrap();
+        assert!(missing.timestamp.timestamp_millis() > 0);
+        let millis = serde_json::from_value::<GeoEntity>(serde_json::json!({
+            "id":"id","pluginId":"plugin","latitude":1.0,"longitude":2.0,"timestamp":1_700_000_000_000i64
+        }))
+        .unwrap();
+        assert_eq!(millis.timestamp.timestamp_millis(), 1_700_000_000_000);
     }
 }
 

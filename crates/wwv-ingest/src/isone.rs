@@ -2062,8 +2062,8 @@ T,5 lines
     fn dispatch_fuel_mix_omits_multi_hour_change_from_one_hour_field() {
         let payload = br#""C","Dispatch Fuel Mix Report"
 "H","Date","Time","Fuel Category","Fuel Category Rollup","Gen Mw","Marginal Flag"
-"D","11/28/2026","14:00:00","Natural Gas","Natural Gas",3000,"Yes"
-"D","11/28/2026","16:44:30","Natural Gas","Natural Gas",3848,"Yes"
+"D","11/28/2026","14:00:00","Natural Gas","Natural Gas",3000,"No"
+"D","11/28/2026","16:44:30","Natural Gas","Natural Gas",3848,"No"
 "#;
         let entities = parse_isone_dispatch_fuel_mix(payload, "test", &ctx(), 10);
         assert_eq!(entities.len(), 1);

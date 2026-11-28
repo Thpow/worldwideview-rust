@@ -231,6 +231,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Better Auth admin-plugin parity now includes additive banned-user schema fields, admin-only user listing/creation/role updates, user session listing and revocation, ban/unban enforcement at sign-in, user removal, non-admin rejection, and authenticated multi-user smoke coverage.
 
+- Better Auth core session/account parity now includes authenticated password changes, session listing, current-session marking, single/all/other-session revocation, password invalidation behavior, and smoke coverage.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

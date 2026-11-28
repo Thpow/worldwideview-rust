@@ -16,7 +16,7 @@ use serde_json::{json, Value};
 use uuid::Uuid;
 use wwv_persistence::{
     authenticate_password, create_session, create_user_with_password, delete_session_by_token,
-    get_session_user,
+    get_session_user, hash_password, verify_password,
 };
 
 #[derive(Debug, Deserialize)]
@@ -1365,7 +1365,7 @@ async fn setup_status(
     })))
 }
 
-async fn revoke_sessions(
+async fn revoke_auth_sessions(
     State(state): State<AppState>,
     headers: HeaderMap,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
@@ -3265,6 +3265,216 @@ async fn admin_remove_user(
     Ok(Json(json!({"success":true})))
 }
 
+async fn change_password(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(user_id) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(&state)?;
+    let Some(current_password) = body.get("currentPassword").and_then(Value::as_str) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_PASSWORD",
+            "Current password is required",
+        ));
+    };
+    let Some(new_password) = body.get("newPassword").and_then(Value::as_str) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_PASSWORD",
+            "New password is required",
+        ));
+    };
+    let existing: Option<String> = sqlx::query_scalar(
+        r#"SELECT password FROM account WHERE "userId"=$1 AND "providerId"='credential'"#,
+    )
+    .bind(&user_id)
+    .fetch_optional(db.pool())
+    .await
+    .map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "ACCOUNT_LOOKUP_FAILED",
+            &err.to_string(),
+        )
+    })?
+    .flatten();
+    if !existing
+        .as_deref()
+        .is_some_and(|hash| verify_password(current_password, hash).unwrap_or(false))
+    {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_PASSWORD",
+            "Invalid current password",
+        ));
+    }
+    let hash = hash_password(new_password).map_err(|err| {
+        error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_PASSWORD",
+            &err.to_string(),
+        )
+    })?;
+    sqlx::query(r#"UPDATE account SET password=$1,"updatedAt"=now() WHERE "userId"=$2 AND "providerId"='credential'"#)
+        .bind(hash)
+        .bind(&user_id)
+        .execute(db.pool())
+        .await
+        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "PASSWORD_UPDATE_FAILED", &err.to_string()))?;
+    if body
+        .get("revokeOtherSessions")
+        .and_then(Value::as_bool)
+        .unwrap_or(false)
+    {
+        if let Some(current) = session_token_from_headers(&headers, state.secure_cookies) {
+            sqlx::query(r#"DELETE FROM session WHERE "userId"=$1 AND token<>$2"#)
+                .bind(&user_id)
+                .bind(current)
+                .execute(db.pool())
+                .await
+                .ok();
+        }
+    }
+    Ok(Json(json!({"user":{"id":user_id}})))
+}
+
+async fn list_sessions(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(user_id) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(&state)?;
+    let rows: Vec<(String,String,String,chrono::DateTime<Utc>,Option<String>,Option<String>,chrono::DateTime<Utc>,chrono::DateTime<Utc>)> = sqlx::query_as(
+        r#"SELECT id,"userId",token,"expiresAt","ipAddress","userAgent","createdAt","updatedAt" FROM session WHERE "userId"=$1 ORDER BY "createdAt" DESC"#,
+    )
+    .bind(&user_id)
+    .fetch_all(db.pool())
+    .await
+    .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "SESSION_LIST_FAILED", &err.to_string()))?;
+    let current = session_token_from_headers(&headers, state.secure_cookies);
+    let sessions: Vec<Value> = rows
+        .into_iter()
+        .map(|row| {
+            json!({"id":row.0,"userId":row.1,"token":row.2,"expiresAt":row.3,"ipAddress":row.4,"userAgent":row.5,"createdAt":row.6,"updatedAt":row.7,"current":current.as_deref()==Some(row.2.as_str())})
+        })
+        .collect();
+    Ok(Json(Value::Array(sessions)))
+}
+
+async fn revoke_session(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(user_id) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(&state)?;
+    let token = body
+        .get("token")
+        .or_else(|| body.get("sessionToken"))
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    if token.is_empty() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "SESSION_NOT_FOUND",
+            "Session not found",
+        ));
+    }
+    sqlx::query(r#"DELETE FROM session WHERE token=$1 AND "userId"=$2"#)
+        .bind(token)
+        .bind(&user_id)
+        .execute(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "SESSION_DELETE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    Ok(Json(json!({"success":true})))
+}
+
+async fn revoke_sessions(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(user_id) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(&state)?;
+    sqlx::query(r#"DELETE FROM session WHERE "userId"=$1"#)
+        .bind(&user_id)
+        .execute(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "SESSION_DELETE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    Ok(Json(json!({"success":true})))
+}
+
+async fn revoke_other_sessions(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(user_id) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(&state)?;
+    let Some(current) = session_token_from_headers(&headers, state.secure_cookies) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "SESSION_NOT_FOUND",
+            "Session not found",
+        ));
+    };
+    sqlx::query(r#"DELETE FROM session WHERE "userId"=$1 AND token<>$2"#)
+        .bind(&user_id)
+        .bind(current)
+        .execute(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "SESSION_DELETE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    Ok(Json(json!({"success":true})))
+}
+
 async fn plugin_ticket(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -3305,6 +3515,11 @@ pub fn auth_router() -> Router<AppState> {
         .route("/api/ba/sign-in/email", post(sign_in_email))
         .route("/api/ba/get-session", get(get_session))
         .route("/api/ba/sign-out", post(sign_out))
+        .route("/api/ba/change-password", post(change_password))
+        .route("/api/ba/list-sessions", get(list_sessions))
+        .route("/api/ba/revoke-session", post(revoke_session))
+        .route("/api/ba/revoke-sessions", post(revoke_sessions))
+        .route("/api/ba/revoke-other-sessions", post(revoke_other_sessions))
         .route("/api/ba/session", get(get_session))
         .route("/api/ba/jwks", get(get_jwks))
         .route("/api/ba/token", get(get_auth_jwt))
@@ -3406,7 +3621,7 @@ pub fn auth_router() -> Router<AppState> {
                 .options(|| async { StatusCode::NO_CONTENT })
                 .route_layer(middleware::from_fn(marketplace_cors)),
         )
-        .route("/api/auth/revoke", post(revoke_sessions))
+        .route("/api/auth/revoke", post(revoke_auth_sessions))
         .route(
             "/api/keys/verify",
             post(verify_key).route_layer(axum::middleware::from_fn_with_state(

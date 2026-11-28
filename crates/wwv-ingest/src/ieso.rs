@@ -1,7 +1,6 @@
 use crate::support::valid_coordinates;
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
-use chrono::{DateTime, NaiveDate, TimeZone, Utc};
-use chrono_tz::America::Toronto;
+use chrono::{DateTime, FixedOffset, NaiveDate, TimeZone, Utc};
 use serde_json::{json, Value};
 use wwv_core::GeoEntity;
 
@@ -60,11 +59,13 @@ fn interval_timestamp(date: &str, hour: u32, interval: u32) -> Option<DateTime<U
     let date = NaiveDate::parse_from_str(date, "%Y-%m-%d").ok()?;
     let hour_start = date.and_hms_opt(hour - 1, 0, 0)?;
     let naive = hour_start + chrono::Duration::minutes((interval - 1) as i64 * 5);
-    match Toronto.from_local_datetime(&naive) {
-        chrono::LocalResult::Single(timestamp) => Some(timestamp.with_timezone(&Utc)),
-        chrono::LocalResult::Ambiguous(first, _) => Some(first.with_timezone(&Utc)),
-        chrono::LocalResult::None => None,
-    }
+    let eastern_standard = FixedOffset::west_opt(5 * 60 * 60)?;
+    Some(
+        eastern_standard
+            .from_local_datetime(&naive)
+            .single()?
+            .with_timezone(&Utc),
+    )
 }
 
 fn zone_profile(zone: &str) -> Option<(&'static str, f64, f64)> {
@@ -307,7 +308,7 @@ pub fn parse_ieso_zonal_prices(
         );
         properties.insert(
             "timestampMeaning".into(),
-            json!("Start time of the five-minute dispatch interval in America/Toronto, converted to UTC; IESO delivery hours use the market's hour-ending convention."),
+            json!("Start time of the five-minute dispatch interval in fixed Eastern Standard Time, converted to UTC; IESO delivery hours use the market's hour-ending convention and EST is used year-round."),
         );
         properties.insert("locationName".into(), json!(zone_label));
         properties.insert("locationType".into(), json!("power-market-zone"));
@@ -385,5 +386,13 @@ mod tests {
             .as_array()
             .unwrap()
             .contains(&json!("energy:ontario-power")));
+    }
+
+    #[test]
+    fn fixed_est_timestamp_does_not_follow_daylight_time() {
+        let winter = interval_timestamp("2026-11-28", 14, 2).unwrap();
+        let summer = interval_timestamp("2026-07-01", 14, 2).unwrap();
+        assert_eq!(winter.to_rfc3339(), "2026-11-28T18:05:00+00:00");
+        assert_eq!(summer.to_rfc3339(), "2026-07-01T18:05:00+00:00");
     }
 }

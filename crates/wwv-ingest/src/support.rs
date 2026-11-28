@@ -380,8 +380,7 @@ fn render_url_template(url: &str) -> Cow<'_, str> {
     if rendered.contains("{isone-eastern-date-minus1}") {
         rendered = rendered.replace(
             "{isone-eastern-date-minus1}",
-            &(Utc::now() - chrono::Duration::days(1))
-                .with_timezone(&New_York)
+            &(Utc::now().with_timezone(&New_York).date_naive() - chrono::Duration::days(1))
                 .format("%Y%m%d")
                 .to_string(),
         );

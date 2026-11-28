@@ -37,7 +37,7 @@ fn test_state() -> AppState {
 }
 
 #[tokio::test]
-async fn health_endpoint_reports_ok() {
+async fn health_endpoint_reports_unhealthy_without_database() {
     let response = router(test_state())
         .oneshot(
             Request::builder()
@@ -47,10 +47,12 @@ async fn health_endpoint_reports_ok() {
         )
         .await
         .unwrap();
-    assert_eq!(response.status(), StatusCode::OK);
+    assert_eq!(response.status(), StatusCode::SERVICE_UNAVAILABLE);
     let body = to_bytes(response.into_body(), usize::MAX).await.unwrap();
     let json: serde_json::Value = serde_json::from_slice(&body).unwrap();
-    assert_eq!(json["status"], "ok");
+    assert_eq!(json["status"], "unhealthy");
+    assert_eq!(json["checks"]["db"], false);
+    assert_eq!(json["checks"]["config"], true);
 }
 
 #[tokio::test]

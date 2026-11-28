@@ -29,10 +29,11 @@ use axum::response::sse::{Event, Sse};
 use axum::response::{IntoResponse, Json, Response};
 use axum::routing::{get, post};
 use axum::Router;
-use chrono::Utc;
+use chrono::{SecondsFormat, Utc};
 use futures_util::StreamExt;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
+use std::time::Duration;
 use tower::Layer as _;
 use tower_http::services::ServeDir;
 use tower_http::set_header::SetResponseHeaderLayer;
@@ -203,21 +204,229 @@ async fn public_config_js() -> ([(header::HeaderName, &'static str); 1], String)
     )
 }
 
-async fn health(State(state): State<AppState>) -> Json<Value> {
-    Json(json!({
-        "status": "ok",
-        "version": env!("CARGO_PKG_VERSION"),
-        "timestamp": Utc::now(),
-        "seederHealth": state.seeder_health_snapshot(),
-    }))
+fn health_timestamp() -> String {
+    Utc::now().to_rfc3339_opts(SecondsFormat::Millis, true)
 }
 
-async fn readiness(State(state): State<AppState>) -> Json<Value> {
-    Json(json!({
-        "status": "ready",
-        "uptimeSeconds": state.started_at.elapsed().as_secs(),
-        "entities": state.store.summary(),
-    }))
+async fn probe_redis(state: &AppState) -> bool {
+    let Some(redis) = state.redis.as_ref() else {
+        return false;
+    };
+    let mut connection = redis.clone();
+    tokio::time::timeout(Duration::from_secs(2), async move {
+        redis::cmd("PING")
+            .query_async::<String>(&mut connection)
+            .await
+            .is_ok_and(|response| response == "PONG")
+    })
+    .await
+    .unwrap_or(false)
+}
+
+async fn probe_database(state: &AppState) -> bool {
+    let Some(database) = state.database.as_ref() else {
+        return false;
+    };
+    let pool = database.pool().clone();
+    tokio::time::timeout(Duration::from_secs(2), async move {
+        sqlx::query("SELECT 1").execute(&pool).await.is_ok()
+    })
+    .await
+    .unwrap_or(false)
+}
+
+fn normalize_engine_base_url(raw: &str) -> String {
+    let trimmed = raw.trim().trim_end_matches('/');
+    let lower = trimmed.to_ascii_lowercase();
+    let http = if lower.starts_with("wss://") {
+        format!("https://{}", &trimmed[6..])
+    } else if lower.starts_with("ws://") {
+        format!("http://{}", &trimmed[5..])
+    } else {
+        trimmed.to_owned()
+    };
+    http.strip_suffix("/stream")
+        .map(str::to_owned)
+        .unwrap_or(http)
+}
+
+fn engine_url() -> String {
+    if let Ok(raw) = std::env::var("WWV_DATA_ENGINE_URL") {
+        if !raw.trim().is_empty() {
+            return normalize_engine_base_url(&raw);
+        }
+    }
+    if let Ok(raw) = std::env::var("NEXT_PUBLIC_WWV_PLUGIN_DATA_ENGINE_URL") {
+        if !raw.trim().is_empty() {
+            return normalize_engine_base_url(&raw);
+        }
+    }
+    let port = std::env::var("NEXT_PUBLIC_WWV_LOCAL_ENGINE_PORT")
+        .ok()
+        .filter(|value| !value.trim().is_empty())
+        .unwrap_or_else(|| "5000".into());
+    format!("http://localhost:{port}")
+}
+
+async fn probe_engine(state: &AppState) -> bool {
+    state
+        .http_client
+        .get(format!("{}/manifest", engine_url()))
+        .timeout(Duration::from_secs(2))
+        .send()
+        .await
+        .is_ok_and(|response| response.status().is_success())
+}
+
+fn probe_config() -> bool {
+    if resolve_server_edition() == wwv_core::Edition::Local {
+        return true;
+    }
+    let dedicated = std::env::var("API_KEY_HMAC_SECRET").ok();
+    let fallback = std::env::var("BETTER_AUTH_SECRET").ok();
+    dedicated.as_deref().is_some_and(|value| !value.is_empty()) && dedicated != fallback
+}
+
+fn demo_health_url() -> String {
+    let bind = std::env::var("WWV_BIND").unwrap_or_else(|_| "127.0.0.1:8080".into());
+    let port = bind
+        .rsplit_once(':')
+        .map(|(_, port)| port.to_owned())
+        .unwrap_or_else(|| "8080".into());
+    format!("http://127.0.0.1:{port}/api/health")
+}
+
+async fn probe_demo_auth(state: &AppState) -> bool {
+    if resolve_server_edition() != wwv_core::Edition::Demo {
+        return true;
+    }
+    let Some(secret) = crate::auth_routes::configured_admin_password() else {
+        return false;
+    };
+    tokio::time::timeout(Duration::from_secs(2), async move {
+        state
+            .http_client
+            .get(demo_health_url())
+            .header("x-wwv-admin-secret", secret)
+            .send()
+            .await
+            .is_ok_and(|response| response.status().is_success())
+    })
+    .await
+    .unwrap_or(false)
+}
+
+async fn probe_default_plugins(state: &AppState) -> bool {
+    let Some(database) = state.database.as_ref() else {
+        return false;
+    };
+    let pool = database.pool().clone();
+    tokio::time::timeout(Duration::from_secs(2), async move {
+        let count = sqlx::query_scalar::<_, i64>("SELECT count(*) FROM installed_plugins")
+            .fetch_one(&pool)
+            .await
+            .unwrap_or(0);
+        if count == 0 {
+            return false;
+        }
+        if resolve_server_edition() != wwv_core::Edition::Demo {
+            return true;
+        }
+        let expected = std::env::var("NEXT_PUBLIC_DEMO_DEFAULT_PLUGINS")
+            .unwrap_or_default()
+            .split(',')
+            .map(str::trim)
+            .filter(|value| !value.is_empty())
+            .map(str::to_owned)
+            .collect::<Vec<_>>();
+        if expected.is_empty() {
+            return true;
+        }
+        for plugin_id in expected {
+            let installed = sqlx::query_scalar::<_, bool>(
+                r#"SELECT EXISTS(SELECT 1 FROM installed_plugins WHERE "pluginId"=$1)"#,
+            )
+            .bind(plugin_id)
+            .fetch_one(&pool)
+            .await
+            .unwrap_or(false);
+            if !installed {
+                return false;
+            }
+        }
+        true
+    })
+    .await
+    .unwrap_or(false)
+}
+
+fn health_status(db: bool, config: bool, degraded_checks: &[bool]) -> (&'static str, StatusCode) {
+    if !db || !config {
+        ("unhealthy", StatusCode::SERVICE_UNAVAILABLE)
+    } else if degraded_checks.iter().any(|ok| !ok) {
+        ("degraded", StatusCode::OK)
+    } else {
+        ("healthy", StatusCode::OK)
+    }
+}
+
+async fn health(State(state): State<AppState>) -> (StatusCode, Json<Value>) {
+    let (redis, db, engine) = tokio::join!(
+        probe_redis(&state),
+        probe_database(&state),
+        probe_engine(&state)
+    );
+    let config = probe_config();
+    let (status, http_status) = health_status(db, config, &[redis, engine]);
+    let edition = resolve_server_edition().as_str();
+    (
+        http_status,
+        Json(json!({
+            "status": status,
+            "checks": {
+                "redis": redis,
+                "db": db,
+                "engine": engine,
+                "config": config,
+            },
+            "edition": edition,
+            "timestamp": health_timestamp(),
+            "version": env!("CARGO_PKG_VERSION"),
+            "seederHealth": state.seeder_health_snapshot(),
+        })),
+    )
+}
+
+async fn readiness(State(state): State<AppState>) -> (StatusCode, Json<Value>) {
+    let (redis, db, engine, demo_auth, default_plugins) = tokio::join!(
+        probe_redis(&state),
+        probe_database(&state),
+        probe_engine(&state),
+        probe_demo_auth(&state),
+        probe_default_plugins(&state)
+    );
+    let config = probe_config();
+    let (status, http_status) =
+        health_status(db, config, &[redis, engine, demo_auth, default_plugins]);
+    let edition = resolve_server_edition().as_str();
+    (
+        http_status,
+        Json(json!({
+            "status": status,
+            "checks": {
+                "redis": redis,
+                "db": db,
+                "engine": engine,
+                "config": config,
+                "demoAuth": demo_auth,
+                "defaultPlugins": default_plugins,
+            },
+            "edition": edition,
+            "timestamp": health_timestamp(),
+            "uptimeSeconds": state.started_at.elapsed().as_secs(),
+            "entities": state.store.summary(),
+        })),
+    )
 }
 
 async fn layers(State(state): State<AppState>) -> Json<Vec<PluginManifest>> {

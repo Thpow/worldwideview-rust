@@ -658,6 +658,23 @@ def isone_dayahead_demand_source():
     )
 
 
+def isone_dayahead_lmp_source():
+    return contextualize(
+        manifest(
+            "earth.isone-dayahead-power-prices", "ISO-NE Day-Ahead Power Prices",
+            "Official ISO New England final hourly day-ahead LMPs for the Internal Hub, eight load zones, and major external interfaces with energy/loss/congestion components, hub basis, cross-location key levels, and market-structure analysis for forward power-spread trading.",
+            "energy", "https://www.iso-ne.com/transform/csv/hourlylmp/current?type=final&market=da", "isone-dayahead-lmp", 300000,
+            "#16a34a", 15,
+            headers={"accept": "text/csv,*/*"},
+            homepage="https://www.iso-ne.com/isoexpress/web/reports/pricing",
+            license_name="ISO New England public market data",
+        ),
+        "ISO-NE day-ahead power prices", 42.360, -71.060, "power-markets", "energy",
+        ["power", "electricity", "day-ahead-lmp", "iso-ne", "new-england", "congestion", "power-spreads", "energy-trading"],
+        ["earth.isone-real-time-power-prices", "earth.isone-dayahead-cleared-demand", "earth.isone-real-time-system-load", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def miso_area_control_error_source():
     return contextualize(
         manifest(
@@ -1478,6 +1495,7 @@ NEWS_AND_TRADING_SOURCES.append(isone_transfer_capability_source())
 NEWS_AND_TRADING_SOURCES.append(isone_fiveminute_system_load_source())
 NEWS_AND_TRADING_SOURCES.append(isone_zonal_load_source())
 NEWS_AND_TRADING_SOURCES.append(isone_dayahead_demand_source())
+NEWS_AND_TRADING_SOURCES.append(isone_dayahead_lmp_source())
 
 
 

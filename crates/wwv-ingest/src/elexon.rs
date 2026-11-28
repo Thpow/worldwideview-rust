@@ -121,7 +121,7 @@ pub fn parse_elexon_market_index(
         let price_change_pct = latest_price
             .zip(first_price)
             .and_then(|(latest, first)| (first != 0.0).then_some((latest - first) / first.abs()));
-        let trend_state = if rows.len() < 3 {
+        let trend_state = if priced_rows.len() < 3 {
             "insufficient-history"
         } else if latest_price.is_none() {
             "no-current-volume"
@@ -307,6 +307,20 @@ mod tests {
         assert_eq!(
             entity.properties["marketDataState"],
             json!("no-current-volume")
+        );
+    }
+
+    #[test]
+    fn zero_volume_rows_do_not_count_toward_price_history() {
+        let data = br#"{"data":[
+            {"startTime":"2026-11-28T00:00:00Z","dataProvider":"APXMIDP","settlementDate":"2026-11-28","settlementPeriod":1,"price":0.0,"volume":0.0},
+            {"startTime":"2026-11-28T00:30:00Z","dataProvider":"APXMIDP","settlementDate":"2026-11-28","settlementPeriod":2,"price":0.0,"volume":0.0},
+            {"startTime":"2026-11-28T01:00:00Z","dataProvider":"APXMIDP","settlementDate":"2026-11-28","settlementPeriod":3,"price":100.0,"volume":10.0}
+        ]}"#;
+        let entities = parse_elexon_market_index(data, "test", &ctx(), 10);
+        assert_eq!(
+            entities[0].properties["marketStructureAnalysis"]["trendState"],
+            json!("insufficient-history")
         );
     }
 

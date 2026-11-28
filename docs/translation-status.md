@@ -183,6 +183,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - `tools/api_smoke.py` validates core unauthenticated server endpoints: health/readiness, manifests, catalog, entity summary, earthquake/ISS proxies, build metadata, public engine config, and weather layer metadata.
 
+- `tools/load_smoke.py` performs a light concurrent read-endpoint load validation and currently passes 80 mixed requests with zero failures locally.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

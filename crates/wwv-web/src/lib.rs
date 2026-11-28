@@ -5406,8 +5406,17 @@ fn timestamp_display(timestamp: chrono::DateTime<chrono::Utc>) -> (String, Strin
     (local, utc)
 }
 
+fn unmount_intel_plugin_components() {
+    for id in ["pluginDetailHost", "pluginSidebarHost"] {
+        if let Some(existing) = document().get_element_by_id(id) {
+            unmount_plugin_component(existing.into());
+        }
+    }
+}
+
 fn render_data_config(state: &FrontendState) {
     if let Some(intel) = document().get_element_by_id("configIntelContent") {
+        unmount_intel_plugin_components();
         if let Some(entity) = &state.store.selected_entity {
             let plugin_name = state
                 .layer_names
@@ -5463,9 +5472,6 @@ fn render_data_config(state: &FrontendState) {
                 if locked { "🔓" } else { "🔒" },
                 if locked { "Unlock" } else { "Lock" },
             ));
-            if let Some(existing) = document().get_element_by_id("pluginDetailHost") {
-                unmount_plugin_component(existing.into());
-            }
             intel.set_inner_html(&summary);
             if has_plugin_component(&entity.plugin_id, "detail") {
                 if let Some(host) = document().get_element_by_id("pluginDetailHost") {

@@ -261,6 +261,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Globe command consumption now filters malformed commands and matches upstream camera dispatch semantics for pan, flyTo bounding boxes/defaults, and unsupported entity-id-only focus.
 
+- Plugin detail/sidebar React roots are now explicitly unmounted before intel-panel replacement, matching upstream component lifecycle cleanup.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

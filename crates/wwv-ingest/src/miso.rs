@@ -225,25 +225,18 @@ pub fn parse_miso_hub_prices(
             "impliedEnergyComponent".into(),
             json!(implied_energy_component),
         );
-        properties.insert("regulationMcp".into(), json!(number(node.get("REGMCP"))));
+        properties.insert("regulationMcp".into(), Value::Null);
+        properties.insert("regulationMileageMcp".into(), Value::Null);
+        properties.insert("spinningReserveMcp".into(), Value::Null);
+        properties.insert("supplementalReserveMcp".into(), Value::Null);
+        properties.insert("shortTermReserveMcp".into(), Value::Null);
+        properties.insert("rampUpMcp".into(), Value::Null);
+        properties.insert("rampDownMcp".into(), Value::Null);
+        properties.insert("ancillaryPricesAvailable".into(), json!(false));
         properties.insert(
-            "regulationMileageMcp".into(),
-            json!(number(node.get("REGMILEAGEMCP"))),
+            "ancillaryPriceMeaning".into(),
+            json!("MISO consolidated hub rows carry zero placeholders for ancillary-service MCPs because reserve prices are zonal rather than hub-specific. Null means unavailable here, not a zero reserve price; use MISO ancillary-service MCP data for zonal reserve prices."),
         );
-        properties.insert(
-            "spinningReserveMcp".into(),
-            json!(number(node.get("SPINMCP"))),
-        );
-        properties.insert(
-            "supplementalReserveMcp".into(),
-            json!(number(node.get("SUPPMCP"))),
-        );
-        properties.insert(
-            "shortTermReserveMcp".into(),
-            json!(number(node.get("STRMCP"))),
-        );
-        properties.insert("rampUpMcp".into(), json!(number(node.get("RCUPMCP"))));
-        properties.insert("rampDownMcp".into(), json!(number(node.get("RCDOWNMCP"))));
         properties.insert(
             "unweightedSelectedHubAverage".into(),
             json!(unweighted_average),
@@ -346,9 +339,9 @@ mod tests {
     #[test]
     fn parses_hub_components_spreads_and_eastern_timestamp() {
         let data = br#"{"LMPData":{"RefId":"28-Nov-2026 - Interval 13:40 EST","FiveMinLMP":{"HourAndMin":"13:40","PricingNode":[
-            {"name":"ILLINOIS.HUB","region":"Midwest","LMP":"18.19","MLC":"-0.30","MCC":"0.20","REGMCP":"11.03","REGMILEAGEMCP":"1.0","SPINMCP":"0.22","SUPPMCP":"0.01","STRMCP":"0","RCUPMCP":"0","RCDOWNMCP":"0"},
-            {"name":"MICHIGAN.HUB","region":"Midwest","LMP":"20.14","MLC":"0.30","MCC":"1.20","REGMCP":"11.03","REGMILEAGEMCP":"1.0","SPINMCP":"0.22","SUPPMCP":"0.01","STRMCP":"0","RCUPMCP":"0","RCDOWNMCP":"0"},
-            {"name":"MS.HUB","region":"South","LMP":"17.41","MLC":"-0.40","MCC":"0.10","REGMCP":"11.23","REGMILEAGEMCP":"1.0","SPINMCP":"0.22","SUPPMCP":"0.01","STRMCP":"0","RCUPMCP":"0","RCDOWNMCP":"0"}
+            {"name":"ILLINOIS.HUB","region":"Midwest","LMP":"18.19","MLC":"-0.30","MCC":"0.20","REGMCP":"0.00","REGMILEAGEMCP":"0.00","SPINMCP":"0.00","SUPPMCP":"0.00","STRMCP":"0","RCUPMCP":"0","RCDOWNMCP":"0"},
+            {"name":"MICHIGAN.HUB","region":"Midwest","LMP":"20.14","MLC":"0.30","MCC":"1.20","REGMCP":"0.00","REGMILEAGEMCP":"0.00","SPINMCP":"0.00","SUPPMCP":"0.00","STRMCP":"0","RCUPMCP":"0","RCDOWNMCP":"0"},
+            {"name":"MS.HUB","region":"South","LMP":"17.41","MLC":"-0.40","MCC":"0.10","REGMCP":"0.00","REGMILEAGEMCP":"0.00","SPINMCP":"0.00","SUPPMCP":"0.00","STRMCP":"0","RCUPMCP":"0","RCDOWNMCP":"0"}
         ]}}}"#;
         let entities = parse_miso_hub_prices(data, "test", &ctx(), 10);
         assert_eq!(entities.len(), 3);
@@ -368,6 +361,11 @@ mod tests {
         assert_eq!(
             illinois.properties["marketStructureAnalysis"]["midpointLevel"],
             json!(18.775)
+        );
+        assert_eq!(illinois.properties["regulationMcp"], Value::Null);
+        assert_eq!(
+            illinois.properties["ancillaryPricesAvailable"],
+            json!(false)
         );
         assert_eq!(illinois.timestamp.to_rfc3339(), "2026-11-28T18:40:00+00:00");
         assert!(illinois.properties["correlationKeys"]

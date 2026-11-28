@@ -195,6 +195,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Optional `REDIS_URL` support now uses upstream-shaped Redis keys and semantics for globe state snapshots, active-session sorted sets, stale-session cleanup, command queue RPUSH/EXPIRE, and atomic LRANGE/DEL draining, with in-memory fallback for local development; `crates/wwv-server/tests/redis_globe.rs` validates the Redis round trip when Redis is available.
 
+- MCP per-authenticated-key Redis sliding-window rate limiting (120 requests/minute), upstream-shaped 429 JSON-RPC errors with `Retry-After`, Redis geocoding cache/per-user rate limits, and Redis-backed global Nominatim throttle behavior are now translated with in-memory local-development fallbacks.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

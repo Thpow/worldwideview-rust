@@ -1,6 +1,7 @@
 use chrono::Utc;
 use serde_json::Value;
 use std::collections::{HashMap, HashSet};
+use std::sync::atomic::AtomicUsize;
 use std::sync::{Arc, RwLock};
 use std::time::Instant;
 use tokio::sync::broadcast;
@@ -39,6 +40,7 @@ pub struct AppState {
     pub geocode_cache: Arc<RwLock<HashMap<String, (String, i64)>>>,
     pub geocode_user_rate: Arc<RwLock<HashMap<String, i64>>>,
     pub nominatim_gate: Arc<tokio::sync::Mutex<i64>>,
+    pub nominatim_waiters: Arc<AtomicUsize>,
     pub seeder_health: Arc<RwLock<HashMap<String, SeederHealth>>>,
     pub ai_intelligence: SharedAiIntelligence,
     pub broker_runtime: wwv_broker::BrokerRuntime,
@@ -71,6 +73,7 @@ impl AppState {
             geocode_cache: Arc::new(RwLock::new(HashMap::new())),
             geocode_user_rate: Arc::new(RwLock::new(HashMap::new())),
             nominatim_gate: Arc::new(tokio::sync::Mutex::new(0)),
+            nominatim_waiters: Arc::new(AtomicUsize::new(0)),
             seeder_health: Arc::new(RwLock::new(HashMap::new())),
             ai_intelligence: Arc::new(RwLock::new(crate::ai::AiIntelligenceSnapshot::default())),
             broker_runtime: wwv_broker::BrokerRuntime::default(),
@@ -236,6 +239,131 @@ impl AppState {
             .expect("tool results poisoned")
             .remove(&(user_id.into(), session_id.into(), request_id.into()))
             .map(|(result, _)| result)
+    }
+
+    pub async fn redis_get_string(&self, key: &str) -> Option<String> {
+        let redis = self.redis.as_ref()?;
+        let mut connection = redis.clone();
+        redis::cmd("GET")
+            .arg(key)
+            .query_async::<Option<String>>(&mut connection)
+            .await
+            .ok()
+            .flatten()
+    }
+
+    pub async fn redis_set_ex_string(&self, key: &str, value: &str, ttl_seconds: usize) {
+        if let Some(redis) = self.redis.as_ref() {
+            let mut connection = redis.clone();
+            let result: redis::RedisResult<()> = redis::cmd("SET")
+                .arg(key)
+                .arg(value)
+                .arg("EX")
+                .arg(ttl_seconds)
+                .query_async(&mut connection)
+                .await;
+            if let Err(error) = result {
+                tracing::warn!(%error, "Redis cache write failed");
+            }
+        }
+    }
+
+    /// Redis ZSET sliding-window rate limiter. Returns None when Redis is not configured
+    /// or fails; callers use that fail-open signal to apply their local fallback.
+    pub async fn redis_sliding_window(
+        &self,
+        key: &str,
+        limit: usize,
+        window_ms: i64,
+    ) -> Option<(bool, i64)> {
+        let redis = self.redis.as_ref()?;
+        let mut connection = redis.clone();
+        let now = chrono::Utc::now().timestamp_millis();
+        let window_start = now - window_ms;
+        let ttl_seconds = (window_ms as f64 / 1000.0).ceil() as usize + 1;
+        let member = format!("{}:{}", now, uuid::Uuid::new_v4().simple());
+        let result: redis::RedisResult<(usize,)> = redis::pipe()
+            .cmd("ZREMRANGEBYSCORE")
+            .arg(key)
+            .arg("-inf")
+            .arg(window_start)
+            .ignore()
+            .cmd("ZADD")
+            .arg(key)
+            .arg(now)
+            .arg(member)
+            .ignore()
+            .cmd("EXPIRE")
+            .arg(key)
+            .arg(ttl_seconds)
+            .ignore()
+            .cmd("ZCARD")
+            .arg(key)
+            .query_async(&mut connection)
+            .await;
+        let Ok((count,)) = result else {
+            return None;
+        };
+        if count <= limit {
+            return Some((true, 0));
+        }
+        let oldest: redis::RedisResult<Vec<String>> = redis::cmd("ZRANGE")
+            .arg(key)
+            .arg(0)
+            .arg(0)
+            .arg("WITHSCORES")
+            .query_async(&mut connection)
+            .await;
+        let oldest_score = oldest
+            .ok()
+            .and_then(|flat| flat.get(1)?.parse::<i64>().ok())
+            .unwrap_or(now);
+        Some((false, (oldest_score + window_ms - now).max(1)))
+    }
+
+    /// Read-only Redis sliding-window occupancy check used for throttle polling.
+    pub async fn redis_sliding_window_peek(
+        &self,
+        key: &str,
+        window_ms: i64,
+    ) -> Option<(usize, i64)> {
+        let redis = self.redis.as_ref()?;
+        let mut connection = redis.clone();
+        let now = chrono::Utc::now().timestamp_millis();
+        let window_start = now - window_ms;
+        let ttl_seconds = (window_ms as f64 / 1000.0).ceil() as usize + 1;
+        let result: redis::RedisResult<(usize,)> = redis::pipe()
+            .cmd("ZREMRANGEBYSCORE")
+            .arg(key)
+            .arg("-inf")
+            .arg(window_start)
+            .ignore()
+            .cmd("EXPIRE")
+            .arg(key)
+            .arg(ttl_seconds)
+            .ignore()
+            .cmd("ZCARD")
+            .arg(key)
+            .query_async(&mut connection)
+            .await;
+        let Ok((count,)) = result else {
+            return None;
+        };
+        if count == 0 {
+            return Some((0, 0));
+        }
+        let oldest: redis::RedisResult<Vec<String>> = redis::cmd("ZRANGE")
+            .arg(key)
+            .arg(0)
+            .arg(0)
+            .arg("WITHSCORES")
+            .query_async(&mut connection)
+            .await;
+        let oldest_score = oldest
+            .ok()
+            .and_then(|flat| flat.get(1)?.parse::<i64>().ok())
+            .unwrap_or(now);
+        Some((count, (oldest_score + window_ms - now).max(1)))
     }
 
     fn globe_state_key(user_id: &str, session_id: &str) -> String {

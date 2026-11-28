@@ -2,10 +2,11 @@ use crate::rate_limit::{enforce_rate_limit, mcp_limiter};
 use crate::state::AppState;
 use axum::extract::State;
 use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
-use axum::response::Json;
+use axum::response::{IntoResponse, Json, Response};
 use axum::routing::get;
 use axum::Router;
 use serde_json::{json, Value};
+use std::sync::atomic::Ordering;
 use tower_http::set_header::SetResponseHeaderLayer;
 use wwv_core::filters::{match_filter_value, FilterValue};
 use wwv_core::BoundingBox;
@@ -13,11 +14,42 @@ use wwv_core::BoundingBox;
 fn rpc_error(id: Value, code: i64, message: &str) -> Json<Value> {
     Json(json!({"jsonrpc":"2.0","error":{"code":code,"message":message},"id":id}))
 }
-fn gate_error(status: StatusCode, message: &str) -> (StatusCode, Json<Value>) {
-    (
+struct McpError {
+    status: StatusCode,
+    body: Json<Value>,
+    retry_after_seconds: Option<u64>,
+}
+
+impl IntoResponse for McpError {
+    fn into_response(self) -> Response {
+        let mut response = (self.status, self.body).into_response();
+        if let Some(retry_after) = self.retry_after_seconds {
+            response.headers_mut().insert(
+                header::RETRY_AFTER,
+                HeaderValue::from_str(&retry_after.to_string())
+                    .unwrap_or_else(|_| HeaderValue::from_static("1")),
+            );
+        }
+        response
+    }
+}
+
+fn gate_error(status: StatusCode, message: &str) -> McpError {
+    McpError {
         status,
-        Json(json!({"jsonrpc":"2.0","error":{"code":-32600,"message":message},"id":null})),
-    )
+        body: Json(json!({"jsonrpc":"2.0","error":{"code":-32600,"message":message},"id":null})),
+        retry_after_seconds: None,
+    }
+}
+
+fn rate_limited_gate(retry_after_ms: i64) -> McpError {
+    McpError {
+        status: StatusCode::TOO_MANY_REQUESTS,
+        body: Json(
+            json!({"jsonrpc":"2.0","error":{"code":-32000,"message":"rate limit exceeded"},"id":null}),
+        ),
+        retry_after_seconds: Some((retry_after_ms.max(1) as u64).div_ceil(1000)),
+    }
 }
 fn text_result(id: Value, value: Value) -> Json<Value> {
     Json(
@@ -28,7 +60,7 @@ fn tool(name: &str, description: &str, schema: Value) -> Value {
     json!({"name":name,"description":description,"inputSchema":schema})
 }
 
-async fn authenticate(state: &AppState, headers: &HeaderMap) -> Option<String> {
+async fn authenticate(state: &AppState, headers: &HeaderMap) -> Option<(String, String)> {
     let (Some(db), Some(signer)) = (state.database.as_ref(), state.api_key_signer.as_ref()) else {
         return None;
     };
@@ -37,7 +69,20 @@ async fn authenticate(state: &AppState, headers: &HeaderMap) -> Option<String> {
         .and_then(|v| v.to_str().ok());
     wwv_persistence::ApiKeySigner::authenticate_api_key(signer, db.pool(), authorization)
         .await
-        .map(|auth| auth.user_id)
+        .map(|auth| (auth.user_id, auth.key_id))
+}
+
+async fn authenticated_user_id(state: &AppState, headers: &HeaderMap) -> Result<String, McpError> {
+    let Some((user_id, key_id)) = authenticate(state, headers).await else {
+        return Err(gate_error(StatusCode::UNAUTHORIZED, "Unauthorized"));
+    };
+    if let Some((false, retry_after_ms)) = state
+        .redis_sliding_window(&format!("mcp:ratelimit:key:{key_id}"), 120, 60_000)
+        .await
+    {
+        return Err(rate_limited_gate(retry_after_ms));
+    }
+    Ok(user_id)
 }
 
 async fn command_session(state: &AppState, user_id: &str, args: &Value) -> Option<String> {
@@ -64,6 +109,55 @@ async fn enqueue_session_command(
         .enqueue_globe_command(user_id, &session_id, command)
         .await;
     Ok(session_id)
+}
+
+async fn in_process_nominatim_gate(state: &AppState) {
+    let now = chrono::Utc::now().timestamp_millis();
+    let mut gate = state.nominatim_gate.lock().await;
+    let elapsed = now - *gate;
+    if elapsed < 1_000 {
+        tokio::time::sleep(std::time::Duration::from_millis((1_000 - elapsed) as u64)).await;
+    }
+    *gate = chrono::Utc::now().timestamp_millis();
+}
+
+/// Match upstream Nominatim DEPLOY-03 behavior: a Redis-backed global 1 req/s
+/// throttle, read-only peek polling, a 1.1s maximum wait, a ten-waiter cap,
+/// and an in-process fallback gate when Redis is unavailable.
+async fn wait_for_nominatim_slot(state: &AppState) -> bool {
+    if state.redis.is_none() {
+        in_process_nominatim_gate(state).await;
+        return true;
+    }
+    if state.nominatim_waiters.load(Ordering::Relaxed) >= 10 {
+        return false;
+    }
+    state.nominatim_waiters.fetch_add(1, Ordering::Relaxed);
+    let deadline = chrono::Utc::now().timestamp_millis() + 1_100;
+    loop {
+        let Some((count, retry_after_ms)) = state
+            .redis_sliding_window_peek("nominatim:global", 1_000)
+            .await
+        else {
+            in_process_nominatim_gate(state).await;
+            state.nominatim_waiters.fetch_sub(1, Ordering::Relaxed);
+            return true;
+        };
+        if count < 1 {
+            let _ = state
+                .redis_sliding_window("nominatim:global", 1, 1_000)
+                .await;
+            state.nominatim_waiters.fetch_sub(1, Ordering::Relaxed);
+            return true;
+        }
+        let remaining = deadline - chrono::Utc::now().timestamp_millis();
+        if remaining <= 0 {
+            state.nominatim_waiters.fetch_sub(1, Ordering::Relaxed);
+            return true;
+        }
+        let wait_ms = retry_after_ms.min(remaining).min(1_000).max(1) as u64;
+        tokio::time::sleep(std::time::Duration::from_millis(wait_ms)).await;
+    }
 }
 
 fn parse_inline_filters(args: &Value) -> Result<Vec<(String, FilterValue)>, String> {
@@ -510,15 +604,15 @@ Step 6 -- Drill into specific entities
 async fn mcp_get(
     State(state): State<AppState>,
     headers: HeaderMap,
-) -> Result<([(header::HeaderName, &'static str); 1], &'static str), (StatusCode, Json<Value>)> {
+) -> Result<([(header::HeaderName, &'static str); 1], &'static str), McpError> {
     if state.demo_mode {
         return Err(gate_error(
             StatusCode::FORBIDDEN,
             "MCP is not available in demo mode",
         ));
     }
-    if authenticate(&state, &headers).await.is_none() {
-        return Err(gate_error(StatusCode::UNAUTHORIZED, "Unauthorized"));
+    if let Err(error) = authenticated_user_id(&state, &headers).await {
+        return Err(error);
     }
     Ok((
         [(header::CONTENT_TYPE, "text/event-stream")],
@@ -529,15 +623,15 @@ async fn mcp_get(
 async fn mcp_delete(
     State(state): State<AppState>,
     headers: HeaderMap,
-) -> Result<StatusCode, (StatusCode, Json<Value>)> {
+) -> Result<StatusCode, McpError> {
     if state.demo_mode {
         return Err(gate_error(
             StatusCode::FORBIDDEN,
             "MCP is not available in demo mode",
         ));
     }
-    if authenticate(&state, &headers).await.is_none() {
-        return Err(gate_error(StatusCode::UNAUTHORIZED, "Unauthorized"));
+    if let Err(error) = authenticated_user_id(&state, &headers).await {
+        return Err(error);
     }
     Ok(StatusCode::OK)
 }
@@ -546,16 +640,14 @@ async fn mcp_post(
     State(state): State<AppState>,
     headers: HeaderMap,
     Json(body): Json<Value>,
-) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+) -> Result<Json<Value>, McpError> {
     if state.demo_mode {
         return Err(gate_error(
             StatusCode::FORBIDDEN,
             "MCP is not available in demo mode",
         ));
     }
-    let Some(user_id) = authenticate(&state, &headers).await else {
-        return Err(gate_error(StatusCode::UNAUTHORIZED, "Unauthorized"));
-    };
+    let user_id = authenticated_user_id(&state, &headers).await?;
     let id = body.get("id").cloned().unwrap_or(Value::Null);
     let Some(method) = body.get("method").and_then(Value::as_str) else {
         return Ok(rpc_error(id, -32600, "Invalid Request"));
@@ -1206,7 +1298,13 @@ async fn mcp_post(
                         .clamp(1, 20);
                     let cache_key = format!("geocode:{}:{limit}", query.to_ascii_lowercase());
                     let now = chrono::Utc::now().timestamp_millis();
-                    if let Some((cached, stored_at)) = state
+                    if state.redis.is_some() {
+                        if let Some(cached) = state.redis_get_string(&cache_key).await {
+                            let value = serde_json::from_str::<Value>(&cached)
+                                .unwrap_or_else(|_| json!([]));
+                            return Ok(text_result(id, value));
+                        }
+                    } else if let Some((cached, stored_at)) = state
                         .geocode_cache
                         .read()
                         .ok()
@@ -1218,32 +1316,41 @@ async fn mcp_post(
                             return Ok(text_result(id, value));
                         }
                     }
-                    if state
-                        .geocode_user_rate
-                        .read()
-                        .ok()
-                        .and_then(|rate| rate.get(&user_id).copied())
-                        .as_ref()
-                        .is_some_and(|last| now - *last < 1_000)
-                    {
-                        return Ok(text_result(
-                            id,
-                            json!({"error":"rate_limited","retryAfterMs":1000}),
-                        ));
+                    if state.redis.is_some() {
+                        if let Some((false, retry_after_ms)) = state
+                            .redis_sliding_window(
+                                &format!("nominatim:ratelimit:{user_id}"),
+                                1,
+                                1_000,
+                            )
+                            .await
+                        {
+                            return Ok(text_result(
+                                id,
+                                json!({"error":"rate_limited","retryAfterMs":retry_after_ms}),
+                            ));
+                        }
+                    } else {
+                        if state
+                            .geocode_user_rate
+                            .read()
+                            .ok()
+                            .and_then(|rate| rate.get(&user_id).copied())
+                            .as_ref()
+                            .is_some_and(|last| now - *last < 1_000)
+                        {
+                            return Ok(text_result(
+                                id,
+                                json!({"error":"rate_limited","retryAfterMs":1000}),
+                            ));
+                        }
+                        if let Ok(mut rate) = state.geocode_user_rate.write() {
+                            rate.insert(user_id.clone(), now);
+                        }
                     }
-                    if let Ok(mut rate) = state.geocode_user_rate.write() {
-                        rate.insert(user_id.clone(), now);
+                    if !wait_for_nominatim_slot(&state).await {
+                        return Ok(text_result(id, json!("no results found")));
                     }
-                    let mut gate = state.nominatim_gate.lock().await;
-                    let elapsed = now - *gate;
-                    if elapsed < 1_000 {
-                        tokio::time::sleep(std::time::Duration::from_millis(
-                            (1_000 - elapsed) as u64,
-                        ))
-                        .await;
-                    }
-                    *gate = chrono::Utc::now().timestamp_millis();
-                    drop(gate);
                     let response = state
                         .http_client
                         .get("https://nominatim.openstreetmap.org/search")
@@ -1277,7 +1384,11 @@ async fn mcp_post(
                     }).collect::<Vec<_>>();
                     let serialized =
                         serde_json::to_string(&results).unwrap_or_else(|_| "[]".into());
-                    if let Ok(mut cache) = state.geocode_cache.write() {
+                    if state.redis.is_some() {
+                        state
+                            .redis_set_ex_string(&cache_key, &serialized, 86_400)
+                            .await;
+                    } else if let Ok(mut cache) = state.geocode_cache.write() {
                         cache.insert(cache_key, (serialized.clone(), now));
                     }
                     return Ok(text_result(id, json!(results)));

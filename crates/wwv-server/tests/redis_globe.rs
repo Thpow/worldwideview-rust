@@ -45,12 +45,27 @@ async fn redis_backed_globe_state_sessions_and_commands_round_trip() {
     );
     assert!(state.drain_globe_commands(&user, &session).await.is_empty());
 
+    state.redis_set_ex_string("test:cache", "cached", 5).await;
+    assert_eq!(
+        state.redis_get_string("test:cache").await.as_deref(),
+        Some("cached")
+    );
+    let rate_key = format!("test:ratelimit:{suffix}");
+    assert_eq!(
+        state.redis_sliding_window(&rate_key, 1, 60_000).await,
+        Some((true, 0))
+    );
+    let second = state.redis_sliding_window(&rate_key, 1, 60_000).await;
+    assert!(matches!(second, Some((false, retry)) if retry > 0));
+
     if let Some(redis) = state.redis.as_ref() {
         let mut connection = redis.clone();
         let _: redis::RedisResult<()> = redis::cmd("DEL")
             .arg(format!("globe:state:{user}:{session}"))
             .arg(format!("globe:sessions:{user}"))
             .arg(format!("globe:commandqueue:{user}:{session}"))
+            .arg("test:cache")
+            .arg(format!("test:ratelimit:{suffix}"))
             .query_async(&mut connection)
             .await;
     }

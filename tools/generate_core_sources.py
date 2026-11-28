@@ -731,7 +731,7 @@ def isone_dart_lmp_source():
         manifest(
             "earth.isone-dayahead-realtime-spreads", "ISO-NE DA/RT Power Spreads",
             "Official ISO New England hourly day-ahead versus preliminary real-time LMP spreads for hubs, load zones, and interfaces with congestion components, cross-location key levels, spread width, and market-structure analysis for power and virtual trading.",
-            "energy", "https://www.iso-ne.com/transform/csv/hourlydartlmp?start={isone-eastern-date}&end={isone-eastern-date}", "isone-dart-lmp", 300000,
+            "energy", "https://www.iso-ne.com/transform/csv/hourlydartlmp?start={isone-eastern-date-minus1}&end={isone-eastern-date}", "isone-dart-lmp", 300000,
             "#dc2626", 15,
             headers={"accept": "text/csv,*/*"},
             homepage="https://www.iso-ne.com/isoexpress/web/reports/pricing",

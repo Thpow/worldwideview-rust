@@ -16,56 +16,56 @@ const ZONES: &[ZoneProfile] = &[
     ZoneProfile {
         number: "1",
         slug: "reserve-zone-1",
-        label: "North Reserve Zone",
+        label: "Reserve Zone 1",
         latitude: 45.5,
         longitude: -94.0,
     },
     ZoneProfile {
         number: "2",
         slug: "reserve-zone-2",
-        label: "Wisconsin Reserve Zone",
+        label: "Reserve Zone 2",
         latitude: 44.5,
         longitude: -88.5,
     },
     ZoneProfile {
         number: "3",
         slug: "reserve-zone-3",
-        label: "Iowa Reserve Zone",
-        latitude: 41.9,
-        longitude: -93.6,
+        label: "Reserve Zone 3",
+        latitude: 43.3,
+        longitude: -84.5,
     },
     ZoneProfile {
         number: "4",
         slug: "reserve-zone-4",
-        label: "Illinois Reserve Zone",
+        label: "Reserve Zone 4",
         latitude: 39.8,
         longitude: -89.4,
     },
     ZoneProfile {
         number: "5",
         slug: "reserve-zone-5",
-        label: "Missouri Reserve Zone",
+        label: "Reserve Zone 5",
         latitude: 38.6,
         longitude: -92.6,
     },
     ZoneProfile {
         number: "6",
         slug: "reserve-zone-6",
-        label: "Indiana Kentucky Reserve Zone",
+        label: "Reserve Zone 6",
         latitude: 38.2,
         longitude: -86.2,
     },
     ZoneProfile {
         number: "7",
         slug: "reserve-zone-7",
-        label: "Michigan Reserve Zone",
-        latitude: 43.3,
-        longitude: -84.5,
+        label: "Reserve Zone 7",
+        latitude: 30.1,
+        longitude: -94.1,
     },
     ZoneProfile {
         number: "8",
         slug: "reserve-zone-8",
-        label: "South Reserve Zone",
+        label: "Reserve Zone 8",
         latitude: 32.3,
         longitude: -91.5,
     },
@@ -240,7 +240,7 @@ pub fn parse_miso_ancillary_prices(
         properties.insert("isEventLocation".into(), json!(false));
         properties.insert(
             "geographicMeaning".into(),
-            json!("Coordinates are approximate representative centroids for MISO reserve zones; reserve zones are market aggregation regions rather than point assets."),
+            json!("Coordinates are approximate market-zone reference points because this API publishes zone numbers without boundary geometry. Zone labels remain numeric rather than state claims; reserve zones are market aggregation regions rather than point assets."),
         );
         if let Some(keys) = properties
             .get("correlationKeys")

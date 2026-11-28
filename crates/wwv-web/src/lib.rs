@@ -7728,7 +7728,8 @@ fn persist_map_config(config: &state::MapConfig) {
 
 fn public_google_maps_key() -> Option<String> {
     let window = web_sys::window()?;
-    let config = js_sys::Reflect::get(&window, &JsValue::from_str("WWV_GOOGLE_MAPS_CONFIG")).ok()?;
+    let config =
+        js_sys::Reflect::get(&window, &JsValue::from_str("WWV_GOOGLE_MAPS_CONFIG")).ok()?;
     js_sys::Reflect::get(&config, &JsValue::from_str("key"))
         .ok()
         .and_then(|value| value.as_string())

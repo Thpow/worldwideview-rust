@@ -505,6 +505,23 @@ def miso_power_price_source():
     )
 
 
+def miso_generation_mix_source():
+    return contextualize(
+        manifest(
+            "earth.miso-generation-fuel-mix", "MISO Energy Generation Fuel Mix",
+            "Official MISO current-day generation fuel mix across natural gas, coal, nuclear, wind, solar, battery storage, imports, and other categories, including output shares, operating-day key levels, storage/import states, and market-structure analysis for energy trading.",
+            "energy", "https://public-api.misoenergy.org/api/FuelMix/Today", "miso-generation-mix", 300000,
+            "#fb923c", 8,
+            headers={"user-agent": "Mozilla/5.0", "accept": "application/json"},
+            homepage="https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+            license_name="MISO public market data",
+        ),
+        "MISO Midwest generation fleet", 41.878, -87.630, "power-markets", "energy",
+        ["power", "electricity", "generation-mix", "natural-gas", "coal", "wind", "solar", "battery-storage", "energy-trading"],
+        ["earth.miso-real-time-power-prices", "earth.ercot-real-time-power-prices", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def cboe_daily_options_statistics_source():
     return contextualize(
         manifest(
@@ -1172,6 +1189,7 @@ NEWS_AND_TRADING_SOURCES.append(elexon_generation_mix_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(miso_power_price_source())
+NEWS_AND_TRADING_SOURCES.append(miso_generation_mix_source())
 
 
 

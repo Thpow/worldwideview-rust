@@ -425,7 +425,7 @@ def elexon_system_prices_source():
         manifest(
             "earth.elexon-gb-system-prices", "Elexon GB Energy System Prices",
             "Official Elexon Great Britain balancing-system Sell and Buy Prices with net imbalance volume, accepted offer/bid volumes, scarcity/defaulting flags, settlement-period key levels, and market-structure analysis for UK power and gas trading correlation.",
-            "energy", "https://data.elexon.co.uk/bmrs/api/v1/balancing/settlement/system-prices/{utc-date}", "elexon-system-prices", 900000,
+            "energy", "https://data.elexon.co.uk/bmrs/api/v1/balancing/settlement/system-prices/{elexon-settlement-date}", "elexon-system-prices", 900000,
             "#fb923c", 2,
             headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/json"},
             homepage="https://bmrs.elexon.co.uk/system-prices",

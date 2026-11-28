@@ -556,6 +556,23 @@ def miso_renewable_generation_source():
     )
 
 
+def miso_scheduled_interchange_source():
+    return contextualize(
+        manifest(
+            "earth.miso-net-scheduled-interchange", "MISO Net Scheduled Interchange",
+            "Official MISO five-minute net scheduled interchange by external market seam and system aggregate, with flow momentum, volatility, zero-crossing, key-level, and market-structure analysis for cross-market power-spread trading.",
+            "energy", "https://public-api.misoenergy.org/api/Interchange/GetNsi/FiveMinute", "miso-scheduled-interchange", 300000,
+            "#06b6d4", 11,
+            headers={"user-agent": "Mozilla/5.0", "accept": "application/json"},
+            homepage="https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+            license_name="MISO public market data",
+        ),
+        "MISO scheduled interchange", 39.978, -86.118, "power-markets", "energy",
+        ["power", "electricity", "interchange", "tie-lines", "market-seams", "miso", "power-spreads", "energy-trading"],
+        ["earth.miso-real-time-power-prices", "earth.miso-real-time-binding-constraints", "earth.miso-real-time-reserve-margin", "earth.miso-real-time-system-load", "earth.spp-real-time-power-prices", "earth.nyiso-real-time-power-prices"],
+    )
+
+
 def miso_generation_outages_source():
     return contextualize(
         manifest(
@@ -1316,6 +1333,7 @@ NEWS_AND_TRADING_SOURCES.append(miso_realtime_load_source())
 NEWS_AND_TRADING_SOURCES.append(miso_binding_constraints_source())
 NEWS_AND_TRADING_SOURCES.append(miso_reserve_margin_source())
 NEWS_AND_TRADING_SOURCES.append(miso_generation_outages_source())
+NEWS_AND_TRADING_SOURCES.append(miso_scheduled_interchange_source())
 
 
 

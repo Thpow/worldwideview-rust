@@ -1,0 +1,70 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "miso-scheduled-interchange",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://public-api.misoenergy.org/api/Interchange/GetNsi/FiveMinute"
+  },
+  "description": "Official MISO five-minute net scheduled interchange by external market seam and system aggregate, with flow momentum, volatility, zero-crossing, key-level, and market-structure analysis for cross-market power-spread trading.",
+  "format": "declarative",
+  "id": "earth.miso-net-scheduled-interchange",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "MISO Net Scheduled Interchange",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 11
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "MISO scheduled interchange",
+    "anchorLatitude": 39.978,
+    "anchorLongitude": -86.118,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "interchange",
+      "tie-lines",
+      "market-seams",
+      "miso",
+      "power-spreads",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+    "license": "MISO public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.miso-real-time-power-prices",
+      "earth.miso-real-time-binding-constraints",
+      "earth.miso-real-time-reserve-margin",
+      "earth.miso-real-time-system-load",
+      "earth.spp-real-time-power-prices",
+      "earth.nyiso-real-time-power-prices"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

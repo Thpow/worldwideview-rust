@@ -15,6 +15,7 @@ pub mod miso;
 mod miso_ancillary;
 mod miso_constraints;
 mod miso_generation;
+mod miso_interchange;
 mod miso_load;
 mod miso_outages;
 mod miso_renewables;

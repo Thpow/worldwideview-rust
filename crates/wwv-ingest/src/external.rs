@@ -13,6 +13,7 @@ use crate::ieso::parse_ieso_zonal_prices;
 use crate::market_microstructure::{
     parse_coinbase_orderbook, parse_deribit_options, parse_ecb_fx, parse_kraken_orderbook,
 };
+use crate::miso::parse_miso_hub_prices;
 use crate::news::parse_news_rss;
 use crate::nyiso::parse_nyiso_lbmp;
 use crate::sec_edgar::{parse_sec_company_filings, parse_sec_current_filings_atom};
@@ -326,6 +327,17 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_ieso_zonal_prices(bytes, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "miso-hub-prices" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "miso-hub-prices sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_miso_hub_prices(bytes, &plugin_id, &context, limit))
         }));
     }
 

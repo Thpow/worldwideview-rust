@@ -280,6 +280,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Plugin lifecycle parity now includes duplicate registration rejection, persistent cache invalidation on unregister, and upstream expired-memory-cache eviction.
 
+- Manifest validation now rejects upstream-invalid local-data names, types, and `..` traversal paths.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

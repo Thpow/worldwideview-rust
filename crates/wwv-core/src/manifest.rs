@@ -390,8 +390,21 @@ impl PluginManifest {
             return Err(ManifestValidationError::BundleMissingEntry);
         }
         for source in &self.local_data {
+            if source.name.trim().is_empty() {
+                return Err(ManifestValidationError::LocalDataMissingName);
+            }
+            if !matches!(source.source_type.as_str(), "geojson" | "route") {
+                return Err(ManifestValidationError::LocalDataInvalidType(
+                    source.source_type.clone(),
+                ));
+            }
             if !source.path.starts_with('/') {
                 return Err(ManifestValidationError::LocalDataPathNotAbsolute(
+                    source.path.clone(),
+                ));
+            }
+            if source.path.contains("..") {
+                return Err(ManifestValidationError::LocalDataPathTraversal(
                     source.path.clone(),
                 ));
             }
@@ -422,8 +435,14 @@ pub enum ManifestValidationError {
     MissingVersion,
     #[error("bundle plugins must declare an entry")]
     BundleMissingEntry,
+    #[error("local data name must be a non-empty string")]
+    LocalDataMissingName,
+    #[error("local data type is invalid; must be one of: geojson, route: {0}")]
+    LocalDataInvalidType(String),
     #[error("local data path must be server-relative and start with '/': {0}")]
     LocalDataPathNotAbsolute(String),
+    #[error("local data path must not contain '..': {0}")]
+    LocalDataPathTraversal(String),
     #[error("invalid MCP tool name: {0}")]
     InvalidMcpToolName(String),
 }
@@ -472,6 +491,34 @@ mod tests {
         assert_eq!(
             m.validate(),
             Err(ManifestValidationError::BundleMissingEntry)
+        );
+    }
+
+    #[test]
+    fn local_data_rejects_upstream_invalid_entries() {
+        let mut m = manifest();
+        m.local_data.push(LocalDataSourceDeclaration {
+            name: "local".into(),
+            source_type: "geojson".into(),
+            path: "/../secret.geojson".into(),
+        });
+        assert_eq!(
+            m.validate(),
+            Err(ManifestValidationError::LocalDataPathTraversal(
+                "/../secret.geojson".into()
+            ))
+        );
+        m.local_data[0].path = "/ok.geojson".into();
+        m.local_data[0].source_type = "json".into();
+        assert_eq!(
+            m.validate(),
+            Err(ManifestValidationError::LocalDataInvalidType("json".into()))
+        );
+        m.local_data[0].source_type = "geojson".into();
+        m.local_data[0].name.clear();
+        assert_eq!(
+            m.validate(),
+            Err(ManifestValidationError::LocalDataMissingName)
         );
     }
 }

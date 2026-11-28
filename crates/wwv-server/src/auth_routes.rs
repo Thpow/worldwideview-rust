@@ -31,6 +31,11 @@ struct EmailCredentials {
     email: String,
     password: String,
     name: Option<String>,
+    #[serde(rename = "callbackURL")]
+    callback_url: Option<String>,
+    #[serde(rename = "rememberMe")]
+    #[allow(dead_code)]
+    remember_me: Option<bool>,
 }
 
 fn error(status: StatusCode, code: &str, message: &str) -> (StatusCode, Json<Value>) {
@@ -263,28 +268,156 @@ pub(crate) async fn better_auth_origin_guard(request: Request, next: Next) -> Re
     next.run(request).await
 }
 
+fn valid_relative_callback(url: &str) -> bool {
+    if !url.starts_with('/')
+        || url.starts_with("//")
+        || url.starts_with("/\\")
+        || url.starts_with("/%2f")
+        || url.starts_with("/%5c")
+    {
+        return false;
+    }
+    let (path, query) = url.split_once('?').unwrap_or((url, ""));
+    fn valid_chars(value: &str, extra: &str) -> bool {
+        value.chars().all(|ch| {
+            ch.is_ascii_alphanumeric()
+                || matches!(ch, '_' | '-' | '.' | '+' | '/' | '@')
+                || extra.contains(ch)
+        })
+    }
+    valid_chars(path, "") && valid_chars(query, "=&%")
+}
+
+fn trusted_callback_url(headers: &HeaderMap, url: &str) -> bool {
+    if valid_relative_callback(url) {
+        return true;
+    }
+    if normalized_origin(url).is_none() {
+        return false;
+    }
+    let mut trusted = configured_trusted_origins();
+    if resolve_server_edition() == wwv_core::Edition::Local {
+        if let Some(origin) = headers
+            .get(header::ORIGIN)
+            .and_then(|value| value.to_str().ok())
+            .filter(|value| !value.is_empty() && *value != "null")
+        {
+            trusted.push(origin.to_owned());
+        }
+    } else if let Some(host) = headers
+        .get(header::HOST)
+        .and_then(|value| value.to_str().ok())
+    {
+        if let Ok(parsed) = url::Url::parse(url) {
+            let mut url_host = parsed.host_str().unwrap_or_default().to_owned();
+            if let Some(port) = parsed.port() {
+                url_host.push_str(&format!(":{port}"));
+            }
+            if url_host == host {
+                trusted.push(normalized_origin(url).unwrap_or_else(|| url.to_owned()));
+            }
+        }
+    }
+    trusted
+        .iter()
+        .any(|pattern| matches_origin_pattern(url, pattern))
+}
+
+fn invalid_callback_error() -> (StatusCode, Json<Value>) {
+    error(
+        StatusCode::FORBIDDEN,
+        "INVALID_CALLBACK_URL",
+        "Invalid callbackURL",
+    )
+}
+
+fn valid_email(email: &str) -> bool {
+    let Some((local, domain)) = email.split_once('@') else {
+        return false;
+    };
+    !local.is_empty()
+        && !domain.is_empty()
+        && !email.chars().any(char::is_whitespace)
+        && domain.contains('.')
+        && !domain.starts_with('.')
+        && !domain.ends_with('.')
+}
+
 fn random_session_token() -> String {
     format!("{}{}", Uuid::new_v4().simple(), Uuid::new_v4().simple())
 }
 
 async fn sign_up_email(
     State(state): State<AppState>,
+    headers: HeaderMap,
     Json(body): Json<EmailCredentials>,
 ) -> Result<(StatusCode, [(header::HeaderName, String); 1], Json<Value>), (StatusCode, Json<Value>)>
 {
+    if let Some(callback_url) = body.callback_url.as_deref() {
+        if !trusted_callback_url(&headers, callback_url) {
+            return Err(invalid_callback_error());
+        }
+    }
     if resolve_server_edition() == wwv_core::Edition::Demo {
         return Err(error(
-            StatusCode::FORBIDDEN,
-            "SIGN_UP_DISABLED",
-            "Sign up is disabled",
+            StatusCode::BAD_REQUEST,
+            "EMAIL_PASSWORD_SIGN_UP_DISABLED",
+            "Email and password sign up is not enabled",
+        ));
+    }
+    if !valid_email(&body.email) {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_EMAIL",
+            "Invalid email",
+        ));
+    }
+    if body.password.is_empty() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_PASSWORD",
+            "Invalid password",
+        ));
+    }
+    if body.password.len() < 8 {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "PASSWORD_TOO_SHORT",
+            "Password too short",
+        ));
+    }
+    if body.password.len() > 128 {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "PASSWORD_TOO_LONG",
+            "Password too long",
         ));
     }
     let db = database(&state)?;
+    let normalized_email = body.email.to_lowercase();
+    let existing: Option<(String,)> = sqlx::query_as(r#"SELECT id FROM "user" WHERE email=$1"#)
+        .bind(&normalized_email)
+        .fetch_optional(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "USER_LOOKUP_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    if existing.is_some() {
+        return Err(error(
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL",
+            "User already exists. Use another email.",
+        ));
+    }
     let name = body
         .name
         .as_deref()
-        .unwrap_or_else(|| body.email.split('@').next().unwrap_or("user"));
-    let user = create_user_with_password(db.pool(), name, &body.email, &body.password)
+        .unwrap_or_else(|| normalized_email.split('@').next().unwrap_or("user"));
+    let user = create_user_with_password(db.pool(), name, &normalized_email, &body.password)
         .await
         .map_err(|err| error(StatusCode::BAD_REQUEST, "SIGN_UP_FAILED", &err.to_string()))?;
     let token = random_session_token();
@@ -309,9 +442,14 @@ async fn sign_up_email(
 
 async fn sign_in_email(
     State(state): State<AppState>,
+    headers: HeaderMap,
     Json(body): Json<EmailCredentials>,
-) -> Result<(StatusCode, [(header::HeaderName, String); 1], Json<Value>), (StatusCode, Json<Value>)>
-{
+) -> Result<Response, (StatusCode, Json<Value>)> {
+    if let Some(callback_url) = body.callback_url.as_deref() {
+        if !trusted_callback_url(&headers, callback_url) {
+            return Err(invalid_callback_error());
+        }
+    }
     let db = database(&state)?;
     if resolve_server_edition() == wwv_core::Edition::Demo {
         if let Some(secret) = std::env::var("WWV_DEMO_ADMIN_SECRET")
@@ -376,14 +514,24 @@ async fn sign_in_email(
                 "Session user lookup failed",
             )
         })?;
-    Ok((
-        StatusCode::OK,
-        [(
-            header::SET_COOKIE,
-            session_cookie(&token, state.secure_cookies),
-        )],
-        Json(json!({ "token": token, "user": user })),
-    ))
+    let mut payload = json!({
+        "redirect": body.callback_url.is_some(),
+        "token": token,
+        "user": user,
+    });
+    if let Some(callback_url) = body.callback_url.as_deref() {
+        payload["url"] = json!(callback_url);
+    }
+    let mut response = (StatusCode::OK, Json(payload)).into_response();
+    if let Ok(value) = HeaderValue::from_str(&session_cookie(&token, state.secure_cookies)) {
+        response.headers_mut().insert(header::SET_COOKIE, value);
+    }
+    if let Some(callback_url) = body.callback_url.as_deref() {
+        if let Ok(value) = HeaderValue::from_str(callback_url) {
+            response.headers_mut().insert(header::LOCATION, value);
+        }
+    }
+    Ok(response)
 }
 
 fn cookie_value(headers: &HeaderMap, name: &str) -> Option<String> {

@@ -168,6 +168,9 @@ pub fn parse_miso_hub_prices(
     let cross_hub_spread = highest_hub
         .zip(lowest_hub)
         .map(|((_, high), (_, low))| high - low);
+    let cross_hub_midpoint = highest_hub
+        .zip(lowest_hub)
+        .map(|((_, high), (_, low))| (high + low) / 2.0);
     let regional_averages = ["North", "Midwest", "South"]
         .iter()
         .filter_map(|region| {
@@ -284,7 +287,7 @@ pub fn parse_miso_hub_prices(
                 "trendState":"single-interval-spatial-structure",
                 "supportLevel":lowest_hub.map(|(_, price)| *price),
                 "resistanceLevel":highest_hub.map(|(_, price)| *price),
-                "midpointLevel":unweighted_average,
+                "midpointLevel":cross_hub_midpoint,
                 "crossHubSpread":cross_hub_spread,
                 "congestionState":congestion_state,
                 "interpretation":"MISO hub LMPs expose Midwest/South power scarcity, transmission congestion, natural-gas generation demand, and regional power-flow stress. The feed is a current-interval snapshot; support/resistance levels here are spatial cross-hub levels rather than time-series highs."
@@ -361,6 +364,10 @@ mod tests {
         assert_eq!(
             illinois.properties["crossHubPriceSpread"],
             json!(2.7300000000000004)
+        );
+        assert_eq!(
+            illinois.properties["marketStructureAnalysis"]["midpointLevel"],
+            json!(18.775)
         );
         assert_eq!(illinois.timestamp.to_rfc3339(), "2026-11-28T18:40:00+00:00");
         assert!(illinois.properties["correlationKeys"]

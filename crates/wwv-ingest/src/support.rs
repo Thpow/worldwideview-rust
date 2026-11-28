@@ -486,6 +486,22 @@ pub fn parse_timestamp_str(raw: &str) -> Option<DateTime<Utc>> {
     None
 }
 
+pub fn count_zero_crossings(values: &[f64]) -> usize {
+    let mut crossings = 0;
+    let mut previous_sign = None;
+    for value in values {
+        if *value == 0.0 {
+            continue;
+        }
+        let sign = value.signum();
+        if previous_sign.is_some_and(|previous| previous != sign) {
+            crossings += 1;
+        }
+        previous_sign = Some(sign);
+    }
+    crossings
+}
+
 pub fn valid_coordinates(latitude: f64, longitude: f64) -> bool {
     (-90.0..=90.0).contains(&latitude) && (-180.0..=180.0).contains(&longitude)
 }

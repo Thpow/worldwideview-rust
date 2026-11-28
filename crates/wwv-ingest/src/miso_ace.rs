@@ -1,4 +1,4 @@
-use crate::support::valid_coordinates;
+use crate::support::{count_zero_crossings, valid_coordinates};
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
 use chrono::{DateTime, FixedOffset, NaiveDateTime, TimeZone, Utc};
 use serde_json::{json, Value};
@@ -86,14 +86,8 @@ pub fn parse_miso_area_control_error(
     let mean_absolute_step_change = (!deltas.is_empty())
         .then_some(deltas.iter().map(|delta| delta.abs()).sum::<f64>() / deltas.len() as f64);
     let max_absolute_step_change = deltas.iter().copied().map(f64::abs).reduce(f64::max);
-    let zero_crossings = series
-        .windows(2)
-        .filter(|window| {
-            window[0].1.signum() != 0.0
-                && window[1].1.signum() != 0.0
-                && window[0].1.signum() != window[1].1.signum()
-        })
-        .count();
+    let zero_crossings =
+        count_zero_crossings(&series.iter().map(|(_, ace)| *ace).collect::<Vec<_>>());
     let variance = average.map(|mean| {
         values
             .iter()
@@ -246,5 +240,18 @@ mod tests {
         );
         assert_eq!(entity.properties["zeroCrossingCount"], json!(2));
         assert_eq!(entity.timestamp.to_rfc3339(), "2026-07-01T20:00:00+00:00");
+    }
+
+    #[test]
+    fn zero_ace_values_do_not_create_false_crossings() {
+        let payload =
+            br#"{"MktDay":"07-01-2026","RefId":"01-Jul-2026 - Interval 15:00:30 EST","ACE":[
+            {"instantEST":"2026-07-01 2:59:00 PM","value":"-80"},
+            {"instantEST":"2026-07-01 2:59:30 PM","value":"0"},
+            {"instantEST":"2026-07-01 3:00:00 PM","value":"-120"},
+            {"instantEST":"2026-07-01 3:00:30 PM","value":"75"}
+        ]}"#;
+        let entities = parse_miso_area_control_error(payload, "test", &ctx(), 1);
+        assert_eq!(entities[0].properties["zeroCrossingCount"], json!(1));
     }
 }

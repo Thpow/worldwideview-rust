@@ -1,4 +1,4 @@
-use crate::support::valid_coordinates;
+use crate::support::{count_zero_crossings, valid_coordinates};
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
 use chrono::{DateTime, FixedOffset, NaiveDateTime, TimeZone, Utc};
 use serde_json::{json, Value};
@@ -139,14 +139,8 @@ pub fn parse_miso_scheduled_interchange(
         let mean_absolute_step_change = (!deltas.is_empty())
             .then_some(deltas.iter().map(|delta| delta.abs()).sum::<f64>() / deltas.len() as f64);
         let max_absolute_step_change = deltas.iter().copied().map(f64::abs).reduce(f64::max);
-        let zero_crossings = rows
-            .windows(2)
-            .filter(|window| {
-                window[0].1.signum() != 0.0
-                    && window[1].1.signum() != 0.0
-                    && window[0].1.signum() != window[1].1.signum()
-            })
-            .count();
+        let zero_crossings =
+            count_zero_crossings(&rows.iter().map(|(_, flow)| *flow).collect::<Vec<_>>());
         let trend = flow_trend(change);
         let latest_direction = if interface == "MISO" {
             if latest_flow < 0.0 {
@@ -305,5 +299,21 @@ mod tests {
             .unwrap();
         assert_eq!(pjm.properties["flowChangeMw"], json!(-150.0));
         assert_eq!(pjm.latitude, 40.0);
+    }
+
+    #[test]
+    fn zero_interchange_values_do_not_create_false_crossings() {
+        let payload = br#"{"instance":[
+            {"timestamp":"2026-07-01 14:55:00","PJM":"-500"},
+            {"timestamp":"2026-07-01 15:00:00","PJM":"0"},
+            {"timestamp":"2026-07-01 15:05:00","PJM":"-450"},
+            {"timestamp":"2026-07-01 15:10:00","PJM":"125"}
+        ]}"#;
+        let entities = parse_miso_scheduled_interchange(payload, "test", &ctx(), 10);
+        let pjm = entities
+            .iter()
+            .find(|entity| entity.properties["interface"] == json!("PJM"))
+            .unwrap();
+        assert_eq!(pjm.properties["zeroCrossingCount"], json!(1));
     }
 }

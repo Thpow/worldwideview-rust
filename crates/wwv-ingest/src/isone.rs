@@ -746,8 +746,15 @@ struct TransferCapabilityRow {
     export_limit: Option<f64>,
 }
 
+fn parse_isone_report_date(value: &str) -> Option<chrono::NaiveDate> {
+    let value = value.trim();
+    chrono::NaiveDate::parse_from_str(value, "%m/%d/%Y")
+        .or_else(|_| chrono::NaiveDate::parse_from_str(value, "%Y-%m-%d"))
+        .ok()
+}
+
 fn parse_transfer_capability_time(date: &str, hour_ending: &str) -> Option<DateTime<Utc>> {
-    let date = chrono::NaiveDate::parse_from_str(date.trim(), "%m/%d/%Y").ok()?;
+    let date = parse_isone_report_date(date)?;
     let repeated_hour = hour_ending.trim().ends_with('X');
     let hour = hour_ending
         .trim()
@@ -1385,6 +1392,154 @@ pub fn parse_isone_zonal_load(
     entities
 }
 
+#[derive(Clone)]
+struct HourlyDemandRow {
+    timestamp: DateTime<Utc>,
+    operating_date: chrono::NaiveDate,
+    hour_ending: String,
+    demand_mwh: f64,
+}
+
+pub fn parse_isone_dayahead_demand(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(text) = std::str::from_utf8(bytes) else {
+        return vec![];
+    };
+    let mut rows = Vec::new();
+    for line in text.lines() {
+        if !line.starts_with("D,") && !line.starts_with("\"D\",") {
+            continue;
+        }
+        let fields = line
+            .split(',')
+            .map(|value| value.trim().trim_matches('"').trim())
+            .collect::<Vec<_>>();
+        if fields.len() < 4 {
+            continue;
+        }
+        let Some(timestamp) = parse_transfer_capability_time(fields[1], fields[2]) else {
+            continue;
+        };
+        let Some(demand_mwh) = number(fields.get(3).copied()) else {
+            continue;
+        };
+        let Some(operating_date) = parse_isone_report_date(fields[1]) else {
+            continue;
+        };
+        rows.push(HourlyDemandRow {
+            timestamp,
+            operating_date,
+            hour_ending: fields[2].to_owned(),
+            demand_mwh,
+        });
+    }
+    let Some(target_operating_date) = rows.iter().map(|row| row.operating_date).max() else {
+        return vec![];
+    };
+    rows.retain(|row| row.operating_date == target_operating_date);
+    rows.sort_by_key(|row| row.timestamp);
+    let Some(latest) = rows.last().cloned() else {
+        return vec![];
+    };
+    let values = rows.iter().map(|row| row.demand_mwh).collect::<Vec<_>>();
+    let low = values.iter().copied().reduce(f64::min);
+    let high = values.iter().copied().reduce(f64::max);
+    let midpoint = low.zip(high).map(|(low, high)| (low + high) / 2.0);
+    let average = (!values.is_empty()).then_some(values.iter().sum::<f64>() / values.len() as f64);
+    let peak_row = rows
+        .iter()
+        .max_by(|a, b| a.demand_mwh.total_cmp(&b.demand_mwh));
+    let trough_row = rows
+        .iter()
+        .min_by(|a, b| a.demand_mwh.total_cmp(&b.demand_mwh));
+    let morning_ramp = rows
+        .windows(2)
+        .map(|pair| pair[1].demand_mwh - pair[0].demand_mwh)
+        .reduce(f64::max);
+    let evening_drop = rows
+        .windows(2)
+        .map(|pair| pair[1].demand_mwh - pair[0].demand_mwh)
+        .reduce(f64::min);
+    let range_position = low.zip(high).and_then(|(low, high)| {
+        let range = high - low;
+        (range > 0.0).then_some((latest.demand_mwh - low) / range)
+    });
+    let peak_to_trough = low.zip(high).map(|(low, high)| high - low);
+    let mut entity = entity_with_context(
+        "isone-dayahead-demand".to_owned(),
+        plugin_id,
+        context,
+        latest.timestamp,
+        "ISO-NE Day-Ahead Cleared Demand".to_owned(),
+    );
+    let mut properties = shared_correlation_properties(context);
+    properties.insert("newsCategory".into(), json!("power-demand"));
+    properties.insert(
+        "market".into(),
+        json!("ISO-NE day-ahead electricity demand"),
+    );
+    properties.insert("finalHourEndingDemandMwh".into(), json!(latest.demand_mwh));
+    properties.insert("operatingDayLowMwh".into(), json!(low));
+    properties.insert("operatingDayHighMwh".into(), json!(high));
+    properties.insert("operatingDayMidpointMwh".into(), json!(midpoint));
+    properties.insert("operatingDayAverageMwh".into(), json!(average));
+    properties.insert("peakToTroughMwh".into(), json!(peak_to_trough));
+    properties.insert(
+        "operatingDate".into(),
+        json!(target_operating_date.to_string()),
+    );
+    properties.insert("finalHourEnding".into(), json!(latest.hour_ending));
+    properties.insert(
+        "peakHourEnding".into(),
+        json!(peak_row.map(|row| row.hour_ending.clone())),
+    );
+    properties.insert(
+        "troughHourEnding".into(),
+        json!(trough_row.map(|row| row.hour_ending.clone())),
+    );
+    properties.insert("maxHourlyRampMwh".into(), json!(morning_ramp));
+    properties.insert("maxHourlyDropMwh".into(), json!(evening_drop.map(f64::abs)));
+    properties.insert("operatingDayRangePosition".into(), json!(range_position));
+    properties.insert("keyLevels".into(), json!([
+        {"type":"operating-day-low","label":"Day-ahead cleared demand low","value":low,"unit":"MWh"},
+        {"type":"operating-day-midpoint","label":"Day-ahead cleared demand midpoint","value":midpoint,"unit":"MWh"},
+        {"type":"operating-day-high","label":"Day-ahead cleared demand peak","value":high,"unit":"MWh"}
+    ]));
+    properties.insert("marketStructureAnalysis".into(), json!({
+        "alias":"MSA","scope":"ISO-NE day-ahead operating-day cleared demand curve","trendState":"forward-demand-curve",
+        "supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"rangePosition":range_position,
+        "peakToTroughMwh":peak_to_trough,"maxHourlyRampMwh":morning_ramp,"maxHourlyDropMwh":evening_drop.map(f64::abs),
+        "interpretation":"Day-ahead cleared demand is a forward demand curve rather than real-time load. Peak timing, peak-to-trough spread, and hourly ramps frame expected power-price and ancillary-service stress."
+    }));
+    properties.insert("demandMeaning".into(), json!("Day-ahead cleared demand is an hourly forward-market quantity in MWh and is not a real-time measurement; compare it with real-time system load rather than treating it as actual demand."));
+    properties.insert("timestampMeaning".into(), json!("ISO-NE hour-ending values are America/New_York market-local hour-ending timestamps converted to UTC, including HE02X fall-back handling."));
+    properties.insert("locationName".into(), json!(context.anchor_label));
+    properties.insert("locationType".into(), json!("power-forward-demand-curve"));
+    properties.insert("isEventLocation".into(), json!(false));
+    properties.insert("geographicMeaning".into(), json!("Entity is anchored to the ISO-NE market operations area because cleared demand is a system-level market aggregate."));
+    if let Some(keys) = properties
+        .get("correlationKeys")
+        .and_then(Value::as_array)
+        .cloned()
+    {
+        let mut keys = keys;
+        keys.push(json!("energy:isone-power"));
+        keys.push(json!("market:us-energy"));
+        keys.push(json!("commodity:natural-gas"));
+        keys.push(json!("theme:power-demand-forecast"));
+        properties.insert("correlationKeys".into(), json!(keys));
+    }
+    entity.properties = properties;
+    vec![entity]
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1457,6 +1612,42 @@ T,5 lines
         assert_eq!(
             millstone.timestamp.to_rfc3339(),
             "2026-11-28T20:20:30+00:00"
+        );
+    }
+
+    #[test]
+    fn dayahead_demand_selects_latest_operating_day_and_preserves_hour_labels() {
+        let payload = br#""C","Day-Ahead Energy Market Hourly Demand Report"
+"H","Date","Hour Ending","Day-Ahead Cleared Demand"
+"D","11/28/2026","24",12000.0
+"D","11/29/2026","01",9000.0
+"D","11/29/2026","24",13000.0
+"#;
+        let entities = parse_isone_dayahead_demand(payload, "test", &ctx(), 1);
+        assert_eq!(entities.len(), 1);
+        let entity = &entities[0];
+        assert_eq!(entity.properties["operatingDate"], json!("2026-11-29"));
+        assert_eq!(entity.properties["peakHourEnding"], json!("24"));
+        assert_eq!(entity.properties["troughHourEnding"], json!("01"));
+        assert_eq!(entity.properties["operatingDayHighMwh"], json!(13000.0));
+        assert_eq!(entity.properties["operatingDayLowMwh"], json!(9000.0));
+    }
+
+    #[test]
+    fn dayahead_demand_preserves_repeated_fallback_hour_labels() {
+        let payload = br#""C","Day-Ahead Energy Market Hourly Demand Report"
+"H","Date","Hour Ending","Day-Ahead Cleared Demand"
+"D","11/01/2026","02",9000.0
+"D","11/01/2026","02X",9500.0
+"D","11/01/2026","03",8000.0
+"#;
+        let entities = parse_isone_dayahead_demand(payload, "test", &ctx(), 1);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].properties["peakHourEnding"], json!("02X"));
+        assert_eq!(entities[0].properties["troughHourEnding"], json!("03"));
+        assert_eq!(
+            entities[0].timestamp.to_rfc3339(),
+            "2026-11-01T08:00:00+00:00"
         );
     }
 

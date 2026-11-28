@@ -641,6 +641,23 @@ def isone_zonal_load_source():
     )
 
 
+def isone_dayahead_demand_source():
+    return contextualize(
+        manifest(
+            "earth.isone-dayahead-cleared-demand", "ISO-NE Day-Ahead Cleared Demand",
+            "Official ISO New England day-ahead hourly cleared demand curve with peak/trough timing, operating-day key levels, hourly ramp analytics, forward demand structure, and market-structure analysis for power and natural-gas trading.",
+            "energy", "https://www.iso-ne.com/transform/csv/hourlydayaheaddemand?start={isone-eastern-date}&end={isone-eastern-date-plus1}", "isone-dayahead-demand", 3600000,
+            "#84cc16", 1,
+            headers={"accept": "text/csv,*/*"},
+            homepage="https://www.iso-ne.com/isoexpress/web/reports/load-and-demand",
+            license_name="ISO New England public market data",
+        ),
+        "ISO-NE day-ahead market", 42.360, -71.060, "power-markets", "energy",
+        ["power", "electricity", "day-ahead", "cleared-demand", "demand-forecast", "iso-ne", "energy-trading"],
+        ["earth.isone-real-time-system-load", "earth.isone-estimated-zonal-load", "earth.isone-real-time-power-prices", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def miso_area_control_error_source():
     return contextualize(
         manifest(
@@ -1460,6 +1477,7 @@ NEWS_AND_TRADING_SOURCES.append(isone_single_source_contingency_source())
 NEWS_AND_TRADING_SOURCES.append(isone_transfer_capability_source())
 NEWS_AND_TRADING_SOURCES.append(isone_fiveminute_system_load_source())
 NEWS_AND_TRADING_SOURCES.append(isone_zonal_load_source())
+NEWS_AND_TRADING_SOURCES.append(isone_dayahead_demand_source())
 
 
 

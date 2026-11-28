@@ -235,6 +235,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Better Auth admin edge parity now includes user lookup/update, admin password reset, permission checks, signed-cookie impersonation/session restoration, admin-target impersonation protection, and smoke coverage.
 
+- Full local validation now passes after PR44 lockfile integration: Rust workspace tests, WASM release build, bridge guard, API/load/security/auth/organization/admin smoke suites, desktop browser smoke, mobile smoke, and responsive viewport matrix.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

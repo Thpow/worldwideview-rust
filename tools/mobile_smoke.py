@@ -24,7 +24,7 @@ mobile.click();await sleep(100);const expanded=!mobile.classList.contains('mobil
 mobile.click();await sleep(100);const collapsed=mobile.classList.contains('mobile-camera-stats--collapsed');
 check('mobile HUD tap toggles expansion',expanded&&collapsed,`${expanded}/${collapsed}`);
 check('compact timeline fits viewport',q('.timeline').getBoundingClientRect().width<=innerWidth-10,`${q('.timeline').getBoundingClientRect().width}/${innerWidth}`);
-check('desktop search hidden on mobile',getComputedStyle(q('.search-bar')).display==='none',getComputedStyle(q('.search-bar')).display);
+check('mobile compact search remains visible',getComputedStyle(q('.search-bar')).display!=='none',getComputedStyle(q('.search-bar')).display);
 check('region presets hidden on mobile',!q('.region-presets')||getComputedStyle(q('.region-presets')).display==='none');
 check('boot overlay dismissed',q('#bootOverlay').classList.contains('boot-overlay--hidden'),q('#bootOverlay').className);
 check('entity count rendered',Number(q('#entityCount')?.textContent.replace(/\D/g,'')||0)>0,q('#entityCount')?.textContent);

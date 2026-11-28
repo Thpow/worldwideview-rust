@@ -629,8 +629,30 @@ fn time_window_value(window: state::TimeWindow) -> &'static str {
     }
 }
 
+fn runtime_edition() -> String {
+    js_sys::Reflect::get(&js_sys::global(), &JsValue::from_str("WWV_EDITION"))
+        .ok()
+        .and_then(|value| value.as_string())
+        .unwrap_or_else(|| "local".into())
+}
+
 fn render_timeline(state: &FrontendState) {
     let playback = state.store.is_playback_mode;
+    let history_enabled = runtime_edition() != "demo";
+    if let Some(label) = document().get_element_by_id("playbackModeLabel") {
+        if history_enabled {
+            let _ = label.remove_attribute("hidden");
+        } else {
+            let _ = label.set_attribute("hidden", "");
+        }
+    }
+    if let Some(note) = document().get_element_by_id("timelineHistoryUnavailable") {
+        if history_enabled {
+            let _ = note.set_attribute("hidden", "");
+        } else {
+            let _ = note.remove_attribute("hidden");
+        }
+    }
     if let Some(input) = timeline_input("playbackMode") {
         input.set_checked(playback);
     }
@@ -672,14 +694,21 @@ fn render_timeline(state: &FrontendState) {
         }
     }
     if let Some(button) = document().get_element_by_id("timelinePlay") {
-        let _ = button.set_attribute("disabled", if playback { "" } else { "disabled" });
-        if playback {
+        let controls_enabled = playback && history_enabled;
+        let _ = button.set_attribute("disabled", if controls_enabled { "" } else { "disabled" });
+        if controls_enabled {
             let _ = button.remove_attribute("disabled");
         }
         button.set_text_content(Some(if state.store.is_playing { "⏸" } else { "▶" }));
     }
+    if let Some(select) = document()
+        .get_element_by_id("timelineSpeed")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlSelectElement>().ok())
+    {
+        select.set_disabled(!history_enabled);
+    }
     if let Some(track) = timeline_input("timelineTrack") {
-        track.set_disabled(!playback);
+        track.set_disabled(!playback || !history_enabled);
         let total = state.store.time_range.end.timestamp_millis()
             - state.store.time_range.start.timestamp_millis();
         let current = state.store.current_time.timestamp_millis()

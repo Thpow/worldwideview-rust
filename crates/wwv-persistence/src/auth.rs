@@ -338,6 +338,43 @@ pub fn verify_password(password: &str, hash: &str) -> Result<bool, CredentialErr
     Ok(bcrypt::verify(password, hash)?)
 }
 
+/// Idempotent first-run admin seeding translated from upstream
+/// `ensureAdminSeeded`. Environment passwords are trusted operator input, so
+/// this intentionally bypasses interactive password-strength validation.
+pub async fn seed_initial_admin(
+    pool: &PgPool,
+    email: &str,
+    password: &str,
+    role: &str,
+) -> Result<bool, CredentialError> {
+    if count_users(pool).await? > 0 {
+        return Ok(false);
+    }
+    let password_hash = bcrypt::hash(password, bcrypt::DEFAULT_COST)?;
+    let user_id = Uuid::new_v4().to_string();
+    let account_id = Uuid::new_v4().to_string();
+    let mut tx = pool.begin().await?;
+    sqlx::query(
+        r#"INSERT INTO "user" (id,name,email,"emailVerified",role) VALUES ($1,'Admin',$2,true,$3)"#,
+    )
+    .bind(&user_id)
+    .bind(email)
+    .bind(role)
+    .execute(&mut *tx)
+    .await?;
+    sqlx::query(
+        r#"INSERT INTO account (id,"userId","accountId","providerId",password) VALUES ($1,$2,$3,'credential',$4)"#,
+    )
+    .bind(account_id)
+    .bind(&user_id)
+    .bind(email)
+    .bind(password_hash)
+    .execute(&mut *tx)
+    .await?;
+    tx.commit().await?;
+    Ok(true)
+}
+
 pub async fn create_user_with_password(
     pool: &PgPool,
     name: &str,

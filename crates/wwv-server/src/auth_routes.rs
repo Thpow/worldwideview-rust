@@ -1339,10 +1339,50 @@ async fn verify_one_time_token(
     ))
 }
 
+fn configured_admin_password() -> Option<String> {
+    [
+        "WWV_ADMIN_PASSWORD",
+        "ADMIN_PASSWORD",
+        "WWV_DEMO_ADMIN_SECRET",
+    ]
+    .iter()
+    .filter_map(|key| std::env::var(key).ok())
+    .map(|value| value.trim().to_owned())
+    .find(|value| !value.is_empty())
+}
+
+async fn ensure_initial_admin_seeded(state: &AppState, edition: wwv_core::Edition) {
+    if edition == wwv_core::Edition::Cloud {
+        return;
+    }
+    let Some(db) = state.database.as_ref() else {
+        return;
+    };
+    let Some(password) = configured_admin_password() else {
+        return;
+    };
+    let email = std::env::var("WWV_ADMIN_EMAIL")
+        .ok()
+        .map(|value| value.trim().to_owned())
+        .filter(|value| !value.is_empty())
+        .unwrap_or_else(|| "admin@worldwideview.local".into());
+    let role = if edition == wwv_core::Edition::Demo {
+        "demo-admin"
+    } else {
+        "admin"
+    };
+    match wwv_persistence::seed_initial_admin(db.pool(), &email, &password, role).await {
+        Ok(true) => tracing::info!(email, "seeded initial admin account"),
+        Ok(false) => {}
+        Err(error) => tracing::warn!(%error, "initial admin seeding failed"),
+    }
+}
+
 async fn setup_status(
     State(state): State<AppState>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
     let edition = std::env::var("WWV_EDITION").unwrap_or_else(|_| "local".into());
+    ensure_initial_admin_seeded(&state, resolve_server_edition()).await;
     let needs_setup = if state.demo_mode {
         false
     } else {

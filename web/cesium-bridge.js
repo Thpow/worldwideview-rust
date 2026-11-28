@@ -699,6 +699,11 @@ function handleEntityClick(key) {
     collapseStack(expandedStackId);
     expandedStackId = null;
   }
+  if (key) {
+    hoveredKey = null;
+    refreshHighlights();
+    window.WwvWasmBridge?.hoverEntity?.("", 0, 0);
+  }
   window.WwvWasmBridge?.selectEntity?.(key || "");
   viewer?.scene?.requestRender?.();
 }

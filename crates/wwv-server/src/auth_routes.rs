@@ -2637,19 +2637,63 @@ async fn get_full_organization(
     Ok(Json(organization))
 }
 
+async fn resolve_member_query_organization(
+    pool: &sqlx::PgPool,
+    token: &str,
+    query: &std::collections::HashMap<String, String>,
+) -> Result<Option<String>, (StatusCode, Json<Value>)> {
+    let mut organization_id = query
+        .get("organizationId")
+        .map(String::as_str)
+        .filter(|value| !value.is_empty())
+        .map(str::to_owned);
+    if organization_id.is_none() {
+        organization_id = active_organization_id(pool, token).await;
+    }
+    if let Some(slug) = query
+        .get("organizationSlug")
+        .map(String::as_str)
+        .filter(|value| !value.is_empty())
+    {
+        let resolved = sqlx::query_scalar::<_, String>("SELECT id FROM organization WHERE slug=$1")
+            .bind(slug)
+            .fetch_optional(pool)
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "ORGANIZATION_LOOKUP_FAILED",
+                    &err.to_string(),
+                )
+            })?;
+        let Some(resolved) = resolved else {
+            return Err(error(
+                StatusCode::BAD_REQUEST,
+                "ORGANIZATION_NOT_FOUND",
+                "Organization not found",
+            ));
+        };
+        organization_id = Some(resolved);
+    }
+    Ok(organization_id)
+}
+
+fn not_organization_member_error() -> (StatusCode, Json<Value>) {
+    error(
+        StatusCode::FORBIDDEN,
+        "YOU_ARE_NOT_A_MEMBER_OF_THIS_ORGANIZATION",
+        "You are not a member of this organization",
+    )
+}
+
 async fn list_organization_members(
     State(state): State<AppState>,
     headers: HeaderMap,
     axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
     let (user_id, token, db) = organization_session_context(&state, &headers).await?;
-    let Some(organization_id) = resolve_organization_id(
-        db.pool(),
-        &token,
-        query.get("organizationId").map(String::as_str),
-        query.get("organizationSlug").map(String::as_str),
-    )
-    .await?
+    let Some(organization_id) =
+        resolve_member_query_organization(db.pool(), &token, &query).await?
     else {
         return Err(error(
             StatusCode::BAD_REQUEST,
@@ -2661,14 +2705,93 @@ async fn list_organization_members(
         .await
         .is_none()
     {
-        return Err(error(
-            StatusCode::FORBIDDEN,
-            "USER_IS_NOT_A_MEMBER_OF_THE_ORGANIZATION",
-            "User is not a member of the organization",
-        ));
+        return Err(not_organization_member_error());
     }
-    let members = organization_members_json(db.pool(), &organization_id).await?;
-    Ok(Json(json!({"members":members,"total":members.len()})))
+    let mut members = organization_members_json(db.pool(), &organization_id).await?;
+    if let Some(filter_field) = query.get("filterField").filter(|value| !value.is_empty()) {
+        let filter_value = query
+            .get("filterValue")
+            .map(|raw| {
+                serde_json::from_str::<Value>(raw).unwrap_or_else(|_| Value::String(raw.clone()))
+            })
+            .unwrap_or(Value::Null);
+        let operator = query
+            .get("filterOperator")
+            .map(String::as_str)
+            .unwrap_or("eq");
+        members.retain(|member| {
+            let actual = member.get(filter_field).cloned().unwrap_or(Value::Null);
+            match operator {
+                "ne" => actual != filter_value,
+                "contains" => actual
+                    .as_str()
+                    .zip(filter_value.as_str())
+                    .is_some_and(|(actual, expected)| actual.contains(expected)),
+                "starts_with" => actual
+                    .as_str()
+                    .zip(filter_value.as_str())
+                    .is_some_and(|(actual, expected)| actual.starts_with(expected)),
+                "ends_with" => actual
+                    .as_str()
+                    .zip(filter_value.as_str())
+                    .is_some_and(|(actual, expected)| actual.ends_with(expected)),
+                "in" => filter_value
+                    .as_array()
+                    .is_some_and(|values| values.contains(&actual)),
+                "not_in" => filter_value
+                    .as_array()
+                    .is_some_and(|values| !values.contains(&actual)),
+                "lt" => actual
+                    .as_str()
+                    .zip(filter_value.as_str())
+                    .is_some_and(|(a, b)| a < b),
+                "lte" => actual
+                    .as_str()
+                    .zip(filter_value.as_str())
+                    .is_some_and(|(a, b)| a <= b),
+                "gt" => actual
+                    .as_str()
+                    .zip(filter_value.as_str())
+                    .is_some_and(|(a, b)| a > b),
+                "gte" => actual
+                    .as_str()
+                    .zip(filter_value.as_str())
+                    .is_some_and(|(a, b)| a >= b),
+                _ => actual == filter_value,
+            }
+        });
+    }
+    if let Some(sort_by) = query.get("sortBy").filter(|value| !value.is_empty()) {
+        let descending = query
+            .get("sortDirection")
+            .is_some_and(|direction| direction == "desc");
+        members.sort_by(|left, right| {
+            let ordering = left
+                .get(sort_by)
+                .map(Value::to_string)
+                .cmp(&right.get(sort_by).map(Value::to_string));
+            if descending {
+                ordering.reverse()
+            } else {
+                ordering
+            }
+        });
+    }
+    let total = members.len();
+    let offset = query
+        .get("offset")
+        .and_then(|value| value.parse::<usize>().ok())
+        .unwrap_or(0);
+    let limit = query
+        .get("limit")
+        .and_then(|value| value.parse::<usize>().ok())
+        .unwrap_or(100);
+    let members = members
+        .into_iter()
+        .skip(offset)
+        .take(limit)
+        .collect::<Vec<_>>();
+    Ok(Json(json!({"members":members,"total":total})))
 }
 
 fn organization_admin_role(role: &str) -> bool {
@@ -3546,13 +3669,8 @@ async fn get_active_member_role(
     axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
     let (user_id, token, db) = organization_session_context(&state, &headers).await?;
-    let Some(organization_id) = resolve_organization_id(
-        db.pool(),
-        &token,
-        query.get("organizationId").map(String::as_str),
-        query.get("organizationSlug").map(String::as_str),
-    )
-    .await?
+    let Some(organization_id) =
+        resolve_member_query_organization(db.pool(), &token, &query).await?
     else {
         return Err(error(
             StatusCode::BAD_REQUEST,
@@ -3561,12 +3679,20 @@ async fn get_active_member_role(
         ));
     };
     let Some(role) = organization_member_role(db.pool(), &organization_id, &user_id).await else {
-        return Err(error(
-            StatusCode::BAD_REQUEST,
-            "MEMBER_NOT_FOUND",
-            "Member not found",
-        ));
+        return Err(not_organization_member_error());
     };
+    if let Some(target_user_id) = query
+        .get("userId")
+        .map(String::as_str)
+        .filter(|value| !value.is_empty())
+    {
+        let Some(target_role) =
+            organization_member_role(db.pool(), &organization_id, target_user_id).await
+        else {
+            return Err(not_organization_member_error());
+        };
+        return Ok(Json(json!({"role":target_role})));
+    }
     Ok(Json(json!({"role":role})))
 }
 

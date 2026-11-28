@@ -337,3 +337,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Translated Better Auth catch-all 404 behavior so unknown `/api/ba` endpoints no longer fall through to the browser shell.
 - Aligned full-organization lookup edge behavior, including slug precedence, missing-organization errors, active-org clearing for nonmembers, member limits, and embedded invitations.
 - Aligned organization set-active edge behavior, including empty-body active organization reuse, explicit-null clearing, missing-organization errors, and nonmember active-org clearing.
+- Aligned organization member listing and role lookup contracts, including slug resolution errors, membership error codes, target-user role lookup, pagination, sorting, and filters.

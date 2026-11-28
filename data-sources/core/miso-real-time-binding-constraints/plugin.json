@@ -1,0 +1,70 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "miso-binding-constraints",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://public-api.misoenergy.org/api/BindingConstraints/RealTime"
+  },
+  "description": "Official MISO real-time binding transmission constraint intelligence with signed and absolute shadow prices, congestion severity states, constraint rankings, analytical key levels, and market-structure analysis for power-spread and volatility trading.",
+  "format": "declarative",
+  "id": "earth.miso-real-time-binding-constraints",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "MISO Real-Time Binding Constraints",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "MISO transmission congestion",
+    "anchorLatitude": 39.978,
+    "anchorLongitude": -86.118,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "transmission",
+      "congestion",
+      "constraints",
+      "miso",
+      "power-volatility",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+    "license": "MISO public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.miso-real-time-power-prices",
+      "earth.miso-real-time-system-load",
+      "earth.miso-generation-fuel-mix",
+      "earth.miso-ancillary-service-prices",
+      "earth.spp-real-time-power-prices",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

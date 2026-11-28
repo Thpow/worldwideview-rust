@@ -556,6 +556,23 @@ def miso_renewable_generation_source():
     )
 
 
+def miso_binding_constraints_source():
+    return contextualize(
+        manifest(
+            "earth.miso-real-time-binding-constraints", "MISO Real-Time Binding Constraints",
+            "Official MISO real-time binding transmission constraint intelligence with signed and absolute shadow prices, congestion severity states, constraint rankings, analytical key levels, and market-structure analysis for power-spread and volatility trading.",
+            "energy", "https://public-api.misoenergy.org/api/BindingConstraints/RealTime", "miso-binding-constraints", 300000,
+            "#ef4444", 1,
+            headers={"user-agent": "Mozilla/5.0", "accept": "application/json"},
+            homepage="https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+            license_name="MISO public market data",
+        ),
+        "MISO transmission congestion", 39.978, -86.118, "power-markets", "energy",
+        ["power", "electricity", "transmission", "congestion", "constraints", "miso", "power-volatility", "energy-trading"],
+        ["earth.miso-real-time-power-prices", "earth.miso-real-time-system-load", "earth.miso-generation-fuel-mix", "earth.miso-ancillary-service-prices", "earth.spp-real-time-power-prices", "earth.gdelt-global-news-events"],
+    )
+
+
 def miso_realtime_load_source():
     return contextualize(
         manifest(
@@ -1262,6 +1279,7 @@ NEWS_AND_TRADING_SOURCES.append(spp_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(miso_ancillary_price_source())
 NEWS_AND_TRADING_SOURCES.append(miso_renewable_generation_source())
 NEWS_AND_TRADING_SOURCES.append(miso_realtime_load_source())
+NEWS_AND_TRADING_SOURCES.append(miso_binding_constraints_source())
 
 
 

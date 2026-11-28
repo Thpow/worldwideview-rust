@@ -15,6 +15,7 @@ use crate::market_microstructure::{
 };
 use crate::miso::parse_miso_hub_prices;
 use crate::miso_ancillary::parse_miso_ancillary_prices;
+use crate::miso_constraints::parse_miso_binding_constraints;
 use crate::miso_generation::parse_miso_generation_mix;
 use crate::miso_load::parse_miso_realtime_load;
 use crate::miso_renewables::parse_miso_renewables;
@@ -332,6 +333,19 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_ieso_zonal_prices(bytes, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "miso-binding-constraints" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "miso-binding-constraints sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_miso_binding_constraints(
+                bytes, &plugin_id, &context, limit,
+            ))
         }));
     }
 

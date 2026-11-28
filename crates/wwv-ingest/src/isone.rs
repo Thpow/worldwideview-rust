@@ -1,6 +1,6 @@
 use crate::support::valid_coordinates;
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
-use chrono::{DateTime, NaiveDateTime, TimeZone, Timelike, Utc};
+use chrono::{DateTime, NaiveDateTime, TimeZone, Utc};
 use chrono_tz::America::New_York;
 use serde_json::{json, Value};
 use std::collections::HashMap;
@@ -1396,6 +1396,7 @@ pub fn parse_isone_zonal_load(
 struct HourlyDemandRow {
     timestamp: DateTime<Utc>,
     operating_date: chrono::NaiveDate,
+    hour_ending: String,
     demand_mwh: f64,
 }
 
@@ -1435,6 +1436,7 @@ pub fn parse_isone_dayahead_demand(
         rows.push(HourlyDemandRow {
             timestamp,
             operating_date,
+            hour_ending: fields[2].to_owned(),
             demand_mwh,
         });
     }
@@ -1625,8 +1627,28 @@ T,5 lines
         assert_eq!(entities.len(), 1);
         let entity = &entities[0];
         assert_eq!(entity.properties["operatingDate"], json!("2026-11-29"));
+        assert_eq!(entity.properties["peakHourEnding"], json!("24"));
+        assert_eq!(entity.properties["troughHourEnding"], json!("01"));
         assert_eq!(entity.properties["operatingDayHighMwh"], json!(13000.0));
         assert_eq!(entity.properties["operatingDayLowMwh"], json!(9000.0));
+    }
+
+    #[test]
+    fn dayahead_demand_preserves_repeated_fallback_hour_labels() {
+        let payload = br#""C","Day-Ahead Energy Market Hourly Demand Report"
+"H","Date","Hour Ending","Day-Ahead Cleared Demand"
+"D","11/01/2026","02",9000.0
+"D","11/01/2026","02X",9500.0
+"D","11/01/2026","03",8000.0
+"#;
+        let entities = parse_isone_dayahead_demand(payload, "test", &ctx(), 1);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].properties["peakHourEnding"], json!("02X"));
+        assert_eq!(entities[0].properties["troughHourEnding"], json!("03"));
+        assert_eq!(
+            entities[0].timestamp.to_rfc3339(),
+            "2026-11-01T08:00:00+00:00"
+        );
     }
 
     #[test]

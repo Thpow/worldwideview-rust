@@ -556,6 +556,23 @@ def ercot_ancillary_services_source():
     )
 
 
+def ercot_dc_tie_flows_source():
+    return contextualize(
+        manifest(
+            "earth.ercot-dc-tie-flows", "ERCOT DC Tie Flows",
+            "Official ERCOT five-minute DC tie interchange flows across northern, eastern, Laredo, and Rio Grande interfaces with signed flow ranges, reversal counts, key levels, and market-structure analysis for regional power arbitrage and scarcity trading.",
+            "energy", "https://www.ercot.com/api/1/services/read/dashboards/dc-tie-flows.json", "ercot-dc-tie-flows", 300000,
+            "#38bdf8", 4,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/json"},
+            homepage="https://www.ercot.com/gridinfo/dctie",
+            license_name="ERCOT public dashboard data",
+        ),
+        "ERCOT system operations", 30.267, -97.743, "power-markets", "energy",
+        ["power", "electricity", "dc-tie", "interchange", "transmission", "texas", "energy-trading"],
+        ["earth.ercot-real-time-power-prices", "earth.ercot-system-demand", "earth.ercot-ancillary-services", "earth.gdelt-global-news-events"],
+    )
+
+
 def elexon_power_price_source():
     return contextualize(
         manifest(
@@ -1724,6 +1741,7 @@ NEWS_AND_TRADING_SOURCES.append(ercot_fuel_mix_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_supply_demand_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_system_demand_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_ancillary_services_source())
+NEWS_AND_TRADING_SOURCES.append(ercot_dc_tie_flows_source())
 NEWS_AND_TRADING_SOURCES.append(miso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(miso_generation_mix_source())
 NEWS_AND_TRADING_SOURCES.append(spp_power_price_source())

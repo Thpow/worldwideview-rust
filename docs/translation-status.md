@@ -332,3 +332,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Translated Better Auth scrypt credential hashing with NFKC normalization and upstream salt:key encoding while preserving legacy bcrypt verification for migration.
 - Aligned Better Auth get-session POST rejection and added executable scrypt/bcrypt credential-hash compatibility coverage.
 - Translated the organization get-invitation endpoint, including recipient authorization, pending/expiry validation, organization metadata, and inviter membership checks.
+- Translated organization permission checks with Better Auth default owner/admin/member access-control statements and active-organization membership errors.

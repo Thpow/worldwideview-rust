@@ -3298,6 +3298,129 @@ async fn get_active_member(
     Ok(Json(row.map(|(id, org, user, role, created)| json!({"id":id,"organizationId":org,"userId":user,"role":role,"createdAt":created})).unwrap_or(Value::Null)))
 }
 
+fn organization_role_statements(role: &str) -> &'static [(&'static str, &'static [&'static str])] {
+    const MEMBER: &[(&str, &[&str])] = &[
+        ("organization", &[]),
+        ("member", &[]),
+        ("invitation", &[]),
+        ("team", &[]),
+        ("ac", &["read"]),
+    ];
+    const ADMIN: &[(&str, &[&str])] = &[
+        ("organization", &["update"]),
+        ("member", &["create", "update", "delete"]),
+        ("invitation", &["create", "cancel"]),
+        ("team", &["create", "update", "delete"]),
+        ("ac", &["create", "read", "update", "delete"]),
+    ];
+    const OWNER: &[(&str, &[&str])] = &[
+        ("organization", &["update", "delete"]),
+        ("member", &["create", "update", "delete"]),
+        ("invitation", &["create", "cancel"]),
+        ("team", &["create", "update", "delete"]),
+        ("ac", &["create", "read", "update", "delete"]),
+    ];
+    match role {
+        "owner" => OWNER,
+        "admin" => ADMIN,
+        "member" => MEMBER,
+        _ => &[],
+    }
+}
+
+fn organization_role_allows(role: &str, requested: &Value) -> bool {
+    let Some(requested) = requested.as_object() else {
+        return false;
+    };
+    if requested.is_empty() {
+        return false;
+    }
+    'roles: for role in role.split(',').map(str::trim) {
+        let statements = organization_role_statements(role);
+        let mut authorized_any = false;
+        for (resource, actions) in requested {
+            let Some(actions) = actions.as_array() else {
+                continue 'roles;
+            };
+            if actions.is_empty() {
+                continue 'roles;
+            }
+            let allowed = statements
+                .iter()
+                .find(|(name, _)| name == resource)
+                .map(|(_, actions)| *actions)
+                .unwrap_or(&[]);
+            if !actions.iter().all(|action| {
+                action
+                    .as_str()
+                    .is_some_and(|action| allowed.contains(&action))
+            }) {
+                continue 'roles;
+            }
+            authorized_any = true;
+        }
+        if authorized_any {
+            return true;
+        }
+    }
+    false
+}
+
+async fn organization_has_permission(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(token) = session_token_from_headers(&headers, state.secure_cookies) else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Not authenticated",
+        ));
+    };
+    let db = database(&state)?;
+    let Some(user) = get_session_user(db.pool(), &token).await.ok().flatten() else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Not authenticated",
+        ));
+    };
+    let session_organization: Option<(Option<String>,)> =
+        sqlx::query_as(r#"SELECT "activeOrganizationId" FROM session WHERE token=$1"#)
+            .bind(&token)
+            .fetch_optional(db.pool())
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "SESSION_LOOKUP_FAILED",
+                    &err.to_string(),
+                )
+            })?;
+    let organization_id = body
+        .get("organizationId")
+        .and_then(Value::as_str)
+        .map(str::to_owned)
+        .or_else(|| session_organization.and_then(|row| row.0));
+    let Some(organization_id) = organization_id.filter(|value| !value.is_empty()) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "NO_ACTIVE_ORGANIZATION",
+            "No active organization",
+        ));
+    };
+    let Some(role) = organization_member_role(db.pool(), &organization_id, &user.id).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "USER_IS_NOT_A_MEMBER_OF_THE_ORGANIZATION",
+            "User is not a member of the organization",
+        ));
+    };
+    let success = organization_role_allows(&role, &body["permissions"]);
+    Ok(Json(json!({"error":null,"success":success})))
+}
+
 async fn get_active_member_role(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -4863,6 +4986,10 @@ pub fn auth_router() -> Router<AppState> {
         .route(
             "/api/ba/organization/get-active-member",
             get(get_active_member),
+        )
+        .route(
+            "/api/ba/organization/has-permission",
+            post(organization_has_permission),
         )
         .route(
             "/api/ba/organization/get-active-member-role",

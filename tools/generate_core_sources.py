@@ -303,6 +303,33 @@ def sec_company_filings_source(id_, name, cik, ticker, company, anchor_label, la
     )
 
 
+
+
+def sec_current_filings_source(id_, name, form_type, description, keywords, related_layers,
+                               poll_ms=300000, color="#e879f9"):
+    query = urllib.parse.urlencode({
+        "action": "getcurrent",
+        "type": form_type,
+        "dateb": "",
+        "owner": "include",
+        "count": "40",
+        "output": "atom",
+    })
+    return contextualize(
+        manifest(
+            id_, name,
+            description,
+            "economic", "https://www.sec.gov/cgi-bin/browse-edgar?" + query,
+            "sec-current-filings-atom", poll_ms, color, 40,
+            headers={"user-agent": "WorldWideView data integration contact@worldwideview.dev", "accept": "application/atom+xml,application/xml,text/xml,*/*"},
+            homepage="https://www.sec.gov/edgar/search/",
+            license_name="US SEC EDGAR public filing data",
+        ),
+        "SEC Washington DC", 38.897, -77.036, "corporate-filings", "multi-asset",
+        keywords, related_layers,
+    )
+
+
 NEWS_AND_TRADING_SOURCES = [
     manifest(
         "earth.gdelt-global-news-events", "GDELT Global Geolocated News Events",
@@ -896,6 +923,18 @@ TREASURY_AUCTION_SOURCES = [
     treasury_auctions_source("earth.treasury-frn-auctions", "US Treasury FRN Auctions", "floating-rate", "floating_rate:eq:Yes", ["floating-rate-notes", "money-markets", "interest-rates", "auctions"], ["earth.treasury-yield-curve", "earth.fred-sofr", "earth.cftc-sofr-positioning"], "#bae6fd"),
 ]
 NEWS_AND_TRADING_SOURCES.extend(TREASURY_AUCTION_SOURCES)
+
+
+SEC_CURRENT_FILINGS_SOURCES = [
+    sec_current_filings_source("earth.sec-current-8k-events", "SEC Current 8-K Material Events", "8-K", "Near-real-time SEC EDGAR current 8-K material-event filings across all reporting companies, including item classifications for earnings, material agreements, leadership changes, equity issuance, Regulation FD, and other corporate catalysts.", ["SEC", "8-K", "material-events", "earnings", "corporate-actions"], ["earth.sec-press-releases", "earth.options-sp500-spy", "earth.gdelt-global-news-events"]),
+    sec_current_filings_source("earth.sec-current-form4-insiders", "SEC Current Form 4 Insider Transactions", "4", "Near-real-time SEC EDGAR Form 4 insider transaction filings across reporting companies for insider-trading and ownership-change correlation.", ["SEC", "Form-4", "insider-trading", "ownership"], ["earth.sec-current-8k-events", "earth.options-sp500-spy"], 300000, "#f0abfc"),
+    sec_current_filings_source("earth.sec-current-10q-results", "SEC Current 10-Q Quarterly Reports", "10-Q", "Near-real-time SEC EDGAR quarterly-report filings across reporting companies for earnings and corporate-results correlation.", ["SEC", "10-Q", "earnings", "quarterly-results"], ["earth.sec-current-8k-events", "earth.options-sp500-spy"], 900000, "#c4b5fd"),
+    sec_current_filings_source("earth.sec-current-10k-results", "SEC Current 10-K Annual Reports", "10-K", "Near-real-time SEC EDGAR annual-report filings across reporting companies for earnings, risk-factor, and corporate-results correlation.", ["SEC", "10-K", "earnings", "annual-results"], ["earth.sec-current-10q-results", "earth.options-sp500-spy"], 900000, "#a78bfa"),
+    sec_current_filings_source("earth.sec-current-13d-activist", "SEC Current 13D Activist Ownership", "SC 13D", "Near-real-time SEC EDGAR Schedule 13D beneficial-ownership filings for activist, control, and large-holder event correlation.", ["SEC", "13D", "activist-investors", "ownership"], ["earth.sec-current-8k-events", "earth.gdelt-global-news-events"], 900000, "#fb7185"),
+    sec_current_filings_source("earth.sec-current-s1-registrations", "SEC Current S-1 Registration Filings", "S-1", "Near-real-time SEC EDGAR S-1 registration statements for IPO, listing, and capital-markets pipeline correlation.", ["SEC", "S-1", "IPO", "capital-markets"], ["earth.sec-current-8k-events", "earth.options-sp500-spy"], 900000, "#93c5fd"),
+]
+NEWS_AND_TRADING_SOURCES.extend(SEC_CURRENT_FILINGS_SOURCES)
+
 
 
 NEWS_AND_TRADING_SOURCES.extend(GLOBAL_MARKET_NEWS_SOURCES)

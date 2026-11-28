@@ -1,0 +1,67 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "nyiso-load-forecast",
+    "headers": {
+      "accept": "text/csv,*/*",
+      "user-agent": "WorldWideView-Rust/0.1"
+    },
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://mis.nyiso.com/public/csv/isolf/{nyiso-date}isolf.csv"
+  },
+  "description": "Official NYISO hourly zonal load forecast for all New York power zones and system total with peak/trough timing, hourly ramps, key levels, and market-structure analysis for power, gas, congestion, and scarcity trading.",
+  "format": "declarative",
+  "id": "earth.nyiso-load-forecast",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NYISO Zonal Load Forecast",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 12
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York ISO system operations",
+    "anchorLatitude": 42.65,
+    "anchorLongitude": -73.76,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "load-forecast",
+      "demand",
+      "scarcity",
+      "new-york",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://mis.nyiso.com/public/P-7list.htm",
+    "license": "NYISO public market information",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.nyiso-real-time-power-prices",
+      "earth.nyiso-generation-fuel-mix",
+      "earth.eia-weekly-natural-gas-storage",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

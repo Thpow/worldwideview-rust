@@ -488,6 +488,40 @@ def ercot_supply_demand_source():
     )
 
 
+def nyiso_fuel_mix_source():
+    return contextualize(
+        manifest(
+            "earth.nyiso-generation-fuel-mix", "NYISO Generation Fuel Mix",
+            "Official NYISO five-minute generation output by fuel category with dual-fuel/gas/nuclear/hydro/wind output, operating-day key levels, output shares, and market-structure analysis for New York power and natural-gas trading.",
+            "energy", "https://mis.nyiso.com/public/csv/rtfuelmix/{nyiso-date}rtfuelmix.csv", "nyiso-fuel-mix", 300000,
+            "#84cc16", 12,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "text/csv,*/*"},
+            homepage="https://mis.nyiso.com/public/P-58list.htm",
+            license_name="NYISO public market information",
+        ),
+        "New York ISO system operations", 42.65, -73.76, "power-markets", "energy",
+        ["power", "electricity", "fuel-mix", "dual-fuel", "natural-gas", "nuclear", "hydro", "new-york", "energy-trading"],
+        ["earth.nyiso-real-time-power-prices", "earth.nyiso-load-forecast", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
+def nyiso_load_forecast_source():
+    return contextualize(
+        manifest(
+            "earth.nyiso-load-forecast", "NYISO Zonal Load Forecast",
+            "Official NYISO hourly zonal load forecast for all New York power zones and system total with peak/trough timing, hourly ramps, key levels, and market-structure analysis for power, gas, congestion, and scarcity trading.",
+            "energy", "https://mis.nyiso.com/public/csv/isolf/{nyiso-date}isolf.csv", "nyiso-load-forecast", 900000,
+            "#0f766e", 12,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "text/csv,*/*"},
+            homepage="https://mis.nyiso.com/public/P-7list.htm",
+            license_name="NYISO public market information",
+        ),
+        "New York ISO system operations", 42.65, -73.76, "power-markets", "energy",
+        ["power", "electricity", "load-forecast", "demand", "scarcity", "new-york", "energy-trading"],
+        ["earth.nyiso-real-time-power-prices", "earth.nyiso-generation-fuel-mix", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def elexon_power_price_source():
     return contextualize(
         manifest(
@@ -1645,6 +1679,8 @@ NEWS_AND_TRADING_SOURCES.append(caiso_net_demand_source())
 NEWS_AND_TRADING_SOURCES.append(caiso_fuel_mix_source())
 NEWS_AND_TRADING_SOURCES.append(caiso_ra_capacity_source())
 NEWS_AND_TRADING_SOURCES.append(nyiso_power_price_source())
+NEWS_AND_TRADING_SOURCES.append(nyiso_fuel_mix_source())
+NEWS_AND_TRADING_SOURCES.append(nyiso_load_forecast_source())
 NEWS_AND_TRADING_SOURCES.append(elexon_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(elexon_system_prices_source())
 NEWS_AND_TRADING_SOURCES.append(elexon_generation_mix_source())

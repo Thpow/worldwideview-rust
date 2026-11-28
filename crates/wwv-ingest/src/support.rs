@@ -456,7 +456,11 @@ impl EntitySource for HttpSource {
             || format == "isone-transmission-outages"
         {
             self.fetch_isone_csv_bytes().await?
-        } else if format == "nyiso-lbmp" && self.url.contains("{nyiso-date}") {
+        } else if matches!(
+            format.as_str(),
+            "nyiso-lbmp" | "nyiso-fuel-mix" | "nyiso-load-forecast"
+        ) && self.url.contains("{nyiso-date}")
+        {
             self.fetch_nyiso_lbmp_bytes().await?
         } else {
             self.fetch_bytes(render_url_template(&self.url).as_ref())

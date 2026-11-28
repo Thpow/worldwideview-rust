@@ -3475,6 +3475,448 @@ async fn revoke_other_sessions(
     Ok(Json(json!({"success":true})))
 }
 
+fn auth_secret() -> String {
+    std::env::var("BETTER_AUTH_SECRET").unwrap_or_else(|_| "dev-secret".to_owned())
+}
+
+fn signed_cookie_value(value: &str) -> String {
+    use hmac::{Hmac, Mac};
+    use sha2::Sha256;
+    let mut mac = <Hmac<Sha256> as Mac>::new_from_slice(auth_secret().as_bytes()).expect("hmac");
+    mac.update(value.as_bytes());
+    format!("{}.{}", value, hex::encode(mac.finalize().into_bytes()))
+}
+
+fn verify_signed_cookie_value(value: &str) -> Option<String> {
+    let (raw, _) = value.rsplit_once('.')?;
+    if signed_cookie_value(raw) == value {
+        Some(raw.to_owned())
+    } else {
+        None
+    }
+}
+
+fn admin_cookie_name(secure: bool) -> &'static str {
+    if secure {
+        "__Secure-better-auth.admin_session"
+    } else {
+        "better-auth.admin_session"
+    }
+}
+
+fn admin_session_cookie(value: &str, secure: bool) -> String {
+    format!(
+        "{}={}; Path=/; HttpOnly; SameSite=Lax{}",
+        admin_cookie_name(secure),
+        signed_cookie_value(value),
+        if secure { "; Secure" } else { "" }
+    )
+}
+
+fn expired_admin_session_cookie(secure: bool) -> String {
+    format!(
+        "{}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0{}",
+        admin_cookie_name(secure),
+        if secure { "; Secure" } else { "" }
+    )
+}
+
+fn cookie_value_named(headers: &HeaderMap, name: &str) -> Option<String> {
+    headers
+        .get(header::COOKIE)?
+        .to_str()
+        .ok()?
+        .split(';')
+        .map(str::trim)
+        .find_map(|part| {
+            part.split_once('=')
+                .filter(|(key, _)| *key == name)
+                .map(|(_, value)| value.to_owned())
+        })
+}
+
+async fn user_row_by_id(pool: &sqlx::PgPool, user_id: &str) -> Option<AdminUserRow> {
+    sqlx::query_as(r#"SELECT id,name,email,"emailVerified",image,role,banned,"banReason","banExpires","createdAt","updatedAt" FROM "user" WHERE id=$1"#)
+        .bind(user_id)
+        .fetch_optional(pool)
+        .await
+        .ok()
+        .flatten()
+}
+
+async fn admin_get_user(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (_, db) = require_admin_user(&state, &headers).await?;
+    let Some(id) = query.get("id") else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "USER_NOT_FOUND",
+            "User not found",
+        ));
+    };
+    let Some(row) = user_row_by_id(db.pool(), id).await else {
+        return Err(error(
+            StatusCode::NOT_FOUND,
+            "USER_NOT_FOUND",
+            "User not found",
+        ));
+    };
+    Ok(Json(admin_user_json(&row)))
+}
+
+async fn admin_set_user_password(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (_, db) = require_admin_user(&state, &headers).await?;
+    let user_id = body
+        .get("userId")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    let password = body
+        .get("newPassword")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    if user_id.is_empty() || password.is_empty() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_INPUT",
+            "userId and newPassword are required",
+        ));
+    }
+    if user_row_by_id(db.pool(), user_id).await.is_none() {
+        return Err(error(
+            StatusCode::NOT_FOUND,
+            "USER_NOT_FOUND",
+            "User not found",
+        ));
+    }
+    let hash = hash_password(password).map_err(|err| {
+        error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_PASSWORD",
+            &err.to_string(),
+        )
+    })?;
+    let updated = sqlx::query(r#"UPDATE account SET password=$1,"updatedAt"=now() WHERE "userId"=$2 AND "providerId"='credential'"#)
+        .bind(&hash).bind(user_id).execute(db.pool()).await
+        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "PASSWORD_UPDATE_FAILED", &err.to_string()))?
+        .rows_affected();
+    if updated == 0 {
+        sqlx::query(r#"INSERT INTO account (id,"userId","accountId","providerId",password) VALUES ($1,$2,$3,'credential',$4)"#)
+            .bind(Uuid::new_v4().to_string()).bind(user_id).bind(user_id).bind(&hash).execute(db.pool()).await
+            .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "ACCOUNT_CREATE_FAILED", &err.to_string()))?;
+    }
+    Ok(Json(json!({"status":true})))
+}
+
+async fn admin_update_user(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (actor_id, db) = require_admin_user(&state, &headers).await?;
+    let user_id = body
+        .get("userId")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    let Some(data) = body.get("data").and_then(Value::as_object) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "NO_DATA_TO_UPDATE",
+            "No data to update",
+        ));
+    };
+    if user_id.is_empty() || data.is_empty() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "NO_DATA_TO_UPDATE",
+            "No data to update",
+        ));
+    }
+    if data.contains_key("id") || data.contains_key("password") {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_FIELD",
+            "id/password cannot be updated here",
+        ));
+    }
+    if user_row_by_id(db.pool(), user_id).await.is_none() {
+        return Err(error(
+            StatusCode::NOT_FOUND,
+            "USER_NOT_FOUND",
+            "User not found",
+        ));
+    }
+    if let Some(name) = data.get("name").and_then(Value::as_str) {
+        sqlx::query(r#"UPDATE "user" SET name=$1,"updatedAt"=now() WHERE id=$2"#)
+            .bind(name)
+            .bind(user_id)
+            .execute(db.pool())
+            .await
+            .ok();
+    }
+    if let Some(email) = data.get("email").and_then(Value::as_str) {
+        let email = email.to_lowercase();
+        sqlx::query(r#"UPDATE "user" SET email=$1,"updatedAt"=now() WHERE id=$2"#)
+            .bind(email)
+            .bind(user_id)
+            .execute(db.pool())
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::BAD_REQUEST,
+                    "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL",
+                    &err.to_string(),
+                )
+            })?;
+    }
+    if let Some(verified) = data.get("emailVerified").and_then(Value::as_bool) {
+        sqlx::query(r#"UPDATE "user" SET "emailVerified"=$1,"updatedAt"=now() WHERE id=$2"#)
+            .bind(verified)
+            .bind(user_id)
+            .execute(db.pool())
+            .await
+            .ok();
+    }
+    if data.contains_key("image") {
+        sqlx::query(r#"UPDATE "user" SET image=$1,"updatedAt"=now() WHERE id=$2"#)
+            .bind(data.get("image").and_then(Value::as_str))
+            .bind(user_id)
+            .execute(db.pool())
+            .await
+            .ok();
+    }
+    if data.contains_key("role") {
+        let roles = parse_invitation_roles(data.get("role"));
+        if roles
+            .iter()
+            .any(|role| !matches!(role.as_str(), "admin" | "user"))
+        {
+            return Err(error(
+                StatusCode::BAD_REQUEST,
+                "INVALID_ROLE",
+                "Invalid role",
+            ));
+        }
+        sqlx::query(r#"UPDATE "user" SET role=$1,"updatedAt"=now() WHERE id=$2"#)
+            .bind(roles.join(","))
+            .bind(user_id)
+            .execute(db.pool())
+            .await
+            .ok();
+    }
+    if let Some(banned) = data.get("banned").and_then(Value::as_bool) {
+        if banned && user_id == actor_id {
+            return Err(error(
+                StatusCode::BAD_REQUEST,
+                "YOU_CANNOT_BAN_YOURSELF",
+                "You cannot ban yourself",
+            ));
+        }
+        let reason = data.get("banReason").and_then(Value::as_str);
+        sqlx::query(r#"UPDATE "user" SET banned=$1,"banReason"=$2,"updatedAt"=now() WHERE id=$3"#)
+            .bind(banned)
+            .bind(reason)
+            .bind(user_id)
+            .execute(db.pool())
+            .await
+            .ok();
+        if banned {
+            sqlx::query(r#"DELETE FROM session WHERE "userId"=$1"#)
+                .bind(user_id)
+                .execute(db.pool())
+                .await
+                .ok();
+        }
+    }
+    let Some(row) = user_row_by_id(db.pool(), user_id).await else {
+        return Err(error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "USER_UPDATE_FAILED",
+            "User update failed",
+        ));
+    };
+    Ok(Json(admin_user_json(&row)))
+}
+
+async fn admin_has_permission(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    if body.get("permissions").is_none() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_PERMISSION_CHECK",
+            "invalid permission check. no permission(s) were passed.",
+        ));
+    }
+    let role = if let Some(user_id) = body.get("userId").and_then(Value::as_str) {
+        let db = database(&state)?;
+        user_row_by_id(db.pool(), user_id).await.map(|row| row.5)
+    } else if let Some(role) = body.get("role").and_then(Value::as_str) {
+        Some(role.to_owned())
+    } else if let Some(user_id) = authenticate_session(&state, &headers).await {
+        let db = database(&state)?;
+        user_row_by_id(db.pool(), &user_id).await.map(|row| row.5)
+    } else {
+        None
+    };
+    let success = role
+        .as_deref()
+        .map(|role| role.split(',').any(|part| part.trim() == "admin"))
+        .unwrap_or(false);
+    Ok(Json(json!({"error":null,"success":success})))
+}
+
+async fn admin_impersonate_user(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<(HeaderMap, Json<Value>), (StatusCode, Json<Value>)> {
+    let (actor_id, db) = require_admin_user(&state, &headers).await?;
+    let target_id = body
+        .get("userId")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    let Some(target) = user_row_by_id(db.pool(), target_id).await else {
+        return Err(error(
+            StatusCode::NOT_FOUND,
+            "USER_NOT_FOUND",
+            "User not found",
+        ));
+    };
+    if target.5.split(',').any(|part| part.trim() == "admin") {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "YOU_CANNOT_IMPERSONATE_ADMINS",
+            "You cannot impersonate admins",
+        ));
+    }
+    let Some(admin_token) = session_token_from_headers(&headers, state.secure_cookies) else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let token = random_session_token();
+    let session_id = Uuid::new_v4().to_string();
+    let expires = Utc::now() + Duration::hours(1);
+    sqlx::query(r#"INSERT INTO session (id,"userId",token,"expiresAt","impersonatedBy") VALUES ($1,$2,$3,$4,$5)"#)
+        .bind(&session_id).bind(target_id).bind(&token).bind(expires).bind(&actor_id).execute(db.pool()).await
+        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "FAILED_TO_CREATE_USER", &err.to_string()))?;
+    let mut response_headers = HeaderMap::new();
+    for value in [
+        session_cookie(&token, state.secure_cookies),
+        admin_session_cookie(&admin_token, state.secure_cookies),
+    ] {
+        response_headers.append(
+            header::SET_COOKIE,
+            HeaderValue::from_str(&value).map_err(|_| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "COOKIE_FAILED",
+                    "Cookie failed",
+                )
+            })?,
+        );
+    }
+    let session = json!({"id":session_id,"userId":target_id,"token":token,"expiresAt":expires,"impersonatedBy":actor_id});
+    Ok((
+        response_headers,
+        Json(json!({"session":session,"user":admin_user_json(&target)})),
+    ))
+}
+
+async fn admin_stop_impersonating(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<(HeaderMap, Json<Value>), (StatusCode, Json<Value>)> {
+    let Some(current_token) = session_token_from_headers(&headers, state.secure_cookies) else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(&state)?;
+    let row: Option<(String, Option<String>)> = sqlx::query_as(
+        r#"SELECT "userId","impersonatedBy" FROM session WHERE token=$1 AND "expiresAt">now()"#,
+    )
+    .bind(&current_token)
+    .fetch_optional(db.pool())
+    .await
+    .map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "SESSION_LOOKUP_FAILED",
+            &err.to_string(),
+        )
+    })?;
+    let Some((_, Some(admin_id))) = row else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "NOT_IMPERSONATING",
+            "You are not impersonating anyone",
+        ));
+    };
+    let signed = cookie_value_named(&headers, admin_cookie_name(state.secure_cookies))
+        .and_then(|value| verify_signed_cookie_value(&value));
+    let Some(admin_token) = signed else {
+        return Err(error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "FAILED_TO_FIND_ADMIN_SESSION",
+            "Failed to find admin session",
+        ));
+    };
+    let admin_user = get_session_user(db.pool(), &admin_token)
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "SESSION_LOOKUP_FAILED",
+                &err.to_string(),
+            )
+        })?
+        .filter(|user| user.id == admin_id);
+    let Some(admin_user) = admin_user else {
+        return Err(error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "FAILED_TO_FIND_ADMIN_SESSION",
+            "Failed to find admin session",
+        ));
+    };
+    delete_session_by_token(db.pool(), &current_token)
+        .await
+        .ok();
+    let mut response_headers = HeaderMap::new();
+    for value in [
+        session_cookie(&admin_token, state.secure_cookies),
+        expired_admin_session_cookie(state.secure_cookies),
+    ] {
+        response_headers.append(
+            header::SET_COOKIE,
+            HeaderValue::from_str(&value).map_err(|_| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "COOKIE_FAILED",
+                    "Cookie failed",
+                )
+            })?,
+        );
+    }
+    Ok((
+        response_headers,
+        Json(json!({"session":{"token":admin_token,"userId":admin_user.id},"user":admin_user})),
+    ))
+}
+
 async fn plugin_ticket(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -3605,6 +4047,21 @@ pub fn auth_router() -> Router<AppState> {
             post(admin_revoke_user_sessions),
         )
         .route("/api/ba/admin/remove-user", post(admin_remove_user))
+        .route("/api/ba/admin/get-user", get(admin_get_user))
+        .route("/api/ba/admin/update-user", post(admin_update_user))
+        .route(
+            "/api/ba/admin/set-user-password",
+            post(admin_set_user_password),
+        )
+        .route("/api/ba/admin/has-permission", post(admin_has_permission))
+        .route(
+            "/api/ba/admin/impersonate-user",
+            post(admin_impersonate_user),
+        )
+        .route(
+            "/api/ba/admin/stop-impersonating",
+            post(admin_stop_impersonating),
+        )
         .route("/api/ba/api-key/create", post(create_better_auth_api_key))
         .route("/api/ba/api-key/verify", post(verify_better_auth_api_key))
         .route("/api/ba/api-key/get", get(get_better_auth_api_key))

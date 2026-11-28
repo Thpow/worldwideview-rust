@@ -66,9 +66,6 @@ pub fn parse_elexon_market_index(
     };
     let mut providers: HashMap<String, Vec<(DateTime<Utc>, MarketIndexRow)>> = HashMap::new();
     for row in payload.data {
-        if row.volume <= 0.0 {
-            continue;
-        }
         let Some(timestamp) = parse_time(&row.start_time) else {
             continue;
         };
@@ -90,16 +87,20 @@ pub fn parse_elexon_market_index(
         let Some((latest_timestamp, latest_row)) = rows.last() else {
             continue;
         };
-        let latest_price = latest_row.price;
-        let first_price = rows
-            .first()
+        let latest_price = (latest_row.volume > 0.0).then_some(latest_row.price);
+        let priced_rows = rows
+            .iter()
+            .filter(|(_, row)| row.volume > 0.0)
+            .collect::<Vec<_>>();
+        let first_price = priced_rows.first().map(|(_, row)| row.price);
+        let prices = priced_rows
+            .iter()
             .map(|(_, row)| row.price)
-            .unwrap_or(latest_price);
-        let prices = rows.iter().map(|(_, row)| row.price).collect::<Vec<_>>();
-        let day_low = prices.iter().copied().fold(f64::INFINITY, f64::min);
-        let day_high = prices.iter().copied().fold(f64::NEG_INFINITY, f64::max);
-        let day_midpoint = (day_low + day_high) / 2.0;
-        let day_range = day_high - day_low;
+            .collect::<Vec<_>>();
+        let day_low = prices.iter().copied().reduce(f64::min);
+        let day_high = prices.iter().copied().reduce(f64::max);
+        let day_midpoint = day_low.zip(day_high).map(|(low, high)| (low + high) / 2.0);
+        let day_range = day_low.zip(day_high).map(|(low, high)| high - low);
         let total_volume = rows.iter().map(|(_, row)| row.volume).sum::<f64>();
         let volume_weighted_average = if total_volume > 0.0 {
             Some(
@@ -111,18 +112,32 @@ pub fn parse_elexon_market_index(
         } else {
             None
         };
-        let range_position = (day_range > 0.0).then_some((latest_price - day_low) / day_range);
-        let price_change = latest_price - first_price;
-        let price_change_pct = (first_price != 0.0).then_some(price_change / first_price);
+        let range_position = latest_price
+            .zip(day_low.zip(day_range))
+            .and_then(|(latest, (low, range))| (range > 0.0).then_some((latest - low) / range));
+        let price_change = latest_price
+            .zip(first_price)
+            .map(|(latest, first)| latest - first);
+        let price_change_pct = latest_price
+            .zip(first_price)
+            .and_then(|(latest, first)| (first != 0.0).then_some((latest - first) / first));
         let trend_state = if rows.len() < 3 {
             "insufficient-history"
-        } else if range_position.is_some_and(|position| position > 0.75) && price_change > 0.0 {
+        } else if latest_price.is_none() {
+            "no-current-volume"
+        } else if range_position.is_some_and(|position| position > 0.75)
+            && price_change.is_some_and(|change| change > 0.0)
+        {
             "price-strengthening"
-        } else if range_position.is_some_and(|position| position < 0.25) && price_change < 0.0 {
+        } else if range_position.is_some_and(|position| position < 0.25)
+            && price_change.is_some_and(|change| change < 0.0)
+        {
             "price-weakening"
-        } else if price_change.abs() <= day_range * 0.15 {
+        } else if price_change
+            .is_some_and(|change| day_range.is_some_and(|range| change.abs() <= range * 0.15))
+        {
             "range-bound"
-        } else if price_change > 0.0 {
+        } else if price_change.is_some_and(|change| change > 0.0) {
             "price-recovering"
         } else {
             "price-fading"
@@ -160,7 +175,16 @@ pub fn parse_elexon_market_index(
         properties.insert("priceChange".into(), json!(price_change));
         properties.insert("priceChangePct".into(), json!(price_change_pct));
         properties.insert("utcDayRangePosition".into(), json!(range_position));
-        properties.insert("observationCount".into(), json!(rows.len()));
+        properties.insert("observationCount".into(), json!(priced_rows.len()));
+        properties.insert("reportedRowCount".into(), json!(rows.len()));
+        properties.insert(
+            "marketDataState".into(),
+            json!(if latest_price.is_some() {
+                "active"
+            } else {
+                "no-current-volume"
+            }),
+        );
         properties.insert(
             "keyLevels".into(),
             json!([
@@ -264,5 +288,25 @@ mod tests {
             .as_array()
             .unwrap()
             .contains(&json!("energy:uk-power-market-index")));
+    }
+
+    #[test]
+    fn latest_zero_volume_does_not_report_stale_price_or_volume() {
+        let data = br#"{"data":[
+            {"startTime":"2026-11-28T00:00:00Z","dataProvider":"APXMIDP","settlementDate":"2026-11-28","settlementPeriod":1,"price":100.0,"volume":10.0},
+            {"startTime":"2026-11-28T00:30:00Z","dataProvider":"APXMIDP","settlementDate":"2026-11-28","settlementPeriod":2,"price":0.0,"volume":0.0}
+        ]}"#;
+        let entities = parse_elexon_market_index(data, "test", &ctx(), 10);
+        assert_eq!(entities.len(), 1);
+        let entity = &entities[0];
+        assert_eq!(entity.properties["currentMarketIndexPrice"], json!(null));
+        assert_eq!(entity.properties["latestVolume"], json!(0.0));
+        assert_eq!(entity.properties["utcDayLow"], json!(100.0));
+        assert_eq!(entity.properties["observationCount"], json!(1));
+        assert_eq!(entity.properties["reportedRowCount"], json!(2));
+        assert_eq!(
+            entity.properties["marketDataState"],
+            json!("no-current-volume")
+        );
     }
 }

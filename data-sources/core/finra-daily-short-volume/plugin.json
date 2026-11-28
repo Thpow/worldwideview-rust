@@ -1,0 +1,65 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "finra-short-volume",
+    "headers": {
+      "accept": "text/plain,text/csv,*/*",
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol{finra-short-volume-date}.txt"
+  },
+  "description": "Official FINRA consolidated daily short-sale volume across NMS securities, including aggregate market flow and the highest-volume symbols with short ratios, exempt volume, market facilities, key thresholds, ticker correlation keys, and market-structure analysis.",
+  "format": "declarative",
+  "id": "earth.finra-daily-short-volume",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "FINRA Daily Short Sale Volume",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 101
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US consolidated equity market",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "equities",
+    "correlationKeywords": [
+      "short-selling",
+      "equities",
+      "market-microstructure",
+      "positioning",
+      "options"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data/daily-short-sale-volume-files",
+    "license": "FINRA public short-sale volume data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.cboe-daily-options-market-statistics",
+      "earth.options-sp500-spy",
+      "earth.keylevels-sp500",
+      "earth.sec-current-form4-insiders"
+    ],
+    "theme": "equity-short-flow",
+    "updateStrategy": "poll"
+  }
+}

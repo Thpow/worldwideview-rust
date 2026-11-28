@@ -30,6 +30,14 @@ s,b=member('/api/ba/organization/list-user-invitations');check('invitee lists pe
 s,b=member('/api/ba/organization/accept-invitation','POST',{'invitationId':invite_id});check('invitee accepts invitation',s==200 and b.get('invitation',{}).get('status')=='accepted' and b.get('member',{}).get('organizationId')==org_id,f'status={s}')
 s,b=member('/api/ba/organization/get-organization');check('accepted invitation activates organization',s==200 and b.get('id')==org_id,f'status={s}')
 s,b=owner('/api/ba/organization/list-members');check('organization lists owner and accepted member',s==200 and b.get('total')==2,f'status={s}')
+member_row=next((m for m in b.get('members',[]) if m.get('user',{}).get('email')==member_email),{}) if s==200 else {}
+s,b=member('/api/ba/organization/get-active-member');check('active member lookup succeeds',s==200 and b.get('id')==member_row.get('id'),f'status={s}')
+s,b=member('/api/ba/organization/get-active-member-role');check('active member role lookup succeeds',s==200 and b.get('role')=='member',f'status={s}')
+s,b=owner('/api/ba/organization/update-member-role','POST',{'organizationId':org_id,'memberId':member_row.get('id'),'role':'admin'});check('owner updates member role',s==200 and b.get('member',{}).get('role')=='admin',f'status={s}')
+s,b=member('/api/ba/organization/get-active-member-role');check('updated member role visible',s==200 and b.get('role')=='admin',f'status={s}')
+s,b=owner('/api/ba/organization/remove-member','POST',{'organizationId':org_id,'memberIdOrEmail':member_email});check('owner removes member by email',s==200 and b.get('member',{}).get('id')==member_row.get('id'),f'status={s}')
+s,b=member('/api/ba/organization/get-organization');check('removed member loses organization access',s==403,f'status={s}')
+
 s,b=owner('/api/ba/organization/invite-member','POST',{'organizationId':org_id,'email':reject_email,'role':'member'});reject_id=b.get('id','') if s==200 else '';check('owner creates rejectable invitation',s==200 and bool(reject_id),f'status={s}')
 s,b=rejecter('/api/ba/sign-up/email','POST',{'name':'Reject Smoke','email':reject_email,'password':password});check('rejecting invitee signs up',s==200,f'status={s}')
 s,b=rejecter('/api/ba/organization/reject-invitation','POST',{'invitationId':reject_id});check('invitee rejects invitation',s==200 and b.get('invitation',{}).get('status')=='rejected',f'status={s}')

@@ -415,7 +415,10 @@ impl EntitySource for HttpSource {
             self.fetch_elexon_system_prices_bytes().await?
         } else if format == "elexon-generation-mix" && self.url.contains("{elexon-publish-date}") {
             self.fetch_elexon_generation_bytes().await?
-        } else if format == "isone-fiveminute-lmp" || format == "isone-single-source-contingency" {
+        } else if format == "isone-fiveminute-lmp"
+            || format == "isone-single-source-contingency"
+            || format == "isone-transfer-capability"
+        {
             self.fetch_isone_csv_bytes().await?
         } else if format == "nyiso-lbmp" && self.url.contains("{nyiso-date}") {
             self.fetch_nyiso_lbmp_bytes().await?

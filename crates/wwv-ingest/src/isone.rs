@@ -655,6 +655,292 @@ pub fn parse_isone_single_source_contingency(
     entities
 }
 
+struct TransferCapabilityProfile {
+    column_prefix: &'static str,
+    slug: &'static str,
+    label: &'static str,
+    latitude: f64,
+    longitude: f64,
+}
+
+const TRANSFER_CAPABILITY_INTERFACES: &[TransferCapabilityProfile] = &[
+    TransferCapabilityProfile {
+        column_prefix: "New York North",
+        slug: "new-york-north",
+        label: "ISO-NE New York North Transfer Capability",
+        latitude: 42.650,
+        longitude: -73.750,
+    },
+    TransferCapabilityProfile {
+        column_prefix: "New York Northport",
+        slug: "new-york-northport",
+        label: "ISO-NE New York Northport Transfer Capability",
+        latitude: 40.900,
+        longitude: -73.350,
+    },
+    TransferCapabilityProfile {
+        column_prefix: "New York Cross Sound Cable",
+        slug: "new-york-cross-sound-cable",
+        label: "ISO-NE Cross Sound Cable Transfer Capability",
+        latitude: 41.100,
+        longitude: -72.850,
+    },
+    TransferCapabilityProfile {
+        column_prefix: "New Brunswick",
+        slug: "new-brunswick",
+        label: "ISO-NE New Brunswick Transfer Capability",
+        latitude: 46.500,
+        longitude: -67.300,
+    },
+    TransferCapabilityProfile {
+        column_prefix: "HydroQuebec Highgate",
+        slug: "hydroquebec-highgate",
+        label: "ISO-NE Hydro-Quebec Highgate Transfer Capability",
+        latitude: 44.980,
+        longitude: -72.800,
+    },
+    TransferCapabilityProfile {
+        column_prefix: "HydroQuebec Phase II",
+        slug: "hydroquebec-phase-ii",
+        label: "ISO-NE Hydro-Quebec Phase II Transfer Capability",
+        latitude: 45.000,
+        longitude: -73.000,
+    },
+    TransferCapabilityProfile {
+        column_prefix: "HydroQuebec New England Clean Energy Connect",
+        slug: "hydroquebec-necec",
+        label: "ISO-NE Hydro-Quebec NECEC Transfer Capability",
+        latitude: 45.250,
+        longitude: -70.300,
+    },
+];
+
+#[derive(Clone, Copy)]
+struct TransferCapabilityRow {
+    timestamp: DateTime<Utc>,
+    import_limit: Option<f64>,
+    export_limit: Option<f64>,
+}
+
+fn parse_transfer_capability_time(date: &str, hour_ending: &str) -> Option<DateTime<Utc>> {
+    let date = chrono::NaiveDate::parse_from_str(date.trim(), "%m/%d/%Y").ok()?;
+    let hour = hour_ending.trim().parse::<u32>().ok()?;
+    if !(1..=24).contains(&hour) {
+        return None;
+    }
+    let naive = date.and_hms_opt(0, 0, 0)? + chrono::Duration::hours(i64::from(hour));
+    match New_York.from_local_datetime(&naive) {
+        chrono::LocalResult::Single(timestamp) => Some(timestamp.with_timezone(&Utc)),
+        chrono::LocalResult::Ambiguous(first, _) => Some(first.with_timezone(&Utc)),
+        chrono::LocalResult::None => None,
+    }
+}
+
+fn transfer_capability_state(import_limit: Option<f64>, export_limit: Option<f64>) -> &'static str {
+    match (import_limit, export_limit) {
+        (Some(import), Some(export)) if import <= 0.0 && export <= 0.0 => "no-transfer-capability",
+        (Some(import), _) if import <= 100.0 => "limited-import-capability",
+        (_, Some(export)) if export <= 100.0 => "limited-export-capability",
+        (Some(_), Some(_)) => "transfer-capability-available",
+        _ => "transfer-capability-incomplete",
+    }
+}
+
+pub fn parse_isone_transfer_capability(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(text) = std::str::from_utf8(bytes) else {
+        return vec![];
+    };
+    let mut lines = text.lines();
+    let Some(header) = lines.find(|line| line.starts_with("\"H\",") || line.starts_with("H,"))
+    else {
+        return vec![];
+    };
+    let headers = header
+        .split(',')
+        .map(|value| value.trim().trim_matches('"').trim())
+        .collect::<Vec<_>>();
+    let mut interface_rows = HashMap::<String, Vec<TransferCapabilityRow>>::new();
+    for line in lines {
+        if !line.starts_with("D,") && !line.starts_with("\"D\",") {
+            continue;
+        }
+        let fields = line
+            .split(',')
+            .map(|value| value.trim().trim_matches('"'))
+            .collect::<Vec<_>>();
+        if fields.len() < 4 {
+            continue;
+        }
+        for profile in TRANSFER_CAPABILITY_INTERFACES {
+            let import_header = format!("{} Import Limit MW", profile.column_prefix);
+            let export_header = format!("{} Export Limit MW", profile.column_prefix);
+            let Some(import_index) = headers.iter().position(|value| *value == import_header)
+            else {
+                continue;
+            };
+            let Some(export_index) = headers.iter().position(|value| *value == export_header)
+            else {
+                continue;
+            };
+            let Some(timestamp) = parse_transfer_capability_time(fields[1], fields[2]) else {
+                continue;
+            };
+            interface_rows
+                .entry(profile.slug.to_owned())
+                .or_default()
+                .push(TransferCapabilityRow {
+                    timestamp,
+                    import_limit: number(fields.get(import_index).copied()),
+                    export_limit: number(fields.get(export_index).copied()),
+                });
+        }
+    }
+    let now = Utc::now();
+    let mut entities = Vec::new();
+    for profile in TRANSFER_CAPABILITY_INTERFACES {
+        let Some(series) = interface_rows.get(profile.slug) else {
+            continue;
+        };
+        let Some(latest) = series
+            .iter()
+            .copied()
+            .filter(|row| row.timestamp > now)
+            .min_by_key(|row| row.timestamp)
+            .or_else(|| series.iter().copied().last())
+        else {
+            continue;
+        };
+        let import_values = series
+            .iter()
+            .filter_map(|row| row.import_limit)
+            .collect::<Vec<_>>();
+        let export_values = series
+            .iter()
+            .filter_map(|row| row.export_limit)
+            .collect::<Vec<_>>();
+        let import_low = import_values.iter().copied().reduce(f64::min);
+        let import_high = import_values.iter().copied().reduce(f64::max);
+        let export_low = export_values.iter().copied().reduce(f64::min);
+        let export_high = export_values.iter().copied().reduce(f64::max);
+        let import_midpoint = import_low
+            .zip(import_high)
+            .map(|(low, high)| (low + high) / 2.0);
+        let export_midpoint = export_low
+            .zip(export_high)
+            .map(|(low, high)| (low + high) / 2.0);
+        let import_range_position = import_low.zip(import_high).and_then(|(low, high)| {
+            latest.import_limit.and_then(|value| {
+                let range = high - low;
+                (range > 0.0).then_some((value - low) / range)
+            })
+        });
+        let export_range_position = export_low.zip(export_high).and_then(|(low, high)| {
+            latest.export_limit.and_then(|value| {
+                let range = high - low;
+                (range > 0.0).then_some((value - low) / range)
+            })
+        });
+        let state = transfer_capability_state(latest.import_limit, latest.export_limit);
+        let mut entity = entity_with_context(
+            format!("isone-ttc-{}", profile.slug),
+            plugin_id,
+            context,
+            latest.timestamp,
+            profile.label.to_owned(),
+        );
+        entity.latitude = profile.latitude;
+        entity.longitude = profile.longitude;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-transmission"));
+        properties.insert("market".into(), json!("ISO-NE transfer capability"));
+        properties.insert("interfaceName".into(), json!(profile.column_prefix));
+        properties.insert("interfaceLabel".into(), json!(profile.label));
+        properties.insert("hourEndingImportLimitMw".into(), json!(latest.import_limit));
+        properties.insert("hourEndingExportLimitMw".into(), json!(latest.export_limit));
+        properties.insert("operatingDayImportLowMw".into(), json!(import_low));
+        properties.insert("operatingDayImportHighMw".into(), json!(import_high));
+        properties.insert(
+            "operatingDayImportMidpointMw".into(),
+            json!(import_midpoint),
+        );
+        properties.insert("operatingDayExportLowMw".into(), json!(export_low));
+        properties.insert("operatingDayExportHighMw".into(), json!(export_high));
+        properties.insert(
+            "operatingDayExportMidpointMw".into(),
+            json!(export_midpoint),
+        );
+        properties.insert("importRangePosition".into(), json!(import_range_position));
+        properties.insert("exportRangePosition".into(), json!(export_range_position));
+        properties.insert("transferCapabilityState".into(), json!(state));
+        properties.insert(
+            "keyLevels".into(),
+            json!([
+                {"type":"zero-capability","label":"No transfer capability","value":0.0,"unit":"MW"},
+                {"type":"limited-capability-reference","label":"Limited capability analytical threshold","value":100.0,"unit":"MW"},
+                {"type":"import-day-low","label":"Operating-day import capability low","value":import_low,"unit":"MW"},
+                {"type":"import-day-high","label":"Operating-day import capability high","value":import_high,"unit":"MW"},
+                {"type":"export-day-low","label":"Operating-day export capability low","value":export_low,"unit":"MW"},
+                {"type":"export-day-high","label":"Operating-day export capability high","value":export_high,"unit":"MW"}
+            ]),
+        );
+        properties.insert(
+            "marketStructureAnalysis".into(),
+            json!({
+                "alias":"MSA",
+                "scope":"ISO-NE operating-day hourly total transfer capability",
+                "trendState":state,
+                "supportLevel":import_low,
+                "resistanceLevel":import_high,
+                "midpointLevel":import_midpoint,
+                "rangePosition":import_range_position,
+                "exportSupportLevel":export_low,
+                "exportResistanceLevel":export_high,
+                "interpretation":"Transfer capability defines the maximum interchange envelope across each external seam; low or zero capability can amplify price separation and power-spread volatility. These are capability limits rather than measured flows or utilization."
+            }),
+        );
+        properties.insert(
+            "capabilitySemantics".into(),
+            json!("ISO-NE labels directional columns as import/export limits. This source exposes them source-natively and does not infer real-time flow or utilization because the report contains capability limits only."),
+        );
+        properties.insert(
+            "timestampMeaning".into(),
+            json!("ISO-NE hourly capability rows are keyed by America/New_York hour-ending and converted to UTC; the entity uses the current or next hour-ending row in the operating-day report."),
+        );
+        properties.insert("locationName".into(), json!(profile.label));
+        properties.insert("isEventLocation".into(), json!(false));
+        properties.insert(
+            "geographicMeaning".into(),
+            json!("Coordinates are approximate external-interface reference points because total transfer capability is an electrical seam aggregate rather than a point asset."),
+        );
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:isone-power"));
+            keys.push(json!("market:us-energy"));
+            keys.push(json!("commodity:natural-gas"));
+            keys.push(json!(format!("power-interface:isone-{}", profile.slug)));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+        if entities.len() >= limit {
+            break;
+        }
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -728,5 +1014,22 @@ T,5 lines
             millstone.timestamp.to_rfc3339(),
             "2026-11-28T20:20:30+00:00"
         );
+    }
+
+    #[test]
+    fn parses_transfer_capability_interfaces() {
+        let payload = br#""C","Total Transfer Capability Report"
+"H","Day","Hour Ending","New York North Import Limit MW","New York North Export Limit MW","New Brunswick Import Limit MW","New Brunswick Export Limit MW"
+"D","11/28/2026",01,1600,1200,1000,200
+"D","11/28/2026",02,1500,1100,900,150
+"#;
+        let entities = parse_isone_transfer_capability(payload, "test", &ctx(), 10);
+        assert_eq!(entities.len(), 2);
+        let ny = entities
+            .iter()
+            .find(|entity| entity.properties["interfaceName"] == json!("New York North"))
+            .unwrap();
+        assert_eq!(ny.properties["operatingDayImportLowMw"], json!(1500.0));
+        assert_eq!(ny.properties["operatingDayExportHighMw"], json!(1200.0));
     }
 }

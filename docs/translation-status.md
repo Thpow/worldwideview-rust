@@ -181,6 +181,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Re-enabling server-backed layers now resubscribes on the main websocket, immediately restoring a current layer snapshot instead of waiting for the next ingestion cycle.
 
+- `tools/api_smoke.py` validates core unauthenticated server endpoints: health/readiness, manifests, catalog, entity summary, earthquake/ISS proxies, build metadata, public engine config, and weather layer metadata.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

@@ -691,6 +691,7 @@ struct SessionDetails {
 async fn get_session(
     State(state): State<AppState>,
     headers: HeaderMap,
+    axum::extract::Query(query): axum::extract::Query<HashMap<String, String>>,
 ) -> Result<Response, (StatusCode, Json<Value>)> {
     let db = database(&state)?;
     let Some(token) = session_token_from_headers(&headers, state.secure_cookies) else {
@@ -712,9 +713,43 @@ async fn get_session(
             &err.to_string(),
         )
     })?;
-    let Some(details) = details else {
+    let Some(mut details) = details else {
         return Ok(Json(Value::Null).into_response());
     };
+    let dont_remember = has_dont_remember_cookie(&headers, state.secure_cookies);
+    let disable_refresh = query
+        .get("disableRefresh")
+        .is_some_and(|value| !value.is_empty());
+    let session_expires_in = Duration::days(7);
+    let update_age = Duration::days(1);
+    let should_refresh = details.expires_at - session_expires_in + update_age <= Utc::now();
+    if should_refresh && !dont_remember && !disable_refresh {
+        sqlx::query(r#"UPDATE session SET "expiresAt"=$2,"updatedAt"=now() WHERE token=$1"#)
+            .bind(&token)
+            .bind(Utc::now() + session_expires_in)
+            .execute(db.pool())
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "SESSION_UPDATE_FAILED",
+                    &err.to_string(),
+                )
+            })?;
+        details = sqlx::query_as(
+            r#"SELECT id,"userId",token,"expiresAt","ipAddress","userAgent","activeOrganizationId","createdAt","updatedAt" FROM session WHERE token=$1"#,
+        )
+        .bind(&token)
+        .fetch_one(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "SESSION_LOOKUP_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    }
     let jwt = issue_session_jwt(db, &user).await?;
     let mut response = Json(json!({
         "session": {
@@ -737,6 +772,15 @@ async fn get_session(
     response
         .headers_mut()
         .insert(header::PRAGMA, HeaderValue::from_static("no-cache"));
+    if should_refresh && !dont_remember && !disable_refresh {
+        if let Ok(value) = HeaderValue::from_str(&session_cookie_with_memory(
+            &token,
+            state.secure_cookies,
+            true,
+        )) {
+            response.headers_mut().append(header::SET_COOKIE, value);
+        }
+    }
     if let Ok(value) = HeaderValue::from_str(&jwt) {
         response.headers_mut().insert("set-auth-jwt", value);
         response.headers_mut().insert(
@@ -2049,6 +2093,12 @@ fn organization_json(
         "metadata": parsed_metadata,
         "createdAt": created_at,
     })
+}
+
+fn has_dont_remember_cookie(headers: &HeaderMap, secure: bool) -> bool {
+    cookie_value(headers, dont_remember_cookie_name(secure))
+        .and_then(|value| verify_cookie_value(&value))
+        .is_some_and(|value| value == "true")
 }
 
 pub(crate) fn session_token_from_headers(headers: &HeaderMap, secure: bool) -> Option<String> {

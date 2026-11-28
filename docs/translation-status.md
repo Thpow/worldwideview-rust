@@ -333,3 +333,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned Better Auth get-session POST rejection and added executable scrypt/bcrypt credential-hash compatibility coverage.
 - Translated the organization get-invitation endpoint, including recipient authorization, pending/expiry validation, organization metadata, and inviter membership checks.
 - Translated organization permission checks with Better Auth default owner/admin/member access-control statements and active-organization membership errors.
+- Translated Better Auth session refresh/update-age behavior, including remembered-cookie renewal, dont-remember bypasses, and disableRefresh query coercion.

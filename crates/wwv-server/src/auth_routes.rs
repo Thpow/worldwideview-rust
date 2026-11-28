@@ -243,13 +243,18 @@ async fn sign_out(
     Ok(([(header::SET_COOKIE, clear)], Json(json!({"success":true}))))
 }
 
-pub async fn authenticate_session(state: &AppState, headers: &HeaderMap) -> Option<String> {
+pub async fn authenticate_session_user(
+    state: &AppState,
+    headers: &HeaderMap,
+) -> Option<wwv_persistence::User> {
     let db = state.database.as_ref()?;
     let token = cookie_value(headers, session_cookie_name(state.secure_cookies))?;
-    get_session_user(db.pool(), &token)
+    get_session_user(db.pool(), &token).await.ok().flatten()
+}
+
+pub async fn authenticate_session(state: &AppState, headers: &HeaderMap) -> Option<String> {
+    authenticate_session_user(state, headers)
         .await
-        .ok()
-        .flatten()
         .map(|user| user.id)
 }
 
@@ -1339,7 +1344,7 @@ async fn verify_one_time_token(
     ))
 }
 
-fn configured_admin_password() -> Option<String> {
+pub(crate) fn configured_admin_password() -> Option<String> {
     [
         "WWV_ADMIN_PASSWORD",
         "ADMIN_PASSWORD",

@@ -1,4 +1,6 @@
-use crate::auth_routes::authenticate_session;
+use crate::auth_routes::{
+    authenticate_session, authenticate_session_user, configured_admin_password,
+};
 use crate::rate_limit::{
     enforce_rate_limit, grant_token_limiter, install_limiter, marketplace_api_limiter,
 };
@@ -150,16 +152,75 @@ fn db(state: &AppState) -> Result<&wwv_persistence::Database, (StatusCode, Json<
         .ok_or_else(|| error(StatusCode::SERVICE_UNAVAILABLE, "Database unavailable"))
 }
 
+async fn is_demo_admin_session(state: &AppState, headers: &HeaderMap) -> bool {
+    if !state.demo_mode {
+        return false;
+    }
+    authenticate_session_user(state, headers)
+        .await
+        .is_some_and(|user| matches!(user.role.as_str(), "demo-admin" | "admin"))
+}
+
+fn verify_marketplace_token(token: &str) -> Option<String> {
+    let secret = std::env::var("BETTER_AUTH_SECRET").ok()?;
+    let (header, payload, signature) = {
+        let mut parts = token.split('.');
+        (
+            parts.next()?.to_owned(),
+            parts.next()?.to_owned(),
+            parts.next()?.to_owned(),
+        )
+    };
+    let signing_input = format!("{header}.{payload}");
+    let mut mac = <HmacSha256 as Mac>::new_from_slice(secret.as_bytes()).ok()?;
+    mac.update(signing_input.as_bytes());
+    let signature = BASE64URL.decode(signature).ok()?;
+    mac.verify_slice(&signature).ok()?;
+    let payload: Value = serde_json::from_slice(&BASE64URL.decode(payload).ok()?).ok()?;
+    if payload.get("iss").and_then(Value::as_str) != Some("worldwideview")
+        || payload.get("aud").and_then(Value::as_str) != Some("worldwideview-marketplace")
+        || payload.get("scope").and_then(Value::as_str) != Some("marketplace")
+    {
+        return None;
+    }
+    let exp = payload.get("exp").and_then(Value::as_i64)?;
+    if exp <= chrono::Utc::now().timestamp() {
+        return None;
+    }
+    payload
+        .get("sub")
+        .and_then(Value::as_str)
+        .filter(|sub| !sub.is_empty())
+        .map(str::to_owned)
+}
+
 async fn require_marketplace_user(
     state: &AppState,
     headers: &HeaderMap,
 ) -> Result<String, (StatusCode, Json<Value>)> {
-    authenticate_session(state, headers).await.ok_or_else(|| {
-        error(
-            StatusCode::UNAUTHORIZED,
-            "Unauthorized — sign in to WWV or provide a valid token",
-        )
-    })
+    if let Some(user) = authenticate_session_user(state, headers).await {
+        if state.demo_mode && !matches!(user.role.as_str(), "demo-admin" | "admin") {
+            return Err(error(StatusCode::FORBIDDEN, "Admin access required"));
+        }
+        return Ok(user.id);
+    }
+    if let Some(token) = headers
+        .get(header::AUTHORIZATION)
+        .and_then(|value| value.to_str().ok())
+        .and_then(|value| value.strip_prefix("Bearer "))
+    {
+        if let Some(user) = verify_marketplace_token(token) {
+            return Ok(user);
+        }
+    }
+    Err(error(
+        StatusCode::UNAUTHORIZED,
+        "Unauthorized — sign in to WWV or provide a valid token",
+    ))
+}
+
+fn plugin_install_enabled(state: &AppState) -> bool {
+    !state.demo_mode || configured_admin_password().is_some()
 }
 
 type HmacSha256 = Hmac<Sha256>;
@@ -394,7 +455,7 @@ async fn marketplace_connect(
     State(state): State<AppState>,
     headers: HeaderMap,
 ) -> Result<Response, (StatusCode, Json<Value>)> {
-    if state.demo_mode && authenticate_session(&state, &headers).await.is_none() {
+    if state.demo_mode && !is_demo_admin_session(&state, &headers).await {
         return Err(error(
             StatusCode::FORBIDDEN,
             "Admin access required on Demo edition",
@@ -436,7 +497,7 @@ async fn marketplace_callback(
     headers: HeaderMap,
     Query(query): Query<HashMap<String, String>>,
 ) -> Result<Response, (StatusCode, Json<Value>)> {
-    if state.demo_mode && authenticate_session(&state, &headers).await.is_none() {
+    if state.demo_mode && !is_demo_admin_session(&state, &headers).await {
         return Ok(redirect_home_with(&[("error", "admin_required")], &headers));
     }
     let (state_name, verifier_name) = pkce_cookie_names(&headers);
@@ -637,7 +698,7 @@ async fn grant_token(
     headers: HeaderMap,
     Query(query): Query<HashMap<String, String>>,
 ) -> Result<Response, (StatusCode, Json<Value>)> {
-    if state.demo_mode {
+    if !plugin_install_enabled(&state) {
         return Err(error(
             StatusCode::FORBIDDEN,
             "Marketplace tokens are not available on this instance",
@@ -662,6 +723,12 @@ async fn grant_token(
         Ok(user) => user,
         Err(redirect) => return Ok(redirect),
     };
+    if state.demo_mode && !is_demo_admin_session(&state, &headers).await {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "Admin access required on Demo edition",
+        ));
+    }
     if redirect_to.is_empty() || !safe_redirect_host(&redirect_to) {
         return Err(error(
             StatusCode::BAD_REQUEST,
@@ -790,7 +857,7 @@ async fn install_redirect(
     headers: HeaderMap,
     Query(query): Query<HashMap<String, String>>,
 ) -> Result<Response, (StatusCode, Json<Value>)> {
-    if state.demo_mode {
+    if !plugin_install_enabled(&state) {
         return Err(error(
             StatusCode::FORBIDDEN,
             "Plugin installation is disabled on this instance",
@@ -819,6 +886,12 @@ async fn install_redirect(
         Ok(user) => user,
         Err(redirect) => return Ok(redirect),
     };
+    if state.demo_mode && !is_demo_admin_session(&state, &headers).await {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "Admin access required on Demo edition",
+        ));
+    }
     let Some(plugin_id) = query
         .get("pluginId")
         .cloned()
@@ -890,7 +963,7 @@ async fn install(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    if state.demo_mode {
+    if !plugin_install_enabled(&state) {
         return Err(error(
             StatusCode::FORBIDDEN,
             "Plugin installation is disabled on this instance",
@@ -965,7 +1038,7 @@ async fn uninstall(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    if state.demo_mode {
+    if !plugin_install_enabled(&state) {
         return Err(error(
             StatusCode::FORBIDDEN,
             "Plugin management is disabled on this instance",
@@ -1065,8 +1138,7 @@ async fn load(State(state): State<AppState>, headers: HeaderMap) -> Json<Value> 
 }
 
 async fn status(State(state): State<AppState>, headers: HeaderMap) -> Json<Value> {
-    let authenticated = authenticate_session(&state, &headers).await.is_some();
-    let can_manage = !state.demo_mode || authenticated;
+    let can_manage = !state.demo_mode || is_demo_admin_session(&state, &headers).await;
     let plugins = if let Some(database) = state.database.as_ref() {
         list_installed_plugins(database.pool(), None)
             .await
@@ -1104,7 +1176,7 @@ async fn set_enabled(
     Json(body): Json<Value>,
     enabled: bool,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    if state.demo_mode {
+    if !plugin_install_enabled(&state) {
         return Err(error(
             StatusCode::FORBIDDEN,
             "Plugin management is disabled on this instance",
@@ -1158,7 +1230,7 @@ async fn disabled_builtins(State(state): State<AppState>) -> Json<Value> {
 async fn check_updates(
     State(state): State<AppState>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    if state.demo_mode {
+    if !plugin_install_enabled(&state) {
         return Err(error(
             StatusCode::FORBIDDEN,
             "Plugin management is disabled on this instance",

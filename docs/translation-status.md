@@ -300,6 +300,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Setup status now uses exact runtime edition precedence and enables demo plugin management when the upstream admin-secret fallback is configured.
 
+- Demo marketplace management now uses upstream admin-role authorization and marketplace JWT fallback semantics.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

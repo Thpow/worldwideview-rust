@@ -18,6 +18,9 @@ email=f'wwv-smoke-{int(time.time()*1000)}@example.com';password='Sm0ke-Trail-923
 s,b=req('/api/ba/sign-up/email','POST',{'name':'Smoke Test','email':email,'password':password});check('email sign-up creates session',s==200 and b.get('user',{}).get('email')==email and len(jar)>0,f'status={s}')
 s,b=req('/api/ba/session');check('session endpoint returns user',s==200 and b and b.get('user',{}).get('email')==email,f'status={s}')
 s,b=req('/api/v1/entities/search?q=quake');check('authenticated entity search authorized',s==200 and isinstance(b,dict),f'status={s}')
+s,b=req('/api/ba/one-time-token/generate');check('one-time token generation succeeds',s==200 and bool(b.get('token')),f'status={s}')
+ott=b.get('token','') if s==200 else ''
+s,b=req('/api/ba/one-time-token/verify','POST',{'token':ott});check('one-time token verify restores session',s==200 and b.get('user',{}).get('email')==email,f'status={s}')
 s,b=req('/api/ba/jwks');check('jwks endpoint lazily exposes ed25519 key',s==200 and len(b.get('keys',[]))>0 and b['keys'][0].get('kty')=='OKP' and b['keys'][0].get('alg')=='EdDSA',f'status={s}')
 s,b=req('/api/ba/token');check('jwt token endpoint issues signed token',s==200 and len(b.get('token','').split('.'))==3,f'status={s}')
 if s==200 and b.get('token'):

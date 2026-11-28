@@ -479,6 +479,137 @@ async fn get_auth_jwt(
     Ok(Json(json!({"token":token})))
 }
 
+fn random_one_time_token() -> String {
+    const CHARSET: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
+    let mut bytes = [0u8; 32];
+    rand::rng().fill_bytes(&mut bytes);
+    bytes
+        .iter()
+        .map(|byte| CHARSET[(*byte as usize) % CHARSET.len()] as char)
+        .collect()
+}
+
+async fn generate_one_time_token(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let db = database(&state)?;
+    let Some(session_token) = cookie_value(&headers, session_cookie_name(state.secure_cookies))
+    else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    if get_session_user(db.pool(), &session_token)
+        .await
+        .ok()
+        .flatten()
+        .is_none()
+    {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    }
+    let token = random_one_time_token();
+    // Upstream better-auth 1.6.x interprets expiresIn as minutes; the configured
+    // value of 3600 therefore produces a sixty-hour verification row.
+    let expires = Utc::now() + Duration::minutes(3600);
+    sqlx::query(
+        r#"INSERT INTO verification (id,identifier,value,"expiresAt") VALUES ($1,$2,$3,$4)"#,
+    )
+    .bind(Uuid::new_v4().to_string())
+    .bind(format!("one-time-token:{token}"))
+    .bind(&session_token)
+    .bind(expires)
+    .execute(db.pool())
+    .await
+    .map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "FAILED_TO_CREATE_VERIFICATION",
+            &err.to_string(),
+        )
+    })?;
+    Ok(Json(json!({"token":token})))
+}
+
+async fn verify_one_time_token(
+    State(state): State<AppState>,
+    Json(body): Json<Value>,
+) -> Result<([(header::HeaderName, String); 1], Json<Value>), (StatusCode, Json<Value>)> {
+    let db = database(&state)?;
+    let Some(token) = body.get("token").and_then(Value::as_str) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "BAD_REQUEST",
+            "Invalid token",
+        ));
+    };
+    let identifier = format!("one-time-token:{token}");
+    let consumed: Option<(String,)> = sqlx::query_as(
+        r#"DELETE FROM verification WHERE identifier=$1 AND "expiresAt" > now() RETURNING value"#,
+    )
+    .bind(identifier)
+    .fetch_optional(db.pool())
+    .await
+    .map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "VERIFICATION_LOOKUP_FAILED",
+            &err.to_string(),
+        )
+    })?;
+    let Some((session_token,)) = consumed else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "BAD_REQUEST",
+            "Invalid token",
+        ));
+    };
+    let session: Option<wwv_persistence::Session> =
+        sqlx::query_as(r#"SELECT id,"userId",token,"expiresAt" FROM session WHERE token=$1"#)
+            .bind(&session_token)
+            .fetch_optional(db.pool())
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "SESSION_LOOKUP_FAILED",
+                    &err.to_string(),
+                )
+            })?;
+    let Some(session) = session else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "BAD_REQUEST",
+            "Session not found",
+        ));
+    };
+    if session.expires_at < Utc::now() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "BAD_REQUEST",
+            "Session expired",
+        ));
+    }
+    let user = get_session_user(db.pool(), &session_token)
+        .await
+        .ok()
+        .flatten()
+        .ok_or_else(|| error(StatusCode::BAD_REQUEST, "BAD_REQUEST", "Session not found"))?;
+    Ok((
+        [(
+            header::SET_COOKIE,
+            session_cookie(&session_token, state.secure_cookies),
+        )],
+        Json(json!({"session":session,"user":user})),
+    ))
+}
+
 async fn setup_status(
     State(state): State<AppState>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
@@ -649,6 +780,11 @@ pub fn auth_router() -> Router<AppState> {
         .route("/api/ba/session", get(get_session))
         .route("/api/ba/jwks", get(get_jwks))
         .route("/api/ba/token", get(get_auth_jwt))
+        .route(
+            "/api/ba/one-time-token/generate",
+            get(generate_one_time_token),
+        )
+        .route("/api/ba/one-time-token/verify", post(verify_one_time_token))
         .route(
             "/api/auth/setup-status",
             get(setup_status)

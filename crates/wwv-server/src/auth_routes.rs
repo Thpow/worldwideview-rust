@@ -373,7 +373,14 @@ fn valid_email(email: &str) -> bool {
 }
 
 fn random_session_token() -> String {
-    format!("{}{}", Uuid::new_v4().simple(), Uuid::new_v4().simple())
+    const CHARSET: &[u8] = b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let mut rng = rand::rng();
+    (0..32)
+        .map(|_| {
+            let index = rand::Rng::random_range(&mut rng, 0..CHARSET.len());
+            CHARSET[index] as char
+        })
+        .collect()
 }
 
 async fn sign_up_email(
@@ -624,6 +631,26 @@ async fn issue_session_jwt(
         .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "JWT_SIGN_FAILED", &err))
 }
 
+#[derive(sqlx::FromRow)]
+struct SessionDetails {
+    id: String,
+    #[sqlx(rename = "userId")]
+    user_id: String,
+    token: String,
+    #[sqlx(rename = "expiresAt")]
+    expires_at: chrono::DateTime<Utc>,
+    #[sqlx(rename = "ipAddress")]
+    ip_address: Option<String>,
+    #[sqlx(rename = "userAgent")]
+    user_agent: Option<String>,
+    #[sqlx(rename = "activeOrganizationId")]
+    active_organization_id: Option<String>,
+    #[sqlx(rename = "createdAt")]
+    created_at: chrono::DateTime<Utc>,
+    #[sqlx(rename = "updatedAt")]
+    updated_at: chrono::DateTime<Utc>,
+}
+
 async fn get_session(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -635,12 +662,44 @@ async fn get_session(
     let Some(user) = get_session_user(db.pool(), &token).await.ok().flatten() else {
         return Ok(Json(Value::Null).into_response());
     };
+    let details: Option<SessionDetails> = sqlx::query_as(
+        r#"SELECT id,"userId",token,"expiresAt","ipAddress","userAgent","activeOrganizationId","createdAt","updatedAt" FROM session WHERE token=$1"#,
+    )
+    .bind(&token)
+    .fetch_optional(db.pool())
+    .await
+    .map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "SESSION_LOOKUP_FAILED",
+            &err.to_string(),
+        )
+    })?;
+    let Some(details) = details else {
+        return Ok(Json(Value::Null).into_response());
+    };
     let jwt = issue_session_jwt(db, &user).await?;
     let mut response = Json(json!({
-        "session": { "token": token },
+        "session": {
+            "id": details.id,
+            "userId": details.user_id,
+            "token": details.token,
+            "expiresAt": details.expires_at,
+            "ipAddress": details.ip_address,
+            "userAgent": details.user_agent,
+            "activeOrganizationId": details.active_organization_id,
+            "createdAt": details.created_at,
+            "updatedAt": details.updated_at,
+        },
         "user": user,
     }))
     .into_response();
+    response
+        .headers_mut()
+        .insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+    response
+        .headers_mut()
+        .insert(header::PRAGMA, HeaderValue::from_static("no-cache"));
     if let Ok(value) = HeaderValue::from_str(&jwt) {
         response.headers_mut().insert("set-auth-jwt", value);
         response.headers_mut().insert(

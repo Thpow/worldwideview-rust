@@ -7,16 +7,17 @@ use wwv_core::GeoEntity;
 fn number(value: Option<&str>) -> Option<f64> {
     value?.trim().parse().ok()
 }
-fn slug(value: &str) -> String {
+fn symbol_key(value: &str) -> String {
     value
         .chars()
-        .map(|c| if c.is_ascii_alphanumeric() { c } else { '-' })
-        .collect::<String>()
-        .split('-')
-        .filter(|p| !p.is_empty())
-        .collect::<Vec<_>>()
-        .join("-")
-        .to_ascii_lowercase()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() {
+                c.to_string()
+            } else {
+                format!("-{:x}-", c as u32)
+            }
+        })
+        .collect()
 }
 fn close_time(date: NaiveDate) -> chrono::DateTime<Utc> {
     let mut dst_start = NaiveDate::from_ymd_opt(date.year(), 3, 1).unwrap();
@@ -158,7 +159,7 @@ pub fn parse_finra_short_volume(
         rows.iter().take(limit.saturating_sub(1)).enumerate()
     {
         entities.push(make_entity(
-            format!("{}-{}", slug(symbol), date),
+            format!("{}-{}", symbol_key(symbol), date),
             format!("{symbol} Short Sale Volume"),
             *short,
             *exempt,
@@ -192,5 +193,15 @@ mod tests {
         assert_eq!(x.len(), 3);
         assert_eq!(x[0].properties["shortVolumeRatio"], json!(40.0 / 150.0));
         assert_eq!(x[1].properties["symbol"], json!("NVDA"));
+    }
+
+    #[test]
+    fn case_sensitive_symbols_have_distinct_entity_ids() {
+        let data=b"Date|Symbol|ShortVolume|ShortExemptVolume|TotalVolume|Market\n20261127|TPC|30|1|100|Q\n20261127|TpC|10|0|50|Q\n";
+        let x = parse_finra_short_volume(data, "test", &ctx(), 10);
+        assert_eq!(x.len(), 3);
+        assert_eq!(x[1].id, "test-TPC-2026-11-27");
+        assert_eq!(x[2].id, "test-TpC-2026-11-27");
+        assert_ne!(x[1].id, x[2].id);
     }
 }

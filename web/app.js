@@ -83,6 +83,7 @@ window.WwvPluginCache = {
   async get(pluginId) {
     const memory = this.memory.get(pluginId);
     if (memory && Date.now() - memory.timestamp <= memory.ttl) return memory.entities;
+    if (memory) this.memory.delete(pluginId);
     const db = await this.open();
     if (!db) return null;
     return new Promise((resolve) => {
@@ -537,6 +538,10 @@ window.WwvPluginRuntime = {
           },
           async registerPlugin(plugin) {
             if (!plugin?.id) throw new Error("Plugin does not expose a valid id");
+            if (pluginRuntime.plugins.has(plugin.id)) {
+              console.warn(`[PluginManager] Plugin "${plugin.id}" already registered`);
+              return;
+            }
             const context = pluginRuntime._context(plugin, null);
             await plugin.initialize(context);
             pluginRuntime.plugins.set(plugin.id, { instance: plugin, manifest: null, context });
@@ -554,7 +559,7 @@ window.WwvPluginRuntime = {
               try { managed.instance.destroy(); } catch {}
             }
             pluginRuntime.plugins.delete(pluginId);
-            window.WwvPluginCache?.memory?.delete?.(pluginId);
+            window.WwvPluginCache?.invalidate?.(pluginId);
           },
           togglePlugin(pluginId) {
             window.WwvWasmBridge?.agentAction?.({ action: "layer_toggle", pluginId, enabled: !window.WwvWasmBridge?.layerEnabled?.(pluginId) });

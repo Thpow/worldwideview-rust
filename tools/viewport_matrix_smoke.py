@@ -33,7 +33,7 @@ check('boot overlay dismissed',q('#bootOverlay')?.classList.contains('boot-overl
 check('entity count rendered',Number(q('#entityCount')?.textContent.replace(/\D/g,'')||0)>0,q('#entityCount')?.textContent);
 check('HUD mode matches viewport',mobileLayout?visible('.mobile-camera-stats')&&!visible('.camera-stats'):visible('.camera-stats')&&!visible('.mobile-camera-stats'),`${innerWidth}/${getComputedStyle(q('.mobile-camera-stats')).display}/${getComputedStyle(q('.camera-stats')).display}`);
 check('mobile navigation visibility matches viewport',mobileLayout?visible('.mobile-hud-bar'):!visible('.mobile-hud-bar'),getComputedStyle(q('.mobile-hud-bar')).display);
-check('desktop search visibility matches viewport',mobileLayout?!visible('.search-bar'):visible('.search-bar'),getComputedStyle(q('.search-bar')).display);
+check('search visibility matches upstream shell',visible('.search-bar'),getComputedStyle(q('.search-bar')).display);
 check('timeline fits viewport',q('.timeline').getBoundingClientRect().width<=innerWidth+1,`${q('.timeline').getBoundingClientRect().width}/${innerWidth}`);
 const resizeVisible=visible('#leftPanelResizeHandle');check('resize handles desktop-only',mobileLayout?!resizeVisible:resizeVisible,String(resizeVisible));
 const errors=window.__WWV_ERRORS__||[];check('no page errors',errors.length===0,errors.join('|')||'none');

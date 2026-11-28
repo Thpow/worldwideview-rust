@@ -221,6 +221,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Browser validation now includes a desktop/tablet/small-phone/phone viewport matrix covering HUD mode switching, mobile navigation, search visibility, timeline fit, boot completion, live entity rendering, and page-error absence.
 
+- Mobile header parity now preserves the upstream compact persistent search field while moving time-window and region controls into the mobile HUD/navigation surfaces.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

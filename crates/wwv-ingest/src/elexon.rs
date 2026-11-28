@@ -120,7 +120,7 @@ pub fn parse_elexon_market_index(
             .map(|(latest, first)| latest - first);
         let price_change_pct = latest_price
             .zip(first_price)
-            .and_then(|(latest, first)| (first != 0.0).then_some((latest - first) / first));
+            .and_then(|(latest, first)| (first != 0.0).then_some((latest - first) / first.abs()));
         let trend_state = if rows.len() < 3 {
             "insufficient-history"
         } else if latest_price.is_none() {
@@ -308,5 +308,15 @@ mod tests {
             entity.properties["marketDataState"],
             json!("no-current-volume")
         );
+    }
+
+    #[test]
+    fn negative_opening_price_preserves_percent_change_direction() {
+        let data = br#"{"data":[
+            {"startTime":"2026-11-28T00:00:00Z","dataProvider":"APXMIDP","settlementDate":"2026-11-28","settlementPeriod":1,"price":-100.0,"volume":10.0},
+            {"startTime":"2026-11-28T00:30:00Z","dataProvider":"APXMIDP","settlementDate":"2026-11-28","settlementPeriod":2,"price":-50.0,"volume":10.0}
+        ]}"#;
+        let entities = parse_elexon_market_index(data, "test", &ctx(), 10);
+        assert_eq!(entities[0].properties["priceChangePct"], json!(0.5));
     }
 }

@@ -607,6 +607,23 @@ def isone_transfer_capability_source():
     )
 
 
+def isone_fiveminute_system_load_source():
+    return contextualize(
+        manifest(
+            "earth.isone-real-time-system-load", "ISO-NE Real-Time System Load",
+            "Official ISO New England five-minute total, native, asset-related, and estimated-solar-inclusive system load with operating-day key levels, demand momentum, ramp analytics, and market-structure analysis for power and natural-gas trading.",
+            "energy", "https://www.iso-ne.com/transform/csv/fiveminutesystemload?start={isone-eastern-date}&end={isone-eastern-date}", "isone-fiveminute-system-load", 300000,
+            "#eab308", 1,
+            headers={"accept": "text/csv,*/*"},
+            homepage="https://www.iso-ne.com/isoexpress/web/reports/load-and-demand",
+            license_name="ISO New England public market data",
+        ),
+        "ISO-NE system operations", 42.360, -71.060, "power-markets", "energy",
+        ["power", "electricity", "load", "demand", "iso-ne", "new-england", "grid-stress", "energy-trading"],
+        ["earth.isone-real-time-power-prices", "earth.isone-single-source-contingency", "earth.isone-total-transfer-capability", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def miso_area_control_error_source():
     return contextualize(
         manifest(
@@ -1424,6 +1441,7 @@ NEWS_AND_TRADING_SOURCES.append(miso_area_control_error_source())
 NEWS_AND_TRADING_SOURCES.append(isone_fiveminute_lmp_source())
 NEWS_AND_TRADING_SOURCES.append(isone_single_source_contingency_source())
 NEWS_AND_TRADING_SOURCES.append(isone_transfer_capability_source())
+NEWS_AND_TRADING_SOURCES.append(isone_fiveminute_system_load_source())
 
 
 

@@ -556,6 +556,23 @@ def miso_renewable_generation_source():
     )
 
 
+def isone_fiveminute_lmp_source():
+    return contextualize(
+        manifest(
+            "earth.isone-real-time-power-prices", "ISO-NE Real-Time Power Prices",
+            "Official ISO New England preliminary five-minute LMPs for the Internal Hub, eight load zones, and major external interfaces with energy/loss/congestion components, hub basis, cross-location key levels, and market-structure analysis for power-spread trading.",
+            "energy", "https://www.iso-ne.com/transform/csv/fiveminlmp/current?type=prelim", "isone-fiveminute-lmp", 300000,
+            "#22c55e", 15,
+            headers={"accept": "text/csv,*/*"},
+            homepage="https://www.iso-ne.com/isoexpress/web/reports/pricing",
+            license_name="ISO New England public market data",
+        ),
+        "ISO-NE power prices", 42.360, -71.060, "power-markets", "energy",
+        ["power", "electricity", "lmp", "iso-ne", "new-england", "congestion", "power-spreads", "energy-trading"],
+        ["earth.nyiso-real-time-power-prices", "earth.miso-real-time-power-prices", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def miso_area_control_error_source():
     return contextualize(
         manifest(
@@ -1370,6 +1387,7 @@ NEWS_AND_TRADING_SOURCES.append(miso_generation_outages_source())
 NEWS_AND_TRADING_SOURCES.append(miso_scheduled_interchange_source())
 NEWS_AND_TRADING_SOURCES.append(miso_regional_transfer_source())
 NEWS_AND_TRADING_SOURCES.append(miso_area_control_error_source())
+NEWS_AND_TRADING_SOURCES.append(isone_fiveminute_lmp_source())
 
 
 

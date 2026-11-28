@@ -215,6 +215,40 @@ impl HttpSource {
             .await
     }
 
+    async fn fetch_isone_csv_bytes(&self) -> Result<Vec<u8>, IngestError> {
+        // ISO-NE's report download endpoint returns 403 unless the anonymous
+        // load-balancer/session cookies issued by the public reports page are sent.
+        let response = self
+            .client
+            .get("https://www.iso-ne.com/isoexpress/web/reports/pricing")
+            .send()
+            .await?
+            .error_for_status()?;
+        let cookies = response
+            .headers()
+            .get_all(reqwest::header::SET_COOKIE)
+            .iter()
+            .filter_map(|value| value.to_str().ok())
+            .filter_map(|value| value.split(';').next())
+            .filter(|value| !value.trim().is_empty())
+            .collect::<Vec<_>>()
+            .join("; ");
+        let mut request = self.client.get(render_url_template(&self.url).as_ref());
+        for (name, value) in &self.headers {
+            request = request.header(name, value);
+        }
+        if !cookies.is_empty() {
+            request = request.header(reqwest::header::COOKIE, cookies);
+        }
+        Ok(request
+            .send()
+            .await?
+            .error_for_status()?
+            .bytes()
+            .await?
+            .to_vec())
+    }
+
     async fn fetch_nyiso_lbmp_bytes(&self) -> Result<Vec<u8>, IngestError> {
         let mut date = New_York
             .from_utc_datetime(&Utc::now().naive_utc())
@@ -368,6 +402,8 @@ impl EntitySource for HttpSource {
             self.fetch_elexon_system_prices_bytes().await?
         } else if format == "elexon-generation-mix" && self.url.contains("{elexon-publish-date}") {
             self.fetch_elexon_generation_bytes().await?
+        } else if format == "isone-fiveminute-lmp" {
+            self.fetch_isone_csv_bytes().await?
         } else if format == "nyiso-lbmp" && self.url.contains("{nyiso-date}") {
             self.fetch_nyiso_lbmp_bytes().await?
         } else {

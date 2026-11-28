@@ -10,6 +10,7 @@ use crate::finra::parse_finra_short_volume;
 use crate::fred::parse_fred_series;
 use crate::gdelt::parse_gdelt_events;
 use crate::ieso::parse_ieso_zonal_prices;
+use crate::isone::parse_isone_fiveminute_lmp;
 use crate::market_microstructure::{
     parse_coinbase_orderbook, parse_deribit_options, parse_ecb_fx, parse_kraken_orderbook,
 };
@@ -425,6 +426,19 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_miso_renewables(bytes, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "isone-fiveminute-lmp" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "isone-fiveminute-lmp sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_isone_fiveminute_lmp(
+                bytes, &plugin_id, &context, limit,
+            ))
         }));
     }
 

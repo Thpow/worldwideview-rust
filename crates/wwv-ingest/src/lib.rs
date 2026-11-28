@@ -9,6 +9,7 @@ mod finra;
 pub mod fred;
 pub mod gdelt;
 mod ieso;
+mod isone;
 pub mod iss;
 mod market_microstructure;
 pub mod miso;

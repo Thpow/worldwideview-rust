@@ -1,4 +1,6 @@
-use crate::caiso::{parse_caiso_fuel_mix, parse_caiso_lmp, parse_caiso_net_demand};
+use crate::caiso::{
+    parse_caiso_fuel_mix, parse_caiso_lmp, parse_caiso_net_demand, parse_caiso_ra_capacity,
+};
 use crate::cboe::parse_cboe_daily_options_statistics;
 use crate::cftc::{parse_cftc_cot, parse_cftc_socrata};
 use crate::elexon::{
@@ -345,6 +347,17 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_caiso_fuel_mix(bytes, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "caiso-ra-capacity" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "caiso-ra-capacity sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_caiso_ra_capacity(bytes, &plugin_id, &context))
         }));
     }
 

@@ -1669,3 +1669,131 @@ window.WwvCesiumBridge = {
     viewer.scene.requestRender();
   },
 };
+
+
+/* Direct translation of upstream useBorders.ts: batch all country wall
+   geometry into asynchronous primitives and retain one label collection. */
+let wwvBordersEnabled = false;
+let wwvBordersData = null;
+let wwvBordersBuilding = false;
+
+function wwvApplyBordersVisibility() {
+  if (!wwvBordersData) return;
+  wwvBordersData.primitives.forEach((primitive) => { primitive.show = wwvBordersEnabled; });
+  for (let i = 0; i < wwvBordersData.labels.length; i += 1) {
+    wwvBordersData.labels.get(i).show = wwvBordersEnabled;
+  }
+  if (window.__WWV_VIEWER__) window.__WWV_VIEWER__.scene.requestRender();
+}
+
+async function wwvBuildBorders() {
+  if (wwvBordersBuilding || wwvBordersData || !window.__WWV_VIEWER__ || !window.Cesium) return;
+  wwvBordersBuilding = true;
+  const viewer = window.__WWV_VIEWER__;
+  const Cesium = window.Cesium;
+  const labels = new Cesium.LabelCollection({ scene: viewer.scene });
+  viewer.scene.primitives.add(labels);
+  const primitives = [];
+  try {
+    const dataSource = new Cesium.GeoJsonDataSource("borders_temp");
+    await dataSource.load("/borders.geojson");
+    if (viewer.isDestroyed()) return;
+    const entities = dataSource.entities.values;
+    const now = Cesium.JulianDate.now();
+    const instances = [];
+    let lastYield = performance.now();
+    for (const entity of entities) {
+      if (performance.now() - lastYield > 8) {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        if (viewer.isDestroyed()) return;
+        lastYield = performance.now();
+      }
+      const props = entity.properties ? entity.properties.getValue(now) : undefined;
+      const name = (props && (props.sovereignt || props.admin || props.name)) || "";
+      let positions;
+      if (entity.polygon) {
+        const hierarchy = entity.polygon.hierarchy && entity.polygon.hierarchy.getValue(now);
+        if (hierarchy) positions = hierarchy.positions;
+      } else if (entity.polyline) {
+        positions = entity.polyline.positions && entity.polyline.positions.getValue(now);
+      }
+      if (!positions || positions.length === 0) continue;
+      if (entity.polygon && !Cesium.Cartesian3.equals(positions[0], positions[positions.length - 1])) {
+        positions = positions.concat([positions[0]]);
+      }
+      instances.push(new Cesium.GeometryInstance({
+        geometry: new Cesium.WallGeometry({
+          positions,
+          minimumHeights: new Array(positions.length).fill(-10000),
+          maximumHeights: new Array(positions.length).fill(100000),
+        }),
+        attributes: {
+          color: Cesium.ColorGeometryInstanceAttribute.fromColor(Cesium.Color.WHITE),
+        },
+      }));
+      if (name) {
+        let sumLat = 0;
+        let sumLon = 0;
+        for (const position of positions) {
+          const carto = Cesium.Cartographic.fromCartesian(position);
+          sumLat += carto.latitude;
+          sumLon += carto.longitude;
+        }
+        labels.add({
+          position: Cesium.Cartesian3.fromRadians(sumLon / positions.length, sumLat / positions.length, 100000),
+          text: name,
+          font: "bold 20px sans-serif",
+          fillColor: Cesium.Color.WHITE,
+          outlineColor: Cesium.Color.BLACK,
+          outlineWidth: 3,
+          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+          verticalOrigin: Cesium.VerticalOrigin.CENTER,
+          horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
+          heightReference: Cesium.HeightReference.NONE,
+          pixelOffset: new Cesium.Cartesian2(0, 0),
+          disableDepthTestDistance: Number.POSITIVE_INFINITY,
+          scaleByDistance: new Cesium.NearFarScalar(1.5e5, 1.5, 8.0e6, 0.0),
+          show: wwvBordersEnabled,
+        });
+      }
+    }
+    const batchSize = 25;
+    for (let i = 0; i < instances.length; i += batchSize) {
+      const primitive = new Cesium.Primitive({
+        geometryInstances: instances.slice(i, i + batchSize),
+        appearance: new Cesium.MaterialAppearance({
+          material: Cesium.Material.fromType("Color", { color: Cesium.Color.RED.withAlpha(0.15) }),
+          translucent: true,
+          closed: false,
+        }),
+        asynchronous: true,
+        show: wwvBordersEnabled,
+      });
+      viewer.scene.primitives.add(primitive);
+      primitives.push(primitive);
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      if (viewer.isDestroyed()) return;
+    }
+    wwvBordersData = { primitives, labels };
+    wwvApplyBordersVisibility();
+  } catch (error) {
+    console.warn("[useBorders] Failed to compile low-level 3D borders", error);
+    primitives.forEach((primitive) => {
+      if (viewer.scene.primitives.contains(primitive)) viewer.scene.primitives.remove(primitive);
+    });
+    if (viewer.scene.primitives.contains(labels)) viewer.scene.primitives.remove(labels);
+  } finally {
+    wwvBordersBuilding = false;
+  }
+}
+
+window.WwvSetBordersEnabled = function(enabled) {
+  wwvBordersEnabled = Boolean(enabled);
+  if (wwvBordersData) {
+    wwvApplyBordersVisibility();
+  } else if (wwvBordersEnabled) {
+    wwvBuildBorders();
+  }
+};
+
+window.WwvCesiumBridge.setBordersEnabled = window.WwvSetBordersEnabled;

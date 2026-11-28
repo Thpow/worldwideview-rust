@@ -1,12 +1,40 @@
 use std::time::Duration;
 use tracing::info;
-use wwv_core::Edition;
+use wwv_core::{Edition, PluginCategory, PluginFormat, PluginManifest, PluginType, TrustTier};
 use wwv_ingest::{
     register_external_sources, IngestScheduler, IssPositionSource, SourceRegistration,
     UsgsEarthquakeSource,
 };
 use wwv_persistence::{ApiKeySigner, Database};
 use wwv_server::{ai::spawn_ai_intelligence, router, AppState};
+
+fn borders_manifest() -> PluginManifest {
+    PluginManifest {
+        id: "borders".into(),
+        name: "Borders & Labels".into(),
+        version: "0.1.0".into(),
+        description: Some("Physical 3D country borders and labels".into()),
+        plugin_type: PluginType::DataLayer,
+        format: PluginFormat::Static,
+        trust: TrustTier::BuiltIn,
+        capabilities: vec![],
+        category: PluginCategory::Infrastructure,
+        icon: None,
+        compatibility: None,
+        requires: None,
+        data_source: None,
+        field_mapping: None,
+        data_file: None,
+        rendering: None,
+        entry: None,
+        assets: vec!["/borders.geojson".into()],
+        extends: vec![],
+        mcp_tools: vec![],
+        mcp_capabilities: vec!["geospatial-overlay".into()],
+        local_data: vec![],
+        source_metadata: None,
+    }
+}
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -38,7 +66,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         );
     }
 
-    let manifests = scheduler.manifests();
+    let mut manifests = scheduler.manifests();
+    manifests.push(borders_manifest());
     let mut state = AppState::new(manifests);
     state.data_source_catalog = std::sync::Arc::new(serde_json::json!({
         "profile": std::env::var("WWV_DATA_SOURCE_PROFILE").unwrap_or_else(|_| "core".into()),

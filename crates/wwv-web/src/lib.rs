@@ -57,6 +57,8 @@ extern "C" {
     fn fly_to(lat: f64, lng: f64, alt: f64, heading: f64, pitch: f64, duration: f64);
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = applyMapConfig)]
     fn apply_map_config_js(config: JsValue);
+    #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = setBordersEnabled)]
+    fn set_borders_enabled(enabled: bool);
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = invokePluginTool)]
     fn invoke_plugin_tool(plugin_id: &str, raw_tool_name: &str, args: JsValue) -> js_sys::Promise;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = loadPlugin)]
@@ -3920,6 +3922,9 @@ fn schedule_debounced_globe_state_sync(state: &Rc<RefCell<FrontendState>>) {
 
 fn sync(state: &Rc<RefCell<FrontendState>>) {
     let borrowed = state.borrow();
+    if let Some(layer) = borrowed.store.layers.get("borders") {
+        set_borders_enabled(layer.enabled);
+    }
     render_entities(&borrowed);
     render_ui(&borrowed);
     drop(borrowed);
@@ -8959,8 +8964,9 @@ async fn refresh_layers(state: Rc<RefCell<FrontendState>>) {
             state.borrow_mut().inactive_source_ids = inactive_source_ids;
             for manifest in &manifests {
                 let mut borrowed = state.borrow_mut();
-                let native_or_active = matches!(manifest.id.as_str(), "earthquakes" | "iss")
-                    || active_source_ids.contains(&manifest.id);
+                let native_or_active =
+                    matches!(manifest.id.as_str(), "earthquakes" | "iss" | "borders")
+                        || active_source_ids.contains(&manifest.id);
                 if native_or_active {
                     borrowed.store.init_layer(&manifest.id, true);
                     if let Some(rendering) = manifest.rendering.clone() {

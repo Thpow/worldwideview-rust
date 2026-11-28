@@ -165,6 +165,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Mobile HUD parity now includes the upstream separate collapsible camera-stats notch with compact latitude, longitude, altitude, heading, and FPS rows while desktop retains the full camera statistics panel.
 
+- Physical 3D borders and labels now follow the upstream low-level `useBorders` architecture: `/borders.geojson` is parsed into batched asynchronous wall primitives plus one label collection, exposed as the built-in Borders & Labels layer.
+
 ## Known parity gaps
 
 - Dynamic ES-module bundle plugin execution is not yet embedded in Rust; the runtime currently exposes Rust-native lifecycle contracts.

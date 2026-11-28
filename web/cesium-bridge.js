@@ -985,7 +985,7 @@ function upsertPrimitive(row) {
   if (!item) {
     const common = {
       position,
-      show: true,
+      show: false,
       scaleByDistance: new Cesium.NearFarScalar(1e6, 1.0, 2e7, 0.5),
       id: { wwvKey: key, wwvEntity: entity },
       disableDepthTestDistance,
@@ -1013,7 +1013,7 @@ function upsertPrimitive(row) {
     item = {
       primitive,
       kind,
-      baseColor: options._isAutoSVG ? Cesium.Color.WHITE : color,
+      baseColor: color,
       baseIconTint: options._isAutoSVG ? Cesium.Color.WHITE : iconTint,
       baseOutlineColor: outline,
       baseScale: options.iconScale ?? DEFAULT_BILLBOARD_SCALE,
@@ -1050,7 +1050,7 @@ function upsertPrimitive(row) {
   item.entity = entity;
   item.options = options;
   item.key = key;
-  if (item.motionTimestamp !== entity.timestamp) resetMotion(item, position, entity);
+  resetMotion(item, position, entity);
   const activeLabel = labelRendered.get(key);
   if (activeLabel) {
     activeLabel.position = position;

@@ -458,6 +458,7 @@ thread_local! {
     static MARKETPLACE_LAST_SYNC_MS: Cell<f64> = const { Cell::new(0.0) };
     static APP_STATE: RefCell<Option<Rc<RefCell<FrontendState>>>> = const { RefCell::new(None) };
     static STREAM_RECONNECT_ATTEMPTS: RefCell<u32> = const { RefCell::new(0) };
+    static MAIN_STREAM_SOCKET: RefCell<Option<web_sys::WebSocket>> = const { RefCell::new(None) };
     static GLOBE_SESSION_ID: RefCell<Option<String>> = const { RefCell::new(None) };
     static STATE_SYNC_PENDING: RefCell<bool> = const { RefCell::new(false) };
     static ALERT_RENDERED_REVISION: RefCell<u64> = const { RefCell::new(u64::MAX) };
@@ -9469,6 +9470,20 @@ fn apply_stream_event(state: Rc<RefCell<FrontendState>>, event: Value) {
             state.borrow_mut().replace_all(entities);
             sync(&state);
         }
+        "data" => {
+            let layer = event
+                .get("pluginId")
+                .or_else(|| event.get("plugin_id"))
+                .and_then(Value::as_str)
+                .unwrap_or_default()
+                .replace('_', "-");
+            if !layer.is_empty() && stream_layer_enabled(&state, &layer) {
+                state
+                    .borrow_mut()
+                    .replace_layer(&layer, entities_from_value(event.get("payload")));
+                sync(&state);
+            }
+        }
         "snapshot" => {
             let layer = event
                 .get("layer_id")
@@ -9512,6 +9527,33 @@ fn apply_stream_event(state: Rc<RefCell<FrontendState>>, event: Value) {
     }
 }
 
+fn subscribe_main_stream_layer(plugin_id: &str) {
+    MAIN_STREAM_SOCKET.with(|slot| {
+        let borrowed = slot.borrow();
+        let Some(socket) = borrowed.as_ref() else {
+            return;
+        };
+        if socket.ready_state() == web_sys::WebSocket::OPEN {
+            let frame = serde_json::json!({"action":"subscribe","pluginId":plugin_id}).to_string();
+            socket.send_with_str(&frame).ok();
+        }
+    });
+}
+
+fn subscribe_active_main_stream_layers(state: &Rc<RefCell<FrontendState>>) {
+    let layers = state
+        .borrow()
+        .store
+        .layers
+        .iter()
+        .filter(|(_, layer)| layer.enabled)
+        .map(|(id, _)| id.clone())
+        .collect::<Vec<_>>();
+    for layer in layers {
+        subscribe_main_stream_layer(&layer);
+    }
+}
+
 fn connect(state: Rc<RefCell<FrontendState>>) {
     let Some(window) = web_sys::window() else {
         return;
@@ -9528,9 +9570,12 @@ fn connect(state: Rc<RefCell<FrontendState>>) {
     let Ok(socket) = web_sys::WebSocket::new(&format!("{scheme}://{host}/api/stream")) else {
         return;
     };
+    MAIN_STREAM_SOCKET.with(|slot| *slot.borrow_mut() = Some(socket.clone()));
 
+    let open_state = state.clone();
     let on_open = Closure::<dyn FnMut()>::new(move || {
         set_connection(true);
+        subscribe_active_main_stream_layers(&open_state);
         let reset = Closure::<dyn FnMut()>::once(move || {
             STREAM_RECONNECT_ATTEMPTS.with(|attempts| *attempts.borrow_mut() = 0);
         });
@@ -9560,6 +9605,7 @@ fn connect(state: Rc<RefCell<FrontendState>>) {
 
     let reconnect_state = state.clone();
     let on_close = Closure::<dyn FnMut()>::new(move || {
+        MAIN_STREAM_SOCKET.with(|slot| *slot.borrow_mut() = None);
         set_connection(false);
         let retry_state = reconnect_state.clone();
         let closure = Closure::<dyn FnMut()>::once(move || connect(retry_state));
@@ -10306,6 +10352,7 @@ pub fn start() {
                     sync_dynamic_plugin_stream(&click_state, &plugin_id);
                     if !enabled {
                         trigger_dynamic_plugin_fetch(click_state.clone(), plugin_id.clone());
+                        subscribe_main_stream_layer(&plugin_id);
                     }
                     sync(&click_state);
                     return;

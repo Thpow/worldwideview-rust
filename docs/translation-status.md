@@ -179,6 +179,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - `tools/browser_smoke.py` validates the live browser shell through Chrome DevTools Protocol: boot dismissal, WASM/Cesium bridges, grouped layers, tab switching, graphics settings, layer toggles, search suggestions, AI/cache tabs, manifests/config APIs, resize/timeline controls, and absence of page errors.
 
+- Re-enabling server-backed layers now resubscribes on the main websocket, immediately restoring a current layer snapshot instead of waiting for the next ingestion cycle.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

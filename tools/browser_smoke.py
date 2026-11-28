@@ -143,6 +143,42 @@ def main():
   check('cache and limits controls activate', visible(q('#configOverlayTab')) && Boolean(q('#cacheEnabled') && q('#cacheMaxAge') && q('#maxConcurrentRequests') && q('#retryAttempts')));
   q('#configTabIntel')?.click();
 
+  let earthquakes = window.WwvWasmBridge.layerEntitiesJson?.('earthquakes') || [];
+  for (let i = 0; i < 20 && earthquakes.length === 0; i++) {
+    await sleep(250);
+    earthquakes = window.WwvWasmBridge.layerEntitiesJson?.('earthquakes') || [];
+  }
+  const quake = earthquakes[0];
+  if (quake) {
+    window.WwvWasmBridge.selectEntity(`${quake.pluginId}/${quake.id}`);
+    await sleep(200);
+    const intelText = q('#configIntelContent')?.textContent || '';
+    check('entity selection renders intel', intelText.includes(quake.label || quake.id) && intelText.includes('Latitude'), quake.id);
+    window.WwvWasmBridge.selectEntity('');
+    await sleep(100);
+  } else {
+    check('entity selection renders intel', false, 'no earthquake entity');
+  }
+
+  const lat = q('#cameraLat')?.textContent || '';
+  const fps = q('#cameraFps')?.textContent || '';
+  check('camera HUD receives values', /^-?\d+\.\d+/.test(lat) && /^\d+/.test(fps), `${lat}/${fps}`);
+
+  const leftPanel = q('#leftPanel');
+  const handle = q('#leftPanelResizeHandle');
+  const beforeWidth = leftPanel?.style.width || getComputedStyle(document.documentElement).getPropertyValue('--left-sidebar-width');
+  handle?.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, clientX: 280 }));
+  window.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: 360 }));
+  window.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+  await sleep(50);
+  const resizedWidth = leftPanel?.style.width || '';
+  handle?.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, clientX: 360 }));
+  window.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: 280 }));
+  window.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }));
+  await sleep(50);
+  const restoredWidth = leftPanel?.style.width || '';
+  check('left panel drag resize', resizedWidth === '360px' && restoredWidth === '280px', `${beforeWidth}->${resizedWidth}->${restoredWidth}`);
+
   const manifests = await fetch('/api/plugins/manifests').then((r) => r.ok ? r.json() : []).catch(() => []);
   check('plugin manifests API responds', Array.isArray(manifests) && manifests.length > 0, `${manifests.length || 0} manifests`);
   const configText = await fetch('/api/public-config.js').then((r) => r.text()).catch(() => '');

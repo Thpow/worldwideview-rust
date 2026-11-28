@@ -522,6 +522,23 @@ def miso_generation_mix_source():
     )
 
 
+def miso_ancillary_price_source():
+    return contextualize(
+        manifest(
+            "earth.miso-ancillary-service-prices", "MISO Ancillary Service Prices",
+            "Official MISO real-time five-minute ancillary-service market clearing prices by reserve zone, including regulation, spinning, supplemental, short-term, ramp-up, and ramp-down reserves with cross-zone scarcity key levels and market-structure analysis for power and gas trading.",
+            "energy", "https://public-api.misoenergy.org/api/MarketPricing/GetAncillaryServicesMcp", "miso-ancillary-prices", 300000,
+            "#fb923c", 8,
+            headers={"user-agent": "Mozilla/5.0", "accept": "application/json"},
+            homepage="https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+            license_name="MISO public market data",
+        ),
+        "MISO ancillary services market", 41.878, -87.630, "power-markets", "energy",
+        ["power", "electricity", "ancillary-services", "regulation", "spinning-reserve", "supplemental-reserve", "ramping", "natural-gas", "energy-trading"],
+        ["earth.miso-real-time-power-prices", "earth.miso-generation-fuel-mix", "earth.spp-real-time-power-prices", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def spp_power_price_source():
     return contextualize(
         manifest(
@@ -1208,6 +1225,7 @@ NEWS_AND_TRADING_SOURCES.append(ercot_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(miso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(miso_generation_mix_source())
 NEWS_AND_TRADING_SOURCES.append(spp_power_price_source())
+NEWS_AND_TRADING_SOURCES.append(miso_ancillary_price_source())
 
 
 

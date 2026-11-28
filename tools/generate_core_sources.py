@@ -556,6 +556,23 @@ def miso_renewable_generation_source():
     )
 
 
+def miso_regional_transfer_source():
+    return contextualize(
+        manifest(
+            "earth.miso-regional-directional-transfer", "MISO Regional Directional Transfer",
+            "Official MISO real-time North/South regional directional transfer flow with directional limits, utilization, headroom, ramp rates, key levels, and market-structure analysis for internal power-congestion and spread trading.",
+            "energy", "https://public-api.misoenergy.org/api/RegionalDirectionalTransfer", "miso-regional-transfer", 300000,
+            "#8b5cf6", 1,
+            headers={"user-agent": "Mozilla/5.0", "accept": "application/json"},
+            homepage="https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+            license_name="MISO public market data",
+        ),
+        "MISO North/South transfer interface", 36.5, -89.5, "power-markets", "energy",
+        ["power", "electricity", "regional-transfer", "transmission", "congestion", "miso", "power-spreads", "energy-trading"],
+        ["earth.miso-real-time-power-prices", "earth.miso-real-time-binding-constraints", "earth.miso-real-time-reserve-margin", "earth.miso-net-scheduled-interchange", "earth.miso-real-time-system-load", "earth.miso-generation-outages"],
+    )
+
+
 def miso_scheduled_interchange_source():
     return contextualize(
         manifest(
@@ -1334,6 +1351,7 @@ NEWS_AND_TRADING_SOURCES.append(miso_binding_constraints_source())
 NEWS_AND_TRADING_SOURCES.append(miso_reserve_margin_source())
 NEWS_AND_TRADING_SOURCES.append(miso_generation_outages_source())
 NEWS_AND_TRADING_SOURCES.append(miso_scheduled_interchange_source())
+NEWS_AND_TRADING_SOURCES.append(miso_regional_transfer_source())
 
 
 

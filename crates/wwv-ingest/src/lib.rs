@@ -18,6 +18,7 @@ mod miso_generation;
 mod miso_interchange;
 mod miso_load;
 mod miso_outages;
+mod miso_regional_transfer;
 mod miso_renewables;
 mod miso_reserve_margin;
 pub mod news;

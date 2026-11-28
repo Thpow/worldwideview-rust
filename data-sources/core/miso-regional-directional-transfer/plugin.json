@@ -1,0 +1,70 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "miso-regional-transfer",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://public-api.misoenergy.org/api/RegionalDirectionalTransfer"
+  },
+  "description": "Official MISO real-time North/South regional directional transfer flow with directional limits, utilization, headroom, ramp rates, key levels, and market-structure analysis for internal power-congestion and spread trading.",
+  "format": "declarative",
+  "id": "earth.miso-regional-directional-transfer",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "MISO Regional Directional Transfer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "MISO North/South transfer interface",
+    "anchorLatitude": 36.5,
+    "anchorLongitude": -89.5,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "regional-transfer",
+      "transmission",
+      "congestion",
+      "miso",
+      "power-spreads",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+    "license": "MISO public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.miso-real-time-power-prices",
+      "earth.miso-real-time-binding-constraints",
+      "earth.miso-real-time-reserve-margin",
+      "earth.miso-net-scheduled-interchange",
+      "earth.miso-real-time-system-load",
+      "earth.miso-generation-outages"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

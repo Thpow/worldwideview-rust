@@ -271,6 +271,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - MCP catalog publishing now enforces upstream demo gating, strict namespaced tool-entry validation, and exact success response shape.
 - MCP relay edge parity now includes demo guards and upstream 36-character request-id validation/error separation.
 - Oversized MCP tool results now follow upstream relay rejection status semantics.
+- MCP catalog validation errors now preserve upstream field-specific response messages.
 
 ## Known parity gaps
 

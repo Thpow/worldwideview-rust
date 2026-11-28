@@ -757,6 +757,29 @@ fn catalog_tool_entry_valid(entry: &Value) -> bool {
         && entry.get("inputSchema").is_some_and(Value::is_object)
 }
 
+fn catalog_body_error(body: &Value) -> Option<&'static str> {
+    if !body.get("tools").is_some_and(Value::is_array) {
+        return Some("body.tools must be an array");
+    }
+    if !body.get("capabilities").is_some_and(Value::is_array) {
+        return Some("body.capabilities must be an array");
+    }
+    if !body
+        .get("tools")
+        .and_then(Value::as_array)
+        .is_some_and(|tools| tools.iter().all(catalog_tool_entry_valid))
+    {
+        return Some("invalid tool entry");
+    }
+    if body
+        .get("filterDefinitions")
+        .is_some_and(|value| !value.is_object())
+    {
+        return Some("body.filterDefinitions must be an object");
+    }
+    None
+}
+
 fn catalog_body_valid(body: &Value) -> bool {
     body.get("tools").is_some_and(Value::is_array)
         && body
@@ -795,11 +818,8 @@ async fn publish_mcp_catalog(
             Json(json!({"error":"Payload too large"})),
         );
     }
-    if !catalog_body_valid(&body) {
-        return (
-            StatusCode::BAD_REQUEST,
-            Json(json!({"error":"Invalid catalog"})),
-        );
+    if let Some(error) = catalog_body_error(&body) {
+        return (StatusCode::BAD_REQUEST, Json(json!({"error":error})));
     }
     let session_id = match body
         .get("sessionId")

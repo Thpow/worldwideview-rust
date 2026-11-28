@@ -1,4 +1,5 @@
 use crate::rate_limit::{enforce_rate_limit, osm_search_limiter};
+use crate::resolve_server_edition;
 use crate::state::AppState;
 use axum::body::Body;
 use axum::extract::{Path, Query, State};
@@ -259,13 +260,13 @@ pub fn public_data_router() -> Router<AppState> {
         )
 }
 
-async fn build_info(State(state): State<AppState>) -> Json<Value> {
+async fn build_info(State(_state): State<AppState>) -> Json<Value> {
     Json(json!({
         "build_id": std::env::var("NEXT_PUBLIC_WWV_BUILD_ID").unwrap_or_else(|_| "dev".into()),
         "built_at": std::env::var("NEXT_PUBLIC_WWV_BUILD_AT").ok(),
         "public_flags": {
             "agent_bus_enabled": std::env::var("NEXT_PUBLIC_WWV_AGENT_BUS_ENABLED").as_deref()==Ok("true"),
-            "edition": if state.demo_mode{"demo"}else{"local"},
+            "edition": resolve_server_edition().as_str(),
         }
     }))
 }

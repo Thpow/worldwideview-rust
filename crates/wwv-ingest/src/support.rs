@@ -135,6 +135,27 @@ impl HttpSource {
             .to_vec())
     }
 
+    async fn fetch_finra_short_volume_bytes(&self) -> Result<Vec<u8>, IngestError> {
+        let mut date = (Utc::now() - chrono::Duration::hours(5)).date_naive();
+        let mut last_error = None;
+        for _ in 0..12 {
+            if !matches!(date.weekday(), chrono::Weekday::Sat | chrono::Weekday::Sun) {
+                let url = self.url.replace(
+                    "{finra-short-volume-date}",
+                    &date.format("%Y%m%d").to_string(),
+                );
+                match self.fetch_bytes(&url).await {
+                    Ok(bytes) => return Ok(bytes),
+                    Err(error) => last_error = Some(error),
+                }
+            }
+            date -= chrono::Duration::days(1);
+        }
+        Err(last_error.unwrap_or_else(|| {
+            IngestError::Malformed("no recent FINRA short-volume file was available".into())
+        }))
+    }
+
     async fn prepare_yahoo_options_url(&self) -> Result<String, IngestError> {
         let mut cached = yahoo_crumb_cache().lock().await;
         if cached.is_none() {
@@ -230,6 +251,8 @@ impl EntitySource for HttpSource {
                 }
                 Err(error) => return Err(error),
             }
+        } else if format == "finra-short-volume" && self.url.contains("{finra-short-volume-date}") {
+            self.fetch_finra_short_volume_bytes().await?
         } else {
             self.fetch_bytes(render_url_template(&self.url).as_ref())
                 .await?

@@ -352,6 +352,23 @@ def eia_wpsr_source(id_, name, table, description, anchor_label, latitude, longi
     return source
 
 
+def finra_short_volume_source():
+    return contextualize(
+        manifest(
+            "earth.finra-daily-short-volume", "FINRA Daily Short Sale Volume",
+            "Official FINRA consolidated daily short-sale volume across NMS securities, including aggregate market flow and the highest-volume symbols with short ratios, exempt volume, market facilities, key thresholds, ticker correlation keys, and market-structure analysis.",
+            "economic", "https://cdn.finra.org/equity/regsho/daily/CNMSshvol{finra-short-volume-date}.txt", "finra-short-volume", 3600000,
+            "#facc15", 101,
+            headers={"user-agent": "Mozilla/5.0", "accept": "text/plain,text/csv,*/*"},
+            homepage="https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data/daily-short-sale-volume-files",
+            license_name="FINRA public short-sale volume data",
+        ),
+        "US consolidated equity market", 40.706, -74.011, "equity-short-flow", "equities",
+        ["short-selling", "equities", "market-microstructure", "positioning", "options"],
+        ["earth.cboe-daily-options-market-statistics", "earth.options-sp500-spy", "earth.keylevels-sp500", "earth.sec-current-form4-insiders"],
+    )
+
+
 def cboe_daily_options_statistics_source():
     return contextualize(
         manifest(
@@ -1010,6 +1027,7 @@ for source in EIA_WPSR_SOURCES:
 NEWS_AND_TRADING_SOURCES.extend(EIA_WPSR_SOURCES)
 NEWS_AND_TRADING_SOURCES.append(eia_natgas_storage_source())
 NEWS_AND_TRADING_SOURCES.append(cboe_daily_options_statistics_source())
+NEWS_AND_TRADING_SOURCES.append(finra_short_volume_source())
 
 
 

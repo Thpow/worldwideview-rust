@@ -2,6 +2,7 @@ pub mod cboe;
 mod cftc;
 mod energy;
 pub mod external;
+mod finra;
 pub mod fred;
 pub mod gdelt;
 pub mod iss;

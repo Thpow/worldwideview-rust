@@ -1683,13 +1683,13 @@ function wwvApplyBordersVisibility() {
   for (let i = 0; i < wwvBordersData.labels.length; i += 1) {
     wwvBordersData.labels.get(i).show = wwvBordersEnabled;
   }
-  if (window.__WWV_VIEWER__) window.__WWV_VIEWER__.scene.requestRender();
+  if (window.WwvCesiumBridge?.getViewer?.()) window.WwvCesiumBridge.getViewer().scene.requestRender();
 }
 
 async function wwvBuildBorders() {
-  if (wwvBordersBuilding || wwvBordersData || !window.__WWV_VIEWER__ || !window.Cesium) return;
+  if (wwvBordersBuilding || wwvBordersData || !window.WwvCesiumBridge?.getViewer?.() || !window.Cesium) return;
   wwvBordersBuilding = true;
-  const viewer = window.__WWV_VIEWER__;
+  const viewer = window.WwvCesiumBridge.getViewer();
   const Cesium = window.Cesium;
   const labels = new Cesium.LabelCollection({ scene: viewer.scene });
   viewer.scene.primitives.add(labels);

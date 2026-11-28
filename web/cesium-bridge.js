@@ -408,7 +408,8 @@ function updateHorizonCulling() {
   const staticPass = frameCount % STATIC_HORIZON_INTERVAL === 0;
   for (const [key, item] of rendered.entries()) {
     const dynamic = (item.entity?.speed || 0) > 0;
-    if (!dynamic && !staticPass) continue;
+    const interactive = key === selectedKey || key === hoveredKey;
+    if (!dynamic && !staticPass && !interactive) continue;
     const primitive = item.primitive;
     if (!primitive || primitive.isDestroyed?.()) continue;
     const shouldCull = !item.options?.disableManualHorizonCulling

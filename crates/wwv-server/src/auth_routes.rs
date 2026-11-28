@@ -479,6 +479,713 @@ async fn get_auth_jwt(
     Ok(Json(json!({"token":token})))
 }
 
+#[derive(Debug, sqlx::FromRow)]
+struct BetterAuthApiKey {
+    id: String,
+    #[sqlx(rename = "userId")]
+    user_id: Option<String>,
+    #[sqlx(rename = "organizationId")]
+    organization_id: Option<String>,
+    #[sqlx(rename = "configId")]
+    config_id: String,
+    name: Option<String>,
+    key: String,
+    start: Option<String>,
+    prefix: Option<String>,
+    metadata: Option<String>,
+    #[sqlx(rename = "expiresAt")]
+    expires_at: Option<chrono::DateTime<Utc>>,
+    remaining: Option<i32>,
+    #[sqlx(rename = "refillAmount")]
+    refill_amount: Option<i32>,
+    #[sqlx(rename = "refillInterval")]
+    refill_interval: Option<i32>,
+    #[sqlx(rename = "rateLimitEnabled")]
+    rate_limit_enabled: bool,
+    #[sqlx(rename = "rateLimitTimeWindow")]
+    rate_limit_time_window: Option<i32>,
+    #[sqlx(rename = "rateLimitMax")]
+    rate_limit_max: Option<i32>,
+    permissions: Option<String>,
+    enabled: bool,
+    #[sqlx(rename = "createdAt")]
+    created_at: chrono::DateTime<Utc>,
+    #[sqlx(rename = "updatedAt")]
+    updated_at: chrono::DateTime<Utc>,
+    #[sqlx(rename = "lastUsedAt")]
+    last_used_at: Option<chrono::DateTime<Utc>>,
+    #[sqlx(rename = "referenceId")]
+    reference_id: Option<String>,
+    #[sqlx(rename = "lastRefillAt")]
+    last_refill_at: Option<chrono::DateTime<Utc>>,
+    #[sqlx(rename = "lastRequest")]
+    last_request: Option<chrono::DateTime<Utc>>,
+    #[sqlx(rename = "requestCount")]
+    request_count: i32,
+}
+
+const API_KEY_SELECT: &str = r#"SELECT id,"userId","organizationId","configId",name,key,start,prefix,metadata,"expiresAt",remaining,"refillAmount","refillInterval","rateLimitEnabled","rateLimitTimeWindow","rateLimitMax",permissions,enabled,"createdAt","updatedAt","lastUsedAt","referenceId","lastRefillAt","lastRequest","requestCount" FROM "apiKey""#;
+
+fn api_key_error(status: StatusCode, code: &str) -> (StatusCode, Json<Value>) {
+    let message = match code {
+        "INVALID_METADATA_TYPE" => "metadata must be an object or undefined",
+        "REFILL_AMOUNT_AND_INTERVAL_REQUIRED" => {
+            "refillAmount is required when refillInterval is provided"
+        }
+        "REFILL_INTERVAL_AND_AMOUNT_REQUIRED" => {
+            "refillInterval is required when refillAmount is provided"
+        }
+        "UNAUTHORIZED_SESSION" => "Unauthorized or invalid session",
+        "KEY_NOT_FOUND" => "API Key not found",
+        "KEY_DISABLED" => "API Key is disabled",
+        "KEY_EXPIRED" => "API Key has expired",
+        "USAGE_EXCEEDED" => "API Key has reached its usage limit",
+        "EXPIRES_IN_IS_TOO_SMALL" => "The expiresIn is smaller than the predefined minimum value.",
+        "EXPIRES_IN_IS_TOO_LARGE" => "The expiresIn is larger than the predefined maximum value.",
+        "INVALID_PREFIX_LENGTH" => "The prefix length is either too large or too small.",
+        "INVALID_NAME_LENGTH" => "The name length is either too large or too small.",
+        "METADATA_DISABLED" => "Metadata is disabled.",
+        "RATE_LIMIT_EXCEEDED" => "Rate limit exceeded.",
+        "NO_VALUES_TO_UPDATE" => "No values to update.",
+        "INVALID_API_KEY" => "Invalid API key",
+        _ => "API key request failed",
+    };
+    (status, Json(json!({"code":code,"message":message})))
+}
+
+fn parse_json_field(raw: Option<&str>) -> Value {
+    raw.and_then(|value| serde_json::from_str(value).ok())
+        .unwrap_or(Value::Null)
+}
+
+fn api_key_json(row: &BetterAuthApiKey, plaintext_key: Option<&str>) -> Value {
+    let mut value = json!({
+        "id": row.id,
+        "configId": row.config_id,
+        "createdAt": row.created_at,
+        "updatedAt": row.updated_at,
+        "name": row.name,
+        "prefix": row.prefix,
+        "start": row.start,
+        "enabled": row.enabled,
+        "expiresAt": row.expires_at,
+        "referenceId": row.reference_id.clone().or_else(|| row.user_id.clone()).or_else(|| row.organization_id.clone()),
+        "lastRefillAt": row.last_refill_at,
+        "lastRequest": row.last_request.or(row.last_used_at),
+        "metadata": parse_json_field(row.metadata.as_deref()),
+        "rateLimitMax": row.rate_limit_max,
+        "rateLimitTimeWindow": row.rate_limit_time_window,
+        "remaining": row.remaining,
+        "refillAmount": row.refill_amount,
+        "refillInterval": row.refill_interval,
+        "rateLimitEnabled": row.rate_limit_enabled,
+        "requestCount": row.request_count,
+        "permissions": parse_json_field(row.permissions.as_deref())
+    });
+    if let Some(key) = plaintext_key {
+        value["key"] = json!(key);
+    }
+    value
+}
+
+fn random_api_key(prefix: Option<&str>) -> String {
+    const LETTERS: &[u8] = b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    let mut bytes = [0u8; 64];
+    rand::rng().fill_bytes(&mut bytes);
+    let body: String = bytes
+        .iter()
+        .map(|byte| LETTERS[(*byte as usize) % LETTERS.len()] as char)
+        .collect();
+    format!("{}{}", prefix.unwrap_or_default(), body)
+}
+
+fn hash_api_key(key: &str) -> String {
+    use sha2::{Digest, Sha256};
+    URL_SAFE_NO_PAD.encode(Sha256::digest(key.as_bytes()))
+}
+
+async fn require_api_key_session(
+    state: &AppState,
+    headers: &HeaderMap,
+) -> Result<String, (StatusCode, Json<Value>)> {
+    authenticate_session(state, headers)
+        .await
+        .ok_or_else(|| api_key_error(StatusCode::UNAUTHORIZED, "UNAUTHORIZED_SESSION"))
+}
+
+async fn fetch_api_key_by_id(
+    pool: &sqlx::PgPool,
+    id: &str,
+) -> Result<Option<BetterAuthApiKey>, sqlx::Error> {
+    sqlx::query_as::<_, BetterAuthApiKey>(&format!("{API_KEY_SELECT} WHERE id=$1"))
+        .bind(id)
+        .fetch_optional(pool)
+        .await
+}
+
+async fn fetch_api_key_by_hash(
+    pool: &sqlx::PgPool,
+    hash: &str,
+) -> Result<Option<BetterAuthApiKey>, sqlx::Error> {
+    sqlx::query_as::<_, BetterAuthApiKey>(&format!("{API_KEY_SELECT} WHERE key=$1"))
+        .bind(hash)
+        .fetch_optional(pool)
+        .await
+}
+
+async fn delete_expired_api_keys(pool: &sqlx::PgPool) {
+    let _ = sqlx::query(
+        r#"DELETE FROM "apiKey" WHERE "expiresAt" IS NOT NULL AND "expiresAt" < now()"#,
+    )
+    .execute(pool)
+    .await;
+}
+
+fn validate_key_lifetime(
+    body: &Value,
+) -> Result<Option<chrono::DateTime<Utc>>, (StatusCode, Json<Value>)> {
+    let Some(expires_in) = body.get("expiresIn") else {
+        return Ok(None);
+    };
+    if expires_in.is_null() {
+        return Ok(None);
+    }
+    let seconds = expires_in
+        .as_i64()
+        .ok_or_else(|| api_key_error(StatusCode::BAD_REQUEST, "EXPIRES_IN_IS_TOO_SMALL"))?;
+    let days = seconds as f64 / 86_400.0;
+    if days < 1.0 {
+        return Err(api_key_error(
+            StatusCode::BAD_REQUEST,
+            "EXPIRES_IN_IS_TOO_SMALL",
+        ));
+    }
+    if days > 365.0 {
+        return Err(api_key_error(
+            StatusCode::BAD_REQUEST,
+            "EXPIRES_IN_IS_TOO_LARGE",
+        ));
+    }
+    Ok(Some(Utc::now() + Duration::seconds(seconds)))
+}
+
+fn server_only_property_present(body: &Value) -> bool {
+    [
+        "refillAmount",
+        "refillInterval",
+        "rateLimitMax",
+        "rateLimitTimeWindow",
+        "rateLimitEnabled",
+        "permissions",
+        "remaining",
+    ]
+    .iter()
+    .any(|field| body.get(*field).is_some())
+}
+
+async fn create_better_auth_api_key(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let db = database(&state)?;
+    let user_id = require_api_key_session(&state, &headers).await?;
+    if body.get("userId").is_some() {
+        return Err(api_key_error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED_SESSION",
+        ));
+    }
+    if server_only_property_present(&body) {
+        return Err(api_key_error(
+            StatusCode::BAD_REQUEST,
+            "SERVER_ONLY_PROPERTY",
+        ));
+    }
+    if body.get("metadata").is_some_and(|value| !value.is_null()) {
+        return Err(api_key_error(StatusCode::BAD_REQUEST, "METADATA_DISABLED"));
+    }
+    let name = body.get("name").and_then(Value::as_str);
+    if let Some(name) = name {
+        if name.is_empty() || name.len() > 32 {
+            return Err(api_key_error(
+                StatusCode::BAD_REQUEST,
+                "INVALID_NAME_LENGTH",
+            ));
+        }
+    }
+    let prefix = body.get("prefix").and_then(Value::as_str);
+    if let Some(prefix) = prefix {
+        if prefix.is_empty() || prefix.len() > 32 {
+            return Err(api_key_error(
+                StatusCode::BAD_REQUEST,
+                "INVALID_PREFIX_LENGTH",
+            ));
+        }
+    }
+    let expires_at = validate_key_lifetime(&body)?;
+    delete_expired_api_keys(db.pool()).await;
+    let plaintext = random_api_key(prefix);
+    let hashed = hash_api_key(&plaintext);
+    let id = Uuid::new_v4().to_string();
+    let start = plaintext.chars().take(6).collect::<String>();
+    sqlx::query(
+        r#"INSERT INTO "apiKey" (id,"userId","configId",name,key,start,prefix,"expiresAt",remaining,"refillAmount","refillInterval","rateLimitEnabled","rateLimitTimeWindow","rateLimitMax",permissions,enabled,"referenceId","requestCount") VALUES ($1,$2,'default',$3,$4,$5,$6,$7,NULL,NULL,NULL,TRUE,86400000,10,NULL,TRUE,$2,0)"#,
+    )
+    .bind(&id)
+    .bind(&user_id)
+    .bind(name)
+    .bind(&hashed)
+    .bind(&start)
+    .bind(prefix)
+    .bind(expires_at)
+    .execute(db.pool())
+    .await
+    .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "API_KEY_CREATE_FAILED", &err.to_string()))?;
+    let row = fetch_api_key_by_id(db.pool(), &id)
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "API_KEY_LOOKUP_FAILED",
+                &err.to_string(),
+            )
+        })?
+        .ok_or_else(|| api_key_error(StatusCode::NOT_FOUND, "KEY_NOT_FOUND"))?;
+    Ok(Json(api_key_json(&row, Some(&plaintext))))
+}
+
+async fn get_better_auth_api_key(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let db = database(&state)?;
+    let user_id = require_api_key_session(&state, &headers).await?;
+    let id = query
+        .get("id")
+        .ok_or_else(|| api_key_error(StatusCode::BAD_REQUEST, "KEY_NOT_FOUND"))?;
+    delete_expired_api_keys(db.pool()).await;
+    let row = fetch_api_key_by_id(db.pool(), id)
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "API_KEY_LOOKUP_FAILED",
+                &err.to_string(),
+            )
+        })?
+        .ok_or_else(|| api_key_error(StatusCode::NOT_FOUND, "KEY_NOT_FOUND"))?;
+    if row.reference_id.as_deref() != Some(user_id.as_str())
+        && row.user_id.as_deref() != Some(user_id.as_str())
+    {
+        return Err(api_key_error(StatusCode::NOT_FOUND, "KEY_NOT_FOUND"));
+    }
+    Ok(Json(api_key_json(&row, None)))
+}
+
+async fn list_better_auth_api_keys(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let db = database(&state)?;
+    let user_id = require_api_key_session(&state, &headers).await?;
+    delete_expired_api_keys(db.pool()).await;
+    let mut rows = sqlx::query_as::<_, BetterAuthApiKey>(&format!(
+        "{API_KEY_SELECT} WHERE COALESCE(\"referenceId\",\"userId\")=$1"
+    ))
+    .bind(&user_id)
+    .fetch_all(db.pool())
+    .await
+    .map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "API_KEY_LOOKUP_FAILED",
+            &err.to_string(),
+        )
+    })?;
+    let descending = query
+        .get("sortDirection")
+        .is_some_and(|value| value == "desc");
+    match query.get("sortBy").map(String::as_str) {
+        Some("name") => rows.sort_by(|a, b| a.name.cmp(&b.name)),
+        Some("expiresAt") => rows.sort_by(|a, b| a.expires_at.cmp(&b.expires_at)),
+        _ => rows.sort_by(|a, b| a.created_at.cmp(&b.created_at)),
+    }
+    if descending {
+        rows.reverse();
+    }
+    let total = rows.len();
+    let offset = query.get("offset").and_then(|v| v.parse::<usize>().ok());
+    let limit = query.get("limit").and_then(|v| v.parse::<usize>().ok());
+    let offset_value = offset.unwrap_or(0).min(rows.len());
+    let rows = rows.split_off(offset_value);
+    let rows = if let Some(limit) = limit {
+        rows.into_iter().take(limit).collect::<Vec<_>>()
+    } else {
+        rows
+    };
+    Ok(Json(json!({
+        "apiKeys": rows.iter().map(|row| api_key_json(row,None)).collect::<Vec<_>>(),
+        "total": total,
+        "limit": limit,
+        "offset": offset
+    })))
+}
+
+async fn update_better_auth_api_key(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let db = database(&state)?;
+    let user_id = require_api_key_session(&state, &headers).await?;
+    if body.get("userId").is_some() {
+        return Err(api_key_error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED_SESSION",
+        ));
+    }
+    if server_only_property_present(&body) {
+        return Err(api_key_error(
+            StatusCode::BAD_REQUEST,
+            "SERVER_ONLY_PROPERTY",
+        ));
+    }
+    let key_id = body
+        .get("keyId")
+        .and_then(Value::as_str)
+        .ok_or_else(|| api_key_error(StatusCode::BAD_REQUEST, "KEY_NOT_FOUND"))?;
+    let row = fetch_api_key_by_id(db.pool(), key_id)
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "API_KEY_LOOKUP_FAILED",
+                &err.to_string(),
+            )
+        })?
+        .ok_or_else(|| api_key_error(StatusCode::NOT_FOUND, "KEY_NOT_FOUND"))?;
+    if row.reference_id.as_deref() != Some(user_id.as_str())
+        && row.user_id.as_deref() != Some(user_id.as_str())
+    {
+        return Err(api_key_error(StatusCode::NOT_FOUND, "KEY_NOT_FOUND"));
+    }
+    let mut changed = false;
+    let mut name = row.name.clone();
+    if let Some(value) = body.get("name") {
+        let next = value
+            .as_str()
+            .ok_or_else(|| api_key_error(StatusCode::BAD_REQUEST, "INVALID_NAME_LENGTH"))?;
+        if next.is_empty() || next.len() > 32 {
+            return Err(api_key_error(
+                StatusCode::BAD_REQUEST,
+                "INVALID_NAME_LENGTH",
+            ));
+        }
+        name = Some(next.to_owned());
+        changed = true;
+    }
+    let mut enabled = row.enabled;
+    if let Some(value) = body.get("enabled").and_then(Value::as_bool) {
+        enabled = value;
+        changed = true;
+    }
+    let mut expires_at = row.expires_at;
+    if body.get("expiresIn").is_some() {
+        expires_at = validate_key_lifetime(&body)?;
+        changed = true;
+    }
+    if !changed {
+        return Err(api_key_error(
+            StatusCode::BAD_REQUEST,
+            "NO_VALUES_TO_UPDATE",
+        ));
+    }
+    sqlx::query(
+        r#"UPDATE "apiKey" SET name=$2,enabled=$3,"expiresAt"=$4,"updatedAt"=now() WHERE id=$1"#,
+    )
+    .bind(key_id)
+    .bind(&name)
+    .bind(enabled)
+    .bind(expires_at)
+    .execute(db.pool())
+    .await
+    .map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "API_KEY_UPDATE_FAILED",
+            &err.to_string(),
+        )
+    })?;
+    delete_expired_api_keys(db.pool()).await;
+    let row = fetch_api_key_by_id(db.pool(), key_id)
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "API_KEY_LOOKUP_FAILED",
+                &err.to_string(),
+            )
+        })?
+        .ok_or_else(|| api_key_error(StatusCode::NOT_FOUND, "KEY_NOT_FOUND"))?;
+    Ok(Json(api_key_json(&row, None)))
+}
+
+async fn delete_better_auth_api_key(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let db = database(&state)?;
+    let user_id = require_api_key_session(&state, &headers).await?;
+    let key_id = body
+        .get("keyId")
+        .and_then(Value::as_str)
+        .ok_or_else(|| api_key_error(StatusCode::BAD_REQUEST, "KEY_NOT_FOUND"))?;
+    let row = fetch_api_key_by_id(db.pool(), key_id)
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "API_KEY_LOOKUP_FAILED",
+                &err.to_string(),
+            )
+        })?
+        .ok_or_else(|| api_key_error(StatusCode::NOT_FOUND, "KEY_NOT_FOUND"))?;
+    if row.reference_id.as_deref() != Some(user_id.as_str())
+        && row.user_id.as_deref() != Some(user_id.as_str())
+    {
+        return Err(api_key_error(StatusCode::NOT_FOUND, "KEY_NOT_FOUND"));
+    }
+    sqlx::query(r#"DELETE FROM "apiKey" WHERE id=$1"#)
+        .bind(key_id)
+        .execute(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "API_KEY_DELETE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    delete_expired_api_keys(db.pool()).await;
+    Ok(Json(json!({"success":true})))
+}
+
+fn permissions_allow(granted: &Value, requested: &Value) -> bool {
+    let Some(requested_object) = requested.as_object() else {
+        return true;
+    };
+    let Some(granted_object) = granted.as_object() else {
+        return false;
+    };
+    requested_object.iter().all(|(resource, actions)| {
+        let Some(granted_actions) = granted_object.get(resource).and_then(Value::as_array) else {
+            return false;
+        };
+        actions.as_array().is_some_and(|required| {
+            required
+                .iter()
+                .all(|action| granted_actions.contains(action))
+        })
+    })
+}
+
+async fn claim_better_auth_api_key_usage(
+    pool: &sqlx::PgPool,
+    row: &BetterAuthApiKey,
+) -> Result<BetterAuthApiKey, (StatusCode, Json<Value>)> {
+    if let Some(remaining) = row.remaining {
+        if remaining <= 0 && row.refill_amount.is_none() {
+            let _ = sqlx::query(r#"DELETE FROM "apiKey" WHERE id=$1"#)
+                .bind(&row.id)
+                .execute(pool)
+                .await;
+            return Err(api_key_error(
+                StatusCode::TOO_MANY_REQUESTS,
+                "USAGE_EXCEEDED",
+            ));
+        }
+        if let (Some(interval), Some(amount)) = (row.refill_interval, row.refill_amount) {
+            let last = row.last_refill_at.unwrap_or(row.created_at);
+            if Utc::now().timestamp_millis() - last.timestamp_millis() > i64::from(interval) {
+                sqlx::query(r#"UPDATE "apiKey" SET remaining=$2,"lastRefillAt"=now() WHERE id=$1"#)
+                    .bind(&row.id)
+                    .bind(amount - 1)
+                    .execute(pool)
+                    .await
+                    .map_err(|err| {
+                        error(
+                            StatusCode::INTERNAL_SERVER_ERROR,
+                            "API_KEY_UPDATE_FAILED",
+                            &err.to_string(),
+                        )
+                    })?;
+            } else {
+                let changed = sqlx::query(
+                    r#"UPDATE "apiKey" SET remaining=remaining-1 WHERE id=$1 AND remaining > 0"#,
+                )
+                .bind(&row.id)
+                .execute(pool)
+                .await
+                .map_err(|err| {
+                    error(
+                        StatusCode::INTERNAL_SERVER_ERROR,
+                        "API_KEY_UPDATE_FAILED",
+                        &err.to_string(),
+                    )
+                })?;
+                if changed.rows_affected() == 0 {
+                    return Err(api_key_error(
+                        StatusCode::TOO_MANY_REQUESTS,
+                        "USAGE_EXCEEDED",
+                    ));
+                }
+            }
+        } else {
+            let changed = sqlx::query(
+                r#"UPDATE "apiKey" SET remaining=remaining-1 WHERE id=$1 AND remaining > 0"#,
+            )
+            .bind(&row.id)
+            .execute(pool)
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "API_KEY_UPDATE_FAILED",
+                    &err.to_string(),
+                )
+            })?;
+            if changed.rows_affected() == 0 {
+                return Err(api_key_error(
+                    StatusCode::TOO_MANY_REQUESTS,
+                    "USAGE_EXCEEDED",
+                ));
+            }
+        }
+    }
+    if row.rate_limit_enabled {
+        if let (Some(window), Some(max)) = (row.rate_limit_time_window, row.rate_limit_max) {
+            let now = Utc::now();
+            let reset = row.last_request.is_none_or(|last| {
+                now.timestamp_millis() - last.timestamp_millis() > i64::from(window)
+            });
+            if reset {
+                sqlx::query(r#"UPDATE "apiKey" SET "requestCount"=1,"lastRequest"=now(),"lastUsedAt"=now() WHERE id=$1"#)
+                    .bind(&row.id)
+                    .execute(pool)
+                    .await
+                    .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "API_KEY_UPDATE_FAILED", &err.to_string()))?;
+            } else {
+                let changed = sqlx::query(r#"UPDATE "apiKey" SET "requestCount"="requestCount"+1,"lastRequest"=now(),"lastUsedAt"=now() WHERE id=$1 AND "requestCount" < $2"#)
+                    .bind(&row.id)
+                    .bind(max)
+                    .execute(pool)
+                    .await
+                    .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "API_KEY_UPDATE_FAILED", &err.to_string()))?;
+                if changed.rows_affected() == 0 {
+                    return Err(api_key_error(
+                        StatusCode::TOO_MANY_REQUESTS,
+                        "RATE_LIMIT_EXCEEDED",
+                    ));
+                }
+            }
+        }
+    }
+    sqlx::query(r#"UPDATE "apiKey" SET "updatedAt"=now() WHERE id=$1"#)
+        .bind(&row.id)
+        .execute(pool)
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "API_KEY_UPDATE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    fetch_api_key_by_id(pool, &row.id)
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "API_KEY_LOOKUP_FAILED",
+                &err.to_string(),
+            )
+        })?
+        .ok_or_else(|| api_key_error(StatusCode::UNAUTHORIZED, "INVALID_API_KEY"))
+}
+
+async fn verify_better_auth_api_key(
+    State(state): State<AppState>,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let db = database(&state)?;
+    let key = body
+        .get("key")
+        .and_then(Value::as_str)
+        .ok_or_else(|| api_key_error(StatusCode::BAD_REQUEST, "INVALID_API_KEY"))?;
+    let hashed = hash_api_key(key);
+    let row = fetch_api_key_by_hash(db.pool(), &hashed)
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "API_KEY_LOOKUP_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    let Some(row) = row else {
+        return Ok(Json(
+            json!({"valid":false,"error":{"message":"Invalid API key","code":"INVALID_API_KEY"},"key":null}),
+        ));
+    };
+    if let Some(config_id) = body.get("configId").and_then(Value::as_str) {
+        if row.config_id != config_id {
+            return Ok(Json(
+                json!({"valid":false,"error":{"message":"Invalid API key","code":"INVALID_API_KEY"},"key":null}),
+            ));
+        }
+    }
+    if !row.enabled {
+        return Ok(Json(
+            json!({"valid":false,"error":{"message":"API Key is disabled","code":"KEY_DISABLED"},"key":null}),
+        ));
+    }
+    if row.expires_at.is_some_and(|expires| expires < Utc::now()) {
+        let _ = sqlx::query(r#"DELETE FROM "apiKey" WHERE id=$1"#)
+            .bind(&row.id)
+            .execute(db.pool())
+            .await;
+        return Ok(Json(
+            json!({"valid":false,"error":{"message":"API Key has expired","code":"KEY_EXPIRED"},"key":null}),
+        ));
+    }
+    if let Some(requested) = body.get("permissions") {
+        let granted = parse_json_field(row.permissions.as_deref());
+        if !permissions_allow(&granted, requested) {
+            return Ok(Json(
+                json!({"valid":false,"error":{"message":"API Key not found","code":"KEY_NOT_FOUND"},"key":null}),
+            ));
+        }
+    }
+    match claim_better_auth_api_key_usage(db.pool(), &row).await {
+        Ok(row) => Ok(Json(
+            json!({"valid":true,"error":null,"key":api_key_json(&row,None)}),
+        )),
+        Err((_, Json(err))) => Ok(Json(json!({"valid":false,"error":err,"key":null}))),
+    }
+}
+
+async fn delete_all_expired_better_auth_api_keys(
+    State(state): State<AppState>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let db = database(&state)?;
+    delete_expired_api_keys(db.pool()).await;
+    Ok(Json(json!({"success":true})))
+}
+
 fn random_one_time_token() -> String {
     const CHARSET: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
     let mut bytes = [0u8; 32];
@@ -785,6 +1492,16 @@ pub fn auth_router() -> Router<AppState> {
             get(generate_one_time_token),
         )
         .route("/api/ba/one-time-token/verify", post(verify_one_time_token))
+        .route("/api/ba/api-key/create", post(create_better_auth_api_key))
+        .route("/api/ba/api-key/verify", post(verify_better_auth_api_key))
+        .route("/api/ba/api-key/get", get(get_better_auth_api_key))
+        .route("/api/ba/api-key/list", get(list_better_auth_api_keys))
+        .route("/api/ba/api-key/update", post(update_better_auth_api_key))
+        .route("/api/ba/api-key/delete", post(delete_better_auth_api_key))
+        .route(
+            "/api/ba/api-key/delete-all-expired-api-keys",
+            post(delete_all_expired_better_auth_api_keys),
+        )
         .route(
             "/api/auth/setup-status",
             get(setup_status)

@@ -21,6 +21,15 @@ s,b=req('/api/v1/entities/search?q=quake');check('authenticated entity search au
 s,b=req('/api/ba/one-time-token/generate');check('one-time token generation succeeds',s==200 and bool(b.get('token')),f'status={s}')
 ott=b.get('token','') if s==200 else ''
 s,b=req('/api/ba/one-time-token/verify','POST',{'token':ott});check('one-time token verify restores session',s==200 and b.get('user',{}).get('email')==email,f'status={s}')
+s,b=req('/api/ba/api-key/create','POST',{'name':'Smoke key','expiresIn':86400});check('better-auth api key creation succeeds',s==200 and bool(b.get('key')) and bool(b.get('id')),f'status={s}')
+api_key=b.get('key','') if s==200 else ''
+api_key_id=b.get('id','') if s==200 else ''
+s,b=req('/api/ba/api-key/list');check('better-auth api key list succeeds',s==200 and any(k.get('id')==api_key_id for k in b.get('apiKeys',[])),f'status={s}')
+s,b=req('/api/ba/api-key/get?id='+api_key_id);check('better-auth api key get succeeds',s==200 and b.get('id')==api_key_id and 'key' not in b,f'status={s}')
+s,b=req('/api/ba/api-key/update','POST',{'keyId':api_key_id,'name':'Smoke key updated','enabled':True});check('better-auth api key update succeeds',s==200 and b.get('name')=='Smoke key updated',f'status={s}')
+s,b=req('/api/ba/api-key/verify','POST',{'key':api_key});check('better-auth api key verify succeeds',s==200 and b.get('valid') is True and b.get('key',{}).get('id')==api_key_id,f'status={s}')
+s,b=req('/api/ba/api-key/delete','POST',{'keyId':api_key_id});check('better-auth api key delete succeeds',s==200 and b.get('success') is True,f'status={s}')
+s,b=req('/api/ba/api-key/verify','POST',{'key':api_key});check('deleted better-auth api key is invalid',s==200 and b.get('valid') is False,f'status={s}')
 s,b=req('/api/ba/jwks');check('jwks endpoint lazily exposes ed25519 key',s==200 and len(b.get('keys',[]))>0 and b['keys'][0].get('kty')=='OKP' and b['keys'][0].get('alg')=='EdDSA',f'status={s}')
 s,b=req('/api/ba/token');check('jwt token endpoint issues signed token',s==200 and len(b.get('token','').split('.'))==3,f'status={s}')
 if s==200 and b.get('token'):

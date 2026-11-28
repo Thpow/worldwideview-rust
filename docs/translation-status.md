@@ -211,11 +211,13 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Better Auth one-time-token generation/verification endpoints are now translated with upstream verification-row consumption, session restoration cookies, expiration behavior, and PostgreSQL persistence.
 
+- Better Auth API-key plugin endpoints are now translated for creation, verification, lookup, listing, updating, deletion, expired-key cleanup, expiration validation, usage claiming, and default rate-limit state using the upstream PostgreSQL key table.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.
 - Dynamic ES-module bundle plugins execute through deliberate browser-hosted React/Cesium interop rather than an embedded Rust JavaScript runtime; Rust/WASM remains authoritative for state. Redis-backed globe state/command queues are translated behind optional `REDIS_URL`; remaining production gaps are exact Streamable HTTP framing/session edge behavior and exhaustive deployment hardening. MCP prompts, geocoding, proximity, regional analytics, and GET/POST/DELETE streaming headers are now translated.
-- Better Auth is structurally translated for email sign-in/sign-up/session/sign-out plus API-key/session-backed endpoints, but the complete upstream catch-all surface, organization/admin/api-key plugin surfaces, some exact cookie/CORS edge behavior remain incomplete.
+- Better Auth is structurally translated for email sign-in/sign-up/session/sign-out plus API-key/session-backed endpoints, but the complete upstream catch-all surface, organization/admin plugin surfaces, some exact cookie/CORS edge behavior remain incomplete.
 - Marketplace sideload/update checks and route CORS behavior are now structurally translated, including setup-status preflight/private-network behavior; remaining work is exhaustive behavioral verification against a live marketplace deployment.
 - Upstream production data-engine architecture is not yet fully reproduced: local ingestion uses native earthquake/ISS channels plus an additive external-package runtime, while upstream primarily uses external data-engine plugins.
 - PostgreSQL-backed auth integration, browser shell parity, API, load, and security smoke harnesses now exist and pass locally; broader load profiles, deeper accessibility/mobile/browser matrices, comprehensive security review, and exhaustive end-to-end parity coverage remain incomplete.

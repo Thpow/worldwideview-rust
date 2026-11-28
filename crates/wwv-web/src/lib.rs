@@ -222,6 +222,8 @@ struct FrontendState {
     alert_last_fired: BTreeMap<String, i64>,
     alert_toasts: Vec<Value>,
     last_playback_fetch_ms: i64,
+    playback_smoothed_ms: f64,
+    timeline_tick_last_perf_ms: Option<f64>,
     timeline_availability: BTreeMap<String, Vec<(f64, f64)>>,
     filter_collapsed: BTreeMap<String, bool>,
     search_query: String,
@@ -811,19 +813,35 @@ fn schedule_timeline_tick(state: Rc<RefCell<FrontendState>>) {
     let closure = Closure::<dyn FnMut()>::once(move || {
         {
             let mut borrowed = tick_state.borrow_mut();
+            let now_perf = web_sys::window()
+                .and_then(|window| window.performance())
+                .map(|performance| performance.now())
+                .unwrap_or_else(js_sys::Date::now);
+            let delta_perf = borrowed
+                .timeline_tick_last_perf_ms
+                .map(|previous| now_perf - previous)
+                .unwrap_or(100.0);
+            borrowed.timeline_tick_last_perf_ms = Some(now_perf);
             if borrowed.store.is_playback_mode {
-                if borrowed.store.is_playing {
-                    let step = (100.0 * borrowed.store.playback_speed).round() as i64;
-                    borrowed.store.current_time += chrono::Duration::milliseconds(step);
-                    if borrowed.store.current_time >= borrowed.store.time_range.end {
-                        borrowed.store.current_time = borrowed.store.time_range.end;
+                let store_ms = borrowed.store.current_time.timestamp_millis() as f64;
+                if (borrowed.playback_smoothed_ms - store_ms).abs() > 100.0 {
+                    borrowed.playback_smoothed_ms = store_ms;
+                } else if borrowed.store.is_playing {
+                    borrowed.playback_smoothed_ms += delta_perf * borrowed.store.playback_speed;
+                    let end_ms = borrowed.store.time_range.end.timestamp_millis() as f64;
+                    if borrowed.playback_smoothed_ms >= end_ms {
+                        borrowed.playback_smoothed_ms = end_ms;
                         borrowed.store.is_playing = false;
                     }
-                    borrowed.store.playback_time = borrowed.store.current_time.timestamp_millis();
                 }
+                let millis = borrowed.playback_smoothed_ms.round() as i64;
+                borrowed.store.current_time = chrono::DateTime::from_timestamp_millis(millis)
+                    .unwrap_or(borrowed.store.current_time);
+                borrowed.store.playback_time = millis;
             } else {
                 borrowed.store.current_time = chrono::Utc::now();
                 borrowed.store.playback_time = borrowed.store.current_time.timestamp_millis();
+                borrowed.playback_smoothed_ms = borrowed.store.playback_time as f64;
             }
         }
         let should_refresh = {

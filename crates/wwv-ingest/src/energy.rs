@@ -1,0 +1,594 @@
+use crate::news_geo::infer_locations;
+use crate::support::valid_coordinates;
+use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
+use chrono::{Datelike, NaiveDate, Utc};
+use serde_json::{json, Map, Value};
+use wwv_core::GeoEntity;
+
+fn number(raw: Option<&str>) -> Option<f64> {
+    let value = raw?.trim().replace(',', "");
+    if value.is_empty() || value == "–" || value == "-" || value == "null" {
+        return None;
+    }
+    value.parse::<f64>().ok()
+}
+
+fn slug(value: &str) -> String {
+    value
+        .to_ascii_lowercase()
+        .chars()
+        .map(|character| {
+            if character.is_ascii_alphanumeric() {
+                character
+            } else {
+                '-'
+            }
+        })
+        .collect::<String>()
+        .split('-')
+        .filter(|part| !part.is_empty())
+        .collect::<Vec<_>>()
+        .join("-")
+}
+
+fn nth_sunday(year: i32, month: u32, nth: u32) -> NaiveDate {
+    let mut date = NaiveDate::from_ymd_opt(year, month, 1).unwrap();
+    while date.weekday() != chrono::Weekday::Sun {
+        date += chrono::Duration::days(1);
+    }
+    date + chrono::Duration::weeks((nth - 1) as i64)
+}
+
+fn approximate_release_time(week_ending: NaiveDate) -> chrono::DateTime<Utc> {
+    // Weekly Petroleum Status Report observations end Friday and are normally
+    // published the next Wednesday at 10:30am US Eastern. Holiday delays are
+    // represented approximately rather than inferred.
+    let release = week_ending + chrono::Duration::days(5);
+    let dst_start = nth_sunday(release.year(), 3, 2);
+    let mut dst_end = NaiveDate::from_ymd_opt(release.year(), 11, 1).unwrap();
+    while dst_end.weekday() != chrono::Weekday::Sun {
+        dst_end += chrono::Duration::days(1);
+    }
+    let utc_hour = if release >= dst_start && release < dst_end {
+        14
+    } else {
+        15
+    };
+    chrono::DateTime::<Utc>::from_naive_utc_and_offset(
+        release.and_hms_opt(utc_hour, 30, 0).unwrap(),
+        Utc,
+    )
+}
+
+fn regional_anchor(text: &str) -> Option<(f64, f64, &'static str, String)> {
+    let lower = text.to_ascii_lowercase();
+    let region = [
+        (
+            "new england",
+            42.360,
+            -71.059,
+            "padd-subdistrict",
+            "New England PADD 1A",
+        ),
+        (
+            "central atlantic",
+            40.713,
+            -74.006,
+            "padd-subdistrict",
+            "Central Atlantic PADD 1B",
+        ),
+        (
+            "lower atlantic",
+            33.749,
+            -84.388,
+            "padd-subdistrict",
+            "Lower Atlantic PADD 1C",
+        ),
+        ("east coast", 39.0, -75.5, "padd", "East Coast PADD 1"),
+        ("midwest", 41.878, -87.632, "padd", "Midwest PADD 2"),
+        (
+            "cushing",
+            35.985,
+            -96.767,
+            "storage-hub",
+            "Cushing Oklahoma",
+        ),
+        ("gulf coast", 29.760, -95.363, "padd", "Gulf Coast PADD 3"),
+        (
+            "rocky mountain",
+            39.739,
+            -104.990,
+            "padd",
+            "Rocky Mountain PADD 4",
+        ),
+        ("west coast", 34.052, -118.243, "padd", "West Coast PADD 5"),
+        (
+            "padds 4 and 5",
+            37.0,
+            -112.0,
+            "multi-padd-aggregate",
+            "Rocky Mountain and West Coast PADDs 4-5",
+        ),
+        (
+            "alaska",
+            61.218,
+            -149.900,
+            "market-region",
+            "Alaska petroleum market",
+        ),
+        (
+            "lower 48",
+            39.828,
+            -98.579,
+            "market-region",
+            "Lower 48 US petroleum market",
+        ),
+    ]
+    .iter()
+    .find(|(needle, _, _, _, _)| lower.contains(needle))?;
+    Some((region.1, region.2, region.3, region.4.to_owned()))
+}
+
+fn major_petroleum_group(series: &str) -> bool {
+    matches!(
+        series.to_ascii_lowercase().as_str(),
+        "total motor gasoline"
+            | "finished motor gasoline"
+            | "blending components"
+            | "distillate fuel oil"
+            | "kerosene"
+            | "kerosene-type jet fuel"
+            | "residual fuel oil"
+    )
+}
+
+fn gasoline_subtype(series: &str) -> bool {
+    matches!(
+        series.to_ascii_lowercase().as_str(),
+        "reformulated" | "conventional"
+    )
+}
+
+fn unit_for(metadata: Option<&Map<String, Value>>, category: &str, series: &str) -> String {
+    let text = format!("{category} {series}").to_ascii_lowercase();
+    if text.contains("percent utilization") || text.contains("percentage") {
+        return "percent".into();
+    }
+    metadata
+        .and_then(|metadata| metadata.get("unit"))
+        .and_then(Value::as_str)
+        .unwrap_or("unknown")
+        .to_owned()
+}
+
+#[derive(Clone)]
+struct TableShape {
+    two_stub_columns: bool,
+    value_offset: usize,
+    prior_offset: usize,
+    difference_offset: usize,
+    year_ago_offset: Option<usize>,
+    percent_change_offset: Option<usize>,
+    week_percent_change_offset: Option<usize>,
+    week_ending: NaiveDate,
+}
+
+fn table_shape(headers: &csv::StringRecord) -> Option<TableShape> {
+    let two_stub_columns = headers.get(1).is_some_and(|value| value == "STUB_2");
+    let date_positions = headers
+        .iter()
+        .enumerate()
+        .filter_map(|(index, value)| {
+            NaiveDate::parse_from_str(value.trim(), "%m/%d/%y")
+                .ok()
+                .map(|date| (index, date))
+        })
+        .collect::<Vec<_>>();
+    let (value_offset, week_ending) = date_positions.first().copied()?;
+    let (prior_offset, _) = date_positions
+        .iter()
+        .copied()
+        .find(|(index, _)| *index > value_offset)?;
+    let difference_offset = headers
+        .iter()
+        .position(|value| value.trim() == "Difference")?;
+    let year_ago_offset = date_positions
+        .iter()
+        .copied()
+        .find(|(index, _)| *index > difference_offset)
+        .map(|(index, _)| index);
+    let percent_change_positions = headers
+        .iter()
+        .enumerate()
+        .filter_map(|(index, value)| {
+            value
+                .trim()
+                .eq_ignore_ascii_case("Percent Change")
+                .then_some(index)
+        })
+        .collect::<Vec<_>>();
+    let week_percent_change_offset = match (percent_change_positions.first(), year_ago_offset) {
+        (Some(percent), Some(year_ago)) if *percent < year_ago => Some(*percent),
+        _ => None,
+    };
+    let percent_change_offset = year_ago_offset.and_then(|year_ago| {
+        percent_change_positions
+            .iter()
+            .copied()
+            .find(|index| *index == year_ago + 1)
+            .or_else(|| {
+                percent_change_positions.iter().copied().find(|index| {
+                    *index > year_ago
+                        && headers
+                            .get(index - 1)
+                            .is_some_and(|value| value.trim() == "Difference")
+                })
+            })
+    });
+    Some(TableShape {
+        two_stub_columns,
+        value_offset,
+        prior_offset,
+        difference_offset,
+        year_ago_offset,
+        percent_change_offset,
+        week_percent_change_offset,
+        week_ending,
+    })
+}
+
+fn clean_series(series: &str) -> &str {
+    let trimmed = series.trim();
+    if trimmed.starts_with('(') {
+        if let Some((_, rest)) = trimmed.split_once(')') {
+            return rest.trim();
+        }
+    }
+    trimmed
+}
+
+/// Parse EIA Weekly Petroleum Status Report summary CSV tables. These files expose
+/// the latest week, prior week, year-ago comparison, and selected four-week averages
+/// with one or two leading label columns depending on the table.
+pub fn parse_eia_wpsr_table(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    metadata: Option<&Map<String, Value>>,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) {
+        return vec![];
+    }
+    // WPSR files use legacy Windows byte placeholders in unused percent columns;
+    // lossy decoding preserves otherwise valid rows instead of dropping them.
+    let text = String::from_utf8_lossy(bytes);
+    let mut reader = csv::ReaderBuilder::new()
+        .flexible(true)
+        .from_reader(text.as_bytes());
+    let Ok(headers) = reader.headers().cloned() else {
+        return vec![];
+    };
+    let Some(mut shape) = table_shape(&headers) else {
+        return vec![];
+    };
+    let mut section_index = 1usize;
+    let default_unit = metadata
+        .and_then(|metadata| metadata.get("unit"))
+        .and_then(Value::as_str)
+        .unwrap_or("unknown")
+        .to_owned();
+    let value_kind = metadata
+        .and_then(|metadata| metadata.get("valueKind"))
+        .and_then(Value::as_str)
+        .unwrap_or("energy-market-observation")
+        .to_owned();
+    let rows = reader.records().flatten().collect::<Vec<_>>();
+    let category_count = rows
+        .iter()
+        .filter_map(|row| row.get(0).map(str::trim))
+        .filter(|category| !category.is_empty() && *category != "STUB_1")
+        .collect::<std::collections::HashSet<_>>()
+        .len();
+    let multiple_categories = category_count > 1;
+    let mut entities = Vec::new();
+    let mut measure_context = String::new();
+    let mut subtype_context = String::new();
+    let mut section_context = String::new();
+    let mut label_counts = std::collections::HashMap::<String, usize>::new();
+    for row in rows {
+        if entities.len() >= limit {
+            break;
+        }
+        let Some(category_raw) = row.get(0) else {
+            continue;
+        };
+        let category = category_raw.trim();
+        if category.is_empty() {
+            continue;
+        }
+        if category == "STUB_1" {
+            let Some(next_shape) = table_shape(&row) else {
+                break;
+            };
+            shape = next_shape;
+            section_index += 1;
+            measure_context.clear();
+            subtype_context.clear();
+            continue;
+        }
+        let series = clean_series(if shape.two_stub_columns {
+            row.get(1).unwrap_or(category)
+        } else {
+            category
+        });
+        if series.is_empty() {
+            continue;
+        }
+        let current = number(row.get(shape.value_offset));
+        let prior = number(row.get(shape.prior_offset));
+        let week_change = number(row.get(shape.difference_offset));
+        let year_ago = shape
+            .year_ago_offset
+            .and_then(|index| number(row.get(index)));
+        let year_change_pct = shape
+            .percent_change_offset
+            .and_then(|index| number(row.get(index)));
+        let week_change_pct = shape
+            .week_percent_change_offset
+            .and_then(|index| number(row.get(index)));
+        if current.is_none() && prior.is_none() && week_change.is_none() {
+            continue;
+        }
+        let unit = if section_index > 1 {
+            metadata
+                .and_then(|metadata| metadata.get("flowUnit"))
+                .and_then(Value::as_str)
+                .map(str::to_owned)
+                .unwrap_or_else(|| unit_for(metadata, category, series))
+        } else {
+            unit_for(metadata, category, series)
+        };
+        let value_kind = if section_index > 1 {
+            metadata
+                .and_then(|metadata| metadata.get("flowValueKind"))
+                .and_then(Value::as_str)
+                .unwrap_or(&value_kind)
+                .to_owned()
+        } else {
+            value_kind.clone()
+        };
+        if series.starts_with("Net Imports") {
+            section_context = "Total Petroleum".to_owned();
+        } else if series.starts_with("Crude Oil Net Imports") {
+            section_context = "Crude Oil".to_owned();
+        } else if series.starts_with("Total Products Net Imports") {
+            section_context = "Total Products".to_owned();
+        }
+        let regional_detail = regional_anchor(series).is_some();
+        let repeated_flattened_export =
+            series == "Exports" && !section_context.is_empty() && !shape.two_stub_columns;
+        if major_petroleum_group(series) {
+            subtype_context.clear();
+        } else if gasoline_subtype(series) {
+            subtype_context = series.to_owned();
+        }
+        if regional_detail {
+        } else {
+            measure_context = series.to_owned();
+        }
+        let mut label = if repeated_flattened_export {
+            format!("{section_context} {series}")
+        } else if regional_detail && !measure_context.is_empty() && measure_context != series {
+            format!("{measure_context} {series}")
+                .split_whitespace()
+                .collect::<Vec<_>>()
+                .join(" ")
+        } else if !regional_detail
+            && !subtype_context.is_empty()
+            && !gasoline_subtype(series)
+            && !major_petroleum_group(series)
+        {
+            format!("{subtype_context} {series}")
+        } else {
+            series.to_owned()
+        };
+        if multiple_categories
+            && !label
+                .to_ascii_lowercase()
+                .contains(&category.to_ascii_lowercase())
+        {
+            label = format!("{label} - {category}");
+        }
+        let occurrence = label_counts.entry(label.clone()).or_insert(0);
+        *occurrence += 1;
+        if *occurrence > 1 {
+            label = format!("{label} (component {occurrence})");
+        }
+        let anchor = regional_anchor(series).or_else(|| {
+            infer_locations(series).first().map(|location| {
+                (
+                    location.latitude,
+                    location.longitude,
+                    "country",
+                    location.name.clone(),
+                )
+            })
+        });
+        let mut entity = entity_with_context(
+            format!("{}-{}", slug(&label), shape.week_ending),
+            plugin_id,
+            context,
+            approximate_release_time(shape.week_ending),
+            label.clone(),
+        );
+        if let Some((latitude, longitude, _, _)) = anchor {
+            entity.latitude = latitude;
+            entity.longitude = longitude;
+        }
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("energy-inventory-observation"));
+        properties.insert(
+            "reportWeekEnding".into(),
+            json!(shape.week_ending.to_string()),
+        );
+        properties.insert("tableSection".into(), json!(section_index));
+        properties.insert("category".into(), json!(category));
+        properties.insert("series".into(), json!(series));
+        properties.insert("measureContext".into(), json!(measure_context));
+        properties.insert("subtypeContext".into(), json!(subtype_context));
+        properties.insert("value".into(), json!(current));
+        properties.insert("unit".into(), json!(unit));
+        properties.insert("packageDefaultUnit".into(), json!(default_unit));
+        properties.insert("valueKind".into(), json!(value_kind));
+        properties.insert("priorWeekValue".into(), json!(prior));
+        properties.insert("weekOverWeekChange".into(), json!(week_change));
+        properties.insert("weekOverWeekChangePct".into(), json!(week_change_pct));
+        properties.insert("yearAgoValue".into(), json!(year_ago));
+        properties.insert("yearOverYearChangePct".into(), json!(year_change_pct));
+        properties.insert(
+            "keyLevels".into(),
+            json!([
+                {"type":"current-week","label":"Current week","value":current},
+                {"type":"prior-week","label":"Prior week","value":prior},
+                {"type":"year-ago","label":"Year ago","value":year_ago},
+            ]),
+        );
+        let momentum = match week_change {
+            Some(change) if change > 0.0 => "rising",
+            Some(change) if change < 0.0 => "falling",
+            Some(_) => "flat",
+            None => "unknown",
+        };
+        properties.insert("marketStructureAnalysis".into(), json!({
+            "alias":"MSA",
+            "scope":"weekly energy fundamentals",
+            "weeklyMomentum":momentum,
+            "weekOverWeekChange":week_change,
+            "yearOverYearChangePct":year_change_pct,
+            "interpretation":"Weekly EIA inventory/flow observations are fundamental inputs for energy trading and correlation; they are not intraday prices."
+        }));
+        properties.insert("timestampMeaning".into(), json!("Approximate Weekly Petroleum Status Report publication time (normally Wednesday 10:30am US Eastern after the report week); reportWeekEnding is the authoritative observation date."));
+        if let Some((_, _, kind, name)) = anchor {
+            properties.insert("locationName".into(), json!(name));
+            properties.insert("locationType".into(), json!(kind));
+            properties.insert(
+                "isEventLocation".into(),
+                json!(matches!(kind, "padd" | "padd-subdistrict" | "storage-hub")),
+            );
+            properties.insert("geographicMeaning".into(), json!(if kind == "country" {
+                "Coordinates identify the named country origin/location associated with the trade or production row, not a discrete physical event."
+            } else if matches!(kind, "market-region" | "multi-padd-aggregate") {
+                "Coordinates are a representative point for a broad multi-region petroleum market aggregate, not a discrete physical event or precise storage location."
+            } else {
+                "Coordinates represent the petroleum market region or storage hub named by the EIA row."
+            }));
+        } else {
+            properties.insert("isEventLocation".into(), json!(false));
+            properties.insert(
+                "geographicMeaning".into(),
+                json!("National or aggregate row anchored to the configured energy-market hub."),
+            );
+        }
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:eia-wpsr"));
+            keys.push(json!(format!("energy-series:{}", slug(series))));
+            keys.push(json!(format!("energy-category:{}", slug(category))));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn context() -> SourceContext {
+        SourceContext {
+            latitude: 35.985,
+            longitude: -96.767,
+            anchor_label: "Cushing".into(),
+            theme: "energy".into(),
+            asset_class: "energy-commodity".into(),
+            keywords: vec!["crude-oil".into()],
+            related_layers: vec![],
+        }
+    }
+
+    #[test]
+    fn parses_one_stub_inventory_rows() {
+        let csv = b"STUB_1,11/20/26,11/13/26,Difference,11/21/25,Percent Change\nCrude Oil,692.371,694.158,-1.786,838.353,-17.4\nCushing,25.613,26.147,-0.534,21.753,17.7\n";
+        let mut metadata = Map::new();
+        metadata.insert("unit".into(), json!("million barrels"));
+        metadata.insert("valueKind".into(), json!("inventory-stock"));
+        let entities = parse_eia_wpsr_table(csv, "test.energy", &context(), Some(&metadata), 10);
+        assert_eq!(entities.len(), 2);
+        assert_eq!(entities[0].properties["value"], json!(692.371));
+        assert_eq!(
+            entities[1].properties["locationName"],
+            json!("Cushing Oklahoma")
+        );
+        assert_eq!(entities[1].latitude, 35.985);
+    }
+
+    #[test]
+    fn parses_two_stub_flow_rows() {
+        let csv = b"STUB_1,STUB_2,11/20/26,11/13/26,Difference,11/21/25,Percent Change\nRefiner Inputs and Utilization ,Gulf Coast (PADD 3),\"9,787\",\"9,420\",368,\"9,110\",7.4\n";
+        let mut metadata = Map::new();
+        metadata.insert("unit".into(), json!("thousand barrels per day"));
+        let entities = parse_eia_wpsr_table(csv, "test.energy", &context(), Some(&metadata), 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].properties["value"], json!(9787.0));
+        assert_eq!(
+            entities[0].properties["locationName"],
+            json!("Gulf Coast PADD 3")
+        );
+    }
+    #[test]
+    fn keeps_latin1_placeholder_rows() {
+        let csv = b"STUB_1,11/20/26,11/13/26,Difference,11/21/25,Percent Change\nTotal Products Net Imports,\"-6,551\",\"-5,647\",-904,\"-6,033\",\"\x96 \x96\"\nImports,\"1,381\",\"1,729\",-348,\"1,699\",-18.7\n";
+        let entities = parse_eia_wpsr_table(csv, "test.energy", &context(), None, 10);
+        assert_eq!(entities.len(), 2);
+        assert_eq!(entities[0].properties["value"], json!(-6551.0));
+    }
+    #[test]
+    fn honors_table_one_percent_change_column_order() {
+        let csv = b"STUB_1,11/20/26,11/13/26,Difference,Percent Change,11/21/25,Difference,Percent Change\nCrude Oil,692.371,694.158,-1.786,-0.3,838.353,-145.982,-17.4\n";
+        let entities = parse_eia_wpsr_table(csv, "test.energy", &context(), None, 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].properties["yearAgoValue"], json!(838.353));
+        assert_eq!(
+            entities[0].properties["yearOverYearChangePct"],
+            json!(-17.4)
+        );
+        assert_eq!(entities[0].properties["weekOverWeekChangePct"], json!(-0.3));
+    }
+    #[test]
+    fn parses_repeated_table_sections_with_flow_units() {
+        let csv = b"STUB_1,11/20/26,11/13/26,Difference,Percent Change,11/21/25,Difference,Percent Change\nCrude Oil,692.371,694.158,-1.786,-0.3,838.353,-145.982,-17.4\nSTUB_1,STUB_2,11/20/26,11/13/26,Difference,11/21/25,Difference\nCrude Oil Supply,(1) Domestic Production,\"14,065\",\"14,032\",33,\"13,814\",251\n";
+        let mut metadata = Map::new();
+        metadata.insert("unit".into(), json!("million barrels"));
+        metadata.insert("flowUnit".into(), json!("thousand barrels per day"));
+        metadata.insert("flowValueKind".into(), json!("supply-demand-flow"));
+        let entities = parse_eia_wpsr_table(csv, "test.energy", &context(), Some(&metadata), 10);
+        assert_eq!(entities.len(), 2);
+        assert_eq!(
+            entities[1].label,
+            Some("Domestic Production - Crude Oil Supply".into())
+        );
+        assert_eq!(entities[1].properties["value"], json!(14065.0));
+        assert_eq!(
+            entities[1].properties["unit"],
+            json!("thousand barrels per day")
+        );
+        assert_eq!(entities[1].properties["tableSection"], json!(2));
+    }
+}

@@ -330,6 +330,28 @@ def sec_current_filings_source(id_, name, form_type, description, keywords, rela
     )
 
 
+
+
+def eia_wpsr_source(id_, name, table, description, anchor_label, latitude, longitude,
+                    keywords, related_layers, unit, value_kind, max_entities=30,
+                    color="#fb923c"):
+    source = contextualize(
+        manifest(
+            id_, name, description, "energy",
+            f"https://ir.eia.gov/wpsr/table{table}.csv", "eia-wpsr-table", 21600000,
+            color, max_entities,
+            headers={"user-agent": "Mozilla/5.0", "accept": "text/csv,text/plain,*/*"},
+            homepage="https://www.eia.gov/petroleum/supply/weekly/",
+            license_name="US EIA public data",
+        ),
+        anchor_label, latitude, longitude, "energy-inventories", "energy-commodity",
+        keywords, related_layers,
+    )
+    source["x-wwv-source"]["unit"] = unit
+    source["x-wwv-source"]["valueKind"] = value_kind
+    return source
+
+
 NEWS_AND_TRADING_SOURCES = [
     manifest(
         "earth.gdelt-global-news-events", "GDELT Global Geolocated News Events",
@@ -934,6 +956,25 @@ SEC_CURRENT_FILINGS_SOURCES = [
     sec_current_filings_source("earth.sec-current-s1-registrations", "SEC Current S-1 Registration Filings", "S-1", "Near-real-time SEC EDGAR S-1 registration statements for IPO, listing, and capital-markets pipeline correlation.", ["SEC", "S-1", "IPO", "capital-markets"], ["earth.sec-current-8k-events", "earth.options-sp500-spy"], 900000, "#93c5fd"),
 ]
 NEWS_AND_TRADING_SOURCES.extend(SEC_CURRENT_FILINGS_SOURCES)
+
+
+EIA_WPSR_SOURCES = [
+    eia_wpsr_source("earth.eia-weekly-petroleum-balance", "EIA Weekly Petroleum Balance", 1, "Weekly EIA petroleum balance covering crude, SPR, gasoline, distillate and total inventories plus domestic production, crude supply, other supply, trade, adjustments, and products supplied with week/year comparisons.", "Cushing Oklahoma energy hub", 35.985, -96.767, ["oil", "inventories", "SPR", "energy", "commodities"], ["earth.keylevels-wti-crude", "earth.cftc-wti-crude-positioning", "earth.options-crude-uso"], "million barrels", "inventory-stock", 60),
+    eia_wpsr_source("earth.eia-weekly-refinery-activity", "EIA Weekly Refinery Activity", 2, "Weekly EIA refinery inputs, gross inputs, operable capacity, and utilization by US PADD region for crude/refined-product supply correlation.", "Gulf Coast refining hub", 29.760, -95.363, ["refining", "crude-oil", "gasoline", "distillate", "energy"], ["earth.keylevels-wti-crude", "earth.options-energy-xle", "earth.eia-weekly-petroleum-balance"], "thousand barrels per day", "refinery-flow", 70),
+    eia_wpsr_source("earth.eia-weekly-gasoline-production", "EIA Weekly Gasoline Production", 3, "Weekly EIA motor gasoline refinery/net production by US PADD region and gasoline type for fuel-supply trading correlation.", "Gulf Coast refining hub", 29.760, -95.363, ["gasoline", "refining", "fuel", "energy"], ["earth.eia-weekly-refinery-activity", "earth.eia-weekly-gasoline-stocks"], "thousand barrels per day", "production-flow", 45),
+    eia_wpsr_source("earth.eia-weekly-crude-stocks", "EIA Weekly Crude Oil Stocks", 4, "Weekly EIA commercial, SPR, Cushing, and PADD-level crude-oil stocks with week/week and year/year inventory changes.", "Cushing Oklahoma energy hub", 35.985, -96.767, ["crude-oil", "inventories", "Cushing", "energy"], ["earth.keylevels-wti-crude", "earth.cftc-combined-wti-positioning", "earth.options-crude-uso"], "million barrels", "inventory-stock", 25),
+    eia_wpsr_source("earth.eia-weekly-gasoline-stocks", "EIA Weekly Gasoline Stocks", 5, "Weekly EIA motor gasoline inventories by US PADD region and gasoline type for refined-product supply/demand correlation.", "New York Harbor refined-products hub", 40.706, -74.011, ["gasoline", "inventories", "fuel", "energy"], ["earth.eia-weekly-gasoline-production", "earth.options-energy-xle"], "million barrels", "inventory-stock", 40),
+    eia_wpsr_source("earth.eia-weekly-distillate-stocks", "EIA Weekly Distillate Fuel Stocks", 6, "Weekly EIA distillate fuel-oil inventories by US PADD region and sulfur category for diesel/heating-oil supply correlation.", "New York Harbor refined-products hub", 40.706, -74.011, ["distillate", "diesel", "heating-oil", "inventories", "energy"], ["earth.keylevels-wti-crude", "earth.eia-weekly-refinery-activity"], "million barrels", "inventory-stock", 40),
+    eia_wpsr_source("earth.eia-weekly-petroleum-trade", "EIA Weekly Petroleum Trade Flows", 7, "Weekly EIA petroleum/crude import, export, and net-import flow estimates by product and US PADD region for seaborne energy-trading correlation.", "Houston energy trading hub", 29.760, -95.363, ["oil-imports", "oil-exports", "shipping", "energy", "commodities"], ["earth.digitraffic-ais-vessels", "earth.hellenic-shipping-news", "earth.keylevels-wti-crude"], "thousand barrels per day", "trade-flow", 35),
+    eia_wpsr_source("earth.eia-weekly-crude-import-origins", "EIA Weekly Crude Import Origins", 8, "Weekly EIA crude-oil imports by country of origin with current/prior/year-ago flow comparisons for supply-chain and geopolitical correlation.", "Houston energy trading hub", 29.760, -95.363, ["crude-imports", "oil", "geopolitics", "shipping", "energy"], ["earth.eia-weekly-petroleum-trade", "earth.gdelt-global-news-events", "earth.keylevels-wti-crude"], "thousand barrels per day", "import-flow", 25),
+]
+for source in EIA_WPSR_SOURCES:
+    if source["id"] == "earth.eia-weekly-petroleum-balance":
+        source["x-wwv-source"]["flowUnit"] = "thousand barrels per day"
+        source["x-wwv-source"]["flowValueKind"] = "supply-demand-flow"
+
+NEWS_AND_TRADING_SOURCES.extend(EIA_WPSR_SOURCES)
+
 
 
 

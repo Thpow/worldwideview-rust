@@ -1,4 +1,5 @@
 pub mod cftc;
+mod energy;
 pub mod external;
 pub mod fred;
 pub mod gdelt;

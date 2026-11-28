@@ -1,0 +1,64 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "eia-wpsr-table",
+    "headers": {
+      "accept": "text/csv,text/plain,*/*",
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://ir.eia.gov/wpsr/table5.csv"
+  },
+  "description": "Weekly EIA motor gasoline inventories by US PADD region and gasoline type for refined-product supply/demand correlation.",
+  "format": "declarative",
+  "id": "earth.eia-weekly-gasoline-stocks",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "EIA Weekly Gasoline Stocks",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 40
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York Harbor refined-products hub",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "energy-commodity",
+    "correlationKeywords": [
+      "gasoline",
+      "inventories",
+      "fuel",
+      "energy"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.eia.gov/petroleum/supply/weekly/",
+    "license": "US EIA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.eia-weekly-gasoline-production",
+      "earth.options-energy-xle"
+    ],
+    "theme": "energy-inventories",
+    "unit": "million barrels",
+    "updateStrategy": "poll",
+    "valueKind": "inventory-stock"
+  }
+}

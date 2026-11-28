@@ -693,7 +693,7 @@ fn render_timeline(state: &FrontendState) {
             .active_element()
             .is_none_or(|active| active.id() != "timelineTrack")
         {
-            track.set_value(&format!("{:.0}", progress * 1000.0));
+            track.set_value(&progress.to_string());
         }
     }
     if let Some(track) = document().get_element_by_id("timelineHighlightTrack") {
@@ -1483,8 +1483,7 @@ fn wire_timeline(state: &Rc<RefCell<FrontendState>>) {
         let oninput = Closure::<dyn FnMut()>::new(move || {
             let fraction = timeline_input("timelineTrack")
                 .and_then(|track| track.value().parse::<f64>().ok())
-                .unwrap_or(1000.0)
-                / 1000.0;
+                .unwrap_or(1.0);
             let mut borrowed = control_state.borrow_mut();
             let start = borrowed.store.time_range.start.timestamp_millis();
             let end = borrowed.store.time_range.end.timestamp_millis();

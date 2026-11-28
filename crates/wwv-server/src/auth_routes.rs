@@ -1381,9 +1381,10 @@ async fn ensure_initial_admin_seeded(state: &AppState, edition: wwv_core::Editio
 async fn setup_status(
     State(state): State<AppState>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    let edition = std::env::var("WWV_EDITION").unwrap_or_else(|_| "local".into());
-    ensure_initial_admin_seeded(&state, resolve_server_edition()).await;
-    let needs_setup = if state.demo_mode {
+    let server_edition = resolve_server_edition();
+    let edition = server_edition.as_str();
+    ensure_initial_admin_seeded(&state, server_edition).await;
+    let needs_setup = if server_edition == wwv_core::Edition::Demo {
         false
     } else {
         let Some(db) = state.database.as_ref() else {
@@ -1402,7 +1403,8 @@ async fn setup_status(
     Ok(Json(json!({
         "needsSetup": needs_setup,
         "edition": edition,
-        "pluginManagementEnabled": !state.demo_mode,
+        "pluginManagementEnabled": server_edition != wwv_core::Edition::Demo
+            || configured_admin_password().is_some(),
     })))
 }
 

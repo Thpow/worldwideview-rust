@@ -391,6 +391,14 @@ function extrapolatePrimitive(item, nowMs) {
   Cesium.Cartesian3.multiplyByScalar(item.velocityVector, dtSec, scratchDisplacement);
   Cesium.Cartesian3.add(item.basePosition, scratchDisplacement, item.posRef);
   item.primitive.position = item.posRef;
+  if (item.promotedModel && !item.promotedModel.isDestroyed?.()) {
+    item.promotedModel.modelMatrix = buildModelMatrix(
+      item.posRef,
+      entity.heading || 0,
+      item.options?.modelScale || 1.0,
+      item.options?.modelHeadingOffset || 0,
+    );
+  }
   const label = labelRendered.get(item.key);
   if (label) label.position = item.posRef;
 }

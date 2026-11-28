@@ -1913,6 +1913,7 @@ pub fn parse_isone_dispatch_fuel_mix(
 #[derive(Clone)]
 struct ReliabilityForecastRow {
     timestamp: DateTime<Utc>,
+    forecast_date: String,
     hour_ending: String,
     region: String,
     demand_mw: f64,
@@ -1982,6 +1983,7 @@ pub fn parse_isone_reliability_load_forecast(
         };
         let row = ReliabilityForecastRow {
             timestamp,
+            forecast_date: fields[1].to_owned(),
             hour_ending: fields[2].to_owned(),
             region: fields[3].to_owned(),
             demand_mw,
@@ -2302,6 +2304,14 @@ T,5 lines
         );
         assert_eq!(entities[0].properties["horizonHighMw"], json!(2490.0));
         assert_eq!(entities[0].properties["horizonLowMw"], json!(2400.0));
+        assert_eq!(
+            entities[0].properties["peakForecastDate"],
+            json!("11/28/2026")
+        );
+        assert_eq!(
+            entities[0].properties["troughForecastDate"],
+            json!("11/28/2026")
+        );
     }
 
     #[test]

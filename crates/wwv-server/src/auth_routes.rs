@@ -100,6 +100,18 @@ async fn sign_in_email(
 ) -> Result<(StatusCode, [(header::HeaderName, String); 1], Json<Value>), (StatusCode, Json<Value>)>
 {
     let db = database(&state)?;
+    if resolve_server_edition() == wwv_core::Edition::Demo {
+        if let Some(secret) = std::env::var("WWV_DEMO_ADMIN_SECRET")
+            .ok()
+            .map(|value| value.trim().to_owned())
+            .filter(|value| !value.is_empty())
+        {
+            if let Err(error) = wwv_persistence::seed_demo_admin_if_needed(db.pool(), &secret).await
+            {
+                tracing::warn!(%error, "demo admin seeding failed");
+            }
+        }
+    }
     let user_id = authenticate_password(db.pool(), &body.email, &body.password)
         .await
         .map_err(|_| {

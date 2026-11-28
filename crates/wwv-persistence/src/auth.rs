@@ -375,6 +375,46 @@ pub async fn seed_initial_admin(
     Ok(true)
 }
 
+/// Demo login-page seeding translated from upstream `seedDemoAdminIfNeeded`.
+/// Unlike generic first-run setup, this is keyed by the fixed demo admin email
+/// and uses only the legacy demo-secret environment variable.
+pub async fn seed_demo_admin_if_needed(
+    pool: &PgPool,
+    password: &str,
+) -> Result<bool, CredentialError> {
+    const EMAIL: &str = "admin@worldwideview.local";
+    let exists =
+        sqlx::query_scalar::<_, bool>(r#"SELECT EXISTS(SELECT 1 FROM "user" WHERE email=$1)"#)
+            .bind(EMAIL)
+            .fetch_one(pool)
+            .await?;
+    if exists {
+        return Ok(false);
+    }
+    let password_hash = bcrypt::hash(password, bcrypt::DEFAULT_COST)?;
+    let user_id = Uuid::new_v4().to_string();
+    let account_id = Uuid::new_v4().to_string();
+    let mut tx = pool.begin().await?;
+    sqlx::query(
+        r#"INSERT INTO "user" (id,name,email,"emailVerified",role) VALUES ($1,'Demo Admin',$2,false,'demo-admin')"#,
+    )
+    .bind(&user_id)
+    .bind(EMAIL)
+    .execute(&mut *tx)
+    .await?;
+    sqlx::query(
+        r#"INSERT INTO account (id,"userId","accountId","providerId",password) VALUES ($1,$2,$3,'credential',$4)"#,
+    )
+    .bind(account_id)
+    .bind(&user_id)
+    .bind(EMAIL)
+    .bind(password_hash)
+    .execute(&mut *tx)
+    .await?;
+    tx.commit().await?;
+    Ok(true)
+}
+
 pub async fn create_user_with_password(
     pool: &PgPool,
     name: &str,

@@ -778,7 +778,10 @@ pub fn parse_eia_natgas_storage(
                 {"type":"five-year-average","label":"Five-year average","value":five_year_average},
             ]),
         );
-        let flow_state = match net_change {
+        // Implied flow excludes reportable reclassifications, so it is the
+        // correct physical injection/withdrawal direction when both values exist.
+        let flow_basis = implied_flow.or(net_change);
+        let flow_state = match flow_basis {
             Some(change) if change > 0.0 => "injection",
             Some(change) if change < 0.0 => "withdrawal",
             Some(_) => "unchanged",
@@ -788,12 +791,13 @@ pub fn parse_eia_natgas_storage(
             "alias":"MSA",
             "scope":"weekly natural-gas fundamentals",
             "storageFlowState":flow_state,
+            "storageFlowBasis":flow_basis,
             "netChangeBcf":net_change,
             "impliedFlowBcf":implied_flow,
             "storageVsFiveYearAverageBcf":storage_vs_average,
             "yearOverYearChangePct":year_change_pct,
             "fiveYearAverageChangePct":five_year_change_pct,
-            "interpretation":"Weekly EIA gas storage observations are fundamental inputs for natural-gas trading and weather/news correlation; negative net change denotes withdrawals and positive net change denotes injections."
+            "interpretation":"Weekly EIA gas storage observations are fundamental inputs for natural-gas trading and weather/news correlation; negative implied flow denotes withdrawals and positive implied flow denotes injections; net change can differ because of reportable reclassifications."
         }));
         properties.insert("timestampMeaning".into(), json!("Approximate Weekly Natural Gas Storage Report release time using EIA's 10:30am US Eastern standard Thursday/Friday slot and noon holiday-alternate weekday schedule; reportWeekEnding is the authoritative observation date."));
         if let Some((_, _, kind, location_name)) = anchor {
@@ -958,6 +962,32 @@ Refiner Inputs and Utilization ,Gulf Coast (PADD 3),99.0,98.0,1.0,96.0,3.1
         );
         assert_eq!(entities[1].latitude, 32.0);
         assert_eq!(entities[1].longitude, -97.0);
+    }
+
+    #[test]
+    fn natgas_flow_direction_uses_implied_flow_over_reclassified_net_change() {
+        let payload = br#"{
+            "release_date":"2026-Dec-03 00:00:00",
+            "current_week":"2026-11-27",
+            "series":[{
+                "series_id":"test",
+                "name":"east region",
+                "units":"billion cubic feet",
+                "unitsshort":"bcf",
+                "calculated":{"net_change":5,"implied_flow":-3},
+                "data":[["2026-11-27",900],["2026-11-20",895],["2025-11-27",850]]
+            }]
+        }"#;
+        let entities = parse_eia_natgas_storage(payload, "test.energy", &context(), 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(
+            entities[0].properties["marketStructureAnalysis"]["storageFlowState"],
+            json!("withdrawal")
+        );
+        assert_eq!(
+            entities[0].properties["marketStructureAnalysis"]["storageFlowBasis"],
+            json!(-3.0)
+        );
     }
 
     #[test]

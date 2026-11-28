@@ -1,5 +1,7 @@
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
-use chrono::{Datelike, NaiveDate, Timelike, Utc};
+#[cfg(test)]
+use chrono::Timelike;
+use chrono::{Datelike, NaiveDate, Utc};
 use serde_json::{json, Value};
 use wwv_core::GeoEntity;
 

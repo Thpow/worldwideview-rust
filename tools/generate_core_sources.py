@@ -352,6 +352,23 @@ def eia_wpsr_source(id_, name, table, description, anchor_label, latitude, longi
     return source
 
 
+def eia_natgas_storage_source():
+    return contextualize(
+        manifest(
+            "earth.eia-weekly-natural-gas-storage", "EIA Weekly Natural Gas Storage",
+            "Official EIA Weekly Natural Gas Storage Report observations by Lower-48 and regional storage geography, including current stocks, prior-week/year-ago/five-year-average levels, net injections or withdrawals, implied flows, storage surpluses/deficits, key levels, and market-structure analysis for natural-gas trading correlation.",
+            "energy", "https://ir.eia.gov/ngs/wngsr.json", "eia-natural-gas-storage", 21600000,
+            "#fb923c", 8,
+            headers={"user-agent": "Mozilla/5.0", "accept": "application/json,text/plain,*/*"},
+            homepage="https://ir.eia.gov/ngs/ngs.html",
+            license_name="US EIA public data",
+        ),
+        "Lower 48 US natural-gas market", 39.828, -98.579, "energy-storage", "energy-commodity",
+        ["natural-gas", "storage", "energy", "inventories", "weather-demand"],
+        ["earth.keylevels-natural-gas", "earth.options-natural-gas-ung", "earth.cftc-combined-naturalgas-positioning", "earth.eia-today-energy"],
+    )
+
+
 NEWS_AND_TRADING_SOURCES = [
     manifest(
         "earth.gdelt-global-news-events", "GDELT Global Geolocated News Events",
@@ -974,6 +991,7 @@ for source in EIA_WPSR_SOURCES:
         source["x-wwv-source"]["flowValueKind"] = "supply-demand-flow"
 
 NEWS_AND_TRADING_SOURCES.extend(EIA_WPSR_SOURCES)
+NEWS_AND_TRADING_SOURCES.append(eia_natgas_storage_source())
 
 
 

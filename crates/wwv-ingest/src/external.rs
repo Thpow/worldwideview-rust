@@ -1,5 +1,5 @@
 use crate::cftc::{parse_cftc_cot, parse_cftc_socrata};
-use crate::energy::parse_eia_wpsr_table;
+use crate::energy::{parse_eia_natgas_storage, parse_eia_wpsr_table};
 use crate::fred::parse_fred_series;
 use crate::gdelt::parse_gdelt_events;
 use crate::market_microstructure::{
@@ -273,6 +273,17 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
         })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_treasury_yield_curve(bytes, &plugin_id, &context))
+        }));
+    }
+
+    if format == "eia-natural-gas-storage" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "eia-natural-gas-storage sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_eia_natgas_storage(bytes, &plugin_id, &context, limit))
         }));
     }
 

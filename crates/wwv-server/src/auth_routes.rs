@@ -805,15 +805,7 @@ async fn sign_out(
 ) -> Result<Response, (StatusCode, Json<Value>)> {
     let db = database(&state)?;
     if let Some(token) = session_token_from_headers(&headers, state.secure_cookies) {
-        delete_session_by_token(db.pool(), &token)
-            .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "SESSION_DELETE_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+        delete_session_by_token(db.pool(), &token).await.ok();
     }
     let clear = format!(
         "{}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0{}",

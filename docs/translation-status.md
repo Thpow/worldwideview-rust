@@ -272,6 +272,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - MCP relay edge parity now includes demo guards and upstream 36-character request-id validation/error separation.
 - Oversized MCP tool results now follow upstream relay rejection status semantics.
 - MCP catalog validation errors now preserve upstream field-specific response messages.
+- MCP invocation polling now enforces upstream tier-aware per-key/user Redis sliding-window budgets with retry-after responses.
 
 ## Known parity gaps
 

@@ -26,7 +26,7 @@ use crate::ws::stream_events;
 use axum::extract::{Path, Query, State};
 use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
 use axum::response::sse::{Event, Sse};
-use axum::response::Json;
+use axum::response::{IntoResponse, Json, Response};
 use axum::routing::{get, post};
 use axum::Router;
 use chrono::Utc;
@@ -780,6 +780,7 @@ fn catalog_body_error(body: &Value) -> Option<&'static str> {
     None
 }
 
+#[cfg(test)]
 fn catalog_body_valid(body: &Value) -> bool {
     body.get("tools").is_some_and(Value::is_array)
         && body
@@ -889,37 +890,104 @@ async fn read_mcp_catalog(
     (StatusCode::OK, Json(json!({"catalog":catalog})))
 }
 
+fn mcp_invocation_budget(tier: &str) -> (usize, i64) {
+    let window_ms = std::env::var("MCP_INVOCATIONS_WINDOW_MS")
+        .ok()
+        .and_then(|value| value.parse::<i64>().ok())
+        .filter(|value| *value > 0)
+        .unwrap_or(60_000);
+    let env_name = match tier.to_ascii_lowercase().as_str() {
+        "basic" => "MCP_INVOCATIONS_BASIC_MAX",
+        "pro" => "MCP_INVOCATIONS_PRO_MAX",
+        _ => "MCP_INVOCATIONS_FREE_MAX",
+    };
+    let default = match env_name {
+        "MCP_INVOCATIONS_BASIC_MAX" => 300,
+        "MCP_INVOCATIONS_PRO_MAX" => 1_200,
+        _ => 100,
+    };
+    let max_requests = std::env::var(env_name)
+        .ok()
+        .and_then(|value| value.parse::<usize>().ok())
+        .filter(|value| *value > 0)
+        .unwrap_or(default);
+    (max_requests, window_ms)
+}
+
+async fn resolve_invocation_tier(state: &AppState, user_id: &str) -> String {
+    let Some(database) = state.database.as_ref() else {
+        return "free".into();
+    };
+    sqlx::query_scalar::<_, String>(
+        r#"SELECT t.tier FROM member m
+           JOIN org_tiers t ON t."organizationId" = m."organizationId"
+           WHERE m."userId" = $1
+           ORDER BY m."createdAt" ASC
+           LIMIT 1"#,
+    )
+    .bind(user_id)
+    .fetch_optional(database.pool())
+    .await
+    .ok()
+    .flatten()
+    .unwrap_or_else(|| "free".into())
+}
+
 async fn drain_mcp_invocations(
     State(state): State<AppState>,
     headers: HeaderMap,
     Query(query): Query<std::collections::HashMap<String, String>>,
-) -> (StatusCode, Json<Value>) {
+) -> Response {
     if state.demo_mode {
         return (
             StatusCode::FORBIDDEN,
             Json(json!({"error":"MCP is not available in demo mode"})),
-        );
+        )
+            .into_response();
     }
-    let Some((user_id, _key_id)) = authenticate_request(&state, &headers).await else {
+    let Some((user_id, key_id)) = authenticate_request(&state, &headers).await else {
         return (
             StatusCode::UNAUTHORIZED,
             Json(json!({"error":"Unauthorized"})),
-        );
+        )
+            .into_response();
     };
+    let identity = key_id
+        .as_ref()
+        .map(|id| format!("key:{id}"))
+        .unwrap_or_else(|| format!("user:{user_id}"));
+    let tier = resolve_invocation_tier(&state, &user_id).await;
+    let (limit, window_ms) = mcp_invocation_budget(&tier);
+    if let Some((false, retry_after_ms)) = state
+        .redis_sliding_window(&format!("mcp:invocations:{identity}"), limit, window_ms)
+        .await
+    {
+        return (
+            StatusCode::TOO_MANY_REQUESTS,
+            [(
+                header::RETRY_AFTER,
+                ((retry_after_ms + 999) / 1000).to_string(),
+            )],
+            Json(json!({"error":"Too many requests","retryAfterMs":retry_after_ms})),
+        )
+            .into_response();
+    }
     let Some(session_id) = query.get("sessionId") else {
         return (
             StatusCode::BAD_REQUEST,
             Json(json!({"error":"invalid sessionId"})),
-        );
+        )
+            .into_response();
     };
     if !valid_session_id(session_id) {
         return (
             StatusCode::BAD_REQUEST,
             Json(json!({"error":"invalid sessionId"})),
-        );
+        )
+            .into_response();
     }
     let invocations = state.drain_tool_invocations(&user_id, session_id).await;
-    (StatusCode::OK, Json(json!({"invocations":invocations})))
+    (StatusCode::OK, Json(json!({"invocations":invocations}))).into_response()
 }
 
 async fn write_mcp_result(

@@ -1,7 +1,9 @@
 use crate::caiso::parse_caiso_lmp;
 use crate::cboe::parse_cboe_daily_options_statistics;
 use crate::cftc::{parse_cftc_cot, parse_cftc_socrata};
-use crate::elexon::{parse_elexon_market_index, parse_elexon_system_prices};
+use crate::elexon::{
+    parse_elexon_generation_mix, parse_elexon_market_index, parse_elexon_system_prices,
+};
 use crate::energy::{parse_eia_natgas_storage, parse_eia_wpsr_table};
 use crate::finra::parse_finra_short_volume;
 use crate::fred::parse_fred_series;
@@ -335,6 +337,19 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_elexon_system_prices(
+                bytes, &plugin_id, &context, limit,
+            ))
+        }));
+    }
+
+    if format == "elexon-generation-mix" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "elexon-generation-mix sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_elexon_generation_mix(
                 bytes, &plugin_id, &context, limit,
             ))
         }));

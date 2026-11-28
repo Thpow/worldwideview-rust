@@ -158,17 +158,25 @@ impl HttpSource {
         }))
     }
 
-    async fn fetch_elexon_system_prices_bytes(&self) -> Result<Vec<u8>, IngestError> {
-        let mut date = London
-            .from_utc_datetime(&Utc::now().naive_utc())
-            .date_naive();
+    async fn fetch_elexon_json_with_fallback(
+        &self,
+        placeholder: &str,
+        use_london_settlement_date: bool,
+    ) -> Result<Vec<u8>, IngestError> {
+        let generation_payload = placeholder == "{elexon-publish-date}";
+        let mut date = if use_london_settlement_date {
+            London
+                .from_utc_datetime(&Utc::now().naive_utc())
+                .date_naive()
+        } else {
+            Utc::now().date_naive()
+        };
         let mut empty_fallback = None;
         let mut last_error = None;
         for _ in 0..3 {
-            let url = self.url.replace(
-                "{elexon-settlement-date}",
-                &date.format("%Y-%m-%d").to_string(),
-            );
+            let url = self
+                .url
+                .replace(placeholder, &date.format("%Y-%m-%d").to_string());
             match self.fetch_bytes(&url).await {
                 Ok(bytes) => {
                     let has_rows = serde_json::from_slice::<Value>(&bytes)
@@ -176,10 +184,12 @@ impl HttpSource {
                         .and_then(|payload| payload.get("data").cloned())
                         .and_then(|data| data.as_array().map(|rows| !rows.is_empty()))
                         .unwrap_or(false);
-                    if has_rows {
+                    let usable_for_date = !generation_payload
+                        || elexon_generation_payload_has_rows_for_date(&bytes, date);
+                    if has_rows && usable_for_date {
                         return Ok(bytes);
                     }
-                    if empty_fallback.is_none() {
+                    if empty_fallback.is_none() && !has_rows {
                         empty_fallback = Some(bytes);
                     }
                 }
@@ -191,8 +201,18 @@ impl HttpSource {
             return Ok(bytes);
         }
         Err(last_error.unwrap_or_else(|| {
-            IngestError::Malformed("no recent Elexon system-price data was available".into())
+            IngestError::Malformed("no recent Elexon data was available".into())
         }))
+    }
+
+    async fn fetch_elexon_system_prices_bytes(&self) -> Result<Vec<u8>, IngestError> {
+        self.fetch_elexon_json_with_fallback("{elexon-settlement-date}", true)
+            .await
+    }
+
+    async fn fetch_elexon_generation_bytes(&self) -> Result<Vec<u8>, IngestError> {
+        self.fetch_elexon_json_with_fallback("{elexon-publish-date}", false)
+            .await
     }
 
     async fn fetch_nyiso_lbmp_bytes(&self) -> Result<Vec<u8>, IngestError> {
@@ -271,6 +291,21 @@ impl HttpSource {
     }
 }
 
+fn elexon_generation_payload_has_rows_for_date(bytes: &[u8], date: NaiveDate) -> bool {
+    serde_json::from_slice::<Value>(bytes)
+        .ok()
+        .and_then(|payload| payload.get("data").cloned())
+        .and_then(|data| data.as_array().cloned())
+        .is_some_and(|rows| {
+            rows.iter().any(|row| {
+                row.get("startTime")
+                    .and_then(Value::as_str)
+                    .and_then(parse_timestamp_str)
+                    .is_some_and(|timestamp| timestamp.date_naive() == date)
+            })
+        })
+}
+
 fn render_url_template(url: &str) -> Cow<'_, str> {
     if !url.contains("{year}") && !url.contains("{caiso-date}") && !url.contains("{utc-date}") {
         return Cow::Borrowed(url);
@@ -331,6 +366,8 @@ impl EntitySource for HttpSource {
         } else if format == "elexon-system-prices" && self.url.contains("{elexon-settlement-date}")
         {
             self.fetch_elexon_system_prices_bytes().await?
+        } else if format == "elexon-generation-mix" && self.url.contains("{elexon-publish-date}") {
+            self.fetch_elexon_generation_bytes().await?
         } else if format == "nyiso-lbmp" && self.url.contains("{nyiso-date}") {
             self.fetch_nyiso_lbmp_bytes().await?
         } else {
@@ -1213,5 +1250,20 @@ mod url_template_tests {
     fn parses_offset_timestamp_without_seconds() {
         let parsed = parse_timestamp_str("2026-11-06T10:45+11:00").unwrap();
         assert_eq!(parsed.to_rfc3339(), "2026-11-05T23:45:00+00:00");
+    }
+
+    #[test]
+    fn elexon_generation_payload_requires_rows_from_requested_utc_date() {
+        let date = NaiveDate::from_ymd_opt(2026, 11, 28).unwrap();
+        let rollover_only = br#"{"data":[{"startTime":"2026-11-27T23:55:00Z"}]}"#;
+        let current_day = br#"{"data":[{"startTime":"2026-11-28T00:00:00Z"}]}"#;
+        assert!(!elexon_generation_payload_has_rows_for_date(
+            rollover_only,
+            date
+        ));
+        assert!(elexon_generation_payload_has_rows_for_date(
+            current_day,
+            date
+        ));
     }
 }

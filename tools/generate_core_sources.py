@@ -437,6 +437,23 @@ def elexon_system_prices_source():
     )
 
 
+def elexon_generation_mix_source():
+    return contextualize(
+        manifest(
+            "earth.elexon-gb-generation-mix", "Elexon GB Energy Generation Mix",
+            "Official Elexon five-minute Great Britain generation outturn by fuel type, including gas, coal, wind, nuclear, hydro, biomass, storage, and interconnector imports/exports with output key levels, net-generation shares, operating states, and market-structure analysis for power and gas trading correlation.",
+            "energy", "https://data.elexon.co.uk/bmrs/api/v1/datasets/FUELINST?publishDateTimeFrom={elexon-publish-date}T00:00Z&publishDateTimeTo={elexon-publish-date}T23:59Z", "elexon-generation-mix", 300000,
+            "#fb923c", 24,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/json"},
+            homepage="https://bmrs.elexon.co.uk/api-documentation/endpoint/datasets/FUELINST",
+            license_name="Elexon public market data",
+        ),
+        "Great Britain electricity generation fleet", 51.507, -0.128, "power-markets", "energy",
+        ["power", "electricity", "generation-mix", "natural-gas", "wind", "interconnector", "united-kingdom", "energy-trading"],
+        ["earth.elexon-gb-system-prices", "earth.elexon-uk-power-market-index", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def cboe_daily_options_statistics_source():
     return contextualize(
         manifest(
@@ -1100,6 +1117,7 @@ NEWS_AND_TRADING_SOURCES.append(caiso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(nyiso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(elexon_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(elexon_system_prices_source())
+NEWS_AND_TRADING_SOURCES.append(elexon_generation_mix_source())
 
 
 

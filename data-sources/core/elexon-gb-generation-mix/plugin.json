@@ -1,0 +1,68 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "elexon-generation-mix",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "WorldWideView-Rust/0.1"
+    },
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.elexon.co.uk/bmrs/api/v1/datasets/FUELINST?publishDateTimeFrom={elexon-publish-date}T00:00Z&publishDateTimeTo={elexon-publish-date}T23:59Z"
+  },
+  "description": "Official Elexon five-minute Great Britain generation outturn by fuel type, including gas, coal, wind, nuclear, hydro, biomass, storage, and interconnector imports/exports with output key levels, net-generation shares, operating states, and market-structure analysis for power and gas trading correlation.",
+  "format": "declarative",
+  "id": "earth.elexon-gb-generation-mix",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Elexon GB Energy Generation Mix",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 24
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Great Britain electricity generation fleet",
+    "anchorLatitude": 51.507,
+    "anchorLongitude": -0.128,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "generation-mix",
+      "natural-gas",
+      "wind",
+      "interconnector",
+      "united-kingdom",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://bmrs.elexon.co.uk/api-documentation/endpoint/datasets/FUELINST",
+    "license": "Elexon public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.elexon-gb-system-prices",
+      "earth.elexon-uk-power-market-index",
+      "earth.eia-weekly-natural-gas-storage",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

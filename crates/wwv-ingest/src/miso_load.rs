@@ -99,17 +99,25 @@ pub fn parse_miso_realtime_load(
     let change_15m = value_minutes_ago(15).map(|prior| latest_load - prior);
     let change_60m = value_minutes_ago(60).map(|prior| latest_load - prior);
     let ramp_rate_60m_mwh = change_60m;
+    let operating_day_elapsed = series
+        .first()
+        .map(|(first_timestamp, _)| latest_timestamp - *first_timestamp);
+    let directional_change = change_60m.or_else(|| {
+        operating_day_elapsed
+            .filter(|elapsed| *elapsed < chrono::Duration::hours(1))
+            .map(|_| change)
+    });
     let trend_state = if range_position.is_some_and(|position| position > 0.75)
-        && change_60m.is_some_and(|delta| delta > 0.0)
+        && directional_change.is_some_and(|delta| delta > 0.0)
     {
         "demand-strengthening"
     } else if range_position.is_some_and(|position| position < 0.25)
-        && change_60m.is_some_and(|delta| delta < 0.0)
+        && directional_change.is_some_and(|delta| delta < 0.0)
     {
         "demand-weakening"
-    } else if change_60m.is_some_and(|delta| delta > 500.0) {
+    } else if directional_change.is_some_and(|delta| delta > 500.0) {
         "demand-ramping-up"
-    } else if change_60m.is_some_and(|delta| delta < -500.0) {
+    } else if directional_change.is_some_and(|delta| delta < -500.0) {
         "demand-ramping-down"
     } else {
         "range-bound"
@@ -284,6 +292,20 @@ mod tests {
         assert_eq!(entity.properties["actualMinusClearedMw"], json!(1150.0));
         assert_eq!(entity.timestamp.to_rfc3339(), "2026-07-01T19:50:00+00:00");
         assert_eq!(hour_ending_for_test(entity.timestamp), 15);
+    }
+
+    #[test]
+    fn early_operating_day_uses_since_midnight_direction() {
+        let payload =
+            br#"{"LoadInfo":{"RefId":"28-Nov-2026 - Interval 00:30 EST","FiveMinTotalLoad":[
+            {"Load":{"Time":"00:00","Value":"1000"}},
+            {"Load":{"Time":"00:30","Value":"1800"}}
+        ]}}"#;
+        let entities = parse_miso_realtime_load(payload, "test", &ctx(), 1);
+        assert_eq!(
+            entities[0].properties["marketStructureAnalysis"]["trendState"],
+            json!("demand-strengthening")
+        );
     }
 
     fn hour_ending_for_test(timestamp: DateTime<Utc>) -> u32 {

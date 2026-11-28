@@ -2027,6 +2027,149 @@ pub fn parse_isone_dart_lmp(
     entities
 }
 
+pub fn parse_isone_transmission_outages(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(text) = std::str::from_utf8(bytes) else {
+        return vec![];
+    };
+    #[derive(Clone)]
+    struct OutageRow {
+        timestamp: DateTime<Utc>,
+        equipment: String,
+        voltage: Option<f64>,
+        status: String,
+        request_type: String,
+        economic: bool,
+        overrun: bool,
+        active: bool,
+    }
+    let mut rows = Vec::new();
+    let mut latest_timestamp = None;
+    for line in text.lines() {
+        if !line.starts_with("D,") && !line.starts_with("\"D\",") {
+            continue;
+        }
+        let f = line
+            .split(',')
+            .map(|v| v.trim().trim_matches('"').trim())
+            .collect::<Vec<_>>();
+        if f.len() < 18 {
+            continue;
+        }
+        let Some(timestamp) = parse_eastern_time_fold(f[1], false) else {
+            continue;
+        };
+        latest_timestamp = latest_timestamp.max(Some(timestamp));
+        rows.push(OutageRow {
+            timestamp,
+            equipment: f[7].to_owned(),
+            voltage: number(f[9].into()),
+            status: f[14].to_owned(),
+            request_type: f[15].to_owned(),
+            economic: f[16].eq_ignore_ascii_case("y"),
+            overrun: f[17].eq_ignore_ascii_case("y"),
+            active: f[13].is_empty(),
+        })
+    }
+    let Some(latest_timestamp) = latest_timestamp else {
+        return vec![];
+    };
+    let mut groups: HashMap<String, Vec<OutageRow>> = HashMap::new();
+    for row in rows
+        .into_iter()
+        .filter(|row| row.timestamp == latest_timestamp)
+    {
+        groups.entry(row.equipment.clone()).or_default().push(row)
+    }
+    let total = groups.values().map(Vec::len).sum::<usize>() as f64;
+    let outage_class = if plugin_id.contains("long-term") {
+        "long-term"
+    } else {
+        "short-term"
+    };
+    let mut names = groups.keys().cloned().collect::<Vec<_>>();
+    names.sort();
+    let mut entities = Vec::new();
+    for equipment in names.into_iter().take(limit) {
+        let Some(items) = groups.get(&equipment) else {
+            continue;
+        };
+        let count = items.len();
+        let active = items.iter().filter(|row| row.active).count();
+        let emergency = items
+            .iter()
+            .filter(|row| row.request_type.eq_ignore_ascii_case("emergency"))
+            .count();
+        let economic = items.iter().filter(|row| row.economic).count();
+        let overrun = items.iter().filter(|row| row.overrun).count();
+        let high_voltage = items
+            .iter()
+            .filter(|row| row.voltage.is_some_and(|v| v >= 230.0))
+            .count();
+        let share = (total > 0.0).then_some(count as f64 / total);
+        let stress = if emergency >= 5 || high_voltage >= 10 {
+            "elevated-outage-stress"
+        } else if count >= 25 {
+            "high-outage-count"
+        } else if count > 0 {
+            "normal-outage-activity"
+        } else {
+            "no-outages"
+        };
+        let mut entity = entity_with_context(
+            format!(
+                "isone-{outage_class}-outages-{}",
+                equipment.to_ascii_lowercase()
+            ),
+            plugin_id,
+            context,
+            latest_timestamp,
+            format!("ISO-NE {} {} Outages", equipment, outage_class),
+        );
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-grid-outages"));
+        properties.insert("market".into(), json!("ISO-NE transmission outages"));
+        properties.insert("outageClass".into(), json!(outage_class));
+        properties.insert("equipmentType".into(), json!(equipment));
+        properties.insert("outageCount".into(), json!(count));
+        properties.insert("activeOutageCount".into(), json!(active));
+        properties.insert("emergencyOutageCount".into(), json!(emergency));
+        properties.insert("economicOutageCount".into(), json!(economic));
+        properties.insert("overrunOutageCount".into(), json!(overrun));
+        properties.insert("highVoltageOutageCount".into(), json!(high_voltage));
+        properties.insert("equipmentShare".into(), json!(share));
+        properties.insert("outageStressState".into(), json!(stress));
+        properties.insert("keyLevels".into(),json!([{"type":"watch-threshold","label":"Elevated outage watch threshold","value":10,"unit":"outages"},{"type":"equipment-count","label":"Equipment outage count","value":count,"unit":"outages"},{"type":"stress-threshold","label":"High outage stress threshold","value":25,"unit":"outages"}]));
+        properties.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"ISO-NE transmission outage report by equipment type","trendState":stress,"supportLevel":10,"resistanceLevel":25,"midpointLevel":17.5,"outageCount":count,"highVoltageOutageCount":high_voltage,"emergencyOutageCount":emergency,"interpretation":"Transmission outage concentration, especially high-voltage and emergency outages, frames congestion risk, DA/RT spread volatility, and power-market reliability stress. Counts are report rows by equipment type, not a measure of lost megawatts."}));
+        properties.insert("timestampMeaning".into(),json!("Local Date is the ISO-NE report snapshot time in America/New_York converted to UTC."));
+        properties.insert("locationName".into(), json!(context.anchor_label));
+        properties.insert("locationType".into(), json!("power-transmission-outages"));
+        properties.insert("isEventLocation".into(), json!(false));
+        properties.insert("geographicMeaning".into(),json!("Entity is anchored to the ISO-NE operating area because station-level outage coordinates are not published in this report."));
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:isone-power"));
+            keys.push(json!("market:us-energy"));
+            keys.push(json!("theme:grid-outages"));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
 #[derive(Clone)]
 struct FuelMixRow {
     timestamp: DateTime<Utc>,

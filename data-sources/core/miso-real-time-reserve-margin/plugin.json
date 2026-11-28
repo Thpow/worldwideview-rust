@@ -1,0 +1,70 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "miso-reserve-margin",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://public-api.misoenergy.org/api/CsatRealTimeReserveMargin"
+  },
+  "description": "Official MISO CSAT real-time reserve-margin intelligence for system, North/Central, and South regions with load forecasts, dispatchable capacity, reserve scarcity ratios, operating-day key levels, and market-structure analysis for power volatility trading.",
+  "format": "declarative",
+  "id": "earth.miso-real-time-reserve-margin",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "MISO Real-Time Reserve Margin",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 3
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "MISO reserve margins",
+    "anchorLatitude": 39.978,
+    "anchorLongitude": -86.118,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "reserves",
+      "scarcity",
+      "capacity",
+      "miso",
+      "power-volatility",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+    "license": "MISO public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.miso-real-time-power-prices",
+      "earth.miso-real-time-system-load",
+      "earth.miso-real-time-binding-constraints",
+      "earth.miso-ancillary-service-prices",
+      "earth.miso-generation-fuel-mix",
+      "earth.eia-weekly-natural-gas-storage"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

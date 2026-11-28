@@ -556,6 +556,23 @@ def miso_renewable_generation_source():
     )
 
 
+def miso_reserve_margin_source():
+    return contextualize(
+        manifest(
+            "earth.miso-real-time-reserve-margin", "MISO Real-Time Reserve Margin",
+            "Official MISO CSAT real-time reserve-margin intelligence for system, North/Central, and South regions with load forecasts, dispatchable capacity, reserve scarcity ratios, operating-day key levels, and market-structure analysis for power volatility trading.",
+            "energy", "https://public-api.misoenergy.org/api/CsatRealTimeReserveMargin", "miso-reserve-margin", 300000,
+            "#f97316", 3,
+            headers={"user-agent": "Mozilla/5.0", "accept": "application/json"},
+            homepage="https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+            license_name="MISO public market data",
+        ),
+        "MISO reserve margins", 39.978, -86.118, "power-markets", "energy",
+        ["power", "electricity", "reserves", "scarcity", "capacity", "miso", "power-volatility", "energy-trading"],
+        ["earth.miso-real-time-power-prices", "earth.miso-real-time-system-load", "earth.miso-real-time-binding-constraints", "earth.miso-ancillary-service-prices", "earth.miso-generation-fuel-mix", "earth.eia-weekly-natural-gas-storage"],
+    )
+
+
 def miso_binding_constraints_source():
     return contextualize(
         manifest(
@@ -1280,6 +1297,7 @@ NEWS_AND_TRADING_SOURCES.append(miso_ancillary_price_source())
 NEWS_AND_TRADING_SOURCES.append(miso_renewable_generation_source())
 NEWS_AND_TRADING_SOURCES.append(miso_realtime_load_source())
 NEWS_AND_TRADING_SOURCES.append(miso_binding_constraints_source())
+NEWS_AND_TRADING_SOURCES.append(miso_reserve_margin_source())
 
 
 

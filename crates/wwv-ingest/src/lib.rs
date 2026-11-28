@@ -17,6 +17,7 @@ mod miso_constraints;
 mod miso_generation;
 mod miso_load;
 mod miso_renewables;
+mod miso_reserve_margin;
 pub mod news;
 pub mod news_geo;
 mod nyiso;

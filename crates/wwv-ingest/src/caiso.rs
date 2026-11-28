@@ -785,7 +785,14 @@ pub fn parse_caiso_ra_capacity(
     properties.insert("capacityCushionHighMw".into(), json!(high));
     properties.insert("capacityCushionMidpointMw".into(), json!(midpoint));
     properties.insert("capacityCushionAverageMw".into(), json!(average));
-    properties.insert("forwardHoursAnalyzed".into(), json!(analysis_rows.len()));
+    properties.insert(
+        "forwardHoursAnalyzed".into(),
+        json!(analysis_rows.len() as f64 / 12.0),
+    );
+    properties.insert(
+        "forwardIntervalsAnalyzed".into(),
+        json!(analysis_rows.len()),
+    );
     properties.insert("scarcityState".into(), json!(scarcity));
     properties.insert("keyLevels".into(),json!([
       {"type":"cushion-low","label":"Minimum capacity cushion","value":low,"unit":"MW"},

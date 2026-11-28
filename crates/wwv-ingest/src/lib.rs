@@ -3,6 +3,7 @@ pub mod cboe;
 mod cftc;
 mod elexon;
 mod energy;
+mod ercot;
 pub mod external;
 mod finra;
 pub mod fred;

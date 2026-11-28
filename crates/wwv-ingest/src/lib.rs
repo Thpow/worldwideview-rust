@@ -1,3 +1,4 @@
+mod caiso;
 pub mod cboe;
 mod cftc;
 mod energy;

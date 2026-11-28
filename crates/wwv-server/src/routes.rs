@@ -577,7 +577,9 @@ async fn write_globe_state(
             Json(json!({"error":"snapshot is required"})),
         );
     };
-    state.write_globe_state(&user_id, session_id, snapshot.clone());
+    state
+        .write_globe_state(&user_id, session_id, snapshot.clone())
+        .await;
     (StatusCode::OK, Json(json!({"ok":true})))
 }
 
@@ -608,7 +610,7 @@ async fn drain_commands(
             Json(json!({"error":"invalid sessionId"})),
         );
     }
-    let commands = state.drain_globe_commands(&user_id, session_id);
+    let commands = state.drain_globe_commands(&user_id, session_id).await;
     (StatusCode::OK, Json(json!({"commands":commands})))
 }
 
@@ -649,7 +651,7 @@ async fn stream_globe_commands(
                 return None;
             }
             tokio::time::sleep(std::time::Duration::from_millis(200)).await;
-            let commands = state.drain_globe_commands(&user_id, &session_id);
+            let commands = state.drain_globe_commands(&user_id, &session_id).await;
             let event = if commands.is_empty() {
                 if last_keepalive.elapsed() >= std::time::Duration::from_secs(15) {
                     last_keepalive = std::time::Instant::now();
@@ -727,13 +729,15 @@ async fn submit_command(
             Json(json!({"error": "invalid globe command"})),
         );
     }
-    let Some(session_id) = state.resolve_active_session_id(&user_id) else {
+    let Some(session_id) = state.resolve_active_session_id(&user_id).await else {
         return (
             StatusCode::CONFLICT,
             Json(json!({"error": "no active globe session to control"})),
         );
     };
-    state.enqueue_globe_command(&user_id, &session_id, command);
+    state
+        .enqueue_globe_command(&user_id, &session_id, command)
+        .await;
     (
         StatusCode::ACCEPTED,
         Json(json!({"status": "accepted", "sessionId": session_id})),
@@ -786,7 +790,7 @@ async fn publish_mcp_catalog(
                 Json(json!({"error":"invalid sessionId"})),
             )
         }
-        None => match state.resolve_active_session_id(&user_id) {
+        None => match state.resolve_active_session_id(&user_id).await {
             Some(value) => value,
             None => {
                 return (
@@ -819,10 +823,11 @@ async fn read_mcp_catalog(
             Json(json!({"error":"Unauthorized"})),
         );
     };
-    let session_id = query
-        .get("sessionId")
-        .cloned()
-        .or_else(|| state.resolve_active_session_id(&user_id));
+    let explicit_session = query.get("sessionId").cloned();
+    let session_id = match explicit_session {
+        Some(value) => Some(value),
+        None => state.resolve_active_session_id(&user_id).await,
+    };
     let Some(session_id) = session_id else {
         return (
             StatusCode::BAD_REQUEST,

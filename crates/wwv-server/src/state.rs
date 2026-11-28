@@ -45,6 +45,7 @@ pub struct AppState {
     pub started_at: Instant,
     pub http_client: reqwest::Client,
     pub database: Option<Database>,
+    pub redis: Option<redis::aio::ConnectionManager>,
     pub api_key_signer: Option<ApiKeySigner>,
     pub secure_cookies: bool,
     pub demo_mode: bool,
@@ -76,6 +77,7 @@ impl AppState {
             started_at: Instant::now(),
             http_client: reqwest::Client::new(),
             database: None,
+            redis: None,
             api_key_signer: None,
             secure_cookies: false,
             demo_mode: false,
@@ -91,6 +93,11 @@ impl AppState {
         self.database = Some(database);
         self.api_key_signer = Some(signer);
         self.secure_cookies = secure_cookies;
+        self
+    }
+
+    pub fn with_redis(mut self, redis: redis::aio::ConnectionManager) -> Self {
+        self.redis = Some(redis);
         self
     }
 
@@ -231,7 +238,43 @@ impl AppState {
             .map(|(result, _)| result)
     }
 
-    pub fn write_globe_state(&self, user_id: &str, session_id: &str, snapshot: Value) {
+    fn globe_state_key(user_id: &str, session_id: &str) -> String {
+        format!("globe:state:{user_id}:{session_id}")
+    }
+
+    fn globe_sessions_key(user_id: &str) -> String {
+        format!("globe:sessions:{user_id}")
+    }
+
+    fn command_queue_key(user_id: &str, session_id: &str) -> String {
+        format!("globe:commandqueue:{user_id}:{session_id}")
+    }
+
+    pub async fn write_globe_state(&self, user_id: &str, session_id: &str, snapshot: Value) {
+        let now = Utc::now().timestamp_millis();
+        if let Some(redis) = self.redis.as_ref() {
+            let mut connection = redis.clone();
+            let state_key = Self::globe_state_key(user_id, session_id);
+            let sessions_key = Self::globe_sessions_key(user_id);
+            let serialized = serde_json::to_string(&snapshot).unwrap_or_else(|_| "{}".into());
+            let result: redis::RedisResult<()> = redis::pipe()
+                .cmd("SET")
+                .arg(state_key)
+                .arg(serialized)
+                .arg("EX")
+                .arg(30)
+                .ignore()
+                .cmd("ZADD")
+                .arg(sessions_key)
+                .arg(now)
+                .arg(session_id)
+                .ignore()
+                .query_async(&mut connection)
+                .await;
+            if let Err(error) = result {
+                tracing::warn!(%error, "Redis globe state write failed");
+            }
+        }
         self.globe_states
             .write()
             .expect("globe state poisoned")
@@ -239,13 +282,69 @@ impl AppState {
                 (user_id.into(), session_id.into()),
                 GlobeSessionState {
                     snapshot,
-                    last_seen_ms: Utc::now().timestamp_millis(),
+                    last_seen_ms: now,
                 },
             );
     }
 
-    pub fn active_sessions(&self, user_id: &str) -> Vec<(String, i64)> {
+    pub async fn read_globe_state(&self, user_id: &str, session_id: &str) -> Option<Value> {
+        if let Some(redis) = self.redis.as_ref() {
+            let mut connection = redis.clone();
+            let raw: redis::RedisResult<Option<String>> = redis::cmd("GET")
+                .arg(Self::globe_state_key(user_id, session_id))
+                .query_async(&mut connection)
+                .await;
+            return raw
+                .ok()
+                .flatten()
+                .and_then(|text| serde_json::from_str::<Value>(&text).ok());
+        }
+        self.globe_states
+            .read()
+            .expect("globe state poisoned")
+            .get(&(user_id.into(), session_id.into()))
+            .map(|state| state.snapshot.clone())
+    }
+
+    pub async fn active_sessions(&self, user_id: &str) -> Vec<(String, i64)> {
         let now = Utc::now().timestamp_millis();
+        if let Some(redis) = self.redis.as_ref() {
+            let mut connection = redis.clone();
+            let key = Self::globe_sessions_key(user_id);
+            let flat: redis::RedisResult<Vec<String>> = redis::cmd("ZRANGE")
+                .arg(&key)
+                .arg(0)
+                .arg(-1)
+                .arg("WITHSCORES")
+                .query_async(&mut connection)
+                .await;
+            let Ok(flat) = flat else {
+                return vec![];
+            };
+            let mut active = Vec::new();
+            let mut stale = Vec::new();
+            for pair in flat.chunks_exact(2) {
+                let session_id = pair[0].clone();
+                let last_seen = pair[1].parse::<i64>().unwrap_or(0);
+                if now - last_seen < 45_000 {
+                    active.push((session_id, last_seen));
+                } else {
+                    stale.push(session_id);
+                }
+            }
+            if !stale.is_empty() {
+                let mut cleanup_connection = redis.clone();
+                let cleanup_key = key.clone();
+                tokio::spawn(async move {
+                    let _: redis::RedisResult<()> = redis::cmd("ZREM")
+                        .arg(cleanup_key)
+                        .arg(stale)
+                        .query_async(&mut cleanup_connection)
+                        .await;
+                });
+            }
+            return active;
+        }
         self.globe_states
             .read()
             .expect("globe state poisoned")
@@ -255,18 +354,35 @@ impl AppState {
             .collect()
     }
 
-    pub fn resolve_active_session_id(&self, user_id: &str) -> Option<String> {
-        let now = Utc::now().timestamp_millis();
-        self.globe_states
-            .read()
-            .expect("globe state poisoned")
-            .iter()
-            .filter(|((owner, _), state)| owner == user_id && now - state.last_seen_ms < 45_000)
-            .max_by_key(|(_, state)| state.last_seen_ms)
-            .map(|((_, session), _)| session.clone())
+    pub async fn resolve_active_session_id(&self, user_id: &str) -> Option<String> {
+        self.active_sessions(user_id)
+            .await
+            .into_iter()
+            .max_by_key(|(_, last_seen)| *last_seen)
+            .map(|(session, _)| session)
     }
 
-    pub fn enqueue_globe_command(&self, user_id: &str, session_id: &str, command: Value) {
+    pub async fn enqueue_globe_command(&self, user_id: &str, session_id: &str, command: Value) {
+        if let Some(redis) = self.redis.as_ref() {
+            let mut connection = redis.clone();
+            let key = Self::command_queue_key(user_id, session_id);
+            let serialized = serde_json::to_string(&command).unwrap_or_else(|_| "{}".into());
+            let result: redis::RedisResult<()> = redis::pipe()
+                .cmd("RPUSH")
+                .arg(key)
+                .arg(serialized)
+                .ignore()
+                .cmd("EXPIRE")
+                .arg(Self::command_queue_key(user_id, session_id))
+                .arg(60)
+                .ignore()
+                .query_async(&mut connection)
+                .await;
+            if let Err(error) = result {
+                tracing::warn!(%error, "Redis globe command enqueue failed");
+            }
+            return;
+        }
         let mut queues = self
             .command_queues
             .write()
@@ -284,7 +400,29 @@ impl AppState {
         }
     }
 
-    pub fn drain_globe_commands(&self, user_id: &str, session_id: &str) -> Vec<Value> {
+    pub async fn drain_globe_commands(&self, user_id: &str, session_id: &str) -> Vec<Value> {
+        if let Some(redis) = self.redis.as_ref() {
+            let mut connection = redis.clone();
+            let key = Self::command_queue_key(user_id, session_id);
+            let result: redis::RedisResult<(Vec<String>,)> = redis::pipe()
+                .atomic()
+                .cmd("LRANGE")
+                .arg(key)
+                .arg(0)
+                .arg(-1)
+                .cmd("DEL")
+                .arg(Self::command_queue_key(user_id, session_id))
+                .ignore()
+                .query_async(&mut connection)
+                .await;
+            return result
+                .map(|(raw,)| {
+                    raw.into_iter()
+                        .filter_map(|entry| serde_json::from_str::<Value>(&entry).ok())
+                        .collect()
+                })
+                .unwrap_or_default();
+        }
         let now = Utc::now().timestamp_millis();
         self.command_queues
             .write()

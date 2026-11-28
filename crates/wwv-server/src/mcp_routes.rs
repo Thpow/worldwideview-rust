@@ -40,24 +40,29 @@ async fn authenticate(state: &AppState, headers: &HeaderMap) -> Option<String> {
         .map(|auth| auth.user_id)
 }
 
-fn command_session(state: &AppState, user_id: &str, args: &Value) -> Option<String> {
-    args.get("sessionId")
+async fn command_session(state: &AppState, user_id: &str, args: &Value) -> Option<String> {
+    if let Some(session_id) = args
+        .get("sessionId")
         .and_then(Value::as_str)
         .filter(|value| !value.is_empty())
-        .map(str::to_owned)
-        .or_else(|| state.resolve_active_session_id(user_id))
+    {
+        return Some(session_id.to_owned());
+    }
+    state.resolve_active_session_id(user_id).await
 }
 
-fn enqueue_session_command(
+async fn enqueue_session_command(
     state: &AppState,
     user_id: &str,
     args: &Value,
     command: Value,
 ) -> Result<String, &'static str> {
-    let Some(session_id) = command_session(state, user_id, args) else {
+    let Some(session_id) = command_session(state, user_id, args).await else {
         return Err("no active globe session to control");
     };
-    state.enqueue_globe_command(user_id, &session_id, command);
+    state
+        .enqueue_globe_command(user_id, &session_id, command)
+        .await;
     Ok(session_id)
 }
 
@@ -276,8 +281,8 @@ fn validate_tool_args(args: &Value, schema: &Value) -> Result<(), String> {
     }
 }
 
-fn active_catalog(state: &AppState, user_id: &str) -> Option<(String, Value)> {
-    let session_id = state.resolve_active_session_id(user_id)?;
+async fn active_catalog(state: &AppState, user_id: &str) -> Option<(String, Value)> {
+    let session_id = state.resolve_active_session_id(user_id).await?;
     let catalog = state.read_session_catalog(user_id, &session_id)?;
     Some((session_id, catalog))
 }
@@ -362,8 +367,8 @@ fn prompt_result(text: String, id: Value) -> Json<Value> {
     )
 }
 
-fn orientation_prompt(state: &AppState, user_id: &str) -> String {
-    let mut sessions = state.active_sessions(user_id);
+async fn orientation_prompt(state: &AppState, user_id: &str) -> String {
+    let mut sessions = state.active_sessions(user_id).await;
     sessions.sort_by(|a, b| b.1.cmp(&a.1));
     if sessions.is_empty() {
         return "GLOBE ORIENTATION
@@ -389,12 +394,7 @@ Camera state: none".into();
         })
         .collect::<Vec<_>>();
     let most_recent = sessions[0].0.clone();
-    let snapshot = state
-        .globe_states
-        .read()
-        .expect("globe state poisoned")
-        .get(&(user_id.into(), most_recent.clone()))
-        .map(|state| state.snapshot.clone());
+    let snapshot = state.read_globe_state(user_id, &most_recent).await;
     let layers = snapshot
         .as_ref()
         .and_then(|s| s.get("layers"))
@@ -665,6 +665,7 @@ async fn mcp_post(
             append_catalog_tools(
                 &mut tools,
                 active_catalog(&state, &user_id)
+                    .await
                     .map(|(_, catalog)| catalog)
                     .as_ref(),
             );
@@ -683,7 +684,10 @@ async fn mcp_post(
                 .unwrap_or_default();
             match name {
                 "orient-globe" => {
-                    return Ok(prompt_result(orientation_prompt(&state, &user_id), id))
+                    return Ok(prompt_result(
+                        orientation_prompt(&state, &user_id).await,
+                        id,
+                    ))
                 }
                 "investigate" => {
                     return Ok(prompt_result(
@@ -709,7 +713,7 @@ async fn mcp_post(
             let text = if uri == "globe://layers" {
                 serde_json::to_string(&state.store.summary()).unwrap_or_else(|_| "{}".into())
             } else if uri == "globe://sessions" {
-                let sessions = state.active_sessions(&user_id).into_iter().map(|(session_id,last_seen)|json!({"sessionId":session_id,"lastSeen":last_seen})).collect::<Vec<_>>();
+                let sessions = state.active_sessions(&user_id).await.into_iter().map(|(session_id,last_seen)|json!({"sessionId":session_id,"lastSeen":last_seen})).collect::<Vec<_>>();
                 serde_json::to_string(&json!({"sessions":sessions})).unwrap_or_else(|_| "{}".into())
             } else {
                 return Ok(rpc_error(id, -32602, "Unknown resource"));
@@ -883,7 +887,7 @@ async fn mcp_post(
                     };
                     let command =
                         json!({"type":"setFilter","pluginId":plugin_id,"filters":filters});
-                    match enqueue_session_command(&state, &user_id, &args, command) {
+                    match enqueue_session_command(&state, &user_id, &args, command).await {
                         Ok(_) => Ok(text_result(
                             id,
                             json!(format!(
@@ -903,7 +907,7 @@ async fn mcp_post(
                         .get("pluginId")
                         .and_then(Value::as_str)
                         .map(str::to_owned);
-                    match enqueue_session_command(&state, &user_id, &args, command) {
+                    match enqueue_session_command(&state, &user_id, &args, command).await {
                         Ok(_) => Ok(text_result(
                             id,
                             json!(plugin_id
@@ -920,7 +924,8 @@ async fn mcp_post(
                             json!({"available":false,"reason":"plugin not loaded"}),
                         ));
                     };
-                    let Some((_session_id, catalog)) = active_catalog(&state, &user_id) else {
+                    let Some((_session_id, catalog)) = active_catalog(&state, &user_id).await
+                    else {
                         return Ok(text_result(
                             id,
                             json!({"available":false,"reason":"no_session_active"}),
@@ -968,7 +973,7 @@ async fn mcp_post(
                     if let Some(entity_id) = entity_id {
                         command["entityId"] = json!(entity_id);
                     }
-                    match enqueue_session_command(&state, &user_id, &args, command) {
+                    match enqueue_session_command(&state, &user_id, &args, command).await {
                         Ok(_) => Ok(text_result(
                             id,
                             json!(format!("Focusing entity at lat={lat}, lon={lon}")),
@@ -987,7 +992,7 @@ async fn mcp_post(
                     if let Some(enabled) = args.get("enabled").and_then(Value::as_bool) {
                         command["enabled"] = json!(enabled);
                     }
-                    match enqueue_session_command(&state, &user_id, &args, command) {
+                    match enqueue_session_command(&state, &user_id, &args, command).await {
                         Ok(_) => Ok(text_result(id, json!(format!("Toggled layer {layer_id}")))),
                         Err(error) => Ok(text_result(id, json!(error))),
                     }
@@ -1022,7 +1027,7 @@ async fn mcp_post(
                             json!("at least one timeline value is required"),
                         ));
                     }
-                    match enqueue_session_command(&state, &user_id, &args, command) {
+                    match enqueue_session_command(&state, &user_id, &args, command).await {
                         Ok(_) => Ok(text_result(id, json!("Timeline updated"))),
                         Err(error) => Ok(text_result(id, json!(error))),
                     }
@@ -1046,11 +1051,14 @@ async fn mcp_post(
                             json!({"success":false,"error":"coordinates out of range"}),
                         ));
                     }
-                    let session = args
+                    let explicit_session = args
                         .get("sessionId")
                         .and_then(Value::as_str)
-                        .map(str::to_owned)
-                        .or_else(|| state.resolve_active_session_id(&user_id));
+                        .map(str::to_owned);
+                    let session = match explicit_session {
+                        Some(value) => Some(value),
+                        None => state.resolve_active_session_id(&user_id).await,
+                    };
                     let Some(session_id) = session else {
                         return Ok(text_result(id, json!("no active globe session to control")));
                     };
@@ -1060,7 +1068,9 @@ async fn mcp_post(
                             command[key] = json!(value);
                         }
                     }
-                    state.enqueue_globe_command(&user_id, &session_id, command);
+                    state
+                        .enqueue_globe_command(&user_id, &session_id, command)
+                        .await;
                     Ok(text_result(
                         id,
                         json!(format!("Camera panning to lat={lat}, lon={lon}, alt={alt}")),
@@ -1147,14 +1157,15 @@ async fn mcp_post(
                                 .map(|entity| search_result(&entity)),
                         );
                     }
-                    let session_present = state.resolve_active_session_id(&user_id).is_some();
+                    let session_present = state.resolve_active_session_id(&user_id).await.is_some();
                     if session_present {
                         let _ = enqueue_session_command(
                             &state,
                             &user_id,
                             &args,
                             json!({"type":"pan","lat":lat,"lon":lng,"alt":300_000.0}),
-                        );
+                        )
+                        .await;
                     }
                     let capped_total = entities.len();
                     let truncated = capped_total > 200;
@@ -1297,7 +1308,7 @@ async fn mcp_post(
                             command["bbox"] = json!(bbox);
                         }
                     }
-                    match enqueue_session_command(&state, &user_id, &args, command) {
+                    match enqueue_session_command(&state, &user_id, &args, command).await {
                         Ok(_) => Ok(text_result(
                             id,
                             json!(format!(
@@ -1498,10 +1509,10 @@ async fn mcp_post(
                     ))
                 }
                 "get_globe_context" => {
-                    let sessions=state.active_sessions(&user_id).into_iter().map(|(session_id,last_seen)|json!({"sessionId":session_id,"lastSeen":last_seen})).collect::<Vec<_>>();
+                    let sessions=state.active_sessions(&user_id).await.into_iter().map(|(session_id,last_seen)|json!({"sessionId":session_id,"lastSeen":last_seen})).collect::<Vec<_>>();
                     Ok(text_result(
                         id,
-                        json!({"success":true,"activeSessionId":state.resolve_active_session_id(&user_id),"sessions":sessions,"layers":state.store.summary()}),
+                        json!({"success":true,"activeSessionId":state.resolve_active_session_id(&user_id).await,"sessions":sessions,"layers":state.store.summary()}),
                     ))
                 }
                 "get_regional_analytics" => {
@@ -1636,7 +1647,9 @@ async fn mcp_post(
                 }
                 "list_available_plugins" => {
                     let entities = state.store.all_entities();
-                    let catalog = active_catalog(&state, &user_id).map(|(_, catalog)| catalog);
+                    let catalog = active_catalog(&state, &user_id)
+                        .await
+                        .map(|(_, catalog)| catalog);
                     let mut plugins = Vec::new();
                     for manifest in state.manifests.iter() {
                         let plugin_entities = entities
@@ -1683,7 +1696,7 @@ async fn mcp_post(
                     }
                 }
                 _ => {
-                    let Some((session_id, catalog)) = active_catalog(&state, &user_id) else {
+                    let Some((session_id, catalog)) = active_catalog(&state, &user_id).await else {
                         return Ok(rpc_error(id, -32601, "Tool not found"));
                     };
                     let declared =

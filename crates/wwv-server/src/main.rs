@@ -1,5 +1,5 @@
 use std::time::Duration;
-use tracing::info;
+use tracing::{info, warn};
 use wwv_core::{Edition, PluginCategory, PluginFormat, PluginManifest, PluginType, TrustTier};
 use wwv_ingest::{
     register_external_sources, IngestScheduler, IssPositionSource, SourceRegistration,
@@ -103,6 +103,19 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         info!("PostgreSQL persistence and auth enabled");
     } else {
         info!("DATABASE_URL not set; auth and persistence endpoints return 503");
+    }
+
+    if let Ok(redis_url) = std::env::var("REDIS_URL") {
+        match redis::Client::open(redis_url) {
+            Ok(client) => match redis::aio::ConnectionManager::new(client).await {
+                Ok(manager) => {
+                    state = state.with_redis(manager);
+                    info!("Redis-backed globe state and command queues enabled");
+                }
+                Err(error) => warn!(%error, "Redis connection failed; using in-memory globe state"),
+            },
+            Err(error) => warn!(%error, "Invalid REDIS_URL; using in-memory globe state"),
+        }
     }
 
     state.spawn_seeder_health_collector();

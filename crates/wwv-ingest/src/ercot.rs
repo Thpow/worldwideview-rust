@@ -977,7 +977,7 @@ pub fn parse_ercot_dc_tie_flows(
                 let timestamp = row
                     .get("updateTs")
                     .and_then(Value::as_i64)
-                    .and_then(DateTime::from_timestamp_millis)?;
+                    .and_then(DateTime::from_timestamp)?;
                 ercot_json_number(row.get(key)).map(|v| (timestamp.with_timezone(&Utc), v))
             })
             .collect::<Vec<_>>();

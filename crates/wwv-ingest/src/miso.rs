@@ -1,7 +1,6 @@
 use crate::support::valid_coordinates;
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
-use chrono::{DateTime, NaiveDate, NaiveTime, TimeZone, Utc};
-use chrono_tz::America::New_York;
+use chrono::{DateTime, FixedOffset, NaiveDate, NaiveTime, TimeZone, Utc};
 use serde_json::{json, Value};
 use wwv_core::GeoEntity;
 
@@ -108,11 +107,11 @@ fn parse_reference_timestamp(ref_id: &str) -> Option<DateTime<Utc>> {
     let date = NaiveDate::parse_from_str(date_raw, "%d-%b-%Y").ok()?;
     let time = NaiveTime::parse_from_str(time_raw, "%H:%M").ok()?;
     let naive = date.and_time(time);
-    match New_York.from_local_datetime(&naive) {
-        chrono::LocalResult::Single(timestamp) => Some(timestamp.with_timezone(&Utc)),
-        chrono::LocalResult::Ambiguous(first, _) => Some(first.with_timezone(&Utc)),
-        chrono::LocalResult::None => None,
-    }
+    let eastern_standard = FixedOffset::west_opt(5 * 60 * 60)?;
+    eastern_standard
+        .from_local_datetime(&naive)
+        .single()
+        .map(|timestamp| timestamp.with_timezone(&Utc))
 }
 
 pub fn parse_miso_hub_prices(
@@ -293,7 +292,7 @@ pub fn parse_miso_hub_prices(
         );
         properties.insert(
             "timestampMeaning".into(),
-            json!("End time of the MISO five-minute pricing interval in Eastern market time, converted to UTC from the payload reference identifier."),
+            json!("End time of the MISO five-minute pricing interval in fixed Eastern Standard Time (EST year-round), converted to UTC from the payload reference identifier."),
         );
         properties.insert("locationName".into(), json!(profile.label));
         properties.insert("locationType".into(), json!("power-trading-hub"));
@@ -368,5 +367,13 @@ mod tests {
             .as_array()
             .unwrap()
             .contains(&json!("energy:miso-power")));
+    }
+
+    #[test]
+    fn fixed_est_timestamp_does_not_follow_daylight_time() {
+        let winter = parse_reference_timestamp("28-Nov-2026 - Interval 13:40 EST").unwrap();
+        let summer = parse_reference_timestamp("01-Jul-2026 - Interval 13:40 EST").unwrap();
+        assert_eq!(winter.to_rfc3339(), "2026-11-28T18:40:00+00:00");
+        assert_eq!(summer.to_rfc3339(), "2026-07-01T18:40:00+00:00");
     }
 }

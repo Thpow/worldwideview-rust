@@ -181,6 +181,9 @@ pub fn parse_spp_realtime_prices(
         .min_by(|(_, left), (_, right)| left.total_cmp(right))
         .copied();
     let cross_location_spread = highest.zip(lowest).map(|((_, high), (_, low))| high - low);
+    let cross_location_midpoint = highest
+        .zip(lowest)
+        .map(|((_, high), (_, low))| (high + low) / 2.0);
     let north_price = rows
         .get("SPPNORTH_HUB")
         .and_then(|(_, _, _, price, _, _, _)| *price);
@@ -270,7 +273,7 @@ pub fn parse_spp_realtime_prices(
                 "trendState":"single-interval-spatial-structure",
                 "supportLevel":lowest.map(|(_, price)| price),
                 "resistanceLevel":highest.map(|(_, price)| price),
-                "midpointLevel":unweighted_average,
+                "midpointLevel":cross_location_midpoint,
                 "crossLocationSpread":cross_location_spread,
                 "northSouthHubSpread":north_south_spread,
                 "congestionState":congestion_state,
@@ -344,6 +347,10 @@ mod tests {
         assert_eq!(
             north.properties["congestionState"],
             json!("high-positive-congestion")
+        );
+        assert_eq!(
+            north.properties["marketStructureAnalysis"]["midpointLevel"],
+            json!(16.83765)
         );
         assert_eq!(north.timestamp.to_rfc3339(), "2026-11-28T19:15:00+00:00");
         assert!(north.properties["correlationKeys"]

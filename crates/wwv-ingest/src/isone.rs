@@ -1413,7 +1413,6 @@ pub fn parse_isone_dayahead_demand(
         return vec![];
     };
     let mut rows = Vec::new();
-    let mut ambiguous_rows: HashMap<(NaiveDateTime, String), usize> = HashMap::new();
     for line in text.lines() {
         if !line.starts_with("D,") && !line.starts_with("\"D\",") {
             continue;
@@ -1723,6 +1722,7 @@ pub fn parse_isone_dispatch_fuel_mix(
         return vec![];
     };
     let mut rows = Vec::new();
+    let mut ambiguous_rows: HashMap<(NaiveDateTime, String), usize> = HashMap::new();
     for line in text.lines() {
         if !line.starts_with("D,") && !line.starts_with("\"D\",") {
             continue;

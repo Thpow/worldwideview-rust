@@ -556,6 +556,23 @@ def miso_renewable_generation_source():
     )
 
 
+def miso_area_control_error_source():
+    return contextualize(
+        manifest(
+            "earth.miso-area-control-error", "MISO Area Control Error",
+            "Official MISO thirty-second area control error telemetry with imbalance magnitude, volatility, zero crossings, analytical key levels, and market-structure analysis for ancillary-service and power-volatility trading.",
+            "energy", "https://public-api.misoenergy.org/api/Ace", "miso-area-control-error", 60000,
+            "#f43f5e", 1,
+            headers={"user-agent": "Mozilla/5.0", "accept": "application/json"},
+            homepage="https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+            license_name="MISO public market data",
+        ),
+        "MISO system balancing", 39.978, -86.118, "power-markets", "energy",
+        ["power", "electricity", "area-control-error", "imbalance", "ancillary-services", "miso", "power-volatility", "energy-trading"],
+        ["earth.miso-real-time-power-prices", "earth.miso-ancillary-service-prices", "earth.miso-real-time-reserve-margin", "earth.miso-real-time-system-load", "earth.miso-real-time-binding-constraints", "earth.miso-generation-outages"],
+    )
+
+
 def miso_regional_transfer_source():
     return contextualize(
         manifest(
@@ -1352,6 +1369,7 @@ NEWS_AND_TRADING_SOURCES.append(miso_reserve_margin_source())
 NEWS_AND_TRADING_SOURCES.append(miso_generation_outages_source())
 NEWS_AND_TRADING_SOURCES.append(miso_scheduled_interchange_source())
 NEWS_AND_TRADING_SOURCES.append(miso_regional_transfer_source())
+NEWS_AND_TRADING_SOURCES.append(miso_area_control_error_source())
 
 
 

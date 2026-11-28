@@ -14,6 +14,7 @@ use crate::market_microstructure::{
     parse_coinbase_orderbook, parse_deribit_options, parse_ecb_fx, parse_kraken_orderbook,
 };
 use crate::miso::parse_miso_hub_prices;
+use crate::miso_ace::parse_miso_area_control_error;
 use crate::miso_ancillary::parse_miso_ancillary_prices;
 use crate::miso_constraints::parse_miso_binding_constraints;
 use crate::miso_generation::parse_miso_generation_mix;
@@ -424,6 +425,19 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_miso_renewables(bytes, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "miso-area-control-error" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "miso-area-control-error sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_miso_area_control_error(
+                bytes, &plugin_id, &context, limit,
+            ))
         }));
     }
 

@@ -12,6 +12,7 @@ mod ieso;
 pub mod iss;
 mod market_microstructure;
 pub mod miso;
+mod miso_ace;
 mod miso_ancillary;
 mod miso_constraints;
 mod miso_generation;

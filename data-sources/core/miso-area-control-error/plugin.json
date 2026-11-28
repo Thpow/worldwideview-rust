@@ -1,0 +1,70 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "miso-area-control-error",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 60000,
+    "url": "https://public-api.misoenergy.org/api/Ace"
+  },
+  "description": "Official MISO thirty-second area control error telemetry with imbalance magnitude, volatility, zero crossings, analytical key levels, and market-structure analysis for ancillary-service and power-volatility trading.",
+  "format": "declarative",
+  "id": "earth.miso-area-control-error",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "MISO Area Control Error",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "MISO system balancing",
+    "anchorLatitude": 39.978,
+    "anchorLongitude": -86.118,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "area-control-error",
+      "imbalance",
+      "ancillary-services",
+      "miso",
+      "power-volatility",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+    "license": "MISO public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.miso-real-time-power-prices",
+      "earth.miso-ancillary-service-prices",
+      "earth.miso-real-time-reserve-margin",
+      "earth.miso-real-time-system-load",
+      "earth.miso-real-time-binding-constraints",
+      "earth.miso-generation-outages"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

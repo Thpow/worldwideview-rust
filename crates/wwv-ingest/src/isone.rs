@@ -155,11 +155,15 @@ fn number(value: Option<&str>) -> Option<f64> {
         .filter(|number| number.is_finite())
 }
 
-fn parse_eastern_time(value: &str) -> Option<DateTime<Utc>> {
+fn parse_eastern_naive(value: &str) -> Option<NaiveDateTime> {
     let value = value.trim();
-    let naive = NaiveDateTime::parse_from_str(value, "%Y-%m-%d %H:%M:%S")
+    NaiveDateTime::parse_from_str(value, "%Y-%m-%d %H:%M:%S")
         .or_else(|_| NaiveDateTime::parse_from_str(value, "%m/%d/%Y %H:%M:%S"))
-        .ok()?;
+        .ok()
+}
+
+fn parse_eastern_time(value: &str) -> Option<DateTime<Utc>> {
+    let naive = parse_eastern_naive(value)?;
     match New_York.from_local_datetime(&naive) {
         chrono::LocalResult::Single(timestamp) => Some(timestamp.with_timezone(&Utc)),
         chrono::LocalResult::Ambiguous(first, second) => {
@@ -173,6 +177,23 @@ fn parse_eastern_time(value: &str) -> Option<DateTime<Utc>> {
                     second
                 },
             )
+        }
+        chrono::LocalResult::None => None,
+    }
+}
+
+fn parse_eastern_time_fold(value: &str, repeated_hour: bool) -> Option<DateTime<Utc>> {
+    let naive = parse_eastern_naive(value)?;
+    match New_York.from_local_datetime(&naive) {
+        chrono::LocalResult::Single(timestamp) => Some(timestamp.with_timezone(&Utc)),
+        chrono::LocalResult::Ambiguous(first, second) => {
+            let first = first.with_timezone(&Utc);
+            let second = second.with_timezone(&Utc);
+            Some(if repeated_hour {
+                first.max(second)
+            } else {
+                first.min(second)
+            })
         }
         chrono::LocalResult::None => None,
     }
@@ -1000,6 +1021,7 @@ pub fn parse_isone_fiveminute_system_load(
         return vec![];
     };
     let mut rows = Vec::new();
+    let mut ambiguous_load_rows = HashMap::new();
     for line in text.lines() {
         if !line.starts_with("D,") && !line.starts_with("\"D\",") {
             continue;
@@ -1011,7 +1033,13 @@ pub fn parse_isone_fiveminute_system_load(
         if fields.len() < 3 {
             continue;
         }
-        let Some(timestamp) = parse_eastern_time(fields[1]) else {
+        let Some(naive) = parse_eastern_naive(fields[1]) else {
+            continue;
+        };
+        let occurrence = ambiguous_load_rows.entry(naive).or_insert(0);
+        let repeated_hour = *occurrence > 0;
+        *occurrence += 1;
+        let Some(timestamp) = parse_eastern_time_fold(fields[1], repeated_hour) else {
             continue;
         };
         let Some(total_load) = number(fields.get(2).copied()) else {
@@ -1030,6 +1058,7 @@ pub fn parse_isone_fiveminute_system_load(
     let Some(latest) = rows.last().copied() else {
         return vec![];
     };
+    let rolling_rows = rows.clone();
     let latest_market_date = latest.timestamp.with_timezone(&New_York).date_naive();
     rows.retain(|row| {
         row.timestamp.with_timezone(&New_York).date_naive() == latest_market_date
@@ -1044,12 +1073,12 @@ pub fn parse_isone_fiveminute_system_load(
     let change = first.map(|first| latest.total_load - first);
     let change_pct =
         first.and_then(|first| (first != 0.0).then_some((latest.total_load - first) / first.abs()));
-    let change_30m = rows
+    let change_30m = rolling_rows
         .iter()
         .filter(|row| row.timestamp <= latest.timestamp - chrono::Duration::minutes(30))
         .last()
         .map(|row| latest.total_load - row.total_load);
-    let change_60m = rows
+    let change_60m = rolling_rows
         .iter()
         .filter(|row| row.timestamp <= latest.timestamp - chrono::Duration::hours(1))
         .last()

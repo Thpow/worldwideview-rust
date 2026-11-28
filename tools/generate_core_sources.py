@@ -612,7 +612,7 @@ def isone_fiveminute_system_load_source():
         manifest(
             "earth.isone-real-time-system-load", "ISO-NE Real-Time System Load",
             "Official ISO New England five-minute total, native, asset-related, and estimated-solar-inclusive system load with operating-day key levels, demand momentum, ramp analytics, and market-structure analysis for power and natural-gas trading.",
-            "energy", "https://www.iso-ne.com/transform/csv/fiveminutesystemload?start={isone-eastern-date}&end={isone-eastern-date}", "isone-fiveminute-system-load", 300000,
+            "energy", "https://www.iso-ne.com/transform/csv/fiveminutesystemload?start={isone-eastern-date-minus1}&end={isone-eastern-date}", "isone-fiveminute-system-load", 300000,
             "#eab308", 1,
             headers={"accept": "text/csv,*/*"},
             homepage="https://www.iso-ne.com/isoexpress/web/reports/load-and-demand",

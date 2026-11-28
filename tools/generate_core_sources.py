@@ -616,6 +616,29 @@ def treasury_yield_source():
     )
 
 
+
+
+def treasury_auctions_source(id_, name, security_label, filter_query, keywords, related_layers,
+                             color="#fde047"):
+    query = urllib.parse.urlencode({
+        "sort": "-auction_date",
+        "page[size]": "40",
+        "filter": filter_query,
+    })
+    url = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?" + query
+    return contextualize(
+        manifest(
+            id_, name,
+            f"Official US Treasury FiscalData {security_label} auction calendar/results: CUSIP, auction maturity, competitive closing time, high yield/rate, bid-to-cover demand, accepted/tendered amounts, indirect/direct/primary-dealer takedown, auction key levels, and MSA-style demand metadata.",
+            "economic", url, "treasury-auctions", 21600000, color, 40,
+            homepage="https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions/auctions-query",
+            license_name="US government public data",
+        ),
+        "US Treasury Washington DC", 38.895, -77.036, "treasury-auctions", "rates",
+        keywords, related_layers,
+    )
+
+
 CFTC_SPECS = [
     ("earth.cftc-wheat-positioning", "CFTC Wheat Futures Positioning", "cftc-cot-disaggregated", ["WHEAT-SRW", "WHEAT-HRW"], "agricultural-commodity", "Chicago Board of Trade", 41.878, -87.632, ["wheat", "grain", "positioning"], ["earth.keylevels-wheat", "earth.yahoo-news-wheat"]),
     ("earth.cftc-corn-positioning", "CFTC Corn Futures Positioning", "cftc-cot-disaggregated", ["CORN -"], "agricultural-commodity", "Chicago Board of Trade", 41.878, -87.632, ["corn", "grain", "positioning"], ["earth.keylevels-corn"]),
@@ -862,6 +885,18 @@ REGIONAL_DEPTH_NEWS_SOURCES = [
     rss_news_source("earth.ansa-italy-news", "ANSA Italy News", "ANSA Italy and international headlines with transparent location inference for Italian and European macro/political coverage.", "https://www.ansa.it/sito/ansait_rss.xml", "intelligence", "Rome media center", 41.902, 12.496, "world-news", "macro-political-risk", ["Italy", "Europe", "geopolitics"], ["earth.ecb-press", "earth.euronews-world-news"]),
 ]
 NEWS_AND_TRADING_SOURCES.extend(REGIONAL_DEPTH_NEWS_SOURCES)
+
+
+
+TREASURY_AUCTION_SOURCES = [
+    treasury_auctions_source("earth.treasury-bill-auctions", "US Treasury Bill Auctions", "bill", "security_type:eq:Bill", ["Treasury-bills", "money-markets", "interest-rates", "auctions"], ["earth.treasury-yield-curve", "earth.fred-sofr", "earth.cftc-fedfunds-positioning"], "#fef08a"),
+    treasury_auctions_source("earth.treasury-note-auctions", "US Treasury Note Auctions", "note", "security_type:eq:Note,inflation_index_security:eq:No,floating_rate:eq:No", ["Treasury-notes", "interest-rates", "auctions", "duration"], ["earth.treasury-yield-curve", "earth.cftc-treasury-10y-positioning", "earth.options-treasury-tlt"]),
+    treasury_auctions_source("earth.treasury-bond-auctions", "US Treasury Bond Auctions", "bond", "security_type:eq:Bond,inflation_index_security:eq:No", ["Treasury-bonds", "long-end-rates", "auctions", "duration"], ["earth.treasury-yield-curve", "earth.cftc-treasury-bond-positioning", "earth.options-treasury-tlt"]),
+    treasury_auctions_source("earth.treasury-tips-auctions", "US Treasury TIPS Auctions", "inflation-protected", "inflation_index_security:eq:Yes", ["TIPS", "inflation", "real-yields", "auctions"], ["earth.treasury-yield-curve", "earth.fred-cpiaucsl", "earth.fred-dgs10"], "#fdba74"),
+    treasury_auctions_source("earth.treasury-frn-auctions", "US Treasury FRN Auctions", "floating-rate", "floating_rate:eq:Yes", ["floating-rate-notes", "money-markets", "interest-rates", "auctions"], ["earth.treasury-yield-curve", "earth.fred-sofr", "earth.cftc-sofr-positioning"], "#bae6fd"),
+]
+NEWS_AND_TRADING_SOURCES.extend(TREASURY_AUCTION_SOURCES)
+
 
 NEWS_AND_TRADING_SOURCES.extend(GLOBAL_MARKET_NEWS_SOURCES)
 

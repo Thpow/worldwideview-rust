@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "treasury-auctions",
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?sort=-auction_date&page%5Bsize%5D=40&filter=security_type%3Aeq%3ABill"
+  },
+  "description": "Official US Treasury FiscalData bill auction calendar/results: CUSIP, auction maturity, competitive closing time, high yield/rate, bid-to-cover demand, accepted/tendered amounts, indirect/direct/primary-dealer takedown, auction key levels, and MSA-style demand metadata.",
+  "format": "declarative",
+  "id": "earth.treasury-bill-auctions",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "US Treasury Bill Auctions",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 40
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US Treasury Washington DC",
+    "anchorLatitude": 38.895,
+    "anchorLongitude": -77.036,
+    "assetClass": "rates",
+    "correlationKeywords": [
+      "Treasury-bills",
+      "money-markets",
+      "interest-rates",
+      "auctions"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions/auctions-query",
+    "license": "US government public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.treasury-yield-curve",
+      "earth.fred-sofr",
+      "earth.cftc-fedfunds-positioning"
+    ],
+    "theme": "treasury-auctions",
+    "updateStrategy": "poll"
+  }
+}

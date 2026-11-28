@@ -10,7 +10,7 @@ use crate::support::{
     parse_auto_csv, parse_csv_records, parse_json_bytes, BytesParser, CsvRecordMapping, HttpSource,
     JsonRecordMapping,
 };
-use crate::treasury::parse_treasury_yield_curve;
+use crate::treasury::{parse_treasury_auctions, parse_treasury_yield_curve};
 use crate::xml_feeds::{
     parse_gdacs_rss, parse_georss, parse_gml_features, parse_kml, parse_ndbc_stations,
     parse_unesco_world_heritage,
@@ -272,6 +272,22 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
         })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_treasury_yield_curve(bytes, &plugin_id, &context))
+        }));
+    }
+
+    if format == "treasury-auctions" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "treasury-auctions sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes).map_err(|error| {
+                IngestError::Malformed(format!("invalid Treasury auctions JSON: {error}"))
+            })?;
+            Ok(parse_treasury_auctions(
+                &payload, &plugin_id, &context, limit,
+            ))
         }));
     }
 

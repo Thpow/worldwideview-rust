@@ -196,6 +196,190 @@ pub fn parse_treasury_yield_curve(
     vec![entity]
 }
 
+fn json_text(row: &Value, key: &str) -> Option<String> {
+    row.get(key)
+        .and_then(Value::as_str)
+        .filter(|value| !value.is_empty() && *value != "null")
+        .map(str::to_owned)
+}
+
+fn json_number(row: &Value, key: &str) -> Option<f64> {
+    json_text(row, key).and_then(|value| value.parse::<f64>().ok())
+}
+
+fn json_date(row: &Value, key: &str) -> Option<NaiveDate> {
+    json_text(row, key).and_then(|value| NaiveDate::parse_from_str(&value, "%Y-%m-%d").ok())
+}
+
+fn eastern_auction_time(date: NaiveDate, closing_time: Option<String>) -> chrono::DateTime<Utc> {
+    let dst_start = nth_sunday(date.year(), 3, 2);
+    let dst_end = {
+        let mut date = NaiveDate::from_ymd_opt(date.year(), 11, 1).unwrap();
+        while date.weekday() != chrono::Weekday::Sun {
+            date += chrono::Duration::days(1);
+        }
+        date
+    };
+    let eastern_offset_hours = if date >= dst_start && date < dst_end {
+        -4
+    } else {
+        -5
+    };
+    let (mut hour, minute) = closing_time
+        .as_deref()
+        .and_then(|value| {
+            let mut parts = value.split_whitespace();
+            let time = parts.next()?;
+            let meridiem = parts.next().unwrap_or("PM");
+            let mut hm = time.split(':');
+            let hour = hm.next()?.parse::<u32>().ok()?;
+            let minute = hm.next().unwrap_or("0").parse::<u32>().ok()?;
+            Some((hour, minute, meridiem.eq_ignore_ascii_case("PM")))
+        })
+        .map(|(hour, minute, pm)| {
+            let hour = if pm && hour < 12 {
+                hour + 12
+            } else if !pm && hour == 12 {
+                0
+            } else {
+                hour
+            };
+            (hour, minute)
+        })
+        .unwrap_or((13, 0));
+    hour = (hour as i32 - eastern_offset_hours) as u32;
+    chrono::DateTime::<Utc>::from_naive_utc_and_offset(
+        date.and_hms_opt(hour, minute, 0).unwrap(),
+        Utc,
+    )
+}
+
+fn dollar_billions(value: Option<f64>) -> Option<f64> {
+    value.map(|value| (value / 1_000_000_000.0 * 100.0).round() / 100.0)
+}
+
+fn accepted_share(component: Option<f64>, total: Option<f64>) -> Option<f64> {
+    component
+        .zip(total)
+        .filter(|(_, total)| *total > 0.0)
+        .map(|(component, total)| (component / total * 10_000.0).round() / 100.0)
+}
+
+/// Parse Treasury FiscalData auction query rows into auction-demand and rates-market
+/// structure entities. Rows without published results remain explicit scheduled/pending
+/// auctions rather than silently looking like completed demand observations.
+pub fn parse_treasury_auctions(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    let Some(rows) = payload.get("data").and_then(Value::as_array) else {
+        return vec![];
+    };
+    rows.iter()
+        .take(limit)
+        .filter_map(|row| {
+            let cusip = json_text(row, "cusip")?;
+            let security_type = json_text(row, "security_type").unwrap_or_else(|| "Treasury".into());
+            let security_term = json_text(row, "security_term").unwrap_or_else(|| "security".into());
+            let auction_date = json_date(row, "auction_date")?;
+            let closing_time = json_text(row, "closing_time_comp");
+            let timestamp = eastern_auction_time(auction_date, closing_time.clone());
+            let high_yield = json_number(row, "high_yield");
+            let average_yield = json_number(row, "avg_med_yield");
+            let high_investment = json_number(row, "high_investment_rate");
+            let average_investment = json_number(row, "avg_med_investment_rate");
+            let high_discount = json_number(row, "high_discnt_rate");
+            let average_discount = json_number(row, "avg_med_discnt_rate");
+            let high_rate = high_yield.or(high_investment).or(high_discount);
+            let average_rate = average_yield.or(average_investment).or(average_discount);
+            let bid_to_cover = json_number(row, "bid_to_cover_ratio");
+            let total_tendered = json_number(row, "total_tendered");
+            let total_accepted = json_number(row, "total_accepted");
+            let competitive_accepted = json_number(row, "comp_accepted");
+            let indirect_accepted = json_number(row, "indirect_bidder_accepted");
+            let direct_accepted = json_number(row, "direct_bidder_accepted");
+            let dealer_accepted = json_number(row, "primary_dealer_accepted");
+            let completed = bid_to_cover.is_some() || high_rate.is_some();
+            let status = if completed { "results-published" } else { "scheduled-or-pending-results" };
+            let high_price = json_number(row, "high_price").or_else(|| json_number(row, "price_per100"));
+            let average_price = json_number(row, "avg_med_price");
+            let interest_rate = json_number(row, "int_rate");
+            let high_minus_average_bps = high_rate.zip(average_rate).map(|(high, average)| {
+                ((high - average) * 10_000.0).round() / 100.0
+            });
+            let label = format!("{security_term} Treasury {security_type} auction");
+            let mut entity = entity_with_context(
+                format!("auction-{cusip}-{auction_date}"),
+                plugin_id,
+                context,
+                timestamp,
+                label,
+            );
+            let mut properties = shared_correlation_properties(context);
+            properties.insert("newsCategory".into(), json!("treasury-auction"));
+            properties.insert("auctionStatus".into(), json!(status));
+            properties.insert("cusip".into(), json!(cusip));
+            properties.insert("securityType".into(), json!(security_type));
+            properties.insert("securityTerm".into(), json!(security_term));
+            properties.insert("auctionDate".into(), json!(auction_date.to_string()));
+            properties.insert("issueDate".into(), json!(json_date(row, "issue_date").map(|date| date.to_string())));
+            properties.insert("maturityDate".into(), json!(json_date(row, "maturity_date").or_else(|| json_date(row, "mat_date")).map(|date| date.to_string())));
+            properties.insert("announcementDate".into(), json!(json_date(row, "announcemt_date").map(|date| date.to_string())));
+            properties.insert("auctionFormat".into(), json!(json_text(row, "auction_format")));
+            properties.insert("closingTimeEastern".into(), json!(closing_time));
+            properties.insert("reopening".into(), json!(json_text(row, "reopening")));
+            properties.insert("highYieldPct".into(), json!(high_yield));
+            properties.insert("highInvestmentRatePct".into(), json!(high_investment));
+            properties.insert("highDiscountRatePct".into(), json!(high_discount));
+            properties.insert("averageMedianYieldPct".into(), json!(average_yield));
+            properties.insert("highPricePer100".into(), json!(high_price));
+            properties.insert("averageMedianPricePer100".into(), json!(average_price));
+            properties.insert("couponRatePct".into(), json!(interest_rate));
+            properties.insert("bidToCoverRatio".into(), json!(bid_to_cover));
+            properties.insert("offeringAmountBillions".into(), json!(dollar_billions(json_number(row, "offering_amt"))));
+            properties.insert("totalTenderedBillions".into(), json!(dollar_billions(total_tendered)));
+            properties.insert("totalAcceptedBillions".into(), json!(dollar_billions(total_accepted)));
+            properties.insert("competitiveAcceptedBillions".into(), json!(dollar_billions(competitive_accepted)));
+            properties.insert("indirectAcceptedBillions".into(), json!(dollar_billions(indirect_accepted)));
+            properties.insert("directAcceptedBillions".into(), json!(dollar_billions(direct_accepted)));
+            properties.insert("primaryDealerAcceptedBillions".into(), json!(dollar_billions(dealer_accepted)));
+            properties.insert("indirectSharePct".into(), json!(accepted_share(indirect_accepted, competitive_accepted)));
+            properties.insert("directSharePct".into(), json!(accepted_share(direct_accepted, competitive_accepted)));
+            properties.insert("primaryDealerSharePct".into(), json!(accepted_share(dealer_accepted, competitive_accepted)));
+            properties.insert("highMinusAverageMedianBps".into(), json!(high_minus_average_bps));
+            properties.insert("keyLevels".into(), json!([
+                {"type":"auction-high-rate","label":"High yield/rate","value":high_rate},
+                {"type":"auction-average-rate","label":"Average/median yield/rate","value":average_rate},
+                {"type":"auction-price","label":"High price per 100","value":high_price},
+                {"type":"demand-ratio","label":"Bid-to-cover","value":bid_to_cover},
+            ]));
+            properties.insert("marketStructureAnalysis".into(), json!({
+                "alias":"MSA",
+                "scope":"Treasury auction demand",
+                "auctionStatus":status,
+                "bidToCoverRatio":bid_to_cover,
+                "indirectSharePct":accepted_share(indirect_accepted, competitive_accepted),
+                "directSharePct":accepted_share(direct_accepted, competitive_accepted),
+                "primaryDealerSharePct":accepted_share(dealer_accepted, competitive_accepted),
+                "highMinusAverageMedianBps":high_minus_average_bps,
+                "interpretation":"Auction demand statistics are structural rates-market inputs. highMinusAverageMedianBps compares published high and average/median rates; it is not a substitute for a when-issued tail."
+            }));
+            properties.insert("timestampMeaning".into(), json!("Approximate competitive-auction closing time in US Eastern time converted to UTC; scheduled rows may not yet have results."));
+            if let Some(keys) = properties.get("correlationKeys").and_then(Value::as_array).cloned() {
+                let mut keys = keys;
+                keys.push(json!("rates:treasury-auctions"));
+                keys.push(json!(format!("security-type:{}", security_type.to_ascii_lowercase())));
+                keys.push(json!(format!("security-term:{}", security_term.to_ascii_lowercase().replace(' ', "-"))));
+                properties.insert("correlationKeys".into(), json!(keys));
+            }
+            entity.properties = properties;
+            Some(entity)
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -229,5 +413,49 @@ mod tests {
             treasury_publication_time(NaiveDate::from_ymd_opt(2026, 3, 15).unwrap()).hour(),
             20
         );
+    }
+
+    #[test]
+    fn parses_treasury_auction_demand() {
+        let payload = json!({"data":[{
+            "cusip":"91282CRF0",
+            "security_type":"Note",
+            "security_term":"9-Year 10-Month",
+            "auction_date":"2026-10-07",
+            "issue_date":"2026-10-15",
+            "maturity_date":"2036-08-15",
+            "closing_time_comp":"01:00 PM",
+            "high_yield":"5.3000",
+            "avg_med_yield":"5.255000",
+            "bid_to_cover_ratio":"2.770000",
+            "offering_amt":"39000000000",
+            "total_tendered":"107000000000",
+            "total_accepted":"39926321900",
+            "comp_accepted":"38665438000",
+            "indirect_bidder_accepted":"31063238000",
+            "direct_bidder_accepted":"2000000000",
+            "primary_dealer_accepted":"5602200000"
+        }]});
+        let context = SourceContext {
+            latitude: 38.895,
+            longitude: -77.036,
+            anchor_label: "US Treasury".into(),
+            theme: "treasury-auctions".into(),
+            asset_class: "rates".into(),
+            keywords: vec![],
+            related_layers: vec![],
+        };
+        let entities = parse_treasury_auctions(&payload, "test.auctions", &context, 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(
+            entities[0].properties["auctionStatus"],
+            json!("results-published")
+        );
+        assert_eq!(entities[0].properties["bidToCoverRatio"], json!(2.77));
+        assert_eq!(
+            entities[0].properties["highMinusAverageMedianBps"],
+            json!(4.5)
+        );
+        assert!(entities[0].properties["indirectSharePct"].as_f64().unwrap() > 80.0);
     }
 }

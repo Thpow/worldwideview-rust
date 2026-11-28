@@ -25,5 +25,5 @@ pub mod tier_routes;
 pub mod user_routes;
 mod ws;
 
-pub use routes::router;
+pub use routes::{resolve_server_edition, router};
 pub use state::AppState;

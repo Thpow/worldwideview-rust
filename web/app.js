@@ -899,7 +899,7 @@ window.WwvPluginRuntime = {
         return runtime._httpBaseFromStream(runtime._resolveStreamUrl(plugin, manifest));
       },
       env: { ...(window.WWV_PLUGIN_ENV || {}) },
-      edition: "local",
+      edition: window.WWV_EDITION || "local",
       timeRange: runtime._timeRange(),
       onDataUpdate(entities) {
         window.WwvWasmBridge?.pluginDataUpdate?.(plugin.id, runtime._normalizeEntities(entities));

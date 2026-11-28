@@ -1,12 +1,12 @@
 use std::time::Duration;
 use tracing::{info, warn};
-use wwv_core::{Edition, PluginCategory, PluginFormat, PluginManifest, PluginType, TrustTier};
+use wwv_core::{PluginCategory, PluginFormat, PluginManifest, PluginType, TrustTier};
 use wwv_ingest::{
     register_external_sources, IngestScheduler, IssPositionSource, SourceRegistration,
     UsgsEarthquakeSource,
 };
 use wwv_persistence::{ApiKeySigner, Database};
-use wwv_server::{ai::spawn_ai_intelligence, router, AppState};
+use wwv_server::{ai::spawn_ai_intelligence, resolve_server_edition, router, AppState};
 
 fn borders_manifest() -> PluginManifest {
     PluginManifest {
@@ -83,14 +83,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     if let Ok(database_url) = std::env::var("DATABASE_URL") {
         let database = Database::connect(&database_url).await?;
         database.migrate().await?;
-        let edition = match std::env::var("NEXT_PUBLIC_WWV_EDITION")
-            .or_else(|_| std::env::var("WWV_EDITION"))
-            .as_deref()
-        {
-            Ok("cloud") => Edition::Cloud,
-            Ok("demo") => Edition::Demo,
-            _ => Edition::Local,
-        };
+        let edition = resolve_server_edition();
         let signer = ApiKeySigner::from_env(edition)?;
         let secure_cookies = std::env::var("NEXT_PUBLIC_APP_URL")
             .or_else(|_| std::env::var("BETTER_AUTH_URL"))
@@ -99,7 +92,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         let broker_store = wwv_broker::PgBrokerStore::new(database.pool().clone());
         state = state.with_auth(database, signer, secure_cookies);
         state.broker_runtime.attach_store(broker_store).await;
-        state.demo_mode = edition == Edition::Demo;
+        state.demo_mode = edition == wwv_core::Edition::Demo;
         info!("PostgreSQL persistence and auth enabled");
     } else {
         info!("DATABASE_URL not set; auth and persistence endpoints return 503");

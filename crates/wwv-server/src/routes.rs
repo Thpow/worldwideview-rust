@@ -141,6 +141,21 @@ pub fn router(state: AppState) -> Router {
         .with_state(state)
 }
 
+pub fn resolve_server_edition() -> wwv_core::Edition {
+    for key in ["WWV_EDITION", "NEXT_PUBLIC_WWV_EDITION"] {
+        let Ok(raw) = std::env::var(key) else {
+            continue;
+        };
+        match raw.trim().to_ascii_lowercase().as_str() {
+            "cloud" => return wwv_core::Edition::Cloud,
+            "demo" => return wwv_core::Edition::Demo,
+            "local" => return wwv_core::Edition::Local,
+            _ => {}
+        }
+    }
+    wwv_core::Edition::Local
+}
+
 async fn public_config_js() -> ([(header::HeaderName, &'static str); 1], String) {
     let configured = std::env::var("WWV_TICKET_AUTH_PLUGINS").unwrap_or_default();
     let plugins = configured
@@ -170,13 +185,14 @@ async fn public_config_js() -> ([(header::HeaderName, &'static str); 1], String)
         "key": std::env::var("NEXT_PUBLIC_GOOGLE_MAPS_API_KEY").ok().filter(|value| !value.is_empty()),
     });
     let body = format!(
-        "window.WWV_TICKET_AUTH_PLUGINS={};window.WWV_AGENT_BUS_ENABLED={};window.WWV_PLUGIN_ENV={};window.WWV_ENGINE_CONFIG={};window.WWV_BING_MAPS_CONFIG={};window.WWV_GOOGLE_MAPS_CONFIG={};",
+        "window.WWV_TICKET_AUTH_PLUGINS={};window.WWV_AGENT_BUS_ENABLED={};window.WWV_PLUGIN_ENV={};window.WWV_ENGINE_CONFIG={};window.WWV_BING_MAPS_CONFIG={};window.WWV_GOOGLE_MAPS_CONFIG={};window.WWV_EDITION={};",
         serde_json::to_string(&plugins).unwrap_or_else(|_| "[]".into()),
         std::env::var("NEXT_PUBLIC_WWV_AGENT_BUS_ENABLED").is_ok_and(|v| v == "true"),
         Value::Object(plugin_env),
         engine_config,
         bing_config,
-        google_config
+        google_config,
+        serde_json::to_string(resolve_server_edition().as_str()).unwrap_or_else(|_| "\"local\"".into())
     );
     (
         [(

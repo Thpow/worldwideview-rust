@@ -71,29 +71,52 @@ pub fn parse_miso_renewables(
         .unwrap_or_default();
     let mut wind = Vec::new();
     let mut solar = Vec::new();
+    let mut wind_forecasts = Vec::new();
+    let mut solar_forecasts = Vec::new();
     for row in rows {
-        let hour = row
+        let actual_hour = row
             .get("ActualHourEndingEST")
             .and_then(Value::as_str)
             .and_then(|value| value.parse::<u32>().ok());
-        let timestamp = row
+        let actual_timestamp = row
             .get("ActualDateTimeEST")
             .and_then(Value::as_str)
-            .zip(hour)
+            .zip(actual_hour)
             .and_then(|(date_time, hour)| parse_hour_ending(date_time, hour));
-        let Some(timestamp) = timestamp else {
-            continue;
-        };
-        if let Some(actual) = number(row.get("ActualWindValue")) {
-            wind.push((timestamp, actual, number(row.get("ForecastWindValue"))));
+        if let Some(timestamp) = actual_timestamp {
+            if let Some(actual) = number(row.get("ActualWindValue")) {
+                wind.push((timestamp, actual, number(row.get("ForecastWindValue"))));
+            }
+            if let Some(actual) = number(row.get("ActualSolarValue")) {
+                solar.push((timestamp, actual, number(row.get("ForecastSolarValue"))));
+            }
         }
-        if let Some(actual) = number(row.get("ActualSolarValue")) {
-            solar.push((timestamp, actual, number(row.get("ForecastSolarValue"))));
+        let forecast_hour = row
+            .get("ForecastHourEndingEST")
+            .and_then(Value::as_str)
+            .and_then(|value| value.parse::<u32>().ok());
+        let forecast_timestamp = row
+            .get("ForecastDateTimeEST")
+            .and_then(Value::as_str)
+            .zip(forecast_hour)
+            .and_then(|(date_time, hour)| parse_hour_ending(date_time, hour));
+        if let Some(timestamp) = forecast_timestamp {
+            if let Some(forecast) = number(row.get("ForecastWindValue")) {
+                wind_forecasts.push((timestamp, forecast));
+            }
+            if let Some(forecast) = number(row.get("ForecastSolarValue")) {
+                solar_forecasts.push((timestamp, forecast));
+            }
         }
     }
 
     let mut entities = Vec::new();
-    for (name, mut series) in [("wind", wind), ("solar", solar)] {
+    for (name, mut series, mut forecast_series) in [
+        ("wind", wind, wind_forecasts),
+        ("solar", solar, solar_forecasts),
+    ] {
+        forecast_series.sort_by_key(|(timestamp, _)| *timestamp);
+        forecast_series.dedup_by_key(|(timestamp, _)| *timestamp);
         series.sort_by_key(|(timestamp, _, _)| *timestamp);
         series.dedup_by_key(|(timestamp, _, _)| *timestamp);
         let Some((latest_timestamp, latest_actual, latest_forecast)) = series.last().copied()
@@ -117,6 +140,28 @@ pub fn parse_miso_renewables(
         let forecast_error_pct = latest_forecast.and_then(|forecast| {
             (forecast != 0.0).then_some((latest_actual - forecast) / forecast.abs())
         });
+        let upcoming_forecasts = forecast_series
+            .iter()
+            .filter(|(timestamp, _)| *timestamp > latest_timestamp)
+            .take(6)
+            .copied()
+            .collect::<Vec<_>>();
+        let next_hour_forecast = upcoming_forecasts.first().map(|(_, forecast)| *forecast);
+        let upcoming_forecast_values = upcoming_forecasts
+            .iter()
+            .map(|(_, forecast)| *forecast)
+            .collect::<Vec<_>>();
+        let upcoming_forecast_low = upcoming_forecast_values.iter().copied().reduce(f64::min);
+        let upcoming_forecast_high = upcoming_forecast_values.iter().copied().reduce(f64::max);
+        let upcoming_forecast_average = (!upcoming_forecast_values.is_empty()).then_some(
+            upcoming_forecast_values.iter().sum::<f64>() / upcoming_forecast_values.len() as f64,
+        );
+        let upcoming_forecast_json = upcoming_forecasts
+            .iter()
+            .map(|(timestamp, forecast)| {
+                json!({"timestamp":timestamp.to_rfc3339(),"forecastMw":forecast,"unit":"MW"})
+            })
+            .collect::<Vec<_>>();
         let mut entity = entity_with_context(
             name.to_owned(),
             plugin_id,
@@ -135,6 +180,17 @@ pub fn parse_miso_renewables(
         properties.insert("currentForecastMw".into(), json!(latest_forecast));
         properties.insert("forecastErrorMw".into(), json!(forecast_error));
         properties.insert("forecastErrorPct".into(), json!(forecast_error_pct));
+        properties.insert("nextHourForecastMw".into(), json!(next_hour_forecast));
+        properties.insert("upcomingForecastLowMw".into(), json!(upcoming_forecast_low));
+        properties.insert(
+            "upcomingForecastHighMw".into(),
+            json!(upcoming_forecast_high),
+        );
+        properties.insert(
+            "upcomingForecastAverageMw".into(),
+            json!(upcoming_forecast_average),
+        );
+        properties.insert("upcomingForecasts".into(), json!(upcoming_forecast_json));
         properties.insert("generationUnit".into(), json!("MW"));
         properties.insert("operatingDayOpenGenerationMw".into(), json!(first));
         properties.insert("operatingDayLowGenerationMw".into(), json!(low));
@@ -221,7 +277,8 @@ mod tests {
     fn parses_actual_forecast_levels_and_fixed_est_hour_ending() {
         let data = br#"{"instance":[
           {"ForecastDateTimeEST":"2026-07-01 12:00:00 AM","ForecastHourEndingEST":"1","ForecastWindValue":"1000.0","ForecastSolarValue":"0.0","ActualDateTimeEST":"2026-07-01 12:00:00 AM","ActualHourEndingEST":"1","ActualWindValue":"900.0","ActualSolarValue":"0.0"},
-          {"ForecastDateTimeEST":"2026-07-01 1:00:00 AM","ForecastHourEndingEST":"2","ForecastWindValue":"1100.0","ForecastSolarValue":"10.0","ActualDateTimeEST":"2026-07-01 1:00:00 AM","ActualHourEndingEST":"2","ActualWindValue":"1200.0","ActualSolarValue":"8.0"}
+          {"ForecastDateTimeEST":"2026-07-01 1:00:00 AM","ForecastHourEndingEST":"2","ForecastWindValue":"1100.0","ForecastSolarValue":"10.0","ActualDateTimeEST":"2026-07-01 1:00:00 AM","ActualHourEndingEST":"2","ActualWindValue":"1200.0","ActualSolarValue":"8.0"},
+          {"ForecastDateTimeEST":"2026-07-01 2:00:00 AM","ForecastHourEndingEST":"3","ForecastWindValue":"1300.0","ForecastSolarValue":"20.0"}
         ]}"#;
         let entities = parse_miso_renewables(data, "test", &ctx(), 10);
         assert_eq!(entities.len(), 2);
@@ -231,6 +288,11 @@ mod tests {
             .unwrap();
         assert_eq!(wind.properties["currentActualMw"], json!(1200.0));
         assert_eq!(wind.properties["forecastErrorMw"], json!(100.0));
+        assert_eq!(wind.properties["nextHourForecastMw"], json!(1300.0));
+        assert_eq!(
+            wind.properties["upcomingForecasts"][0]["timestamp"],
+            json!("2026-07-01T08:00:00+00:00")
+        );
         assert_eq!(wind.timestamp.to_rfc3339(), "2026-07-01T07:00:00+00:00");
     }
 }

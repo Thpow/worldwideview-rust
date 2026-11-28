@@ -880,13 +880,11 @@ pub fn parse_ercot_ancillary_services(
     let ecrs = json_number(root.get("lastEcrs"));
     let deployed_up = json_number(root.get("lastDeployedRegUp"));
     let deployed_down = json_number(root.get("lastDeployedRegDown"));
-    let undeployed_total = [reg_up, reg_down, rrs, nsrs, ecrs]
-        .into_iter()
-        .flatten()
-        .sum::<f64>();
+    let undeployed_total = [reg_up, reg_down].into_iter().flatten().sum::<f64>();
+    let awarded_reserve_total = [rrs, nsrs, ecrs].into_iter().flatten().sum::<f64>();
     let state = if frequency < 59.9 || frequency > 60.1 {
         "frequency-excursion"
-    } else if undeployed_total < 3000.0 {
+    } else if undeployed_total < 1000.0 {
         "thin-ancillary-reserves"
     } else {
         "normal-frequency-and-reserves"
@@ -918,10 +916,17 @@ pub fn parse_ercot_ancillary_services(
     properties.insert("contingencyReserveMw".into(), json!(ecrs));
     properties.insert("deployedRegUpMw".into(), json!(deployed_up));
     properties.insert("deployedRegDownMw".into(), json!(deployed_down));
-    properties.insert("undeployedAncillaryTotalMw".into(), json!(undeployed_total));
+    properties.insert(
+        "undeployedRegulationTotalMw".into(),
+        json!(undeployed_total),
+    );
+    properties.insert(
+        "ancillaryAwardedReserveTotalMw".into(),
+        json!(awarded_reserve_total),
+    );
     properties.insert("gridStressState".into(), json!(state));
-    properties.insert("keyLevels".into(),json!([{"type":"frequency-low","label":"Observed frequency low","value":low,"unit":"Hz"},{"type":"nominal-frequency","label":"Nominal frequency","value":60.0,"unit":"Hz"},{"type":"frequency-high","label":"Observed frequency high","value":high,"unit":"Hz"},{"type":"ancillary-total","label":"Undeployed ancillary total","value":undeployed_total,"unit":"MW"}]));
-    properties.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"ERCOT ten-second frequency and ancillary reserve posture","trendState":state,"supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"frequencyDeviationHz":deviation,"undeployedAncillaryTotalMw":undeployed_total,"interpretation":"Frequency deviation and undeployed regulation/contingency reserves reveal real-time grid stress and scarcity-pricing risk, especially when renewable ramps or demand spikes tighten balancing capacity."}));
+    properties.insert("keyLevels".into(),json!([{"type":"frequency-low","label":"Observed frequency low","value":low,"unit":"Hz"},{"type":"nominal-frequency","label":"Nominal frequency","value":60.0,"unit":"Hz"},{"type":"frequency-high","label":"Observed frequency high","value":high,"unit":"Hz"},{"type":"ancillary-total","label":"Undeployed regulation total","value":undeployed_total,"unit":"MW"}]));
+    properties.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"ERCOT ten-second frequency and ancillary reserve posture","trendState":state,"supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"frequencyDeviationHz":deviation,"undeployedRegulationTotalMw":undeployed_total,"awardedReserveTotalMw":awarded_reserve_total,"interpretation":"Frequency deviation and undeployed regulation/contingency reserves reveal real-time grid stress and scarcity-pricing risk, especially when renewable ramps or demand spikes tighten balancing capacity."}));
     properties.insert("timestampMeaning".into(),json!("ERCOT frequency timestamps are Central-prevailing local ten-second observations converted to UTC; reserve quantities are the latest dashboard values."));
     properties.insert("locationName".into(), json!(context.anchor_label));
     properties.insert("locationType".into(), json!("power-grid-stress"));

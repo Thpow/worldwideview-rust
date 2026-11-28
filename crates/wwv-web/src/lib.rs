@@ -7726,14 +7726,27 @@ fn persist_map_config(config: &state::MapConfig) {
         ));
 }
 
+fn public_google_maps_key() -> Option<String> {
+    let window = web_sys::window()?;
+    let config = js_sys::Reflect::get(&window, &JsValue::from_str("WWV_GOOGLE_MAPS_CONFIG")).ok()?;
+    js_sys::Reflect::get(&config, &JsValue::from_str("key"))
+        .ok()
+        .and_then(|value| value.as_string())
+}
+
 fn load_persisted_map_config(state: &mut FrontendState) {
+    let mut stored_layer = None;
     if let Some(storage) = web_sys::window().unwrap().local_storage().ok().flatten() {
         if let Ok(Some(layer)) = storage.get_item("wwv_map_layer") {
             if !layer.is_empty() {
-                state.store.map_config.base_layer_id = layer;
+                stored_layer = Some(layer);
             }
         }
     }
+    state.store.map_config.base_layer_id = state::resolve_default_base_layer_id(
+        stored_layer.as_deref(),
+        public_google_maps_key().as_deref(),
+    );
     let Some(cookie) = read_cookie("wwv_graphics") else {
         return;
     };

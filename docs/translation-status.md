@@ -219,6 +219,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - GeoJSON import parity now includes upstream file/paste/custom-method tabs, drag-and-drop activation, browse keyboard semantics, file-derived layer names, overlay dismissal, and browser smoke coverage.
 
+- Browser validation now includes a desktop/tablet/small-phone/phone viewport matrix covering HUD mode switching, mobile navigation, search visibility, timeline fit, boot completion, live entity rendering, and page-error absence.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.
@@ -226,6 +228,6 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Better Auth is structurally translated for email sign-in/sign-up/session/sign-out plus API-key/session-backed endpoints, but the complete upstream catch-all surface, organization/admin plugin surfaces, some exact cookie/CORS edge behavior remain incomplete.
 - Marketplace sideload/update checks and route CORS behavior are now structurally translated, including setup-status preflight/private-network behavior; remaining work is exhaustive behavioral verification against a live marketplace deployment.
 - Upstream production data-engine architecture is not yet fully reproduced: local ingestion uses native earthquake/ISS channels plus an additive external-package runtime, while upstream primarily uses external data-engine plugins.
-- PostgreSQL-backed auth integration, browser shell parity, API, load, and security smoke harnesses now exist and pass locally; broader load profiles, deeper accessibility/mobile/browser matrices, comprehensive security review, and exhaustive end-to-end parity coverage remain incomplete.
+- PostgreSQL-backed auth integration, browser shell parity, API, load, and security smoke harnesses now exist and pass locally; broader load profiles, deeper accessibility/browser matrices, comprehensive security review, and exhaustive end-to-end parity coverage remain incomplete.
 
 Do not make this repository public until these gaps are closed or explicitly accepted and the full parity validation passes.

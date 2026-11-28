@@ -2079,6 +2079,22 @@ pub fn parse_isone_reliability_load_forecast(
             "troughHourEnding".into(),
             json!(trough.map(|row| row.hour_ending.clone())),
         );
+        properties.insert(
+            "peakForecastDate".into(),
+            json!(peak.map(|row| row.forecast_date.clone())),
+        );
+        properties.insert(
+            "troughForecastDate".into(),
+            json!(trough.map(|row| row.forecast_date.clone())),
+        );
+        properties.insert(
+            "peakAt".into(),
+            json!(peak.map(|row| row.timestamp.to_rfc3339())),
+        );
+        properties.insert(
+            "troughAt".into(),
+            json!(trough.map(|row| row.timestamp.to_rfc3339())),
+        );
         properties.insert("maxHourlyRampMw".into(), json!(max_ramp));
         properties.insert("maxHourlyDropMw".into(), json!(max_drop.map(f64::abs)));
         properties.insert(

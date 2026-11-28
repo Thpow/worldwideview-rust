@@ -2504,13 +2504,16 @@ fn render_alerts_panel(state: &FrontendState) {
             let definitions = state.alert_definitions.get(plugin_id).unwrap_or(&empty);
             let condition = format_alert_condition(rule.get("condition"), definitions);
             html.push_str(&format!(
-                r#"<li class="alert-rule"><div class="alert-rule__top"><span class="alert-rule__name">{}</span><button type="button" role="switch" aria-checked="{enabled}" class="alert-switch{}" data-alert-action="toggle" data-rule-id="{}" aria-label="Toggle rule"></button></div><div class="alert-rule__meta">{}</div><div class="alert-rule__condition">{}</div><button type="button" class="alert-delete" data-alert-action="delete" data-rule-id="{}">Delete</button></li>"#,
+                r#"<li class="alert-rule"><div class="alert-rule__top"><span class="alert-rule__name">{}</span><button type="button" role="switch" aria-checked="{enabled}" class="alert-switch{}" data-alert-action="toggle" data-rule-id="{}" aria-label="{} rule {}"></button></div><div class="alert-rule__meta">{}</div><div class="alert-rule__condition">{}</div><button type="button" class="alert-delete" data-alert-action="delete" data-rule-id="{}" aria-label="Delete rule {}">Delete</button></li>"#,
                 escape_html(name),
                 if enabled { " on" } else { "" },
                 escape_html(id),
+                if enabled { "Disable" } else { "Enable" },
+                escape_html(name),
                 escape_html(plugin_id),
                 escape_html(&condition),
-                escape_html(id)
+                escape_html(id),
+                escape_html(name)
             ));
         }
         html.push_str("</ul>");
@@ -3287,11 +3290,11 @@ fn render_ui(state: &FrontendState) {
             || entry.starts_with("http://127.0.0.1")
         {
             format!(
-                r#"<span class="layer-item__local-icon" data-tooltip="Local plugin: {}" title="Local plugin">🔧</span>"#,
+                r#"<span class="layer-item__local-icon" aria-label="Local plugin" data-tooltip="Local plugin: {}" title="Local plugin">🔧</span>"#,
                 escape_html(name)
             )
         } else if manifest.and_then(|manifest| manifest.trust.as_deref()) == Some("unverified") {
-            r#"<span class="layer-item__unverified-icon" data-tooltip="Unverified plugin, use at your own risk" title="Unverified plugin, use at your own risk">⚠</span>"#.to_owned()
+            r#"<span class="layer-item__unverified-icon" aria-label="Unverified plugin" data-tooltip="Unverified plugin, use at your own risk" title="Unverified plugin, use at your own risk">⚠</span>"#.to_owned()
         } else {
             String::new()
         };

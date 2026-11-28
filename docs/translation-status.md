@@ -239,6 +239,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Better Auth core account utility parity now includes authenticated profile name/image updates, linked-account listing, password verification, health `ok`, and upstream exact password-change session rotation/cookie replacement semantics.
 
+- Accessibility parity now includes upstream alert-rule enable/disable and delete aria labels plus local/unverified layer trust icon labels.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

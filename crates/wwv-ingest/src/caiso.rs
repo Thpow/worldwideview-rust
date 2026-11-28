@@ -561,11 +561,21 @@ pub fn parse_caiso_fuel_mix(
         .skip(1)
         .map(|(i, name)| (i, name.to_owned()))
         .collect::<Vec<_>>();
+    let fuel_type_count = fuels.len();
+    let reported_fuel_count = fuels
+        .iter()
+        .filter(|(index, _)| outlook_number(&latest_row, *index).is_some())
+        .count();
     let positive_total = fuels
         .iter()
         .filter_map(|(index, _)| outlook_number(&latest_row, *index))
         .filter(|v| *v > 0.0)
         .sum::<f64>();
+    let latest_mix_coverage = if fuel_type_count > 0 {
+        Some(reported_fuel_count as f64 / fuel_type_count as f64)
+    } else {
+        None
+    };
     let mut entities = Vec::new();
     for (index, fuel) in fuels.into_iter().take(limit) {
         let Some(latest) = outlook_number(&latest_row, index) else {
@@ -609,6 +619,11 @@ pub fn parse_caiso_fuel_mix(
         properties.insert("fuelType".into(), json!(fuel));
         properties.insert("latestOutputMw".into(), json!(latest));
         properties.insert("positiveOutputShare".into(), json!(share));
+        properties.insert("latestMixCoverage".into(), json!(latest_mix_coverage));
+        properties.insert(
+            "missingLatestFuelCount".into(),
+            json!(fuel_type_count - reported_fuel_count),
+        );
         properties.insert("operatingDayLowMw".into(), json!(low));
         properties.insert("operatingDayHighMw".into(), json!(high));
         properties.insert("operatingDayMidpointMw".into(), json!(midpoint));
@@ -626,7 +641,7 @@ pub fn parse_caiso_fuel_mix(
             "alias":"MSA","scope":"CAISO five-minute generation output by fuel type","trendState":trend,
             "supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"rangePosition":range_position,
             "positiveOutputShare":share,"operatingDayChangeMw":day_change,
-            "interpretation":"Fuel-level output and operating-day positioning frame California power-price formation, renewable curtailment risk, battery charging/discharging, imports, and natural-gas demand. Negative values indicate net charging or net reverse flow rather than generation."
+            "interpretation":"Fuel-level output and operating-day positioning frame California power-price formation, renewable curtailment risk, battery charging/discharging, imports, and natural-gas demand. Negative values indicate net charging or net reverse flow rather than generation. When latestMixCoverage is below 1.0, shares cover only the fuels present in the latest interval."
         }));
         properties.insert("timestampMeaning".into(), json!("CAISO outlook chart times are America/Los_Angeles local five-minute timestamps converted to UTC."));
         properties.insert("locationName".into(), json!(context.anchor_label));

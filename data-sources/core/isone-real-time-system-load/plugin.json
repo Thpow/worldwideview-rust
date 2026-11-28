@@ -1,0 +1,68 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "isone-fiveminute-system-load",
+    "headers": {
+      "accept": "text/csv,*/*"
+    },
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://www.iso-ne.com/transform/csv/fiveminutesystemload?start={isone-eastern-date-minus1}&end={isone-eastern-date}"
+  },
+  "description": "Official ISO New England five-minute total, native, asset-related, and estimated-solar-inclusive system load with operating-day key levels, demand momentum, ramp analytics, and market-structure analysis for power and natural-gas trading.",
+  "format": "declarative",
+  "id": "earth.isone-real-time-system-load",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ISO-NE Real-Time System Load",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "ISO-NE system operations",
+    "anchorLatitude": 42.36,
+    "anchorLongitude": -71.06,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "load",
+      "demand",
+      "iso-ne",
+      "new-england",
+      "grid-stress",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.iso-ne.com/isoexpress/web/reports/load-and-demand",
+    "license": "ISO New England public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.isone-real-time-power-prices",
+      "earth.isone-single-source-contingency",
+      "earth.isone-total-transfer-capability",
+      "earth.eia-weekly-natural-gas-storage",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

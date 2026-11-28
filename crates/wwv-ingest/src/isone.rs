@@ -155,11 +155,15 @@ fn number(value: Option<&str>) -> Option<f64> {
         .filter(|number| number.is_finite())
 }
 
-fn parse_eastern_time(value: &str) -> Option<DateTime<Utc>> {
+fn parse_eastern_naive(value: &str) -> Option<NaiveDateTime> {
     let value = value.trim();
-    let naive = NaiveDateTime::parse_from_str(value, "%Y-%m-%d %H:%M:%S")
+    NaiveDateTime::parse_from_str(value, "%Y-%m-%d %H:%M:%S")
         .or_else(|_| NaiveDateTime::parse_from_str(value, "%m/%d/%Y %H:%M:%S"))
-        .ok()?;
+        .ok()
+}
+
+fn parse_eastern_time(value: &str) -> Option<DateTime<Utc>> {
+    let naive = parse_eastern_naive(value)?;
     match New_York.from_local_datetime(&naive) {
         chrono::LocalResult::Single(timestamp) => Some(timestamp.with_timezone(&Utc)),
         chrono::LocalResult::Ambiguous(first, second) => {
@@ -173,6 +177,23 @@ fn parse_eastern_time(value: &str) -> Option<DateTime<Utc>> {
                     second
                 },
             )
+        }
+        chrono::LocalResult::None => None,
+    }
+}
+
+fn parse_eastern_time_fold(value: &str, repeated_hour: bool) -> Option<DateTime<Utc>> {
+    let naive = parse_eastern_naive(value)?;
+    match New_York.from_local_datetime(&naive) {
+        chrono::LocalResult::Single(timestamp) => Some(timestamp.with_timezone(&Utc)),
+        chrono::LocalResult::Ambiguous(first, second) => {
+            let first = first.with_timezone(&Utc);
+            let second = second.with_timezone(&Utc);
+            Some(if repeated_hour {
+                first.max(second)
+            } else {
+                first.min(second)
+            })
         }
         chrono::LocalResult::None => None,
     }
@@ -977,6 +998,196 @@ pub fn parse_isone_transfer_capability(
     entities
 }
 
+#[derive(Clone, Copy)]
+struct SystemLoadRow {
+    timestamp: DateTime<Utc>,
+    total_load: f64,
+    native_load: Option<f64>,
+    asset_related_load: Option<f64>,
+    total_load_with_estimated_solar: Option<f64>,
+    native_load_with_estimated_solar: Option<f64>,
+}
+
+pub fn parse_isone_fiveminute_system_load(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(text) = std::str::from_utf8(bytes) else {
+        return vec![];
+    };
+    let mut rows = Vec::new();
+    let mut ambiguous_load_rows = HashMap::new();
+    for line in text.lines() {
+        if !line.starts_with("D,") && !line.starts_with("\"D\",") {
+            continue;
+        }
+        let fields = line
+            .split(',')
+            .map(|value| value.trim().trim_matches('"').trim())
+            .collect::<Vec<_>>();
+        if fields.len() < 3 {
+            continue;
+        }
+        let Some(naive) = parse_eastern_naive(fields[1]) else {
+            continue;
+        };
+        let occurrence = ambiguous_load_rows.entry(naive).or_insert(0);
+        let repeated_hour = *occurrence > 0;
+        *occurrence += 1;
+        let Some(timestamp) = parse_eastern_time_fold(fields[1], repeated_hour) else {
+            continue;
+        };
+        let Some(total_load) = number(fields.get(2).copied()) else {
+            continue;
+        };
+        rows.push(SystemLoadRow {
+            timestamp,
+            total_load,
+            native_load: number(fields.get(3).copied()),
+            asset_related_load: number(fields.get(4).copied()),
+            total_load_with_estimated_solar: number(fields.get(5).copied()),
+            native_load_with_estimated_solar: number(fields.get(6).copied()),
+        });
+    }
+    rows.sort_by_key(|row| row.timestamp);
+    let Some(latest) = rows.last().copied() else {
+        return vec![];
+    };
+    let rolling_rows = rows.clone();
+    let latest_market_date = latest.timestamp.with_timezone(&New_York).date_naive();
+    rows.retain(|row| {
+        row.timestamp.with_timezone(&New_York).date_naive() == latest_market_date
+            && row.timestamp <= latest.timestamp
+    });
+    let values = rows.iter().map(|row| row.total_load).collect::<Vec<_>>();
+    let low = values.iter().copied().reduce(f64::min);
+    let high = values.iter().copied().reduce(f64::max);
+    let midpoint = low.zip(high).map(|(low, high)| (low + high) / 2.0);
+    let average = (!values.is_empty()).then_some(values.iter().sum::<f64>() / values.len() as f64);
+    let first = rows.first().map(|row| row.total_load);
+    let change = first.map(|first| latest.total_load - first);
+    let change_pct =
+        first.and_then(|first| (first != 0.0).then_some((latest.total_load - first) / first.abs()));
+    let change_30m = rolling_rows
+        .iter()
+        .filter(|row| row.timestamp <= latest.timestamp - chrono::Duration::minutes(30))
+        .last()
+        .map(|row| latest.total_load - row.total_load);
+    let change_60m = rolling_rows
+        .iter()
+        .filter(|row| row.timestamp <= latest.timestamp - chrono::Duration::hours(1))
+        .last()
+        .map(|row| latest.total_load - row.total_load);
+    let range_position = low.zip(high).and_then(|(low, high)| {
+        let range = high - low;
+        (range > 0.0).then_some((latest.total_load - low) / range)
+    });
+    let trend = match change_60m.or(change) {
+        Some(change) if change >= 500.0 => "load-rising-strongly",
+        Some(change) if change >= 100.0 => "load-rising",
+        Some(change) if change <= -500.0 => "load-falling-strongly",
+        Some(change) if change <= -100.0 => "load-falling",
+        Some(_) => "load-range-bound",
+        None => "insufficient-load-history",
+    };
+    let mut entity = entity_with_context(
+        "isone-system-load".to_owned(),
+        plugin_id,
+        context,
+        latest.timestamp,
+        "ISO-NE Real-Time System Load".to_owned(),
+    );
+    let mut properties = shared_correlation_properties(context);
+    properties.insert("newsCategory".into(), json!("power-demand"));
+    properties.insert(
+        "market".into(),
+        json!("ISO-NE real-time electricity demand"),
+    );
+    properties.insert("latestTotalLoadMw".into(), json!(latest.total_load));
+    properties.insert("nativeLoadMw".into(), json!(latest.native_load));
+    properties.insert(
+        "assetRelatedLoadMw".into(),
+        json!(latest.asset_related_load),
+    );
+    properties.insert(
+        "totalLoadWithEstimatedSolarMw".into(),
+        json!(latest.total_load_with_estimated_solar),
+    );
+    properties.insert(
+        "nativeLoadWithEstimatedSolarMw".into(),
+        json!(latest.native_load_with_estimated_solar),
+    );
+    properties.insert("operatingDayLowMw".into(), json!(low));
+    properties.insert("operatingDayHighMw".into(), json!(high));
+    properties.insert("operatingDayMidpointMw".into(), json!(midpoint));
+    properties.insert("operatingDayAverageMw".into(), json!(average));
+    properties.insert("operatingDayChangeMw".into(), json!(change));
+    properties.insert("operatingDayChangePct".into(), json!(change_pct));
+    properties.insert("loadChange30mMw".into(), json!(change_30m));
+    properties.insert("loadChange60mMw".into(), json!(change_60m));
+    properties.insert("operatingDayRangePosition".into(), json!(range_position));
+    properties.insert("loadTrendState".into(), json!(trend));
+    properties.insert("observationCount".into(), json!(rows.len()));
+    properties.insert(
+        "keyLevels".into(),
+        json!([
+            {"type":"operating-day-low","label":"Operating-day total load low","value":low,"unit":"MW"},
+            {"type":"operating-day-midpoint","label":"Operating-day total load midpoint","value":midpoint,"unit":"MW"},
+            {"type":"operating-day-high","label":"Operating-day total load high","value":high,"unit":"MW"},
+            {"type":"latest-load","label":"Latest five-minute total load","value":latest.total_load,"unit":"MW"}
+        ]),
+    );
+    properties.insert(
+        "marketStructureAnalysis".into(),
+        json!({
+            "alias":"MSA",
+            "scope":"ISO-NE current operating-day five-minute total system load",
+            "trendState":trend,
+            "supportLevel":low,
+            "resistanceLevel":high,
+            "midpointLevel":midpoint,
+            "rangePosition":range_position,
+            "momentum30mMw":change_30m,
+            "momentum60mMw":change_60m,
+            "interpretation":"Rising load toward the operating-day high increases scarcity and power-price upside risk, while rapid load declines can soften real-time prices and ancillary-service stress."
+        }),
+    );
+    properties.insert(
+        "loadDefinitions".into(),
+        json!("ISO-NE reports total, native, asset-related, and estimated-solar-inclusive load columns source-natively. Estimated behind-the-meter solar is not itself metered system demand and should not be subtracted from the source-native total without explicit modeling."),
+    );
+    properties.insert(
+        "timestampMeaning".into(),
+        json!("ISO-NE Date/Time values are America/New_York market-local five-minute interval starts, converted to UTC."),
+    );
+    properties.insert("locationName".into(), json!(context.anchor_label));
+    properties.insert("locationType".into(), json!("power-system-demand-monitor"));
+    properties.insert("isEventLocation".into(), json!(false));
+    properties.insert(
+        "geographicMeaning".into(),
+        json!("Entity is anchored to the ISO-NE market operations area because system load is an electrical-market aggregate rather than a physical point asset."),
+    );
+    if let Some(keys) = properties
+        .get("correlationKeys")
+        .and_then(Value::as_array)
+        .cloned()
+    {
+        let mut keys = keys;
+        keys.push(json!("energy:isone-power"));
+        keys.push(json!("market:us-energy"));
+        keys.push(json!("commodity:natural-gas"));
+        keys.push(json!("theme:grid-stress"));
+        properties.insert("correlationKeys".into(), json!(keys));
+    }
+    entity.properties = properties;
+    vec![entity]
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1088,6 +1299,23 @@ T,5 lines
                 .unwrap()
                 .to_rfc3339(),
             "2026-11-01T07:00:00+00:00"
+        );
+    }
+
+    #[test]
+    fn parses_fiveminute_system_load() {
+        let payload = br#""C","Real-Time Five-Minute System Load Report"
+"H","Date/Time","Total Load","Native Load","Asset Related Load","Total Load With Estimated Solar","Native Load With Estimated Solar"
+"D","11/28/2026 15:00:00",12000.0,11900.0,100.0,12100.0,12000.0
+"D","11/28/2026 15:05:00",12600.0,12480.0,120.0,12710.0,12590.0
+"#;
+        let entities = parse_isone_fiveminute_system_load(payload, "test", &ctx(), 1);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].properties["latestTotalLoadMw"], json!(12600.0));
+        assert_eq!(entities[0].properties["operatingDayLowMw"], json!(12000.0));
+        assert_eq!(
+            entities[0].properties["loadTrendState"],
+            json!("load-rising-strongly")
         );
     }
 }

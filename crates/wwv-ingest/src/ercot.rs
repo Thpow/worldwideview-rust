@@ -961,7 +961,13 @@ pub fn parse_ercot_dc_tie_flows(
         ("dcE", "welsh-dc-tie", "Welsh DC Tie", 33.0553, -94.8418),
         ("dcN", "north-dc-tie", "North DC Tie", 34.1302, -99.1424),
         ("dcL", "laredo-dc-tie", "Laredo DC Tie", 27.5035, -99.5075),
-        ("dcR", "railroad-dc-tie", "Railroad DC Tie", 26.2159, -98.3253),
+        (
+            "dcR",
+            "railroad-dc-tie",
+            "Railroad DC Tie",
+            26.2159,
+            -98.3253,
+        ),
     ];
     let mut entities = Vec::new();
     for (key, slug_name, label, lat, lon) in profiles.into_iter().take(limit) {
@@ -984,12 +990,18 @@ pub fn parse_ercot_dc_tie_flows(
         let range_position = low
             .zip(high)
             .and_then(|(l, h)| ((h - l) > 0.0).then_some((latest - l) / (h - l)));
-        let reversal_count = observations
-            .windows(2)
-            .filter(|pair| {
-                pair[0].1 != 0.0 && pair[1].1 != 0.0 && pair[0].1.signum() != pair[1].1.signum()
-            })
-            .count();
+        let mut last_sign = None;
+        let mut reversal_count = 0;
+        for (_, value) in &observations {
+            if *value == 0.0 {
+                continue;
+            }
+            let sign = value.signum();
+            if last_sign.is_some_and(|last| last != sign) {
+                reversal_count += 1;
+            }
+            last_sign = Some(sign);
+        }
         let state = if latest.abs() >= 100.0 {
             "large-interchange-flow"
         } else if reversal_count > 0 {

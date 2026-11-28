@@ -169,6 +169,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Camera frustum rendering now follows the upstream `frustumGeometry`/`FrustumRenderer` math: camera entities with heading/azimuth metadata produce four glowing apex-to-corner polylines with default FOV, pitch, altitude, and range fallbacks plus stale-line cleanup.
 
+- Satellite selection now follows upstream `useSatelliteFrustum`: selected satellite or surveillance-satellite entities render a moving nadir-oriented sensor-footprint cone with altitude-derived radius and plugin-specific cyan/red coloring.
+
 ## Known parity gaps
 
 - Dynamic ES-module bundle plugin execution is not yet embedded in Rust; the runtime currently exposes Rust-native lifecycle contracts.

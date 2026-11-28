@@ -1481,6 +1481,60 @@ function setCameraLock(key) {
 }
 
 
+
+/* Direct translation of upstream useSatelliteFrustum: selected satellites get a
+   moving downward sensor-footprint cone. */
+let satelliteFrustumEntity = null;
+const SATELLITE_FRUSTUM_FOV_DEG = 60;
+
+function removeSatelliteFrustum() {
+  if (satelliteFrustumEntity && viewer && !viewer.isDestroyed()) {
+    viewer.entities.remove(satelliteFrustumEntity);
+  }
+  satelliteFrustumEntity = null;
+}
+
+function updateSatelliteFrustum() {
+  if (!viewer || viewer.isDestroyed()) return;
+  const item = selectedKey ? rendered.get(selectedKey) : null;
+  const entity = item?.entity;
+  if (!entity || (entity.pluginId !== "satellite" && entity.pluginId !== "surveillance-satellites")) {
+    removeSatelliteFrustum();
+    viewer.scene.requestRender();
+    return;
+  }
+  removeSatelliteFrustum();
+  const altitude = entity.altitude || 400000;
+  const radius = Math.tan(Cesium.Math.toRadians(SATELLITE_FRUSTUM_FOV_DEG / 2)) * altitude;
+  const fallbackPosition = () => Cesium.Cartesian3.fromDegrees(entity.longitude, entity.latitude, altitude);
+  const basePosition = () => item?.posRef || fallbackPosition();
+  const colorHex = entity.pluginId === "surveillance-satellites" ? "#ef4444" : "#00fff7";
+  satelliteFrustumEntity = viewer.entities.add({
+    id: `satellite-frustum-${entity.id}`,
+    position: new Cesium.CallbackPositionProperty(() => {
+      const base = basePosition();
+      const magnitude = Cesium.Cartesian3.magnitude(base);
+      if (magnitude === 0) return base;
+      const scale = (magnitude - altitude / 2) / magnitude;
+      return Cesium.Cartesian3.multiplyByScalar(base, scale, new Cesium.Cartesian3());
+    }, false),
+    orientation: new Cesium.CallbackProperty(() => {
+      const enuMatrix = Cesium.Transforms.eastNorthUpToFixedFrame(basePosition());
+      return Cesium.Quaternion.fromRotationMatrix(Cesium.Matrix4.getMatrix3(enuMatrix, new Cesium.Matrix3()));
+    }, false),
+    cylinder: {
+      length: altitude,
+      topRadius: 0.0,
+      bottomRadius: radius,
+      material: Cesium.Color.fromCssColorString(colorHex).withAlpha(0.15),
+      outline: true,
+      outlineColor: Cesium.Color.fromCssColorString(colorHex).withAlpha(0.4),
+      slices: 32,
+    },
+  });
+  viewer.scene.requestRender();
+}
+
 /* Direct translation of upstream frustumGeometry.ts + FrustumRenderer.ts. */
 const FRUSTUM_DEFAULTS = { alt: 8, pitchDeg: -10, hFovDeg: 50, vFovDeg: 35, rangeMtrs: 200 };
 const FRUSTUM_DEG2RAD = Math.PI / 180;
@@ -1776,6 +1830,7 @@ window.WwvCesiumBridge = {
     hoveredKey = nextHoveredKey || null;
     refreshHighlights();
     updateSelectionAnchor();
+    updateSatelliteFrustum();
   },
   removeEntity(key) {
     if (!viewer) return;
@@ -1797,6 +1852,7 @@ window.WwvCesiumBridge = {
     entityStackMembership.clear();
     expandedStackId = null;
     clearFrustums();
+    removeSatelliteFrustum();
     viewer.scene.requestRender();
   },
 };

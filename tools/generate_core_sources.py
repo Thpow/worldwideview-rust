@@ -403,6 +403,23 @@ def nyiso_power_price_source():
     )
 
 
+def elexon_power_price_source():
+    return contextualize(
+        manifest(
+            "earth.elexon-uk-power-market-index", "Elexon UK Energy Market Index",
+            "Official Elexon Market Index Data for Great Britain wholesale electricity trading across APX and N2EX market-index providers, including half-hour prices/volumes, volume-weighted averages, UTC-day key levels, and market-structure analysis for UK power and gas trading correlation.",
+            "energy", "https://data.elexon.co.uk/bmrs/api/v1/balancing/pricing/market-index?from={utc-date}T00:00Z&to={utc-date}T23:59Z", "elexon-market-index", 900000,
+            "#fbbf24", 2,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/json"},
+            homepage="https://bmrs.elexon.co.uk/api-documentation/endpoint/balancing/pricing/market-index",
+            license_name="Elexon public market data",
+        ),
+        "Great Britain wholesale power market", 51.507, -0.128, "power-markets", "energy",
+        ["power", "electricity", "market-index", "united-kingdom", "natural-gas", "energy-trading"],
+        ["earth.nyiso-real-time-power-prices", "earth.caiso-real-time-power-prices", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def cboe_daily_options_statistics_source():
     return contextualize(
         manifest(
@@ -1064,6 +1081,7 @@ NEWS_AND_TRADING_SOURCES.append(cboe_daily_options_statistics_source())
 NEWS_AND_TRADING_SOURCES.append(finra_short_volume_source())
 NEWS_AND_TRADING_SOURCES.append(caiso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(nyiso_power_price_source())
+NEWS_AND_TRADING_SOURCES.append(elexon_power_price_source())
 
 
 

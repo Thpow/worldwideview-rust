@@ -234,7 +234,7 @@ impl HttpSource {
 }
 
 fn render_url_template(url: &str) -> Cow<'_, str> {
-    if !url.contains("{year}") && !url.contains("{caiso-date}") {
+    if !url.contains("{year}") && !url.contains("{caiso-date}") && !url.contains("{utc-date}") {
         return Cow::Borrowed(url);
     }
     let mut rendered = url.to_owned();
@@ -248,6 +248,12 @@ fn render_url_template(url: &str) -> Cow<'_, str> {
         rendered = rendered.replace(
             "{caiso-date}",
             &Utc::now().date_naive().format("%Y%m%d").to_string(),
+        );
+    }
+    if rendered.contains("{utc-date}") {
+        rendered = rendered.replace(
+            "{utc-date}",
+            &Utc::now().date_naive().format("%Y-%m-%d").to_string(),
         );
     }
     Cow::Owned(rendered)

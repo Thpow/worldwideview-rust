@@ -1,0 +1,66 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "isone-hourly-system-demand",
+    "headers": {
+      "accept": "text/csv,*/*"
+    },
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.iso-ne.com/transform/csv/hourlysystemdemand?start={isone-eastern-date}&end={isone-eastern-date}"
+  },
+  "description": "Official ISO New England real-time hourly system demand with operating-day peak/trough timing, key levels, hourly ramps, demand structure, and market-structure analysis for power and natural-gas trading.",
+  "format": "declarative",
+  "id": "earth.isone-realtime-hourly-demand",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ISO-NE Real-Time Hourly Demand",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "ISO-NE real-time demand",
+    "anchorLatitude": 42.36,
+    "anchorLongitude": -71.06,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "real-time-demand",
+      "system-demand",
+      "iso-ne",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.iso-ne.com/isoexpress/web/reports/load-and-demand",
+    "license": "ISO New England public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.isone-real-time-system-load",
+      "earth.isone-dayahead-cleared-demand",
+      "earth.isone-reliability-load-forecast",
+      "earth.isone-real-time-power-prices",
+      "earth.eia-weekly-natural-gas-storage"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

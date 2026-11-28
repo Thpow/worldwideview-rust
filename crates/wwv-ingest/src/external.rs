@@ -13,8 +13,8 @@ use crate::ieso::parse_ieso_zonal_prices;
 use crate::isone::{
     parse_isone_dayahead_demand, parse_isone_dayahead_lmp, parse_isone_dispatch_fuel_mix,
     parse_isone_fiveminute_lmp, parse_isone_fiveminute_system_load,
-    parse_isone_reliability_load_forecast, parse_isone_single_source_contingency,
-    parse_isone_transfer_capability, parse_isone_zonal_load,
+    parse_isone_hourly_system_demand, parse_isone_reliability_load_forecast,
+    parse_isone_single_source_contingency, parse_isone_transfer_capability, parse_isone_zonal_load,
 };
 use crate::market_microstructure::{
     parse_coinbase_orderbook, parse_deribit_options, parse_ecb_fx, parse_kraken_orderbook,
@@ -529,6 +529,17 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_isone_dispatch_fuel_mix(
+                bytes, &plugin_id, &context, limit,
+            ))
+        }));
+    }
+
+    if format == "isone-hourly-system-demand" {
+        let context = context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+            "isone-hourly-system-demand sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_isone_hourly_system_demand(
                 bytes, &plugin_id, &context, limit,
             ))
         }));

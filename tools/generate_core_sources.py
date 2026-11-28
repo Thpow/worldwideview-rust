@@ -709,6 +709,23 @@ def isone_reliability_load_forecast_source():
     )
 
 
+def isone_hourly_system_demand_source():
+    return contextualize(
+        manifest(
+            "earth.isone-realtime-hourly-demand", "ISO-NE Real-Time Hourly Demand",
+            "Official ISO New England real-time hourly system demand with operating-day peak/trough timing, key levels, hourly ramps, demand structure, and market-structure analysis for power and natural-gas trading.",
+            "energy", "https://www.iso-ne.com/transform/csv/hourlysystemdemand?start={isone-eastern-date}&end={isone-eastern-date}", "isone-hourly-system-demand", 3600000,
+            "#65a30d", 1,
+            headers={"accept": "text/csv,*/*"},
+            homepage="https://www.iso-ne.com/isoexpress/web/reports/load-and-demand",
+            license_name="ISO New England public market data",
+        ),
+        "ISO-NE real-time demand", 42.360, -71.060, "power-markets", "energy",
+        ["power", "electricity", "real-time-demand", "system-demand", "iso-ne", "energy-trading"],
+        ["earth.isone-real-time-system-load", "earth.isone-dayahead-cleared-demand", "earth.isone-reliability-load-forecast", "earth.isone-real-time-power-prices", "earth.eia-weekly-natural-gas-storage"],
+    )
+
+
 def miso_area_control_error_source():
     return contextualize(
         manifest(
@@ -1532,6 +1549,7 @@ NEWS_AND_TRADING_SOURCES.append(isone_dayahead_demand_source())
 NEWS_AND_TRADING_SOURCES.append(isone_dayahead_lmp_source())
 NEWS_AND_TRADING_SOURCES.append(isone_dispatch_fuel_mix_source())
 NEWS_AND_TRADING_SOURCES.append(isone_reliability_load_forecast_source())
+NEWS_AND_TRADING_SOURCES.append(isone_hourly_system_demand_source())
 
 
 

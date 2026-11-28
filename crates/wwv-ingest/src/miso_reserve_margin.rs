@@ -76,6 +76,7 @@ pub fn parse_miso_reserve_margin(
     let Ok(rows) = serde_json::from_slice::<Vec<Value>>(bytes) else {
         return vec![];
     };
+    let now = Utc::now();
     let mut regions: HashMap<String, Vec<ReserveRow>> = HashMap::new();
     for row in rows {
         let Some(region) = row.get("region").and_then(Value::as_str) else {
@@ -88,6 +89,9 @@ pub fn parse_miso_reserve_margin(
         else {
             continue;
         };
+        if timestamp > now {
+            continue;
+        }
         let Some(reserve_margin) = number(row.get("reserveMargin")) else {
             continue;
         };
@@ -129,8 +133,21 @@ pub fn parse_miso_reserve_margin(
         let Some(latest) = rows.last().copied() else {
             continue;
         };
-        let first = rows.first().copied().unwrap_or(latest);
-        let values = rows
+        let latest_market_date = (latest.timestamp - chrono::Duration::hours(5)).date_naive();
+        let operating_rows = rows
+            .iter()
+            .copied()
+            .filter(|row| {
+                (row.timestamp - chrono::Duration::hours(5)).date_naive() == latest_market_date
+            })
+            .collect::<Vec<_>>();
+        let stats_rows = if operating_rows.is_empty() {
+            rows.clone()
+        } else {
+            operating_rows
+        };
+        let first = stats_rows.first().copied().unwrap_or(latest);
+        let values = stats_rows
             .iter()
             .map(|row| row.reserve_margin)
             .collect::<Vec<_>>();
@@ -227,7 +244,8 @@ pub fn parse_miso_reserve_margin(
         properties.insert("reserveMarginChangePct".into(), json!(change_pct));
         properties.insert("operatingDayRangePosition".into(), json!(range_position));
         properties.insert("reserveScarcityState".into(), json!(state));
-        properties.insert("observationCount".into(), json!(rows.len()));
+        properties.insert("observationCount".into(), json!(stats_rows.len()));
+        properties.insert("windowObservationCount".into(), json!(rows.len()));
         properties.insert(
             "keyLevels".into(),
             json!([
@@ -304,8 +322,10 @@ mod tests {
     #[test]
     fn parses_regional_reserve_margin_series() {
         let payload = br#"[
+            {"intervalEndEst":"2026-06-30T23:45:00","region":"System","loadForecast":68000,"reserveMargin":1000,"ltEq4hrReserveMargin":1100},
             {"intervalEndEst":"2026-07-01T14:45:00","region":"System","regReq":900,"spinReq":850,"suppReq":1000,"loadForecast":68000,"dispatchMax":82000,"btm":1100,"nsi":-2000,"stranded":800,"reserveMargin":15000,"ltEq4hrReserveMargin":16000},
             {"intervalEndEst":"2026-07-01T15:00:00","region":"System","regReq":900,"spinReq":850,"suppReq":1000,"loadForecast":68000,"dispatchMax":82000,"btm":1100,"nsi":-2000,"stranded":800,"reserveMargin":14000,"ltEq4hrReserveMargin":15500},
+            {"intervalEndEst":"2099-01-01T15:00:00","region":"System","loadForecast":68000,"reserveMargin":100,"ltEq4hrReserveMargin":100},
             {"intervalEndEst":"2026-07-01T15:00:00","region":"South","loadForecast":19000,"dispatchMax":26000,"btm":100,"nsi":20,"stranded":300,"mssgc":1400,"reserveMargin":5000,"ltEq4hrReserveMargin":5200}
         ]"#;
         let entities = parse_miso_reserve_margin(payload, "test", &ctx(), 3);
@@ -316,6 +336,10 @@ mod tests {
             .unwrap();
         assert_eq!(system.properties["reserveMarginMw"], json!(14000.0));
         assert_eq!(system.properties["reserveMarginChangeMw"], json!(-1000.0));
+        assert_eq!(
+            system.properties["operatingDayLowReserveMarginMw"],
+            json!(14000.0)
+        );
         assert_eq!(
             system.properties["marketStructureAnalysis"]["trendState"],
             json!("reserve-margin-tightening")

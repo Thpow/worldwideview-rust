@@ -1,0 +1,68 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "caiso-ra-capacity",
+    "headers": {
+      "accept": "text/csv,*/*",
+      "user-agent": "WorldWideView-Rust/0.1"
+    },
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.caiso.com/outlook/current/rtm_forecast_7day.csv"
+  },
+  "description": "Official CAISO seven-day resource-adequacy capacity versus demand and reserve requirements with tightest forward intervals, reserve-adjusted cushions, scarcity state, key levels, and market-structure analysis for power and gas trading.",
+  "format": "declarative",
+  "id": "earth.caiso-resource-adequacy-outlook",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "CAISO Resource Adequacy Outlook",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "California ISO system operations",
+    "anchorLatitude": 38.582,
+    "anchorLongitude": -121.493,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "resource-adequacy",
+      "capacity",
+      "reserve-margin",
+      "scarcity",
+      "california",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.caiso.com/todays-outlook/demand",
+    "license": "CAISO public outlook data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.caiso-demand-net-demand",
+      "earth.caiso-real-time-power-prices",
+      "earth.caiso-generation-fuel-mix",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

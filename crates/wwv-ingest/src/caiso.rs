@@ -673,6 +673,148 @@ pub fn parse_caiso_fuel_mix(
     entities
 }
 
+fn parse_caiso_dated_time(value: &str) -> Option<DateTime<Utc>> {
+    let naive = chrono::NaiveDateTime::parse_from_str(value.trim(), "%m/%d/%Y %H:%M").ok()?;
+    match Los_Angeles.from_local_datetime(&naive) {
+        chrono::LocalResult::Single(value) => Some(value.with_timezone(&Utc)),
+        chrono::LocalResult::Ambiguous(first, _) => Some(first.with_timezone(&Utc)),
+        chrono::LocalResult::None => None,
+    }
+}
+
+pub fn parse_caiso_ra_capacity(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) {
+        return vec![];
+    }
+    let mut reader = csv::ReaderBuilder::new().flexible(true).from_reader(bytes);
+    let mut rows = Vec::new();
+    for row in reader.records().flatten() {
+        let Some(timestamp) = row.get(0).and_then(parse_caiso_dated_time) else {
+            continue;
+        };
+        let demand = outlook_number(&row, 3);
+        let capacity = outlook_number(&row, 5);
+        let reserve = outlook_number(&row, 8).or_else(|| outlook_number(&row, 7));
+        let net_demand = outlook_number(&row, 4);
+        let net_capacity = outlook_number(&row, 6);
+        if let (Some(demand), Some(capacity)) = (demand, capacity) {
+            rows.push((
+                timestamp,
+                demand,
+                capacity,
+                reserve,
+                net_demand,
+                net_capacity,
+            ));
+        }
+    }
+    if rows.is_empty() {
+        return vec![];
+    }
+    let now = Utc::now();
+    let forward = rows
+        .iter()
+        .filter(|row| row.0 >= now)
+        .copied()
+        .collect::<Vec<_>>();
+    let analysis_rows = if forward.is_empty() {
+        rows.clone()
+    } else {
+        forward
+    };
+    let tightest = analysis_rows
+        .iter()
+        .min_by(|a, b| {
+            let ac = a.2 - a.1 - a.3.unwrap_or(0.0);
+            let bc = b.2 - b.1 - b.3.unwrap_or(0.0);
+            ac.total_cmp(&bc)
+        })
+        .copied();
+    let Some((tightest_time, tightest_demand, tightest_capacity, tightest_reserve, _, _)) =
+        tightest
+    else {
+        return vec![];
+    };
+    let tightest_cushion = tightest_capacity - tightest_demand;
+    let reserve_adjusted = tightest_reserve.map(|r| tightest_cushion - r);
+    let peak_demand = analysis_rows.iter().map(|r| r.1).reduce(f64::max);
+    let min_capacity = analysis_rows.iter().map(|r| r.2).reduce(f64::min);
+    let max_cushion = analysis_rows.iter().map(|r| r.2 - r.1).reduce(f64::max);
+    let cushions = analysis_rows.iter().map(|r| r.2 - r.1).collect::<Vec<_>>();
+    let (low, high, midpoint, average) = day_stats(&cushions);
+    let scarcity = if reserve_adjusted.is_some_and(|v| v < 1000.0) {
+        "critical-forward-reserve-cushion"
+    } else if reserve_adjusted.is_some_and(|v| v < 3000.0) {
+        "tight-forward-reserve-cushion"
+    } else {
+        "adequate-forward-capacity"
+    };
+    let mut entity = entity_with_context(
+        "caiso-resource-adequacy".into(),
+        plugin_id,
+        context,
+        tightest_time,
+        "CAISO Resource Adequacy Outlook".into(),
+    );
+    let mut properties = shared_correlation_properties(context);
+    properties.insert("newsCategory".into(), json!("power-capacity"));
+    properties.insert("market".into(), json!("CAISO resource adequacy outlook"));
+    properties.insert(
+        "tightestForwardInterval".into(),
+        json!(tightest_time.to_rfc3339()),
+    );
+    properties.insert("tightestDemandForecastMw".into(), json!(tightest_demand));
+    properties.insert(
+        "tightestCapacityForecastMw".into(),
+        json!(tightest_capacity),
+    );
+    properties.insert(
+        "tightestReserveRequirementMw".into(),
+        json!(tightest_reserve),
+    );
+    properties.insert("tightestCapacityCushionMw".into(), json!(tightest_cushion));
+    properties.insert("reserveAdjustedCushionMw".into(), json!(reserve_adjusted));
+    properties.insert("peakForwardDemandMw".into(), json!(peak_demand));
+    properties.insert("minimumForwardCapacityMw".into(), json!(min_capacity));
+    properties.insert("maximumCapacityCushionMw".into(), json!(max_cushion));
+    properties.insert("capacityCushionLowMw".into(), json!(low));
+    properties.insert("capacityCushionHighMw".into(), json!(high));
+    properties.insert("capacityCushionMidpointMw".into(), json!(midpoint));
+    properties.insert("capacityCushionAverageMw".into(), json!(average));
+    properties.insert("forwardHoursAnalyzed".into(), json!(analysis_rows.len()));
+    properties.insert("scarcityState".into(), json!(scarcity));
+    properties.insert("keyLevels".into(),json!([
+      {"type":"cushion-low","label":"Minimum capacity cushion","value":low,"unit":"MW"},
+      {"type":"cushion-midpoint","label":"Capacity-cushion midpoint","value":midpoint,"unit":"MW"},
+      {"type":"reserve-adjusted-low","label":"Reserve-adjusted cushion floor","value":reserve_adjusted,"unit":"MW"},
+      {"type":"forward-demand-peak","label":"Peak forward demand","value":peak_demand,"unit":"MW"}
+    ]));
+    properties.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"CAISO seven-day resource adequacy capacity outlook","trendState":scarcity,"supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"reserveAdjustedFloorMw":reserve_adjusted,"peakForwardDemandMw":peak_demand,"interpretation":"Resource-adequacy capacity relative to demand and reserve requirements is a forward scarcity input for California power prices, natural-gas burn, and ancillary-service risk."}));
+    properties.insert("timestampMeaning".into(),json!("Entity timestamp is the tightest forward hourly interval in America/Los_Angeles converted to UTC; forward metrics use the official seven-day outlook table."));
+    properties.insert("dataCaveat".into(),json!("CAISO outlook data is informational and not settlement-grade operational planning data."));
+    properties.insert("locationName".into(), json!(context.anchor_label));
+    properties.insert("locationType".into(), json!("power-capacity-outlook"));
+    properties.insert("isEventLocation".into(), json!(false));
+    if let Some(keys) = properties
+        .get("correlationKeys")
+        .and_then(Value::as_array)
+        .cloned()
+    {
+        let mut keys = keys;
+        keys.push(json!("energy:caiso-power"));
+        keys.push(json!("market:us-energy"));
+        keys.push(json!("commodity:natural-gas"));
+        keys.push(json!("theme:power-scarcity"));
+        properties.insert("correlationKeys".into(), json!(keys));
+    }
+    entity.properties = properties;
+    vec![entity]
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

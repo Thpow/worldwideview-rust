@@ -420,6 +420,23 @@ def caiso_fuel_mix_source():
     )
 
 
+def caiso_ra_capacity_source():
+    return contextualize(
+        manifest(
+            "earth.caiso-resource-adequacy-outlook", "CAISO Resource Adequacy Outlook",
+            "Official CAISO seven-day resource-adequacy capacity versus demand and reserve requirements with tightest forward intervals, reserve-adjusted cushions, scarcity state, key levels, and market-structure analysis for power and gas trading.",
+            "energy", "https://www.caiso.com/outlook/current/rtm_forecast_7day.csv", "caiso-ra-capacity", 900000,
+            "#dc2626", 1,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "text/csv,*/*"},
+            homepage="https://www.caiso.com/todays-outlook/demand",
+            license_name="CAISO public outlook data",
+        ),
+        "California ISO system operations", 38.582, -121.493, "power-markets", "energy",
+        ["power", "electricity", "resource-adequacy", "capacity", "reserve-margin", "scarcity", "california", "energy-trading"],
+        ["earth.caiso-demand-net-demand", "earth.caiso-real-time-power-prices", "earth.caiso-generation-fuel-mix", "earth.gdelt-global-news-events"],
+    )
+
+
 def nyiso_power_price_source():
     return contextualize(
         manifest(
@@ -1626,6 +1643,7 @@ NEWS_AND_TRADING_SOURCES.append(finra_short_volume_source())
 NEWS_AND_TRADING_SOURCES.append(caiso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(caiso_net_demand_source())
 NEWS_AND_TRADING_SOURCES.append(caiso_fuel_mix_source())
+NEWS_AND_TRADING_SOURCES.append(caiso_ra_capacity_source())
 NEWS_AND_TRADING_SOURCES.append(nyiso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(elexon_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(elexon_system_prices_source())

@@ -467,6 +467,7 @@ thread_local! {
     static APP_STATE: RefCell<Option<Rc<RefCell<FrontendState>>>> = const { RefCell::new(None) };
     static STREAM_RECONNECT_ATTEMPTS: RefCell<u32> = const { RefCell::new(0) };
     static MAIN_STREAM_SOCKET: RefCell<Option<web_sys::WebSocket>> = const { RefCell::new(None) };
+    static COMMAND_EVENT_SOURCE: RefCell<Option<web_sys::EventSource>> = const { RefCell::new(None) };
     static GLOBE_SESSION_ID: RefCell<Option<String>> = const { RefCell::new(None) };
     static STATE_SYNC_PENDING: RefCell<bool> = const { RefCell::new(false) };
     static ALERT_RENDERED_REVISION: RefCell<u64> = const { RefCell::new(u64::MAX) };
@@ -9986,39 +9987,43 @@ async fn push_globe_state(state: Rc<RefCell<FrontendState>>, session_id: String)
     .await;
 }
 
-fn schedule_command_poll(state: Rc<RefCell<FrontendState>>, session_id: String) {
-    let poll_state = state.clone();
-    let poll_session = session_id.clone();
-    let closure = Closure::<dyn FnMut()>::once(move || {
-        let next_state = poll_state.clone();
-        let next_session = poll_session.clone();
-        spawn_local(async move {
-            let url = format!("/api/globe/commands?sessionId={next_session}");
-            if let Ok(value) = fetch_json(&url).await {
-                if let Some(commands) = value.get("commands").and_then(Value::as_array) {
-                    for command in commands {
-                        apply_globe_command(poll_state.clone(), command);
-                    }
-                }
-            }
-            schedule_command_poll(next_state, next_session);
-        });
+fn command_reconnect_delay_ms(attempt: u32) -> i32 {
+    1_000i32
+        .saturating_mul(2i32.saturating_pow(attempt.min(5)))
+        .min(30_000)
+}
+
+fn schedule_command_reconnect(
+    state: Rc<RefCell<FrontendState>>,
+    session_id: String,
+    attempts: Rc<Cell<u32>>,
+) {
+    let delay = command_reconnect_delay_ms(attempts.get());
+    attempts.set(attempts.get().saturating_add(1));
+    schedule_timeout(delay, move || {
+        connect_command_stream_once(state.clone(), session_id.clone(), attempts.clone())
     });
-    let _ = web_sys::window()
-        .expect("window")
-        .set_timeout_with_callback_and_timeout_and_arguments_0(
-            closure.as_ref().unchecked_ref(),
-            1500,
-        );
-    closure.forget();
 }
 
 fn connect_command_stream(state: Rc<RefCell<FrontendState>>, session_id: String) {
+    connect_command_stream_once(state, session_id, Rc::new(Cell::new(0)));
+}
+
+fn connect_command_stream_once(
+    state: Rc<RefCell<FrontendState>>,
+    session_id: String,
+    attempts: Rc<Cell<u32>>,
+) {
     let url = format!("/api/globe/commands/stream?sessionId={session_id}");
     let Ok(source) = web_sys::EventSource::new(&url) else {
-        schedule_command_poll(state, session_id);
+        schedule_command_reconnect(state, session_id, attempts);
         return;
     };
+    COMMAND_EVENT_SOURCE.with(|slot| {
+        if let Some(previous) = slot.borrow_mut().replace(source.clone()) {
+            previous.close();
+        }
+    });
     let message_state = state.clone();
     let onmessage =
         Closure::<dyn FnMut(web_sys::MessageEvent)>::new(move |event: web_sys::MessageEvent| {
@@ -10036,7 +10041,28 @@ fn connect_command_stream(state: Rc<RefCell<FrontendState>>, session_id: String)
         });
     source.set_onmessage(Some(onmessage.as_ref().unchecked_ref()));
     onmessage.forget();
-    std::mem::forget(source);
+    let open_attempts = attempts.clone();
+    let onopen = Closure::<dyn FnMut()>::new(move || open_attempts.set(0));
+    source.set_onopen(Some(onopen.as_ref().unchecked_ref()));
+    onopen.forget();
+    let reconnect_state = state.clone();
+    let reconnect_session = session_id.clone();
+    let reconnect_attempts = attempts.clone();
+    let reconnect_source = source.clone();
+    let reconnect_scheduled = Rc::new(Cell::new(false));
+    let onerror = Closure::<dyn FnMut()>::new(move || {
+        if reconnect_source.ready_state() == web_sys::EventSource::CLOSED
+            && !reconnect_scheduled.replace(true)
+        {
+            schedule_command_reconnect(
+                reconnect_state.clone(),
+                reconnect_session.clone(),
+                reconnect_attempts.clone(),
+            );
+        }
+    });
+    source.set_onerror(Some(onerror.as_ref().unchecked_ref()));
+    onerror.forget();
 }
 
 fn schedule_globe_state_sync(state: Rc<RefCell<FrontendState>>, session_id: String) {
@@ -10788,7 +10814,9 @@ pub fn start() {
 
 #[cfg(test)]
 mod tests {
-    use super::{normalize_ws_stream_url, DynamicPluginMeta, FrontendState};
+    use super::{
+        command_reconnect_delay_ms, normalize_ws_stream_url, DynamicPluginMeta, FrontendState,
+    };
     use chrono::Utc;
     use wwv_core::GeoEntity;
 
@@ -10815,6 +10843,15 @@ mod tests {
             },
         );
         assert!(state.entities().is_empty());
+    }
+
+    #[test]
+    fn command_reconnect_backoff_matches_upstream_bounds() {
+        assert_eq!(command_reconnect_delay_ms(0), 1_000);
+        assert_eq!(command_reconnect_delay_ms(1), 2_000);
+        assert_eq!(command_reconnect_delay_ms(4), 16_000);
+        assert_eq!(command_reconnect_delay_ms(5), 30_000);
+        assert_eq!(command_reconnect_delay_ms(10), 30_000);
     }
 
     #[test]

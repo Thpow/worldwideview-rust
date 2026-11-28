@@ -161,12 +161,17 @@ async fn public_config_js() -> ([(header::HeaderName, &'static str); 1], String)
         "discoveryTimeoutMs": std::env::var("WWV_ENGINE_DISCOVERY_TIMEOUT_MS").ok().and_then(|v| v.parse::<u32>().ok()).unwrap_or(2_000),
         "discoveryRetryMs": 30_000,
     });
+    let bing_config = json!({
+        "key": std::env::var("NEXT_PUBLIC_BING_MAPS_KEY").ok().filter(|value| !value.is_empty()),
+        "culture": std::env::var("NEXT_PUBLIC_BING_MAPS_CULTURE").unwrap_or_else(|_| "en-US".into()),
+    });
     let body = format!(
-        "window.WWV_TICKET_AUTH_PLUGINS={};window.WWV_AGENT_BUS_ENABLED={};window.WWV_PLUGIN_ENV={};window.WWV_ENGINE_CONFIG={};",
+        "window.WWV_TICKET_AUTH_PLUGINS={};window.WWV_AGENT_BUS_ENABLED={};window.WWV_PLUGIN_ENV={};window.WWV_ENGINE_CONFIG={};window.WWV_BING_MAPS_CONFIG={};",
         serde_json::to_string(&plugins).unwrap_or_else(|_| "[]".into()),
         std::env::var("NEXT_PUBLIC_WWV_AGENT_BUS_ENABLED").is_ok_and(|v| v == "true"),
         Value::Object(plugin_env),
-        engine_config
+        engine_config,
+        bing_config
     );
     (
         [(

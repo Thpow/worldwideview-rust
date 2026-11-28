@@ -251,6 +251,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Interaction accessibility parity now includes upstream search-result `scrollIntoView({ block: "nearest" })` behavior, while model LOD uses the upstream ten-frame pre-update cadence and direct billboard restoration semantics.
 
+- Imagery-provider parity now includes upstream direct Bing Maps provider selection when a public Bing key is configured, including culture propagation and tiered Google/ion/OSM fallback without a key.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

@@ -1297,14 +1297,26 @@ async function createIonFallbackProvider(ionAssetId, googleLyrs) {
   return createOsmProvider();
 }
 
+async function createBingProvider(mapStyle, ionAssetId, googleLyrs) {
+  const bingKey = window.WWV_BING_MAPS_CONFIG?.key;
+  if (bingKey) {
+    return Cesium.BingMapsImageryProvider.fromUrl("https://dev.virtualearth.net", {
+      key: bingKey,
+      mapStyle,
+      culture: window.WWV_BING_MAPS_CONFIG?.culture || "en-US",
+    });
+  }
+  return createIonFallbackProvider(ionAssetId, googleLyrs);
+}
+
 async function createImageryProvider(layerId) {
   switch (layerId) {
     case "bing-aerial":
-      return createIonFallbackProvider(2, "s");
+      return createBingProvider(Cesium.BingMapsStyle.AERIAL, 2, "s");
     case "bing-labels":
-      return createIonFallbackProvider(3, "y");
+      return createBingProvider(Cesium.BingMapsStyle.AERIAL_WITH_LABELS, 3, "y");
     case "bing-road":
-      return createIonFallbackProvider(4, "m");
+      return createBingProvider(Cesium.BingMapsStyle.ROAD, 4, "m");
     case "osm":
       return createOsmProvider();
     case "arcgis-world":

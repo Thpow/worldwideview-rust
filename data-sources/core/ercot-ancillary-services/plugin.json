@@ -1,0 +1,68 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "ercot-ancillary-services",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "WorldWideView-Rust/0.1"
+    },
+    "method": "GET",
+    "pollInterval": 60000,
+    "url": "https://www.ercot.com/api/1/services/read/dashboards/ancillary-services.json"
+  },
+  "description": "Official ERCOT ten-second grid frequency plus regulation, responsive, non-spinning, and contingency reserve posture with frequency excursions, reserve totals, key levels, and market-structure analysis for power scarcity trading.",
+  "format": "declarative",
+  "id": "earth.ercot-ancillary-services",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ERCOT Frequency and Ancillary Reserves",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "ERCOT system operations",
+    "anchorLatitude": 30.267,
+    "anchorLongitude": -97.743,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "frequency",
+      "ancillary-services",
+      "regulation",
+      "reserves",
+      "texas",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.ercot.com/gridinfo/frequency",
+    "license": "ERCOT public dashboard data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.ercot-real-time-power-prices",
+      "earth.ercot-system-demand",
+      "earth.ercot-generation-fuel-mix",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

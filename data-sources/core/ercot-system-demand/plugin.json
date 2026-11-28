@@ -1,0 +1,67 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "ercot-system-demand",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "WorldWideView-Rust/0.1"
+    },
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://www.ercot.com/api/1/services/read/dashboards/system-wide-demand.json"
+  },
+  "description": "Official ERCOT hourly system demand with current/day-ahead forecast error, high-sustained-limit supply cushion, forward cushion floor, hourly ramps, key levels, and market-structure analysis for Texas power and gas trading.",
+  "format": "declarative",
+  "id": "earth.ercot-system-demand",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ERCOT Texas System Demand",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "ERCOT system operations",
+    "anchorLatitude": 30.267,
+    "anchorLongitude": -97.743,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "system-demand",
+      "forecast-error",
+      "scarcity",
+      "texas",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.ercot.com/gridinfo/load",
+    "license": "ERCOT public dashboard data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.ercot-real-time-power-prices",
+      "earth.ercot-supply-demand-balance",
+      "earth.ercot-generation-fuel-mix",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

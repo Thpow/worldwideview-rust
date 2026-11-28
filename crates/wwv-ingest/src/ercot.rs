@@ -679,6 +679,263 @@ pub fn parse_ercot_supply_demand(
     vec![entity]
 }
 
+fn json_number(value: Option<&Value>) -> Option<f64> {
+    value?.as_f64()
+}
+
+fn insert_common_power_correlations(properties: &mut serde_json::Map<String, Value>, extra: &str) {
+    if let Some(keys) = properties
+        .get("correlationKeys")
+        .and_then(Value::as_array)
+        .cloned()
+    {
+        let mut keys = keys;
+        keys.push(json!("energy:ercot-power"));
+        keys.push(json!("market:us-energy"));
+        keys.push(json!("commodity:natural-gas"));
+        keys.push(json!(extra));
+        properties.insert("correlationKeys".into(), json!(keys));
+    }
+}
+
+pub fn parse_ercot_system_demand(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) {
+        return vec![];
+    }
+    let Ok(root) = serde_json::from_slice::<Value>(bytes) else {
+        return vec![];
+    };
+    let read_rows = |section: &str| {
+        root.get(section)
+            .and_then(|s| s.get("data"))
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default()
+    };
+    let mut actual = Vec::new();
+    for row in read_rows("currentDay") {
+        let Some((timestamp, _)) = row
+            .get("timestamp")
+            .and_then(Value::as_str)
+            .and_then(parse_ercot_timestamp)
+        else {
+            continue;
+        };
+        let Some(load) = json_number(row.get("systemLoad")) else {
+            continue;
+        };
+        actual.push((
+            timestamp,
+            load,
+            json_number(row.get("currentLoadForecast")),
+            json_number(row.get("dayAheadForecast")),
+            json_number(row.get("currentDayHsl")),
+        ));
+    }
+    actual.sort_by_key(|r| r.0);
+    let Some((latest_time, load, forecast, day_ahead, hsl)) = actual.last().copied() else {
+        return vec![];
+    };
+    let loads = actual.iter().map(|r| r.1).collect::<Vec<_>>();
+    let (low, high, midpoint, average) = value_stats(&loads);
+    let hsls = actual.iter().filter_map(|r| r.4).collect::<Vec<_>>();
+    let (hsl_low, hsl_high, _, _) = value_stats(&hsls);
+    let forecast_error = forecast.map(|f| load - f);
+    let day_ahead_error = day_ahead.map(|f| load - f);
+    let hsl_headroom = hsl.map(|h| h - load);
+    let ramps = actual
+        .windows(2)
+        .filter(|p| p[1].0 - p[0].0 == chrono::Duration::hours(1))
+        .map(|p| p[1].1 - p[0].1)
+        .collect::<Vec<_>>();
+    let max_ramp = ramps.iter().copied().filter(|v| *v > 0.0).reduce(f64::max);
+    let max_drop = ramps.iter().copied().filter(|v| *v < 0.0).reduce(f64::min);
+    let range_position = low
+        .zip(high)
+        .and_then(|(l, h)| ((h - l) > 0.0).then_some((load - l) / (h - l)));
+    let mut forward = Vec::new();
+    for row in read_rows("nextDay") {
+        let Some((timestamp, _)) = row
+            .get("timestamp")
+            .and_then(Value::as_str)
+            .and_then(parse_ercot_timestamp)
+        else {
+            continue;
+        };
+        let Some(demand) = json_number(row.get("currentLoadForecast"))
+            .or_else(|| json_number(row.get("dayAheadForecast")))
+        else {
+            continue;
+        };
+        let capacity =
+            json_number(row.get("currentDayHsl")).or_else(|| json_number(row.get("dayAheadHsl")));
+        forward.push((timestamp, demand, capacity));
+    }
+    let tightest_forward = headroom_min(&forward);
+    let peak_forward = forward.iter().map(|r| r.1).reduce(f64::max);
+    let scarcity = if hsl_headroom.is_some_and(|v| v < 3000.0) {
+        "tight-current-supply-cushion"
+    } else if tightest_forward.is_some_and(|v| v < 3000.0) {
+        "tight-forward-supply-cushion"
+    } else if range_position.is_some_and(|v| v >= 0.85) {
+        "near-demand-peak"
+    } else {
+        "adequate-supply-cushion"
+    };
+    let mut entity = entity_with_context(
+        "ercot-system-demand".into(),
+        plugin_id,
+        context,
+        latest_time,
+        "ERCOT System Demand".into(),
+    );
+    let mut properties = shared_correlation_properties(context);
+    properties.insert("newsCategory".into(), json!("power-demand"));
+    properties.insert("market".into(), json!("ERCOT system demand"));
+    properties.insert("currentSystemLoadMw".into(), json!(load));
+    properties.insert("currentLoadForecastMw".into(), json!(forecast));
+    properties.insert("dayAheadForecastMw".into(), json!(day_ahead));
+    properties.insert("loadForecastErrorMw".into(), json!(forecast_error));
+    properties.insert("dayAheadForecastErrorMw".into(), json!(day_ahead_error));
+    properties.insert("currentDayHslMw".into(), json!(hsl));
+    properties.insert("supplyCushionMw".into(), json!(hsl_headroom));
+    properties.insert("operatingDayLoadLowMw".into(), json!(low));
+    properties.insert("operatingDayLoadHighMw".into(), json!(high));
+    properties.insert("operatingDayLoadMidpointMw".into(), json!(midpoint));
+    properties.insert("operatingDayLoadAverageMw".into(), json!(average));
+    properties.insert("operatingDayRangePosition".into(), json!(range_position));
+    properties.insert("hslLowMw".into(), json!(hsl_low));
+    properties.insert("hslHighMw".into(), json!(hsl_high));
+    properties.insert("maxHourlyRampMw".into(), json!(max_ramp));
+    properties.insert("maxHourlyDropMw".into(), json!(max_drop.map(f64::abs)));
+    properties.insert(
+        "tightestForwardSupplyCushionMw".into(),
+        json!(tightest_forward),
+    );
+    properties.insert("peakForwardDemandMw".into(), json!(peak_forward));
+    properties.insert("scarcityState".into(), json!(scarcity));
+    properties.insert("keyLevels".into(),json!([{"type":"load-low","label":"Operating-day load low","value":low,"unit":"MW"},{"type":"load-midpoint","label":"Operating-day load midpoint","value":midpoint,"unit":"MW"},{"type":"load-high","label":"Operating-day load high","value":high,"unit":"MW"},{"type":"supply-cushion","label":"Current supply cushion","value":hsl_headroom,"unit":"MW"},{"type":"forward-cushion-low","label":"Tightest forward supply cushion","value":tightest_forward,"unit":"MW"}]));
+    properties.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"ERCOT hourly actual and forecast system demand","trendState":scarcity,"supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"rangePosition":range_position,"forecastErrorMw":forecast_error,"supplyCushionMw":hsl_headroom,"forwardSupplyCushionMw":tightest_forward,"interpretation":"ERCOT system demand, forecast error, high-sustained-limit headroom, and hourly ramps are direct scarcity-price, power-volatility, and natural-gas demand inputs."}));
+    properties.insert("timestampMeaning".into(),json!("ERCOT timestamps are Central-prevailing local hour-ending times converted to UTC. Current-day rows with actual system load drive realized statistics; next-day rows drive forward cushion metrics."));
+    properties.insert("locationName".into(), json!(context.anchor_label));
+    properties.insert("locationType".into(), json!("power-demand"));
+    properties.insert("isEventLocation".into(), json!(false));
+    insert_common_power_correlations(&mut properties, "theme:power-scarcity");
+    entity.properties = properties;
+    vec![entity]
+}
+
+fn headroom_min(rows: &[(DateTime<Utc>, f64, Option<f64>)]) -> Option<f64> {
+    rows.iter()
+        .filter_map(|(_, demand, capacity)| capacity.map(|capacity| capacity - demand))
+        .reduce(f64::min)
+}
+
+pub fn parse_ercot_ancillary_services(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) {
+        return vec![];
+    }
+    let Ok(root) = serde_json::from_slice::<Value>(bytes) else {
+        return vec![];
+    };
+    let mut frequency_rows = Vec::new();
+    for row in root
+        .get("data")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default()
+    {
+        let Some((timestamp, _)) = row
+            .get("timestamp")
+            .and_then(Value::as_str)
+            .and_then(parse_ercot_timestamp)
+        else {
+            continue;
+        };
+        let Some(freq) = json_number(row.get("currentFrequency")) else {
+            continue;
+        };
+        frequency_rows.push((timestamp, freq));
+    }
+    frequency_rows.sort_by_key(|r| r.0);
+    let Some((latest_time, frequency)) = frequency_rows.last().copied() else {
+        return vec![];
+    };
+    let values = frequency_rows.iter().map(|r| r.1).collect::<Vec<_>>();
+    let (low, high, midpoint, average) = value_stats(&values);
+    let deviation = frequency - 60.0;
+    let max_deviation = values.iter().map(|v| (v - 60.0).abs()).reduce(f64::max);
+    let reg_up = json_number(root.get("lastUndeployedRegUp"));
+    let reg_down = json_number(root.get("lastUndeployedRegDown"));
+    let rrs = json_number(root.get("lastRrs"));
+    let nsrs = json_number(root.get("lastNsrs"));
+    let ecrs = json_number(root.get("lastEcrs"));
+    let deployed_up = json_number(root.get("lastDeployedRegUp"));
+    let deployed_down = json_number(root.get("lastDeployedRegDown"));
+    let undeployed_total = [reg_up, reg_down].into_iter().flatten().sum::<f64>();
+    let awarded_reserve_total = [rrs, nsrs, ecrs].into_iter().flatten().sum::<f64>();
+    let state = if frequency < 59.9 || frequency > 60.1 {
+        "frequency-excursion"
+    } else if undeployed_total < 1000.0 {
+        "thin-ancillary-reserves"
+    } else {
+        "normal-frequency-and-reserves"
+    };
+    let mut entity = entity_with_context(
+        "ercot-ancillary-services".into(),
+        plugin_id,
+        context,
+        latest_time,
+        "ERCOT Frequency and Ancillary Reserves".into(),
+    );
+    let mut properties = shared_correlation_properties(context);
+    properties.insert("newsCategory".into(), json!("power-grid-stress"));
+    properties.insert("market".into(), json!("ERCOT ancillary services"));
+    properties.insert("currentFrequencyHz".into(), json!(frequency));
+    properties.insert("frequencyDeviationHz".into(), json!(deviation));
+    properties.insert("frequencyLowHz".into(), json!(low));
+    properties.insert("frequencyHighHz".into(), json!(high));
+    properties.insert("frequencyMidpointHz".into(), json!(midpoint));
+    properties.insert("frequencyAverageHz".into(), json!(average));
+    properties.insert(
+        "maxAbsoluteFrequencyDeviationHz".into(),
+        json!(max_deviation),
+    );
+    properties.insert("undeployedRegUpMw".into(), json!(reg_up));
+    properties.insert("undeployedRegDownMw".into(), json!(reg_down));
+    properties.insert("responsiveReserveMw".into(), json!(rrs));
+    properties.insert("nonSpinningReserveMw".into(), json!(nsrs));
+    properties.insert("contingencyReserveMw".into(), json!(ecrs));
+    properties.insert("deployedRegUpMw".into(), json!(deployed_up));
+    properties.insert("deployedRegDownMw".into(), json!(deployed_down));
+    properties.insert(
+        "undeployedRegulationTotalMw".into(),
+        json!(undeployed_total),
+    );
+    properties.insert(
+        "ancillaryAwardedReserveTotalMw".into(),
+        json!(awarded_reserve_total),
+    );
+    properties.insert("gridStressState".into(), json!(state));
+    properties.insert("keyLevels".into(),json!([{"type":"frequency-low","label":"Observed frequency low","value":low,"unit":"Hz"},{"type":"nominal-frequency","label":"Nominal frequency","value":60.0,"unit":"Hz"},{"type":"frequency-high","label":"Observed frequency high","value":high,"unit":"Hz"},{"type":"ancillary-total","label":"Undeployed regulation total","value":undeployed_total,"unit":"MW"}]));
+    properties.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"ERCOT ten-second frequency and ancillary reserve posture","trendState":state,"supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"frequencyDeviationHz":deviation,"undeployedRegulationTotalMw":undeployed_total,"awardedReserveTotalMw":awarded_reserve_total,"interpretation":"Frequency deviation and undeployed regulation/contingency reserves reveal real-time grid stress and scarcity-pricing risk, especially when renewable ramps or demand spikes tighten balancing capacity."}));
+    properties.insert("timestampMeaning".into(),json!("ERCOT frequency timestamps are Central-prevailing local ten-second observations converted to UTC; reserve quantities are the latest dashboard values."));
+    properties.insert("locationName".into(), json!(context.anchor_label));
+    properties.insert("locationType".into(), json!("power-grid-stress"));
+    properties.insert("isEventLocation".into(), json!(false));
+    insert_common_power_correlations(&mut properties, "theme:grid-frequency");
+    entity.properties = properties;
+    vec![entity]
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

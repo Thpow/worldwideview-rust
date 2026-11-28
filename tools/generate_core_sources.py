@@ -556,6 +556,74 @@ def miso_renewable_generation_source():
     )
 
 
+def isone_fiveminute_lmp_source():
+    return contextualize(
+        manifest(
+            "earth.isone-real-time-power-prices", "ISO-NE Real-Time Power Prices",
+            "Official ISO New England preliminary five-minute LMPs for the Internal Hub, eight load zones, and major external interfaces with energy/loss/congestion components, hub basis, cross-location key levels, and market-structure analysis for power-spread trading.",
+            "energy", "https://www.iso-ne.com/transform/csv/fiveminlmp/current?type=prelim", "isone-fiveminute-lmp", 300000,
+            "#22c55e", 15,
+            headers={"accept": "text/csv,*/*"},
+            homepage="https://www.iso-ne.com/isoexpress/web/reports/pricing",
+            license_name="ISO New England public market data",
+        ),
+        "ISO-NE power prices", 42.360, -71.060, "power-markets", "energy",
+        ["power", "electricity", "lmp", "iso-ne", "new-england", "congestion", "power-spreads", "energy-trading"],
+        ["earth.nyiso-real-time-power-prices", "earth.miso-real-time-power-prices", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
+def miso_area_control_error_source():
+    return contextualize(
+        manifest(
+            "earth.miso-area-control-error", "MISO Area Control Error",
+            "Official MISO thirty-second area control error telemetry with imbalance magnitude, volatility, zero crossings, analytical key levels, and market-structure analysis for ancillary-service and power-volatility trading.",
+            "energy", "https://public-api.misoenergy.org/api/Ace", "miso-area-control-error", 60000,
+            "#f43f5e", 1,
+            headers={"user-agent": "Mozilla/5.0", "accept": "application/json"},
+            homepage="https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+            license_name="MISO public market data",
+        ),
+        "MISO system balancing", 39.978, -86.118, "power-markets", "energy",
+        ["power", "electricity", "area-control-error", "imbalance", "ancillary-services", "miso", "power-volatility", "energy-trading"],
+        ["earth.miso-real-time-power-prices", "earth.miso-ancillary-service-prices", "earth.miso-real-time-reserve-margin", "earth.miso-real-time-system-load", "earth.miso-real-time-binding-constraints", "earth.miso-generation-outages"],
+    )
+
+
+def miso_regional_transfer_source():
+    return contextualize(
+        manifest(
+            "earth.miso-regional-directional-transfer", "MISO Regional Directional Transfer",
+            "Official MISO real-time North/South regional directional transfer flow with directional limits, utilization, headroom, ramp rates, key levels, and market-structure analysis for internal power-congestion and spread trading.",
+            "energy", "https://public-api.misoenergy.org/api/RegionalDirectionalTransfer", "miso-regional-transfer", 300000,
+            "#8b5cf6", 1,
+            headers={"user-agent": "Mozilla/5.0", "accept": "application/json"},
+            homepage="https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+            license_name="MISO public market data",
+        ),
+        "MISO North/South transfer interface", 36.5, -89.5, "power-markets", "energy",
+        ["power", "electricity", "regional-transfer", "transmission", "congestion", "miso", "power-spreads", "energy-trading"],
+        ["earth.miso-real-time-power-prices", "earth.miso-real-time-binding-constraints", "earth.miso-real-time-reserve-margin", "earth.miso-net-scheduled-interchange", "earth.miso-real-time-system-load", "earth.miso-generation-outages"],
+    )
+
+
+def miso_scheduled_interchange_source():
+    return contextualize(
+        manifest(
+            "earth.miso-net-scheduled-interchange", "MISO Net Scheduled Interchange",
+            "Official MISO five-minute net scheduled interchange by external market seam and system aggregate, with flow momentum, volatility, zero-crossing, key-level, and market-structure analysis for cross-market power-spread trading.",
+            "energy", "https://public-api.misoenergy.org/api/Interchange/GetNsi/FiveMinute", "miso-scheduled-interchange", 300000,
+            "#06b6d4", 11,
+            headers={"user-agent": "Mozilla/5.0", "accept": "application/json"},
+            homepage="https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+            license_name="MISO public market data",
+        ),
+        "MISO scheduled interchange", 39.978, -86.118, "power-markets", "energy",
+        ["power", "electricity", "interchange", "tie-lines", "market-seams", "miso", "power-spreads", "energy-trading"],
+        ["earth.miso-real-time-power-prices", "earth.miso-real-time-binding-constraints", "earth.miso-real-time-reserve-margin", "earth.miso-real-time-system-load", "earth.spp-real-time-power-prices", "earth.nyiso-real-time-power-prices"],
+    )
+
+
 def miso_generation_outages_source():
     return contextualize(
         manifest(
@@ -1316,6 +1384,10 @@ NEWS_AND_TRADING_SOURCES.append(miso_realtime_load_source())
 NEWS_AND_TRADING_SOURCES.append(miso_binding_constraints_source())
 NEWS_AND_TRADING_SOURCES.append(miso_reserve_margin_source())
 NEWS_AND_TRADING_SOURCES.append(miso_generation_outages_source())
+NEWS_AND_TRADING_SOURCES.append(miso_scheduled_interchange_source())
+NEWS_AND_TRADING_SOURCES.append(miso_regional_transfer_source())
+NEWS_AND_TRADING_SOURCES.append(miso_area_control_error_source())
+NEWS_AND_TRADING_SOURCES.append(isone_fiveminute_lmp_source())
 
 
 

@@ -1,0 +1,386 @@
+use crate::support::valid_coordinates;
+use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
+use chrono::{DateTime, NaiveDateTime, TimeZone, Utc};
+use chrono_tz::America::New_York;
+use serde_json::{json, Value};
+use std::collections::HashMap;
+use wwv_core::GeoEntity;
+
+struct LocationProfile {
+    location_id: u32,
+    slug: &'static str,
+    label: &'static str,
+    location_type: &'static str,
+    latitude: f64,
+    longitude: f64,
+}
+
+const LOCATIONS: &[LocationProfile] = &[
+    LocationProfile {
+        location_id: 4000,
+        slug: "internal-hub",
+        label: "ISO-NE Internal Hub",
+        location_type: "trading-hub",
+        latitude: 42.260,
+        longitude: -71.800,
+    },
+    LocationProfile {
+        location_id: 4001,
+        slug: "maine-load-zone",
+        label: "ISO-NE Maine Load Zone",
+        location_type: "load-zone",
+        latitude: 44.600,
+        longitude: -69.800,
+    },
+    LocationProfile {
+        location_id: 4002,
+        slug: "new-hampshire-load-zone",
+        label: "ISO-NE New Hampshire Load Zone",
+        location_type: "load-zone",
+        latitude: 43.200,
+        longitude: -71.500,
+    },
+    LocationProfile {
+        location_id: 4003,
+        slug: "vermont-load-zone",
+        label: "ISO-NE Vermont Load Zone",
+        location_type: "load-zone",
+        latitude: 44.260,
+        longitude: -72.580,
+    },
+    LocationProfile {
+        location_id: 4004,
+        slug: "connecticut-load-zone",
+        label: "ISO-NE Connecticut Load Zone",
+        location_type: "load-zone",
+        latitude: 41.770,
+        longitude: -72.680,
+    },
+    LocationProfile {
+        location_id: 4005,
+        slug: "rhode-island-load-zone",
+        label: "ISO-NE Rhode Island Load Zone",
+        location_type: "load-zone",
+        latitude: 41.820,
+        longitude: -71.410,
+    },
+    LocationProfile {
+        location_id: 4006,
+        slug: "semass-load-zone",
+        label: "ISO-NE Southeastern Massachusetts Load Zone",
+        location_type: "load-zone",
+        latitude: 41.640,
+        longitude: -70.930,
+    },
+    LocationProfile {
+        location_id: 4007,
+        slug: "wcmass-load-zone",
+        label: "ISO-NE Western Central Massachusetts Load Zone",
+        location_type: "load-zone",
+        latitude: 42.100,
+        longitude: -72.600,
+    },
+    LocationProfile {
+        location_id: 4008,
+        slug: "nemassbost-load-zone",
+        label: "ISO-NE Northeastern Massachusetts Boston Load Zone",
+        location_type: "load-zone",
+        latitude: 42.360,
+        longitude: -71.060,
+    },
+    LocationProfile {
+        location_id: 4010,
+        slug: "new-brunswick-interface",
+        label: "ISO-NE New Brunswick Interface",
+        location_type: "external-interface",
+        latitude: 46.500,
+        longitude: -67.300,
+    },
+    LocationProfile {
+        location_id: 4011,
+        slug: "roseton-interface",
+        label: "ISO-NE Roseton New York Interface",
+        location_type: "external-interface",
+        latitude: 41.550,
+        longitude: -74.050,
+    },
+    LocationProfile {
+        location_id: 4012,
+        slug: "hq-phase-interface",
+        label: "ISO-NE Hydro-Quebec Phase Interface",
+        location_type: "external-interface",
+        latitude: 45.000,
+        longitude: -73.000,
+    },
+    LocationProfile {
+        location_id: 4013,
+        slug: "highgate-interface",
+        label: "ISO-NE Highgate Interface",
+        location_type: "external-interface",
+        latitude: 44.980,
+        longitude: -72.800,
+    },
+    LocationProfile {
+        location_id: 4014,
+        slug: "shoreham-interface",
+        label: "ISO-NE Shoreham Interface",
+        location_type: "external-interface",
+        latitude: 40.950,
+        longitude: -72.900,
+    },
+    LocationProfile {
+        location_id: 4017,
+        slug: "northport-interface",
+        label: "ISO-NE Northport Interface",
+        location_type: "external-interface",
+        latitude: 40.900,
+        longitude: -73.350,
+    },
+];
+
+#[derive(Clone, Copy)]
+struct LmpRow {
+    timestamp: DateTime<Utc>,
+    energy: Option<f64>,
+    congestion: Option<f64>,
+    loss: Option<f64>,
+    lmp: f64,
+}
+
+fn number(value: Option<&str>) -> Option<f64> {
+    value?
+        .trim()
+        .parse::<f64>()
+        .ok()
+        .filter(|number| number.is_finite())
+}
+
+fn parse_eastern_time(value: &str) -> Option<DateTime<Utc>> {
+    let naive = NaiveDateTime::parse_from_str(value.trim(), "%Y-%m-%d %H:%M:%S").ok()?;
+    match New_York.from_local_datetime(&naive) {
+        chrono::LocalResult::Single(timestamp) => Some(timestamp.with_timezone(&Utc)),
+        chrono::LocalResult::Ambiguous(first, second) => {
+            let now = Utc::now();
+            let first = first.with_timezone(&Utc);
+            let second = second.with_timezone(&Utc);
+            Some(
+                if (first - now).num_seconds().abs() <= (second - now).num_seconds().abs() {
+                    first
+                } else {
+                    second
+                },
+            )
+        }
+        chrono::LocalResult::None => None,
+    }
+}
+
+pub fn parse_isone_fiveminute_lmp(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(text) = std::str::from_utf8(bytes) else {
+        return vec![];
+    };
+    let mut rows = HashMap::new();
+    let mut latest_timestamp = None;
+    for line in text.lines() {
+        if !line.starts_with("D,") {
+            continue;
+        }
+        let fields = line.split(',').collect::<Vec<_>>();
+        if fields.len() < 7 {
+            continue;
+        }
+        let Some(location_id) = fields[1].trim().parse::<u32>().ok() else {
+            continue;
+        };
+        let Some(timestamp) = parse_eastern_time(fields[2]) else {
+            continue;
+        };
+        let Some(lmp) = number(fields.get(6).copied()) else {
+            continue;
+        };
+        latest_timestamp = latest_timestamp.max(Some(timestamp));
+        rows.insert(
+            location_id,
+            LmpRow {
+                timestamp,
+                energy: number(fields.get(3).copied()),
+                congestion: number(fields.get(4).copied()),
+                loss: number(fields.get(5).copied()),
+                lmp,
+            },
+        );
+    }
+    let Some(latest_timestamp) = latest_timestamp else {
+        return vec![];
+    };
+    let mut selected = Vec::new();
+    for profile in LOCATIONS {
+        let Some(row) = rows.get(&profile.location_id).copied() else {
+            continue;
+        };
+        if row.timestamp == latest_timestamp {
+            selected.push((profile, row));
+        }
+    }
+    let prices = selected
+        .iter()
+        .map(|(profile, row)| (profile.label, row.lmp))
+        .collect::<Vec<_>>();
+    let low = prices.iter().map(|(_, price)| *price).reduce(f64::min);
+    let high = prices.iter().map(|(_, price)| *price).reduce(f64::max);
+    let midpoint = low.zip(high).map(|(low, high)| (low + high) / 2.0);
+    let spread = low.zip(high).map(|(low, high)| high - low);
+    let hub_price = selected
+        .iter()
+        .find(|(profile, _)| profile.location_id == 4000)
+        .map(|(_, row)| row.lmp);
+    let mut entities = Vec::new();
+    for (profile, row) in selected.into_iter().take(limit) {
+        let basis_to_hub = hub_price.map(|hub| row.lmp - hub);
+        let range_position = low.zip(high).and_then(|(low, high)| {
+            let range = high - low;
+            (range > 0.0).then_some((row.lmp - low) / range)
+        });
+        let congestion_state = match row.congestion {
+            Some(congestion) if congestion.abs() >= 10.0 => "large-congestion-component",
+            Some(congestion) if congestion.abs() >= 2.0 => "elevated-congestion-component",
+            Some(_) => "low-congestion-component",
+            None => "congestion-component-unavailable",
+        };
+        let mut entity = entity_with_context(
+            format!("isone-lmp-{}", profile.slug),
+            plugin_id,
+            context,
+            row.timestamp,
+            profile.label.to_owned(),
+        );
+        entity.latitude = profile.latitude;
+        entity.longitude = profile.longitude;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-prices"));
+        properties.insert("market".into(), json!("ISO-NE real-time electricity"));
+        properties.insert("locationId".into(), json!(profile.location_id));
+        properties.insert("locationLabel".into(), json!(profile.label));
+        properties.insert("locationType".into(), json!(profile.location_type));
+        properties.insert("lmpUsdMwh".into(), json!(row.lmp));
+        properties.insert("energyComponentUsdMwh".into(), json!(row.energy));
+        properties.insert("congestionComponentUsdMwh".into(), json!(row.congestion));
+        properties.insert("lossComponentUsdMwh".into(), json!(row.loss));
+        properties.insert("basisToInternalHubUsdMwh".into(), json!(basis_to_hub));
+        properties.insert("crossLocationLowUsdMwh".into(), json!(low));
+        properties.insert("crossLocationHighUsdMwh".into(), json!(high));
+        properties.insert("crossLocationMidpointUsdMwh".into(), json!(midpoint));
+        properties.insert("crossLocationSpreadUsdMwh".into(), json!(spread));
+        properties.insert("crossLocationRangePosition".into(), json!(range_position));
+        properties.insert("congestionState".into(), json!(congestion_state));
+        properties.insert("preliminary".into(), json!(true));
+        properties.insert(
+            "keyLevels".into(),
+            json!([
+                {"type":"cross-location-low","label":"Cross-location real-time LMP low","value":low,"unit":"USD/MWh"},
+                {"type":"cross-location-midpoint","label":"Cross-location real-time LMP midpoint","value":midpoint,"unit":"USD/MWh"},
+                {"type":"internal-hub","label":"ISO-NE Internal Hub LMP","value":hub_price,"unit":"USD/MWh"},
+                {"type":"location-lmp","label":"Location real-time LMP","value":row.lmp,"unit":"USD/MWh"},
+                {"type":"cross-location-high","label":"Cross-location real-time LMP high","value":high,"unit":"USD/MWh"}
+            ]),
+        );
+        properties.insert(
+            "marketStructureAnalysis".into(),
+            json!({
+                "alias":"MSA",
+                "scope":"ISO-NE current preliminary five-minute LMPs across hub, load zones, and external interfaces",
+                "trendState":congestion_state,
+                "supportLevel":low,
+                "resistanceLevel":high,
+                "midpointLevel":midpoint,
+                "rangePosition":range_position,
+                "crossLocationSpreadUsdMwh":spread,
+                "basisToInternalHubUsdMwh":basis_to_hub,
+                "interpretation":"Cross-location spread and basis to the Internal Hub reveal spatial congestion and power-spread value. Values are preliminary five-minute prices rather than final settlement prices."
+            }),
+        );
+        properties.insert(
+            "timestampMeaning".into(),
+            json!("ISO-NE Local Time values are America/New_York market-local timestamps with daylight-saving transitions, converted to UTC. During the repeated fall-back hour, the occurrence closest to ingestion time is used because the current-interval CSV does not carry a fold indicator."),
+        );
+        properties.insert("locationName".into(), json!(profile.label));
+        properties.insert("isEventLocation".into(), json!(false));
+        properties.insert(
+            "geographicMeaning".into(),
+            json!("Coordinates are approximate load-zone, hub, or interface reference points because ISO-NE zonal prices are electrical market aggregates rather than point assets."),
+        );
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:isone-power"));
+            keys.push(json!("market:us-energy"));
+            keys.push(json!("commodity:natural-gas"));
+            keys.push(json!(format!("power-zone:isone-{}", profile.slug)));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn ctx() -> SourceContext {
+        SourceContext {
+            latitude: 42.36,
+            longitude: -71.06,
+            anchor_label: "New England power market".into(),
+            theme: "power-markets".into(),
+            asset_class: "energy".into(),
+            keywords: vec![],
+            related_layers: vec![],
+        }
+    }
+
+    #[test]
+    fn parses_selected_hub_zone_and_interface_lmps() {
+        let payload = br#"C,Five-Minute prelim Locational Marginal Prices
+H,Location ID,Local Time,Energy Component,Congestion Component,Loss Component,LMP
+H,Label,Time,$/MWh,$/MWh,$/MWh,$/MWh
+D,321,2026-11-28 15:20:00,53.71,0.0,-1.04,52.67
+D,4000,2026-11-28 15:20:00,53.71,0.0,0.17,53.88
+D,4008,2026-11-28 15:20:00,53.71,0.0,0.9,54.61
+D,4011,2026-11-28 15:20:00,53.71,0.0,-1.94,51.77
+T,5 lines
+"#;
+        let entities = parse_isone_fiveminute_lmp(payload, "test", &ctx(), 15);
+        assert_eq!(entities.len(), 3);
+        let hub = entities
+            .iter()
+            .find(|entity| entity.properties["locationId"] == json!(4000))
+            .unwrap();
+        assert_eq!(hub.properties["lmpUsdMwh"], json!(53.88));
+        let spread = hub.properties["crossLocationSpreadUsdMwh"]
+            .as_f64()
+            .unwrap();
+        assert!((spread - 2.84).abs() < 1e-9);
+        assert_eq!(hub.timestamp.to_rfc3339(), "2026-11-28T20:20:00+00:00");
+        let roseton = entities
+            .iter()
+            .find(|entity| entity.properties["locationId"] == json!(4011))
+            .unwrap();
+        let basis = roseton.properties["basisToInternalHubUsdMwh"]
+            .as_f64()
+            .unwrap();
+        assert!((basis + 2.11).abs() < 1e-9);
+    }
+}

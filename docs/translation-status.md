@@ -321,3 +321,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Translated cloud tenant proxy enforcement, including subdomain extraction, 60-second workspace resolution caching, workspace-not-found responses, suspended/locked redirects, apex hub redirects, and the Rust/WASM locked-workspace surface.
 - Translated legacy NextAuth credential migration, including the legacy users table contract, password-verified Better Auth user/account creation, demo-admin short-circuiting, idempotency, and the exact login retry/error states.
 - Translated the marketplace connect-status surface, including success, state-mismatch, missing-verifier, token-exchange, encryption, unknown-error, retry, and back-to-globe states.
+- Replaced the temporary structural password heuristic with the zxcvbn entropy estimator, preserving upstream 0-4 scoring, minimum-score enforcement, and feedback composition.

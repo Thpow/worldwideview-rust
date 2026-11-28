@@ -282,46 +282,40 @@ pub enum CredentialError {
     PasswordHash(#[from] bcrypt::BcryptError),
 }
 
-/// Minimum zxcvbn-style score in upstream (`MIN_PASSWORD_SCORE = 2`). Rust does
-/// not share the exact zxcvbn-ts dictionaries, so this foundation preserves
-/// the score threshold and uses a conservative structural estimate until the
-/// dedicated scoring crate/wasm bundle is translated.
+/// Password strength evaluation translated from upstream `zxcvbn-ts` usage.
+/// The Rust `zxcvbn` crate implements the same Dropbox entropy estimator and
+/// 0-4 score contract; feedback strings follow its English translation tables.
 pub fn evaluate_password_strength(password: &str) -> (u8, String) {
     if password.is_empty() {
         return (0, "Password is empty.".into());
     }
-    let lowercase = password.to_ascii_lowercase();
-    if [
-        "password", "123456", "12345678", "qwerty", "letmein", "iloveyou", "admin", "welcome",
-        "monkey", "dragon",
-    ]
-    .iter()
-    .any(|weak| lowercase.contains(weak))
-    {
-        return (0, "Password is too weak.".into());
+    let result = zxcvbn::zxcvbn(password, &[]);
+    let score = result.score().into();
+    if score >= 3 {
+        return (score, "Password is strong.".into());
     }
-    let mut classes = 0;
-    classes += password.bytes().any(|b| b.is_ascii_lowercase()) as u8;
-    classes += password.bytes().any(|b| b.is_ascii_uppercase()) as u8;
-    classes += password.bytes().any(|b| b.is_ascii_digit()) as u8;
-    classes += password.bytes().any(|b| !b.is_ascii_alphanumeric()) as u8;
-    let score = if password.len() >= 16 && classes >= 3 {
-        4
-    } else if password.len() >= 12 && classes >= 3 {
-        3
-    } else if password.len() >= 10 && classes >= 2 {
-        3
-    } else if password.len() >= 8 && classes >= 2 {
-        2
-    } else if password.len() >= 6 {
-        1
+    if score >= 2 {
+        return (score, "Password is acceptable.".into());
+    }
+    let feedback = result.feedback();
+    let warning = feedback
+        .and_then(|feedback| feedback.warning())
+        .map(|warning| warning.to_string())
+        .unwrap_or_else(|| "Password is too weak.".into());
+    let suggestions = feedback
+        .map(|feedback| {
+            feedback
+                .suggestions()
+                .iter()
+                .map(ToString::to_string)
+                .collect::<Vec<_>>()
+                .join(" ")
+        })
+        .unwrap_or_default();
+    let feedback = if suggestions.is_empty() {
+        warning
     } else {
-        0
-    };
-    let feedback = match score {
-        4 | 3 => "Password is strong.".into(),
-        2 => "Password is acceptable.".into(),
-        _ => "Password is too weak.".into(),
+        format!("{warning} {suggestions}")
     };
     (score, feedback)
 }
@@ -622,4 +616,21 @@ pub async fn delete_user_api_key(
             .await?
             .rows_affected(),
     )
+}
+
+#[cfg(test)]
+mod password_strength_tests {
+    use super::evaluate_password_strength;
+
+    #[test]
+    fn zxcvbn_contract_scores_empty_common_and_strong_passwords() {
+        assert_eq!(evaluate_password_strength("").0, 0);
+        assert_eq!(evaluate_password_strength("").1, "Password is empty.");
+        let (weak_score, weak_feedback) = evaluate_password_strength("password");
+        assert!(weak_score < 2);
+        assert!(weak_feedback.contains("common password"));
+        let (strong_score, strong_feedback) = evaluate_password_strength("vX7!mQ29#zL84$raP0wE");
+        assert!(strong_score >= 3);
+        assert_eq!(strong_feedback, "Password is strong.");
+    }
 }

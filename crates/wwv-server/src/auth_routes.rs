@@ -4588,6 +4588,124 @@ async fn delete_user_callback() -> (StatusCode, Json<Value>) {
     error(StatusCode::NOT_FOUND, "NOT_FOUND", "Not found")
 }
 
+fn verify_email_token(token: &str) -> Result<String, &'static str> {
+    let mut parts = token.split('.');
+    let (Some(header_part), Some(payload_part), Some(signature_part), None) =
+        (parts.next(), parts.next(), parts.next(), parts.next())
+    else {
+        return Err("INVALID_TOKEN");
+    };
+    let header_json = URL_SAFE_NO_PAD
+        .decode(header_part)
+        .ok()
+        .and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok());
+    if header_json
+        .and_then(|value| value.get("alg").and_then(Value::as_str).map(str::to_owned))
+        .as_deref()
+        != Some("HS256")
+    {
+        return Err("INVALID_TOKEN");
+    }
+    type HmacSha256 = Hmac<Sha256>;
+    let mut mac = <HmacSha256 as Mac>::new_from_slice(better_auth_secret().as_bytes())
+        .map_err(|_| "INVALID_TOKEN")?;
+    mac.update(format!("{header_part}.{payload_part}").as_bytes());
+    let signature = URL_SAFE_NO_PAD
+        .decode(signature_part)
+        .map_err(|_| "INVALID_TOKEN")?;
+    mac.verify_slice(&signature).map_err(|_| "INVALID_TOKEN")?;
+    let payload_bytes = URL_SAFE_NO_PAD
+        .decode(payload_part)
+        .map_err(|_| "INVALID_TOKEN")?;
+    let payload: Value = serde_json::from_slice(&payload_bytes).map_err(|_| "INVALID_TOKEN")?;
+    if payload
+        .get("exp")
+        .and_then(Value::as_u64)
+        .is_some_and(|exp| exp <= Utc::now().timestamp() as u64)
+    {
+        return Err("TOKEN_EXPIRED");
+    }
+    payload
+        .get("email")
+        .and_then(Value::as_str)
+        .map(str::to_owned)
+        .ok_or("INVALID_TOKEN")
+}
+
+async fn send_verification_email(Json(_body): Json<Value>) -> (StatusCode, Json<Value>) {
+    error(
+        StatusCode::BAD_REQUEST,
+        "VERIFICATION_EMAIL_NOT_ENABLED",
+        "Verification email isn't enabled",
+    )
+}
+
+async fn verify_email(
+    State(state): State<AppState>,
+    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+) -> Result<Response, (StatusCode, Json<Value>)> {
+    let token = query.get("token").cloned().unwrap_or_default();
+    let callback_url = query.get("callbackURL").cloned();
+    let verification_error = |code: &str, message: &str| {
+        if let Some(url) = callback_url.clone().filter(|url| !url.is_empty()) {
+            let sep = if url.contains('?') { '&' } else { '?' };
+            let mut response = StatusCode::FOUND.into_response();
+            if let Ok(value) = HeaderValue::from_str(&format!("{url}{sep}error={code}")) {
+                response.headers_mut().insert(header::LOCATION, value);
+            }
+            return response;
+        }
+        return error(StatusCode::UNAUTHORIZED, code, message).into_response();
+    };
+    let email = match verify_email_token(&token) {
+        Ok(email) => email,
+        Err("TOKEN_EXPIRED") => return Ok(verification_error("TOKEN_EXPIRED", "Token expired")),
+        Err(_) => return Ok(verification_error("INVALID_TOKEN", "Invalid token")),
+    };
+    let db = database(&state)?;
+    let user_id: Option<String> =
+        sqlx::query_scalar(r#"SELECT id FROM "user" WHERE lower(email)=lower($1)"#)
+            .bind(&email)
+            .fetch_optional(db.pool())
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "USER_LOOKUP_FAILED",
+                    &err.to_string(),
+                )
+            })?;
+    let Some(user_id) = user_id else {
+        return Ok(verification_error("USER_NOT_FOUND", "User not found"));
+    };
+    sqlx::query(r#"UPDATE "user" SET "emailVerified"=true,"updatedAt"=now() WHERE id=$1"#)
+        .bind(&user_id)
+        .execute(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "USER_UPDATE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    if let Some(url) = callback_url.filter(|url| !url.is_empty()) {
+        let mut response = StatusCode::FOUND.into_response();
+        response.headers_mut().insert(
+            header::LOCATION,
+            HeaderValue::from_str(&url).map_err(|_| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "REDIRECT_FAILED",
+                    "Redirect failed",
+                )
+            })?,
+        );
+        return Ok(response);
+    }
+    Ok(Json(json!({"status":true,"user":null})).into_response())
+}
+
 async fn request_password_reset(Json(_body): Json<Value>) -> (StatusCode, Json<Value>) {
     error(
         StatusCode::BAD_REQUEST,
@@ -5535,6 +5653,11 @@ pub fn auth_router() -> Router<AppState> {
             "/api/ba/request-password-reset",
             post(request_password_reset),
         )
+        .route(
+            "/api/ba/send-verification-email",
+            post(send_verification_email),
+        )
+        .route("/api/ba/verify-email", get(verify_email))
         .route(
             "/api/ba/reset-password/{token}",
             get(reset_password_callback),

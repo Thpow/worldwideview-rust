@@ -2027,6 +2027,24 @@ pub fn parse_isone_dart_lmp(
     entities
 }
 
+fn split_isone_csv_line(line: &str) -> Vec<&str> {
+    let mut fields = Vec::new();
+    let mut start = 0;
+    let mut in_quotes = false;
+    for (index, character) in line.char_indices() {
+        match character {
+            '"' => in_quotes = !in_quotes,
+            ',' if !in_quotes => {
+                fields.push(line[start..index].trim().trim_matches('"').trim());
+                start = index + 1;
+            }
+            _ => {}
+        }
+    }
+    fields.push(line[start..].trim().trim_matches('"').trim());
+    fields
+}
+
 pub fn parse_isone_transmission_outages(
     bytes: &[u8],
     plugin_id: &str,
@@ -2056,10 +2074,7 @@ pub fn parse_isone_transmission_outages(
         if !line.starts_with("D,") && !line.starts_with("\"D\",") {
             continue;
         }
-        let f = line
-            .split(',')
-            .map(|v| v.trim().trim_matches('"').trim())
-            .collect::<Vec<_>>();
+        let f = split_isone_csv_line(line);
         if f.len() < 18 {
             continue;
         }
@@ -2070,7 +2085,7 @@ pub fn parse_isone_transmission_outages(
         rows.push(OutageRow {
             timestamp,
             equipment: f[7].to_owned(),
-            voltage: number(f[9].into()),
+            voltage: number(Some(f[9])),
             status: f[14].to_owned(),
             request_type: f[15].to_owned(),
             economic: f[16].eq_ignore_ascii_case("y"),

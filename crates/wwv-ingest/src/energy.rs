@@ -373,7 +373,7 @@ pub fn parse_eia_wpsr_table(
         let regional_detail = regional_anchor(series).is_some();
         let repeated_flattened_export =
             series == "Exports" && !section_context.is_empty() && !shape.two_stub_columns;
-        if major_petroleum_group(series) {
+        if major_petroleum_group(series) || series.eq_ignore_ascii_case("adjustment") {
             subtype_context.clear();
         } else if gasoline_subtype(series) {
             subtype_context = series.to_owned();
@@ -607,5 +607,16 @@ Refiner Inputs and Utilization ,Gulf Coast (PADD 3),99.0,98.0,1.0,96.0,3.1
         let entities = parse_eia_wpsr_table(csv, "test.energy", &context(), Some(&metadata), 10);
         assert_eq!(entities.len(), 2);
         assert_eq!(entities[1].properties["unit"], json!("percent"));
+    }
+    #[test]
+    fn gasoline_adjustment_is_not_conventional() {
+        let csv = b"STUB_1,STUB_2,11/20/26,11/13/26,Difference,11/21/25,Percent Change
+Refiner and Blender Net Production ,Reformulated,100,90,10,80,25
+Refiner and Blender Net Production ,Conventional,200,190,10,180,11
+Refiner and Blender Net Production ,Adjustment,5,4,1,3,67
+";
+        let entities = parse_eia_wpsr_table(csv, "test.energy", &context(), None, 10);
+        assert_eq!(entities.len(), 3);
+        assert_eq!(entities[2].label, Some("Adjustment".into()));
     }
 }

@@ -1,0 +1,69 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "nyiso-fuel-mix",
+    "headers": {
+      "accept": "text/csv,*/*",
+      "user-agent": "WorldWideView-Rust/0.1"
+    },
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://mis.nyiso.com/public/csv/rtfuelmix/{nyiso-date}rtfuelmix.csv"
+  },
+  "description": "Official NYISO five-minute generation output by fuel category with dual-fuel/gas/nuclear/hydro/wind output, operating-day key levels, output shares, and market-structure analysis for New York power and natural-gas trading.",
+  "format": "declarative",
+  "id": "earth.nyiso-generation-fuel-mix",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NYISO Generation Fuel Mix",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 12
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York ISO system operations",
+    "anchorLatitude": 42.65,
+    "anchorLongitude": -73.76,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "fuel-mix",
+      "dual-fuel",
+      "natural-gas",
+      "nuclear",
+      "hydro",
+      "new-york",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://mis.nyiso.com/public/P-58list.htm",
+    "license": "NYISO public market information",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.nyiso-real-time-power-prices",
+      "earth.nyiso-load-forecast",
+      "earth.eia-weekly-natural-gas-storage",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

@@ -250,11 +250,12 @@ impl HttpSource {
     }
 
     async fn fetch_nyiso_lbmp_bytes(&self) -> Result<Vec<u8>, IngestError> {
-        let mut date = New_York
+        let today = New_York
             .from_utc_datetime(&Utc::now().naive_utc())
             .date_naive();
         let mut last_error = None;
-        for _ in 0..4 {
+        for offset in [1, 0, -1, -2, -3] {
+            let date = today + chrono::Duration::days(offset);
             let url = self
                 .url
                 .replace("{nyiso-date}", &date.format("%Y%m%d").to_string());
@@ -262,7 +263,6 @@ impl HttpSource {
                 Ok(bytes) => return Ok(bytes),
                 Err(error) => last_error = Some(error),
             }
-            date -= chrono::Duration::days(1);
         }
         Err(last_error.unwrap_or_else(|| {
             IngestError::Malformed("no recent NYISO LBMP file was available".into())
@@ -456,7 +456,11 @@ impl EntitySource for HttpSource {
             || format == "isone-transmission-outages"
         {
             self.fetch_isone_csv_bytes().await?
-        } else if format == "nyiso-lbmp" && self.url.contains("{nyiso-date}") {
+        } else if matches!(
+            format.as_str(),
+            "nyiso-lbmp" | "nyiso-fuel-mix" | "nyiso-load-forecast"
+        ) && self.url.contains("{nyiso-date}")
+        {
             self.fetch_nyiso_lbmp_bytes().await?
         } else {
             self.fetch_bytes(render_url_template(&self.url).as_ref())

@@ -34,7 +34,7 @@ use crate::miso_regional_transfer::parse_miso_regional_transfer;
 use crate::miso_renewables::parse_miso_renewables;
 use crate::miso_reserve_margin::parse_miso_reserve_margin;
 use crate::news::parse_news_rss;
-use crate::nyiso::parse_nyiso_lbmp;
+use crate::nyiso::{parse_nyiso_fuel_mix, parse_nyiso_lbmp, parse_nyiso_load_forecast};
 use crate::sec_edgar::{parse_sec_company_filings, parse_sec_current_filings_atom};
 use crate::spp::parse_spp_realtime_prices;
 use crate::support::{
@@ -709,6 +709,28 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
         })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_ercot_supply_demand(bytes, &plugin_id, &context))
+        }));
+    }
+
+    if format == "nyiso-fuel-mix" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "nyiso-fuel-mix sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_nyiso_fuel_mix(bytes, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "nyiso-load-forecast" {
+        let context = context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+            "nyiso-load-forecast sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_nyiso_load_forecast(
+                bytes, &plugin_id, &context, limit,
+            ))
         }));
     }
 

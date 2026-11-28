@@ -409,6 +409,250 @@ fn nodes_max(zones: &HashMap<String, ZoneObservation>) -> Option<f64> {
         .reduce(f64::max)
 }
 
+fn stats(values: &[f64]) -> (Option<f64>, Option<f64>, Option<f64>, Option<f64>) {
+    let low = values.iter().copied().reduce(f64::min);
+    let high = values.iter().copied().reduce(f64::max);
+    (
+        low,
+        high,
+        low.zip(high).map(|(l, h)| (l + h) / 2.0),
+        (!values.is_empty()).then_some(values.iter().sum::<f64>() / values.len() as f64),
+    )
+}
+
+pub fn parse_nyiso_fuel_mix(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let mut reader = csv::ReaderBuilder::new().flexible(true).from_reader(bytes);
+    let mut by_fuel: HashMap<String, Vec<(DateTime<Utc>, f64)>> = HashMap::new();
+    let mut occurrences: HashMap<(String, String), usize> = HashMap::new();
+    for row in reader.records().flatten() {
+        let time_text = row.get(0).unwrap_or("").trim().to_owned();
+        let fuel = row.get(2).unwrap_or("").trim().to_owned();
+        if fuel.is_empty() {
+            continue;
+        }
+        let key = (time_text.clone(), fuel.clone());
+        let occurrence = *occurrences.get(&key).unwrap_or(&0);
+        occurrences.insert(key, occurrence + 1);
+        let Some(timestamp) = parse_time(row.get(0), occurrence) else {
+            continue;
+        };
+        let Some(value) = number(row.get(3)) else {
+            continue;
+        };
+        by_fuel.entry(fuel).or_default().push((timestamp, value));
+    }
+    let mut fuels = by_fuel.into_iter().collect::<Vec<_>>();
+    fuels.sort_by_key(|(f, _)| f.clone());
+    let latest_time = fuels
+        .iter()
+        .flat_map(|(_, rows)| rows.iter().map(|r| r.0))
+        .max();
+    let positive_total = fuels
+        .iter()
+        .filter_map(|(_, rows)| {
+            rows.iter()
+                .filter(|r| Some(r.0) == latest_time)
+                .map(|r| r.1)
+                .next()
+        })
+        .filter(|v| *v > 0.0)
+        .sum::<f64>();
+    let mut entities = Vec::new();
+    for (fuel, mut rows) in fuels.into_iter().take(limit) {
+        rows.sort_by_key(|r| r.0);
+        let Some((timestamp, latest)) = rows.last().copied() else {
+            continue;
+        };
+        let values = rows.iter().map(|r| r.1).collect::<Vec<_>>();
+        let (low, high, midpoint, average) = stats(&values);
+        let range_position = low
+            .zip(high)
+            .and_then(|(l, h)| ((h - l) > 0.0).then_some((latest - l) / (h - l)));
+        let share = (latest > 0.0 && positive_total > 0.0).then_some(latest / positive_total);
+        let day_change = values.first().map(|first| latest - first);
+        let trend = if range_position.is_some_and(|v| v >= 0.8) {
+            "near-operating-day-high"
+        } else if range_position.is_some_and(|v| v <= 0.2) {
+            "near-operating-day-low"
+        } else {
+            "mid-range-output"
+        };
+        let mut entity = entity_with_context(
+            format!("nyiso-fuel-{}", slug(&fuel)),
+            plugin_id,
+            context,
+            timestamp,
+            format!("NYISO {fuel} Output"),
+        );
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-generation"));
+        properties.insert("market".into(), json!("NYISO generation fuel mix"));
+        properties.insert("fuelType".into(), json!(fuel));
+        properties.insert("latestOutputMw".into(), json!(latest));
+        properties.insert("positiveOutputShare".into(), json!(share));
+        properties.insert("operatingDayLowMw".into(), json!(low));
+        properties.insert("operatingDayHighMw".into(), json!(high));
+        properties.insert("operatingDayMidpointMw".into(), json!(midpoint));
+        properties.insert("operatingDayAverageMw".into(), json!(average));
+        properties.insert("operatingDayRangePosition".into(), json!(range_position));
+        properties.insert("operatingDayChangeMw".into(), json!(day_change));
+        properties.insert("trendState".into(), json!(trend));
+        properties.insert("keyLevels".into(),json!([{"type":"operating-day-low","label":"Operating-day output low","value":low,"unit":"MW"},{"type":"operating-day-midpoint","label":"Operating-day output midpoint","value":midpoint,"unit":"MW"},{"type":"latest-output","label":"Latest output","value":latest,"unit":"MW"},{"type":"operating-day-high","label":"Operating-day output high","value":high,"unit":"MW"}]));
+        properties.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"NYISO five-minute generation output by fuel type","trendState":trend,"supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"rangePosition":range_position,"positiveOutputShare":share,"operatingDayChangeMw":day_change,"interpretation":"New York fuel-level output frames power-price formation, natural-gas burn, dual-fuel scarcity, renewable output, imports, and ancillary-service risk."}));
+        properties.insert("timestampMeaning".into(),json!("NYISO timestamps are Eastern-prevailing local times converted to UTC with repeated fall-back-hour occurrences preserved."));
+        properties.insert("locationName".into(), json!(context.anchor_label));
+        properties.insert("locationType".into(), json!("power-generation-fuel-mix"));
+        properties.insert("isEventLocation".into(), json!(false));
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:nyiso-power"));
+            keys.push(json!("market:us-energy"));
+            keys.push(json!(format!("fuel:{}", slug(&fuel))));
+            if fuel.contains("Gas") || fuel == "Dual Fuel" {
+                keys.push(json!("commodity:natural-gas"));
+            }
+            if matches!(fuel.as_str(), "Wind" | "Solar" | "Hydro") {
+                keys.push(json!("theme:renewable-generation"));
+            }
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
+pub fn parse_nyiso_load_forecast(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let mut reader = csv::ReaderBuilder::new().flexible(true).from_reader(bytes);
+    let Ok(headers) = reader.headers().cloned() else {
+        return vec![];
+    };
+    let mut occurrences: HashMap<String, usize> = HashMap::new();
+    let mut rows = Vec::new();
+    for row in reader.records().flatten() {
+        let key = row.get(0).unwrap_or("").trim().to_owned();
+        let occurrence = *occurrences.get(&key).unwrap_or(&0);
+        occurrences.insert(key, occurrence + 1);
+        let Some(timestamp) = parse_time(row.get(0), occurrence) else {
+            continue;
+        };
+        rows.push((timestamp, row));
+    }
+    if rows.is_empty() {
+        return vec![];
+    }
+    let mut entities = Vec::new();
+    for (index, zone) in headers.iter().enumerate().skip(1).take(limit) {
+        let observations = rows
+            .iter()
+            .filter_map(|(time, row)| number(row.get(index)).map(|v| (*time, v)))
+            .collect::<Vec<_>>();
+        let Some((latest_time, latest)) = observations.last().copied() else {
+            continue;
+        };
+        let values = observations.iter().map(|r| r.1).collect::<Vec<_>>();
+        let (low, high, midpoint, average) = stats(&values);
+        let peak = observations
+            .iter()
+            .max_by(|a, b| a.1.total_cmp(&b.1))
+            .copied();
+        let trough = observations
+            .iter()
+            .min_by(|a, b| a.1.total_cmp(&b.1))
+            .copied();
+        let ramps = observations
+            .windows(2)
+            .map(|pair| pair[1].1 - pair[0].1)
+            .collect::<Vec<_>>();
+        let max_ramp = ramps.iter().copied().filter(|v| *v > 0.0).reduce(f64::max);
+        let max_drop = ramps.iter().copied().filter(|v| *v < 0.0).reduce(f64::min);
+        let range_position = low
+            .zip(high)
+            .and_then(|(l, h)| ((h - l) > 0.0).then_some((latest - l) / (h - l)));
+        let shape = if max_ramp.is_some_and(|v| v >= 500.0) {
+            "steep-forecast-ramp"
+        } else if range_position.is_some_and(|v| v >= 0.8) {
+            "forecast-near-peak"
+        } else if range_position.is_some_and(|v| v <= 0.2) {
+            "forecast-near-trough"
+        } else {
+            "normal-load-shape"
+        };
+        let (_, location, lat, lon, _) = zone_profile(&zone.to_ascii_uppercase(), context);
+        let mut entity = entity_with_context(
+            format!("nyiso-load-{}", slug(zone)),
+            plugin_id,
+            context,
+            latest_time,
+            format!("NYISO {zone} Load Forecast"),
+        );
+        entity.latitude = lat;
+        entity.longitude = lon;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-demand"));
+        properties.insert("market".into(), json!("NYISO load forecast"));
+        properties.insert("zone".into(), json!(zone));
+        properties.insert("locationName".into(), json!(location));
+        properties.insert("latestForecastMw".into(), json!(latest));
+        properties.insert("forecastLowMw".into(), json!(low));
+        properties.insert("forecastHighMw".into(), json!(high));
+        properties.insert("forecastMidpointMw".into(), json!(midpoint));
+        properties.insert("forecastAverageMw".into(), json!(average));
+        properties.insert("forecastRangePosition".into(), json!(range_position));
+        properties.insert(
+            "peakForecastAt".into(),
+            json!(peak.map(|(time, _)| time.to_rfc3339())),
+        );
+        properties.insert(
+            "troughForecastAt".into(),
+            json!(trough.map(|(time, _)| time.to_rfc3339())),
+        );
+        properties.insert("maxHourlyRampMw".into(), json!(max_ramp));
+        properties.insert("maxHourlyDropMw".into(), json!(max_drop.map(f64::abs)));
+        properties.insert("loadShapeState".into(), json!(shape));
+        properties.insert("keyLevels".into(),json!([{"type":"forecast-low","label":"Forecast low","value":low,"unit":"MW"},{"type":"forecast-midpoint","label":"Forecast midpoint","value":midpoint,"unit":"MW"},{"type":"latest-forecast","label":"Latest forecast","value":latest,"unit":"MW"},{"type":"forecast-high","label":"Forecast high","value":high,"unit":"MW"}]));
+        properties.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"NYISO zonal hourly load forecast","trendState":shape,"supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"rangePosition":range_position,"maxHourlyRampMw":max_ramp,"interpretation":"Zonal load forecasts frame New York power-price volatility, natural-gas burn, transmission congestion, and scarcity risk; steep ramps increase flexible-generation and ancillary-service value."}));
+        properties.insert("timestampMeaning".into(),json!("NYISO forecast timestamps are Eastern-prevailing local times converted to UTC with repeated fall-back-hour occurrences preserved."));
+        properties.insert("locationType".into(), json!("power-demand-forecast"));
+        properties.insert("isEventLocation".into(), json!(false));
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:nyiso-power"));
+            keys.push(json!("market:us-energy"));
+            keys.push(json!("commodity:natural-gas"));
+            keys.push(json!(format!("power-zone:{}", slug(zone))));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

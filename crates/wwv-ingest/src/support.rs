@@ -347,6 +347,7 @@ fn render_url_template(url: &str) -> Cow<'_, str> {
         && !url.contains("{isone-eastern-date}")
         && !url.contains("{isone-eastern-date-minus1}")
         && !url.contains("{isone-eastern-date-plus1}")
+        && !url.contains("{isone-eastern-date-plus2}")
     {
         return Cow::Borrowed(url);
     }
@@ -390,6 +391,14 @@ fn render_url_template(url: &str) -> Cow<'_, str> {
         rendered = rendered.replace(
             "{isone-eastern-date-plus1}",
             &(Utc::now().with_timezone(&New_York).date_naive() + chrono::Duration::days(1))
+                .format("%Y%m%d")
+                .to_string(),
+        );
+    }
+    if rendered.contains("{isone-eastern-date-plus2}") {
+        rendered = rendered.replace(
+            "{isone-eastern-date-plus2}",
+            &(Utc::now().with_timezone(&New_York).date_naive() + chrono::Duration::days(2))
                 .format("%Y%m%d")
                 .to_string(),
         );
@@ -441,6 +450,7 @@ impl EntitySource for HttpSource {
             || format == "isone-dayahead-demand"
             || format == "isone-dayahead-lmp"
             || format == "isone-dispatch-fuel-mix"
+            || format == "isone-reliability-load-forecast"
         {
             self.fetch_isone_csv_bytes().await?
         } else if format == "nyiso-lbmp" && self.url.contains("{nyiso-date}") {

@@ -1910,6 +1910,214 @@ pub fn parse_isone_dispatch_fuel_mix(
     entities
 }
 
+#[derive(Clone)]
+struct ReliabilityForecastRow {
+    timestamp: DateTime<Utc>,
+    hour_ending: String,
+    region: String,
+    demand_mw: f64,
+    share_percent: Option<f64>,
+    published: Option<DateTime<Utc>>,
+}
+
+fn reliability_region_profile(region: &str, context: &SourceContext) -> (String, f64, f64) {
+    match region.trim_start_matches(".Z.") {
+        "CONNECTICUT" => ("Connecticut reliability region".into(), 41.60, -72.70),
+        "MAINE" => ("Maine reliability region".into(), 44.70, -69.80),
+        "NEMASSBOST" => (
+            "Northeast Massachusetts/Boston reliability region".into(),
+            42.36,
+            -71.06,
+        ),
+        "NEWHAMPSHIRE" => ("New Hampshire reliability region".into(), 43.20, -71.50),
+        "RHODEISLAND" => ("Rhode Island reliability region".into(), 41.70, -71.50),
+        "SEMASS" => (
+            "Southeast Massachusetts reliability region".into(),
+            41.70,
+            -70.90,
+        ),
+        "VERMONT" => ("Vermont reliability region".into(), 44.00, -72.70),
+        "WCMASS" => (
+            "Western/Central Massachusetts reliability region".into(),
+            42.30,
+            -72.60,
+        ),
+        other => (
+            format!("{other} reliability region"),
+            context.latitude,
+            context.longitude,
+        ),
+    }
+}
+
+pub fn parse_isone_reliability_load_forecast(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(text) = std::str::from_utf8(bytes) else {
+        return vec![];
+    };
+    let mut latest_rows: HashMap<(String, DateTime<Utc>), ReliabilityForecastRow> = HashMap::new();
+    for line in text.lines() {
+        if !line.starts_with("D,") && !line.starts_with("\"D\",") {
+            continue;
+        }
+        let fields = line
+            .split(',')
+            .map(|value| value.trim().trim_matches('"').trim())
+            .collect::<Vec<_>>();
+        if fields.len() < 7 {
+            continue;
+        }
+        let Some(timestamp) = parse_transfer_capability_time(fields[1], fields[2]) else {
+            continue;
+        };
+        let Some(demand_mw) = number(fields.get(4).copied()) else {
+            continue;
+        };
+        let row = ReliabilityForecastRow {
+            timestamp,
+            hour_ending: fields[2].to_owned(),
+            region: fields[3].to_owned(),
+            demand_mw,
+            share_percent: number(fields.get(5).copied()),
+            published: parse_eastern_time_fold(fields[6], false),
+        };
+        let key = (row.region.clone(), row.timestamp);
+        if latest_rows
+            .get(&key)
+            .and_then(|existing| existing.published)
+            .zip(row.published)
+            .is_none_or(|(existing, new)| new >= existing)
+        {
+            latest_rows.insert(key, row);
+        }
+    }
+    let mut by_region: HashMap<String, Vec<ReliabilityForecastRow>> = HashMap::new();
+    for row in latest_rows.into_values() {
+        by_region.entry(row.region.clone()).or_default().push(row);
+    }
+    let mut regions = by_region.keys().cloned().collect::<Vec<_>>();
+    regions.sort();
+    let mut entities = Vec::new();
+    for region in regions.into_iter().take(limit) {
+        let Some(series) = by_region.get_mut(&region) else {
+            continue;
+        };
+        series.sort_by_key(|row| row.timestamp);
+        let Some(first) = series.first().cloned() else {
+            continue;
+        };
+        let values = series.iter().map(|row| row.demand_mw).collect::<Vec<_>>();
+        let low = values.iter().copied().reduce(f64::min);
+        let high = values.iter().copied().reduce(f64::max);
+        let midpoint = low.zip(high).map(|(low, high)| (low + high) / 2.0);
+        let average =
+            (!values.is_empty()).then_some(values.iter().sum::<f64>() / values.len() as f64);
+        let peak = series
+            .iter()
+            .max_by(|a, b| a.demand_mw.total_cmp(&b.demand_mw));
+        let trough = series
+            .iter()
+            .min_by(|a, b| a.demand_mw.total_cmp(&b.demand_mw));
+        let max_ramp = series
+            .windows(2)
+            .map(|pair| pair[1].demand_mw - pair[0].demand_mw)
+            .reduce(f64::max);
+        let max_drop = series
+            .windows(2)
+            .map(|pair| pair[1].demand_mw - pair[0].demand_mw)
+            .reduce(f64::min);
+        let peak_to_trough = low.zip(high).map(|(low, high)| high - low);
+        let range_position = low.zip(high).and_then(|(low, high)| {
+            let range = high - low;
+            (range > 0.0).then_some((first.demand_mw - low) / range)
+        });
+        let latest_published = series.iter().filter_map(|row| row.published).max();
+        let (label, latitude, longitude) = reliability_region_profile(&region, context);
+        let mut entity = entity_with_context(
+            format!(
+                "isone-reliability-load-forecast-{}",
+                region.trim_start_matches(".Z.").to_ascii_lowercase()
+            ),
+            plugin_id,
+            context,
+            first.timestamp,
+            format!("ISO-NE {} Load Forecast", label),
+        );
+        entity.latitude = latitude;
+        entity.longitude = longitude;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-demand-forecast"));
+        properties.insert(
+            "market".into(),
+            json!("ISO-NE three-day reliability-region demand forecast"),
+        );
+        properties.insert("reliabilityRegion".into(), json!(region));
+        properties.insert("forecastHorizonHours".into(), json!(series.len()));
+        properties.insert("firstForecastDemandMw".into(), json!(first.demand_mw));
+        properties.insert("firstHourEnding".into(), json!(first.hour_ending));
+        properties.insert("firstSystemSharePercent".into(), json!(first.share_percent));
+        properties.insert("horizonLowMw".into(), json!(low));
+        properties.insert("horizonHighMw".into(), json!(high));
+        properties.insert("horizonMidpointMw".into(), json!(midpoint));
+        properties.insert("horizonAverageMw".into(), json!(average));
+        properties.insert("peakToTroughMw".into(), json!(peak_to_trough));
+        properties.insert("horizonRangePosition".into(), json!(range_position));
+        properties.insert(
+            "peakHourEnding".into(),
+            json!(peak.map(|row| row.hour_ending.clone())),
+        );
+        properties.insert(
+            "troughHourEnding".into(),
+            json!(trough.map(|row| row.hour_ending.clone())),
+        );
+        properties.insert("maxHourlyRampMw".into(), json!(max_ramp));
+        properties.insert("maxHourlyDropMw".into(), json!(max_drop.map(f64::abs)));
+        properties.insert(
+            "latestPublishedAt".into(),
+            json!(latest_published.map(|value| value.to_rfc3339())),
+        );
+        properties.insert("keyLevels".into(),json!([
+          {"type":"horizon-low","label":"Forecast horizon demand low","value":low,"unit":"MW"},
+          {"type":"horizon-midpoint","label":"Forecast horizon demand midpoint","value":midpoint,"unit":"MW"},
+          {"type":"horizon-average","label":"Forecast horizon demand average","value":average,"unit":"MW"},
+          {"type":"horizon-high","label":"Forecast horizon demand peak","value":high,"unit":"MW"}
+        ]));
+        properties.insert("marketStructureAnalysis".into(),json!({
+          "alias":"MSA","scope":"ISO-NE three-day reliability-region demand forecast","trendState":"forward-demand-horizon",
+          "supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"rangePosition":range_position,
+          "peakToTroughMw":peak_to_trough,"maxHourlyRampMw":max_ramp,"maxHourlyDropMw":max_drop.map(f64::abs),
+          "interpretation":"Three-day zonal demand forecasts frame forward power-price risk, natural-gas demand, capacity stress, and regional weather-driven trading scenarios. Values are latest published forecast rows rather than real-time measurements."
+        }));
+        properties.insert("timestampMeaning".into(),json!("Forecast Date/Hour Ending values are America/New_York hour-ending values converted to UTC; latestPublishedAt is the ISO-NE forecast publication time."));
+        properties.insert("locationName".into(), json!(label));
+        properties.insert("locationType".into(), json!("power-demand-forecast-region"));
+        properties.insert("isEventLocation".into(), json!(false));
+        properties.insert("geographicMeaning".into(),json!("Coordinates are approximate reliability-region reference points because zonal forecasts are electrical market aggregates."));
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:isone-power"));
+            keys.push(json!("market:us-energy"));
+            keys.push(json!("commodity:natural-gas"));
+            keys.push(json!("theme:power-demand-forecast"));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2075,6 +2283,25 @@ T,5 lines
             entities[0].properties["trendState"],
             json!("output-change-unavailable")
         );
+    }
+
+    #[test]
+    fn reliability_forecast_uses_latest_publication_per_region_hour() {
+        let payload =
+            br#""C","ISO New England Inc. Three Day Reliability Region Demand Forecast Report"
+"H","Forecast Date","Hour","Reliability Region","MW","%","Published Date"
+"D","11/28/2026","01",".Z.CONNECTICUT",2480.0,22.9,"11/27/2026 12:00:00"
+"D","11/28/2026","01",".Z.CONNECTICUT",2490.0,23.0,"11/27/2026 16:00:00"
+"D","11/28/2026","02",".Z.CONNECTICUT",2400.0,23.0,"11/27/2026 16:00:00"
+"#;
+        let entities = parse_isone_reliability_load_forecast(payload, "test", &ctx(), 8);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(
+            entities[0].properties["firstForecastDemandMw"],
+            json!(2490.0)
+        );
+        assert_eq!(entities[0].properties["horizonHighMw"], json!(2490.0));
+        assert_eq!(entities[0].properties["horizonLowMw"], json!(2400.0));
     }
 
     #[test]

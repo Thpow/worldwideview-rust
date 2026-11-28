@@ -692,6 +692,23 @@ def isone_dispatch_fuel_mix_source():
     )
 
 
+def isone_reliability_load_forecast_source():
+    return contextualize(
+        manifest(
+            "earth.isone-reliability-load-forecast", "ISO-NE Reliability Load Forecast",
+            "Official ISO New England three-day reliability-region demand forecast with latest-publication selection, peak/trough timing, horizon key levels, ramp analytics, regional system shares, and market-structure analysis for power and natural-gas trading.",
+            "energy", "https://www.iso-ne.com/transform/csv/reliabilityregionloadforecast?start={isone-eastern-date}&end={isone-eastern-date-plus2}", "isone-reliability-load-forecast", 3600000,
+            "#22c55e", 8,
+            headers={"accept": "text/csv,*/*"},
+            homepage="https://www.iso-ne.com/isoexpress/web/reports/load-and-demand",
+            license_name="ISO New England public market data",
+        ),
+        "ISO-NE demand forecast", 42.360, -71.060, "power-markets", "energy",
+        ["power", "electricity", "demand-forecast", "load-forecast", "iso-ne", "regional-demand", "energy-trading"],
+        ["earth.isone-dayahead-cleared-demand", "earth.isone-real-time-system-load", "earth.isone-estimated-zonal-load", "earth.isone-dayahead-power-prices", "earth.eia-weekly-natural-gas-storage"],
+    )
+
+
 def miso_area_control_error_source():
     return contextualize(
         manifest(
@@ -1514,6 +1531,7 @@ NEWS_AND_TRADING_SOURCES.append(isone_zonal_load_source())
 NEWS_AND_TRADING_SOURCES.append(isone_dayahead_demand_source())
 NEWS_AND_TRADING_SOURCES.append(isone_dayahead_lmp_source())
 NEWS_AND_TRADING_SOURCES.append(isone_dispatch_fuel_mix_source())
+NEWS_AND_TRADING_SOURCES.append(isone_reliability_load_forecast_source())
 
 
 

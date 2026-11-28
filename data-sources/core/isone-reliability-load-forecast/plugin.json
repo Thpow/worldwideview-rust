@@ -1,0 +1,67 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "isone-reliability-load-forecast",
+    "headers": {
+      "accept": "text/csv,*/*"
+    },
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.iso-ne.com/transform/csv/reliabilityregionloadforecast?start={isone-eastern-date}&end={isone-eastern-date-plus2}"
+  },
+  "description": "Official ISO New England three-day reliability-region demand forecast with latest-publication selection, peak/trough timing, horizon key levels, ramp analytics, regional system shares, and market-structure analysis for power and natural-gas trading.",
+  "format": "declarative",
+  "id": "earth.isone-reliability-load-forecast",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ISO-NE Reliability Load Forecast",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 8
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "ISO-NE demand forecast",
+    "anchorLatitude": 42.36,
+    "anchorLongitude": -71.06,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "demand-forecast",
+      "load-forecast",
+      "iso-ne",
+      "regional-demand",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.iso-ne.com/isoexpress/web/reports/load-and-demand",
+    "license": "ISO New England public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.isone-dayahead-cleared-demand",
+      "earth.isone-real-time-system-load",
+      "earth.isone-estimated-zonal-load",
+      "earth.isone-dayahead-power-prices",
+      "earth.eia-weekly-natural-gas-storage"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

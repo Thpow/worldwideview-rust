@@ -4588,6 +4588,151 @@ async fn delete_user_callback() -> (StatusCode, Json<Value>) {
     error(StatusCode::NOT_FOUND, "NOT_FOUND", "Not found")
 }
 
+async fn request_password_reset(Json(_body): Json<Value>) -> (StatusCode, Json<Value>) {
+    error(
+        StatusCode::BAD_REQUEST,
+        "RESET_PASSWORD_DISABLED",
+        "Reset password isn't enabled",
+    )
+}
+
+async fn reset_password_callback(
+    axum::extract::Path(token): axum::extract::Path<String>,
+    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+    State(state): State<AppState>,
+) -> Result<Response, (StatusCode, Json<Value>)> {
+    let Some(callback_url) = query.get("callbackURL").filter(|value| !value.is_empty()) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "BAD_REQUEST",
+            "callbackURL is required",
+        ));
+    };
+    let db = database(&state)?;
+    let valid: bool = sqlx::query_scalar(
+        r#"SELECT EXISTS(SELECT 1 FROM verification WHERE identifier=$1 AND "expiresAt">now())"#,
+    )
+    .bind(format!("reset-password:{token}"))
+    .fetch_one(db.pool())
+    .await
+    .map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "VERIFICATION_LOOKUP_FAILED",
+            &err.to_string(),
+        )
+    })?;
+    let sep = if callback_url.contains('?') { '&' } else { '?' };
+    let location = if valid {
+        format!("{callback_url}{sep}token={}", urlencoding::encode(&token))
+    } else {
+        format!("{callback_url}{sep}error=INVALID_TOKEN")
+    };
+    let mut response = StatusCode::FOUND.into_response();
+    response.headers_mut().insert(
+        header::LOCATION,
+        HeaderValue::from_str(&location).map_err(|_| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "REDIRECT_FAILED",
+                "Redirect failed",
+            )
+        })?,
+    );
+    Ok(response)
+}
+
+async fn reset_password(
+    State(state): State<AppState>,
+    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let token = body
+        .get("token")
+        .and_then(Value::as_str)
+        .or_else(|| query.get("token").map(String::as_str))
+        .unwrap_or_default();
+    if token.is_empty() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_TOKEN",
+            "Invalid token",
+        ));
+    }
+    let Some(new_password) = body.get("newPassword").and_then(Value::as_str) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_PASSWORD",
+            "New password is required",
+        ));
+    };
+    if new_password.len() < 8 {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "PASSWORD_TOO_SHORT",
+            "Password too short",
+        ));
+    }
+    if new_password.len() > 128 {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "PASSWORD_TOO_LONG",
+            "Password too long",
+        ));
+    }
+    let db = database(&state)?;
+    let identifier = format!("reset-password:{token}");
+    let row: Option<(String, chrono::DateTime<Utc>)> = sqlx::query_as(
+        r#"SELECT value,"expiresAt" FROM verification WHERE identifier=$1 ORDER BY "createdAt" DESC LIMIT 1"#,
+    )
+    .bind(&identifier).fetch_optional(db.pool()).await
+    .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR,"VERIFICATION_LOOKUP_FAILED",&err.to_string()))?;
+    if row.is_some() {
+        sqlx::query("DELETE FROM verification WHERE identifier=$1")
+            .bind(&identifier)
+            .execute(db.pool())
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "VERIFICATION_DELETE_FAILED",
+                    &err.to_string(),
+                )
+            })?;
+    }
+    let Some((user_id, expires_at)) = row else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_TOKEN",
+            "Invalid token",
+        ));
+    };
+    if expires_at <= Utc::now() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_TOKEN",
+            "Invalid token",
+        ));
+    }
+    let hash = hash_password(new_password).map_err(|err| {
+        error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_PASSWORD",
+            &err.to_string(),
+        )
+    })?;
+    let updated = sqlx::query(r#"UPDATE account SET password=$1,"updatedAt"=now() WHERE "userId"=$2 AND "providerId"='credential'"#)
+        .bind(&hash).bind(&user_id).execute(db.pool()).await
+        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR,"PASSWORD_UPDATE_FAILED",&err.to_string()))?
+        .rows_affected();
+    if updated == 0 {
+        sqlx::query(r#"INSERT INTO account (id,"userId","accountId","providerId",password) VALUES ($1,$2,$2,'credential',$3)"#)
+            .bind(Uuid::new_v4().to_string()).bind(&user_id).bind(&hash).execute(db.pool()).await
+            .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR,"ACCOUNT_CREATE_FAILED",&err.to_string()))?;
+    }
+    Ok(Json(json!({"status":true})))
+}
+
 async fn list_sessions(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -5386,6 +5531,15 @@ pub fn auth_router() -> Router<AppState> {
         )
         .route("/api/ba/sign-out", post(sign_out))
         .route("/api/ba/change-password", post(change_password))
+        .route(
+            "/api/ba/request-password-reset",
+            post(request_password_reset),
+        )
+        .route(
+            "/api/ba/reset-password/{token}",
+            get(reset_password_callback),
+        )
+        .route("/api/ba/reset-password", post(reset_password))
         .route("/api/ba/list-sessions", get(list_sessions))
         .route("/api/ba/revoke-session", post(revoke_session))
         .route("/api/ba/revoke-sessions", post(revoke_sessions))

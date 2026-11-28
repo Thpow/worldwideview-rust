@@ -344,3 +344,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned session listing/revocation contracts, including active-session filtering, fresh-session enforcement, upstream session output fields, active organization metadata, and status response shapes.
 - Added update-session rejection semantics and aligned update-user truthiness/input guards for immutable email and non-input role fields.
 - Aligned disabled change-email and delete-user surfaces, including authenticated error behavior and callback not-found semantics.
+- Translated password-reset disabled/request, callback redirect, single-use token consumption, credential repair, and password length behavior.

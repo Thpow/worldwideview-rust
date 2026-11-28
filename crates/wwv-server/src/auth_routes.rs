@@ -2852,7 +2852,7 @@ async fn update_organization(
             return Err(error(
                 StatusCode::BAD_REQUEST,
                 "ORGANIZATION_SLUG_ALREADY_TAKEN",
-                "Organization slug is already taken",
+                "Organization slug already taken",
             ));
         }
     }
@@ -2962,30 +2962,47 @@ async fn leave_organization(
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
     let (user_id, token, db) = organization_session_context(&state, &headers).await?;
-    let Some(organization_id) = resolve_organization_id(
-        db.pool(),
-        &token,
-        body.get("organizationId").and_then(Value::as_str),
-        None,
-    )
-    .await?
+    let Some(organization_id) = body
+        .get("organizationId")
+        .and_then(Value::as_str)
+        .filter(|value| !value.is_empty())
     else {
         return Err(error(
             StatusCode::BAD_REQUEST,
-            "NO_ACTIVE_ORGANIZATION",
-            "No active organization",
+            "BAD_REQUEST",
+            "organizationId is required",
         ));
     };
-    let Some(role) = organization_member_role(db.pool(), &organization_id, &user_id).await else {
+    let member: Option<(String, String, String, String, chrono::DateTime<Utc>, String, String, Option<String>)> = sqlx::query_as(
+        r#"SELECT m.id,m."organizationId",m."userId",m.role,m."createdAt",u.name,u.email,u.image FROM member m JOIN "user" u ON u.id=m."userId" WHERE m."organizationId"=$1 AND m."userId"=$2"#,
+    )
+    .bind(organization_id)
+    .bind(&user_id)
+    .fetch_optional(db.pool())
+    .await
+    .map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "MEMBER_LOOKUP_FAILED",
+            &err.to_string(),
+        )
+    })?;
+    let Some((member_id, member_org, member_user, role, created, name, email, image)) = member
+    else {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "MEMBER_NOT_FOUND",
             "Member not found",
         ));
     };
-    if role.split(',').any(|part| part.trim() == "owner") {
-        let owners: i64 = sqlx::query_scalar(r#"SELECT count(*) FROM member WHERE "organizationId"=$1 AND position('owner' in role)>0"#)
-            .bind(&organization_id).fetch_one(db.pool()).await.unwrap_or(0);
+    if role.split(',').any(|part| part == "owner") {
+        let owners: i64 = sqlx::query_scalar(
+            r#"SELECT count(*) FROM member WHERE "organizationId"=$1 AND (role='owner' OR role LIKE 'owner,%' OR role LIKE '%,owner' OR role LIKE '%,owner,%')"#,
+        )
+        .bind(organization_id)
+        .fetch_one(db.pool())
+        .await
+        .unwrap_or(0);
         if owners <= 1 {
             return Err(error(
                 StatusCode::BAD_REQUEST,
@@ -2994,9 +3011,8 @@ async fn leave_organization(
             ));
         }
     }
-    sqlx::query(r#"DELETE FROM member WHERE "organizationId"=$1 AND "userId"=$2"#)
-        .bind(&organization_id)
-        .bind(&user_id)
+    sqlx::query("DELETE FROM member WHERE id=$1")
+        .bind(&member_id)
         .execute(db.pool())
         .await
         .map_err(|err| {
@@ -3006,15 +3022,21 @@ async fn leave_organization(
                 &err.to_string(),
             )
         })?;
-    if active_organization_id(db.pool(), &token).await.as_deref() == Some(organization_id.as_str())
-    {
+    if active_organization_id(db.pool(), &token).await.as_deref() == Some(organization_id) {
         sqlx::query(r#"UPDATE session SET "activeOrganizationId"=NULL WHERE token=$1"#)
             .bind(&token)
             .execute(db.pool())
             .await
             .ok();
     }
-    Ok(Json(json!({"success":true})))
+    Ok(Json(json!({
+        "id":member_id,
+        "organizationId":member_org,
+        "userId":member_user,
+        "role":role,
+        "createdAt":created,
+        "user":{"id":member_user,"name":name,"email":email,"image":image}
+    })))
 }
 
 type InvitationRow = (

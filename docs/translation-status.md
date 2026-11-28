@@ -338,3 +338,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned full-organization lookup edge behavior, including slug precedence, missing-organization errors, active-org clearing for nonmembers, member limits, and embedded invitations.
 - Aligned organization set-active edge behavior, including empty-body active organization reuse, explicit-null clearing, missing-organization errors, and nonmember active-org clearing.
 - Aligned organization member listing and role lookup contracts, including slug resolution errors, membership error codes, target-user role lookup, pagination, sorting, and filters.
+- Aligned organization leave behavior, including required organization ids, exact owner counting, member-shaped responses, active-org clearing, and slug error wording.

@@ -128,14 +128,6 @@ pub fn parse_caiso_lmp(
             continue;
         };
         let observation = nodes.entry(node.to_owned()).or_default();
-        if observation.operating_date.is_empty() {
-            observation.operating_date = field(&row, operating_date_idx)
-                .unwrap_or_default()
-                .to_owned();
-        }
-        if observation.market_run_id.is_empty() {
-            observation.market_run_id = field(&row, market_idx).unwrap_or_default().to_owned();
-        }
         match item {
             "LMP_PRC" => {
                 observation.history.push((timestamp, price));
@@ -145,6 +137,11 @@ pub fn parse_caiso_lmp(
                 {
                     observation.latest_time = Some(timestamp);
                     observation.latest_price = Some(price);
+                    observation.operating_date = field(&row, operating_date_idx)
+                        .unwrap_or_default()
+                        .to_owned();
+                    observation.market_run_id =
+                        field(&row, market_idx).unwrap_or_default().to_owned();
                 }
             }
             "LMP_ENE_PRC" => {
@@ -374,5 +371,17 @@ mod tests {
             .as_array()
             .unwrap()
             .contains(&json!("energy:caiso-real-time-lmp")));
+    }
+
+    #[test]
+    fn operating_date_tracks_the_latest_lmp_row() {
+        let data = br#"INTERVALSTARTTIME_GMT,INTERVALENDTIME_GMT,OPR_DT,OPR_HR,NODE_ID_XML,NODE_ID,NODE,MARKET_RUN_ID,LMP_TYPE,XML_DATA_ITEM,PNODE_RESMRID,GRP_TYPE,POS,MW,OPR_INTERVAL,GROUP
+2026-11-27T23:55:00-00:00,2026-11-28T00:00:00-00:00,2026-11-27,16,TH_NP15_GEN-APND,TH_NP15_GEN-APND,TH_NP15_GEN-APND,RTM,LMP,LMP_PRC,TH_NP15_GEN-APND,ALL_APNODES,0,50.0,4,24
+2026-11-28T00:00:00-00:00,2026-11-28T00:05:00-00:00,2026-11-28,17,TH_NP15_GEN-APND,TH_NP15_GEN-APND,TH_NP15_GEN-APND,RTM,LMP,LMP_PRC,TH_NP15_GEN-APND,ALL_APNODES,0,51.0,1,1
+"#;
+        let entities = parse_caiso_lmp(data, "test", &ctx(), 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].properties["currentLmp"], json!(51.0));
+        assert_eq!(entities[0].properties["operatingDate"], json!("2026-11-28"));
     }
 }

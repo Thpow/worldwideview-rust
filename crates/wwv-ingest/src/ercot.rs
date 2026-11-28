@@ -3,6 +3,7 @@ use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceCon
 use chrono::{DateTime, NaiveDate, Utc};
 use serde::Deserialize;
 use serde_json::{json, Value};
+use std::collections::HashMap;
 use wwv_core::GeoEntity;
 
 #[derive(Deserialize)]
@@ -101,6 +102,23 @@ const HUBS: &[HubProfile] = &[
         aggregate: false,
     },
 ];
+
+fn slug(value: &str) -> String {
+    value
+        .chars()
+        .map(|character| {
+            if character.is_ascii_alphanumeric() {
+                character.to_ascii_lowercase()
+            } else {
+                '-'
+            }
+        })
+        .collect::<String>()
+        .split('-')
+        .filter(|part| !part.is_empty())
+        .collect::<Vec<_>>()
+        .join("-")
+}
 
 fn parse_ercot_timestamp(value: &str) -> Option<(DateTime<Utc>, NaiveDate)> {
     for format in ["%Y-%m-%d %H:%M:%S%z", "%Y-%m-%d %H:%M:%S%:z"] {
@@ -343,6 +361,322 @@ pub fn parse_ercot_realtime_prices(
     }
     entities.truncate(limit);
     entities
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ErcotFuelMixPayload {
+    monthly_capacity: HashMap<String, f64>,
+    data: HashMap<String, HashMap<String, HashMap<String, ErcotFuelObservation>>>,
+}
+
+#[derive(Clone, Deserialize)]
+struct ErcotFuelObservation {
+    gen: Option<f64>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ErcotSupplyDemandPayload {
+    data: Vec<ErcotSupplyDemandRow>,
+    forecast: Vec<ErcotSupplyDemandForecast>,
+}
+
+#[derive(Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ErcotSupplyDemandRow {
+    capacity: Option<f64>,
+    demand: Option<f64>,
+    forecast: Option<i64>,
+    timestamp: String,
+}
+
+#[derive(Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ErcotSupplyDemandForecast {
+    avail_cap_gen: Option<f64>,
+    forecasted_demand: Option<f64>,
+    timestamp: String,
+}
+
+fn value_stats(values: &[f64]) -> (Option<f64>, Option<f64>, Option<f64>, Option<f64>) {
+    let low = values.iter().copied().reduce(f64::min);
+    let high = values.iter().copied().reduce(f64::max);
+    (
+        low,
+        high,
+        low.zip(high).map(|(l, h)| (l + h) / 2.0),
+        (!values.is_empty()).then_some(values.iter().sum::<f64>() / values.len() as f64),
+    )
+}
+
+pub fn parse_ercot_fuel_mix(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(payload) = serde_json::from_slice::<ErcotFuelMixPayload>(bytes) else {
+        return vec![];
+    };
+    let mut observations: HashMap<String, Vec<(DateTime<Utc>, NaiveDate, f64)>> = HashMap::new();
+    for day in payload.data.values() {
+        for (time_text, fuels) in day {
+            let Some((timestamp, date)) = parse_ercot_timestamp(time_text) else {
+                continue;
+            };
+            for (fuel, observation) in fuels {
+                if let Some(value) = observation.gen {
+                    observations
+                        .entry(fuel.clone())
+                        .or_default()
+                        .push((timestamp, date, value));
+                }
+            }
+        }
+    }
+    let latest_date = observations
+        .values()
+        .flat_map(|rows| rows.iter().map(|row| row.1))
+        .max();
+    let mut fuels = observations.into_iter().collect::<Vec<_>>();
+    fuels.sort_by_key(|(fuel, _)| fuel.clone());
+    let positive_total = fuels
+        .iter()
+        .filter(|(fuel, _)| {
+            !matches!(
+                fuel.as_str(),
+                "Power Storage Charging" | "Power Storage Discharging"
+            )
+        })
+        .filter_map(|(_, rows)| {
+            rows.iter()
+                .filter(|row| Some(row.1) == latest_date)
+                .max_by_key(|row| row.0)
+                .map(|row| row.2)
+        })
+        .filter(|value| *value > 0.0)
+        .sum::<f64>();
+    let mut entities = Vec::new();
+    for (fuel, mut rows) in fuels.into_iter().take(limit) {
+        rows.sort_by_key(|row| row.0);
+        let current_rows = rows
+            .iter()
+            .filter(|row| Some(row.1) == latest_date)
+            .copied()
+            .collect::<Vec<_>>();
+        let Some((latest_time, _, latest)) = current_rows.last().copied() else {
+            continue;
+        };
+        let values = current_rows.iter().map(|row| row.2).collect::<Vec<_>>();
+        let (low, high, midpoint, average) = value_stats(&values);
+        let range_position = low
+            .zip(high)
+            .and_then(|(l, h)| ((h - l) > 0.0).then_some((latest - l) / (h - l)));
+        let day_change = values.first().map(|first| latest - first);
+        let capacity = payload.monthly_capacity.get(&fuel).copied();
+        let capacity_utilization = capacity
+            .filter(|capacity| *capacity > 0.0)
+            .map(|capacity| latest / capacity);
+        let share = (latest > 0.0 && positive_total > 0.0).then_some(latest / positive_total);
+        let trend = if latest < 0.0 {
+            "net-negative-or-charging"
+        } else if range_position.is_some_and(|v| v >= 0.8) {
+            "near-operating-day-high"
+        } else if range_position.is_some_and(|v| v <= 0.2) {
+            "near-operating-day-low"
+        } else {
+            "mid-range-output"
+        };
+        let mut entity = entity_with_context(
+            format!("ercot-fuel-{}", slug(&fuel)),
+            plugin_id,
+            context,
+            latest_time,
+            format!("ERCOT {fuel} Output"),
+        );
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-generation"));
+        properties.insert("market".into(), json!("ERCOT generation fuel mix"));
+        properties.insert("fuelType".into(), json!(fuel));
+        properties.insert("latestOutputMw".into(), json!(latest));
+        properties.insert("positiveOutputShare".into(), json!(share));
+        properties.insert("monthlyCapacityMw".into(), json!(capacity));
+        properties.insert("capacityUtilization".into(), json!(capacity_utilization));
+        properties.insert("operatingDayLowMw".into(), json!(low));
+        properties.insert("operatingDayHighMw".into(), json!(high));
+        properties.insert("operatingDayMidpointMw".into(), json!(midpoint));
+        properties.insert("operatingDayAverageMw".into(), json!(average));
+        properties.insert("operatingDayRangePosition".into(), json!(range_position));
+        properties.insert("operatingDayChangeMw".into(), json!(day_change));
+        properties.insert("trendState".into(), json!(trend));
+        properties.insert("keyLevels".into(), json!([
+            {"type":"operating-day-low","label":"Operating-day output low","value":low,"unit":"MW"},
+            {"type":"operating-day-midpoint","label":"Operating-day output midpoint","value":midpoint,"unit":"MW"},
+            {"type":"latest-output","label":"Latest output","value":latest,"unit":"MW"},
+            {"type":"operating-day-high","label":"Operating-day output high","value":high,"unit":"MW"}
+        ]));
+        properties.insert("marketStructureAnalysis".into(), json!({
+            "alias":"MSA","scope":"ERCOT five-minute generation output by fuel type","trendState":trend,
+            "supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"rangePosition":range_position,
+            "capacityUtilization":capacity_utilization,"positiveOutputShare":share,"operatingDayChangeMw":day_change,
+            "interpretation":"ERCOT fuel-level output, especially wind/solar/gas/storage, frames Texas power scarcity, renewable congestion, natural-gas burn, and ancillary-service risk. Storage charging can appear as negative net generation."
+        }));
+        properties.insert("timestampMeaning".into(), json!("ERCOT dashboard timestamps are Central-prevailing local times converted to UTC; operating-day analytics use the latest local operating date."));
+        properties.insert("locationName".into(), json!(context.anchor_label));
+        properties.insert("locationType".into(), json!("power-generation-fuel-mix"));
+        properties.insert("isEventLocation".into(), json!(false));
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:ercot-power"));
+            keys.push(json!("market:us-energy"));
+            keys.push(json!(format!("fuel:{}", slug(&fuel))));
+            if fuel == "Natural Gas" {
+                keys.push(json!("commodity:natural-gas"));
+            }
+            if matches!(fuel.as_str(), "Wind" | "Solar" | "Hydro") {
+                keys.push(json!("theme:renewable-generation"));
+            }
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
+pub fn parse_ercot_supply_demand(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) {
+        return vec![];
+    }
+    let Ok(payload) = serde_json::from_slice::<ErcotSupplyDemandPayload>(bytes) else {
+        return vec![];
+    };
+    let mut rows = payload
+        .data
+        .iter()
+        .filter_map(|row| {
+            let (timestamp, date) = parse_ercot_timestamp(&row.timestamp)?;
+            Some((
+                timestamp,
+                date,
+                row.capacity?,
+                row.demand?,
+                row.forecast.unwrap_or(0),
+            ))
+        })
+        .collect::<Vec<_>>();
+    rows.sort_by_key(|row| row.0);
+    let actual = rows
+        .iter()
+        .filter(|row| row.4 == 0)
+        .copied()
+        .collect::<Vec<_>>();
+    let Some((latest_time, _, capacity, demand, _)) = actual.last().copied() else {
+        return vec![];
+    };
+    let demands = actual.iter().map(|row| row.3).collect::<Vec<_>>();
+    let capacities = actual.iter().map(|row| row.2).collect::<Vec<_>>();
+    let (low, high, midpoint, average) = value_stats(&demands);
+    let (cap_low, cap_high, _, cap_average) = value_stats(&capacities);
+    let reserve = capacity - demand;
+    let reserve_margin = (demand != 0.0).then_some(reserve / demand);
+    let range_position = low
+        .zip(high)
+        .and_then(|(l, h)| ((h - l) > 0.0).then_some((demand - l) / (h - l)));
+    let tightest = actual.iter().map(|row| row.2 - row.3).reduce(f64::min);
+    let scarcity = if reserve_margin.is_some_and(|v| v < 0.08) {
+        "critical-reserve-margin"
+    } else if reserve_margin.is_some_and(|v| v < 0.15) {
+        "tight-reserve-margin"
+    } else if range_position.is_some_and(|v| v >= 0.8) {
+        "high-demand"
+    } else {
+        "adequate-reserves"
+    };
+    let forecasts = payload
+        .forecast
+        .iter()
+        .filter_map(|row| {
+            let (timestamp, _) = parse_ercot_timestamp(&row.timestamp)?;
+            Some((timestamp, row.avail_cap_gen?, row.forecasted_demand?))
+        })
+        .collect::<Vec<_>>();
+    let min_forecast_reserve = forecasts.iter().map(|row| row.1 - row.2).reduce(f64::min);
+    let peak_forecast_demand = forecasts.iter().map(|row| row.2).reduce(f64::max);
+    let mut entity = entity_with_context(
+        "ercot-supply-demand".into(),
+        plugin_id,
+        context,
+        latest_time,
+        "ERCOT Supply-Demand Balance".into(),
+    );
+    let mut properties = shared_correlation_properties(context);
+    properties.insert("newsCategory".into(), json!("power-demand"));
+    properties.insert("market".into(), json!("ERCOT supply-demand balance"));
+    properties.insert("currentDemandMw".into(), json!(demand));
+    properties.insert("currentCapacityMw".into(), json!(capacity));
+    properties.insert("currentReserveMw".into(), json!(reserve));
+    properties.insert("currentReserveMargin".into(), json!(reserve_margin));
+    properties.insert("operatingDayDemandLowMw".into(), json!(low));
+    properties.insert("operatingDayDemandHighMw".into(), json!(high));
+    properties.insert("operatingDayDemandMidpointMw".into(), json!(midpoint));
+    properties.insert("operatingDayDemandAverageMw".into(), json!(average));
+    properties.insert("operatingDayCapacityLowMw".into(), json!(cap_low));
+    properties.insert("operatingDayCapacityHighMw".into(), json!(cap_high));
+    properties.insert("operatingDayCapacityAverageMw".into(), json!(cap_average));
+    properties.insert(
+        "operatingDayDemandRangePosition".into(),
+        json!(range_position),
+    );
+    properties.insert("tightestObservedReserveMw".into(), json!(tightest));
+    properties.insert(
+        "minimumForwardReserveMw".into(),
+        json!(min_forecast_reserve),
+    );
+    properties.insert("peakForwardDemandMw".into(), json!(peak_forecast_demand));
+    properties.insert("scarcityState".into(), json!(scarcity));
+    properties.insert("keyLevels".into(),json!([
+        {"type":"demand-low","label":"Observed demand low","value":low,"unit":"MW"},
+        {"type":"demand-midpoint","label":"Observed demand midpoint","value":midpoint,"unit":"MW"},
+        {"type":"demand-high","label":"Observed demand high","value":high,"unit":"MW"},
+        {"type":"reserve-low","label":"Tightest observed reserve","value":tightest,"unit":"MW"},
+        {"type":"forward-reserve-low","label":"Minimum forward reserve","value":min_forecast_reserve,"unit":"MW"}
+    ]));
+    properties.insert("marketStructureAnalysis".into(),json!({
+        "alias":"MSA","scope":"ERCOT five-minute supply-demand balance and seven-day hourly forecast","trendState":scarcity,
+        "supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"rangePosition":range_position,
+        "currentReserveMargin":reserve_margin,"minimumForwardReserveMw":min_forecast_reserve,"peakForwardDemandMw":peak_forecast_demand,
+        "interpretation":"ERCOT demand, committed capacity, reserve margin, and forward scarcity are direct power-price and natural-gas demand inputs; tight margins increase scarcity-price and ancillary-service risk."
+    }));
+    properties.insert("timestampMeaning".into(),json!("ERCOT dashboard timestamps are Central-prevailing local times converted to UTC. Rows flagged as forecast are excluded from realized operating statistics; separate forward reserve metrics use the official hourly forecast."));
+    properties.insert("locationName".into(), json!(context.anchor_label));
+    properties.insert("locationType".into(), json!("power-supply-demand"));
+    properties.insert("isEventLocation".into(), json!(false));
+    if let Some(keys) = properties
+        .get("correlationKeys")
+        .and_then(Value::as_array)
+        .cloned()
+    {
+        let mut keys = keys;
+        keys.push(json!("energy:ercot-power"));
+        keys.push(json!("market:us-energy"));
+        keys.push(json!("commodity:natural-gas"));
+        properties.insert("correlationKeys".into(), json!(keys));
+    }
+    entity.properties = properties;
+    vec![entity]
 }
 
 #[cfg(test)]

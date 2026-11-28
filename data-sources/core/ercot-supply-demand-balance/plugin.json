@@ -1,0 +1,67 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "ercot-supply-demand",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "WorldWideView-Rust/0.1"
+    },
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json"
+  },
+  "description": "Official ERCOT five-minute demand, committed capacity, reserve margin, and seven-day hourly supply-demand forecast with scarcity state, forward reserve floors, demand key levels, and market-structure analysis for power and gas trading.",
+  "format": "declarative",
+  "id": "earth.ercot-supply-demand-balance",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ERCOT Texas Supply-Demand Balance",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "ERCOT system operations",
+    "anchorLatitude": 30.267,
+    "anchorLongitude": -97.743,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "demand",
+      "reserve-margin",
+      "scarcity",
+      "texas",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.ercot.com/gridinfo/supply-demand",
+    "license": "ERCOT public dashboard data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.ercot-real-time-power-prices",
+      "earth.ercot-generation-fuel-mix",
+      "earth.eia-weekly-natural-gas-storage",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

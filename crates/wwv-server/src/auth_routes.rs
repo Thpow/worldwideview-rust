@@ -3,8 +3,9 @@ use crate::rate_limit::{enforce_rate_limit, key_verify_limiter};
 use crate::resolve_server_edition;
 use crate::state::AppState;
 use aes_gcm::{aead::Aead, Aes256Gcm, KeyInit, Nonce};
-use axum::extract::State;
+use axum::extract::{Request, State};
 use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
+use axum::middleware::Next;
 use axum::response::{IntoResponse, Json, Response};
 use axum::routing::{get, post};
 use axum::{middleware, Router};
@@ -55,6 +56,181 @@ fn session_cookie(token: &str, secure: bool) -> String {
         session_cookie_name(secure),
         if secure { "; Secure" } else { "" }
     )
+}
+
+fn wildcard_match(pattern: &str, value: &str) -> bool {
+    let pattern = pattern.as_bytes();
+    let value = value.as_bytes();
+    let (mut pattern_index, mut value_index) = (0usize, 0usize);
+    let mut star = None;
+    let mut star_value = 0usize;
+    while value_index < value.len() {
+        if pattern_index < pattern.len()
+            && (pattern[pattern_index] == b'?' || pattern[pattern_index] == value[value_index])
+        {
+            pattern_index += 1;
+            value_index += 1;
+        } else if pattern_index < pattern.len() && pattern[pattern_index] == b'*' {
+            star = Some(pattern_index);
+            pattern_index += 1;
+            star_value = value_index;
+        } else if let Some(star_index) = star {
+            pattern_index = star_index + 1;
+            star_value += 1;
+            value_index = star_value;
+        } else {
+            return false;
+        }
+    }
+    while pattern_index < pattern.len() && pattern[pattern_index] == b'*' {
+        pattern_index += 1;
+    }
+    pattern_index == pattern.len()
+}
+
+fn normalized_origin(url: &str) -> Option<String> {
+    let parsed = url::Url::parse(url).ok()?;
+    let scheme = parsed.scheme();
+    if scheme != "http" && scheme != "https" {
+        return None;
+    }
+    let host = parsed.host_str()?;
+    let mut origin = format!("{scheme}://{host}");
+    if let Some(port) = parsed.port() {
+        origin.push_str(&format!(":{port}"));
+    }
+    Some(origin)
+}
+
+fn matches_origin_pattern(url: &str, pattern: &str) -> bool {
+    let Some(origin) = normalized_origin(url) else {
+        return false;
+    };
+    if pattern.contains('*') || pattern.contains('?') {
+        if pattern.contains("://") {
+            return wildcard_match(pattern, &origin);
+        }
+        let host = origin
+            .split_once("://")
+            .map(|(_, host)| host)
+            .unwrap_or(origin.as_str());
+        return wildcard_match(pattern, host);
+    }
+    pattern == origin
+}
+
+fn configured_trusted_origins() -> Vec<String> {
+    let mut origins = Vec::new();
+    for key in [
+        "NEXT_PUBLIC_APP_URL",
+        "NEXT_PUBLIC_WEB_APP_URL",
+        "NEXT_PUBLIC_MARKETPLACE_URL",
+    ] {
+        if let Ok(value) = std::env::var(key) {
+            if !value.trim().is_empty() {
+                origins.push(value);
+            }
+        }
+    }
+    let production = std::env::var("NODE_ENV").is_ok_and(|value| value == "production");
+    let hosts = if production {
+        vec!["localhost"]
+    } else {
+        vec!["localhost", "127.0.0.1"]
+    };
+    for host in hosts {
+        for port in [3000, 3001, 3002] {
+            origins.push(format!("http://{host}:{port}"));
+        }
+    }
+    if let Ok(extra) = std::env::var("BETTER_AUTH_TRUSTED_ORIGINS") {
+        origins.extend(
+            extra
+                .split(',')
+                .map(str::trim)
+                .filter(|value| !value.is_empty())
+                .map(str::to_owned),
+        );
+    }
+    origins.sort();
+    origins.dedup();
+    origins
+}
+
+fn trusted_origin(headers: &HeaderMap, origin: &str) -> bool {
+    let edition = resolve_server_edition();
+    if edition == wwv_core::Edition::Local {
+        return true;
+    }
+    let mut trusted = configured_trusted_origins();
+    if let Some(host) = headers
+        .get(header::HOST)
+        .and_then(|value| value.to_str().ok())
+    {
+        if let Ok(url) = url::Url::parse(origin) {
+            let mut origin_host = url.host_str().unwrap_or_default().to_owned();
+            if let Some(port) = url.port() {
+                origin_host.push_str(&format!(":{port}"));
+            }
+            if origin_host == host {
+                trusted.push(origin.to_owned());
+            }
+        }
+    }
+    trusted
+        .iter()
+        .any(|pattern| matches_origin_pattern(origin, pattern))
+}
+
+fn auth_error_response(status: StatusCode, code: &str, message: &str) -> Response {
+    error(status, code, message).into_response()
+}
+
+pub(crate) async fn better_auth_origin_guard(request: Request, next: Next) -> Response {
+    if !request.uri().path().starts_with("/api/ba/") {
+        return next.run(request).await;
+    }
+    if matches!(
+        *request.method(),
+        axum::http::Method::GET | axum::http::Method::OPTIONS | axum::http::Method::HEAD
+    ) {
+        return next.run(request).await;
+    }
+    let headers = request.headers();
+    if !headers.contains_key(header::COOKIE) {
+        let fetch_site = headers
+            .get("sec-fetch-site")
+            .and_then(|value| value.to_str().ok())
+            .unwrap_or_default();
+        let fetch_mode = headers
+            .get("sec-fetch-mode")
+            .and_then(|value| value.to_str().ok())
+            .unwrap_or_default();
+        if fetch_site == "cross-site" && fetch_mode == "navigate" {
+            return auth_error_response(
+                StatusCode::FORBIDDEN,
+                "CROSS_SITE_NAVIGATION_LOGIN_BLOCKED",
+                "Cross-site navigation login blocked",
+            );
+        }
+        return next.run(request).await;
+    }
+    let origin = headers
+        .get(header::ORIGIN)
+        .or_else(|| headers.get(header::REFERER))
+        .and_then(|value| value.to_str().ok())
+        .unwrap_or_default();
+    if origin.is_empty() || origin == "null" {
+        return auth_error_response(
+            StatusCode::FORBIDDEN,
+            "MISSING_OR_NULL_ORIGIN",
+            "Missing or null Origin",
+        );
+    }
+    if !trusted_origin(headers, origin) {
+        return auth_error_response(StatusCode::FORBIDDEN, "INVALID_ORIGIN", "Invalid origin");
+    }
+    next.run(request).await
 }
 
 fn random_session_token() -> String {
@@ -4313,6 +4489,7 @@ pub fn auth_router() -> Router<AppState> {
             )),
         )
         .route("/api/auth/ticket", get(plugin_ticket))
+        .layer(middleware::from_fn(better_auth_origin_guard))
 }
 
 #[cfg(test)]

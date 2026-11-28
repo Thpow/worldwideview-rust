@@ -7,7 +7,10 @@ use crate::elexon::{
     parse_elexon_generation_mix, parse_elexon_market_index, parse_elexon_system_prices,
 };
 use crate::energy::{parse_eia_natgas_storage, parse_eia_wpsr_table};
-use crate::ercot::{parse_ercot_fuel_mix, parse_ercot_realtime_prices, parse_ercot_supply_demand};
+use crate::ercot::{
+    parse_ercot_ancillary_services, parse_ercot_fuel_mix, parse_ercot_realtime_prices,
+    parse_ercot_supply_demand, parse_ercot_system_demand,
+};
 use crate::finra::parse_finra_short_volume;
 use crate::fred::parse_fred_series;
 use crate::gdelt::parse_gdelt_events;
@@ -731,6 +734,24 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             Ok(parse_nyiso_load_forecast(
                 bytes, &plugin_id, &context, limit,
             ))
+        }));
+    }
+
+    if format == "ercot-system-demand" {
+        let context = context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+            "ercot-system-demand sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_ercot_system_demand(bytes, &plugin_id, &context))
+        }));
+    }
+
+    if format == "ercot-ancillary-services" {
+        let context = context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+            "ercot-ancillary-services sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_ercot_ancillary_services(bytes, &plugin_id, &context))
         }));
     }
 

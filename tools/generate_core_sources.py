@@ -522,6 +522,40 @@ def nyiso_load_forecast_source():
     )
 
 
+def ercot_system_demand_source():
+    return contextualize(
+        manifest(
+            "earth.ercot-system-demand", "ERCOT Texas System Demand",
+            "Official ERCOT hourly system demand with current/day-ahead forecast error, high-sustained-limit supply cushion, forward cushion floor, hourly ramps, key levels, and market-structure analysis for Texas power and gas trading.",
+            "energy", "https://www.ercot.com/api/1/services/read/dashboards/system-wide-demand.json", "ercot-system-demand", 300000,
+            "#0f766e", 1,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/json"},
+            homepage="https://www.ercot.com/gridinfo/load",
+            license_name="ERCOT public dashboard data",
+        ),
+        "ERCOT system operations", 30.267, -97.743, "power-markets", "energy",
+        ["power", "electricity", "system-demand", "forecast-error", "scarcity", "texas", "energy-trading"],
+        ["earth.ercot-real-time-power-prices", "earth.ercot-supply-demand-balance", "earth.ercot-generation-fuel-mix", "earth.gdelt-global-news-events"],
+    )
+
+
+def ercot_ancillary_services_source():
+    return contextualize(
+        manifest(
+            "earth.ercot-ancillary-services", "ERCOT Frequency and Ancillary Reserves",
+            "Official ERCOT ten-second grid frequency plus regulation, responsive, non-spinning, and contingency reserve posture with frequency excursions, reserve totals, key levels, and market-structure analysis for power scarcity trading.",
+            "energy", "https://www.ercot.com/api/1/services/read/dashboards/ancillary-services.json", "ercot-ancillary-services", 60000,
+            "#f97316", 1,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/json"},
+            homepage="https://www.ercot.com/gridinfo/frequency",
+            license_name="ERCOT public dashboard data",
+        ),
+        "ERCOT system operations", 30.267, -97.743, "power-markets", "energy",
+        ["power", "electricity", "frequency", "ancillary-services", "regulation", "reserves", "texas", "energy-trading"],
+        ["earth.ercot-real-time-power-prices", "earth.ercot-system-demand", "earth.ercot-generation-fuel-mix", "earth.gdelt-global-news-events"],
+    )
+
+
 def elexon_power_price_source():
     return contextualize(
         manifest(
@@ -1688,6 +1722,8 @@ NEWS_AND_TRADING_SOURCES.append(ieso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_fuel_mix_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_supply_demand_source())
+NEWS_AND_TRADING_SOURCES.append(ercot_system_demand_source())
+NEWS_AND_TRADING_SOURCES.append(ercot_ancillary_services_source())
 NEWS_AND_TRADING_SOURCES.append(miso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(miso_generation_mix_source())
 NEWS_AND_TRADING_SOURCES.append(spp_power_price_source())

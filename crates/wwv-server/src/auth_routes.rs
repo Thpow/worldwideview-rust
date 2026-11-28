@@ -108,6 +108,27 @@ async fn sign_in_email(
                 "Invalid email or password",
             )
         })?;
+    let banned: Option<(bool, Option<chrono::DateTime<Utc>>)> =
+        sqlx::query_as(r#"SELECT banned,"banExpires" FROM "user" WHERE id=$1"#)
+            .bind(&user_id)
+            .fetch_optional(db.pool())
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "USER_LOOKUP_FAILED",
+                    &err.to_string(),
+                )
+            })?;
+    if banned.is_some_and(|(banned, expires)| {
+        banned && expires.is_none_or(|expires| expires > Utc::now())
+    }) {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "BANNED_USER",
+            "User is banned",
+        ));
+    }
     let token = random_session_token();
     create_session(db.pool(), &user_id, &token, Utc::now() + Duration::days(7))
         .await
@@ -2869,6 +2890,381 @@ async fn update_member_role(
     ))
 }
 
+fn admin_user_json(
+    row: &(
+        String,
+        String,
+        String,
+        bool,
+        Option<String>,
+        String,
+        bool,
+        Option<String>,
+        Option<chrono::DateTime<Utc>>,
+        chrono::DateTime<Utc>,
+        chrono::DateTime<Utc>,
+    ),
+) -> Value {
+    json!({
+        "id":row.0,"name":row.1,"email":row.2,"emailVerified":row.3,"image":row.4,"role":row.5,
+        "banned":row.6,"banReason":row.7,"banExpires":row.8,"createdAt":row.9,"updatedAt":row.10
+    })
+}
+
+type AdminUserRow = (
+    String,
+    String,
+    String,
+    bool,
+    Option<String>,
+    String,
+    bool,
+    Option<String>,
+    Option<chrono::DateTime<Utc>>,
+    chrono::DateTime<Utc>,
+    chrono::DateTime<Utc>,
+);
+
+async fn require_admin_user(
+    state: &AppState,
+    headers: &HeaderMap,
+) -> Result<(String, wwv_persistence::Database), (StatusCode, Json<Value>)> {
+    let Some(user_id) = authenticate_session(state, headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(state)?.clone();
+    let role: Option<String> = sqlx::query_scalar(r#"SELECT role FROM "user" WHERE id=$1"#)
+        .bind(&user_id)
+        .fetch_optional(db.pool())
+        .await
+        .ok()
+        .flatten();
+    let is_admin = role
+        .as_deref()
+        .map(|role| role.split(',').any(|part| part.trim() == "admin"))
+        .unwrap_or(false);
+    if !is_admin {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "YOU_ARE_NOT_AN_ADMIN",
+            "You are not an admin",
+        ));
+    }
+    Ok((user_id, db))
+}
+
+async fn admin_list_users(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (_, db) = require_admin_user(&state, &headers).await?;
+    let limit = query
+        .get("limit")
+        .and_then(|raw| raw.parse::<i64>().ok())
+        .unwrap_or(10)
+        .clamp(1, 100);
+    let offset = query
+        .get("offset")
+        .and_then(|raw| raw.parse::<i64>().ok())
+        .unwrap_or(0)
+        .max(0);
+    let total: i64 = sqlx::query_scalar(r#"SELECT count(*) FROM "user""#)
+        .fetch_one(db.pool())
+        .await
+        .unwrap_or(0);
+    let rows: Vec<AdminUserRow> = sqlx::query_as(r#"SELECT id,name,email,"emailVerified",image,role,banned,"banReason","banExpires","createdAt","updatedAt" FROM "user" ORDER BY "createdAt" DESC LIMIT $1 OFFSET $2"#)
+        .bind(limit).bind(offset).fetch_all(db.pool()).await
+        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "USER_LIST_FAILED", &err.to_string()))?;
+    Ok(Json(
+        json!({"users":rows.iter().map(admin_user_json).collect::<Vec<_>>(),"total":total,"limit":limit,"offset":offset}),
+    ))
+}
+
+async fn admin_set_role(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (_, db) = require_admin_user(&state, &headers).await?;
+    let Some(user_id) = body.get("userId").and_then(Value::as_str) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "USER_NOT_FOUND",
+            "User not found",
+        ));
+    };
+    let roles = parse_invitation_roles(body.get("role"));
+    if roles.is_empty()
+        || roles
+            .iter()
+            .any(|role| !matches!(role.as_str(), "admin" | "user"))
+    {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_ROLE",
+            "Invalid role",
+        ));
+    }
+    let role = roles.join(",");
+    sqlx::query(r#"UPDATE "user" SET role=$1,"updatedAt"=now() WHERE id=$2"#)
+        .bind(&role)
+        .bind(user_id)
+        .execute(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "USER_UPDATE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    Ok(Json(json!({"user":{"id":user_id,"role":role}})))
+}
+
+async fn admin_create_user(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (_, db) = require_admin_user(&state, &headers).await?;
+    let email = body
+        .get("email")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    let password = body
+        .get("password")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    let name = body
+        .get("name")
+        .and_then(Value::as_str)
+        .unwrap_or_else(|| email.split('@').next().unwrap_or("user"));
+    if email.is_empty() || password.is_empty() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_INPUT",
+            "Email and password are required",
+        ));
+    }
+    let user = create_user_with_password(db.pool(), name, email, password)
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::BAD_REQUEST,
+                "USER_CREATE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    if let Some(role) = body.get("role").and_then(Value::as_str) {
+        sqlx::query(r#"UPDATE "user" SET role=$1 WHERE id=$2"#)
+            .bind(role)
+            .bind(&user.id)
+            .execute(db.pool())
+            .await
+            .ok();
+    }
+    Ok(Json(json!({"user":user})))
+}
+
+async fn admin_ban_user(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (actor_id, db) = require_admin_user(&state, &headers).await?;
+    let Some(user_id) = body.get("userId").and_then(Value::as_str) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "USER_NOT_FOUND",
+            "User not found",
+        ));
+    };
+    if user_id == actor_id {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "YOU_CANNOT_BAN_YOURSELF",
+            "You cannot ban yourself",
+        ));
+    }
+    let target_role: Option<String> = sqlx::query_scalar(r#"SELECT role FROM "user" WHERE id=$1"#)
+        .bind(user_id)
+        .fetch_optional(db.pool())
+        .await
+        .ok()
+        .flatten();
+    if target_role
+        .as_deref()
+        .map(|role| role.split(',').any(|part| part.trim() == "admin"))
+        .unwrap_or(false)
+    {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "YOU_CANNOT_BAN_AN_ADMIN",
+            "You cannot ban an admin",
+        ));
+    }
+    let reason = body
+        .get("banReason")
+        .and_then(Value::as_str)
+        .map(str::to_owned);
+    let expires = body
+        .get("banExpiresIn")
+        .and_then(Value::as_i64)
+        .map(|seconds| Utc::now() + Duration::seconds(seconds));
+    sqlx::query(r#"UPDATE "user" SET banned=TRUE,"banReason"=$1,"banExpires"=$2,"updatedAt"=now() WHERE id=$3"#)
+        .bind(&reason).bind(expires).bind(user_id).execute(db.pool()).await
+        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "USER_UPDATE_FAILED", &err.to_string()))?;
+    sqlx::query(r#"DELETE FROM session WHERE "userId"=$1"#)
+        .bind(user_id)
+        .execute(db.pool())
+        .await
+        .ok();
+    Ok(Json(
+        json!({"user":{"id":user_id,"banned":true,"banReason":reason,"banExpires":expires}}),
+    ))
+}
+
+async fn admin_unban_user(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (_, db) = require_admin_user(&state, &headers).await?;
+    let Some(user_id) = body.get("userId").and_then(Value::as_str) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "USER_NOT_FOUND",
+            "User not found",
+        ));
+    };
+    sqlx::query(r#"UPDATE "user" SET banned=FALSE,"banReason"=NULL,"banExpires"=NULL,"updatedAt"=now() WHERE id=$1"#)
+        .bind(user_id).execute(db.pool()).await
+        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "USER_UPDATE_FAILED", &err.to_string()))?;
+    Ok(Json(json!({"user":{"id":user_id,"banned":false}})))
+}
+
+async fn admin_list_user_sessions(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (_, db) = require_admin_user(&state, &headers).await?;
+    let Some(user_id) = body.get("userId").and_then(Value::as_str) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "USER_NOT_FOUND",
+            "User not found",
+        ));
+    };
+    let rows: Vec<(String,String,String,chrono::DateTime<Utc>,Option<String>,Option<String>,Option<String>,chrono::DateTime<Utc>,chrono::DateTime<Utc>)> = sqlx::query_as(
+        r#"SELECT id,"userId",token,"expiresAt","ipAddress","userAgent","impersonatedBy","createdAt","updatedAt" FROM session WHERE "userId"=$1 ORDER BY "createdAt" DESC"#,
+    ).bind(user_id).fetch_all(db.pool()).await
+        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "SESSION_LIST_FAILED", &err.to_string()))?;
+    let sessions: Vec<Value> = rows.into_iter().map(|row| json!({"id":row.0,"userId":row.1,"token":row.2,"expiresAt":row.3,"ipAddress":row.4,"userAgent":row.5,"impersonatedBy":row.6,"createdAt":row.7,"updatedAt":row.8})).collect();
+    Ok(Json(json!({"sessions":sessions})))
+}
+
+async fn admin_revoke_user_session(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (_, db) = require_admin_user(&state, &headers).await?;
+    let Some(token) = body.get("sessionToken").and_then(Value::as_str) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "SESSION_NOT_FOUND",
+            "Session not found",
+        ));
+    };
+    delete_session_by_token(db.pool(), token)
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "SESSION_DELETE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    Ok(Json(json!({"success":true})))
+}
+
+async fn admin_revoke_user_sessions(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (_, db) = require_admin_user(&state, &headers).await?;
+    let Some(user_id) = body.get("userId").and_then(Value::as_str) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "USER_NOT_FOUND",
+            "User not found",
+        ));
+    };
+    sqlx::query(r#"DELETE FROM session WHERE "userId"=$1"#)
+        .bind(user_id)
+        .execute(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "SESSION_DELETE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    Ok(Json(json!({"success":true})))
+}
+
+async fn admin_remove_user(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (actor_id, db) = require_admin_user(&state, &headers).await?;
+    let Some(user_id) = body.get("userId").and_then(Value::as_str) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "USER_NOT_FOUND",
+            "User not found",
+        ));
+    };
+    if user_id == actor_id {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "YOU_CANNOT_REMOVE_YOURSELF",
+            "You cannot remove yourself",
+        ));
+    }
+    sqlx::query(r#"DELETE FROM member WHERE "userId"=$1"#)
+        .bind(user_id)
+        .execute(db.pool())
+        .await
+        .ok();
+    sqlx::query(r#"DELETE FROM invitation WHERE "inviterId"=$1"#)
+        .bind(user_id)
+        .execute(db.pool())
+        .await
+        .ok();
+    sqlx::query(r#"DELETE FROM "user" WHERE id=$1"#)
+        .bind(user_id)
+        .execute(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "USER_DELETE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    Ok(Json(json!({"success":true})))
+}
+
 async fn plugin_ticket(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -2976,6 +3372,24 @@ pub fn auth_router() -> Router<AppState> {
             "/api/ba/organization/update-member-role",
             post(update_member_role),
         )
+        .route("/api/ba/admin/list-users", get(admin_list_users))
+        .route("/api/ba/admin/set-role", post(admin_set_role))
+        .route("/api/ba/admin/create-user", post(admin_create_user))
+        .route("/api/ba/admin/ban-user", post(admin_ban_user))
+        .route("/api/ba/admin/unban-user", post(admin_unban_user))
+        .route(
+            "/api/ba/admin/list-user-sessions",
+            post(admin_list_user_sessions),
+        )
+        .route(
+            "/api/ba/admin/revoke-user-session",
+            post(admin_revoke_user_session),
+        )
+        .route(
+            "/api/ba/admin/revoke-user-sessions",
+            post(admin_revoke_user_sessions),
+        )
+        .route("/api/ba/admin/remove-user", post(admin_remove_user))
         .route("/api/ba/api-key/create", post(create_better_auth_api_key))
         .route("/api/ba/api-key/verify", post(verify_better_auth_api_key))
         .route("/api/ba/api-key/get", get(get_better_auth_api_key))

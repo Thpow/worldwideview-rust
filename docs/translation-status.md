@@ -253,6 +253,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Imagery-provider parity now includes upstream direct Bing Maps provider selection when a public Bing key is configured, including culture propagation and tiered Google/ion/OSM fallback without a key.
 
+- Google Photorealistic 3D Tiles bootstrap parity now includes user-key precedence, environment-key exposure, upstream tileset options, initial-tiles activation, and OSM fallback when a stored Google 3D selection cannot load.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

@@ -1797,13 +1797,51 @@ window.WwvCesiumBridge = {
       }
       window.WwvWasmBridge?.globeReady?.();
     };
-    const readyPoll = setInterval(() => {
-      if (viewer.isDestroyed() || viewer.scene.globe.tilesLoaded) {
-        clearInterval(readyPoll);
+    const globalTileTimeout = setTimeout(() => {
+      console.warn("[GlobeView] Global tile-init timeout (15s) — forcing globe ready.");
+      fireGlobeReady();
+    }, 15000);
+    setTimeout(() => { void (async () => {
+      let googleLoaded = false;
+      try {
+        const envKey = window.WWV_GOOGLE_MAPS_CONFIG?.key || "";
+        const userGoogleKey = window.localStorage?.getItem("wwv_key_google_maps") || "";
+        const activeKey = userGoogleKey.length >= 20 ? userGoogleKey : envKey;
+        if (activeKey && activeKey.length >= 20) {
+          Cesium.GoogleMaps.defaultApiKey = activeKey;
+          try {
+            const tileset = await Cesium.createGooglePhotorealistic3DTileset({
+              onlyUsingWithGoogleGeocoder: true,
+              enableCollision: true,
+            });
+            if (viewer.isDestroyed()) {
+              clearTimeout(globalTileTimeout);
+              return;
+            }
+            tileset.maximumScreenSpaceError = 32;
+            tileset.maximumMemoryUsage = 2048;
+            viewer.scene.primitives.add(tileset);
+            const removeListener = tileset.initialTilesLoaded.addEventListener(() => {
+              window.WwvWasmBridge?.setMapBaseLayer?.("google-3d");
+              clearTimeout(globalTileTimeout);
+              fireGlobeReady();
+              removeListener();
+            });
+            googleLoaded = true;
+          } catch (error) {
+            console.error("[GlobeView] Failed to initialize Google 3D Tiles:", error);
+          }
+        }
+        if (!googleLoaded) {
+          window.WwvWasmBridge?.setMapFallbackIfBaseLayer?.("google-3d", "osm");
+          clearTimeout(globalTileTimeout);
+          fireGlobeReady();
+        }
+      } catch (error) {
+        console.error("[GlobeView] Unexpected error during early globe init:", error);
         fireGlobeReady();
       }
-    }, 250);
-    setTimeout(() => { clearInterval(readyPoll); fireGlobeReady(); }, 15000);
+    })(); }, 0);
     let fpsFrames = 0;
     let fpsLastTime = performance.now();
     viewer.scene.postRender.addEventListener(() => {

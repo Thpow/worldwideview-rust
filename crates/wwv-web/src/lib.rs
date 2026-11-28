@@ -8726,6 +8726,31 @@ pub fn set_map_fallback(layer: String) {
     });
 }
 
+#[wasm_bindgen(js_name = setMapBaseLayer)]
+pub fn set_map_base_layer(layer: String) {
+    APP_STATE.with(|slot| {
+        if let Some(state) = slot.borrow().as_ref() {
+            update_map_config_with(state, |config| {
+                config.base_layer_id = layer.clone();
+                config.fallback_layer_id = None;
+            });
+        }
+    });
+}
+
+#[wasm_bindgen(js_name = setMapFallbackIfBaseLayer)]
+pub fn set_map_fallback_if_base_layer(expected_base: String, fallback: String) {
+    APP_STATE.with(|slot| {
+        if let Some(state) = slot.borrow().as_ref() {
+            if state.borrow().store.map_config.base_layer_id == expected_base {
+                update_map_config_with(state, |config| {
+                    config.fallback_layer_id = Some(fallback.clone())
+                });
+            }
+        }
+    });
+}
+
 fn form_input_value(id: &str) -> String {
     document()
         .get_element_by_id(id)

@@ -1,11 +1,11 @@
-use crate::marketplace_routes::marketplace_plugin_ticket;
+use crate::marketplace_routes::{marketplace_cors, marketplace_plugin_ticket};
 use crate::rate_limit::{enforce_rate_limit, key_verify_limiter};
 use crate::state::AppState;
 use axum::extract::State;
 use axum::http::{header, HeaderMap, StatusCode};
 use axum::response::Json;
 use axum::routing::{get, post};
-use axum::Router;
+use axum::{middleware, Router};
 use chrono::{Duration, Utc};
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -377,7 +377,9 @@ pub fn auth_router() -> Router<AppState> {
         .route("/api/ba/session", get(get_session))
         .route(
             "/api/auth/setup-status",
-            get(setup_status).options(|| async { StatusCode::NO_CONTENT }),
+            get(setup_status)
+                .options(|| async { StatusCode::NO_CONTENT })
+                .route_layer(middleware::from_fn(marketplace_cors)),
         )
         .route("/api/auth/revoke", post(revoke_sessions))
         .route(

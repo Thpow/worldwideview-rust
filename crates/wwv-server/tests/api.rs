@@ -192,3 +192,34 @@ async fn mcp_get_and_delete_are_auth_gated_with_streaming_headers() {
         );
     }
 }
+
+#[tokio::test]
+async fn setup_status_reflects_marketplace_cors() {
+    for method in ["GET", "OPTIONS"] {
+        let response = router(test_state())
+            .oneshot(
+                Request::builder()
+                    .method(method)
+                    .uri("/api/auth/setup-status")
+                    .header("origin", "http://marketplace.local")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(
+            response
+                .headers()
+                .get("access-control-allow-origin")
+                .unwrap(),
+            "http://marketplace.local"
+        );
+        assert_eq!(
+            response
+                .headers()
+                .get("access-control-allow-private-network")
+                .unwrap(),
+            "true"
+        );
+    }
+}

@@ -1270,7 +1270,7 @@ fn apply_marketplace_cors(response: &mut Response, origin: &HeaderValue) {
     );
 }
 
-async fn marketplace_cors(request: Request, next: Next) -> Response {
+pub(crate) async fn marketplace_cors(request: Request, next: Next) -> Response {
     let origin = request.headers().get(header::ORIGIN).cloned();
     if request.method() == Method::OPTIONS {
         let mut response = StatusCode::NO_CONTENT.into_response();

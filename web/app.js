@@ -977,6 +977,13 @@ window.WwvPluginRuntime = {
     return { id: plugin.id || pluginId, name: plugin.name || pluginId, description: plugin.description || "", icon: plugin.icon || "", color: layerConfig?.color || "" };
   },
 
+  getLayerConfig(pluginId) {
+    const managed = this.plugins.get(pluginId);
+    const plugin = managed?.instance;
+    if (!plugin || typeof plugin.getLayerConfig !== "function") return null;
+    try { return plugin.getLayerConfig() || null; } catch { return null; }
+  },
+
   getLegend(pluginId) {
     const managed = this.plugins.get(pluginId);
     if (!managed || typeof managed.instance.getLegend !== "function") return [];

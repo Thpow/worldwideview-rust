@@ -79,6 +79,8 @@ extern "C" {
     fn plugin_selection_behavior(plugin_id: &str, entity: JsValue) -> JsValue;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = getPluginInfo)]
     fn plugin_info(plugin_id: &str) -> JsValue;
+    #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = getLayerConfig)]
+    fn plugin_layer_config(plugin_id: &str) -> JsValue;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = getLegend)]
     fn plugin_legend(plugin_id: &str) -> JsValue;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = hasPluginComponent)]
@@ -193,6 +195,7 @@ struct DynamicPluginMeta {
     api_base_path: Option<String>,
     availability_enabled: bool,
     subscribed_stream_url: Option<String>,
+    disable_default_rendering: bool,
 }
 
 #[derive(Default)]
@@ -440,6 +443,10 @@ impl FrontendState {
                     .layers
                     .get(*plugin_id)
                     .is_some_and(|layer| layer.enabled)
+                    && !self
+                        .dynamic_plugins
+                        .get(plugin_id.as_str())
+                        .is_some_and(|meta| meta.disable_default_rendering)
             })
             .flat_map(|(plugin_id, entities)| {
                 let active_filters = self.store.filters.get(plugin_id.as_str());
@@ -7444,6 +7451,13 @@ async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
             plugin_alert_definitions(&plugin_id),
         )
         .unwrap_or_default();
+        let disable_default_rendering = js_to_json(plugin_layer_config(&plugin_id))
+            .and_then(|config| {
+                config
+                    .get("disableDefaultRendering")
+                    .and_then(Value::as_bool)
+            })
+            .unwrap_or(false);
         {
             let mut borrowed = state.borrow_mut();
             borrowed.dynamic_plugins.insert(
@@ -7454,6 +7468,7 @@ async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
                     api_base_path,
                     availability_enabled,
                     subscribed_stream_url: None,
+                    disable_default_rendering,
                 },
             );
             borrowed.store.init_layer(&plugin_id, false);
@@ -10773,7 +10788,34 @@ pub fn start() {
 
 #[cfg(test)]
 mod tests {
-    use super::normalize_ws_stream_url;
+    use super::{normalize_ws_stream_url, DynamicPluginMeta, FrontendState};
+    use chrono::Utc;
+    use wwv_core::GeoEntity;
+
+    #[test]
+    fn disable_default_rendering_suppresses_core_entity_stream() {
+        let mut state = FrontendState::default();
+        state.store.init_layer("custom-globe", true);
+        state.store.entities_by_plugin.insert(
+            "custom-globe".into(),
+            vec![GeoEntity::new(
+                "entity-1",
+                "custom-globe",
+                10.0,
+                20.0,
+                Utc::now(),
+            )],
+        );
+        assert_eq!(state.entities().len(), 1);
+        state.dynamic_plugins.insert(
+            "custom-globe".into(),
+            DynamicPluginMeta {
+                disable_default_rendering: true,
+                ..DynamicPluginMeta::default()
+            },
+        );
+        assert!(state.entities().is_empty());
+    }
 
     #[test]
     fn test_normalize_ws_stream_url() {

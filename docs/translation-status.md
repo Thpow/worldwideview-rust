@@ -257,6 +257,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Startup base-layer resolution now follows the upstream stored-choice/public-Google-key precedence exactly before the imagery manager applies fallback behavior.
 
+- Dynamic plugin `disableDefaultRendering` layer configuration now suppresses the core primitive/cluster entity stream while preserving plugin-provided globe components.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

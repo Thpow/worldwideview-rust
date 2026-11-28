@@ -318,3 +318,4 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 Do not make this repository public until these gaps are closed or explicitly accepted and the full parity validation passes.
 - Translated the upstream login/setup surfaces into the Rust/WASM shell, including safe post-login redirects, first-run manual admin creation, setup-page auto-seeding, cloud token validation/activation, atomic provisioned-user updates, and upstream auth-page copy/styling.
 - Translated the upstream deny-by-default proxy auth gate, including static/public API allowlists, cookie-presence session admission, protected API 401 responses, first-run setup redirects, login redirects, and demo-edition bypass.
+- Translated cloud tenant proxy enforcement, including subdomain extraction, 60-second workspace resolution caching, workspace-not-found responses, suspended/locked redirects, apex hub redirects, and the Rust/WASM locked-workspace surface.

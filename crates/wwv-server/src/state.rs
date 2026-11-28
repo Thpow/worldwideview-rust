@@ -22,6 +22,14 @@ pub struct QueuedGlobeCommand {
 }
 
 #[derive(Clone)]
+pub struct WorkspaceGateInfo {
+    pub status: String,
+    pub locked: bool,
+    pub locked_reason: Option<String>,
+    pub expires_at_ms: i64,
+}
+
+#[derive(Clone)]
 pub struct AppState {
     pub store: EntityStore,
     pub bus: DataBus,
@@ -38,6 +46,7 @@ pub struct AppState {
     pub agent_buses: Arc<RwLock<HashMap<String, broadcast::Sender<Value>>>>,
     pub cross_service_nonce_fallback: Arc<RwLock<HashMap<String, i64>>>,
     pub geocode_cache: Arc<RwLock<HashMap<String, (String, i64)>>>,
+    pub workspace_gate_cache: Arc<RwLock<HashMap<String, WorkspaceGateInfo>>>,
     pub geocode_user_rate: Arc<RwLock<HashMap<String, i64>>>,
     pub nominatim_gate: Arc<tokio::sync::Mutex<i64>>,
     pub nominatim_waiters: Arc<AtomicUsize>,
@@ -71,6 +80,7 @@ impl AppState {
             agent_buses: Arc::new(RwLock::new(HashMap::new())),
             cross_service_nonce_fallback: Arc::new(RwLock::new(HashMap::new())),
             geocode_cache: Arc::new(RwLock::new(HashMap::new())),
+            workspace_gate_cache: Arc::new(RwLock::new(HashMap::new())),
             geocode_user_rate: Arc::new(RwLock::new(HashMap::new())),
             nominatim_gate: Arc::new(tokio::sync::Mutex::new(0)),
             nominatim_waiters: Arc::new(AtomicUsize::new(0)),

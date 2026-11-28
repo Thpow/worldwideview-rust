@@ -125,6 +125,67 @@ fn has_better_auth_cookie(headers: &HeaderMap) -> bool {
         })
 }
 
+fn tenant_subdomain(headers: &HeaderMap) -> Option<String> {
+    if resolve_server_edition() != wwv_core::Edition::Cloud {
+        return None;
+    }
+    let host = headers
+        .get(header::HOST)
+        .and_then(|value| value.to_str().ok())?;
+    let tenant_domain = std::env::var("NEXT_PUBLIC_WWV_TENANT_DOMAIN")
+        .ok()
+        .filter(|value| !value.trim().is_empty())
+        .unwrap_or_else(|| ".app.worldwideview.dev".into());
+    if !host.contains(&tenant_domain) && !host.contains(".localhost") {
+        return None;
+    }
+    let subdomain = host
+        .replacen(&tenant_domain, "", 1)
+        .replace(".localhost", "")
+        .split(':')
+        .next()
+        .unwrap_or_default()
+        .to_owned();
+    if subdomain.is_empty() || subdomain == "app" || subdomain == "localhost" {
+        None
+    } else {
+        Some(subdomain)
+    }
+}
+
+async fn resolve_workspace_gate(
+    state: &AppState,
+    subdomain: &str,
+) -> Option<crate::state::WorkspaceGateInfo> {
+    let now = Utc::now().timestamp_millis();
+    if let Some(info) = state
+        .workspace_gate_cache
+        .read()
+        .expect("workspace gate cache poisoned")
+        .get(subdomain)
+        .filter(|info| info.expires_at_ms > now)
+        .cloned()
+    {
+        return Some(info);
+    }
+    let workspace =
+        wwv_persistence::workspace_by_subdomain(state.database.as_ref()?.pool(), subdomain)
+            .await
+            .ok()??;
+    let info = crate::state::WorkspaceGateInfo {
+        status: workspace.status,
+        locked: workspace.locked,
+        locked_reason: workspace.locked_reason,
+        expires_at_ms: now + 60_000,
+    };
+    state
+        .workspace_gate_cache
+        .write()
+        .expect("workspace gate cache poisoned")
+        .insert(subdomain.to_owned(), info.clone());
+    Some(info)
+}
+
 async fn auth_gate(State(state): State<AppState>, request: Request, next: Next) -> Response {
     let path = request.uri().path().to_owned();
     if resolve_server_edition() == wwv_core::Edition::Demo {
@@ -148,11 +209,41 @@ async fn auth_gate(State(state): State<AppState>, request: Request, next: Next) 
         || path.starts_with("/data")
         || path.starts_with("/cesium")
         || is_static_asset_path(&path)
-        || path.starts_with("/setup")
-        || path.starts_with("/login")
-        || path.starts_with("/locked")
     {
         return next.run(request).await;
+    }
+    if let Some(subdomain) = tenant_subdomain(request.headers()) {
+        let Some(workspace) = resolve_workspace_gate(&state, &subdomain).await else {
+            return (StatusCode::NOT_FOUND, "Workspace not found").into_response();
+        };
+        if workspace.status == "suspended" && !path.starts_with("/suspended") {
+            return Redirect::temporary("/suspended").into_response();
+        }
+        if workspace.locked && !path.starts_with("/locked") {
+            let reason = workspace
+                .locked_reason
+                .as_deref()
+                .unwrap_or("This workspace is locked. Contact the workspace owner.");
+            let target = format!("/locked?reason={}", urlencoding::encode(reason));
+            return Redirect::temporary(&target).into_response();
+        }
+    }
+    if path.starts_with("/setup") || path.starts_with("/login") || path.starts_with("/locked") {
+        return next.run(request).await;
+    }
+    if resolve_server_edition() == wwv_core::Edition::Cloud
+        && tenant_subdomain(request.headers()).is_none()
+        && matches!(
+            path.as_str(),
+            "/" | "/register" | "/dashboard" | "/create-workspace"
+        )
+    {
+        let hub_redirect = std::env::var("NEXT_PUBLIC_HUB_REDIRECT_URL")
+            .ok()
+            .unwrap_or_else(|| "https://worldwideview.dev/hub".into());
+        if !hub_redirect.is_empty() {
+            return Redirect::temporary(&hub_redirect).into_response();
+        }
     }
     if has_better_auth_cookie(request.headers()) {
         return next.run(request).await;

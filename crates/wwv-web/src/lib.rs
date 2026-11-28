@@ -6965,6 +6965,26 @@ fn render_setup_page() {
     }
 }
 
+fn render_locked_page() {
+    set_hidden("bootOverlay", true);
+    if let Some(app) = document().get_element_by_id("app") {
+        let _ = app.set_attribute("style", "display:none");
+    }
+    if let Some(body) = document().body() {
+        let _ = body.style().set_property("overflow", "auto");
+        let reason = query_param("reason")
+            .filter(|value| !value.is_empty())
+            .unwrap_or_else(|| "This workspace is locked. Contact the workspace owner.".into());
+        let _ = body.insert_adjacent_html(
+            "beforeend",
+            &format!(
+                r#"<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:2rem;text-align:center"><h1 style="font-size:2rem;margin-bottom:1rem">Workspace Locked</h1><p style="color:#666;max-width:400px">{}</p></div>"#,
+                escape_html(&reason)
+            ),
+        );
+    }
+}
+
 fn render_auth_route_page() -> bool {
     match current_path().as_str() {
         "/login" => {
@@ -6973,6 +6993,10 @@ fn render_auth_route_page() -> bool {
         }
         "/setup" => {
             render_setup_page();
+            true
+        }
+        "/locked" => {
+            render_locked_page();
             true
         }
         _ => false,

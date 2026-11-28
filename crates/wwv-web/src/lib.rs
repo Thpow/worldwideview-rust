@@ -8143,7 +8143,7 @@ fn render_personal_api_keys(state: &FrontendState) {
                 if state.personal_key_revoke_confirm.as_deref()==Some(id.as_str()) {
                     format!(r#"<div class="personal-key-row"><div><strong>{name}</strong><small>Created {created} · {used}</small></div><div><button type="button" class="danger" data-personal-revoke-confirm="{id}">Revoke?</button><button type="button" data-personal-revoke-cancel="1">Cancel</button></div></div>"#)
                 } else {
-                    format!(r#"<div class="personal-key-row"><div><strong>{name}</strong><small>Created {created} · {used}</small></div><button type="button" title="Revoke key" data-personal-revoke="{id}">🗑</button></div>"#)
+                    format!(r#"<div class="personal-key-row"><div><strong>{name}</strong><small>Created {created} · {used}</small></div><button type="button" title="Revoke key" aria-label="Revoke key" data-personal-revoke="{id}">🗑</button></div>"#)
                 }
             }).collect::<String>()
         };

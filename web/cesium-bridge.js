@@ -333,6 +333,10 @@ function updateSelectionAnchor() {
 
 function refreshHighlights() {
   for (const [key, item] of rendered.entries()) applyPrimitiveHighlight(item, key);
+  for (const [key, active] of activeModels.entries()) {
+    if (!active.model || active.model.isDestroyed?.()) continue;
+    active.model.silhouetteSize = key === selectedKey ? 2 : key === hoveredKey ? 1 : 0;
+  }
   if (viewer) viewer.scene.requestRender();
 }
 

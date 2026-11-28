@@ -202,6 +202,33 @@
           <div id="apiKeysModalBody" class="keys-modal__body"></div>
         </div>
       </div>
+      <div id="feedbackOverlay" class="feedback-overlay hidden" role="button" tabindex="0" aria-label="Close dialog">
+        <div class="feedback-dialog" role="presentation">
+          <div class="feedback-header"><div class="feedback-title">Provide Feedback</div><button id="feedbackClose" type="button" aria-label="Close feedback dialog">×</button></div>
+          <div class="feedback-content">
+            <div class="feedback-label">Feedback Type</div>
+            <div class="feedback-radio-group">
+              <label><input type="radio" name="feedbackType" value="Bug Report" checked /><span>Bug Report</span></label>
+              <label><input type="radio" name="feedbackType" value="Feature Request" /><span>Feature Request</span></label>
+              <label><input type="radio" name="feedbackType" value="Auth and Billing" /><span>Auth and Billing</span></label>
+              <label><input type="radio" name="feedbackType" value="General Feedback" /><span>General Feedback</span></label>
+            </div>
+            <div class="feedback-label">Description</div>
+            <div class="feedback-help">Please describe the issue in detail. The more actionable your feedback, the quicker our team can address your request. Some helpful information includes:<ul><li>Steps to reproduce the issue</li><li>Expected behavior</li><li>Actual behavior</li><li>Any error messages</li><li>Any relevant information</li></ul></div>
+            <textarea id="feedbackDescription" placeholder="Describe the bug you encountered..."></textarea>
+            <div id="feedbackCharCount" class="feedback-char-count">0/50</div>
+            <div class="feedback-label">Steps to Reproduce</div>
+            <textarea id="feedbackSteps" class="feedback-steps" placeholder="Please list the steps to reproduce the issue"></textarea>
+            <div id="feedbackPreviews" class="feedback-previews"></div>
+            <div class="feedback-actions-row"><button id="feedbackScreenshot" type="button">Take screenshot</button><button id="feedbackUpload" type="button">Upload image</button><input id="feedbackFileInput" type="file" accept="image/*" multiple hidden /></div>
+            <label class="feedback-check"><input id="feedbackAttachLogs" type="checkbox" checked /><span>Attach WorldWideView diagnostic logs and information</span></label>
+            <div class="feedback-label">Email Address</div>
+            <label class="feedback-email-label"><input id="feedbackEmail" type="email" placeholder="name@example.com" /></label>
+            <div id="feedbackError" class="feedback-error"></div>
+          </div>
+          <div class="feedback-footer"><button id="feedbackSubmit" type="button" disabled>Submit Feedback</button></div>
+        </div>
+      </div>
       <div id="geojsonModal" class="geojson-modal-overlay hidden">
         <div class="geojson-modal glass-panel">
           <div class="geojson-modal__header"><h3>Import GeoJSON</h3><button id="geojsonClose" type="button">×</button></div>
@@ -230,10 +257,10 @@
       <div id="mobileCameraStats" class="mobile-camera-stats glass-panel mobile-camera-stats--collapsed" title="Toggle camera HUD"><div class="mobile-camera-stats__tab"><span>HUD</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div><div class="mobile-camera-stats__row"><div class="mobile-camera-stats__item"><span class="mobile-camera-stats__label">LAT</span><span id="mobileCameraLat" class="mobile-camera-stats__value">0.0000</span></div><div class="mobile-camera-stats__item"><span class="mobile-camera-stats__label">LON</span><span id="mobileCameraLon" class="mobile-camera-stats__value">0.0000</span></div><div class="mobile-camera-stats__item"><span class="mobile-camera-stats__label">ALT</span><span id="mobileCameraAlt" class="mobile-camera-stats__value">0m</span></div><div class="mobile-camera-stats__sep"></div><div class="mobile-camera-stats__item"><span class="mobile-camera-stats__label">HDG</span><span id="mobileCameraHeading" class="mobile-camera-stats__value">0.0°</span></div><div class="mobile-camera-stats__item"><span class="mobile-camera-stats__label">FPS</span><span id="mobileCameraFps" class="mobile-camera-stats__value">0</span></div></div></div>
       <footer class="legal-footer"><a href="https://worldwideview.dev/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a><a href="https://worldwideview.dev/legal/cloud-terms-of-service" target="_blank" rel="noopener noreferrer">Terms of Service</a></footer>
     </main>
-    <script src="/vendor/cesium/Cesium.js?v=0.202.0"></script>
+    <script src="/vendor/cesium/Cesium.js?v=0.203.0"></script>
     <script src="/vendor/hls/hls.min.js"></script>
-    <script src="/cesium-bridge.js?v=0.202.0"></script>
+    <script src="/cesium-bridge.js?v=0.203.0"></script>
     <script src="/api/public-config.js"></script>
-    <script type="module" src="/app.js?v=0.202.0"></script>
+    <script type="module" src="/app.js?v=0.203.0"></script>
   </body>
 </html>

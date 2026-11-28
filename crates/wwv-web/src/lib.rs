@@ -5611,6 +5611,51 @@ fn wire_feedback(state: &Rc<RefCell<FrontendState>>) {
         open.set_onclick(Some(onclick.as_ref().unchecked_ref()));
         onclick.forget();
     }
+    if let Some(overlay) = document()
+        .get_element_by_id("feedbackOverlay")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let click_state = state.clone();
+        let onclick =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                let Some(target) = event
+                    .target()
+                    .and_then(|target| target.dyn_into::<web_sys::Element>().ok())
+                else {
+                    return;
+                };
+                if target.id() != "feedbackOverlay" {
+                    return;
+                }
+                let mut borrowed = click_state.borrow_mut();
+                borrowed.feedback_open = false;
+                render_feedback(&borrowed);
+            });
+        overlay.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+        let key_state = state.clone();
+        let onkeydown = Closure::<dyn FnMut(web_sys::KeyboardEvent)>::new(
+            move |event: web_sys::KeyboardEvent| {
+                if event.key() != "Enter" && event.key() != " " {
+                    return;
+                }
+                let Some(target) = event
+                    .target()
+                    .and_then(|target| target.dyn_into::<web_sys::Element>().ok())
+                else {
+                    return;
+                };
+                if target.id() != "feedbackOverlay" {
+                    return;
+                }
+                let mut borrowed = key_state.borrow_mut();
+                borrowed.feedback_open = false;
+                render_feedback(&borrowed);
+            },
+        );
+        overlay.set_onkeydown(Some(onkeydown.as_ref().unchecked_ref()));
+        onkeydown.forget();
+    }
     if let Some(close) = document()
         .get_element_by_id("feedbackClose")
         .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())

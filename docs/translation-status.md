@@ -213,6 +213,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Better Auth API-key plugin endpoints are now translated for creation, verification, lookup, listing, updating, deletion, expired-key cleanup, expiration validation, usage claiming, and default rate-limit state using the upstream PostgreSQL key table.
 
+- The feedback dialog shell is now fully mounted with upstream feedback categories, guidance copy, validation counter, screenshot/upload controls, diagnostic-log consent, overlay dismissal semantics, and browser smoke coverage.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

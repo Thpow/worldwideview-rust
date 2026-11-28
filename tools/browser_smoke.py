@@ -184,6 +184,17 @@ def main():
   const configText = await fetch('/api/public-config.js').then((r) => r.text()).catch(() => '');
   check('engine config emitted', configText.includes('WWV_ENGINE_CONFIG') && configText.includes('localEnginePort'));
 
+  q('#openFeedback').click();
+  await sleep(150);
+  check('feedback dialog opens', !q('#feedbackOverlay').classList.contains('hidden'));
+  q('#feedbackDescription').value = 'Feedback smoke description';
+  q('#feedbackDescription').dispatchEvent(new Event('input', { bubbles: true }));
+  await sleep(100);
+  check('feedback validation enables submit', !q('#feedbackSubmit').disabled, q('#feedbackCharCount').textContent);
+  q('#feedbackOverlay').click();
+  await sleep(120);
+  check('feedback overlay click closes dialog', q('#feedbackOverlay').classList.contains('hidden'));
+
   const errors = window.__WWV_ERRORS__ || [];
   check('no page errors', errors.length === 0, errors.join(' | ') || 'none');
   return { pass: checks.every((c) => c.pass), checks, url: location.href };

@@ -2090,7 +2090,7 @@ pub fn parse_isone_transmission_outages(
             request_type: f[15].to_owned(),
             economic: f[16].eq_ignore_ascii_case("y"),
             overrun: f[17].eq_ignore_ascii_case("y"),
-            active: f[13].is_empty(),
+            active: !f[12].is_empty() && f[13].is_empty(),
         })
     }
     let Some(latest_timestamp) = latest_timestamp else {

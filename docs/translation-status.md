@@ -331,3 +331,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Translated Better Auth session request metadata capture, including default x-forwarded-for handling, development localhost fallback, and user-agent persistence.
 - Translated Better Auth scrypt credential hashing with NFKC normalization and upstream salt:key encoding while preserving legacy bcrypt verification for migration.
 - Aligned Better Auth get-session POST rejection and added executable scrypt/bcrypt credential-hash compatibility coverage.
+- Translated the organization get-invitation endpoint, including recipient authorization, pending/expiry validation, organization metadata, and inviter membership checks.

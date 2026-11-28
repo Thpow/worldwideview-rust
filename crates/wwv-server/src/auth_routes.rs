@@ -20,6 +20,7 @@ use rand::RngCore;
 use serde::Deserialize;
 use serde_json::{json, Value};
 use sha2::Sha256;
+use std::collections::HashMap;
 use uuid::Uuid;
 use wwv_persistence::{
     authenticate_password, create_session_with_metadata, create_user_with_password,
@@ -2831,6 +2832,94 @@ fn parse_invitation_roles(value: Option<&Value>) -> Vec<String> {
     }
 }
 
+async fn get_invitation(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    axum::extract::Query(query): axum::extract::Query<HashMap<String, String>>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(user) = authenticate_session_user(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Not authenticated",
+        ));
+    };
+    let db = database(&state)?;
+    let Some(invitation_id) = query.get("id").filter(|value| !value.is_empty()) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "BAD_REQUEST",
+            "Invitation ID is required",
+        ));
+    };
+    let Some(row) = invitation_row_by_id(db.pool(), invitation_id).await else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "BAD_REQUEST",
+            "Invitation not found!",
+        ));
+    };
+    if row.4 != "pending" || row.5 < Utc::now() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "BAD_REQUEST",
+            "Invitation not found!",
+        ));
+    }
+    if !row.2.eq_ignore_ascii_case(&user.email) {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "YOU_ARE_NOT_THE_RECIPIENT_OF_THE_INVITATION",
+            "You are not the recipient of the invitation",
+        ));
+    }
+    let organization: Option<(String, String)> =
+        sqlx::query_as(r#"SELECT name,slug FROM organization WHERE id=$1"#)
+            .bind(&row.1)
+            .fetch_optional(db.pool())
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "ORGANIZATION_LOOKUP_FAILED",
+                    &err.to_string(),
+                )
+            })?;
+    let Some((organization_name, organization_slug)) = organization else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "ORGANIZATION_NOT_FOUND",
+            "Organization not found",
+        ));
+    };
+    let inviter_email: Option<String> = sqlx::query_scalar(
+        r#"SELECT u.email FROM member m JOIN "user" u ON u.id=m."userId" WHERE m."userId"=$1 AND m."organizationId"=$2"#,
+    )
+    .bind(&row.6)
+    .bind(&row.1)
+    .fetch_optional(db.pool())
+    .await
+    .map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "INVITER_LOOKUP_FAILED",
+            &err.to_string(),
+        )
+    })?;
+    let Some(inviter_email) = inviter_email else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVITER_IS_NO_LONGER_A_MEMBER_OF_THE_ORGANIZATION",
+            "Inviter is no longer a member of the organization",
+        ));
+    };
+    let mut payload = invitation_json(row);
+    payload["organizationName"] = json!(organization_name);
+    payload["organizationSlug"] = json!(organization_slug);
+    payload["inviterEmail"] = json!(inviter_email);
+    Ok(Json(payload))
+}
+
 async fn invite_member(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -4750,6 +4839,7 @@ pub fn auth_router() -> Router<AppState> {
         .route("/api/ba/organization/delete", post(delete_organization))
         .route("/api/ba/organization/leave", post(leave_organization))
         .route("/api/ba/organization/invite-member", post(invite_member))
+        .route("/api/ba/organization/get-invitation", get(get_invitation))
         .route(
             "/api/ba/organization/list-invitations",
             get(list_invitations),

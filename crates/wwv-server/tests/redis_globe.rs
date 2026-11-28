@@ -58,6 +58,15 @@ async fn redis_backed_globe_state_sessions_and_commands_round_trip() {
     let second = state.redis_sliding_window(&rate_key, 1, 60_000).await;
     assert!(matches!(second, Some((false, retry)) if retry > 0));
 
+    let catalog = json!({"tools":[],"capabilities":[],"filterDefinitions":{}});
+    state
+        .publish_session_catalog(&user, &session, catalog.clone())
+        .await;
+    assert_eq!(
+        state.read_session_catalog(&user, &session).await,
+        Some(catalog)
+    );
+
     if let Some(redis) = state.redis.as_ref() {
         let mut connection = redis.clone();
         let _: redis::RedisResult<()> = redis::cmd("DEL")
@@ -66,6 +75,7 @@ async fn redis_backed_globe_state_sessions_and_commands_round_trip() {
             .arg(format!("globe:commandqueue:{user}:{session}"))
             .arg("test:cache")
             .arg(format!("test:ratelimit:{suffix}"))
+            .arg(format!("mcp:catalog:{user}:{session}"))
             .query_async(&mut connection)
             .await;
     }

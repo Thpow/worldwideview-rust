@@ -805,7 +805,9 @@ async fn publish_mcp_catalog(
         "capabilities": body.get("capabilities").cloned().unwrap_or_else(|| json!([])),
         "filterDefinitions": body.get("filterDefinitions").cloned().unwrap_or_else(|| json!({})),
     });
-    state.publish_session_catalog(&user_id, &session_id, catalog);
+    state
+        .publish_session_catalog(&user_id, &session_id, catalog)
+        .await;
     (
         StatusCode::OK,
         Json(json!({"ok":true,"sessionId":session_id})),
@@ -842,6 +844,7 @@ async fn read_mcp_catalog(
     }
     let catalog = state
         .read_session_catalog(&user_id, &session_id)
+        .await
         .unwrap_or(Value::Null);
     (StatusCode::OK, Json(json!({"catalog":catalog})))
 }

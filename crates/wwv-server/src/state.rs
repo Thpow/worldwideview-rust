@@ -157,7 +157,27 @@ impl AppState {
         self.agent_bus(user_id).receiver_count()
     }
 
-    pub fn publish_session_catalog(&self, user_id: &str, session_id: &str, catalog: Value) {
+    pub async fn publish_session_catalog(&self, user_id: &str, session_id: &str, catalog: Value) {
+        let serialized = serde_json::to_string(&catalog).unwrap_or_else(|_| "{}".into());
+        if serialized.len() > 64 * 1024 {
+            tracing::warn!(user_id, "MCP session catalog rejected oversized payload");
+            return;
+        }
+        if let Some(redis) = self.redis.as_ref() {
+            let mut connection = redis.clone();
+            let key = format!("mcp:catalog:{user_id}:{session_id}");
+            let result: redis::RedisResult<()> = redis::cmd("SET")
+                .arg(key)
+                .arg(serialized)
+                .arg("EX")
+                .arg(120)
+                .query_async(&mut connection)
+                .await;
+            if let Err(error) = result {
+                tracing::warn!(%error, "Redis MCP catalog write failed");
+            }
+            return;
+        }
         self.session_catalogs
             .write()
             .expect("session catalogs poisoned")
@@ -167,7 +187,22 @@ impl AppState {
             );
     }
 
-    pub fn read_session_catalog(&self, user_id: &str, session_id: &str) -> Option<Value> {
+    pub async fn read_session_catalog(&self, user_id: &str, session_id: &str) -> Option<Value> {
+        if let Some(redis) = self.redis.as_ref() {
+            let mut connection = redis.clone();
+            let raw: redis::RedisResult<Option<String>> = redis::cmd("GET")
+                .arg(format!("mcp:catalog:{user_id}:{session_id}"))
+                .query_async(&mut connection)
+                .await;
+            return raw
+                .ok()
+                .flatten()
+                .and_then(|text| serde_json::from_str::<Value>(&text).ok())
+                .filter(|catalog| {
+                    catalog.get("tools").is_some_and(Value::is_array)
+                        && catalog.get("capabilities").is_some_and(Value::is_array)
+                });
+        }
         let now = Utc::now().timestamp_millis();
         self.session_catalogs
             .read()

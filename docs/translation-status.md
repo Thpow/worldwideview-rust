@@ -197,6 +197,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - MCP per-authenticated-key Redis sliding-window rate limiting (120 requests/minute), upstream-shaped 429 JSON-RPC errors with `Retry-After`, Redis geocoding cache/per-user rate limits, and Redis-backed global Nominatim throttle behavior are now translated with in-memory local-development fallbacks.
 
+- Browser-published MCP plugin catalogs now use upstream `mcp:catalog:{userId}:{sessionId}` Redis keys, 120-second expiry, 64 KiB payload rejection, and catalog shape validation, with in-memory local-development fallback.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

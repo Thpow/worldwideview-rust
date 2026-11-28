@@ -377,7 +377,7 @@ fn validate_tool_args(args: &Value, schema: &Value) -> Result<(), String> {
 
 async fn active_catalog(state: &AppState, user_id: &str) -> Option<(String, Value)> {
     let session_id = state.resolve_active_session_id(user_id).await?;
-    let catalog = state.read_session_catalog(user_id, &session_id)?;
+    let catalog = state.read_session_catalog(user_id, &session_id).await?;
     Some((session_id, catalog))
 }
 

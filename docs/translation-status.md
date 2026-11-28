@@ -196,6 +196,6 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Better Auth is structurally translated for email sign-in/sign-up/session/sign-out plus API-key/session-backed endpoints, but the complete upstream catch-all surface, organization/admin plugin surfaces, and some exact cookie/CORS edge behavior remain incomplete.
 - Marketplace sideload/update checks and complete CORS behavior remain incomplete even though signed registry trust, auto-seeding, local scanning, install/uninstall/update/load lifecycle, unverified batch approval, and hot reload notifications are implemented.
 - Upstream production data-engine architecture is not yet fully reproduced: local ingestion uses native earthquake/ISS channels plus an additive external-package runtime, while upstream primarily uses external data-engine plugins.
-- PostgreSQL-backed integration tests, frontend parity tests, load tests, security tests, and end-to-end browser validation are not yet complete.
+- PostgreSQL-backed auth integration, browser shell parity, API, load, and security smoke harnesses now exist and pass locally; broader load profiles, deeper accessibility/mobile/browser matrices, comprehensive security review, and exhaustive end-to-end parity coverage remain incomplete.
 
 Do not make this repository public until these gaps are closed or explicitly accepted and the full parity validation passes.

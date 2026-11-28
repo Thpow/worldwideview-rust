@@ -335,3 +335,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Translated organization permission checks with Better Auth default owner/admin/member access-control statements and active-organization membership errors.
 - Translated Better Auth session refresh/update-age behavior, including remembered-cookie renewal, dont-remember bypasses, and disableRefresh query coercion.
 - Translated Better Auth catch-all 404 behavior so unknown `/api/ba` endpoints no longer fall through to the browser shell.
+- Aligned full-organization lookup edge behavior, including slug precedence, missing-organization errors, active-org clearing for nonmembers, member limits, and embedded invitations.

@@ -2238,7 +2238,7 @@ async fn check_organization_slug(
         return Err(error(
             StatusCode::BAD_REQUEST,
             "ORGANIZATION_SLUG_ALREADY_TAKEN",
-            "Organization slug is already taken",
+            "Organization slug already taken",
         ));
     }
     Ok(Json(json!({"status":true})))
@@ -2537,34 +2537,83 @@ async fn get_full_organization(
     axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
     let (user_id, token, db) = organization_session_context(&state, &headers).await?;
-    let Some(organization_id) = resolve_organization_id(
-        db.pool(),
-        &token,
-        query.get("organizationId").map(String::as_str),
-        query.get("organizationSlug").map(String::as_str),
-    )
-    .await?
-    else {
+    let organization_id = if let Some(slug) = query
+        .get("organizationSlug")
+        .map(String::as_str)
+        .filter(|value| !value.is_empty())
+    {
+        sqlx::query_scalar::<_, String>("SELECT id FROM organization WHERE slug=$1")
+            .bind(slug)
+            .fetch_optional(db.pool())
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "ORGANIZATION_LOOKUP_FAILED",
+                    &err.to_string(),
+                )
+            })?
+    } else if let Some(id) = query
+        .get("organizationId")
+        .map(String::as_str)
+        .filter(|value| !value.is_empty())
+    {
+        Some(id.to_owned())
+    } else {
+        active_organization_id(db.pool(), &token).await
+    };
+    let Some(organization_id) = organization_id else {
         return Ok(Json(Value::Null));
     };
+    let mut organization = organization_row_by_id(db.pool(), &organization_id)
+        .await
+        .unwrap_or(Value::Null);
+    if !organization.is_object() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "ORGANIZATION_NOT_FOUND",
+            "Organization not found",
+        ));
+    }
     if organization_member_role(db.pool(), &organization_id, &user_id)
         .await
         .is_none()
     {
+        sqlx::query(r#"UPDATE session SET "activeOrganizationId"=NULL WHERE token=$1"#)
+            .bind(&token)
+            .execute(db.pool())
+            .await
+            .ok();
         return Err(error(
             StatusCode::FORBIDDEN,
             "USER_IS_NOT_A_MEMBER_OF_THE_ORGANIZATION",
             "User is not a member of the organization",
         ));
     }
-    let mut organization = organization_row_by_id(db.pool(), &organization_id)
-        .await
-        .unwrap_or(Value::Null);
-    if organization.is_object() {
-        organization["members"] =
-            Value::Array(organization_members_json(db.pool(), &organization_id).await?);
-        organization["invitations"] = json!([]);
+    let members_limit = query
+        .get("membersLimit")
+        .and_then(|value| value.parse::<i64>().ok())
+        .filter(|value| *value >= 0);
+    let mut members = organization_members_json(db.pool(), &organization_id).await?;
+    if let Some(limit) = members_limit {
+        members.truncate(usize::try_from(limit).unwrap_or(usize::MAX));
     }
+    let invitations: Vec<InvitationRow> = sqlx::query_as(
+        r#"SELECT id,"organizationId",email,role,status,"expiresAt","inviterId" FROM invitation WHERE "organizationId"=$1 ORDER BY "expiresAt" DESC"#,
+    )
+    .bind(&organization_id)
+    .fetch_all(db.pool())
+    .await
+    .map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "INVITATION_LIST_FAILED",
+            &err.to_string(),
+        )
+    })?;
+    organization["members"] = Value::Array(members);
+    organization["invitations"] =
+        Value::Array(invitations.into_iter().map(invitation_json).collect());
     Ok(Json(organization))
 }
 

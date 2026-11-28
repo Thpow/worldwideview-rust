@@ -31,9 +31,12 @@ s,b=member('/api/ba/organization/accept-invitation','POST',{'invitationId':invit
 s,b=member('/api/ba/organization/get-organization');check('accepted invitation activates organization',s==200 and b.get('id')==org_id,f'status={s}')
 s,b=owner('/api/ba/organization/list-members');check('organization lists owner and accepted member',s==200 and b.get('total')==2,f'status={s}')
 member_row=next((m for m in b.get('members',[]) if m.get('user',{}).get('email')==member_email),{}) if s==200 else {}
+owner_row=next((m for m in b.get('members',[]) if m.get('user',{}).get('email')==owner_email),{}) if s==200 else {}
+s,b=owner('/api/ba/organization/update-member-role','POST',{'organizationId':org_id,'memberId':member_row.get('id'),'role':'bogus'});check('invalid member role rejected with upstream detail',s==400 and b.get('code')=='ROLE_NOT_FOUND' and b.get('message')=='ROLE_NOT_FOUND: bogus',f'status={s}')
+s,b=owner('/api/ba/organization/update-member-role','POST',{'organizationId':org_id,'memberId':owner_row.get('id'),'role':'member'});check('sole owner self-demotion rejected',s==400 and b.get('code')=='YOU_CANNOT_LEAVE_THE_ORGANIZATION_WITHOUT_AN_OWNER',f'status={s}')
 s,b=member('/api/ba/organization/get-active-member');check('active member lookup succeeds',s==200 and b.get('id')==member_row.get('id'),f'status={s}')
 s,b=member('/api/ba/organization/get-active-member-role');check('active member role lookup succeeds',s==200 and b.get('role')=='member',f'status={s}')
-s,b=owner('/api/ba/organization/update-member-role','POST',{'organizationId':org_id,'memberId':member_row.get('id'),'role':'admin'});check('owner updates member role',s==200 and b.get('member',{}).get('role')=='admin',f'status={s}')
+s,b=owner('/api/ba/organization/update-member-role','POST',{'organizationId':org_id,'memberId':member_row.get('id'),'role':'admin'});check('owner updates member role',s==200 and b.get('role')=='admin',f'status={s}')
 s,b=member('/api/ba/organization/get-active-member-role');check('updated member role visible',s==200 and b.get('role')=='admin',f'status={s}')
 s,b=owner('/api/ba/organization/remove-member','POST',{'organizationId':org_id,'memberIdOrEmail':member_email});check('owner removes member by email',s==200 and b.get('member',{}).get('id')==member_row.get('id'),f'status={s}')
 s,b=member('/api/ba/organization/get-organization');check('removed member loses organization access',s==403,f'status={s}')

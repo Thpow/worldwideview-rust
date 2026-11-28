@@ -3962,16 +3962,18 @@ async fn update_member_role(
         ));
     };
     let roles = parse_invitation_roles(body.get("role"));
-    if roles.is_empty()
-        || roles
-            .iter()
-            .any(|role| !matches!(role.as_str(), "owner" | "admin" | "member"))
-    {
-        return Err(error(
-            StatusCode::BAD_REQUEST,
-            "ROLE_NOT_FOUND",
-            "Role not found",
-        ));
+    let invalid_roles = roles
+        .iter()
+        .filter(|role| !matches!(role.as_str(), "owner" | "admin" | "member"))
+        .cloned()
+        .collect::<Vec<_>>();
+    if roles.is_empty() || !invalid_roles.is_empty() {
+        let message = if invalid_roles.is_empty() {
+            "ROLE_NOT_FOUND".to_owned()
+        } else {
+            format!("ROLE_NOT_FOUND: {}", invalid_roles.join(", "))
+        };
+        return Err(error(StatusCode::BAD_REQUEST, "ROLE_NOT_FOUND", &message));
     }
     let Some((_, member_org, _, old_role, created)) = member_row_by_id(db.pool(), member_id).await
     else {
@@ -3998,6 +4000,32 @@ async fn update_member_role(
             "You are not allowed to update this member",
         ));
     }
+    let target_user_before: String =
+        sqlx::query_scalar("SELECT \"userId\" FROM member WHERE id=$1")
+            .bind(member_id)
+            .fetch_one(db.pool())
+            .await
+            .unwrap_or_default();
+    if actor_owner
+        && target_user_before == user_id
+        && role_list(&old_role).contains(&"owner")
+        && !roles.iter().any(|role| role == "owner")
+    {
+        let owners: i64 = sqlx::query_scalar(
+            r#"SELECT count(*) FROM member WHERE "organizationId"=$1 AND position('owner' in role)>0"#,
+        )
+        .bind(&organization_id)
+        .fetch_one(db.pool())
+        .await
+        .unwrap_or(0);
+        if owners <= 1 {
+            return Err(error(
+                StatusCode::BAD_REQUEST,
+                "YOU_CANNOT_LEAVE_THE_ORGANIZATION_WITHOUT_AN_OWNER",
+                "You cannot leave the organization without an owner",
+            ));
+        }
+    }
     let new_role = roles.join(",");
     sqlx::query("UPDATE member SET role=$1 WHERE id=$2")
         .bind(&new_role)
@@ -4011,13 +4039,8 @@ async fn update_member_role(
                 &err.to_string(),
             )
         })?;
-    let target_user: String = sqlx::query_scalar("SELECT \"userId\" FROM member WHERE id=$1")
-        .bind(member_id)
-        .fetch_one(db.pool())
-        .await
-        .unwrap_or_default();
     Ok(Json(
-        json!({"member":{"id":member_id,"organizationId":organization_id,"userId":target_user,"role":new_role,"createdAt":created}}),
+        json!({"id":member_id,"organizationId":organization_id,"userId":target_user_before,"role":new_role,"createdAt":created}),
     ))
 }
 

@@ -724,15 +724,51 @@ struct TransferCapabilityRow {
 
 fn parse_transfer_capability_time(date: &str, hour_ending: &str) -> Option<DateTime<Utc>> {
     let date = chrono::NaiveDate::parse_from_str(date.trim(), "%m/%d/%Y").ok()?;
-    let hour = hour_ending.trim().parse::<u32>().ok()?;
+    let repeated_hour = hour_ending.trim().ends_with('X');
+    let hour = hour_ending
+        .trim()
+        .trim_end_matches('X')
+        .parse::<u32>()
+        .ok()?;
     if !(1..=24).contains(&hour) {
         return None;
     }
     let naive = date.and_hms_opt(0, 0, 0)? + chrono::Duration::hours(i64::from(hour));
+    let fall_back_day = matches!(
+        New_York.from_local_datetime(&date.and_hms_opt(1, 30, 0)?),
+        chrono::LocalResult::Ambiguous(_, _)
+    );
+    if fall_back_day && hour == 2 {
+        let standard_time = match New_York.from_local_datetime(&naive) {
+            chrono::LocalResult::Single(timestamp) => timestamp.with_timezone(&Utc),
+            chrono::LocalResult::Ambiguous(first, second) => {
+                first.with_timezone(&Utc).max(second.with_timezone(&Utc))
+            }
+            chrono::LocalResult::None => return None,
+        };
+        return Some(if repeated_hour {
+            standard_time
+        } else {
+            standard_time - chrono::Duration::hours(1)
+        });
+    }
     match New_York.from_local_datetime(&naive) {
         chrono::LocalResult::Single(timestamp) => Some(timestamp.with_timezone(&Utc)),
-        chrono::LocalResult::Ambiguous(first, _) => Some(first.with_timezone(&Utc)),
-        chrono::LocalResult::None => None,
+        chrono::LocalResult::Ambiguous(first, second) => {
+            let first = first.with_timezone(&Utc);
+            let second = second.with_timezone(&Utc);
+            Some(if repeated_hour {
+                first.max(second)
+            } else {
+                first.min(second)
+            })
+        }
+        chrono::LocalResult::None => (1..=120).find_map(|minutes| {
+            match New_York.from_local_datetime(&(naive + chrono::Duration::minutes(minutes))) {
+                chrono::LocalResult::Single(timestamp) => Some(timestamp.with_timezone(&Utc)),
+                _ => None,
+            }
+        }),
     }
 }
 
@@ -1031,5 +1067,27 @@ T,5 lines
             .unwrap();
         assert_eq!(ny.properties["operatingDayImportLowMw"], json!(1500.0));
         assert_eq!(ny.properties["operatingDayExportHighMw"], json!(1200.0));
+    }
+
+    #[test]
+    fn transfer_capability_preserves_dst_transition_hours() {
+        assert_eq!(
+            parse_transfer_capability_time("03/08/2026", "02")
+                .unwrap()
+                .to_rfc3339(),
+            "2026-03-08T07:00:00+00:00"
+        );
+        assert_eq!(
+            parse_transfer_capability_time("11/01/2026", "02")
+                .unwrap()
+                .to_rfc3339(),
+            "2026-11-01T06:00:00+00:00"
+        );
+        assert_eq!(
+            parse_transfer_capability_time("11/01/2026", "02X")
+                .unwrap()
+                .to_rfc3339(),
+            "2026-11-01T07:00:00+00:00"
+        );
     }
 }

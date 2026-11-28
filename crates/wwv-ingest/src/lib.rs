@@ -12,6 +12,7 @@ mod ieso;
 pub mod iss;
 mod market_microstructure;
 pub mod miso;
+mod miso_generation;
 pub mod news;
 pub mod news_geo;
 mod nyiso;

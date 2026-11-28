@@ -3186,7 +3186,36 @@ fn render_ui(state: &FrontendState) {
                 .get("pluginId")
                 .and_then(Value::as_str)
                 .unwrap_or("plugin");
-            card.set_text_content(Some(&format!("{title}: {entity} · {plugin}")));
+            card.set_attribute("role", "status").ok();
+            card.set_inner_html(&format!(
+                r#"<div class="alert-toast__icon" aria-hidden="true">◉</div><div class="alert-toast__body"><div class="alert-toast__title">{}</div><div class="alert-toast__detail">{} · {}</div></div>"#,
+                escape_html(title),
+                escape_html(entity),
+                escape_html(plugin)
+            ));
+            if let Ok(button) = document().create_element("button") {
+                button.set_class_name("alert-toast__dismiss");
+                button.set_attribute("type", "button").ok();
+                button.set_attribute("aria-label", "Dismiss alert").ok();
+                button.set_text_content(Some("×"));
+                if let Some(toast_id) = toast.get("id").and_then(Value::as_str).map(str::to_owned) {
+                    let onclick = Closure::<dyn FnMut()>::new(move || {
+                        APP_STATE.with(|slot| {
+                            if let Some(state) = slot.borrow().as_ref().cloned() {
+                                state.borrow_mut().alert_toasts.retain(|item| {
+                                    item.get("id").and_then(Value::as_str) != Some(&toast_id)
+                                });
+                                sync(&state);
+                            }
+                        });
+                    });
+                    if let Ok(button) = button.dyn_into::<web_sys::HtmlElement>() {
+                        button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+                        let _ = card.append_child(&button);
+                    }
+                    onclick.forget();
+                }
+            }
             let _ = stack.append_child(&card);
         }
     }

@@ -215,6 +215,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - The feedback dialog shell is now fully mounted with upstream feedback categories, guidance copy, validation counter, screenshot/upload controls, diagnostic-log consent, overlay dismissal semantics, and browser smoke coverage.
 
+- Alert toast parity now includes upstream `role="status"` live-region cards, manual dismiss controls, unread-badge preservation, and the existing eight-second auto-dismiss lifecycle.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

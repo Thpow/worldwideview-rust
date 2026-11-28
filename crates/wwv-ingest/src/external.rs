@@ -8,8 +8,8 @@ use crate::elexon::{
 };
 use crate::energy::{parse_eia_natgas_storage, parse_eia_wpsr_table};
 use crate::ercot::{
-    parse_ercot_ancillary_services, parse_ercot_fuel_mix, parse_ercot_realtime_prices,
-    parse_ercot_supply_demand, parse_ercot_system_demand,
+    parse_ercot_ancillary_services, parse_ercot_dc_tie_flows, parse_ercot_fuel_mix,
+    parse_ercot_realtime_prices, parse_ercot_supply_demand, parse_ercot_system_demand,
 };
 use crate::finra::parse_finra_short_volume;
 use crate::fred::parse_fred_series;
@@ -752,6 +752,17 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
         })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_ercot_ancillary_services(bytes, &plugin_id, &context))
+        }));
+    }
+
+    if format == "ercot-dc-tie-flows" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "ercot-dc-tie-flows sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_ercot_dc_tie_flows(bytes, &plugin_id, &context, limit))
         }));
     }
 

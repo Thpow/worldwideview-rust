@@ -936,6 +936,125 @@ pub fn parse_ercot_ancillary_services(
     vec![entity]
 }
 
+fn ercot_json_number(value: Option<&Value>) -> Option<f64> {
+    value?.as_f64()
+}
+
+pub fn parse_ercot_dc_tie_flows(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(root) = serde_json::from_slice::<Value>(bytes) else {
+        return vec![];
+    };
+    let rows = root
+        .get("data")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    let profiles = [
+        ("dcE", "welsh-dc-tie", "Welsh DC Tie", 33.0553, -94.8418),
+        ("dcN", "north-dc-tie", "North DC Tie", 34.1302, -99.1424),
+        ("dcL", "laredo-dc-tie", "Laredo DC Tie", 27.5035, -99.5075),
+        (
+            "dcR",
+            "railroad-dc-tie",
+            "Railroad DC Tie",
+            26.2159,
+            -98.3253,
+        ),
+    ];
+    let mut entities = Vec::new();
+    for (key, slug_name, label, lat, lon) in profiles.into_iter().take(limit) {
+        let mut observations = rows
+            .iter()
+            .filter_map(|row| {
+                let timestamp = row
+                    .get("updateTs")
+                    .and_then(Value::as_i64)
+                    .and_then(|seconds| DateTime::from_timestamp(seconds, 0))?;
+                ercot_json_number(row.get(key)).map(|v| (timestamp.with_timezone(&Utc), v))
+            })
+            .collect::<Vec<_>>();
+        observations.sort_by_key(|r| r.0);
+        let Some((latest_time, latest)) = observations.last().copied() else {
+            continue;
+        };
+        let values = observations.iter().map(|r| r.1).collect::<Vec<_>>();
+        let (low, high, midpoint, average) = value_stats(&values);
+        let range_position = low
+            .zip(high)
+            .and_then(|(l, h)| ((h - l) > 0.0).then_some((latest - l) / (h - l)));
+        let mut last_sign = None;
+        let mut reversal_count = 0;
+        for (_, value) in &observations {
+            if *value == 0.0 {
+                continue;
+            }
+            let sign = value.signum();
+            if last_sign.is_some_and(|last| last != sign) {
+                reversal_count += 1;
+            }
+            last_sign = Some(sign);
+        }
+        let state = if latest.abs() >= 100.0 {
+            "large-interchange-flow"
+        } else if reversal_count > 0 {
+            "flow-direction-variable"
+        } else {
+            "steady-interchange-flow"
+        };
+        let mut entity = entity_with_context(
+            format!("ercot-{slug_name}"),
+            plugin_id,
+            context,
+            latest_time,
+            format!("ERCOT {label} Flow"),
+        );
+        entity.latitude = lat;
+        entity.longitude = lon;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-transmission"));
+        properties.insert("market".into(), json!("ERCOT DC tie flows"));
+        properties.insert("tie".into(), json!(label));
+        properties.insert("latestFlowMw".into(), json!(latest));
+        properties.insert("operatingDayLowMw".into(), json!(low));
+        properties.insert("operatingDayHighMw".into(), json!(high));
+        properties.insert("operatingDayMidpointMw".into(), json!(midpoint));
+        properties.insert("operatingDayAverageMw".into(), json!(average));
+        properties.insert("operatingDayRangePosition".into(), json!(range_position));
+        properties.insert("flowReversalCount".into(), json!(reversal_count));
+        properties.insert("flowState".into(), json!(state));
+        properties.insert("keyLevels".into(),json!([{"type":"flow-low","label":"Operating-day flow low","value":low,"unit":"MW"},{"type":"flow-midpoint","label":"Operating-day flow midpoint","value":midpoint,"unit":"MW"},{"type":"latest-flow","label":"Latest flow","value":latest,"unit":"MW"},{"type":"flow-high","label":"Operating-day flow high","value":high,"unit":"MW"}]));
+        properties.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"ERCOT five-minute DC tie interchange","trendState":state,"supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"rangePosition":range_position,"flowReversalCount":reversal_count,"interpretation":"DC tie flows reveal regional power arbitrage, scarcity imports/exports, and transmission stress linking ERCOT with neighboring systems. Preserve the signed ERCOT dashboard convention rather than inferring direction."}));
+        properties.insert("timestampMeaning".into(),json!("ERCOT updateTs values are Unix-millisecond timestamps converted to UTC; dashboard flow sign conventions are preserved without reinterpretation."));
+        properties.insert("dataCaveat".into(),json!("ERCOT publishes DC tie codes without direction metadata in this endpoint; values are signed exactly as published."));
+        properties.insert("locationName".into(), json!(label));
+        properties.insert("locationType".into(), json!("power-dc-tie"));
+        properties.insert("isEventLocation".into(), json!(false));
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:ercot-power"));
+            keys.push(json!("market:us-energy"));
+            keys.push(json!("theme:power-transmission"));
+            keys.push(json!(format!("dc-tie:{slug_name}")));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

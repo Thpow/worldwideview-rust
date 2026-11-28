@@ -276,7 +276,7 @@ pub fn parse_nyiso_lbmp(
         let implied_energy_price = observation
             .loss
             .zip(observation.congestion)
-            .map(|(loss, congestion)| latest_price - loss - congestion);
+            .map(|(loss, congestion)| latest_price - loss + congestion);
         let spread_position = system_min
             .zip(system_max)
             .and_then(|(low, high)| (high > low).then_some((latest_price - low) / (high - low)));
@@ -432,7 +432,7 @@ mod tests {
             Some("NYISO New York City Zone Real-Time LBMP")
         );
         assert_eq!(nyc.properties["currentLbmp"], json!(45.0));
-        assert_eq!(nyc.properties["impliedEnergyPrice"], json!(38.0));
+        assert_eq!(nyc.properties["impliedEnergyPrice"], json!(50.0));
         assert_eq!(nyc.properties["easternDayLow"], json!(40.0));
         assert_eq!(nyc.properties["easternDayHigh"], json!(45.0));
         assert_eq!(nyc.properties["nyisoSystemMinLbmp"], json!(25.0));

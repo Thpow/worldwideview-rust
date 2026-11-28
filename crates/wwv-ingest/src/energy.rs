@@ -149,8 +149,13 @@ fn gasoline_subtype(series: &str) -> bool {
     )
 }
 
-fn unit_for(metadata: Option<&Map<String, Value>>, category: &str, series: &str) -> String {
-    let text = format!("{category} {series}").to_ascii_lowercase();
+fn unit_for(
+    metadata: Option<&Map<String, Value>>,
+    category: &str,
+    series: &str,
+    measure_context: &str,
+) -> String {
+    let text = format!("{category} {series} {measure_context}").to_ascii_lowercase();
     if text.contains("percent utilization") || text.contains("percentage") {
         return "percent".into();
     }
@@ -345,9 +350,9 @@ pub fn parse_eia_wpsr_table(
                 .and_then(|metadata| metadata.get("flowUnit"))
                 .and_then(Value::as_str)
                 .map(str::to_owned)
-                .unwrap_or_else(|| unit_for(metadata, category, series))
+                .unwrap_or_else(|| unit_for(metadata, category, series, &measure_context))
         } else {
-            unit_for(metadata, category, series)
+            unit_for(metadata, category, series, &measure_context)
         };
         let value_kind = if section_index > 1 {
             metadata
@@ -590,5 +595,17 @@ mod tests {
             json!("thousand barrels per day")
         );
         assert_eq!(entities[1].properties["tableSection"], json!(2));
+    }
+    #[test]
+    fn regional_utilization_inherits_percent_units() {
+        let csv = b"STUB_1,STUB_2,11/20/26,11/13/26,Difference,11/21/25,Percent Change
+Refiner Inputs and Utilization ,Percent Utilization,97.5,95.2,2.3,94.1,3.6
+Refiner Inputs and Utilization ,Gulf Coast (PADD 3),99.0,98.0,1.0,96.0,3.1
+";
+        let mut metadata = Map::new();
+        metadata.insert("unit".into(), json!("thousand barrels per day"));
+        let entities = parse_eia_wpsr_table(csv, "test.energy", &context(), Some(&metadata), 10);
+        assert_eq!(entities.len(), 2);
+        assert_eq!(entities[1].properties["unit"], json!("percent"));
     }
 }

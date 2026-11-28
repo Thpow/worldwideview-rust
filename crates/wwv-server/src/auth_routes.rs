@@ -4550,6 +4550,44 @@ async fn update_session(
     ))
 }
 
+async fn change_email(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(_body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    if authenticate_session(&state, &headers).await.is_none() {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    }
+    Err(error(
+        StatusCode::BAD_REQUEST,
+        "CHANGE_EMAIL_DISABLED",
+        "Change email is disabled",
+    ))
+}
+
+async fn delete_user(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(_body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    if authenticate_session(&state, &headers).await.is_none() {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    }
+    Err(error(StatusCode::NOT_FOUND, "NOT_FOUND", "Not found"))
+}
+
+async fn delete_user_callback() -> (StatusCode, Json<Value>) {
+    error(StatusCode::NOT_FOUND, "NOT_FOUND", "Not found")
+}
+
 async fn list_sessions(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -5354,6 +5392,9 @@ pub fn auth_router() -> Router<AppState> {
         .route("/api/ba/revoke-other-sessions", post(revoke_other_sessions))
         .route("/api/ba/update-user", post(update_user))
         .route("/api/ba/update-session", post(update_session))
+        .route("/api/ba/change-email", post(change_email))
+        .route("/api/ba/delete-user", post(delete_user))
+        .route("/api/ba/delete-user/callback", get(delete_user_callback))
         .route("/api/ba/list-accounts", get(list_accounts))
         .route("/api/ba/verify-password", post(verify_user_password))
         .route("/api/ba/ok", get(ba_ok))

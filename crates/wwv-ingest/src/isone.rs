@@ -1811,7 +1811,10 @@ pub fn parse_isone_dispatch_fuel_mix(
         let hour_change = series
             .iter()
             .rev()
-            .find(|row| latest.timestamp - row.timestamp >= chrono::Duration::minutes(55))
+            .find(|row| {
+                let age = latest.timestamp - row.timestamp;
+                age >= chrono::Duration::minutes(55) && age <= chrono::Duration::minutes(65)
+            })
             .map(|row| latest.generation_mw - row.generation_mw);
         let trend_state = if latest.marginal {
             "marginal-setting-fuel"
@@ -2027,6 +2030,21 @@ T,5 lines
         assert_eq!(gas.properties["marginal"], json!(true));
         assert_eq!(gas.properties["operatingDayLowMw"], json!(3800.0));
         assert_eq!(gas.timestamp.to_rfc3339(), "2026-11-28T21:44:30+00:00");
+    }
+
+    #[test]
+    fn dispatch_fuel_mix_omits_multi_hour_change_from_one_hour_field() {
+        let payload = br#""C","Dispatch Fuel Mix Report"
+"H","Date","Time","Fuel Category","Fuel Category Rollup","Gen Mw","Marginal Flag"
+"D","11/28/2026","14:00:00","Natural Gas","Natural Gas",3000,"Yes"
+"D","11/28/2026","16:44:30","Natural Gas","Natural Gas",3848,"Yes"
+"#;
+        let entities = parse_isone_dispatch_fuel_mix(payload, "test", &ctx(), 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(
+            entities[0].properties["oneHourGenerationChangeMw"],
+            json!(null)
+        );
     }
 
     #[test]

@@ -28,6 +28,7 @@ let expandedStackId = null;
 let lastAnyExpandedForFade = null;
 let lastAppliedGridSize = 0;
 let lastRebuildMs = 0;
+let lastClusterAltitude = 0;
 const REBUILD_COOLDOWN_MS = 300;
 const STACK_ANIM_DURATION_MS = 220;
 const activeModels = new Map();
@@ -1798,7 +1799,19 @@ window.WwvCesiumBridge = {
       }
     });
     viewer.scene.preRender.addEventListener(() => { updateEntityAnimation(); updateHorizonCulling(); updateTrailRendering(); if (++modelLodFrameCount % 10 === 0) updateModelLOD(); if (tickStackAnimation()) viewer.scene.requestRender(); });
-    viewer.camera.moveEnd.addEventListener(() => { rebuildStacks(false); reportCamera(); });
+    lastClusterAltitude = Math.max(0, viewer.camera?.positionCartographic?.height || 0);
+    viewer.scene.preUpdate.addEventListener(() => {
+      if (viewer.isDestroyed() || !viewer.camera) return;
+      let altitude = 0;
+      if (viewer.camera.positionCartographic) altitude = Math.max(0, viewer.camera.positionCartographic.height);
+      else if (viewer.camera.positionWC) altitude = Math.max(0, Math.sqrt(Cesium.Cartesian3.magnitudeSquared(viewer.camera.positionWC)) - R_WGS84_MIN);
+      if (Math.abs(altitude - lastClusterAltitude) / Math.max(lastClusterAltitude, 1) > 0.15) {
+        lastClusterAltitude = altitude;
+        rebuildStacks(false);
+        viewer.scene.requestRender();
+      }
+    });
+    viewer.camera.moveEnd.addEventListener(() => { reportCamera(); });
     setTimeout(reportCamera, 1000);
     const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
     handler.setInputAction((movement) => {

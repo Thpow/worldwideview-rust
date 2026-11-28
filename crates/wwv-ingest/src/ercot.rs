@@ -480,7 +480,7 @@ pub fn parse_ercot_fuel_mix(
         let capacity = payload.monthly_capacity.get(&fuel).copied();
         let capacity_utilization = capacity
             .filter(|capacity| *capacity > 0.0)
-            .and_then(|capacity| (latest > 0.0).then_some(latest / capacity));
+            .map(|capacity| latest / capacity);
         let share = (latest > 0.0 && positive_total > 0.0).then_some(latest / positive_total);
         let trend = if latest < 0.0 {
             "net-negative-or-charging"

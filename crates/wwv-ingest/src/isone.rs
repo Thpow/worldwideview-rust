@@ -1413,6 +1413,7 @@ pub fn parse_isone_dayahead_demand(
         return vec![];
     };
     let mut rows = Vec::new();
+    let mut ambiguous_rows: HashMap<(NaiveDateTime, String), usize> = HashMap::new();
     for line in text.lines() {
         if !line.starts_with("D,") && !line.starts_with("\"D\",") {
             continue;
@@ -1730,12 +1731,19 @@ pub fn parse_isone_dispatch_fuel_mix(
             .split(',')
             .map(|value| value.trim().trim_matches('"').trim())
             .collect::<Vec<_>>();
-        if fields.len() < 6 {
+        if fields.len() < 7 {
             continue;
         }
-        let Some(timestamp) =
-            parse_eastern_time_fold(&format!("{} {}", fields[1], fields[2]), false)
-        else {
+        let local_time = format!("{} {}", fields[1], fields[2]);
+        let Some(naive) = parse_eastern_naive(&local_time) else {
+            continue;
+        };
+        let occurrence = ambiguous_rows
+            .entry((naive, fields[3].to_owned()))
+            .or_insert(0);
+        let repeated_hour = *occurrence > 0;
+        *occurrence += 1;
+        let Some(timestamp) = parse_eastern_time_fold(&local_time, repeated_hour) else {
             continue;
         };
         let Some(generation_mw) = number(fields.get(5).copied()) else {
@@ -2030,6 +2038,22 @@ T,5 lines
         assert_eq!(gas.properties["marginal"], json!(true));
         assert_eq!(gas.properties["operatingDayLowMw"], json!(3800.0));
         assert_eq!(gas.timestamp.to_rfc3339(), "2026-11-28T21:44:30+00:00");
+    }
+
+    #[test]
+    fn dispatch_fuel_mix_preserves_repeated_fallback_snapshots() {
+        let payload = br#""C","Dispatch Fuel Mix Report"
+"H","Date","Time","Fuel Category","Fuel Category Rollup","Gen Mw","Marginal Flag"
+"D","11/01/2026","01:30:00","Natural Gas","Natural Gas",3000,"Yes"
+"D","11/01/2026","01:30:00","Natural Gas","Natural Gas",3100,"Yes"
+"#;
+        let entities = parse_isone_dispatch_fuel_mix(payload, "test", &ctx(), 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].properties["latestGenerationMw"], json!(3100.0));
+        assert_eq!(
+            entities[0].timestamp.to_rfc3339(),
+            "2026-11-01T06:30:00+00:00"
+        );
     }
 
     #[test]

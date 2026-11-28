@@ -320,3 +320,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Translated the upstream deny-by-default proxy auth gate, including static/public API allowlists, cookie-presence session admission, protected API 401 responses, first-run setup redirects, login redirects, and demo-edition bypass.
 - Translated cloud tenant proxy enforcement, including subdomain extraction, 60-second workspace resolution caching, workspace-not-found responses, suspended/locked redirects, apex hub redirects, and the Rust/WASM locked-workspace surface.
 - Translated legacy NextAuth credential migration, including the legacy users table contract, password-verified Better Auth user/account creation, demo-admin short-circuiting, idempotency, and the exact login retry/error states.
+- Translated the marketplace connect-status surface, including success, state-mismatch, missing-verifier, token-exchange, encryption, unknown-error, retry, and back-to-globe states.

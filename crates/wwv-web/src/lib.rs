@@ -7021,6 +7021,65 @@ fn render_locked_page() {
     }
 }
 
+fn render_marketplace_connect_status_page() {
+    prepare_auth_page();
+    let connected = query_param("connected");
+    let error = query_param("error");
+    let (icon, title, message, try_again) = if connected.as_deref() == Some("true") {
+        (
+            "✔️",
+            "Successfully Connected!",
+            "Your globe is now linked to your marketplace account. You can browse and install plugins directly from the marketplace.",
+            false,
+        )
+    } else {
+        match error.as_deref() {
+            Some("state_mismatch") => (
+                "🔒",
+                "Security Check Failed",
+                "The connection request could not be verified. This usually happens when the authentication session expired. Please try connecting again.",
+                true,
+            ),
+            Some("missing_verifier") => (
+                "⏳",
+                "Session Expired",
+                "The connection request took too long and the security credentials expired. Please try connecting again.",
+                true,
+            ),
+            Some("token_exchange_failed") => (
+                "⚠",
+                "Connection Failed",
+                "Could not complete the connection. The marketplace may be temporarily unavailable. Please try again later.",
+                true,
+            ),
+            Some("encryption_failed") => (
+                "🗝",
+                "Configuration Error",
+                "Could not secure your connection. The server is missing the required encryption key (ENCRYPTION_MASTER_KEY). Contact your administrator.",
+                true,
+            ),
+            _ => (
+                "❗",
+                "Something Went Wrong",
+                "An unexpected error occurred during the connection process. Please try again.",
+                true,
+            ),
+        }
+    };
+    let retry = if try_again {
+        r#"<a href="/api/marketplace/connect" class="connect-status-btn connect-status-primary">Try Again</a>"#
+    } else {
+        ""
+    };
+    if let Some(container) = document().get_element_by_id("authPage") {
+        let _ = container.set_attribute("class", "connect-status-page");
+        container.set_inner_html(&format!(
+            r#"<div class="connect-status-card"><span class="connect-status-icon">{}</span><h1 class="connect-status-title">{}</h1><p class="connect-status-message">{}</p><div class="connect-status-actions"><a href="/" class="connect-status-btn connect-status-secondary">← Back to Globe</a>{}</div></div>"#,
+            icon, title, message, retry
+        ));
+    }
+}
+
 fn render_auth_route_page() -> bool {
     match current_path().as_str() {
         "/login" => {
@@ -7033,6 +7092,10 @@ fn render_auth_route_page() -> bool {
         }
         "/locked" => {
             render_locked_page();
+            true
+        }
+        "/marketplace/connect-status" => {
+            render_marketplace_connect_status_page();
             true
         }
         _ => false,

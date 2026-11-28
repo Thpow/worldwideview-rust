@@ -1459,13 +1459,19 @@ pub fn parse_isone_dayahead_demand(
     let trough_row = rows
         .iter()
         .min_by(|a, b| a.demand_mwh.total_cmp(&b.demand_mwh));
-    let morning_ramp = rows
+    let hourly_changes = rows
         .windows(2)
         .map(|pair| pair[1].demand_mwh - pair[0].demand_mwh)
+        .collect::<Vec<_>>();
+    let morning_ramp = hourly_changes
+        .iter()
+        .copied()
+        .filter(|change| *change > 0.0)
         .reduce(f64::max);
-    let evening_drop = rows
-        .windows(2)
-        .map(|pair| pair[1].demand_mwh - pair[0].demand_mwh)
+    let evening_drop = hourly_changes
+        .iter()
+        .copied()
+        .filter(|change| *change < 0.0)
         .reduce(f64::min);
     let range_position = low.zip(high).and_then(|(low, high)| {
         let range = high - low;
@@ -1523,7 +1529,7 @@ pub fn parse_isone_dayahead_demand(
     properties.insert("locationName".into(), json!(context.anchor_label));
     properties.insert("locationType".into(), json!("power-forward-demand-curve"));
     properties.insert("isEventLocation".into(), json!(false));
-    properties.insert("geographicMeaning".into(), json!("Entity is anchored to the ISO-NE market operations area because cleared demand is a system-level market aggregate."));
+    properties.insert("geographicMeaning".into(), json!("Entity is anchored to the ISO-NE market operations area because system demand is a market-level operational aggregate."));
     if let Some(keys) = properties
         .get("correlationKeys")
         .and_then(Value::as_array)
@@ -1759,13 +1765,19 @@ pub fn parse_isone_hourly_system_demand(
     let trough_row = rows
         .iter()
         .min_by(|a, b| a.demand_mwh.total_cmp(&b.demand_mwh));
-    let morning_ramp = rows
+    let hourly_changes = rows
         .windows(2)
         .map(|pair| pair[1].demand_mwh - pair[0].demand_mwh)
+        .collect::<Vec<_>>();
+    let morning_ramp = hourly_changes
+        .iter()
+        .copied()
+        .filter(|change| *change > 0.0)
         .reduce(f64::max);
-    let evening_drop = rows
-        .windows(2)
-        .map(|pair| pair[1].demand_mwh - pair[0].demand_mwh)
+    let evening_drop = hourly_changes
+        .iter()
+        .copied()
+        .filter(|change| *change < 0.0)
         .reduce(f64::min);
     let range_position = low.zip(high).and_then(|(low, high)| {
         let range = high - low;
@@ -1816,9 +1828,9 @@ pub fn parse_isone_hourly_system_demand(
         "alias":"MSA","scope":"ISO-NE real-time operating-day hourly demand curve","trendState":"real-time-demand-curve",
         "supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"rangePosition":range_position,
         "peakToTroughMwh":peak_to_trough,"maxHourlyRampMwh":morning_ramp,"maxHourlyDropMwh":evening_drop.map(f64::abs),
-        "interpretation":"Real-time hourly system demand is a forward demand curve rather than real-time load. Peak timing, peak-to-trough spread, and hourly ramps frame expected power-price and ancillary-service stress."
+        "interpretation":"Real-time hourly system demand is measured operational load. Peak timing, peak-to-trough spread, and hourly ramps frame realized power-price and ancillary-service stress; compare it with day-ahead cleared demand for forward-versus-realized imbalances."
     }));
-    properties.insert("demandMeaning".into(), json!("Real-time hourly system demand is an hourly forward-market quantity in MWh and is not a real-time measurement; compare it with real-time system load rather than treating it as actual demand."));
+    properties.insert("demandMeaning".into(), json!("Real-time hourly system demand is an operational hourly aggregate in MWh; compare it with five-minute system load and day-ahead cleared demand for real-time versus forward demand imbalances."));
     properties.insert("timestampMeaning".into(), json!("ISO-NE hour-ending values are America/New_York market-local hour-ending timestamps converted to UTC, including HE02X fall-back handling."));
     properties.insert("locationName".into(), json!(context.anchor_label));
     properties.insert("locationType".into(), json!("power-real-time-demand-curve"));

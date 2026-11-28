@@ -206,15 +206,28 @@ pub async fn create_session(
     token: &str,
     expires_at: DateTime<Utc>,
 ) -> Result<Session, sqlx::Error> {
+    create_session_with_metadata(pool, user_id, token, expires_at, None, None).await
+}
+
+pub async fn create_session_with_metadata(
+    pool: &PgPool,
+    user_id: &str,
+    token: &str,
+    expires_at: DateTime<Utc>,
+    ip_address: Option<&str>,
+    user_agent: Option<&str>,
+) -> Result<Session, sqlx::Error> {
     let id = Uuid::new_v4().to_string();
     sqlx::query_as::<_, Session>(
-        r#"INSERT INTO session (id, "userId", token, "expiresAt") VALUES ($1,$2,$3,$4)
+        r#"INSERT INTO session (id, "userId", token, "expiresAt", "ipAddress", "userAgent") VALUES ($1,$2,$3,$4,$5,$6)
         RETURNING id, "userId", token, "expiresAt""#,
     )
     .bind(&id)
     .bind(user_id)
     .bind(token)
     .bind(expires_at)
+    .bind(ip_address)
+    .bind(user_agent)
     .fetch_one(pool)
     .await
 }

@@ -22,8 +22,8 @@ use serde_json::{json, Value};
 use sha2::Sha256;
 use uuid::Uuid;
 use wwv_persistence::{
-    authenticate_password, create_session, create_user_with_password, delete_session_by_token,
-    get_session_user, hash_password, verify_password,
+    authenticate_password, create_session_with_metadata, create_user_with_password,
+    delete_session_by_token, get_session_user, hash_password, verify_password,
 };
 
 #[derive(Debug, Deserialize)]
@@ -372,6 +372,36 @@ fn valid_email(email: &str) -> bool {
         && !domain.ends_with('.')
 }
 
+fn request_session_metadata(headers: &HeaderMap) -> (Option<String>, Option<String>) {
+    let forwarded = headers
+        .get("x-forwarded-for")
+        .and_then(|value| value.to_str().ok())
+        .map(|value| {
+            value
+                .split(',')
+                .map(str::trim)
+                .filter(|value| !value.is_empty())
+                .collect::<Vec<_>>()
+        })
+        .unwrap_or_default();
+    let mut ip = (forwarded.len() == 1)
+        .then(|| {
+            forwarded[0]
+                .parse::<std::net::IpAddr>()
+                .ok()
+                .map(|ip| ip.to_string())
+        })
+        .flatten();
+    if ip.is_none() && std::env::var("NODE_ENV").is_ok_and(|value| value != "production") {
+        ip = Some("127.0.0.1".to_owned());
+    }
+    let user_agent = headers
+        .get(header::USER_AGENT)
+        .and_then(|value| value.to_str().ok())
+        .map(str::to_owned);
+    (ip, user_agent)
+}
+
 fn random_session_token() -> String {
     const CHARSET: &[u8] = b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     let mut rng = rand::rng();
@@ -457,11 +487,14 @@ async fn sign_up_email(
         .map_err(|err| error(StatusCode::BAD_REQUEST, "SIGN_UP_FAILED", &err.to_string()))?;
     let token = random_session_token();
     let remember = body.remember_me != Some(false);
-    create_session(
+    let (ip_address, user_agent) = request_session_metadata(&headers);
+    create_session_with_metadata(
         db.pool(),
         &user.id,
         &token,
         Utc::now() + Duration::days(if remember { 7 } else { 1 }),
+        ip_address.as_deref(),
+        user_agent.as_deref(),
     )
     .await
     .map_err(|err| {
@@ -546,11 +579,14 @@ async fn sign_in_email(
     }
     let token = random_session_token();
     let remember = body.remember_me != Some(false);
-    create_session(
+    let (ip_address, user_agent) = request_session_metadata(&headers);
+    create_session_with_metadata(
         db.pool(),
         &user_id,
         &token,
         Utc::now() + Duration::days(if remember { 7 } else { 1 }),
+        ip_address.as_deref(),
+        user_agent.as_deref(),
     )
     .await
     .map_err(|err| {
@@ -3868,11 +3904,14 @@ async fn change_password(
             .await
             .ok();
         let new_token = random_session_token();
-        create_session(
+        let (ip_address, user_agent) = request_session_metadata(&headers);
+        create_session_with_metadata(
             db.pool(),
             &user_id,
             &new_token,
             Utc::now() + Duration::days(7),
+            ip_address.as_deref(),
+            user_agent.as_deref(),
         )
         .await
         .map_err(|err| {

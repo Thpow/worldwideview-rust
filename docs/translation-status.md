@@ -328,3 +328,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned Better Auth email sign-up/sign-in edge behavior, including demo signup rejection, password length errors, duplicate-account status, callbackURL validation, redirect metadata, and Location headers.
 - Translated Better Auth rememberMe session behavior, including one-day non-persistent sessions, signed dont_remember cookies, seven-day remembered sessions, and sign-out cleanup.
 - Aligned Better Auth session token generation, cache-prevention headers, and get-session response shape with upstream session metadata.
+- Translated Better Auth session request metadata capture, including default x-forwarded-for handling, development localhost fallback, and user-agent persistence.

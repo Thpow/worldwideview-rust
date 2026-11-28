@@ -1188,6 +1188,197 @@ pub fn parse_isone_fiveminute_system_load(
     vec![entity]
 }
 
+#[derive(Clone, Copy)]
+struct ZonalLoadRow {
+    timestamp: DateTime<Utc>,
+    native_load: f64,
+    behind_meter_solar: Option<f64>,
+}
+
+pub fn parse_isone_zonal_load(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(text) = std::str::from_utf8(bytes) else {
+        return vec![];
+    };
+    let mut rows = HashMap::<u32, Vec<ZonalLoadRow>>::new();
+    let mut ambiguous_rows = HashMap::new();
+    for line in text.lines() {
+        if !line.starts_with("D,") && !line.starts_with("\"D\",") {
+            continue;
+        }
+        let fields = line
+            .split(',')
+            .map(|value| value.trim().trim_matches('"').trim())
+            .collect::<Vec<_>>();
+        if fields.len() < 5 {
+            continue;
+        }
+        let Some(naive) = parse_eastern_naive(fields[1]) else {
+            continue;
+        };
+        let occurrence = ambiguous_rows.entry(naive).or_insert(0);
+        let repeated_hour = *occurrence > 0;
+        *occurrence += 1;
+        let Some(timestamp) = parse_eastern_time_fold(fields[1], repeated_hour) else {
+            continue;
+        };
+        let Some(zone_id) = fields[2].parse::<u32>().ok() else {
+            continue;
+        };
+        let Some(native_load) = number(fields.get(4).copied()) else {
+            continue;
+        };
+        rows.entry(zone_id).or_default().push(ZonalLoadRow {
+            timestamp,
+            native_load,
+            behind_meter_solar: number(fields.get(5).copied()),
+        });
+    }
+    let Some(latest_timestamp) = rows.values().flatten().map(|row| row.timestamp).max() else {
+        return vec![];
+    };
+    let latest_market_date = latest_timestamp.with_timezone(&New_York).date_naive();
+    let mut selected = Vec::new();
+    for profile in LOCATIONS
+        .iter()
+        .filter(|profile| profile.location_type == "load-zone")
+    {
+        let Some(series) = rows.get_mut(&profile.location_id) else {
+            continue;
+        };
+        series.sort_by_key(|row| row.timestamp);
+        let rolling_rows = series.clone();
+        series.retain(|row| {
+            row.timestamp.with_timezone(&New_York).date_naive() == latest_market_date
+                && row.timestamp <= latest_timestamp
+        });
+        let Some(latest) = series
+            .iter()
+            .copied()
+            .filter(|row| row.timestamp == latest_timestamp)
+            .last()
+        else {
+            continue;
+        };
+        selected.push((profile, latest, series.clone(), rolling_rows));
+    }
+    let latest_values = selected
+        .iter()
+        .map(|(_, row, _, _)| row.native_load)
+        .collect::<Vec<_>>();
+    let cross_low = latest_values.iter().copied().reduce(f64::min);
+    let cross_high = latest_values.iter().copied().reduce(f64::max);
+    let cross_midpoint = cross_low
+        .zip(cross_high)
+        .map(|(low, high)| (low + high) / 2.0);
+    let total_load = (!latest_values.is_empty()).then_some(latest_values.iter().sum::<f64>());
+    let mut entities = Vec::new();
+    for (profile, latest, series, rolling_rows) in selected.into_iter().take(limit) {
+        let values = series.iter().map(|row| row.native_load).collect::<Vec<_>>();
+        let low = values.iter().copied().reduce(f64::min);
+        let high = values.iter().copied().reduce(f64::max);
+        let midpoint = low.zip(high).map(|(low, high)| (low + high) / 2.0);
+        let average =
+            (!values.is_empty()).then_some(values.iter().sum::<f64>() / values.len() as f64);
+        let change_30m = rolling_rows
+            .iter()
+            .filter(|row| row.timestamp <= latest.timestamp - chrono::Duration::minutes(30))
+            .last()
+            .map(|row| latest.native_load - row.native_load);
+        let change_60m = rolling_rows
+            .iter()
+            .filter(|row| row.timestamp <= latest.timestamp - chrono::Duration::hours(1))
+            .last()
+            .map(|row| latest.native_load - row.native_load);
+        let range_position = low.zip(high).and_then(|(low, high)| {
+            let range = high - low;
+            (range > 0.0).then_some((latest.native_load - low) / range)
+        });
+        let share = total_load.map(|total| latest.native_load / total);
+        let trend = match change_60m {
+            Some(change) if change >= 100.0 => "zonal-load-rising-strongly",
+            Some(change) if change >= 25.0 => "zonal-load-rising",
+            Some(change) if change <= -100.0 => "zonal-load-falling-strongly",
+            Some(change) if change <= -25.0 => "zonal-load-falling",
+            Some(_) => "zonal-load-range-bound",
+            None => "insufficient-zonal-load-history",
+        };
+        let mut entity = entity_with_context(
+            format!("isone-zonal-load-{}", profile.slug),
+            plugin_id,
+            context,
+            latest.timestamp,
+            format!("{} Estimated Load", profile.label),
+        );
+        entity.latitude = profile.latitude;
+        entity.longitude = profile.longitude;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-demand"));
+        properties.insert(
+            "market".into(),
+            json!("ISO-NE estimated zonal electricity demand"),
+        );
+        properties.insert("locationId".into(), json!(profile.location_id));
+        properties.insert("locationLabel".into(), json!(profile.label));
+        properties.insert("estimatedNativeLoadMw".into(), json!(latest.native_load));
+        properties.insert(
+            "estimatedBehindMeterSolarMw".into(),
+            json!(latest.behind_meter_solar),
+        );
+        properties.insert("operatingDayLowMw".into(), json!(low));
+        properties.insert("operatingDayHighMw".into(), json!(high));
+        properties.insert("operatingDayMidpointMw".into(), json!(midpoint));
+        properties.insert("operatingDayAverageMw".into(), json!(average));
+        properties.insert("loadChange30mMw".into(), json!(change_30m));
+        properties.insert("loadChange60mMw".into(), json!(change_60m));
+        properties.insert("operatingDayRangePosition".into(), json!(range_position));
+        properties.insert("systemLoadShare".into(), json!(share));
+        properties.insert("crossZoneLowMw".into(), json!(cross_low));
+        properties.insert("crossZoneHighMw".into(), json!(cross_high));
+        properties.insert("crossZoneMidpointMw".into(), json!(cross_midpoint));
+        properties.insert("loadTrendState".into(), json!(trend));
+        properties.insert("keyLevels".into(), json!([
+            {"type":"operating-day-low","label":"Operating-day zonal load low","value":low,"unit":"MW"},
+            {"type":"operating-day-midpoint","label":"Operating-day zonal load midpoint","value":midpoint,"unit":"MW"},
+            {"type":"operating-day-high","label":"Operating-day zonal load high","value":high,"unit":"MW"},
+            {"type":"cross-zone-high","label":"Highest current zonal load","value":cross_high,"unit":"MW"}
+        ]));
+        properties.insert("marketStructureAnalysis".into(), json!({
+            "alias":"MSA","scope":"ISO-NE current operating-day estimated zonal load","trendState":trend,
+            "supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"rangePosition":range_position,
+            "momentum30mMw":change_30m,"momentum60mMw":change_60m,"systemLoadShare":share,
+            "interpretation":"Zonal load concentration and momentum help explain locational power-price separation, congestion risk, and regional natural-gas/power demand. Values are ISO-NE estimates rather than final metered settlement load."
+        }));
+        properties.insert("estimateMeaning".into(), json!("ISO-NE estimated native load and behind-the-meter solar are real-time estimates, not final metered settlement quantities."));
+        properties.insert("timestampMeaning".into(), json!("ISO-NE Date/Time values are America/New_York five-minute interval starts converted to UTC, with repeated fall-back rows ordered by report occurrence."));
+        properties.insert("locationName".into(), json!(profile.label));
+        properties.insert("isEventLocation".into(), json!(false));
+        properties.insert("geographicMeaning".into(), json!("Coordinates are approximate load-zone reference points because zonal demand is an electrical-market aggregate rather than a point asset."));
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:isone-power"));
+            keys.push(json!("market:us-energy"));
+            keys.push(json!("commodity:natural-gas"));
+            keys.push(json!(format!("power-zone:isone-{}", profile.slug)));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

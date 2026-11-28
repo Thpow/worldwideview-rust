@@ -2,6 +2,7 @@ use crate::{EntitySource, IngestError};
 use async_trait::async_trait;
 use chrono::{DateTime, Datelike, NaiveDate, NaiveDateTime, TimeZone, Utc};
 use chrono_tz::America::New_York;
+use chrono_tz::Europe::London;
 use serde_json::{Map, Value};
 use std::borrow::Cow;
 use std::sync::{Arc, OnceLock};
@@ -158,7 +159,9 @@ impl HttpSource {
     }
 
     async fn fetch_elexon_system_prices_bytes(&self) -> Result<Vec<u8>, IngestError> {
-        let mut date = Utc::now().date_naive();
+        let mut date = London
+            .from_utc_datetime(&Utc::now().naive_utc())
+            .date_naive();
         let mut empty_fallback = None;
         let mut last_error = None;
         for _ in 0..3 {

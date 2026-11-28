@@ -469,7 +469,7 @@ thread_local! {
     static MAIN_STREAM_SOCKET: RefCell<Option<web_sys::WebSocket>> = const { RefCell::new(None) };
     static COMMAND_EVENT_SOURCE: RefCell<Option<web_sys::EventSource>> = const { RefCell::new(None) };
     static GLOBE_SESSION_ID: RefCell<Option<String>> = const { RefCell::new(None) };
-    static STATE_SYNC_PENDING: RefCell<bool> = const { RefCell::new(false) };
+    static STATE_SYNC_TIMER: Cell<i32> = const { Cell::new(0) };
     static ALERT_RENDERED_REVISION: RefCell<u64> = const { RefCell::new(u64::MAX) };
 }
 
@@ -845,6 +845,7 @@ fn schedule_timeline_tick(state: Rc<RefCell<FrontendState>>) {
             refresh_enabled_dynamic_plugins(&tick_state);
         }
         render_timeline(&tick_state.borrow());
+        schedule_debounced_globe_state_sync(&tick_state);
         schedule_timeline_tick(tick_state.clone());
     });
     let _ = web_sys::window()
@@ -3977,32 +3978,25 @@ fn wire_filters(state: &Rc<RefCell<FrontendState>>) {
 }
 
 fn schedule_debounced_globe_state_sync(state: &Rc<RefCell<FrontendState>>) {
-    let already_pending = STATE_SYNC_PENDING.with(|pending| {
-        if *pending.borrow() {
-            true
-        } else {
-            *pending.borrow_mut() = true;
-            false
-        }
-    });
-    if already_pending {
-        return;
-    }
     let Some(session_id) = GLOBE_SESSION_ID.with(|slot| slot.borrow().clone()) else {
-        STATE_SYNC_PENDING.with(|pending| *pending.borrow_mut() = false);
         return;
     };
+    let window = web_sys::window().expect("window");
+    let previous = STATE_SYNC_TIMER.with(|timer| timer.replace(0));
+    if previous != 0 {
+        window.clear_timeout_with_handle(previous);
+    }
     let tick_state = state.clone();
     let closure = Closure::<dyn FnMut()>::once(move || {
-        STATE_SYNC_PENDING.with(|pending| *pending.borrow_mut() = false);
+        STATE_SYNC_TIMER.with(|timer| timer.set(0));
         spawn_local(async move { push_globe_state(tick_state, session_id).await });
     });
-    let _ = web_sys::window()
-        .expect("window")
-        .set_timeout_with_callback_and_timeout_and_arguments_0(
-            closure.as_ref().unchecked_ref(),
-            500,
-        );
+    if let Ok(timer_id) = window.set_timeout_with_callback_and_timeout_and_arguments_0(
+        closure.as_ref().unchecked_ref(),
+        500,
+    ) {
+        STATE_SYNC_TIMER.with(|timer| timer.set(timer_id));
+    }
     closure.forget();
 }
 
@@ -10084,6 +10078,7 @@ pub fn update_camera(lat: f64, lon: f64, altitude: f64, heading: f64, pitch: f64
                     .set_camera_position(lat, lon, altitude, heading, pitch, roll);
                 render_camera_stats(&borrowed);
             }
+            schedule_debounced_globe_state_sync(state);
         }
     });
 }

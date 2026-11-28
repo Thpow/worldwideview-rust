@@ -267,6 +267,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Globe command/state edge parity now includes demo-edition guards, in-memory queue revalidation, 30-second snapshot expiry, immediate first SSE drains, and upstream-independent keepalive emission.
 - Globe state snapshots now serialize `currentTime` with upstream JavaScript ISO millisecond/`Z` formatting.
 - Globe state layer snapshots now use upstream camelCase keys and omit unset optional freshness/budget fields.
+- Globe state synchronization now uses upstream resetting 500ms debounce semantics and includes camera/timeline state changes.
 
 ## Known parity gaps
 

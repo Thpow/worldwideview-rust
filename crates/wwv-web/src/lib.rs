@@ -9616,16 +9616,27 @@ fn apply_globe_command(state: Rc<RefCell<FrontendState>>, command: &Value) {
     };
     match kind {
         "flyTo" => {
+            if let Some(values) = command.get("bbox").and_then(Value::as_array) {
+                if values.len() == 4 {
+                    fly_to_bbox(
+                        values[0].as_f64().unwrap_or_default(),
+                        values[1].as_f64().unwrap_or_default(),
+                        values[2].as_f64().unwrap_or_default(),
+                        values[3].as_f64().unwrap_or_default(),
+                    );
+                }
+                return;
+            }
             let lat = command.get("lat").and_then(Value::as_f64);
             let lng = command.get("lng").and_then(Value::as_f64);
             if let (Some(lat), Some(lng)) = (lat, lng) {
-                fly_to(
+                camera_go_to(
                     lat,
                     lng,
                     command
                         .get("alt")
                         .and_then(Value::as_f64)
-                        .unwrap_or(5_000_000.0),
+                        .unwrap_or(15_000.0),
                     f64::NAN,
                     f64::NAN,
                     f64::NAN,
@@ -9635,24 +9646,16 @@ fn apply_globe_command(state: Rc<RefCell<FrontendState>>, command: &Value) {
         "pan" => {
             let lat = command.get("lat").and_then(Value::as_f64);
             let lon = command.get("lon").and_then(Value::as_f64);
-            if let (Some(lat), Some(lon)) = (lat, lon) {
-                fly_to(
+            let alt = command.get("alt").and_then(Value::as_f64);
+            if let (Some(lat), Some(lon), Some(alt)) = (lat, lon, alt) {
+                camera_go_to(
                     lat,
                     lon,
-                    command
-                        .get("alt")
-                        .and_then(Value::as_f64)
-                        .unwrap_or(5_000_000.0),
+                    alt,
+                    f64::NAN,
+                    f64::NAN,
                     command
                         .get("heading")
-                        .and_then(Value::as_f64)
-                        .unwrap_or(f64::NAN),
-                    command
-                        .get("pitch")
-                        .and_then(Value::as_f64)
-                        .unwrap_or(f64::NAN),
-                    command
-                        .get("duration")
                         .and_then(Value::as_f64)
                         .unwrap_or(f64::NAN),
                 );
@@ -9728,31 +9731,10 @@ fn apply_globe_command(state: Rc<RefCell<FrontendState>>, command: &Value) {
             sync(&state);
         }
         "focusEntity" => {
-            let entity_id = command.get("entityId").and_then(Value::as_str);
-            let selected = entity_id.and_then(|entity_id| {
-                let borrowed = state.borrow();
-                borrowed
-                    .entities()
-                    .into_iter()
-                    .find(|entity| entity.id == entity_id)
-            });
-            let lat = command
-                .get("lat")
-                .and_then(Value::as_f64)
-                .or(selected.as_ref().map(|entity| entity.latitude));
-            let lon = command
-                .get("lon")
-                .and_then(Value::as_f64)
-                .or(selected.as_ref().map(|entity| entity.longitude));
+            let lat = command.get("lat").and_then(Value::as_f64);
+            let lon = command.get("lon").and_then(Value::as_f64);
             if let (Some(lat), Some(lon)) = (lat, lon) {
-                let alt = selected
-                    .as_ref()
-                    .and_then(|entity| entity.altitude)
-                    .unwrap_or(0.0);
-                camera_go_to(lat, lon, alt, f64::NAN, f64::NAN, f64::NAN);
-            }
-            if let Some(entity) = selected {
-                select_entity(FrontendState::key(&entity));
+                camera_go_to(lat, lon, 0.0, f64::NAN, f64::NAN, f64::NAN);
             }
         }
         _ => {}
@@ -10035,7 +10017,9 @@ fn connect_command_stream_once(
             };
             if let Some(commands) = value.get("commands").and_then(Value::as_array) {
                 for command in commands {
-                    apply_globe_command(message_state.clone(), command);
+                    if globe_command::is_valid_globe_command(command) {
+                        apply_globe_command(message_state.clone(), command);
+                    }
                 }
             }
         });

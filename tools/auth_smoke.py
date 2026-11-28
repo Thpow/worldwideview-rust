@@ -21,6 +21,14 @@ s,b=req('/api/v1/entities/search?q=quake');check('authenticated entity search au
 s,b=req('/api/ba/one-time-token/generate');check('one-time token generation succeeds',s==200 and bool(b.get('token')),f'status={s}')
 ott=b.get('token','') if s==200 else ''
 s,b=req('/api/ba/one-time-token/verify','POST',{'token':ott});check('one-time token verify restores session',s==200 and b.get('user',{}).get('email')==email,f'status={s}')
+slug=f'org-smoke-{int(time.time()*1000)}'
+s,b=req('/api/ba/organization/check-slug','POST',{'slug':slug});check('organization slug availability succeeds',s==200 and b.get('status') is True,f'status={s}')
+s,b=req('/api/ba/organization/create','POST',{'name':'Smoke Org','slug':slug,'metadata':{'purpose':'smoke'}});check('organization creation creates owner membership',s==200 and b.get('slug')==slug and len(b.get('members',[]))==1 and b['members'][0].get('role')=='owner',f'status={s}')
+org_id=b.get('id','') if s==200 else ''
+s,b=req('/api/ba/organization/list');check('organization list includes created organization',s==200 and any(o.get('id')==org_id for o in b),f'status={s}')
+s,b=req('/api/ba/organization/set-active','POST',{'organizationId':org_id});check('organization set-active succeeds for member',s==200 and b.get('id')==org_id,f'status={s}')
+s,b=req('/api/ba/organization/check-slug','POST',{'slug':slug});check('organization slug conflict rejected',s==400,f'status={s}')
+s,b=req('/api/ba/organization/set-active','POST',{'organizationId':None});check('organization set-active clears active organization',s==200 and b is None,f'status={s}')
 s,b=req('/api/ba/api-key/create','POST',{'name':'Smoke key','expiresIn':86400});check('better-auth api key creation succeeds',s==200 and bool(b.get('key')) and bool(b.get('id')),f'status={s}')
 api_key=b.get('key','') if s==200 else ''
 api_key_id=b.get('id','') if s==200 else ''

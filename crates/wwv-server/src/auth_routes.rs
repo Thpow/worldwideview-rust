@@ -1444,6 +1444,310 @@ async fn verify_key(
     Ok(Json(result))
 }
 
+fn organization_json(
+    id: String,
+    name: String,
+    slug: String,
+    logo: Option<String>,
+    metadata: Option<String>,
+    created_at: chrono::DateTime<Utc>,
+) -> Value {
+    let parsed_metadata = metadata
+        .as_deref()
+        .and_then(|raw| serde_json::from_str::<Value>(raw).ok())
+        .unwrap_or(Value::Null);
+    json!({
+        "id": id,
+        "name": name,
+        "slug": slug,
+        "logo": logo,
+        "metadata": parsed_metadata,
+        "createdAt": created_at,
+    })
+}
+
+fn session_token_from_headers(headers: &HeaderMap, secure: bool) -> Option<String> {
+    cookie_value(headers, session_cookie_name(secure))
+}
+
+async fn create_organization(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(user) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(&state)?;
+    let name = body
+        .get("name")
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+        .trim();
+    let slug = body
+        .get("slug")
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+        .trim();
+    if name.is_empty() || slug.is_empty() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "BAD_REQUEST",
+            "Organization name and slug are required",
+        ));
+    }
+    let existing: Option<(String,)> = sqlx::query_as("SELECT id FROM organization WHERE slug=$1")
+        .bind(slug)
+        .fetch_optional(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "ORGANIZATION_LOOKUP_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    if existing.is_some() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "ORGANIZATION_ALREADY_EXISTS",
+            "Organization already exists",
+        ));
+    }
+    let id = Uuid::new_v4().to_string();
+    let logo = body.get("logo").and_then(Value::as_str).map(str::to_owned);
+    let metadata = body
+        .get("metadata")
+        .filter(|value| !value.is_null())
+        .map(|value| value.to_string());
+    sqlx::query(r#"INSERT INTO organization (id,name,slug,logo,metadata) VALUES ($1,$2,$3,$4,$5)"#)
+        .bind(&id)
+        .bind(name)
+        .bind(slug)
+        .bind(&logo)
+        .bind(&metadata)
+        .execute(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "ORGANIZATION_CREATE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    let member_id = Uuid::new_v4().to_string();
+    sqlx::query(
+        r#"INSERT INTO member (id,"organizationId","userId",role) VALUES ($1,$2,$3,'owner')"#,
+    )
+    .bind(&member_id)
+    .bind(&id)
+    .bind(&user)
+    .execute(db.pool())
+    .await
+    .map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "MEMBER_CREATE_FAILED",
+            &err.to_string(),
+        )
+    })?;
+    if body
+        .get("keepCurrentActiveOrganization")
+        .and_then(Value::as_bool)
+        != Some(true)
+    {
+        if let Some(token) = session_token_from_headers(&headers, state.secure_cookies) {
+            sqlx::query(r#"UPDATE session SET "activeOrganizationId"=$1 WHERE token=$2"#)
+                .bind(&id)
+                .bind(token)
+                .execute(db.pool())
+                .await
+                .ok();
+        }
+    }
+    let mut organization =
+        organization_json(id, name.into(), slug.into(), logo, metadata, Utc::now());
+    organization["members"] = json!([{ "id": member_id, "organizationId": organization["id"], "userId": user, "role": "owner", "createdAt": Utc::now() }]);
+    Ok(Json(organization))
+}
+
+async fn check_organization_slug(
+    State(state): State<AppState>,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let db = database(&state)?;
+    let slug = body.get("slug").and_then(Value::as_str).unwrap_or_default();
+    if slug.is_empty() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "BAD_REQUEST",
+            "Organization slug is required",
+        ));
+    }
+    let exists: Option<(String,)> = sqlx::query_as("SELECT id FROM organization WHERE slug=$1")
+        .bind(slug)
+        .fetch_optional(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "ORGANIZATION_LOOKUP_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    if exists.is_some() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "ORGANIZATION_SLUG_ALREADY_TAKEN",
+            "Organization slug is already taken",
+        ));
+    }
+    Ok(Json(json!({"status":true})))
+}
+
+async fn list_organizations(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(user) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(&state)?;
+    let rows: Vec<(String,String,String,Option<String>,Option<String>,chrono::DateTime<Utc>)> = sqlx::query_as(
+        r#"SELECT o.id,o.name,o.slug,o.logo,o.metadata,o."createdAt" FROM organization o JOIN member m ON m."organizationId"=o.id WHERE m."userId"=$1 ORDER BY o."createdAt" ASC"#,
+    ).bind(&user).fetch_all(db.pool()).await
+        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "ORGANIZATION_LIST_FAILED", &err.to_string()))?;
+    Ok(Json(Value::Array(
+        rows.into_iter()
+            .map(|row| organization_json(row.0, row.1, row.2, row.3, row.4, row.5))
+            .collect(),
+    )))
+}
+
+async fn set_active_organization(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(user) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(&state)?;
+    let Some(token) = session_token_from_headers(&headers, state.secure_cookies) else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let mut organization_id = body
+        .get("organizationId")
+        .and_then(Value::as_str)
+        .map(str::to_owned);
+    if organization_id.is_none() {
+        if let Some(slug) = body.get("organizationSlug").and_then(Value::as_str) {
+            let row: Option<(String,)> =
+                sqlx::query_as("SELECT id FROM organization WHERE slug=$1")
+                    .bind(slug)
+                    .fetch_optional(db.pool())
+                    .await
+                    .map_err(|err| {
+                        error(
+                            StatusCode::INTERNAL_SERVER_ERROR,
+                            "ORGANIZATION_LOOKUP_FAILED",
+                            &err.to_string(),
+                        )
+                    })?;
+            organization_id = row.map(|row| row.0);
+        }
+    }
+    if body.get("organizationId").is_some_and(Value::is_null)
+        || (organization_id.is_none() && body.get("organizationSlug").is_none())
+    {
+        sqlx::query(r#"UPDATE session SET "activeOrganizationId"=NULL WHERE token=$1"#)
+            .bind(&token)
+            .execute(db.pool())
+            .await
+            .ok();
+        return Ok(Json(Value::Null));
+    }
+    let Some(organization_id) = organization_id else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "ORGANIZATION_NOT_FOUND",
+            "Organization not found",
+        ));
+    };
+    let member: Option<(String,)> =
+        sqlx::query_as(r#"SELECT id FROM member WHERE "organizationId"=$1 AND "userId"=$2"#)
+            .bind(&organization_id)
+            .bind(&user)
+            .fetch_optional(db.pool())
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "MEMBERSHIP_LOOKUP_FAILED",
+                    &err.to_string(),
+                )
+            })?;
+    if member.is_none() {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "USER_IS_NOT_A_MEMBER_OF_THE_ORGANIZATION",
+            "User is not a member of the organization",
+        ));
+    }
+    sqlx::query(r#"UPDATE session SET "activeOrganizationId"=$1 WHERE token=$2"#)
+        .bind(&organization_id)
+        .bind(&token)
+        .execute(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "SESSION_UPDATE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    let row: Option<(
+        String,
+        String,
+        String,
+        Option<String>,
+        Option<String>,
+        chrono::DateTime<Utc>,
+    )> = sqlx::query_as(
+        r#"SELECT id,name,slug,logo,metadata,"createdAt" FROM organization WHERE id=$1"#,
+    )
+    .bind(&organization_id)
+    .fetch_optional(db.pool())
+    .await
+    .map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "ORGANIZATION_LOOKUP_FAILED",
+            &err.to_string(),
+        )
+    })?;
+    Ok(Json(
+        row.map(|row| organization_json(row.0, row.1, row.2, row.3, row.4, row.5))
+            .unwrap_or(Value::Null),
+    ))
+}
+
 async fn plugin_ticket(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -1492,6 +1796,16 @@ pub fn auth_router() -> Router<AppState> {
             get(generate_one_time_token),
         )
         .route("/api/ba/one-time-token/verify", post(verify_one_time_token))
+        .route("/api/ba/organization/create", post(create_organization))
+        .route(
+            "/api/ba/organization/check-slug",
+            post(check_organization_slug),
+        )
+        .route("/api/ba/organization/list", get(list_organizations))
+        .route(
+            "/api/ba/organization/set-active",
+            post(set_active_organization),
+        )
         .route("/api/ba/api-key/create", post(create_better_auth_api_key))
         .route("/api/ba/api-key/verify", post(verify_better_auth_api_key))
         .route("/api/ba/api-key/get", get(get_better_auth_api_key))

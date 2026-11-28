@@ -1,3 +1,4 @@
+use crate::auth_routes::session_token_from_headers;
 use crate::cross_service::{unauthorized, verify_cross_service_request};
 use crate::state::AppState;
 use axum::body::Bytes;
@@ -25,19 +26,8 @@ fn db(state: &AppState) -> Result<&wwv_persistence::Database, (StatusCode, Json<
         .ok_or_else(|| error(StatusCode::SERVICE_UNAVAILABLE, "Database unavailable"))
 }
 
-fn cookie_value(headers: &HeaderMap, name: &str) -> Option<String> {
-    headers
-        .get(axum::http::header::COOKIE)?
-        .to_str()
-        .ok()?
-        .split(';')
-        .filter_map(|part| part.trim().split_once('='))
-        .find(|(key, _)| *key == name)
-        .map(|(_, value)| value.to_owned())
-}
-
 async fn session_org(state: &AppState, headers: &HeaderMap) -> Option<String> {
-    let token = cookie_value(headers, "better-auth.session_token")?;
+    let token = session_token_from_headers(headers, state.secure_cookies)?;
     active_org_for_session_token(state.database.as_ref()?.pool(), &token)
         .await
         .ok()

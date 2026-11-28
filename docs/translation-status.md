@@ -324,3 +324,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Replaced the temporary structural password heuristic with the zxcvbn entropy estimator, preserving upstream 0-4 scoring, minimum-score enforcement, and feedback composition.
 - Aligned auth security edge behavior by disabling demo-edition self-registration and matching Better Auth session-cookie lifetime plus production secure-cookie defaults.
 - Translated Better Auth mutation origin enforcement, including trusted-origin resolution, edition-aware same-host behavior, missing/null-origin rejection, and cross-site navigation login protection.
+- Translated Better Auth signed session-cookie values, HMAC verification, seven-day cookie lifetime propagation, and secure-cookie-aware tier session resolution.

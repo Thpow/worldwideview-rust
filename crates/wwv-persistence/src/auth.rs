@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 use sha2::Sha256;
 use sqlx::{FromRow, PgPool};
 use subtle::ConstantTimeEq;
+use unicode_normalization::UnicodeNormalization;
 use uuid::Uuid;
 use wwv_core::Edition;
 
@@ -293,6 +294,8 @@ pub enum CredentialError {
     Database(#[from] sqlx::Error),
     #[error(transparent)]
     PasswordHash(#[from] bcrypt::BcryptError),
+    #[error("password key derivation failed")]
+    PasswordKdf,
 }
 
 /// Password strength evaluation translated from upstream `zxcvbn-ts` usage.
@@ -333,16 +336,45 @@ pub fn evaluate_password_strength(password: &str) -> (u8, String) {
     (score, feedback)
 }
 
+fn scrypt_password_hash(password: &str, salt_hex: &str) -> Result<String, CredentialError> {
+    let salt = hex::decode(salt_hex).map_err(|_| CredentialError::PasswordKdf)?;
+    let params = scrypt::Params::new(14, 16, 1, 64).map_err(|_| CredentialError::PasswordKdf)?;
+    let normalized = password.nfkc().collect::<String>();
+    let mut key = [0u8; 64];
+    scrypt::scrypt(normalized.as_bytes(), &salt, &params, &mut key)
+        .map_err(|_| CredentialError::PasswordKdf)?;
+    Ok(hex::encode(key))
+}
+
+pub fn hash_password_unchecked(password: &str) -> Result<String, CredentialError> {
+    let mut salt = [0u8; 16];
+    rand::rng().fill_bytes(&mut salt);
+    let salt_hex = hex::encode(salt);
+    Ok(format!(
+        "{salt_hex}:{}",
+        scrypt_password_hash(password, &salt_hex)?
+    ))
+}
+
 pub fn hash_password(password: &str) -> Result<String, CredentialError> {
     let (score, _) = evaluate_password_strength(password);
     if score < 2 {
         return Err(CredentialError::WeakPassword);
     }
-    Ok(bcrypt::hash(password, bcrypt::DEFAULT_COST)?)
+    hash_password_unchecked(password)
 }
 
 pub fn verify_password(password: &str, hash: &str) -> Result<bool, CredentialError> {
-    Ok(bcrypt::verify(password, hash)?)
+    if hash.starts_with("$2") {
+        return Ok(bcrypt::verify(password, hash)?);
+    }
+    let Some((salt, expected_hex)) = hash.split_once(':') else {
+        return Err(CredentialError::PasswordKdf);
+    };
+    let expected = hex::decode(expected_hex).map_err(|_| CredentialError::PasswordKdf)?;
+    let actual = hex::decode(scrypt_password_hash(password, salt)?)
+        .map_err(|_| CredentialError::PasswordKdf)?;
+    Ok(expected.ct_eq(&actual).unwrap_u8() == 1)
 }
 
 /// Idempotent first-run admin seeding translated from upstream
@@ -357,7 +389,7 @@ pub async fn seed_initial_admin(
     if count_users(pool).await? > 0 {
         return Ok(false);
     }
-    let password_hash = bcrypt::hash(password, bcrypt::DEFAULT_COST)?;
+    let password_hash = hash_password_unchecked(password)?;
     let user_id = Uuid::new_v4().to_string();
     let account_id = Uuid::new_v4().to_string();
     let mut tx = pool.begin().await?;
@@ -453,7 +485,7 @@ pub async fn migrate_legacy_user_if_needed(
     }
     let user_id = Uuid::new_v4().to_string();
     let account_id = Uuid::new_v4().to_string();
-    let password_hash = bcrypt::hash(password, bcrypt::DEFAULT_COST)?;
+    let password_hash = hash_password_unchecked(password)?;
     let mut tx = pool.begin().await?;
     sqlx::query(
         r#"INSERT INTO "user" (id,name,email,"emailVerified",role) VALUES ($1,$2,$3,true,$4)"#,
@@ -493,7 +525,7 @@ pub async fn seed_demo_admin_if_needed(
     if exists {
         return Ok(false);
     }
-    let password_hash = bcrypt::hash(password, bcrypt::DEFAULT_COST)?;
+    let password_hash = hash_password_unchecked(password)?;
     let user_id = Uuid::new_v4().to_string();
     let account_id = Uuid::new_v4().to_string();
     let mut tx = pool.begin().await?;

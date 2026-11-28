@@ -237,6 +237,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Full local validation now passes after PR44 lockfile integration: Rust workspace tests, WASM release build, bridge guard, API/load/security/auth/organization/admin smoke suites, desktop browser smoke, mobile smoke, and responsive viewport matrix.
 
+- Better Auth core account utility parity now includes authenticated profile name/image updates, linked-account listing, password verification, health `ok`, and upstream exact password-change session rotation/cookie replacement semantics.
+
 ## Known parity gaps
 
 - Complete edge-case frontend parity and browser parity tests remain incomplete, especially dense-data interaction behavior, plugin-specific rendering modules, exact animation timing, accessibility/focus behavior, and mobile viewport coverage. The core shell, state slices, rendering primitives, clustering/spiderfying, playback/timeline sync, camera actions, search, selection anchors/trails, model promotion, physical borders, camera frustums, satellite sensor cones, dynamic plugin components, marketplace lifecycle, resizable panels, and mobile HUD are now translated.

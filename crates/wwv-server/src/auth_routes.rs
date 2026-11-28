@@ -3269,7 +3269,7 @@ async fn change_password(
     State(state): State<AppState>,
     headers: HeaderMap,
     Json(body): Json<Value>,
-) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+) -> Result<(HeaderMap, Json<Value>), (StatusCode, Json<Value>)> {
     let Some(user_id) = authenticate_session(&state, &headers).await else {
         return Err(error(
             StatusCode::UNAUTHORIZED,
@@ -3306,14 +3306,18 @@ async fn change_password(
         )
     })?
     .flatten();
-    if !existing
-        .as_deref()
-        .is_some_and(|hash| verify_password(current_password, hash).unwrap_or(false))
-    {
+    let Some(existing) = existing else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "CREDENTIAL_ACCOUNT_NOT_FOUND",
+            "Credential account not found",
+        ));
+    };
+    if !verify_password(current_password, &existing).unwrap_or(false) {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "INVALID_PASSWORD",
-            "Invalid current password",
+            "Invalid password",
         ));
     }
     let hash = hash_password(new_password).map_err(|err| {
@@ -3324,26 +3328,56 @@ async fn change_password(
         )
     })?;
     sqlx::query(r#"UPDATE account SET password=$1,"updatedAt"=now() WHERE "userId"=$2 AND "providerId"='credential'"#)
-        .bind(hash)
-        .bind(&user_id)
-        .execute(db.pool())
-        .await
+        .bind(hash).bind(&user_id).execute(db.pool()).await
         .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "PASSWORD_UPDATE_FAILED", &err.to_string()))?;
+    let current_token =
+        session_token_from_headers(&headers, state.secure_cookies).unwrap_or_default();
+    let user = get_session_user(db.pool(), &current_token)
+        .await
+        .ok()
+        .flatten();
+    let mut response_headers = HeaderMap::new();
+    let mut token = Value::Null;
     if body
         .get("revokeOtherSessions")
         .and_then(Value::as_bool)
         .unwrap_or(false)
     {
-        if let Some(current) = session_token_from_headers(&headers, state.secure_cookies) {
-            sqlx::query(r#"DELETE FROM session WHERE "userId"=$1 AND token<>$2"#)
-                .bind(&user_id)
-                .bind(current)
-                .execute(db.pool())
-                .await
-                .ok();
-        }
+        sqlx::query(r#"DELETE FROM session WHERE "userId"=$1"#)
+            .bind(&user_id)
+            .execute(db.pool())
+            .await
+            .ok();
+        let new_token = random_session_token();
+        create_session(
+            db.pool(),
+            &user_id,
+            &new_token,
+            Utc::now() + Duration::days(7),
+        )
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "FAILED_TO_GET_SESSION",
+                &err.to_string(),
+            )
+        })?;
+        response_headers.append(
+            header::SET_COOKIE,
+            HeaderValue::from_str(&session_cookie(&new_token, state.secure_cookies)).map_err(
+                |_| {
+                    error(
+                        StatusCode::INTERNAL_SERVER_ERROR,
+                        "COOKIE_FAILED",
+                        "Cookie failed",
+                    )
+                },
+            )?,
+        );
+        token = Value::String(new_token);
     }
-    Ok(Json(json!({"user":{"id":user_id}})))
+    Ok((response_headers, Json(json!({"token":token,"user":user}))))
 }
 
 async fn list_sessions(
@@ -3917,6 +3951,131 @@ async fn admin_stop_impersonating(
     ))
 }
 
+async fn update_user(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(user_id) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    if body.get("email").is_some() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "EMAIL_CAN_NOT_BE_UPDATED",
+            "Email can not be updated",
+        ));
+    }
+    let has_name = body.get("name").is_some();
+    let has_image = body.get("image").is_some();
+    if !has_name && !has_image {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "NO_FIELDS_TO_UPDATE",
+            "No fields to update",
+        ));
+    }
+    let db = database(&state)?;
+    if let Some(name) = body.get("name").and_then(Value::as_str) {
+        sqlx::query(r#"UPDATE "user" SET name=$1,"updatedAt"=now() WHERE id=$2"#)
+            .bind(name)
+            .bind(&user_id)
+            .execute(db.pool())
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "USER_UPDATE_FAILED",
+                    &err.to_string(),
+                )
+            })?;
+    }
+    if has_image {
+        sqlx::query(r#"UPDATE "user" SET image=$1,"updatedAt"=now() WHERE id=$2"#)
+            .bind(body.get("image").and_then(Value::as_str))
+            .bind(&user_id)
+            .execute(db.pool())
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "USER_UPDATE_FAILED",
+                    &err.to_string(),
+                )
+            })?;
+    }
+    Ok(Json(json!({"status":true})))
+}
+
+async fn list_accounts(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(user_id) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(&state)?;
+    let rows: Vec<(String,String,String,String,Option<String>,chrono::DateTime<Utc>,chrono::DateTime<Utc>)> = sqlx::query_as(
+        r#"SELECT id,"userId","accountId","providerId",scope,"createdAt","updatedAt" FROM account WHERE "userId"=$1 ORDER BY "createdAt" ASC"#,
+    ).bind(&user_id).fetch_all(db.pool()).await
+        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "ACCOUNT_LIST_FAILED", &err.to_string()))?;
+    let accounts: Vec<Value> = rows.into_iter().map(|row| {
+        let scopes: Vec<&str> = row.4.as_deref().unwrap_or_default().split(',').filter(|part| !part.is_empty()).collect();
+        json!({"id":row.0,"userId":row.1,"accountId":row.2,"providerId":row.3,"scopes":scopes,"createdAt":row.5,"updatedAt":row.6})
+    }).collect();
+    Ok(Json(Value::Array(accounts)))
+}
+
+async fn verify_user_password(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(user_id) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let password = body
+        .get("password")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    let db = database(&state)?;
+    let existing: Option<String> = sqlx::query_scalar(
+        r#"SELECT password FROM account WHERE "userId"=$1 AND "providerId"='credential'"#,
+    )
+    .bind(&user_id)
+    .fetch_optional(db.pool())
+    .await
+    .ok()
+    .flatten()
+    .flatten();
+    if !existing
+        .as_deref()
+        .is_some_and(|hash| verify_password(password, hash).unwrap_or(false))
+    {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_PASSWORD",
+            "Invalid password",
+        ));
+    }
+    Ok(Json(json!({"status":true})))
+}
+
+async fn ba_ok() -> Json<Value> {
+    Json(json!({"ok":true}))
+}
 async fn plugin_ticket(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -3962,6 +4121,10 @@ pub fn auth_router() -> Router<AppState> {
         .route("/api/ba/revoke-session", post(revoke_session))
         .route("/api/ba/revoke-sessions", post(revoke_sessions))
         .route("/api/ba/revoke-other-sessions", post(revoke_other_sessions))
+        .route("/api/ba/update-user", post(update_user))
+        .route("/api/ba/list-accounts", get(list_accounts))
+        .route("/api/ba/verify-password", post(verify_user_password))
+        .route("/api/ba/ok", get(ba_ok))
         .route("/api/ba/session", get(get_session))
         .route("/api/ba/jwks", get(get_jwks))
         .route("/api/ba/token", get(get_auth_jwt))

@@ -1,0 +1,68 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "eia-wpsr-table",
+    "headers": {
+      "accept": "text/csv,text/plain,*/*",
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://ir.eia.gov/wpsr/table1.csv"
+  },
+  "description": "Weekly EIA petroleum balance covering crude, SPR, gasoline, distillate and total inventories plus domestic production, crude supply, other supply, trade, adjustments, and products supplied with week/year comparisons.",
+  "format": "declarative",
+  "id": "earth.eia-weekly-petroleum-balance",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "EIA Weekly Petroleum Balance",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 60
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Cushing Oklahoma energy hub",
+    "anchorLatitude": 35.985,
+    "anchorLongitude": -96.767,
+    "assetClass": "energy-commodity",
+    "correlationKeywords": [
+      "oil",
+      "inventories",
+      "SPR",
+      "energy",
+      "commodities"
+    ],
+    "flowUnit": "thousand barrels per day",
+    "flowValueKind": "supply-demand-flow",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.eia.gov/petroleum/supply/weekly/",
+    "license": "US EIA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-wti-crude",
+      "earth.cftc-wti-crude-positioning",
+      "earth.options-crude-uso"
+    ],
+    "theme": "energy-inventories",
+    "unit": "million barrels",
+    "updateStrategy": "poll",
+    "valueKind": "inventory-stock"
+  }
+}

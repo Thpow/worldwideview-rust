@@ -1,0 +1,66 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "eia-wpsr-table",
+    "headers": {
+      "accept": "text/csv,text/plain,*/*",
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://ir.eia.gov/wpsr/table2.csv"
+  },
+  "description": "Weekly EIA refinery inputs, gross inputs, operable capacity, and utilization by US PADD region for crude/refined-product supply correlation.",
+  "format": "declarative",
+  "id": "earth.eia-weekly-refinery-activity",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "EIA Weekly Refinery Activity",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 70
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Gulf Coast refining hub",
+    "anchorLatitude": 29.76,
+    "anchorLongitude": -95.363,
+    "assetClass": "energy-commodity",
+    "correlationKeywords": [
+      "refining",
+      "crude-oil",
+      "gasoline",
+      "distillate",
+      "energy"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.eia.gov/petroleum/supply/weekly/",
+    "license": "US EIA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-wti-crude",
+      "earth.options-energy-xle",
+      "earth.eia-weekly-petroleum-balance"
+    ],
+    "theme": "energy-inventories",
+    "unit": "thousand barrels per day",
+    "updateStrategy": "poll",
+    "valueKind": "refinery-flow"
+  }
+}

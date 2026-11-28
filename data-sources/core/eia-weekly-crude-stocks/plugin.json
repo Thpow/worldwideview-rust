@@ -1,0 +1,65 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "eia-wpsr-table",
+    "headers": {
+      "accept": "text/csv,text/plain,*/*",
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://ir.eia.gov/wpsr/table4.csv"
+  },
+  "description": "Weekly EIA commercial, SPR, Cushing, and PADD-level crude-oil stocks with week/week and year/year inventory changes.",
+  "format": "declarative",
+  "id": "earth.eia-weekly-crude-stocks",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "EIA Weekly Crude Oil Stocks",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Cushing Oklahoma energy hub",
+    "anchorLatitude": 35.985,
+    "anchorLongitude": -96.767,
+    "assetClass": "energy-commodity",
+    "correlationKeywords": [
+      "crude-oil",
+      "inventories",
+      "Cushing",
+      "energy"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.eia.gov/petroleum/supply/weekly/",
+    "license": "US EIA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-wti-crude",
+      "earth.cftc-combined-wti-positioning",
+      "earth.options-crude-uso"
+    ],
+    "theme": "energy-inventories",
+    "unit": "million barrels",
+    "updateStrategy": "poll",
+    "valueKind": "inventory-stock"
+  }
+}

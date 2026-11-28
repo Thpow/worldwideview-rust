@@ -25,6 +25,7 @@ const entityStackMembership = new Map();
 const hubBillboards = new Map();
 const clusterIconCache = new Map();
 let expandedStackId = null;
+let lastAnyExpandedForFade = null;
 let lastAppliedGridSize = 0;
 let lastRebuildMs = 0;
 const REBUILD_COOLDOWN_MS = 300;
@@ -226,15 +227,24 @@ function removePrimitive(key) {
 function applyPrimitiveHighlight(item, key) {
   if (!item || !item.primitive) return;
   const selected = key === selectedKey;
-  item.lastHighlightState = selected ? "selected" : key === hoveredKey ? "hovered" : undefined;
   const hovered = key === hoveredKey;
+  const anyExpanded = Array.from(stacks.values()).some((candidate) => candidate.state === "expanded" || candidate.state === "expanding");
+  const itemStack = findStackByEntityKey(key);
+  const inExpandedStack = Boolean(itemStack && (itemStack.state === "expanded" || itemStack.state === "expanding"));
+  const faded = anyExpanded && !inExpandedStack;
+  item.lastHighlightState = selected ? "selected" : hovered ? "hovered" : faded ? "faded" : undefined;
+  const baseColor = item.baseIconTint || item.baseColor;
+  const fadedColor = baseColor?.withAlpha ? baseColor.withAlpha(0.4 * baseColor.alpha) : baseColor;
+  const fadedOutline = item.baseOutlineColor?.withAlpha ? item.baseOutlineColor.withAlpha(0.4 * item.baseOutlineColor.alpha) : item.baseOutlineColor;
   if (item.kind === "billboard") {
     item.primitive.scale = selected ? item.baseScale * 1.4 : hovered ? item.baseScale * 1.2 : item.baseScale;
     item.primitive.color = selected
       ? Cesium.Color.fromCssColorString("#00fff7")
       : hovered
         ? Cesium.Color.YELLOW
-        : item.baseIconTint || item.baseColor;
+        : faded
+          ? fadedColor
+          : baseColor;
   } else {
     item.primitive.pixelSize = selected ? item.baseSize * 2.0 : hovered ? item.baseSize * 1.5 : item.baseSize;
     item.primitive.outlineWidth = selected ? 3 : hovered ? 2 : item.baseOutlineWidth;
@@ -242,12 +252,16 @@ function applyPrimitiveHighlight(item, key) {
       ? Cesium.Color.fromCssColorString("#00fff7")
       : hovered
         ? Cesium.Color.YELLOW
-        : item.baseOutlineColor;
+        : faded
+          ? fadedOutline
+          : item.baseOutlineColor;
     item.primitive.color = selected
       ? Cesium.Color.fromCssColorString("#00fff7")
       : hovered
         ? Cesium.Color.YELLOW
-        : item.baseColor;
+        : faded
+          ? fadedColor
+          : item.baseColor;
   }
 
   const showLabel = selected || hovered;
@@ -641,6 +655,11 @@ function tickStackAnimation() {
       }
     }
     if (stack.children.length > 1) manageHubBillboard(stack);
+  }
+  const anyExpandedNow = Array.from(stacks.values()).some((stack) => stack.state === "expanded" || stack.state === "expanding");
+  if (lastAnyExpandedForFade !== anyExpandedNow) {
+    lastAnyExpandedForFade = anyExpandedNow;
+    refreshHighlights();
   }
   return Array.from(stacks.values()).some((stack) => stack.state === "expanding" || stack.state === "collapsing");
 }

@@ -539,6 +539,23 @@ def miso_ancillary_price_source():
     )
 
 
+def miso_renewable_generation_source():
+    return contextualize(
+        manifest(
+            "earth.miso-renewable-generation-forecast", "MISO Renewable Generation Forecast",
+            "Official MISO hourly actual and forecast wind and solar generation with operating-day output key levels, forecast-error analytics, renewable variability states, and market-structure analysis for power and natural-gas trading.",
+            "energy", "https://public-api.misoenergy.org/api/WindSolar/GetCombined", "miso-renewable-generation", 300000,
+            "#fb923c", 2,
+            headers={"user-agent": "Mozilla/5.0", "accept": "application/json"},
+            homepage="https://www.misoenergy.org/markets-and-operations/rtdataapis/",
+            license_name="MISO public market data",
+        ),
+        "MISO renewable generation fleet", 41.878, -87.630, "power-markets", "energy",
+        ["power", "electricity", "wind", "solar", "renewables", "forecast-error", "natural-gas", "power-volatility", "energy-trading"],
+        ["earth.miso-real-time-power-prices", "earth.miso-generation-fuel-mix", "earth.miso-ancillary-service-prices", "earth.spp-real-time-power-prices", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def spp_power_price_source():
     return contextualize(
         manifest(
@@ -1226,6 +1243,7 @@ NEWS_AND_TRADING_SOURCES.append(miso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(miso_generation_mix_source())
 NEWS_AND_TRADING_SOURCES.append(spp_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(miso_ancillary_price_source())
+NEWS_AND_TRADING_SOURCES.append(miso_renewable_generation_source())
 
 
 

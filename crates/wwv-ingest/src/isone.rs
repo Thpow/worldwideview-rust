@@ -1700,6 +1700,203 @@ pub fn parse_isone_dayahead_lmp(
     entities
 }
 
+#[derive(Clone)]
+struct FuelMixRow {
+    timestamp: DateTime<Utc>,
+    category: String,
+    rollup: String,
+    generation_mw: f64,
+    marginal: bool,
+}
+
+pub fn parse_isone_dispatch_fuel_mix(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(text) = std::str::from_utf8(bytes) else {
+        return vec![];
+    };
+    let mut rows = Vec::new();
+    for line in text.lines() {
+        if !line.starts_with("D,") && !line.starts_with("\"D\",") {
+            continue;
+        }
+        let fields = line
+            .split(',')
+            .map(|value| value.trim().trim_matches('"').trim())
+            .collect::<Vec<_>>();
+        if fields.len() < 6 {
+            continue;
+        }
+        let Some(timestamp) =
+            parse_eastern_time_fold(&format!("{} {}", fields[1], fields[2]), false)
+        else {
+            continue;
+        };
+        let Some(generation_mw) = number(fields.get(5).copied()) else {
+            continue;
+        };
+        rows.push(FuelMixRow {
+            timestamp,
+            category: fields[3].to_owned(),
+            rollup: fields[4].to_owned(),
+            generation_mw,
+            marginal: fields[6].eq_ignore_ascii_case("yes"),
+        });
+    }
+    let Some(latest_timestamp) = rows.iter().map(|row| row.timestamp).max() else {
+        return vec![];
+    };
+    let mut by_category: HashMap<String, Vec<FuelMixRow>> = HashMap::new();
+    for row in rows {
+        by_category
+            .entry(row.category.clone())
+            .or_default()
+            .push(row);
+    }
+    let latest_total_mw = by_category
+        .values()
+        .filter_map(|series| {
+            series
+                .iter()
+                .find(|row| row.timestamp == latest_timestamp)
+                .map(|row| row.generation_mw)
+        })
+        .sum::<f64>();
+    let marginal_categories = by_category
+        .values()
+        .filter_map(|series| {
+            series
+                .iter()
+                .find(|row| row.timestamp == latest_timestamp)
+                .filter(|row| row.marginal)
+                .map(|row| row.category.clone())
+        })
+        .collect::<Vec<_>>();
+    let mut categories = by_category.keys().cloned().collect::<Vec<_>>();
+    categories.sort();
+    let mut entities = Vec::new();
+    for category in categories.into_iter().take(limit) {
+        let Some(series) = by_category.get_mut(&category) else {
+            continue;
+        };
+        series.sort_by_key(|row| row.timestamp);
+        let Some(latest) = series
+            .iter()
+            .find(|row| row.timestamp == latest_timestamp)
+            .cloned()
+        else {
+            continue;
+        };
+        let values = series
+            .iter()
+            .map(|row| row.generation_mw)
+            .collect::<Vec<_>>();
+        let low = values.iter().copied().reduce(f64::min);
+        let high = values.iter().copied().reduce(f64::max);
+        let midpoint = low.zip(high).map(|(low, high)| (low + high) / 2.0);
+        let average =
+            (!values.is_empty()).then_some(values.iter().sum::<f64>() / values.len() as f64);
+        let share = (latest_total_mw > 0.0).then_some(latest.generation_mw / latest_total_mw);
+        let deviation_from_average = average.map(|average| latest.generation_mw - average);
+        let range_position = low.zip(high).and_then(|(low, high)| {
+            let range = high - low;
+            (range > 0.0).then_some((latest.generation_mw - low) / range)
+        });
+        let hour_change = series
+            .iter()
+            .rev()
+            .find(|row| latest.timestamp - row.timestamp >= chrono::Duration::minutes(55))
+            .map(|row| latest.generation_mw - row.generation_mw);
+        let trend_state = if latest.marginal {
+            "marginal-setting-fuel"
+        } else if hour_change.is_some_and(|change| change >= 250.0) {
+            "rising-output"
+        } else if hour_change.is_some_and(|change| change <= -250.0) {
+            "falling-output"
+        } else {
+            "stable-output"
+        };
+        let mut entity = entity_with_context(
+            format!(
+                "isone-dispatch-fuel-mix-{}",
+                category.to_ascii_lowercase().replace(' ', "-")
+            ),
+            plugin_id,
+            context,
+            latest.timestamp,
+            format!("ISO-NE {} Dispatch Fuel Mix", category),
+        );
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-generation"));
+        properties.insert("market".into(), json!("ISO-NE generation fuel mix"));
+        properties.insert("fuelCategory".into(), json!(category));
+        properties.insert("fuelCategoryRollup".into(), json!(latest.rollup));
+        properties.insert("latestGenerationMw".into(), json!(latest.generation_mw));
+        properties.insert("latestTotalGenerationMw".into(), json!(latest_total_mw));
+        properties.insert("latestGenerationShare".into(), json!(share));
+        properties.insert("operatingDayLowMw".into(), json!(low));
+        properties.insert("operatingDayHighMw".into(), json!(high));
+        properties.insert("operatingDayMidpointMw".into(), json!(midpoint));
+        properties.insert("operatingDayAverageMw".into(), json!(average));
+        properties.insert(
+            "deviationFromOperatingDayAverageMw".into(),
+            json!(deviation_from_average),
+        );
+        properties.insert("operatingDayRangePosition".into(), json!(range_position));
+        properties.insert("oneHourGenerationChangeMw".into(), json!(hour_change));
+        properties.insert("marginal".into(), json!(latest.marginal));
+        properties.insert("marginalCategories".into(), json!(marginal_categories));
+        properties.insert("trendState".into(), json!(trend_state));
+        properties.insert("keyLevels".into(), json!([
+            {"type":"operating-day-low","label":"Operating-day output low","value":low,"unit":"MW"},
+            {"type":"operating-day-midpoint","label":"Operating-day output midpoint","value":midpoint,"unit":"MW"},
+            {"type":"operating-day-average","label":"Operating-day output average","value":average,"unit":"MW"},
+            {"type":"latest-output","label":"Latest dispatch output","value":latest.generation_mw,"unit":"MW"},
+            {"type":"operating-day-high","label":"Operating-day output high","value":high,"unit":"MW"}
+        ]));
+        properties.insert("marketStructureAnalysis".into(), json!({
+            "alias":"MSA","scope":"ISO-NE dispatch fuel mix by fuel category","trendState":trend_state,
+            "supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"rangePosition":range_position,
+            "latestGenerationShare":share,"oneHourGenerationChangeMw":hour_change,"marginal":latest.marginal,
+            "interpretation":"Fuel-level dispatch share, marginal status, and operating-day positioning frame power-price formation, natural-gas demand, renewable curtailment risk, and grid stress. Dispatch fuel mix is operational telemetry rather than metered settlement output."
+        }));
+        properties.insert("timestampMeaning".into(), json!("ISO-NE dispatch fuel-mix local timestamps are America/New_York operational timestamps converted to UTC."));
+        properties.insert("locationName".into(), json!(context.anchor_label));
+        properties.insert("locationType".into(), json!("power-generation-fuel-mix"));
+        properties.insert("isEventLocation".into(), json!(false));
+        properties.insert("geographicMeaning".into(), json!("Entity is anchored to the ISO-NE market operations area because dispatch fuel mix is a system-level aggregate."));
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:isone-power"));
+            keys.push(json!("market:us-energy"));
+            keys.push(json!(format!(
+                "fuel:{}",
+                category.to_ascii_lowercase().replace(' ', "-")
+            )));
+            if category.eq_ignore_ascii_case("natural gas") {
+                keys.push(json!("commodity:natural-gas"));
+            }
+            if latest.rollup.eq_ignore_ascii_case("renewables") {
+                keys.push(json!("theme:renewable-generation"));
+            }
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1809,6 +2006,27 @@ T,5 lines
             entities[0].timestamp.to_rfc3339(),
             "2026-11-01T08:00:00+00:00"
         );
+    }
+
+    #[test]
+    fn parses_latest_dispatch_fuel_mix_by_category() {
+        let payload = br#""C","Dispatch Fuel Mix Report"
+"H","Date","Time","Fuel Category","Fuel Category Rollup","Gen Mw","Marginal Flag"
+"D","11/28/2026","16:44:30","Natural Gas","Natural Gas",3848,"Yes"
+"D","11/28/2026","16:44:30","Wind","Renewables",1709,"No"
+"D","11/28/2026","16:39:30","Natural Gas","Natural Gas",3800,"Yes"
+"D","11/28/2026","16:39:30","Wind","Renewables",1600,"No"
+"#;
+        let entities = parse_isone_dispatch_fuel_mix(payload, "test", &ctx(), 10);
+        assert_eq!(entities.len(), 2);
+        let gas = entities
+            .iter()
+            .find(|entity| entity.properties["fuelCategory"] == json!("Natural Gas"))
+            .unwrap();
+        assert_eq!(gas.properties["latestGenerationMw"], json!(3848.0));
+        assert_eq!(gas.properties["marginal"], json!(true));
+        assert_eq!(gas.properties["operatingDayLowMw"], json!(3800.0));
+        assert_eq!(gas.timestamp.to_rfc3339(), "2026-11-28T21:44:30+00:00");
     }
 
     #[test]

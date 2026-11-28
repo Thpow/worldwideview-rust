@@ -440,6 +440,7 @@ impl EntitySource for HttpSource {
             || format == "isone-zonal-load"
             || format == "isone-dayahead-demand"
             || format == "isone-dayahead-lmp"
+            || format == "isone-dispatch-fuel-mix"
         {
             self.fetch_isone_csv_bytes().await?
         } else if format == "nyiso-lbmp" && self.url.contains("{nyiso-date}") {

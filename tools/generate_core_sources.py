@@ -675,6 +675,23 @@ def isone_dayahead_lmp_source():
     )
 
 
+def isone_dispatch_fuel_mix_source():
+    return contextualize(
+        manifest(
+            "earth.isone-dispatch-fuel-mix", "ISO-NE Dispatch Fuel Mix",
+            "Official ISO New England dispatch fuel mix by fuel category with marginal-fuel status, generation shares, operating-day key levels, hourly output changes, renewable/gas correlation metadata, and market-structure analysis for power and natural-gas trading.",
+            "energy", "https://www.iso-ne.com/transform/csv/genfuelmix?start={isone-eastern-date}", "isone-dispatch-fuel-mix", 300000,
+            "#f97316", 12,
+            headers={"accept": "text/csv,*/*"},
+            homepage="https://www.iso-ne.com/isoexpress/web/reports/operations",
+            license_name="ISO New England public market data",
+        ),
+        "ISO-NE generation operations", 42.360, -71.060, "power-markets", "energy",
+        ["power", "electricity", "fuel-mix", "natural-gas", "renewables", "generation", "iso-ne", "energy-trading"],
+        ["earth.isone-real-time-power-prices", "earth.isone-real-time-system-load", "earth.isone-dayahead-cleared-demand", "earth.eia-weekly-natural-gas-storage", "earth.gdelt-global-news-events"],
+    )
+
+
 def miso_area_control_error_source():
     return contextualize(
         manifest(
@@ -1496,6 +1513,7 @@ NEWS_AND_TRADING_SOURCES.append(isone_fiveminute_system_load_source())
 NEWS_AND_TRADING_SOURCES.append(isone_zonal_load_source())
 NEWS_AND_TRADING_SOURCES.append(isone_dayahead_demand_source())
 NEWS_AND_TRADING_SOURCES.append(isone_dayahead_lmp_source())
+NEWS_AND_TRADING_SOURCES.append(isone_dispatch_fuel_mix_source())
 
 
 

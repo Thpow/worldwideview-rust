@@ -958,16 +958,10 @@ pub fn parse_ercot_dc_tie_flows(
         .cloned()
         .unwrap_or_default();
     let profiles = [
-        ("dcE", "east-dc-tie", "East DC Tie", 32.40, -94.05),
-        ("dcN", "north-dc-tie", "North DC Tie", 33.90, -96.80),
-        ("dcL", "laredo-dc-tie", "Laredo DC Tie", 27.50, -99.50),
-        (
-            "dcR",
-            "rio-grande-dc-tie",
-            "Rio Grande DC Tie",
-            25.90,
-            -97.50,
-        ),
+        ("dcE", "welsh-dc-tie", "Welsh DC Tie", 33.0553, -94.8418),
+        ("dcN", "north-dc-tie", "North DC Tie", 34.1302, -99.1424),
+        ("dcL", "laredo-dc-tie", "Laredo DC Tie", 27.5035, -99.5075),
+        ("dcR", "railroad-dc-tie", "Railroad DC Tie", 26.2159, -98.3253),
     ];
     let mut entities = Vec::new();
     for (key, slug_name, label, lat, lon) in profiles.into_iter().take(limit) {

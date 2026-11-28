@@ -1,12 +1,16 @@
 use crate::marketplace_routes::{marketplace_cors, marketplace_plugin_ticket};
 use crate::rate_limit::{enforce_rate_limit, key_verify_limiter};
 use crate::state::AppState;
+use aes_gcm::{aead::Aead, Aes256Gcm, KeyInit, Nonce};
 use axum::extract::State;
 use axum::http::{header, HeaderMap, StatusCode};
 use axum::response::Json;
 use axum::routing::{get, post};
 use axum::{middleware, Router};
+use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine as _};
 use chrono::{Duration, Utc};
+use ed25519_dalek::{Signer, SigningKey};
+use rand::RngCore;
 use serde::Deserialize;
 use serde_json::{json, Value};
 use uuid::Uuid;
@@ -207,6 +211,222 @@ pub async fn authenticate_request(
         .map(|auth| (auth.user_id, Some(auth.key_id)))
 }
 
+fn base64url(data: &[u8]) -> String {
+    URL_SAFE_NO_PAD.encode(data)
+}
+
+fn encrypt_jwk_private(plaintext: &str) -> Result<String, String> {
+    let master = std::env::var("ENCRYPTION_MASTER_KEY")
+        .map_err(|_| "ENCRYPTION_MASTER_KEY env var is required".to_owned())?;
+    let mut salt = [0u8; 16];
+    let mut nonce_bytes = [0u8; 12];
+    rand::rng().fill_bytes(&mut salt);
+    rand::rng().fill_bytes(&mut nonce_bytes);
+    let mut key = [0u8; 32];
+    pbkdf2::pbkdf2_hmac::<sha2::Sha256>(master.as_bytes(), &salt, 100_000, &mut key);
+    let cipher = Aes256Gcm::new_from_slice(&key).map_err(|_| "invalid encryption key")?;
+    let ciphertext = cipher
+        .encrypt(Nonce::from_slice(&nonce_bytes), plaintext.as_bytes())
+        .map_err(|_| "encryption failed")?;
+    Ok(json!({
+        "salt":base64url(&salt),
+        "nonce":base64url(&nonce_bytes),
+        "ciphertext":base64url(&ciphertext),
+    })
+    .to_string())
+}
+
+fn decrypt_jwk_private(stored: &str) -> Result<String, String> {
+    let envelope: Value =
+        serde_json::from_str(stored).map_err(|_| "invalid private key envelope")?;
+    let master = std::env::var("ENCRYPTION_MASTER_KEY")
+        .map_err(|_| "ENCRYPTION_MASTER_KEY env var is required".to_owned())?;
+    let salt = URL_SAFE_NO_PAD
+        .decode(
+            envelope
+                .get("salt")
+                .and_then(Value::as_str)
+                .unwrap_or_default(),
+        )
+        .map_err(|_| "invalid salt")?;
+    let nonce_bytes = URL_SAFE_NO_PAD
+        .decode(
+            envelope
+                .get("nonce")
+                .and_then(Value::as_str)
+                .unwrap_or_default(),
+        )
+        .map_err(|_| "invalid nonce")?;
+    let ciphertext = URL_SAFE_NO_PAD
+        .decode(
+            envelope
+                .get("ciphertext")
+                .and_then(Value::as_str)
+                .unwrap_or_default(),
+        )
+        .map_err(|_| "invalid ciphertext")?;
+    let mut key = [0u8; 32];
+    pbkdf2::pbkdf2_hmac::<sha2::Sha256>(master.as_bytes(), &salt, 100_000, &mut key);
+    let cipher = Aes256Gcm::new_from_slice(&key).map_err(|_| "invalid encryption key")?;
+    let plaintext = cipher
+        .decrypt(Nonce::from_slice(&nonce_bytes), ciphertext.as_ref())
+        .map_err(|_| "decryption failed")?;
+    String::from_utf8(plaintext).map_err(|_| "invalid utf8".to_owned())
+}
+
+async fn ensure_jwks_key(
+    pool: &sqlx::PgPool,
+) -> Result<(String, Value, SigningKey), (StatusCode, Json<Value>)> {
+    let row: Option<(String, String, String)> = sqlx::query_as(
+        r#"SELECT id,"publicKey","privateKey" FROM jwks WHERE "expiresAt" IS NULL OR "expiresAt" > now() ORDER BY "createdAt" DESC LIMIT 1"#,
+    )
+    .fetch_optional(pool)
+    .await
+    .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "JWKS_LOOKUP_FAILED", &err.to_string()))?;
+    let (kid, public_text, private_text) = if let Some(row) = row {
+        row
+    } else {
+        let mut seed = [0u8; 32];
+        rand::rng().fill_bytes(&mut seed);
+        let signing = SigningKey::from_bytes(&seed);
+        let verifying = signing.verifying_key();
+        let kid = Uuid::new_v4().to_string();
+        let x = base64url(&verifying.to_bytes());
+        let d = base64url(&seed);
+        let public_jwk =
+            json!({"kty":"OKP","kid":kid,"use":"sig","alg":"EdDSA","crv":"Ed25519","x":x});
+        let private_jwk =
+            json!({"kty":"OKP","kid":kid,"use":"sig","alg":"EdDSA","crv":"Ed25519","x":x,"d":d});
+        let encrypted = encrypt_jwk_private(&private_jwk.to_string()).map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "JWKS_ENCRYPTION_FAILED",
+                &err,
+            )
+        })?;
+        sqlx::query(r#"INSERT INTO jwks (id,"publicKey","privateKey") VALUES ($1,$2,$3)"#)
+            .bind(&kid)
+            .bind(public_jwk.to_string())
+            .bind(encrypted.clone())
+            .execute(pool)
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "JWKS_CREATE_FAILED",
+                    &err.to_string(),
+                )
+            })?;
+        (kid, public_jwk.to_string(), encrypted)
+    };
+    let public: Value = serde_json::from_str(&public_text).map_err(|_| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "JWKS_INVALID",
+            "invalid public key",
+        )
+    })?;
+    let private_text = decrypt_jwk_private(&private_text).map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "JWKS_DECRYPTION_FAILED",
+            &err,
+        )
+    })?;
+    let private: Value = serde_json::from_str(&private_text).map_err(|_| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "JWKS_INVALID",
+            "invalid private key",
+        )
+    })?;
+    let private_bytes = URL_SAFE_NO_PAD
+        .decode(private.get("d").and_then(Value::as_str).unwrap_or_default())
+        .map_err(|_| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "JWKS_INVALID",
+                "invalid private key bytes",
+            )
+        })?;
+    let seed: [u8; 32] = private_bytes.try_into().map_err(|_| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "JWKS_INVALID",
+            "invalid private key length",
+        )
+    })?;
+    Ok((kid, public, SigningKey::from_bytes(&seed)))
+}
+
+fn sign_eddsa_jwt(signing_key: &SigningKey, kid: &str, payload: Value) -> Result<String, String> {
+    let header = json!({"alg":"EdDSA","kid":kid,"typ":"JWT"});
+    let input = format!(
+        "{}.{}",
+        base64url(header.to_string().as_bytes()),
+        base64url(payload.to_string().as_bytes())
+    );
+    let signature = signing_key.sign(input.as_bytes());
+    Ok(format!("{}.{}", input, base64url(&signature.to_bytes())))
+}
+
+fn jwt_base_url() -> String {
+    std::env::var("NEXT_PUBLIC_APP_URL")
+        .or_else(|_| std::env::var("BETTER_AUTH_URL"))
+        .unwrap_or_default()
+}
+
+async fn get_jwks(State(state): State<AppState>) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let db = database(&state)?;
+    ensure_jwks_key(db.pool()).await?;
+    let rows: Vec<(String,)> = sqlx::query_as(
+        r#"SELECT "publicKey" FROM jwks WHERE "expiresAt" IS NULL OR "expiresAt" > now() ORDER BY "createdAt" DESC"#,
+    )
+    .fetch_all(db.pool())
+    .await
+    .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "JWKS_LOOKUP_FAILED", &err.to_string()))?;
+    let keys = rows
+        .into_iter()
+        .filter_map(|(public,)| serde_json::from_str::<Value>(&public).ok())
+        .collect::<Vec<_>>();
+    Ok(Json(json!({"keys":keys})))
+}
+
+async fn get_auth_jwt(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let db = database(&state)?;
+    let Some(token) = cookie_value(&headers, "better-auth.session_token") else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let Some(user) = get_session_user(db.pool(), &token).await.ok().flatten() else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let (kid, _public, signing_key) = ensure_jwks_key(db.pool()).await?;
+    let now = Utc::now().timestamp();
+    let base = jwt_base_url();
+    let mut payload = serde_json::to_value(&user).unwrap_or_else(|_| json!({}));
+    payload["iat"] = json!(now);
+    payload["sub"] = json!(user.id);
+    payload["exp"] = json!(now + 15 * 60);
+    if !base.is_empty() {
+        payload["iss"] = json!(base);
+        payload["aud"] = json!(base);
+    }
+    let token = sign_eddsa_jwt(&signing_key, &kid, payload)
+        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "JWT_SIGN_FAILED", &err))?;
+    Ok(Json(json!({"token":token})))
+}
+
 async fn setup_status(
     State(state): State<AppState>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
@@ -375,6 +595,8 @@ pub fn auth_router() -> Router<AppState> {
         .route("/api/ba/get-session", get(get_session))
         .route("/api/ba/sign-out", post(sign_out))
         .route("/api/ba/session", get(get_session))
+        .route("/api/ba/jwks", get(get_jwks))
+        .route("/api/ba/token", get(get_auth_jwt))
         .route(
             "/api/auth/setup-status",
             get(setup_status)

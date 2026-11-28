@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """End-to-end email auth smoke against a running PostgreSQL-backed wwv-server."""
-import argparse,http.cookiejar,json,sys,time,urllib.error,urllib.request
+import argparse,base64,http.cookiejar,json,sys,time,urllib.error,urllib.request
 p=argparse.ArgumentParser();p.add_argument('--url',default='http://127.0.0.1:18099');a=p.parse_args()
 jar=http.cookiejar.CookieJar();op=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
 def req(path,method='GET',body=None):
@@ -18,6 +18,13 @@ email=f'wwv-smoke-{int(time.time()*1000)}@example.com';password='Sm0ke-Trail-923
 s,b=req('/api/ba/sign-up/email','POST',{'name':'Smoke Test','email':email,'password':password});check('email sign-up creates session',s==200 and b.get('user',{}).get('email')==email and len(jar)>0,f'status={s}')
 s,b=req('/api/ba/session');check('session endpoint returns user',s==200 and b and b.get('user',{}).get('email')==email,f'status={s}')
 s,b=req('/api/v1/entities/search?q=quake');check('authenticated entity search authorized',s==200 and isinstance(b,dict),f'status={s}')
+s,b=req('/api/ba/jwks');check('jwks endpoint lazily exposes ed25519 key',s==200 and len(b.get('keys',[]))>0 and b['keys'][0].get('kty')=='OKP' and b['keys'][0].get('alg')=='EdDSA',f'status={s}')
+s,b=req('/api/ba/token');check('jwt token endpoint issues signed token',s==200 and len(b.get('token','').split('.'))==3,f'status={s}')
+if s==200 and b.get('token'):
+ try:
+  header=json.loads(base64.urlsafe_b64decode(b['token'].split('.')[0]+'=='))
+  check('jwt header uses eddsa key id',header.get('alg')=='EdDSA' and bool(header.get('kid')),str(header))
+ except Exception as e:check('jwt header uses eddsa key id',False,str(e))
 s,b=req('/api/ba/sign-out','POST',{});check('sign-out succeeds',s==200 and b.get('success') is True,f'status={s}')
 s,b=req('/api/ba/session');check('sign-out invalidates session',s==200 and b is None,f'status={s}')
 s,b=req('/api/v1/entities/search?q=quake');check('protected API rejects signed-out session',s==401,f'status={s}')

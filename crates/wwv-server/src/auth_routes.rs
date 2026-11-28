@@ -1748,6 +1748,448 @@ async fn set_active_organization(
     ))
 }
 
+async fn active_organization_id(pool: &sqlx::PgPool, token: &str) -> Option<String> {
+    sqlx::query_scalar::<_, Option<String>>(
+        r#"SELECT "activeOrganizationId" FROM session WHERE token=$1 AND "expiresAt" > now()"#,
+    )
+    .bind(token)
+    .fetch_optional(pool)
+    .await
+    .ok()
+    .flatten()
+    .flatten()
+}
+
+async fn organization_member_role(
+    pool: &sqlx::PgPool,
+    organization_id: &str,
+    user_id: &str,
+) -> Option<String> {
+    sqlx::query_scalar::<_, String>(
+        r#"SELECT role FROM member WHERE "organizationId"=$1 AND "userId"=$2"#,
+    )
+    .bind(organization_id)
+    .bind(user_id)
+    .fetch_optional(pool)
+    .await
+    .ok()
+    .flatten()
+}
+
+async fn organization_row_by_id(pool: &sqlx::PgPool, organization_id: &str) -> Option<Value> {
+    let row: Option<(
+        String,
+        String,
+        String,
+        Option<String>,
+        Option<String>,
+        chrono::DateTime<Utc>,
+    )> = sqlx::query_as(
+        r#"SELECT id,name,slug,logo,metadata,"createdAt" FROM organization WHERE id=$1"#,
+    )
+    .bind(organization_id)
+    .fetch_optional(pool)
+    .await
+    .ok()?;
+    row.map(|row| organization_json(row.0, row.1, row.2, row.3, row.4, row.5))
+}
+
+async fn resolve_organization_id(
+    pool: &sqlx::PgPool,
+    token: &str,
+    query_id: Option<&str>,
+    query_slug: Option<&str>,
+) -> Result<Option<String>, (StatusCode, Json<Value>)> {
+    if let Some(id) = query_id.filter(|id| !id.is_empty()) {
+        return Ok(Some(id.to_owned()));
+    }
+    if let Some(slug) = query_slug.filter(|slug| !slug.is_empty()) {
+        let id: Option<String> = sqlx::query_scalar("SELECT id FROM organization WHERE slug=$1")
+            .bind(slug)
+            .fetch_optional(pool)
+            .await
+            .map_err(|err| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "ORGANIZATION_LOOKUP_FAILED",
+                    &err.to_string(),
+                )
+            })?;
+        return Ok(id);
+    }
+    Ok(active_organization_id(pool, token).await)
+}
+
+async fn organization_session_context(
+    state: &AppState,
+    headers: &HeaderMap,
+) -> Result<(String, String, wwv_persistence::Database), (StatusCode, Json<Value>)> {
+    let Some(user_id) = authenticate_session(state, headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let Some(token) = session_token_from_headers(headers, state.secure_cookies) else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    Ok((user_id, token, database(state)?.clone()))
+}
+
+async fn get_organization(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (user_id, token, db) = organization_session_context(&state, &headers).await?;
+    let Some(organization_id) = resolve_organization_id(
+        db.pool(),
+        &token,
+        query.get("organizationId").map(String::as_str),
+        query.get("organizationSlug").map(String::as_str),
+    )
+    .await?
+    else {
+        return Ok(Json(Value::Null));
+    };
+    if organization_member_role(db.pool(), &organization_id, &user_id)
+        .await
+        .is_none()
+    {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "USER_IS_NOT_A_MEMBER_OF_THE_ORGANIZATION",
+            "User is not a member of the organization",
+        ));
+    }
+    Ok(Json(
+        organization_row_by_id(db.pool(), &organization_id)
+            .await
+            .unwrap_or(Value::Null),
+    ))
+}
+
+async fn organization_members_json(
+    pool: &sqlx::PgPool,
+    organization_id: &str,
+) -> Result<Vec<Value>, (StatusCode, Json<Value>)> {
+    let rows: Vec<(String, String, String, String, chrono::DateTime<Utc>, String, String, Option<String>)> = sqlx::query_as(
+        r#"SELECT m.id,m."organizationId",m."userId",m.role,m."createdAt",u.name,u.email,u.image FROM member m JOIN "user" u ON u.id=m."userId" WHERE m."organizationId"=$1 ORDER BY m."createdAt" ASC"#,
+    )
+    .bind(organization_id)
+    .fetch_all(pool)
+    .await
+    .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "MEMBER_LIST_FAILED", &err.to_string()))?;
+    Ok(rows
+        .into_iter()
+        .map(|(id, org, user, role, created, name, email, image)| {
+            json!({
+                "id":id,"organizationId":org,"userId":user,"role":role,"createdAt":created,
+                "user":{"id":user,"name":name,"email":email,"image":image}
+            })
+        })
+        .collect())
+}
+
+async fn get_full_organization(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (user_id, token, db) = organization_session_context(&state, &headers).await?;
+    let Some(organization_id) = resolve_organization_id(
+        db.pool(),
+        &token,
+        query.get("organizationId").map(String::as_str),
+        query.get("organizationSlug").map(String::as_str),
+    )
+    .await?
+    else {
+        return Ok(Json(Value::Null));
+    };
+    if organization_member_role(db.pool(), &organization_id, &user_id)
+        .await
+        .is_none()
+    {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "USER_IS_NOT_A_MEMBER_OF_THE_ORGANIZATION",
+            "User is not a member of the organization",
+        ));
+    }
+    let mut organization = organization_row_by_id(db.pool(), &organization_id)
+        .await
+        .unwrap_or(Value::Null);
+    if organization.is_object() {
+        organization["members"] =
+            Value::Array(organization_members_json(db.pool(), &organization_id).await?);
+        organization["invitations"] = json!([]);
+    }
+    Ok(Json(organization))
+}
+
+async fn list_organization_members(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (user_id, token, db) = organization_session_context(&state, &headers).await?;
+    let Some(organization_id) = resolve_organization_id(
+        db.pool(),
+        &token,
+        query.get("organizationId").map(String::as_str),
+        query.get("organizationSlug").map(String::as_str),
+    )
+    .await?
+    else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "NO_ACTIVE_ORGANIZATION",
+            "No active organization",
+        ));
+    };
+    if organization_member_role(db.pool(), &organization_id, &user_id)
+        .await
+        .is_none()
+    {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "USER_IS_NOT_A_MEMBER_OF_THE_ORGANIZATION",
+            "User is not a member of the organization",
+        ));
+    }
+    let members = organization_members_json(db.pool(), &organization_id).await?;
+    Ok(Json(json!({"members":members,"total":members.len()})))
+}
+
+fn organization_admin_role(role: &str) -> bool {
+    role.split(',')
+        .any(|part| matches!(part.trim(), "owner" | "admin"))
+}
+
+async fn update_organization(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (user_id, token, db) = organization_session_context(&state, &headers).await?;
+    let Some(organization_id) = resolve_organization_id(
+        db.pool(),
+        &token,
+        body.get("organizationId").and_then(Value::as_str),
+        None,
+    )
+    .await?
+    else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "ORGANIZATION_NOT_FOUND",
+            "Organization not found",
+        ));
+    };
+    let Some(role) = organization_member_role(db.pool(), &organization_id, &user_id).await else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "USER_IS_NOT_A_MEMBER_OF_THE_ORGANIZATION",
+            "User is not a member of the organization",
+        ));
+    };
+    if !organization_admin_role(&role) {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "YOU_ARE_NOT_ALLOWED_TO_UPDATE_THIS_ORGANIZATION",
+            "You are not allowed to update this organization",
+        ));
+    }
+    let data = body.get("data").cloned().unwrap_or_else(|| json!({}));
+    if let Some(slug) = data.get("slug").and_then(Value::as_str) {
+        let collision: Option<String> =
+            sqlx::query_scalar("SELECT id FROM organization WHERE slug=$1 AND id<>$2")
+                .bind(slug)
+                .bind(&organization_id)
+                .fetch_optional(db.pool())
+                .await
+                .map_err(|err| {
+                    error(
+                        StatusCode::INTERNAL_SERVER_ERROR,
+                        "ORGANIZATION_LOOKUP_FAILED",
+                        &err.to_string(),
+                    )
+                })?;
+        if collision.is_some() {
+            return Err(error(
+                StatusCode::BAD_REQUEST,
+                "ORGANIZATION_SLUG_ALREADY_TAKEN",
+                "Organization slug is already taken",
+            ));
+        }
+    }
+    if let Some(name) = data.get("name").and_then(Value::as_str) {
+        sqlx::query("UPDATE organization SET name=$1 WHERE id=$2")
+            .bind(name)
+            .bind(&organization_id)
+            .execute(db.pool())
+            .await
+            .ok();
+    }
+    if let Some(slug) = data.get("slug").and_then(Value::as_str) {
+        sqlx::query("UPDATE organization SET slug=$1 WHERE id=$2")
+            .bind(slug)
+            .bind(&organization_id)
+            .execute(db.pool())
+            .await
+            .ok();
+    }
+    if data.get("logo").is_some() {
+        sqlx::query("UPDATE organization SET logo=$1 WHERE id=$2")
+            .bind(data.get("logo").and_then(Value::as_str))
+            .bind(&organization_id)
+            .execute(db.pool())
+            .await
+            .ok();
+    }
+    if data.get("metadata").is_some() {
+        sqlx::query("UPDATE organization SET metadata=$1 WHERE id=$2")
+            .bind(data.get("metadata").map(Value::to_string))
+            .bind(&organization_id)
+            .execute(db.pool())
+            .await
+            .ok();
+    }
+    Ok(Json(
+        organization_row_by_id(db.pool(), &organization_id)
+            .await
+            .unwrap_or(Value::Null),
+    ))
+}
+
+async fn delete_organization(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (user_id, token, db) = organization_session_context(&state, &headers).await?;
+    let Some(organization_id) = body.get("organizationId").and_then(Value::as_str) else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "ORGANIZATION_NOT_FOUND",
+            "Organization not found",
+        ));
+    };
+    let Some(role) = organization_member_role(db.pool(), organization_id, &user_id).await else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "USER_IS_NOT_A_MEMBER_OF_THE_ORGANIZATION",
+            "User is not a member of the organization",
+        ));
+    };
+    if !role.split(',').any(|part| part.trim() == "owner") {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "YOU_ARE_NOT_ALLOWED_TO_DELETE_THIS_ORGANIZATION",
+            "You are not allowed to delete this organization",
+        ));
+    }
+    let organization = organization_row_by_id(db.pool(), organization_id)
+        .await
+        .unwrap_or(Value::Null);
+    sqlx::query(r#"DELETE FROM invitation WHERE "organizationId"=$1"#)
+        .bind(organization_id)
+        .execute(db.pool())
+        .await
+        .ok();
+    sqlx::query(r#"DELETE FROM member WHERE "organizationId"=$1"#)
+        .bind(organization_id)
+        .execute(db.pool())
+        .await
+        .ok();
+    sqlx::query("DELETE FROM organization WHERE id=$1")
+        .bind(organization_id)
+        .execute(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "ORGANIZATION_DELETE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    if active_organization_id(db.pool(), &token).await.as_deref() == Some(organization_id) {
+        sqlx::query(r#"UPDATE session SET "activeOrganizationId"=NULL WHERE token=$1"#)
+            .bind(&token)
+            .execute(db.pool())
+            .await
+            .ok();
+    }
+    Ok(Json(organization))
+}
+
+async fn leave_organization(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let (user_id, token, db) = organization_session_context(&state, &headers).await?;
+    let Some(organization_id) = resolve_organization_id(
+        db.pool(),
+        &token,
+        body.get("organizationId").and_then(Value::as_str),
+        None,
+    )
+    .await?
+    else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "NO_ACTIVE_ORGANIZATION",
+            "No active organization",
+        ));
+    };
+    let Some(role) = organization_member_role(db.pool(), &organization_id, &user_id).await else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "MEMBER_NOT_FOUND",
+            "Member not found",
+        ));
+    };
+    if role.split(',').any(|part| part.trim() == "owner") {
+        let owners: i64 = sqlx::query_scalar(r#"SELECT count(*) FROM member WHERE "organizationId"=$1 AND position('owner' in role)>0"#)
+            .bind(&organization_id).fetch_one(db.pool()).await.unwrap_or(0);
+        if owners <= 1 {
+            return Err(error(
+                StatusCode::BAD_REQUEST,
+                "YOU_CANNOT_LEAVE_THE_ORGANIZATION_AS_THE_ONLY_OWNER",
+                "You cannot leave the organization as the only owner",
+            ));
+        }
+    }
+    sqlx::query(r#"DELETE FROM member WHERE "organizationId"=$1 AND "userId"=$2"#)
+        .bind(&organization_id)
+        .bind(&user_id)
+        .execute(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "MEMBER_DELETE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    if active_organization_id(db.pool(), &token).await.as_deref() == Some(organization_id.as_str())
+    {
+        sqlx::query(r#"UPDATE session SET "activeOrganizationId"=NULL WHERE token=$1"#)
+            .bind(&token)
+            .execute(db.pool())
+            .await
+            .ok();
+    }
+    Ok(Json(json!({"success":true})))
+}
+
 async fn plugin_ticket(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -1806,6 +2248,21 @@ pub fn auth_router() -> Router<AppState> {
             "/api/ba/organization/set-active",
             post(set_active_organization),
         )
+        .route(
+            "/api/ba/organization/get-organization",
+            get(get_organization),
+        )
+        .route(
+            "/api/ba/organization/get-full-organization",
+            get(get_full_organization),
+        )
+        .route(
+            "/api/ba/organization/list-members",
+            get(list_organization_members),
+        )
+        .route("/api/ba/organization/update", post(update_organization))
+        .route("/api/ba/organization/delete", post(delete_organization))
+        .route("/api/ba/organization/leave", post(leave_organization))
         .route("/api/ba/api-key/create", post(create_better_auth_api_key))
         .route("/api/ba/api-key/verify", post(verify_better_auth_api_key))
         .route("/api/ba/api-key/get", get(get_better_auth_api_key))

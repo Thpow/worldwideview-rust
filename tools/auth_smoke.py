@@ -28,6 +28,11 @@ org_id=b.get('id','') if s==200 else ''
 s,b=req('/api/ba/organization/list');check('organization list includes created organization',s==200 and any(o.get('id')==org_id for o in b),f'status={s}')
 s,b=req('/api/ba/organization/set-active','POST',{'organizationId':org_id});check('organization set-active succeeds for member',s==200 and b.get('id')==org_id,f'status={s}')
 s,b=req('/api/ba/organization/check-slug','POST',{'slug':slug});check('organization slug conflict rejected',s==400,f'status={s}')
+s,b=req('/api/ba/organization/get-organization');check('active organization lookup succeeds',s==200 and b.get('id')==org_id,f'status={s}')
+s,b=req('/api/ba/organization/get-full-organization');check('full organization includes owner member',s==200 and b.get('id')==org_id and len(b.get('members',[]))==1 and b['members'][0].get('role')=='owner',f'status={s}')
+s,b=req('/api/ba/organization/list-members');check('organization member list includes owner user',s==200 and b.get('total')==1 and b.get('members',[{}])[0].get('user',{}).get('email')==email,f'status={s}')
+s,b=req('/api/ba/organization/update','POST',{'organizationId':org_id,'data':{'name':'Smoke Org Updated','metadata':{'purpose':'updated-smoke'}}});check('organization owner update succeeds',s==200 and b.get('name')=='Smoke Org Updated' and b.get('metadata',{}).get('purpose')=='updated-smoke',f'status={s}')
+
 s,b=req('/api/ba/organization/set-active','POST',{'organizationId':None});check('organization set-active clears active organization',s==200 and b is None,f'status={s}')
 s,b=req('/api/ba/api-key/create','POST',{'name':'Smoke key','expiresIn':86400});check('better-auth api key creation succeeds',s==200 and bool(b.get('key')) and bool(b.get('id')),f'status={s}')
 api_key=b.get('key','') if s==200 else ''
@@ -45,6 +50,8 @@ if s==200 and b.get('token'):
   header=json.loads(base64.urlsafe_b64decode(b['token'].split('.')[0]+'=='))
   check('jwt header uses eddsa key id',header.get('alg')=='EdDSA' and bool(header.get('kid')),str(header))
  except Exception as e:check('jwt header uses eddsa key id',False,str(e))
+s,b=req('/api/ba/organization/delete','POST',{'organizationId':org_id});check('organization owner delete succeeds',s==200 and b.get('id')==org_id,f'status={s}')
+s,b=req('/api/ba/organization/list');check('deleted organization absent from list',s==200 and not any(o.get('id')==org_id for o in b),f'status={s}')
 s,b=req('/api/ba/sign-out','POST',{});check('sign-out succeeds',s==200 and b.get('success') is True,f'status={s}')
 s,b=req('/api/ba/session');check('sign-out invalidates session',s==200 and b is None,f'status={s}')
 s,b=req('/api/v1/entities/search?q=quake');check('protected API rejects signed-out session',s==401,f'status={s}')

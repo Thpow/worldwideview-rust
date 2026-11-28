@@ -223,7 +223,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Mobile header parity now preserves the upstream compact persistent search field while moving time-window and region controls into the mobile HUD/navigation surfaces.
 
-- Better Auth organization core lifecycle parity now includes slug availability, organization creation with owner membership, member-scoped organization listing, active-organization session updates, and authenticated smoke coverage.
+- Better Auth organization core lifecycle parity now includes slug availability, organization creation with owner membership, member-scoped organization listing, active-organization session updates, active/full organization lookup, member listing, owner/admin update, owner delete, and authenticated smoke coverage.
 
 ## Known parity gaps
 

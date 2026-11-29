@@ -27,6 +27,8 @@ jobs:
           python3 tools/check_wasm_bridge.py
       - name: Test
         run: cargo test --workspace
+      - name: Error-echo ratchet
+        run: python3 tools/redaction_lint.py --check
       - name: Core source packages are generator-current
         run: |
           python3 tools/generate_core_sources.py

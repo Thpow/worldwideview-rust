@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "technology",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://electrek.co/feed/"
+  },
+  "description": "electric vehicles, batteries, charging, solar, storage, Tesla and clean-energy industry news",
+  "format": "declarative",
+  "id": "earth.electrek-ev-energy-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "technology",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Electrek EV and Clean Energy News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "California clean-technology media",
+    "anchorLatitude": 37.338,
+    "anchorLongitude": -121.886,
+    "assetClass": "technology",
+    "correlationKeywords": [
+      "electric-vehicles",
+      "batteries",
+      "charging",
+      "clean-energy"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://electrek.co",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.miningcom-battery-metals-news",
+      "earth.federal-register-ev"
+    ],
+    "theme": "ev-clean-energy",
+    "updateStrategy": "poll"
+  }
+}

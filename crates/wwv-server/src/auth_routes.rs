@@ -5483,20 +5483,48 @@ fn verify_email_token(token: &str) -> Result<String, &'static str> {
         .ok_or("INVALID_TOKEN")
 }
 
-async fn send_verification_email(Json(_body): Json<Value>) -> (StatusCode, Json<Value>) {
-    error(
+async fn send_verification_email(
+    Json(body): Json<Value>,
+) -> Result<(StatusCode, Json<Value>), (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    let email = required_string_field(object, "email", &mut issues);
+    if let Some(email) = email.as_deref() {
+        if !valid_email(email) {
+            issues.push("[body.email] Invalid email address".to_owned());
+        }
+    }
+    optional_string(object, "callbackURL", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
+    Err(error(
         StatusCode::BAD_REQUEST,
         "VERIFICATION_EMAIL_NOT_ENABLED",
         "Verification email isn't enabled",
-    )
+    ))
 }
 
 async fn verify_email(
     State(state): State<AppState>,
     axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+    headers: HeaderMap,
 ) -> Result<Response, (StatusCode, Json<Value>)> {
-    let token = query.get("token").cloned().unwrap_or_default();
+    let Some(token) = query.get("token").cloned() else {
+        return Err(validation_error(vec![
+            "[query.token] Invalid input: expected string, received undefined".to_owned(),
+        ]));
+    };
     let callback_url = query.get("callbackURL").cloned();
+    if let Some(url) = callback_url.as_deref().filter(|url| !url.is_empty()) {
+        if !trusted_callback_url(&headers, url) {
+            return Err(error(
+                StatusCode::FORBIDDEN,
+                "INVALID_CALLBACK_URL",
+                "Invalid callbackURL",
+            ));
+        }
+    }
     let verification_error = |code: &str, message: &str| {
         if let Some(url) = callback_url.clone().filter(|url| !url.is_empty()) {
             let sep = if url.contains('?') { '&' } else { '?' };

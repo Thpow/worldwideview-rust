@@ -375,3 +375,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned generated Better Auth user, session, account, organization, and verification identifiers to upstream 32-character alphanumeric IDs.
 - Aligned update-user record validation, sign-up validation issue ordering, and JavaScript UTF-16 password length semantics.
 - Aligned email format validation with the exact zod v4 practical-email grammar used by Better Auth.
+- Aligned organization update nested schema validation, including required data and exact field error composition.

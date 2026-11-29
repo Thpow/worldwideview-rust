@@ -2822,6 +2822,14 @@ NEWS_AND_TRADING_SOURCES.append(
     fred_series_source("USPHCI","FRED US Coincident Economic Activity Index","growth","macro",["united-states","coincident-index","growth","recession-risk"],["earth.fred-gdpc1","earth.fred-payems","earth.fred-recprousm156n"],color="#fefce8")
 )
 
+JOLTS_OTHER_SEPARATION_RATE_SPECS = [
+    ("JTSOSR","FRED Total Nonfarm Other Separations Rate","total-nonfarm-other-separations-rate"),("JTS1000OSR","FRED Total Private Other Separations Rate","total-private-other-separations-rate"),("JTS9000OSR","FRED Government Other Separations Rate","government-other-separations-rate"),
+]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(series,name,"labor","macro",["JOLTS",keyword,"labor-market","labor-turnover","employment-risk"],["earth.fred-jtstsr","earth.fred-unrate","earth.fred-payems"],color="#f8fafc")
+    for series,name,keyword in JOLTS_OTHER_SEPARATION_RATE_SPECS
+])
+
 REGIONAL_DEPTH_NEWS_SOURCES = [
     rss_news_source("earth.dw-world-news", "DW World News", "Deutsche Welle world headlines geocoded from explicit place mentions for European-perspective geopolitical and macro risk coverage.", "https://rss.dw.com/rdf/rss-en-world", "intelligence", "Berlin media center", 52.520, 13.405, "world-news", "macro-political-risk", ["world-news", "Europe", "geopolitics"], ["earth.bbc-world-news", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.dw-business-news", "DW Business News", "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.", "https://rss.dw.com/rdf/rss-en-bus", "economic", "Berlin financial media center", 52.520, 13.405, "business-news", "multi-asset", ["business", "Europe", "trade", "energy"], ["earth.ecb-press", "earth.google-news-europe-markets"]),

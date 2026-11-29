@@ -38,6 +38,8 @@ s,b=member('/api/ba/organization/get-active-member');check('active member lookup
 s,b=member('/api/ba/organization/get-active-member-role');check('active member role lookup succeeds',s==200 and b.get('role')=='member',f'status={s}')
 s,b=owner('/api/ba/organization/update-member-role','POST',{'organizationId':org_id,'memberId':member_row.get('id'),'role':'admin'});check('owner updates member role',s==200 and b.get('role')=='admin',f'status={s}')
 s,b=member('/api/ba/organization/get-active-member-role');check('updated member role visible',s==200 and b.get('role')=='admin',f'status={s}')
+s,b=member('/api/ba/organization/remove-member','POST',{'organizationId':org_id,'memberIdOrEmail':owner_email});check('admin cannot remove owner',s==400 and b.get('code')=='YOU_CANNOT_LEAVE_THE_ORGANIZATION_AS_THE_ONLY_OWNER',f'status={s}')
+s,b=owner('/api/ba/organization/remove-member','POST',{'organizationId':org_id,'memberIdOrEmail':owner_email});check('sole owner cannot remove self',s==400 and b.get('code')=='YOU_CANNOT_LEAVE_THE_ORGANIZATION_AS_THE_ONLY_OWNER',f'status={s}')
 s,b=owner('/api/ba/organization/remove-member','POST',{'organizationId':org_id,'memberIdOrEmail':member_email});check('owner removes member by email',s==200 and b.get('member',{}).get('id')==member_row.get('id'),f'status={s}')
 s,b=member('/api/ba/organization/get-organization');check('removed member loses organization access',s==403,f'status={s}')
 

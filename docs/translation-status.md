@@ -349,3 +349,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Updated auth/organization smoke harnesses for origin-enforced mutations and exact invitation cancellation responses; both end-to-end smoke suites pass.
 - Aligned sign-out failure tolerance so session deletion errors do not prevent upstream success and cookie clearing behavior.
 - Aligned organization member-role updates, including exact invalid-role details, sole-owner self-demotion prevention, direct member responses, and expanded organization smoke coverage.
+- Aligned organization member-removal owner protections, permission ordering, exact comma-role owner counting, and owner-removal smoke coverage.

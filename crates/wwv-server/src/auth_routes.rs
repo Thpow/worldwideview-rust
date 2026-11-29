@@ -3835,13 +3835,6 @@ async fn remove_member(
             "Member not found",
         ));
     };
-    if !organization_admin_role(&actor_role) {
-        return Err(error(
-            StatusCode::UNAUTHORIZED,
-            "YOU_ARE_NOT_ALLOWED_TO_DELETE_THIS_MEMBER",
-            "You are not allowed to delete this member",
-        ));
-    }
     let target_key = body
         .get("memberIdOrEmail")
         .and_then(Value::as_str)
@@ -3856,8 +3849,10 @@ async fn remove_member(
     let target: Option<(String, String, String, String, chrono::DateTime<Utc>)> = if target_key
         .contains('@')
     {
-        sqlx::query_as(r#"SELECT m.id,m."organizationId",m."userId",m.role,m."createdAt" FROM member m JOIN "user" u ON u.id=m."userId" WHERE lower(u.email)=lower($1) AND m."organizationId"=$2"#)
-            .bind(target_key).bind(&organization_id).fetch_optional(db.pool()).await.ok().flatten()
+        sqlx::query_as(
+            r#"SELECT m.id,m."organizationId",m."userId",m.role,m."createdAt" FROM member m JOIN "user" u ON u.id=m."userId" WHERE lower(u.email)=lower($1) AND m."organizationId"=$2"#,
+        )
+        .bind(target_key).bind(&organization_id).fetch_optional(db.pool()).await.ok().flatten()
     } else {
         member_row_by_id(db.pool(), target_key).await
     };
@@ -3868,30 +3863,44 @@ async fn remove_member(
             "Member not found",
         ));
     };
+    if role_list(&member_role).contains(&"owner") {
+        let owner_error = || {
+            error(
+                StatusCode::BAD_REQUEST,
+                "YOU_CANNOT_LEAVE_THE_ORGANIZATION_AS_THE_ONLY_OWNER",
+                "You cannot leave the organization as the only owner",
+            )
+        };
+        if !role_list(&actor_role).contains(&"owner") {
+            return Err(owner_error());
+        }
+        let roles: Vec<String> =
+            sqlx::query_scalar(r#"SELECT role FROM member WHERE "organizationId"=$1"#)
+                .bind(&organization_id)
+                .fetch_all(db.pool())
+                .await
+                .unwrap_or_default();
+        let owners = roles
+            .iter()
+            .filter(|role| role_list(role).contains(&"owner"))
+            .count();
+        if owners <= 1 {
+            return Err(owner_error());
+        }
+    }
+    if !organization_admin_role(&actor_role) {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "YOU_ARE_NOT_ALLOWED_TO_DELETE_THIS_MEMBER",
+            "You are not allowed to delete this member",
+        ));
+    }
     if member_org != organization_id {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "MEMBER_NOT_FOUND",
             "Member not found",
         ));
-    }
-    if role_list(&member_role).contains(&"owner") && !role_list(&actor_role).contains(&"owner") {
-        return Err(error(
-            StatusCode::FORBIDDEN,
-            "YOU_ARE_NOT_ALLOWED_TO_DELETE_THIS_MEMBER",
-            "You are not allowed to delete this member",
-        ));
-    }
-    if role_list(&member_role).contains(&"owner") {
-        let owners: i64 = sqlx::query_scalar(r#"SELECT count(*) FROM member WHERE "organizationId"=$1 AND position('owner' in role)>0"#)
-            .bind(&organization_id).fetch_one(db.pool()).await.unwrap_or(0);
-        if owners <= 1 {
-            return Err(error(
-                StatusCode::BAD_REQUEST,
-                "YOU_CANNOT_LEAVE_THE_ORGANIZATION_AS_THE_ONLY_OWNER",
-                "You cannot remove the only owner",
-            ));
-        }
     }
     sqlx::query(r#"DELETE FROM member WHERE id=$1"#)
         .bind(&member_id)

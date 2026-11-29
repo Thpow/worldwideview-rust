@@ -184,6 +184,19 @@ applies `validate_better_auth_origin` to any non-safe method carrying a
 unaffected; Local edition still trusts every origin; `/api/ba/*` keeps
 its stricter guard. Live-verified: foreign origin + cookie → 403.
 
+### R9 — spoofable client IP for rate limits & session metadata (FIXED)
+
+`client_ip` honored `X-Forwarded-For`/`X-Real-IP` unconditionally, so on
+a directly exposed deployment any client could rotate those headers and
+evade every IP-based rate limit (`/api/keys/verify` 5/60s, sign-in,
+camera proxy, …). Spoofed values also flowed into session `ipAddress`.
+
+**Fix**: `ConnectInfo<SocketAddr>` is now the default key; forwarded
+headers apply only under `WWV_TRUSTED_IP_HEADER` or the new
+`WWV_BEHIND_PROXY` flag (PR `devin/5-proxy-ip-trust`). Fails closed for
+misconfigured proxy deployments (shared bucket → premature 429s) rather
+than open (silent bypass).
+
 ### Follow-up unit additions
 
 7. Origin validation for WS upgrade paths (R6), gated to cloud edition if

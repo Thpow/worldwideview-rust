@@ -677,6 +677,31 @@ async fn mcp_post(
                     json!({"type":"object","properties":{"north":{"type":"number"},"south":{"type":"number"},"east":{"type":"number"},"west":{"type":"number"},"pluginId":{"type":"string"},"limit":{"type":"number"}},"required":["north","south","east","west"]}),
                 ),
                 tool(
+                    "get_entity_details",
+                    "Single entity lookup returning full detail by pluginId + entityId. This is a READ-ONLY data tool -- it does NOT require an active globe session. Use after search_entities or get_entities_in_region to retrieve complete properties for one entity. Before calling, verify the plugin is active via tools/list. Returns emptyReason on empty results: 'plugin_not_streaming' (plugin not loaded or not streaming), 'no_data_matches' (nothing matched -- entity not found in snapshot). Example: get_entity_details({ pluginId: 'flights', entityId: 'BA123' })",
+                    json!({"type":"object","properties":{"pluginId":{"type":"string","description":"The plugin that owns this entity"},"entityId":{"type":"string","description":"The entity identifier"}},"required":["pluginId","entityId"]}),
+                ),
+                tool(
+                    "get_plugin_data",
+                    "Full data snapshot returning current entities for one plugin by pluginId. This is a READ-ONLY data tool -- it does NOT require an active globe session. Use to bulk-read a plugin's live state. Before calling, verify the plugin is active via tools/list. Returns emptyReason on empty results: 'plugin_not_streaming' (plugin not loaded or not streaming), 'no_data_matches' (nothing matched -- plugin loaded but no entities streamed yet). Response is capped at 200 entities. When 'truncated' is true, check 'totalMatched' for the full count. Includes a capturedAt timestamp when the plugin has streamed data (absent for the not-loaded case). Example: get_plugin_data({ pluginId: 'earthquakes' })",
+                    json!({"type":"object","properties":{"pluginId":{"type":"string","description":"The plugin identifier"}},"required":["pluginId"]}),
+                ),
+                tool(
+                    "set_filter",
+                    "Requires a live, signed-in WorldWideView browser tab; without an open globe tab the command is accepted but has no visible effect. Apply one or more filters to a plugin's live globe layer (no page reload). Use after get_plugin_filters to discover valid filter ids; affects the live globe layer, not data query tools. Use list_available_plugins to confirm valid pluginIds before calling. Limitations: filter ids are plugin-specific; unknown pluginIds produce a warning in the response. Parameters: pluginId (string, required); filters (object, required) -- filterId -> { type: 'text', value } | { type: 'select', values } | { type: 'range', min, max } | { type: 'boolean', value }; sessionId (optional). Output: 'set_filter command enqueued for <pluginId> (N filter(s))' or a warning when the pluginId is unrecognized. Example: set_filter({ pluginId: 'flights', filters: { status: { type: 'select', values: ['airborne'] } } }).",
+                    json!({"type":"object","properties":{"pluginId":{"type":"string","description":"Plugin whose layer to filter, e.g. 'flights'"},"filters":{"type":"object","description":"Map of filterId -> filter value. Discover valid filter ids via get_plugin_filters."},"sessionId":{"type":"string","description":"Target globe session id. Omit to target most-recently-active tab."}},"required":["pluginId","filters"]}),
+                ),
+                tool(
+                    "clear_filter",
+                    "Requires a live, signed-in WorldWideView browser tab; without an open globe tab the command is accepted but has no visible effect. Clear active filters on the live globe. Prefer clear_filter over re-setting filters to empty values; omit pluginId to clear ALL filters across every plugin at once. Limitations: requires an active globe session; returns 'no active globe session to control' when no tab is live. Parameters: pluginId (string, optional) -- omit to clear all plugins; sessionId (optional). Output: 'clear_filter enqueued for <pluginId>' or 'clear_filter enqueued for ALL plugins'. Example: clear_filter({ pluginId: 'flights' }) or clear_filter({}).",
+                    json!({"type":"object","properties":{"pluginId":{"type":"string","description":"Plugin whose filters to clear. Omit to clear ALL filters on the globe."},"sessionId":{"type":"string","description":"Target globe session id. Omit to target most-recently-active tab."}}}),
+                ),
+                tool(
+                    "get_plugin_filters",
+                    "Read-only discovery: list filterable fields a plugin has declared, so you can build a valid set_filter call. Use before set_filter to confirm filter ids and value types for a plugin. Limitations: returns { available: false, reason: 'no_session_active' } when no globe session is active (browser must be open); returns { available: false, reason: 'plugin not loaded' } when the plugin has not published its catalog. Parameters: pluginId (string, required) -- the plugin to inspect. Output: { available: true, filters: FilterDefinition[] } when the plugin is loaded, where each FilterDefinition is { id, label, type: 'text'|'select'|'range'|'boolean', propertyKey, options?, range? }; or { available: false, reason: 'plugin not loaded' | 'no_session_active' } when unavailable. Example: get_plugin_filters({ pluginId: 'flights' }) -> { available: true, filters: [{ id: 'status', label: 'Status', type: 'select', options: [...] }] }.",
+                    json!({"type":"object","properties":{"pluginId":{"type":"string","description":"Plugin to inspect for declared filterable fields"}},"required":["pluginId"]}),
+                ),
+                tool(
                     "list_available_plugins",
                     "List plugin channels currently streaming on this globe",
                     json!({"type":"object","properties":{}}),

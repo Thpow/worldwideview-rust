@@ -1398,15 +1398,9 @@ pub fn parse_okx_swap_liquidity(
         })
         .collect::<Vec<_>>();
     markets.sort_by(|left, right| (right.1 * right.2).total_cmp(&(left.1 * left.2)));
-    let timestamp = rows
-        .iter()
-        .filter_map(|row| row.get("ts").and_then(Value::as_str))
-        .filter_map(|raw| raw.parse::<i64>().ok())
-        .max()
-        .and_then(chrono::DateTime::from_timestamp_millis)
-        .unwrap_or_else(Utc::now);
     let mut entities = Vec::new();
-    for (rank, (instrument, last, volume_base, row)) in markets.into_iter().take(limit).enumerate()
+    for (rank, (instrument, last, volume_base, timestamp, row)) in
+        markets.into_iter().take(limit).enumerate()
     {
         let asset = instrument.trim_end_matches("-USDT-SWAP");
         let volume_usd = volume_base * last;

@@ -39,17 +39,6 @@ fn key_level(name: &str, value: Option<f64>, kind: &str) -> Option<Value> {
     value.map(|value| json!({"name":name,"price":round_value(value),"type":kind}))
 }
 
-fn window_key_level(
-    label: &str,
-    period: usize,
-    observations: usize,
-    value: Option<f64>,
-    kind: &str,
-) -> Option<Value> {
-    let window = observations.min(period);
-    key_level(&format!("{window}-observation {label}"), value, kind)
-}
-
 fn series_id(plugin_id: &str, fallback: &str) -> String {
     plugin_id
         .rsplit("fred-")
@@ -111,12 +100,6 @@ pub fn parse_fred_series(bytes: &[u8], plugin_id: &str, context: &SourceContext)
     let ma20 = moving_average(&values, 20);
     let ma50 = moving_average(&values, 50);
     let ma200 = moving_average(&values, 200);
-    let high20 = window_extreme(&values, 20, true);
-    let low20 = window_extreme(&values, 20, false);
-    let high60 = window_extreme(&values, 60, true);
-    let low60 = window_extreme(&values, 60, false);
-    let high252 = window_extreme(&values, 252, true);
-    let low252 = window_extreme(&values, 252, false);
     let trend_score = ma20.map_or(0, |ma| direction_vote(value, ma))
         + ma50.map_or(0, |ma| direction_vote(value, ma))
         + ma200.map_or(0, |ma| direction_vote(value, ma))
@@ -182,17 +165,31 @@ pub fn parse_fred_series(bytes: &[u8], plugin_id: &str, context: &SourceContext)
             .map(Value::from)
             .unwrap_or(Value::Null),
     );
-    let key_levels = [
-        window_key_level("high", 20, values.len(), high20, "macro-resistance"),
-        window_key_level("low", 20, values.len(), low20, "macro-support"),
-        window_key_level("high", 60, values.len(), high60, "macro-resistance"),
-        window_key_level("low", 60, values.len(), low60, "macro-support"),
-        window_key_level("high", 252, values.len(), high252, "macro-resistance"),
-        window_key_level("low", 252, values.len(), low252, "macro-support"),
-    ]
-    .into_iter()
-    .flatten()
-    .collect::<Vec<_>>();
+    let mut windows = Vec::new();
+    for period in [20, 60, 252] {
+        let window = values.len().min(period);
+        if !windows.contains(&window) {
+            windows.push(window);
+        }
+    }
+    let key_levels = windows
+        .into_iter()
+        .flat_map(|window| {
+            [
+                key_level(
+                    &format!("{window}-observation high"),
+                    window_extreme(&values, window, true),
+                    "macro-resistance",
+                ),
+                key_level(
+                    &format!("{window}-observation low"),
+                    window_extreme(&values, window, false),
+                    "macro-support",
+                ),
+            ]
+        })
+        .flatten()
+        .collect::<Vec<_>>();
     properties.insert("keyLevels".into(), json!(key_levels));
     properties.insert("marketStructureAnalysis".into(), json!({
         "alias":"MSA",
@@ -242,13 +239,20 @@ mod tests {
         assert_eq!(entities[0].properties["seriesId"], json!("DGS10"));
         assert_eq!(entities[0].properties["value"], json!(4.3));
         let key_levels = entities[0].properties["keyLevels"].as_array().unwrap();
-        assert!(key_levels.len() >= 6);
+        assert_eq!(key_levels.len(), 4);
         assert!(key_levels
             .iter()
             .all(|level| level["name"] != json!("252-observation high")));
         assert!(key_levels
             .iter()
             .any(|level| level["name"] == json!("30-observation high")));
+        let mut names = key_levels
+            .iter()
+            .map(|level| level["name"].as_str().unwrap())
+            .collect::<Vec<_>>();
+        names.sort_unstable();
+        names.dedup();
+        assert_eq!(names.len(), key_levels.len());
     }
     #[test]
     fn flat_series_does_not_cast_falling_votes() {

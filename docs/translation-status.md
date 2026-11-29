@@ -424,3 +424,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Matched api-key list numeric query coercion and integer validation semantics.
 - Restored verify-password route with validation-before-session ordering.
 - Matched admin endpoint zod schema validation before admin authorization.
+- Matched sign-in email lowercase normalization for credential lookup.

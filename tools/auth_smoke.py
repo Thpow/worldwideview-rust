@@ -187,4 +187,6 @@ s,h,raw=raw_method_req('/api/ba/verify-password','GET');check('verify-password r
 s,b=req('/api/ba/sign-in/email','POST',{'email':email,'password':password})
 s,b=req('/api/ba/verify-password','POST',{'password':'wrong-password'});check('verify-password rejects incorrect password',s==400 and isinstance(b,dict) and b.get('code')=='INVALID_PASSWORD' and b.get('message')=='Invalid password',f'status={s} payload={b}')
 s,b=req('/api/ba/verify-password','POST',{'password':password});check('verify-password accepts correct password',s==200 and isinstance(b,dict) and b.get('status')==True,f'status={s} payload={b}')
+upper_email=email.upper()
+s,b=req('/api/ba/sign-in/email','POST',{'email':upper_email,'password':password});check('sign-in lowercases email lookup',s==200 and isinstance(b,dict) and b.get('user',{}).get('email')==email,f'status={s} payload={str(b)[:80]}')
 out={'pass':all(x['pass'] for x in checks),'checks':checks};print(json.dumps(out,indent=2));sys.exit(0 if out['pass'] else 1)

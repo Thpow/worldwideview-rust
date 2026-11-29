@@ -612,7 +612,7 @@ pub async fn authenticate_password(
         r#"SELECT a."userId",a.password FROM account a JOIN "user" u ON u.id=a."userId"
         WHERE u.email=$1 AND a."providerId"='credential'"#,
     )
-    .bind(email)
+    .bind(email.to_lowercase())
     .fetch_optional(pool)
     .await?;
     let Some(row) = row else {

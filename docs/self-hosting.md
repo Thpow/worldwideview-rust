@@ -22,7 +22,10 @@ ingestion scheduler, and (optionally) auth/persistence:
 TLS termination is not built in — put the server behind a reverse proxy
 (nginx, Caddy, traefik, cloud LB). Forward `Host`/`X-Forwarded-Proto`
 (headers are consumed by URL-derivation code) and, for trusted client-IP
-rate limiting, set `WWV_TRUSTED_IP_HEADER` to your proxy's IP header.
+rate limiting, set `WWV_TRUSTED_IP_HEADER` to your proxy's IP header
+(or `WWV_BEHIND_PROXY=1` to honor `X-Forwarded-For`/`X-Real-IP` —
+pending PR #171: without either flag the socket peer is used, so all
+clients would share the proxy's single rate-limit bucket).
 
 ## Docker image
 

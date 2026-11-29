@@ -1371,11 +1371,23 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             .data_source
             .as_ref()
             .map(|source| source.url.clone());
-        let context =
-            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
-                "news-rss sources require x-wwv-source anchorLatitude and anchorLongitude"
-                    .to_owned()
-            })?;
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "news-rss sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "news-rss sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        let exclude_keywords = metadata
+            .get("excludeKeywords")
+            .and_then(Value::as_array)
+            .map(|values| {
+                values
+                    .iter()
+                    .filter_map(Value::as_str)
+                    .map(str::to_owned)
+                    .collect::<Vec<_>>()
+            })
+            .unwrap_or_default();
         return Ok(Arc::new(move |bytes| {
             Ok(parse_news_rss(
                 &decode_xml_bytes(bytes),
@@ -1383,6 +1395,7 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 &context,
                 limit,
                 base_url.as_deref(),
+                &exclude_keywords,
             ))
         }));
     }

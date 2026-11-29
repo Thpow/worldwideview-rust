@@ -2490,6 +2490,21 @@ FRED_SERIES_SPECS = [
     ("IPUTIL", "FRED Utilities Industrial Production", "utilities", "utilities", ["utility-production", "power-demand", "energy"], ["earth.utilitydive-power-news", "earth.fred-indpro"]),
     ("IPN213111N", "FRED Oil and Gas Extraction Production", "energy", "energy-commodity", ["oil-production", "gas-production", "energy-output"], ["earth.eia-weekly-petroleum-balance", "earth.rigzone-oilgas-news"], "Houston energy market", 29.76, -95.37),
     ("IPG3361T3S", "FRED Motor Vehicle and Parts Production", "manufacturing", "industrials", ["vehicle-production", "autos", "manufacturing"], ["earth.electrek-ev-energy-news", "earth.fred-ipman"]),
+    ("BOPGSTB", "FRED US Goods and Services Trade Balance", "trade", "macro", ["trade-balance", "exports", "imports", "dollar"], ["earth.fred-expgs", "earth.fred-impgs"]),
+    ("BOPGTB", "FRED US Goods Trade Balance", "trade", "macro", ["goods-trade", "trade-deficit", "manufacturing"], ["earth.fred-bopgstb", "earth.fred-invcmrmt"]),
+    ("IEABC", "FRED US Current Account Balance", "trade", "macro", ["current-account", "external-balance", "dollar"], ["earth.fred-bopgstb", "earth.fred-dtwexbgs"]),
+    ("DPRIME", "FRED Bank Prime Loan Rate", "credit", "rates", ["prime-rate", "bank-lending", "interest-rates"], ["earth.fred-fedfunds", "earth.fred-busloans"]),
+    ("KCFSI", "FRED Kansas City Financial Stress Index", "financial-stress", "credit", ["financial-stress", "credit-risk", "liquidity"], ["earth.fred-nfci", "earth.fred-bamlh0a0hym2"]),
+    ("BAA10YM", "FRED Baa Corporate Treasury Spread Monthly", "credit", "credit", ["corporate-spreads", "credit-risk", "rates"], ["earth.fred-baa", "earth.fred-bamlc0a0cm"]),
+    ("DFII7", "FRED 7-Year TIPS Real Yield", "real-rates", "rates", ["TIPS", "real-yields", "inflation"], ["earth.fred-dfii10", "earth.fred-t5yie"]),
+    ("DFII20", "FRED 20-Year TIPS Real Yield", "real-rates", "rates", ["TIPS", "real-yields", "duration"], ["earth.fred-dfii10", "earth.fred-dgs20"]),
+    ("DFII30", "FRED 30-Year TIPS Real Yield", "real-rates", "rates", ["TIPS", "real-yields", "long-duration"], ["earth.fred-dfii20", "earth.fred-dgs30"]),
+    ("WRESBAL", "FRED Reserve Balances with Federal Reserve Banks", "liquidity", "rates", ["reserve-balances", "bank-liquidity", "Fed"], ["earth.fred-walcl", "earth.fred-rrpontsyd"]),
+    ("WRESCRT", "FRED Reserve Bank Credit", "liquidity", "rates", ["reserve-bank-credit", "Fed-liquidity", "balance-sheet"], ["earth.fred-walcl", "earth.fred-wresbal"]),
+    ("WREPO", "FRED Fed Repurchase Agreements", "liquidity", "rates", ["repo", "money-markets", "liquidity"], ["earth.fred-sofr", "earth.fred-wresbal"]),
+    ("WLCFLL", "FRED Fed Liquidity and Credit Facilities", "liquidity", "rates", ["liquidity-facilities", "discount-window", "financial-stress"], ["earth.fred-walcl", "earth.fred-kcfsi"]),
+    ("OBFR", "FRED Overnight Bank Funding Rate", "money-markets", "rates", ["OBFR", "bank-funding", "money-markets"], ["earth.fred-sofr", "earth.fred-effr"]),
+    ("SOFR180DAYAVG", "FRED 180-Day SOFR Average", "money-markets", "rates", ["SOFR", "term-SOFR", "money-markets"], ["earth.fred-sofr90dayavg", "earth.fred-sofr"]),
 ]
 NEWS_AND_TRADING_SOURCES.extend([
     fred_series_source(*spec[:6], **(

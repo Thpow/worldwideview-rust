@@ -2638,13 +2638,13 @@ NEWS_AND_TRADING_SOURCES.append(polymarket_source(
     'earth.polymarket-crypto-etf-flow-markets', 'Polymarket Crypto ETF Flow Prediction Markets',
     'Live crowd probabilities and positioning for Bitcoin and Ethereum ETF flow outcome markets.', 833,
     'New York digital-asset ETF center', 40.706, -74.011,
-    ['Bitcoin', 'Ethereum', 'ETF-flows', 'crypto', 'prediction-markets'], ['earth.keylevels-etf-ibit', 'earth.options-ibit', 'earth.keylevels-etf-etha'],
+    ['Bitcoin', 'Ethereum', 'ETF-flows', 'crypto', 'prediction-markets'], ['earth.keylevels-bitcoin-ibit', 'earth.options-bitcoin-ibit', 'earth.keylevels-ethereum-etha'],
 ))
 NEWS_AND_TRADING_SOURCES.append(polymarket_source(
     'earth.polymarket-international-affairs', 'Polymarket International Affairs Prediction Markets',
     'Live crowd probabilities, liquidity, turnover, and MSA for geopolitical and international-affairs event risk.', 1396,
     'Washington geopolitical policy center', 38.897, -77.036,
-    ['geopolitics', 'international-affairs', 'political-risk', 'prediction-markets'], ['earth.worldbank-statements', 'earth.gdelt-global-events'],
+    ['geopolitics', 'international-affairs', 'political-risk', 'prediction-markets'], ['earth.worldbank-statements', 'earth.gdelt-global-news-events'],
 ))
 NEWS_AND_TRADING_SOURCES.append(polymarket_source(
     'earth.polymarket-recession-watch', 'Polymarket Recession Watch',

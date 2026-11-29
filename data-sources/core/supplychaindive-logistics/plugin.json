@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.supplychaindive.com/feeds/news/"
+  },
+  "description": "Supply Chain Dive coverage of freight, procurement, manufacturing supply chains, inventory, tariffs, logistics technology, retail distribution, and disruption risk.",
+  "format": "declarative",
+  "id": "earth.supplychaindive-logistics",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Supply Chain Dive Logistics News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Washington DC Logistics Hub",
+    "anchorLatitude": 38.907,
+    "anchorLongitude": -77.037,
+    "assetClass": "commodities",
+    "correlationKeywords": [
+      "freight",
+      "procurement",
+      "manufacturing-supply-chain",
+      "inventory",
+      "tariffs",
+      "retail-distribution",
+      "disruption-risk"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.supplychaindive.com/feeds",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.freightwaves-logistics-news",
+      "earth.gcaptain-maritime-news",
+      "earth.adsb-hongkong-cargo-traffic"
+    ],
+    "theme": "supply-chain-logistics",
+    "updateStrategy": "poll"
+  }
+}

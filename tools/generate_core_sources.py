@@ -2553,6 +2553,17 @@ NEWS_AND_TRADING_SOURCES.extend([
     for code, state, capital, lat, lon in FRED_STATE_UNEMPLOYMENT_SPECS
 ])
 
+
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(
+        code + "ICLAIMS", f"FRED {state} Initial Unemployment Claims", "labor", "macro",
+        [state, "initial-claims", "labor-market", "regional-economy"],
+        ["earth.fred-icsa", "earth.fred-" + code.lower() + "ur", "earth.fred-unrate"],
+        anchor_label=f"{state} state capital", latitude=lat, longitude=lon, color="#bfdbfe",
+    )
+    for code, state, capital, lat, lon in FRED_STATE_UNEMPLOYMENT_SPECS
+])
+
 REGIONAL_DEPTH_NEWS_SOURCES = [
     rss_news_source("earth.dw-world-news", "DW World News", "Deutsche Welle world headlines geocoded from explicit place mentions for European-perspective geopolitical and macro risk coverage.", "https://rss.dw.com/rdf/rss-en-world", "intelligence", "Berlin media center", 52.520, 13.405, "world-news", "macro-political-risk", ["world-news", "Europe", "geopolitics"], ["earth.bbc-world-news", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.dw-business-news", "DW Business News", "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.", "https://rss.dw.com/rdf/rss-en-bus", "economic", "Berlin financial media center", 52.520, 13.405, "business-news", "multi-asset", ["business", "Europe", "trade", "energy"], ["earth.ecb-press", "earth.google-news-europe-markets"]),

@@ -1,0 +1,63 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.elfinanciero.com.mx/rss/"
+  },
+  "description": "El Financiero coverage of Mexican markets, banking, peso rates, corporate activity, energy, trade, fiscal policy, and North American supply chains.",
+  "format": "declarative",
+  "id": "earth.elfinanciero-mexico-markets",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "El Financiero Mexico Markets News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Mexico City Financial District",
+    "anchorLatitude": 19.4326,
+    "anchorLongitude": -99.1332,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "Mexico",
+      "markets",
+      "banking",
+      "peso",
+      "corporate",
+      "energy",
+      "trade",
+      "supply-chain"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.elfinanciero.com.mx",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-central-banks-rates",
+      "earth.investing-market-news",
+      "earth.worldbank-gdp-growth"
+    ],
+    "theme": "latam-markets",
+    "updateStrategy": "poll"
+  }
+}

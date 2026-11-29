@@ -10161,6 +10161,7 @@ async fn refresh_layers(state: Rc<RefCell<FrontendState>>) {
             }
             refresh_source_catalog_results(state.clone()).await;
             publish_state_catalog(state.clone()).await;
+            subscribe_active_main_stream_layers(&state);
             sync(&state);
         }
         Ok(_) => {}
@@ -10425,7 +10426,7 @@ fn apply_stream_event(state: Rc<RefCell<FrontendState>>, event: Value) {
                         .store
                         .layers
                         .get(&entity.plugin_id)
-                        .is_none_or(|layer| layer.enabled)
+                        .is_some_and(|layer| layer.enabled)
                 });
             }
             state.borrow_mut().replace_all(entities);

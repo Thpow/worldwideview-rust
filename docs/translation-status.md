@@ -361,3 +361,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Added upstream no-provider OAuth/account error surfaces for social sign-in, linking, token access/refresh, account info, and account unlinking.
 - Translated the Better Auth default error page with upstream markup, sanitization, development rendering, and production redirect behavior.
 - Aligned password-change length validation, administrative-strength bypass, and revoked-session cookie memory behavior with upstream.
+- Aligned Better Auth sign-up and reset-password hashing with the upstream length-only behavior because the configured password validator is not invoked by Better Auth 1.6.

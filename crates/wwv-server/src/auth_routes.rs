@@ -5474,7 +5474,7 @@ async fn reset_password(
             "Invalid token",
         ));
     }
-    let hash = hash_password(new_password).map_err(|err| {
+    let hash = hash_password_unchecked(new_password).map_err(|err| {
         error(
             StatusCode::BAD_REQUEST,
             "INVALID_PASSWORD",

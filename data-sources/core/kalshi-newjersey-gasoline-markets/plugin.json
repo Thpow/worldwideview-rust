@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "prediction-markets",
+  "dataSource": {
+    "format": "kalshi-markets",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://api.elections.kalshi.com/trade-api/v2/markets?status=open&limit=100&series_ticker=KXAAAGASCDNJ"
+  },
+  "description": "Live New Jersey gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.",
+  "format": "declarative",
+  "id": "earth.kalshi-newjersey-gasoline-markets",
+  "mcpCapabilities": [
+    "point-layer",
+    "prediction-markets",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Kalshi New Jersey Gasoline Price Markets",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New Jersey fuel-market center",
+    "anchorLatitude": 40.735,
+    "anchorLongitude": -74.172,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "New-Jersey",
+      "gasoline",
+      "fuel-prices",
+      "prediction-markets"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api.elections.kalshi.com/trade-api",
+    "license": "Kalshi public market-data API; market content rights remain with Kalshi",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-gasoline",
+      "earth.oilprice-energy-news"
+    ],
+    "theme": "prediction-markets",
+    "updateStrategy": "poll"
+  }
+}

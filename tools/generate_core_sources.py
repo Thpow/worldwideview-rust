@@ -3231,6 +3231,54 @@ NEWS_AND_TRADING_SOURCES.append(polymarket_source(
     'Madrid political-risk center', 40.416, -3.703,
     ['Spain', 'political-risk', 'euro-area', 'prediction-markets'], ['earth.expansion-spain-markets', 'earth.ecb-euro-yield-10y'],
 ))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-california-gasoline-markets', 'Kalshi California Gasoline Price Markets',
+    'Live California gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.', 'KXAAAGASCDCA',
+    'California fuel-market center', 34.052, -118.243,
+    ['California', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline','earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-florida-gasoline-markets', 'Kalshi Florida Gasoline Price Markets',
+    'Live Florida gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.', 'KXAAAGASCDFL',
+    'Florida fuel-market center', 30.332, -81.655,
+    ['Florida', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline','earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-pennsylvania-gasoline-markets', 'Kalshi Pennsylvania Gasoline Price Markets',
+    'Live Pennsylvania gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.', 'KXAAAGASCDPA',
+    'Pennsylvania fuel-market center', 40.44, -79.996,
+    ['Pennsylvania', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline','earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-illinois-gasoline-markets', 'Kalshi Illinois Gasoline Price Markets',
+    'Live Illinois gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.', 'KXAAAGASCDIL',
+    'Illinois fuel-market center', 41.878, -87.632,
+    ['Illinois', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline','earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-colorado-gasoline-markets', 'Kalshi Colorado Gasoline Price Markets',
+    'Live Colorado gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.', 'KXAAAGASCDCO',
+    'Colorado fuel-market center', 39.739, -104.99,
+    ['Colorado', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline','earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-newjersey-gasoline-markets', 'Kalshi New Jersey Gasoline Price Markets',
+    'Live New Jersey gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.', 'KXAAAGASCDNJ',
+    'New Jersey fuel-market center', 40.735, -74.172,
+    ['New-Jersey', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline','earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-massachusetts-gasoline-markets', 'Kalshi Massachusetts Gasoline Price Markets',
+    'Live Massachusetts gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.', 'KXAAAGASCDMA',
+    'Massachusetts fuel-market center', 42.36, -71.059,
+    ['Massachusetts', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline','earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-hawaii-gasoline-markets', 'Kalshi Hawaii Gasoline Price Markets',
+    'Live Hawaii gasoline-price prediction markets with probability levels, island-logistics correlations, and energy-risk context.', 'KXAAAGASCDHI',
+    'Hawaii fuel-market center', 21.306, -157.858,
+    ['Hawaii', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline','earth.oilprice-energy-news'],
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

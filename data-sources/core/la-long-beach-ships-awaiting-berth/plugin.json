@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "logistics",
+  "dataSource": {
+    "format": "dwell-port-logistics",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://the-dwell.com/api/v1/series/waiting/la-long-beach.json"
+  },
+  "description": "Weekly count of container ships awaiting berth at LA/Long Beach, with rolling congestion key levels and transpacific supply-chain correlations.",
+  "format": "declarative",
+  "id": "earth.la-long-beach-ships-awaiting-berth",
+  "mcpCapabilities": [
+    "point-layer",
+    "logistics",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "LA/Long Beach Ships Awaiting Berth",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 180
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Port of Los Angeles/Long Beach",
+    "anchorLatitude": 33.75,
+    "anchorLongitude": -118.2,
+    "assetClass": "supply-chain",
+    "correlationKeywords": [
+      "LA",
+      "Long-Beach",
+      "ships-at-anchor",
+      "transpacific"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://the-dwell.com/",
+    "license": "Free to use and republish with attribution; underlying figures are public records",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.port-la-long-beach-congestion",
+      "earth.bab-el-mandeb-live-ships"
+    ],
+    "theme": "port-logistics",
+    "updateStrategy": "poll"
+  }
+}

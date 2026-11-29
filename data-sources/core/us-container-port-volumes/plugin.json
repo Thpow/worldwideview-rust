@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "logistics",
+  "dataSource": {
+    "format": "dwell-port-logistics",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://the-dwell.com/api/v1/series/busiest/us-container-ports.json"
+  },
+  "description": "Monthly loaded-import TEU volumes across the busiest US container ports, with rolling volume key levels and trade-demand correlations.",
+  "format": "declarative",
+  "id": "earth.us-container-port-volumes",
+  "mcpCapabilities": [
+    "point-layer",
+    "logistics",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "US Container Port Volumes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 180
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US container-port system",
+    "anchorLatitude": 39.8,
+    "anchorLongitude": -98.6,
+    "assetClass": "supply-chain",
+    "correlationKeywords": [
+      "container-volumes",
+      "TEU",
+      "imports",
+      "trade-demand"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://the-dwell.com/",
+    "license": "Free to use and republish with attribution; underlying figures are public records",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.us-empty-container-share",
+      "earth.freightwaves-logistics-news"
+    ],
+    "theme": "port-logistics",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "logistics",
+  "dataSource": {
+    "format": "dwell-port-logistics",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://the-dwell.com/api/v1/series/empty/us-container-ports.json"
+  },
+  "description": "Monthly empty-container share by US port, tracking equipment imbalances, export weakness, repositioning pressure, and supply-chain efficiency.",
+  "format": "declarative",
+  "id": "earth.us-empty-container-share",
+  "mcpCapabilities": [
+    "point-layer",
+    "logistics",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "US Empty Container Share",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 180
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US container-port system",
+    "anchorLatitude": 39.8,
+    "anchorLongitude": -98.6,
+    "assetClass": "supply-chain",
+    "correlationKeywords": [
+      "empty-containers",
+      "equipment-imbalance",
+      "trade",
+      "shipping"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://the-dwell.com/",
+    "license": "Free to use and republish with attribution; underlying figures are public records",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.us-container-port-volumes",
+      "earth.splash247-shipping-news"
+    ],
+    "theme": "port-logistics",
+    "updateStrategy": "poll"
+  }
+}

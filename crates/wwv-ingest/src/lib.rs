@@ -9,6 +9,7 @@ mod cftc;
 mod coinbase;
 mod coingecko;
 mod crypto_sentiment;
+mod dwell;
 mod ecb_sdw;
 mod edgeornot;
 mod elexon;

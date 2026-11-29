@@ -3639,6 +3639,101 @@ NEWS_AND_TRADING_SOURCES.append(maritime_chokepoint_source(
     ['energy-inventories', 'crude-oil', 'inventory-history'], ['earth.global-energy-inventory-monitor', 'earth.keylevels-wti-crude', 'earth.eia-weekly-crude-stocks'], 'Global energy inventory hubs', 20.0, 0.0,
     color='#84cc16', poll_ms=86400000, max_entities=104,
 ))
+
+def dwell_source(id_, name, description, series_id, keywords, related_layers,
+                 anchor_label, latitude, longitude, color="#0ea5e9",
+                 poll_ms=3600000, max_entities=180):
+    url = "https://the-dwell.com/api/v1/series/" + series_id + ".json"
+    return contextualize(
+        manifest(
+            id_, name, description, "logistics", url, "dwell-port-logistics", poll_ms,
+            color, max_entities, homepage="https://the-dwell.com/",
+            license_name="Free to use and republish with attribution; underlying figures are public records",
+        ),
+        anchor_label, latitude, longitude,
+        "port-logistics", "supply-chain", keywords, related_layers,
+    )
+
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.us-import-friction-board', 'US Import Friction Board',
+    'Composite US import-friction board tracking ships awaiting berth, port truck planning time, container volume, and broad supply-chain congestion conditions.', 'friction/import-friction',
+    ['port-congestion', 'supply-chain', 'imports', 'shipping'], ['earth.us-ships-awaiting-berth', 'earth.freightwaves-logistics-news'], 'US container-port system', 39.8, -98.6, color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.port-la-long-beach-congestion', 'LA/Long Beach Port Congestion',
+    'Composite LA/Long Beach import-friction read combining ship queues, truck planning time, loaded imports, and trailing-normal congestion context.', 'port/la-long-beach',
+    ['LA', 'Long-Beach', 'port-congestion', 'transpacific'], ['earth.la-long-beach-ships-awaiting-berth', 'earth.la-long-beach-truck-planning-index', 'earth.freightwaves-logistics-news'], 'Port of Los Angeles/Long Beach', 33.75, -118.2, color='#ef4444',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.port-new-york-new-jersey-congestion', 'NY/NJ Port Congestion',
+    'Composite New York/New Jersey port congestion read combining truck planning time, loaded imports, and trailing-normal supply-chain context.', 'port/new-york-new-jersey',
+    ['NY-NJ', 'port-congestion', 'containers', 'trucking'], ['earth.new-york-new-jersey-truck-planning-index', 'earth.freightwaves-logistics-news'], 'Port of New York and New Jersey', 40.68, -74.02, color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.port-savannah-congestion', 'Savannah Port Congestion',
+    'Composite Savannah port congestion read combining ship queues, loaded imports, and trailing-normal supply-chain context.', 'port/savannah',
+    ['Savannah', 'port-congestion', 'containers', 'shipping'], ['earth.savannah-ships-awaiting-berth', 'earth.freightwaves-logistics-news'], 'Port of Savannah', 32.08, -81.09, color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.us-ships-awaiting-berth', 'US Ships Awaiting Berth',
+    'Weekly count of container ships awaiting berth across all tracked US ports, with rolling key levels and supply-chain congestion correlations.', 'waiting/all-us',
+    ['ships-at-anchor', 'port-congestion', 'supply-chain', 'containers'], ['earth.us-import-friction-board', 'earth.splash247-shipping-news'], 'US container-port system', 39.8, -98.6, color='#38bdf8',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.la-long-beach-ships-awaiting-berth', 'LA/Long Beach Ships Awaiting Berth',
+    'Weekly count of container ships awaiting berth at LA/Long Beach, with rolling congestion key levels and transpacific supply-chain correlations.', 'waiting/la-long-beach',
+    ['LA', 'Long-Beach', 'ships-at-anchor', 'transpacific'], ['earth.port-la-long-beach-congestion', 'earth.bab-el-mandeb-live-ships'], 'Port of Los Angeles/Long Beach', 33.75, -118.2, color='#38bdf8',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.savannah-ships-awaiting-berth', 'Savannah Ships Awaiting Berth',
+    'Weekly count of container ships awaiting berth at Savannah, with rolling congestion key levels and US East Coast supply-chain correlations.', 'waiting/savannah',
+    ['Savannah', 'ships-at-anchor', 'port-congestion', 'containers'], ['earth.port-savannah-congestion', 'earth.freightwaves-logistics-news'], 'Port of Savannah', 32.08, -81.09, color='#38bdf8',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.us-ships-at-anchor-by-coast', 'US Ships at Anchor by Coast',
+    'Weekly ships-at-anchor counts for West, East, Gulf, and all US coasts, enabling regional congestion comparison and supply-chain risk monitoring.', 'waiting/by-coast',
+    ['ships-at-anchor', 'coastal-shipping', 'port-congestion', 'supply-chain'], ['earth.us-ships-awaiting-berth', 'earth.splash247-shipping-news'], 'US coastal container-port system', 39.8, -98.6, color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.la-long-beach-truck-planning-index', 'LA/Long Beach Truck Planning Index',
+    'Monthly truck planning-time index for LA/Long Beach, measuring highway reliability and port-area trucking friction relevant to importers and retailers.', 'pti/la-long-beach',
+    ['trucking', 'LA', 'Long-Beach', 'supply-chain'], ['earth.port-la-long-beach-congestion', 'earth.freightwaves-logistics-news'], 'Port of Los Angeles/Long Beach', 33.75, -118.2, color='#a16207',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.new-york-new-jersey-truck-planning-index', 'NY/NJ Truck Planning Index',
+    'Monthly truck planning-time index for New York/New Jersey, measuring highway reliability and port-area trucking friction relevant to importers and retailers.', 'pti/new-york-new-jersey',
+    ['trucking', 'NY-NJ', 'supply-chain', 'containers'], ['earth.port-new-york-new-jersey-congestion', 'earth.freightwaves-logistics-news'], 'Port of New York and New Jersey', 40.68, -74.02, color='#a16207',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.los-angeles-import-container-dwell', 'Los Angeles Import Container Dwell',
+    'Daily share of import containers dwelling nine days or longer at the Port of Los Angeles, with aging-container and terminal-congestion correlations.', 'boxdwell/los-angeles-import-containers',
+    ['container-dwell', 'Los-Angeles', 'port-congestion', 'terminal-operations'], ['earth.port-la-long-beach-congestion', 'earth.la-long-beach-ships-awaiting-berth'], 'Port of Los Angeles', 33.73, -118.26, color='#ef4444',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.la-long-beach-rail-container-dwell', 'LA/Long Beach Rail Container Dwell',
+    'Daily rail-container dwell shares for Los Angeles and Long Beach terminals, tracking intermodal congestion and inland supply-chain friction.', 'boxdwell/rail-dwell-la-long-beach',
+    ['rail-dwell', 'intermodal', 'LA', 'Long-Beach'], ['earth.los-angeles-import-container-dwell', 'earth.freightwaves-logistics-news'], 'Port of Los Angeles/Long Beach', 33.75, -118.2, color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.us-container-port-volumes', 'US Container Port Volumes',
+    'Monthly loaded-import TEU volumes across the busiest US container ports, with rolling volume key levels and trade-demand correlations.', 'busiest/us-container-ports',
+    ['container-volumes', 'TEU', 'imports', 'trade-demand'], ['earth.us-empty-container-share', 'earth.freightwaves-logistics-news'], 'US container-port system', 39.8, -98.6, color='#22c55e',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.us-empty-container-share', 'US Empty Container Share',
+    'Monthly empty-container share by US port, tracking equipment imbalances, export weakness, repositioning pressure, and supply-chain efficiency.', 'empty/us-container-ports',
+    ['empty-containers', 'equipment-imbalance', 'trade', 'shipping'], ['earth.us-container-port-volumes', 'earth.splash247-shipping-news'], 'US container-port system', 39.8, -98.6, color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.los-angeles-import-values', 'Los Angeles Import Values',
+    'Monthly customs value of goods imported through the Port of Los Angeles, with commodity-mix context and consumer/industrial demand correlations.', 'imports/los-angeles',
+    ['imports', 'customs-value', 'Los-Angeles', 'trade-demand'], ['earth.us-container-port-volumes', 'earth.port-la-long-beach-congestion'], 'Port of Los Angeles', 33.73, -118.26, color='#22c55e',
+))
+NEWS_AND_TRADING_SOURCES.append(dwell_source(
+    'earth.us-average-vessel-dwell', 'US Average Vessel Dwell',
+    'Average vessel dwell time at berth across US ports, with rolling port-efficiency key levels and maritime supply-chain correlations.', 'dwell/us-average',
+    ['vessel-dwell', 'port-efficiency', 'shipping', 'supply-chain'], ['earth.us-import-friction-board', 'earth.us-ships-awaiting-berth'], 'US container-port system', 39.8, -98.6, color='#38bdf8',
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

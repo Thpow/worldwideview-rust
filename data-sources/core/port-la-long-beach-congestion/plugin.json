@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "logistics",
+  "dataSource": {
+    "format": "dwell-port-logistics",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://the-dwell.com/api/v1/series/port/la-long-beach.json"
+  },
+  "description": "Composite LA/Long Beach import-friction read combining ship queues, truck planning time, loaded imports, and trailing-normal congestion context.",
+  "format": "declarative",
+  "id": "earth.port-la-long-beach-congestion",
+  "mcpCapabilities": [
+    "point-layer",
+    "logistics",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "LA/Long Beach Port Congestion",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 180
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Port of Los Angeles/Long Beach",
+    "anchorLatitude": 33.75,
+    "anchorLongitude": -118.2,
+    "assetClass": "supply-chain",
+    "correlationKeywords": [
+      "LA",
+      "Long-Beach",
+      "port-congestion",
+      "transpacific"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://the-dwell.com/",
+    "license": "Free to use and republish with attribution; underlying figures are public records",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.la-long-beach-ships-awaiting-berth",
+      "earth.la-long-beach-truck-planning-index",
+      "earth.freightwaves-logistics-news"
+    ],
+    "theme": "port-logistics",
+    "updateStrategy": "poll"
+  }
+}

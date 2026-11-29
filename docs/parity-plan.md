@@ -92,7 +92,10 @@ The upstream application exposes roughly these API families. Each requires contr
 
 - [ ] Threat model and trust-boundary documentation.
 - [ ] Secret redaction in logs and error paths.
-- [ ] Dependency scanning and SBOM generation.
+- [x] Dependency scanning and SBOM generation. (`deny.toml` covers
+      advisories/licenses/sources; `tools/dependency_audit.py` wraps
+      `cargo deny check` plus CycloneDX SBOM emission via `cargo sbom`;
+      CI `dependency-audit` job runs the check on every PR.)
 - [ ] CSRF/CORS policy appropriate to deployment mode.
 - [ ] Request size limits and per-route timeouts.
 - [ ] WebSocket authentication and tenant isolation.

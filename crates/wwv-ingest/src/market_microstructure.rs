@@ -1638,16 +1638,19 @@ pub fn parse_okx_options_greeks(
         .filter(|contract| contract.4 && contract.3 > forward)
         .collect::<Vec<_>>();
     let tolerance = forward.abs() * 0.015;
+    let mut used_calls = std::collections::HashSet::new();
     let matched_skews = puts
         .iter()
         .filter_map(|put| {
             let put_distance = forward - put.3;
-            calls
+            let best = calls
                 .iter()
-                .map(|call| (call, ((call.3 - forward) - put_distance).abs()))
-                .filter(|(_, distance_error)| *distance_error <= tolerance)
-                .min_by(|left, right| left.1.total_cmp(&right.1))
-                .map(|(call, _)| put.6 - call.6)
+                .enumerate()
+                .filter(|(index, _)| !used_calls.contains(index))
+                .map(|(index, call)| (index, call, ((call.3 - forward) - put_distance).abs()))
+                .filter(|(_, _, distance_error)| *distance_error <= tolerance)
+                .min_by(|left, right| left.2.total_cmp(&right.2));
+            best.and_then(|(index, call, _)| used_calls.insert(index).then_some(put.6 - call.6))
         })
         .collect::<Vec<_>>();
     let skew = if matched_skews.is_empty() {

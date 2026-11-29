@@ -38,7 +38,7 @@ use std::time::Duration;
 use tower::Layer as _;
 use tower_http::services::{ServeDir, ServeFile};
 use tower_http::set_header::SetResponseHeaderLayer;
-use tower_http::trace::TraceLayer;
+use tower_http::trace::{MakeSpan, TraceLayer};
 use wwv_core::globe_command::is_valid_globe_command;
 use wwv_core::{BoundingBox, EntitySummary, GeoEntity, PluginManifest};
 use wwv_ingest::{
@@ -264,6 +264,24 @@ async fn unknown_better_auth_endpoint() -> StatusCode {
     StatusCode::NOT_FOUND
 }
 
+/// Request span that records the URI path only. Query strings carry secrets
+/// on several routes (`?url=`, `?token=`, OAuth `?code=`/`?state=`), so the
+/// tower-http default of logging the full URI would put them in logs
+/// whenever a debug/trace filter is enabled.
+#[derive(Clone)]
+struct PathOnlyMakeSpan;
+
+impl<B> MakeSpan<B> for PathOnlyMakeSpan {
+    fn make_span(&mut self, request: &Request<B>) -> tracing::Span {
+        tracing::debug_span!(
+            "request",
+            method = %request.method(),
+            uri = %request.uri().path(),
+            version = ?request.version(),
+        )
+    }
+}
+
 pub fn router(state: AppState) -> Router {
     Router::new()
         .merge(auth_router())
@@ -358,7 +376,7 @@ pub fn router(state: AppState) -> Router {
                     )
                     .layer(ServeDir::new("web").fallback(ServeFile::new("web/index.html"))),
                 )
-                .layer(TraceLayer::new_for_http()),
+                .layer(TraceLayer::new_for_http().make_span_with(PathOnlyMakeSpan)),
         )
         .layer(axum::middleware::from_fn_with_state(
             state.clone(),

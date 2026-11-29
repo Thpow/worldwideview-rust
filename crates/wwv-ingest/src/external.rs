@@ -1,4 +1,5 @@
 use crate::aemo::{parse_aemo_dispatchis, parse_aemo_predispatch, parse_aemo_tradingis};
+use crate::bitstamp::parse_bitstamp_spot_liquidity;
 use crate::caiso::{
     parse_caiso_fuel_mix, parse_caiso_lmp, parse_caiso_net_demand, parse_caiso_ra_capacity,
 };
@@ -1140,6 +1141,20 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 IngestError::Malformed(format!("invalid Edge funding JSON: {error}"))
             })?;
             Ok(parse_edge_funding_arbitrage(
+                &payload, &plugin_id, &context, limit,
+            ))
+        }));
+    }
+
+    if format == "bitstamp-spot-liquidity" {
+        let context = context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+            "bitstamp-spot-liquidity sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes).map_err(|error| {
+                IngestError::Malformed(format!("invalid Bitstamp ticker JSON: {error}"))
+            })?;
+            Ok(parse_bitstamp_spot_liquidity(
                 &payload, &plugin_id, &context, limit,
             ))
         }));

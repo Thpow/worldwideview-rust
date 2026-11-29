@@ -1,8 +1,8 @@
-# US Average Vessel Dwell
+# US Average Vessel Dwell History
 
 WorldWideView Rust data-source package for `earth.us-average-vessel-dwell`.
 
-Average vessel dwell time at berth across US ports, with rolling port-efficiency key levels and maritime supply-chain correlations.
+Historical average vessel dwell time at berth across US ports through the final published 2023 reading, with rolling port-efficiency key levels and maritime supply-chain baseline correlations.
 
 - Upstream: https://the-dwell.com/
 - Runtime contract: `plugin.json`

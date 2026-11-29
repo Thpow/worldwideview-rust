@@ -3730,8 +3730,8 @@ NEWS_AND_TRADING_SOURCES.append(dwell_source(
     ['imports', 'customs-value', 'Los-Angeles', 'trade-demand'], ['earth.us-container-port-volumes', 'earth.port-la-long-beach-congestion'], 'Port of Los Angeles', 33.73, -118.26, color='#22c55e',
 ))
 NEWS_AND_TRADING_SOURCES.append(dwell_source(
-    'earth.us-average-vessel-dwell', 'US Average Vessel Dwell',
-    'Average vessel dwell time at berth across US ports, with rolling port-efficiency key levels and maritime supply-chain correlations.', 'dwell/us-average',
+    'earth.us-average-vessel-dwell', 'US Average Vessel Dwell History',
+    'Historical average vessel dwell time at berth across US ports through the final published 2023 reading, with rolling port-efficiency key levels and maritime supply-chain baseline correlations.', 'dwell/us-average',
     ['vessel-dwell', 'port-efficiency', 'shipping', 'supply-chain'], ['earth.us-import-friction-board', 'earth.us-ships-awaiting-berth'], 'US container-port system', 39.8, -98.6, color='#38bdf8',
 ))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)

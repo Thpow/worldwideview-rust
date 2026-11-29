@@ -2069,8 +2069,30 @@ async fn get_better_auth_api_key(
 async fn list_better_auth_api_keys(
     State(state): State<AppState>,
     headers: HeaderMap,
-    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+    axum::extract::RawQuery(raw_query): axum::extract::RawQuery,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let raw = raw_query_object(&raw_query);
+    for key in [
+        "configId",
+        "organizationId",
+        "limit",
+        "offset",
+        "sortBy",
+        "sortDirection",
+    ] {
+        validate_query_string_field(&raw, key, false)?;
+    }
+    if let Some(direction) = raw.get("sortDirection").and_then(Value::as_str) {
+        if direction != "asc" && direction != "desc" {
+            return Err(validation_error(vec![
+                "[query.sortDirection] Invalid option: expected one of \"asc\"|\"desc\"".to_owned(),
+            ]));
+        }
+    }
+    let query: std::collections::HashMap<String, String> = raw
+        .iter()
+        .filter_map(|(key, value)| value.as_str().map(|v| (key.clone(), v.to_owned())))
+        .collect();
     let db = database(&state)?;
     let user_id = require_standard_session(&state, &headers).await?;
     delete_expired_api_keys(db.pool()).await;

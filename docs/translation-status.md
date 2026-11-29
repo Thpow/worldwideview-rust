@@ -413,3 +413,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Matched API-key delete body schema validation before session middleware, including required keyId string errors.
 - Corrected API-key update authentication to upstream getSessionFromCtx UNAUTHORIZED_SESSION semantics rather than sessionMiddleware shape.
 - Matched API-key update body schema validation before authentication, including numeric/nullable field types and server-only permission rejection.
+- Matched API-key list duplicate-query validation and sortDirection enum errors before session middleware.

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.nasdaq.com/feed/rssoutbound?category=Markets"
+  },
+  "description": "Nasdaq market, equities, ETF, macro, and trading headlines correlated with index key levels, options positioning, and market microstructure.",
+  "format": "declarative",
+  "id": "earth.nasdaq-markets-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Nasdaq Markets News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Nasdaq New York",
+    "anchorLatitude": 40.756,
+    "anchorLongitude": -73.986,
+    "assetClass": "equities",
+    "correlationKeywords": [
+      "Nasdaq",
+      "equities",
+      "ETF",
+      "markets",
+      "trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.nasdaq.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.options-nasdaq-qqq",
+      "earth.keylevels-nasdaq",
+      "earth.finra-daily-short-volume"
+    ],
+    "theme": "markets-news",
+    "updateStrategy": "poll"
+  }
+}

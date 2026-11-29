@@ -10,7 +10,7 @@
     "pollInterval": 900000,
     "url": "https://www.bankofengland.co.uk/rss/news"
   },
-  "description": "Bank of England monetary-policy, financial-stability, regulation, and market operations announcements.",
+  "description": "Bank of England monetary policy, financial stability, banking, payments, and market-infrastructure announcements relevant to sterling, gilts, UK equities, and rates trading.",
   "format": "declarative",
   "id": "earth.bank-of-england-news",
   "mcpCapabilities": [
@@ -36,21 +36,23 @@
   "x-wwv-source": {
     "anchorLabel": "Bank of England London",
     "anchorLatitude": 51.514,
-    "anchorLongitude": -0.088,
+    "anchorLongitude": -0.089,
     "assetClass": "rates",
     "correlationKeywords": [
       "Bank-of-England",
       "sterling",
+      "gilts",
       "interest-rates",
-      "inflation"
+      "financial-stability"
     ],
     "generatedBy": "tools/generate_core_sources.py",
     "homepage": "https://www.bankofengland.co.uk",
     "license": "public RSS feed; article rights remain with publishers",
     "packageVersion": 1,
     "relatedLayers": [
-      "earth.google-news-central-banks-rates",
-      "earth.keylevels-euro-usd"
+      "earth.ecb-press",
+      "earth.federal-reserve-press",
+      "earth.fca-press-releases"
     ],
     "theme": "central-banks",
     "updateStrategy": "poll"

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.faa.gov/newsroom/press_releases/rss"
+  },
+  "description": "US Federal Aviation Administration airspace, safety, certification, airport, and aviation-operations announcements relevant to airlines, aerospace, logistics, and transport disruption correlation.",
+  "format": "declarative",
+  "id": "earth.faa-press-releases",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "FAA Official Aviation Releases",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "FAA Washington DC",
+    "anchorLatitude": 38.886,
+    "anchorLongitude": -77.022,
+    "assetClass": "transportation-equities",
+    "correlationKeywords": [
+      "FAA",
+      "aviation",
+      "airlines",
+      "airspace",
+      "transportation"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.faa.gov/newsroom",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.aviationweather-pireps",
+      "earth.aviationweather-metar",
+      "earth.google-news-aviation-transport"
+    ],
+    "theme": "aviation-regulation",
+    "updateStrategy": "poll"
+  }
+}

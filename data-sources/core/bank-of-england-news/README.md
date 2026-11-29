@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.bank-of-england-news`.
 
-Bank of England monetary-policy, financial-stability, regulation, and market operations announcements.
+Bank of England monetary policy, financial stability, banking, payments, and market-infrastructure announcements relevant to sterling, gilts, UK equities, and rates trading.
 
 - Upstream: https://www.bankofengland.co.uk
 - Runtime contract: `plugin.json`

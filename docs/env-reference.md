@@ -98,8 +98,9 @@ marked **[secret]** — never log or echo them (see
 | Var | PR | Purpose |
 | --- | --- | --- |
 | `WWV_MAX_BODY_BYTES` | #133 | Request body cap (default 2 MB) |
-| `WWV_REQUEST_TIMEOUT_SECS` | #133 | Per-route timeout (default 600 s) |
+| `WWV_REQUEST_TIMEOUT_MS` | #133 | Per-route timeout (default 600000 ms) |
 | `WWV_CSP` / `WWV_CSP_ENFORCE` | #136 | CSP override / enforce vs report-only |
 | `WWV_LOADTEST_ENTITIES` | #129 | Synthetic entity source for load tests |
+| `WWV_BEHIND_PROXY` | #171 | Honor X-Forwarded-For/X-Real-IP for client IP |
 
 See `docs/threat-model.md` for which vars cross trust boundaries.

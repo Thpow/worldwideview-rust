@@ -6378,14 +6378,6 @@ async fn revoke_session(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    let Some(user_id) = authenticate_session(&state, &headers).await else {
-        return Err(error(
-            StatusCode::UNAUTHORIZED,
-            "UNAUTHORIZED",
-            "Unauthorized",
-        ));
-    };
-    let db = database(&state)?;
     let Some(object) = body.as_object() else {
         return Err(validation_error(vec![format!(
             "[body] Invalid input: expected object, received {}",
@@ -6397,6 +6389,14 @@ async fn revoke_session(
     if !issues.is_empty() {
         return Err(validation_error(issues));
     }
+    let Some(user_id) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(&state)?;
     let token = token.unwrap_or_default();
     sqlx::query(r#"DELETE FROM session WHERE token=$1 AND "userId"=$2"#)
         .bind(&token)
@@ -7003,7 +7003,7 @@ async fn update_user(
     State(state): State<AppState>,
     headers: HeaderMap,
     Json(body): Json<Value>,
-) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+) -> Result<Response, (StatusCode, Json<Value>)> {
     if body.is_array() {
         return Err(error(
             StatusCode::BAD_REQUEST,
@@ -7080,7 +7080,23 @@ async fn update_user(
                 )
             })?;
     }
-    Ok(Json(json!({"status":true})))
+    let mut response = Json(json!({"status":true})).into_response();
+    if let Some(token) = session_token_from_headers(&headers, state.secure_cookies) {
+        let dont_remember = has_dont_remember_cookie(&headers, state.secure_cookies);
+        if let Ok(value) = HeaderValue::from_str(&session_cookie_with_memory(
+            &token,
+            state.secure_cookies,
+            !dont_remember,
+        )) {
+            response.headers_mut().append(header::SET_COOKIE, value);
+        }
+        if dont_remember {
+            if let Ok(value) = HeaderValue::from_str(&dont_remember_cookie(state.secure_cookies)) {
+                response.headers_mut().append(header::SET_COOKIE, value);
+            }
+        }
+    }
+    Ok(response)
 }
 
 async fn list_accounts(

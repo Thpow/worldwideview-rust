@@ -390,3 +390,5 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Matched upstream search edge behavior for mouse-hover selection, empty-result Escape handling, zero-coordinate place details, and clearing prior entity selections before place navigation.
 - Matched upstream email sign-in edge behavior for invalid-email errors, unvalidated callback redirects, and timing-safe dummy password hashing on missing credentials.
 - Matched upstream revoke-session schema validation and empty-token no-op semantics, including exact null/missing-token validation failures.
+- Matched upstream update-user behavior for ignored unknown fields and session-cookie renewal after profile mutation.
+- Matched better-call validation ordering so malformed revoke-session bodies fail schema validation before authentication.

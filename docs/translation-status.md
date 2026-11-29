@@ -405,3 +405,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Matched Better Auth admin query-validation ordering and duplicate-id array semantics before administrative authentication.
 - Matched Better Auth organization query validation, duplicate filter arrays, invitation-list membership semantics, and unknown-query-key stripping.
 - Matched disabled session-update/delete-user response shapes and unknown-field update-session semantics.
+- Matched Better Auth delete-user callback and account-info query validation, provider disambiguation, and empty unauthorized response semantics.

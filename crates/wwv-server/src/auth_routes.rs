@@ -5998,44 +5998,75 @@ async fn oauth_provider_not_supported(
 async fn account_info(
     State(state): State<AppState>,
     headers: HeaderMap,
-    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
-) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    axum::extract::RawQuery(raw_query): axum::extract::RawQuery,
+) -> Response {
+    let query = raw_query_object(&raw_query);
+    for key in ["accountId", "providerId", "userId"] {
+        if let Err(err) = validate_query_string_field(&query, key, false) {
+            return err.into_response();
+        }
+    }
     let Some(user_id) = authenticate_session(&state, &headers).await else {
-        return Err(error(
-            StatusCode::UNAUTHORIZED,
-            "UNAUTHORIZED",
-            "Unauthorized",
-        ));
+        return StatusCode::UNAUTHORIZED.into_response();
     };
-    let db = database(&state)?;
-    if let Some(account_id) = query.get("accountId") {
-        let provider: Option<String> = sqlx::query_scalar(
-            r#"SELECT "providerId" FROM account WHERE "userId"=$1 AND "accountId"=$2 LIMIT 1"#,
-        )
-        .bind(&user_id)
-        .bind(account_id)
-        .fetch_optional(db.pool())
-        .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "ACCOUNT_LOOKUP_FAILED",
-                &err.to_string(),
+    let db = match database(&state) {
+        Ok(db) => db,
+        Err(err) => return err.into_response(),
+    };
+    if let Some(Value::String(account_id)) = query.get("accountId") {
+        let provider = query.get("providerId").and_then(Value::as_str);
+        let result = if let Some(provider) = provider {
+            sqlx::query_scalar::<_, String>(
+                r#"SELECT "providerId" FROM account WHERE "userId"=$1 AND "accountId"=$2 AND "providerId"=$3"#,
             )
-        })?;
-        if provider.is_some() {
-            return Err(error(
+            .bind(&user_id)
+            .bind(account_id)
+            .bind(provider)
+            .fetch_all(db.pool())
+            .await
+        } else {
+            sqlx::query_scalar::<_, String>(
+                r#"SELECT "providerId" FROM account WHERE "userId"=$1 AND "accountId"=$2"#,
+            )
+            .bind(&user_id)
+            .bind(account_id)
+            .fetch_all(db.pool())
+            .await
+        };
+        let rows = match result {
+            Ok(rows) => rows,
+            Err(err) => {
+                return error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "ACCOUNT_LOOKUP_FAILED",
+                    &err.to_string(),
+                )
+                .into_response()
+            }
+        };
+        if rows.len() > 1 {
+            return error(
+                StatusCode::BAD_REQUEST,
+                "AMBIGUOUS_ACCOUNT",
+                "Multiple accounts share this account ID. Pass a providerId to disambiguate.",
+            )
+            .into_response();
+        }
+        if rows.len() == 1 {
+            return error(
                 StatusCode::BAD_REQUEST,
                 "PROVIDER_NOT_CONFIGURED",
                 "Account is not associated with a configured social provider.",
-            ));
+            )
+            .into_response();
         }
     }
-    Err(error(
+    error(
         StatusCode::BAD_REQUEST,
         "ACCOUNT_NOT_FOUND",
         "Account not found",
-    ))
+    )
+    .into_response()
 }
 
 async fn unlink_account(
@@ -6330,13 +6361,11 @@ async fn delete_user(
 }
 
 async fn delete_user_callback(
-    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+    axum::extract::RawQuery(raw_query): axum::extract::RawQuery,
 ) -> Result<(StatusCode, Json<Value>), (StatusCode, Json<Value>)> {
-    if query.get("token").is_none() {
-        return Err(validation_error(vec![
-            "[query.token] Invalid input: expected string, received undefined".to_owned(),
-        ]));
-    }
+    let query = raw_query_object(&raw_query);
+    validate_query_string_field(&query, "token", true)?;
+    validate_query_string_field(&query, "callbackURL", false)?;
     Err(error(StatusCode::NOT_FOUND, "NOT_FOUND", "Not found"))
 }
 

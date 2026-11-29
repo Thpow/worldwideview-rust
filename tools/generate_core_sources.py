@@ -692,6 +692,23 @@ def ieso_intertie_flows_source():
     )
 
 
+def ieso_rt_intertie_lmp_source():
+    return contextualize(
+        manifest(
+            "earth.ieso-realtime-intertie-lmp", "IESO Real-Time Intertie Power Prices",
+            "Official IESO five-minute real-time intertie energy LMPs across Quebec, New York, Michigan, Minnesota, and Manitoba interfaces with loss/congestion components, current-hour key levels, and market-structure analysis for power arbitrage trading.",
+            "energy", "https://reports-public.ieso.ca/public/RealTimeIntertieLMP/PUB_RealTimeIntertieLMP.xml", "ieso-rt-intertie-lmp", 300000,
+            "#38bdf8", 18,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/xml,text/xml,*/*"},
+            homepage="https://reports-public.ieso.ca/public/RealTimeIntertieLMP/",
+            license_name="IESO public market data",
+        ),
+        "IESO system operations", 43.653, -79.383, "power-markets", "energy",
+        ["power", "electricity", "intertie", "lmp", "congestion", "ontario", "energy-trading"],
+        ["earth.ieso-intertie-flows", "earth.ieso-generation-fuel-mix", "earth.nyiso-real-time-power-prices", "earth.gdelt-global-news-events"],
+    )
+
+
 def miso_power_price_source():
     return contextualize(
         manifest(
@@ -1772,6 +1789,7 @@ NEWS_AND_TRADING_SOURCES.append(elexon_generation_mix_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_fuel_mix_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_intertie_flows_source())
+NEWS_AND_TRADING_SOURCES.append(ieso_rt_intertie_lmp_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_fuel_mix_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_supply_demand_source())

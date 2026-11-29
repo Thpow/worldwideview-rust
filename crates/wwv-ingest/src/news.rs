@@ -2,7 +2,7 @@ use crate::news_geo::infer_locations;
 use crate::support::parse_timestamp_str;
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
 use chrono::{DateTime, Datelike, NaiveDate, NaiveDateTime, TimeZone, Timelike, Utc};
-use chrono_tz::Asia::Kolkata;
+use chrono_tz::Asia::{Kolkata, Shanghai};
 use chrono_tz::Europe::{London, Zurich};
 use serde_json::{json, Value};
 use wwv_core::GeoEntity;
@@ -181,6 +181,16 @@ fn parse_rbi_feed_timestamp(raw: &str) -> Option<DateTime<Utc>> {
         .map(|timestamp| timestamp.with_timezone(&Utc))
 }
 
+fn parse_china_stats_timestamp(plugin_id: &str, raw: Option<&str>) -> Option<DateTime<Utc>> {
+    if plugin_id != "earth.nbs-china-statistical-releases" {
+        return None;
+    }
+    NaiveDateTime::parse_from_str(raw?.trim(), "%Y-%m-%d %H:%M:%S")
+        .ok()
+        .and_then(|local| Shanghai.from_local_datetime(&local).single())
+        .map(|timestamp| timestamp.with_timezone(&Utc))
+}
+
 fn timestamp(raw: Option<String>) -> DateTime<Utc> {
     raw.and_then(|value| {
         DateTime::parse_from_rfc2822(&value)
@@ -194,6 +204,28 @@ fn timestamp(raw: Option<String>) -> DateTime<Utc> {
     .unwrap_or_else(Utc::now)
 }
 
+fn salvage_rss_items(xml: &str, limit: usize) -> String {
+    let mut salvaged = String::from(r#"<rss version="2.0"><channel>"#);
+    let mut cursor = 0;
+    let target = (limit + 20).min(500);
+    let mut count = 0;
+    while count < target {
+        let Some(start_offset) = xml.get(cursor..).and_then(|rest| rest.find("<item")) else {
+            break;
+        };
+        let start = cursor + start_offset;
+        let Some(end_offset) = xml.get(start..).and_then(|rest| rest.find("</item>")) else {
+            break;
+        };
+        let end = start + end_offset + "</item>".len();
+        salvaged.push_str(&xml[start..end]);
+        cursor = end;
+        count += 1;
+    }
+    salvaged.push_str("</channel></rss>");
+    salvaged
+}
+
 pub fn parse_news_rss(
     xml: &str,
     plugin_id: &str,
@@ -202,8 +234,15 @@ pub fn parse_news_rss(
     base_url: Option<&str>,
     exclude_keywords: &[String],
 ) -> Vec<GeoEntity> {
-    let Ok(document) = roxmltree::Document::parse(xml) else {
-        return vec![];
+    let salvaged_xml;
+    let document = if let Ok(document) = roxmltree::Document::parse(xml) {
+        document
+    } else {
+        salvaged_xml = salvage_rss_items(xml, limit);
+        let Ok(document) = roxmltree::Document::parse(&salvaged_xml) else {
+            return vec![];
+        };
+        document
     };
     let mut entities = Vec::new();
     for item in document
@@ -245,14 +284,21 @@ pub fn parse_news_rss(
             .as_ref()
             .map(|(_, timestamp)| *timestamp)
             .unwrap_or_else(|| {
-                timestamp(
-                    child_text(item, &["pubDate", "published", "updated", "date"]).or_else(|| {
-                        raw_summary
-                            .as_deref()
-                            .and_then(embedded_datetime)
-                            .map(|value| value.to_rfc3339())
-                    }),
-                )
+                timestamp({
+                    let publication_time =
+                        child_text(item, &["pubDate", "published", "updated", "date"]);
+                    publication_time
+                        .as_deref()
+                        .and_then(|value| parse_china_stats_timestamp(plugin_id, Some(value)))
+                        .map(|value| value.to_rfc3339())
+                        .or(publication_time)
+                        .or_else(|| {
+                            raw_summary
+                                .as_deref()
+                                .and_then(embedded_datetime)
+                                .map(|value| value.to_rfc3339())
+                        })
+                })
             });
         let mut entity = entity_with_context(id, plugin_id, context, timestamp, title.clone());
         entity.latitude = latitude;

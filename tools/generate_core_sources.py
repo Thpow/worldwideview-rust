@@ -2982,6 +2982,40 @@ NEWS_AND_TRADING_SOURCES.extend([
     for series,name,keyword in ECI_DETAIL_TOTAL_COMP_SPECS
 ])
 
+ECI_GOVERNMENT_SPECS = [
+    ("ECIGVTWAG","FRED State and Local Government Wages and Salaries Employment Cost Index","government-wages-eci"),
+    ("ECIGVTBEN","FRED State and Local Government Benefits Employment Cost Index","government-benefits-eci"),
+    ("CIS3029200000000I","FRED State and Local Government Public Administration Wages and Salaries Employment Cost Index","government-public-administration-wages-eci"),
+    ("CIS3026110000000I","FRED State and Local Government Elementary and Secondary Schools Wages and Salaries Employment Cost Index","government-elementary-secondary-schools-wages-eci"),
+    ("CIS3026105000000I","FRED State and Local Government Schools Wages and Salaries Employment Cost Index","government-schools-wages-eci"),
+    ("CIS3026220000000I","FRED State and Local Government Hospitals Wages and Salaries Employment Cost Index","government-hospitals-wages-eci"),
+    ("CIS3026100000000I","FRED State and Local Government Education Services Wages and Salaries Employment Cost Index","government-education-services-wages-eci"),
+    ("CIS3026000000000I","FRED State and Local Government Education and Health Services Wages and Salaries Employment Cost Index","government-education-health-services-wages-eci"),
+    ("CIS3026200000000I","FRED State and Local Government Health Care and Social Assistance Wages and Salaries Employment Cost Index","government-healthcare-social-assistance-wages-eci"),
+    ("CIU3020000300000I","FRED State and Local Government Service Occupations Wages and Salaries Employment Cost Index","government-service-occupations-wages-eci"),
+    ("CIU3020000120000I","FRED State and Local Government Professional and Related Occupations Wages and Salaries Employment Cost Index","government-professional-related-occupations-wages-eci"),
+    ("CIU3020000200000I","FRED State and Local Government Sales and Office Occupations Wages and Salaries Employment Cost Index","government-sales-office-occupations-wages-eci"),
+    ("CIU3020000100000I","FRED State and Local Government Management Professional and Related Occupations Wages and Salaries Employment Cost Index","government-management-professional-occupations-wages-eci"),
+    ("CIU3020000220000I","FRED State and Local Government Office and Administrative Support Occupations Wages and Salaries Employment Cost Index","government-office-administrative-support-occupations-wages-eci"),
+    ("CIU3010000000000I","FRED State and Local Government Total Compensation Employment Cost Index","government-total-compensation-eci"),
+    ("CIS3019200000000I","FRED State and Local Government Public Administration Total Compensation Employment Cost Index","government-public-administration-total-compensation-eci"),
+    ("CIS3016110000000I","FRED State and Local Government Elementary and Secondary Schools Total Compensation Employment Cost Index","government-elementary-secondary-schools-total-compensation-eci"),
+    ("CIS3016105000000I","FRED State and Local Government Schools Total Compensation Employment Cost Index","government-schools-total-compensation-eci"),
+    ("CIS3016220000000I","FRED State and Local Government Hospitals Total Compensation Employment Cost Index","government-hospitals-total-compensation-eci"),
+    ("CIS3016100000000I","FRED State and Local Government Education Services Total Compensation Employment Cost Index","government-education-services-total-compensation-eci"),
+    ("CIS3016000000000I","FRED State and Local Government Education and Health Services Total Compensation Employment Cost Index","government-education-health-services-total-compensation-eci"),
+    ("CIS3016200000000I","FRED State and Local Government Health Care and Social Assistance Total Compensation Employment Cost Index","government-healthcare-social-assistance-total-compensation-eci"),
+    ("CIU3010000300000I","FRED State and Local Government Service Occupations Total Compensation Employment Cost Index","government-service-occupations-total-compensation-eci"),
+    ("CIU3010000120000I","FRED State and Local Government Professional and Related Occupations Total Compensation Employment Cost Index","government-professional-related-occupations-total-compensation-eci"),
+    ("CIU3010000200000I","FRED State and Local Government Sales and Office Occupations Total Compensation Employment Cost Index","government-sales-office-occupations-total-compensation-eci"),
+    ("CIU3010000100000I","FRED State and Local Government Management Professional and Related Occupations Total Compensation Employment Cost Index","government-management-professional-occupations-total-compensation-eci"),
+    ("CIU3010000220000I","FRED State and Local Government Office and Administrative Support Occupations Total Compensation Employment Cost Index","government-office-administrative-support-occupations-total-compensation-eci"),
+]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(series,name,"labor","macro",["ECI",keyword,"employment-cost","government-wages","wage-pressure","inflation"],["earth.fred-eciallciv","earth.fred-usgovt","earth.fred-cpiaucsl"],color="#fef9c3")
+    for series,name,keyword in ECI_GOVERNMENT_SPECS
+])
+
 REGIONAL_DEPTH_NEWS_SOURCES = [
     rss_news_source("earth.dw-world-news", "DW World News", "Deutsche Welle world headlines geocoded from explicit place mentions for European-perspective geopolitical and macro risk coverage.", "https://rss.dw.com/rdf/rss-en-world", "intelligence", "Berlin media center", 52.520, 13.405, "world-news", "macro-political-risk", ["world-news", "Europe", "geopolitics"], ["earth.bbc-world-news", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.dw-business-news", "DW Business News", "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.", "https://rss.dw.com/rdf/rss-en-bus", "economic", "Berlin financial media center", 52.520, 13.405, "business-news", "multi-asset", ["business", "Europe", "trade", "energy"], ["earth.ecb-press", "earth.google-news-europe-markets"]),

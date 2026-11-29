@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.fred-alleih`.
 
-Official FRED ALLEIH series for fred alabama leisure hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ALLEIH series for fred alabama leisure and hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ALLEIH
 - Runtime contract: `plugin.json`

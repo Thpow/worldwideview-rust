@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.fred-mnleih`.
 
-Official FRED MNLEIH series for fred minnesota leisure hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MNLEIH series for fred minnesota leisure and hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MNLEIH
 - Runtime contract: `plugin.json`

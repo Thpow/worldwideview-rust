@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.fred-inleih`.
 
-Official FRED INLEIH series for fred indiana leisure hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED INLEIH series for fred indiana leisure and hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/INLEIH
 - Runtime contract: `plugin.json`

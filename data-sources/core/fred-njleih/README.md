@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.fred-njleih`.
 
-Official FRED NJLEIH series for fred new jersey leisure hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NJLEIH series for fred new jersey leisure and hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NJLEIH
 - Runtime contract: `plugin.json`

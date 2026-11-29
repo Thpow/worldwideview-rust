@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.fred-nvleih`.
 
-Official FRED NVLEIH series for fred nevada leisure hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NVLEIH series for fred nevada leisure and hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NVLEIH
 - Runtime contract: `plugin.json`

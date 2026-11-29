@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.fred-txleih`.
 
-Official FRED TXLEIH series for fred texas leisure hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED TXLEIH series for fred texas leisure and hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/TXLEIH
 - Runtime contract: `plugin.json`

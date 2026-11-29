@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.fred-wvleih`.
 
-Official FRED WVLEIH series for fred west virginia leisure hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED WVLEIH series for fred west virginia leisure and hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/WVLEIH
 - Runtime contract: `plugin.json`

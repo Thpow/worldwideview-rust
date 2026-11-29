@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.fred-msleih`.
 
-Official FRED MSLEIH series for fred mississippi leisure hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED MSLEIH series for fred mississippi leisure and hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/MSLEIH
 - Runtime contract: `plugin.json`

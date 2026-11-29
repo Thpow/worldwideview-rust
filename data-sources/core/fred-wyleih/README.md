@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.fred-wyleih`.
 
-Official FRED WYLEIH series for fred wyoming leisure hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED WYLEIH series for fred wyoming leisure and hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/WYLEIH
 - Runtime contract: `plugin.json`

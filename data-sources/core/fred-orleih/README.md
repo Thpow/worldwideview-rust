@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.fred-orleih`.
 
-Official FRED ORLEIH series for fred oregon leisure hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ORLEIH series for fred oregon leisure and hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ORLEIH
 - Runtime contract: `plugin.json`

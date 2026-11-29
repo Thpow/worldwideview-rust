@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.fred-deleih`.
 
-Official FRED DELEIH series for fred delaware leisure hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED DELEIH series for fred delaware leisure and hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/DELEIH
 - Runtime contract: `plugin.json`

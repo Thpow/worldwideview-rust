@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.fred-utleih`.
 
-Official FRED UTLEIH series for fred utah leisure hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED UTLEIH series for fred utah leisure and hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/UTLEIH
 - Runtime contract: `plugin.json`

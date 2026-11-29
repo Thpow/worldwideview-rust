@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.fred-nhleih`.
 
-Official FRED NHLEIH series for fred new hampshire leisure hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED NHLEIH series for fred new hampshire leisure and hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/NHLEIH
 - Runtime contract: `plugin.json`

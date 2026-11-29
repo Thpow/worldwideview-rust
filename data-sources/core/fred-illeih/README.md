@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.fred-illeih`.
 
-Official FRED ILLEIH series for fred illinois leisure hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED ILLEIH series for fred illinois leisure and hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/ILLEIH
 - Runtime contract: `plugin.json`

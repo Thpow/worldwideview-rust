@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.fred-tnleih`.
 
-Official FRED TNLEIH series for fred tennessee leisure hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED TNLEIH series for fred tennessee leisure and hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/TNLEIH
 - Runtime contract: `plugin.json`

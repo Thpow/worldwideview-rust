@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.fred-azleih`.
 
-Official FRED AZLEIH series for fred arizona leisure hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED AZLEIH series for fred arizona leisure and hospitality employment with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/AZLEIH
 - Runtime contract: `plugin.json`

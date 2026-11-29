@@ -281,6 +281,29 @@ impl PluginRegistry {
             .cloned()
             .collect()
     }
+
+    /// Mirrors upstream `getAll` — used by the PluginManager during init and
+    /// by UI components rendering the full list of available data layers.
+    pub fn get_all(&self) -> Vec<SharedPlugin> {
+        self.plugins
+            .read()
+            .expect("registry poisoned")
+            .values()
+            .cloned()
+            .collect()
+    }
+
+    /// Mirrors upstream `getByCategory` — powers categorical grouping in the
+    /// layer dashboard.
+    pub async fn get_by_category(&self, category: &str) -> Vec<SharedPlugin> {
+        let mut matched = Vec::new();
+        for plugin in self.get_all() {
+            if plugin.lock().await.category() == category {
+                matched.push(plugin);
+            }
+        }
+        matched
+    }
 }
 
 #[derive(Clone)]
@@ -614,6 +637,72 @@ impl PluginManager {
         self.loaded_manifests.get(plugin_id)
     }
 
+    /// Mirrors upstream `getPlugin`/`getAllPlugins`/`getEnabledPlugins`
+    /// accessors used by rendering components to inspect plugin state.
+    pub fn get_plugin(&self, plugin_id: &str) -> Option<&ManagedPlugin> {
+        self.plugins.get(plugin_id)
+    }
+
+    pub fn get_all_plugins(&self) -> Vec<&ManagedPlugin> {
+        self.plugins.values().collect()
+    }
+
+    pub fn get_enabled_plugins(&self) -> Vec<&ManagedPlugin> {
+        self.plugins
+            .values()
+            .filter(|managed| {
+                managed
+                    .state
+                    .read()
+                    .expect("managed state poisoned")
+                    .enabled
+            })
+            .collect()
+    }
+
+    /// Mirrors upstream `updateTimeRange`: applies a new time range to every
+    /// enabled plugin and fetches — individual failures settle without
+    /// aborting the rest (upstream `Promise.allSettled` semantics).
+    pub async fn update_time_range(&mut self, time_range: TimeRange) {
+        let ids: Vec<String> = self
+            .plugins
+            .iter()
+            .filter(|(_, managed)| {
+                managed
+                    .state
+                    .read()
+                    .expect("managed state poisoned")
+                    .enabled
+            })
+            .map(|(plugin_id, _)| plugin_id.clone())
+            .collect();
+        for plugin_id in ids {
+            let _ = self.fetch_for_plugin(&plugin_id, time_range.clone()).await;
+        }
+    }
+
+    /// Mirrors upstream `loadFromManifest` for declarative manifests:
+    /// validates the manifest, instantiates a `DeclarativePlugin`, records the
+    /// manifest, and registers it. Manifests carrying an `entry` URL cannot be
+    /// instantiated natively — upstream resolves them via dynamic `import()`
+    /// in the browser (`loadBundlePlugin`).
+    pub async fn load_from_manifest(
+        &mut self,
+        manifest: PluginManifest,
+    ) -> Result<(), PluginError> {
+        manifest
+            .validate()
+            .map_err(|err| PluginError::InvalidManifest(err.to_string()))?;
+        if let Some(entry) = manifest.entry.as_deref().filter(|entry| !entry.is_empty()) {
+            return Err(PluginError::InvalidManifest(format!(
+                "bundle entry `{entry}` requires a JS module loader; only declarative manifests can be instantiated natively"
+            )));
+        }
+        self.register_manifest(manifest.clone());
+        self.register_plugin(Box::new(wwv_plugin_sdk::DeclarativePlugin::new(manifest)))
+            .await
+    }
+
     pub async fn destroy(&mut self) {
         self.polling.stop_all();
         for managed in self.plugins.values_mut() {
@@ -717,5 +806,108 @@ mod tests {
         assert_eq!(manager.get_entities("test").len(), 1);
         manager.disable_plugin("test");
         assert!(manager.get_entities("test").is_empty());
+    }
+
+    fn declarative_manifest() -> PluginManifest {
+        serde_json::from_value(serde_json::json!({
+            "id": "decl-test",
+            "name": "Declarative Test",
+            "version": "1.0.0",
+            "type": "data-layer",
+            "format": "declarative",
+            "trust": "built-in",
+            "capabilities": ["data:own"],
+            "category": "custom",
+            "dataSource": {
+                "url": "https://api.example.com/data",
+                "method": "GET",
+                "pollInterval": 60000,
+                "format": "geojson"
+            },
+            "fieldMapping": {
+                "id": "id",
+                "latitude": "lat",
+                "longitude": "lon",
+                "label": "title"
+            }
+        }))
+        .expect("manifest json")
+    }
+
+    // Mirrors upstream PluginManager.getPlugin/getAllPlugins/getEnabledPlugins:
+    // enabled filtering drives the global rendering loop's layer set.
+    #[tokio::test]
+    async fn manager_plugin_accessors_reflect_enabled_state() {
+        let mut manager = PluginManager::default();
+        manager.register_plugin(Box::new(TestPlugin)).await.unwrap();
+        assert!(manager.get_plugin("test").is_some());
+        assert!(manager.get_plugin("missing").is_none());
+        assert_eq!(manager.get_all_plugins().len(), 1);
+        assert!(manager.get_enabled_plugins().is_empty());
+        manager.enable_plugin("test").await;
+        assert_eq!(manager.get_enabled_plugins().len(), 1);
+    }
+
+    // Mirrors upstream updateTimeRange: refetches every enabled plugin under
+    // the new range and skips disabled ones.
+    #[tokio::test]
+    async fn update_time_range_fetches_enabled_plugins() {
+        let mut manager = PluginManager::default();
+        manager.register_plugin(Box::new(TestPlugin)).await.unwrap();
+        manager
+            .update_time_range(TimeRange {
+                start: Utc::now(),
+                end: Utc::now(),
+            })
+            .await;
+        assert!(manager.get_entities("test").is_empty());
+        manager.enable_plugin("test").await;
+        manager
+            .update_time_range(TimeRange {
+                start: Utc::now(),
+                end: Utc::now(),
+            })
+            .await;
+        assert_eq!(manager.get_entities("test").len(), 1);
+        assert_eq!(manager.get_all_entities().len(), 1);
+    }
+
+    // Mirrors upstream loadFromManifest: validates, instantiates a declarative
+    // plugin, records the manifest, and registers it. Bundle manifests (with
+    // `entry`) are rejected natively — upstream resolves them via dynamic
+    // `import()` in the browser.
+    #[tokio::test]
+    async fn load_from_manifest_registers_declarative_plugin() {
+        let mut manager = PluginManager::default();
+        manager
+            .load_from_manifest(declarative_manifest())
+            .await
+            .expect("load");
+        assert!(manager.get_plugin("decl-test").is_some());
+        assert!(manager.get_manifest("decl-test").is_some());
+    }
+
+    // Mirrors upstream PluginRegistry.getAll/getByCategory: full listing and
+    // categorical grouping for the layer dashboard.
+    #[tokio::test]
+    async fn registry_lists_all_and_filters_by_category() {
+        let registry = PluginRegistry::default();
+        assert!(registry.register(Arc::new(Mutex::new(Box::new(TestPlugin)))));
+        assert_eq!(registry.get_all().len(), 1);
+        assert_eq!(registry.get_by_category("custom").await.len(), 1);
+        assert!(registry.get_by_category("aviation").await.is_empty());
+    }
+
+    #[tokio::test]
+    async fn load_from_manifest_rejects_bundle_entry() {
+        let mut manifest = declarative_manifest();
+        manifest.entry = Some("https://cdn.jsdelivr.net/npm/x/index.js".into());
+        let mut manager = PluginManager::default();
+        let err = manager
+            .load_from_manifest(manifest)
+            .await
+            .expect_err("bundle entry must be rejected natively");
+        assert!(err.to_string().contains("JS module loader"));
+        assert!(manager.get_plugin("decl-test").is_none());
     }
 }

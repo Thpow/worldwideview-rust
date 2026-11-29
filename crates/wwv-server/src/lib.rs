@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 pub mod agent_routes;
 pub mod ai;
 pub mod ai_routes;

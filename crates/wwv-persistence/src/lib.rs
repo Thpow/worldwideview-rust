@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! PostgreSQL persistence and authentication foundations translated from the
 //! upstream Prisma/better-auth backend contracts.
 

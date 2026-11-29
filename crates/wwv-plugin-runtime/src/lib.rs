@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! Rust translation of the upstream plugin registry/manager, polling, and cache runtime.
 
 use chrono::{DateTime, Utc};

@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! Rust contract for WorldWideView-compatible plugins.
 //!
 //! The SDK intentionally separates declarative data plugins from executable

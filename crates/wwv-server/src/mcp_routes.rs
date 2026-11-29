@@ -332,12 +332,9 @@ fn dedupe_entities_with_merged_metadata<'a>(
         let identity = item_identity(entity);
         if let Some(position) = positions.get(&identity).copied() {
             merge_duplicate_metadata(&mut deduped[position], entity);
-        } else {
+        } else if deduped.len() < limit {
             positions.insert(identity, deduped.len());
             deduped.push(entity.clone());
-        }
-        if deduped.len() >= limit {
-            break;
         }
     }
     deduped

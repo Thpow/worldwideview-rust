@@ -1,6 +1,7 @@
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
 use chrono::Utc;
 use serde_json::{json, Value};
+use std::collections::HashSet;
 use wwv_core::GeoEntity;
 fn num(v: Option<&Value>) -> Option<f64> {
     v.and_then(|x| x.as_f64().or_else(|| x.as_str()?.parse().ok()))
@@ -51,6 +52,15 @@ pub fn parse_gateio_futures_positioning(
         .and_then(Value::as_array)
         .cloned()
         .unwrap_or_else(|| payload.as_array().cloned().unwrap_or_default());
+    let spot_bases = payload
+        .get("spotTickers")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|row| row.get("currency_pair").and_then(Value::as_str))
+        .filter(|pair| pair.ends_with("_USDT"))
+        .filter_map(|pair| pair.split('_').next().map(str::to_owned))
+        .collect::<HashSet<_>>();
     let mut rows = ticker_rows
         .into_iter()
         .filter_map(|mut row| {
@@ -75,7 +85,50 @@ pub fn parse_gateio_futures_positioning(
             if !contract.ends_with("_USDT") {
                 return None;
             }
+            if row.get("meta_in_delisting").and_then(Value::as_bool) == Some(true) {
+                return None;
+            }
             let base = contract.strip_suffix("_USDT")?.replace('_', "");
+            let established_crypto = matches!(
+                base.as_str(),
+                "BTC"
+                    | "ETH"
+                    | "XMR"
+                    | "LTC"
+                    | "XRP"
+                    | "ADA"
+                    | "DOGE"
+                    | "SOL"
+                    | "BNB"
+                    | "TRX"
+                    | "TON"
+                    | "LINK"
+                    | "DOT"
+                    | "BCH"
+                    | "ETC"
+                    | "ATOM"
+                    | "NEAR"
+                    | "FIL"
+                    | "UNI"
+                    | "AAVE"
+            );
+            let fiat_or_stable = matches!(
+                base.as_str(),
+                "USD"
+                    | "USDT"
+                    | "USDC"
+                    | "DAI"
+                    | "USD1"
+                    | "EUR"
+                    | "EURC"
+                    | "PYUSD"
+                    | "XAU"
+                    | "XAG"
+                    | "XAUT"
+            );
+            if fiat_or_stable || (!established_crypto && !spot_bases.contains(&base)) {
+                return None;
+            }
             let mark = num(row.get("mark_price")).or_else(|| num(row.get("last")))?;
             let index = num(row.get("index_price"));
             let volume_usd = num(row.get("volume_24h_quote")).unwrap_or(0.);

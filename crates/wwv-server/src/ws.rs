@@ -155,7 +155,13 @@ async fn handle_socket(mut socket: WebSocket, state: AppState) {
         tokio::select! {
             event = receiver.recv() => {
                 match event {
-                    Ok(event) => {
+                    Ok(mut event) => {
+                        if let wwv_core::LayerEvent::Snapshot { entities, .. } = &mut event {
+                            let cap = stream_layer_entity_cap();
+                            if cap > 0 && entities.len() > cap {
+                                *entities = apply_stream_entity_cap(std::mem::take(entities), cap);
+                            }
+                        }
                         let payload = if !selective_mode {
                             serde_json::to_string(&event).ok()
                         } else {

@@ -52,7 +52,7 @@ pub fn parse_bitstamp_spot_liquidity(
             }
             let last = num(row.get("last"))?;
             let volume_base = num(row.get("volume")).unwrap_or(0.);
-            let volume_usd = volume_base * last;
+            let volume_usd = volume_base * num(row.get("vwap")).unwrap_or(last);
             if last <= 0. || volume_usd <= 0. {
                 return None;
             }
@@ -199,6 +199,6 @@ mod tests {
         let e = parse_bitstamp_spot_liquidity(&p, "x", &c(), 2);
         assert_eq!(e.len(), 2);
         assert_eq!(e[1].properties["asset"], json!("BTC"));
-        assert_eq!(e[1].properties["volumeUsd24h"], json!(105000.0));
+        assert_eq!(e[1].properties["volumeUsd24h"], json!(102000.0));
     }
 }

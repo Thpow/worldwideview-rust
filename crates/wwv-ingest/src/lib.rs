@@ -1,4 +1,5 @@
 mod aemo;
+mod bitstamp;
 mod caiso;
 pub mod cboe;
 mod cftc;

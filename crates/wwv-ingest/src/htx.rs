@@ -86,6 +86,7 @@ pub fn parse_htx_futures_positioning(
                         "business_type",
                         "trade_partition",
                         "tradfi_labels",
+                        "labels",
                     ] {
                         if let Some(value) = meta.get(key) {
                             object.insert(format!("meta_{key}"), value.clone());
@@ -116,11 +117,19 @@ pub fn parse_htx_futures_positioning(
                     }
                 }
             }
-            let tradfi = row
-                .get("meta_tradfi_labels")
-                .and_then(Value::as_array)
-                .map(|labels| !labels.is_empty())
-                .unwrap_or(false);
+            let tradfi = ["meta_tradfi_labels", "meta_labels"].iter().any(|key| {
+                row.get(*key)
+                    .and_then(Value::as_array)
+                    .map(|labels| {
+                        labels.iter().filter_map(Value::as_str).any(|label| {
+                            matches!(
+                                label,
+                                "tradfi" | "stock" | "stockindex" | "indices" | "commodities"
+                            )
+                        })
+                    })
+                    .unwrap_or(false)
+            });
             if row.get("business_type").and_then(Value::as_str) != Some("swap")
                 || row.get("meta_contract_type").and_then(Value::as_str) != Some("swap")
                 || row.get("trade_partition").and_then(Value::as_str) != Some("USDT")
@@ -323,9 +332,9 @@ mod tests {
     fn parses() {
         let p = json!({
             "contractPayload":{"data":[
-                {"contract_code":"BTC-USDT","symbol":"BTC","contract_size":0.001,"settlement_period":"4","contract_status":1,"contract_type":"swap","business_type":"swap","trade_partition":"USDT","tradfi_labels":[]},
-                {"contract_code":"ETH-USDT","symbol":"ETH","contract_size":0.01,"settlement_period":"8","contract_status":1,"contract_type":"swap","business_type":"swap","trade_partition":"USDT","tradfi_labels":[]},
-                {"contract_code":"TSLA-USDT","symbol":"TSLA","contract_size":1.0,"settlement_period":"8","contract_status":1,"contract_type":"swap","business_type":"swap","trade_partition":"USDT","tradfi_labels":["stock"]}
+                {"contract_code":"BTC-USDT","symbol":"BTC","contract_size":0.001,"settlement_period":"4","contract_status":1,"contract_type":"swap","business_type":"swap","trade_partition":"USDT","tradfi_labels":[],"labels":[]},
+                {"contract_code":"ETH-USDT","symbol":"ETH","contract_size":0.01,"settlement_period":"8","contract_status":1,"contract_type":"swap","business_type":"swap","trade_partition":"USDT","tradfi_labels":[],"labels":[]},
+                {"contract_code":"TSLA-USDT","symbol":"TSLA","contract_size":1.0,"settlement_period":"8","contract_status":1,"contract_type":"swap","business_type":"swap","trade_partition":"USDT","tradfi_labels":[],"labels":["stock"]}
             ]},
             "openInterestPayload":{"data":[
                 {"contract_code":"BTC-USDT","volume":2000,"amount":2.0,"value":200000.0},

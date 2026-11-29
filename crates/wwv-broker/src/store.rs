@@ -1,5 +1,5 @@
 use aes_gcm::aead::Aead;
-use aes_gcm::{Aes256Gcm, KeyInit, Nonce};
+use aes_gcm::{Aes256Gcm, KeyInit};
 use base64::engine::general_purpose::STANDARD as BASE64;
 use base64::Engine;
 use chrono::{DateTime, Utc};
@@ -32,7 +32,7 @@ pub fn encrypt_secret(plain_text: &str) -> Result<(String, String, String), Stri
     rand::fill(&mut nonce_bytes);
     let cipher = Aes256Gcm::new_from_slice(&key).map_err(|_| "invalid encryption key")?;
     let encrypted = cipher
-        .encrypt(Nonce::from_slice(&nonce_bytes), plain_text.as_bytes())
+        .encrypt(&nonce_bytes.into(), plain_text.as_bytes())
         .map_err(|_| "credential encryption failed")?;
     if encrypted.len() < 16 {
         return Err("credential encryption failed".into());
@@ -47,7 +47,11 @@ pub fn encrypt_secret(plain_text: &str) -> Result<(String, String, String), Stri
 
 pub fn decrypt_secret(_salt: &str, nonce_b64: &str, ciphertext: &str) -> Result<String, String> {
     let key = encryption_key()?;
-    let nonce = BASE64.decode(nonce_b64).map_err(|_| "invalid nonce")?;
+    let nonce: [u8; 12] = BASE64
+        .decode(nonce_b64)
+        .map_err(|_| "invalid nonce")?
+        .try_into()
+        .map_err(|_| "invalid nonce")?;
     if nonce.len() != 12 {
         return Err("invalid nonce".into());
     }
@@ -60,7 +64,7 @@ pub fn decrypt_secret(_salt: &str, nonce_b64: &str, ciphertext: &str) -> Result<
     encrypted.extend(BASE64.decode(tag_b64).map_err(|_| "invalid auth tag")?);
     let cipher = Aes256Gcm::new_from_slice(&key).map_err(|_| "invalid encryption key")?;
     let plain = cipher
-        .decrypt(Nonce::from_slice(&nonce), encrypted.as_ref())
+        .decrypt(&nonce.into(), encrypted.as_ref())
         .map_err(|_| "credential decryption failed")?;
     String::from_utf8(plain).map_err(|_| "credential is not utf-8".into())
 }

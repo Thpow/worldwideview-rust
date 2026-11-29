@@ -25,6 +25,8 @@ jobs:
           test -s web/wasm/wwv-web.js
           test -s web/wasm/wwv-web_bg.wasm
           python3 tools/check_wasm_bridge.py
+      - name: innerHTML escape ratchet
+        run: python3 tools/escape_lint.py --check
       - name: Test
         run: cargo test --workspace
       - name: Core source packages are generator-current

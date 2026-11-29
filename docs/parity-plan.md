@@ -86,20 +86,20 @@ The upstream application exposes roughly these API families. Each requires contr
 - [ ] Extension plugins and extension packs.
 - [ ] Marketplace registry synchronization with signed trust metadata.
 - [ ] Plugin installation, uninstallation, update, rollback, and local sideloading.
-- [x] Plugin-authoring CLI workflows.
+- [ ] Plugin-authoring CLI workflows.
 
 ## Security and production readiness
 
-- [x] Threat model and trust-boundary documentation (see `docs/threat-model.md`).
-- [x] Secret redaction in logs and error paths (audit in `docs/secret-redaction-audit.md`; R1–R3 + R8/R9 fixed via redaction PRs).
-- [x] Dependency scanning and SBOM generation (cargo-deny + CycloneDX CI job; dependabot config PR).
-- [x] CSRF/CORS policy appropriate to deployment mode (global session CSRF guard + WS origin check + ba origin guard; marketplace CORS).
-- [x] Request size limits and per-route timeouts (request-guards PR; streaming paths exempted).
-- [x] WebSocket authentication and tenant isolation (auth_gate + ticket auth + WS Origin check PR).
-- [x] Integration tests for every public route (public-route-tests PR; crates/wwv-server/tests/api.rs).
-- [x] End-to-end browser test for globe render, stream reconnect, search, region query, camera command, and plugin lifecycle (`tools/browser_smoke.py`).
-- [x] Load test with at least 100k entities and multiple concurrent WebSocket clients (load-harness PR; 100k synthetic + 25 WS clients).
-- [x] Docker production image and documented self-hosting path (`Dockerfile` + compose stack + `docs/self-hosting.md`).
+- [ ] Threat model and trust-boundary documentation.
+- [ ] Secret redaction in logs and error paths.
+- [ ] Dependency scanning and SBOM generation.
+- [ ] CSRF/CORS policy appropriate to deployment mode.
+- [ ] Request size limits and per-route timeouts.
+- [ ] WebSocket authentication and tenant isolation.
+- [ ] Integration tests for every public route.
+- [ ] End-to-end browser test for globe render, stream reconnect, search, region query, camera command, and plugin lifecycle.
+- [ ] Load test with at least 100k entities and multiple concurrent WebSocket clients.
+- [x] Docker production image and documented self-hosting path (see `docs/self-hosting.md`; image lacks bundled `data-sources/` and `HEALTHCHECK`).
 
 ## SAS-inspired derivative gate
 

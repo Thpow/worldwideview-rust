@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.bis.org/doclist/all_pressrels.rss"
+  },
+  "description": "Bank for International Settlements media releases covering Basel Committee standards, central-bank cooperation, payments, financial-market infrastructure, and global banking regulation.",
+  "format": "declarative",
+  "id": "earth.bis-media-releases",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "BIS Global Banking Releases",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Bank for International Settlements Basel",
+    "anchorLatitude": 47.559,
+    "anchorLongitude": 7.588,
+    "assetClass": "bank-equities",
+    "correlationKeywords": [
+      "BIS",
+      "Basel-Committee",
+      "banking-regulation",
+      "payments",
+      "financial-stability"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.bis.org",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.options-financial-xlf",
+      "earth.ecb-press",
+      "earth.federal-reserve-press"
+    ],
+    "theme": "central-banks",
+    "updateStrategy": "poll"
+  }
+}

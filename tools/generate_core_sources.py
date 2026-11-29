@@ -2514,6 +2514,45 @@ NEWS_AND_TRADING_SOURCES.extend([
 ])
 
 
+
+FRED_STATE_UNEMPLOYMENT_SPECS = [
+    ("AL", "Alabama", "Montgomery", 32.38, -86.30), ("AK", "Alaska", "Juneau", 58.30, -134.42),
+    ("AZ", "Arizona", "Phoenix", 33.45, -112.07), ("AR", "Arkansas", "Little Rock", 34.75, -92.29),
+    ("CA", "California", "Sacramento", 38.58, -121.49), ("CO", "Colorado", "Denver", 39.74, -104.99),
+    ("CT", "Connecticut", "Hartford", 41.76, -72.68), ("DE", "Delaware", "Dover", 39.16, -75.52),
+    ("DC", "District of Columbia", "Washington", 38.90, -77.04), ("FL", "Florida", "Tallahassee", 30.44, -84.28),
+    ("GA", "Georgia", "Atlanta", 33.75, -84.39), ("HI", "Hawaii", "Honolulu", 21.31, -157.86),
+    ("ID", "Idaho", "Boise", 43.62, -116.20), ("IL", "Illinois", "Springfield", 39.78, -89.65),
+    ("IN", "Indiana", "Indianapolis", 39.77, -86.16), ("IA", "Iowa", "Des Moines", 41.59, -93.62),
+    ("KS", "Kansas", "Topeka", 39.05, -95.68), ("KY", "Kentucky", "Frankfort", 38.20, -84.87),
+    ("LA", "Louisiana", "Baton Rouge", 30.45, -91.15), ("ME", "Maine", "Augusta", 44.31, -69.78),
+    ("MD", "Maryland", "Annapolis", 38.98, -76.49), ("MA", "Massachusetts", "Boston", 42.36, -71.06),
+    ("MI", "Michigan", "Lansing", 42.73, -84.56), ("MN", "Minnesota", "Saint Paul", 44.95, -93.09),
+    ("MS", "Mississippi", "Jackson", 32.30, -90.18), ("MO", "Missouri", "Jefferson City", 38.58, -92.17),
+    ("MT", "Montana", "Helena", 46.59, -112.04), ("NE", "Nebraska", "Lincoln", 40.81, -96.70),
+    ("NV", "Nevada", "Carson City", 39.16, -119.77), ("NH", "New Hampshire", "Concord", 43.21, -71.54),
+    ("NJ", "New Jersey", "Trenton", 40.22, -74.76), ("NM", "New Mexico", "Santa Fe", 35.69, -105.94),
+    ("NY", "New York", "Albany", 42.65, -73.76), ("NC", "North Carolina", "Raleigh", 35.78, -78.64),
+    ("ND", "North Dakota", "Bismarck", 46.81, -100.78), ("OH", "Ohio", "Columbus", 39.96, -83.00),
+    ("OK", "Oklahoma", "Oklahoma City", 35.47, -97.52), ("OR", "Oregon", "Salem", 44.94, -123.04),
+    ("PA", "Pennsylvania", "Harrisburg", 40.27, -76.88), ("RI", "Rhode Island", "Providence", 41.82, -71.41),
+    ("SC", "South Carolina", "Columbia", 34.00, -81.03), ("SD", "South Dakota", "Pierre", 44.37, -100.35),
+    ("TN", "Tennessee", "Nashville", 36.16, -86.78), ("TX", "Texas", "Austin", 30.27, -97.74),
+    ("UT", "Utah", "Salt Lake City", 40.76, -111.89), ("VT", "Vermont", "Montpelier", 44.26, -72.58),
+    ("VA", "Virginia", "Richmond", 37.54, -77.44), ("WA", "Washington", "Olympia", 47.04, -122.90),
+    ("WV", "West Virginia", "Charleston", 38.35, -81.63), ("WI", "Wisconsin", "Madison", 43.07, -89.40),
+    ("WY", "Wyoming", "Cheyenne", 41.14, -104.82),
+]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(
+        code + "UR", f"FRED {state} Unemployment Rate", "labor", "macro",
+        [state, "state-unemployment", "labor-market", "regional-economy"],
+        ["earth.fred-unrate", "earth.fred-civpart", "earth.fred-icsa"],
+        anchor_label=f"{state} state capital", latitude=lat, longitude=lon, color="#93c5fd",
+    )
+    for code, state, capital, lat, lon in FRED_STATE_UNEMPLOYMENT_SPECS
+])
+
 REGIONAL_DEPTH_NEWS_SOURCES = [
     rss_news_source("earth.dw-world-news", "DW World News", "Deutsche Welle world headlines geocoded from explicit place mentions for European-perspective geopolitical and macro risk coverage.", "https://rss.dw.com/rdf/rss-en-world", "intelligence", "Berlin media center", 52.520, 13.405, "world-news", "macro-political-risk", ["world-news", "Europe", "geopolitics"], ["earth.bbc-world-news", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.dw-business-news", "DW Business News", "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.", "https://rss.dw.com/rdf/rss-en-bus", "economic", "Berlin financial media center", 52.520, 13.405, "business-news", "multi-asset", ["business", "Europe", "trade", "energy"], ["earth.ecb-press", "earth.google-news-europe-markets"]),

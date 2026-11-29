@@ -157,13 +157,16 @@ origins. Mitigation candidate: reuse `configured_trusted_origins()` on the
 WS upgrade, or pin `Sec-WebSocket-*`/Origin enforcement behind
 `auth_gate` for cloud edition.
 
-### R7 — `/api/ba` credential endpoints have no rate limiter (LOW)
+### R7 — rate-limit coverage verified at upstream parity (RESOLVED)
 
-`routes.rs` applies `enforce_rate_limit` only to MCP, globe-command, and
-globe-command-stream routes. `/api/ba` sign-in/verification endpoints rely
-on `better_auth_origin_guard` (CSRF) but nothing bounds credential
-brute-force attempts. Upstream better-auth ships built-in rate limiting —
-this is a parity gap worth an upstream check before adding a limiter here.
+Follow-up check against upstream `src/lib/rateLimiters.ts`: all twelve
+upstream limiters (key-verify 5/60s, camera-proxy 30/60s, install 60/60s,
+grant-token 5/60s, marketplace-api 60/60s, globe-commands 120/60s,
+globe-stream 10/60s, osm-search 30/60s, mcp 60/60s, api-keys 10/60s,
+mcp-invocations 120/60s, mcp-results 60/60s, feedback 5/60s — plus an
+`ai_refresh` 3/60s addition) exist in `rate_limit.rs` with identical
+windows/budgets and are wired to the matching routes. Upstream does not
+rate-limit `/api/ba` sign-in itself — no parity gap; not a defect.
 
 ### Follow-up unit additions
 

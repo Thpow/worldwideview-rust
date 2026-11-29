@@ -1697,7 +1697,10 @@ fn api_key_error(status: StatusCode, code: &str) -> (StatusCode, Json<Value>) {
         "METADATA_DISABLED" => "Metadata is disabled.",
         "RATE_LIMIT_EXCEEDED" => "Rate limit exceeded.",
         "NO_VALUES_TO_UPDATE" => "No values to update.",
-        "INVALID_API_KEY" => "Invalid API key",
+        "INVALID_API_KEY" => "Invalid API key.",
+        "SERVER_ONLY_PROPERTY" => {
+            "The property you're trying to set can only be set from the server auth instance only."
+        }
         _ => "API key request failed",
     };
     (status, Json(json!({"code":code,"message":message})))
@@ -1791,6 +1794,119 @@ async fn delete_expired_api_keys(pool: &sqlx::PgPool) {
     .await;
 }
 
+fn validate_create_api_key_schema(body: &Value) -> Vec<String> {
+    let mut issues = Vec::new();
+    for key in ["configId", "name"] {
+        if let Some(value) = body.get(key) {
+            if !value.is_string() {
+                issues.push(format!(
+                    "[body.{key}] Invalid input: expected string, received {}",
+                    zod_type(value)
+                ));
+            }
+        }
+    }
+    if let Some(value) = body.get("expiresIn") {
+        if !value.is_null() {
+            if !value.is_number() {
+                issues.push(format!(
+                    "[body.expiresIn] Invalid input: expected number, received {}",
+                    zod_type(value)
+                ));
+            } else if value.as_f64().is_some_and(|number| number < 1.0) {
+                issues.push("[body.expiresIn] Too small: expected number to be >=1".to_owned());
+            }
+        }
+    }
+    if let Some(value) = body.get("prefix") {
+        if !value.is_string() {
+            issues.push(format!(
+                "[body.prefix] Invalid input: expected string, received {}",
+                zod_type(value)
+            ));
+        } else if !value
+            .as_str()
+            .unwrap_or_default()
+            .chars()
+            .all(|ch| ch.is_ascii_alphanumeric() || ch == '_' || ch == '-')
+        {
+            issues.push(
+                "[body.prefix] Invalid prefix format, must be alphanumeric and contain only underscores and hyphens."
+                    .to_owned(),
+            );
+        }
+    }
+    if let Some(value) = body.get("remaining") {
+        if !value.is_null() {
+            if !value.is_number() {
+                issues.push(format!(
+                    "[body.remaining] Invalid input: expected number, received {}",
+                    zod_type(value)
+                ));
+            } else if value.as_f64().is_some_and(|number| number < 0.0) {
+                issues.push("[body.remaining] Too small: expected number to be >=0".to_owned());
+            }
+        }
+    }
+    for (key, minimum) in [
+        ("refillAmount", Some(1.0)),
+        ("refillInterval", None),
+        ("rateLimitTimeWindow", None),
+        ("rateLimitMax", None),
+    ] {
+        if let Some(value) = body.get(key) {
+            if !value.is_number() {
+                issues.push(format!(
+                    "[body.{key}] Invalid input: expected number, received {}",
+                    zod_type(value)
+                ));
+            } else if minimum
+                .is_some_and(|minimum| value.as_f64().is_some_and(|number| number < minimum))
+            {
+                let minimum = minimum.unwrap_or_default();
+                issues.push(format!(
+                    "[body.{key}] Too small: expected number to be >={minimum}"
+                ));
+            }
+        }
+    }
+    if let Some(value) = body.get("rateLimitEnabled") {
+        if !value.is_boolean() {
+            issues.push(format!(
+                "[body.rateLimitEnabled] Invalid input: expected boolean, received {}",
+                zod_type(value)
+            ));
+        }
+    }
+    if let Some(value) = body.get("permissions") {
+        if !value.is_object() {
+            issues.push(format!(
+                "[body.permissions] Invalid input: expected record, received {}",
+                zod_type(value)
+            ));
+        } else {
+            for (permission, actions) in value.as_object().into_iter().flatten() {
+                if !actions.is_array() {
+                    issues.push(format!(
+                        "[body.permissions.{permission}] Invalid input: expected array, received {}",
+                        zod_type(actions)
+                    ));
+                } else {
+                    for (index, action) in actions.as_array().into_iter().flatten().enumerate() {
+                        if !action.is_string() {
+                            issues.push(format!(
+                                "[body.permissions.{permission}.{index}] Invalid input: expected string, received {}",
+                                zod_type(action)
+                            ));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    issues
+}
+
 fn validate_key_lifetime(
     body: &Value,
 ) -> Result<Option<chrono::DateTime<Utc>>, (StatusCode, Json<Value>)> {
@@ -1801,9 +1917,9 @@ fn validate_key_lifetime(
         return Ok(None);
     }
     let seconds = expires_in
-        .as_i64()
+        .as_f64()
         .ok_or_else(|| api_key_error(StatusCode::BAD_REQUEST, "EXPIRES_IN_IS_TOO_SMALL"))?;
-    let days = seconds as f64 / 86_400.0;
+    let days = seconds / 86_400.0;
     if days < 1.0 {
         return Err(api_key_error(
             StatusCode::BAD_REQUEST,
@@ -1816,7 +1932,9 @@ fn validate_key_lifetime(
             "EXPIRES_IN_IS_TOO_LARGE",
         ));
     }
-    Ok(Some(Utc::now() + Duration::seconds(seconds)))
+    Ok(Some(
+        Utc::now() + Duration::milliseconds((seconds * 1000.0) as i64),
+    ))
 }
 
 fn server_only_property_present(body: &Value) -> bool {
@@ -1827,10 +1945,10 @@ fn server_only_property_present(body: &Value) -> bool {
         "rateLimitTimeWindow",
         "rateLimitEnabled",
         "permissions",
-        "remaining",
     ]
     .iter()
     .any(|field| body.get(*field).is_some())
+        || body.get("remaining").is_some_and(|value| !value.is_null())
 }
 
 async fn create_better_auth_api_key(
@@ -1838,13 +1956,9 @@ async fn create_better_auth_api_key(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    let db = database(&state)?;
-    let user_id = require_api_key_session(&state, &headers).await?;
-    if body.get("userId").is_some() {
-        return Err(api_key_error(
-            StatusCode::UNAUTHORIZED,
-            "UNAUTHORIZED_SESSION",
-        ));
+    let schema_issues = validate_create_api_key_schema(&body);
+    if !schema_issues.is_empty() {
+        return Err(validation_error(schema_issues));
     }
     if server_only_property_present(&body) {
         return Err(api_key_error(
@@ -1852,12 +1966,20 @@ async fn create_better_auth_api_key(
             "SERVER_ONLY_PROPERTY",
         ));
     }
+    if body.get("userId").is_some() {
+        return Err(api_key_error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED_SESSION",
+        ));
+    }
+    let db = database(&state)?;
+    let user_id = require_api_key_session(&state, &headers).await?;
     if body.get("metadata").is_some_and(|value| !value.is_null()) {
         return Err(api_key_error(StatusCode::BAD_REQUEST, "METADATA_DISABLED"));
     }
     let name = body.get("name").and_then(Value::as_str);
     if let Some(name) = name {
-        if name.is_empty() || name.len() > 32 {
+        if js_string_length(name) < 1 || js_string_length(name) > 32 {
             return Err(api_key_error(
                 StatusCode::BAD_REQUEST,
                 "INVALID_NAME_LENGTH",
@@ -1866,7 +1988,7 @@ async fn create_better_auth_api_key(
     }
     let prefix = body.get("prefix").and_then(Value::as_str);
     if let Some(prefix) = prefix {
-        if prefix.is_empty() || prefix.len() > 32 {
+        if js_string_length(prefix) < 1 || js_string_length(prefix) > 32 {
             return Err(api_key_error(
                 StatusCode::BAD_REQUEST,
                 "INVALID_PREFIX_LENGTH",

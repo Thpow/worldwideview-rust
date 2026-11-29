@@ -409,6 +409,489 @@ fn validate_tool_args(args: &Value, schema: &Value) -> Vec<String> {
     errors
 }
 
+// Zod-boundary replication: upstream validates tool inputs with zod schemas inside
+// the MCP SDK before invoking handlers. Failures produce a JSON-RPC -32602 error:
+// "Input validation error: Invalid arguments for tool <name>: <issues>" where each
+// issue is "<message> at <path>" (path omitted when empty) joined by newlines.
+
+fn zod_parsed_type(value: &Value) -> &'static str {
+    match value {
+        Value::Null => "null",
+        Value::Bool(_) => "boolean",
+        Value::Number(_) => "number",
+        Value::String(_) => "string",
+        Value::Array(_) => "array",
+        Value::Object(_) => "object",
+    }
+}
+
+enum ZodField {
+    Number {
+        min: Option<(f64, bool)>,
+        max: Option<(f64, bool)>,
+        positive: bool,
+        int: bool,
+    },
+    Text {
+        min_len: usize,
+        max_len: Option<usize>,
+        pattern: Option<&'static str>,
+        pattern_display: &'static str,
+    },
+    Bool,
+    Enum(&'static [&'static str]),
+    AnyNumber,
+    AnyString,
+}
+
+struct ZodSpec {
+    name: &'static str,
+    required: bool,
+    field: ZodField,
+}
+
+fn zod_validate_field(spec: &ZodSpec, args: &Value, issues: &mut Vec<String>) {
+    let value = args.get(spec.name);
+    if value.is_none() {
+        if spec.required {
+            issues.push(format!(
+                "Invalid input: expected {}, received undefined at {}",
+                zod_expected(&spec.field),
+                spec.name
+            ));
+        }
+        return;
+    }
+    let value = value.unwrap();
+    match &spec.field {
+        ZodField::Number {
+            min,
+            max,
+            positive,
+            int,
+        } => {
+            if !value.is_number() {
+                issues.push(format!(
+                    "Invalid input: expected number, received {} at {}",
+                    zod_parsed_type(value),
+                    spec.name
+                ));
+                return;
+            }
+            let number = value.as_f64().unwrap_or(f64::NAN);
+            if *int && number.fract() != 0.0 {
+                issues.push(format!(
+                    "Invalid input: expected int, received number at {}",
+                    spec.name
+                ));
+                return;
+            }
+            if *positive && number <= 0.0 {
+                issues.push(format!(
+                    "Too small: expected number to be >0 at {}",
+                    spec.name
+                ));
+            }
+            if let Some((bound, inclusive)) = min {
+                let ok = if *inclusive {
+                    number >= *bound
+                } else {
+                    number > *bound
+                };
+                if !ok {
+                    let adj = if *inclusive { ">=" } else { ">" };
+                    issues.push(format!(
+                        "Too small: expected number to be {adj}{} at {}",
+                        zod_number_display(*bound),
+                        spec.name
+                    ));
+                }
+            }
+            if let Some((bound, inclusive)) = max {
+                let ok = if *inclusive {
+                    number <= *bound
+                } else {
+                    number < *bound
+                };
+                if !ok {
+                    let adj = if *inclusive { "<=" } else { "<" };
+                    issues.push(format!(
+                        "Too big: expected number to be {adj}{} at {}",
+                        zod_number_display(*bound),
+                        spec.name
+                    ));
+                }
+            }
+        }
+        ZodField::Text {
+            min_len,
+            max_len,
+            pattern,
+            pattern_display,
+        } => {
+            if !value.is_string() {
+                issues.push(format!(
+                    "Invalid input: expected string, received {} at {}",
+                    zod_parsed_type(value),
+                    spec.name
+                ));
+                return;
+            }
+            let text = value.as_str().unwrap_or_default();
+            let len = text.chars().count();
+            if len < *min_len {
+                issues.push(format!(
+                    "Too small: expected string to have >={min_len} characters at {}",
+                    spec.name
+                ));
+            }
+            if let Some(cap) = max_len {
+                if len > *cap {
+                    issues.push(format!(
+                        "Too big: expected string to have <={cap} characters at {}",
+                        spec.name
+                    ));
+                }
+            }
+            if let Some(regex) = pattern {
+                let matched = match *regex {
+                    "^[a-zA-Z0-9_.-]+$" => {
+                        !text.is_empty()
+                            && text
+                                .chars()
+                                .all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '.' | '-'))
+                    }
+                    "^[^\\x00-\\x1F\\x7F]+$" => {
+                        !text.is_empty() && text.chars().all(|c| c > '\x1F' && c != '\x7F')
+                    }
+                    _ => true,
+                };
+                if !matched {
+                    issues.push(format!(
+                        "Invalid string: must match pattern {pattern_display} at {}",
+                        spec.name
+                    ));
+                }
+            }
+        }
+        ZodField::Bool => {
+            if !value.is_boolean() {
+                issues.push(format!(
+                    "Invalid input: expected boolean, received {} at {}",
+                    zod_parsed_type(value),
+                    spec.name
+                ));
+            }
+        }
+        ZodField::Enum(options) => {
+            if !value.is_string() {
+                issues.push(format!(
+                    "Invalid input: expected string, received {} at {}",
+                    zod_parsed_type(value),
+                    spec.name
+                ));
+                return;
+            }
+            let text = value.as_str().unwrap_or_default();
+            if !options.contains(&text) {
+                let joined = options
+                    .iter()
+                    .map(|option| format!("\"{option}\""))
+                    .collect::<Vec<_>>()
+                    .join("|");
+                issues.push(format!(
+                    "Invalid option: expected one of {joined} at {}",
+                    spec.name
+                ));
+            }
+        }
+        ZodField::AnyNumber => {
+            if !value.is_number() {
+                issues.push(format!(
+                    "Invalid input: expected number, received {} at {}",
+                    zod_parsed_type(value),
+                    spec.name
+                ));
+            }
+        }
+        ZodField::AnyString => {
+            if !value.is_string() {
+                issues.push(format!(
+                    "Invalid input: expected string, received {} at {}",
+                    zod_parsed_type(value),
+                    spec.name
+                ));
+            }
+        }
+    }
+}
+
+fn zod_expected(field: &ZodField) -> &'static str {
+    match field {
+        ZodField::Number { .. } | ZodField::AnyNumber => "number",
+        ZodField::Text { .. } | ZodField::Enum(_) | ZodField::AnyString => "string",
+        ZodField::Bool => "boolean",
+    }
+}
+
+fn zod_number_display(number: f64) -> String {
+    if number.fract() == 0.0 && number.abs() < 1e15 {
+        format!("{}", number as i64)
+    } else {
+        format!("{number}")
+    }
+}
+
+fn lat_field(name: &'static str, required: bool) -> ZodSpec {
+    ZodSpec {
+        name,
+        required,
+        field: ZodField::Number {
+            min: Some((-90.0, true)),
+            max: Some((90.0, true)),
+            positive: false,
+            int: false,
+        },
+    }
+}
+
+fn lon_field(name: &'static str, required: bool) -> ZodSpec {
+    ZodSpec {
+        name,
+        required,
+        field: ZodField::Number {
+            min: Some((-180.0, true)),
+            max: Some((180.0, true)),
+            positive: false,
+            int: false,
+        },
+    }
+}
+
+fn plugin_id_field(name: &'static str, required: bool) -> ZodSpec {
+    ZodSpec {
+        name,
+        required,
+        field: ZodField::Text {
+            min_len: 1,
+            max_len: Some(64),
+            pattern: Some("^[a-zA-Z0-9_.-]+$"),
+            pattern_display: "/^[a-zA-Z0-9_.-]+$/",
+        },
+    }
+}
+
+fn entity_id_field(name: &'static str, required: bool) -> ZodSpec {
+    ZodSpec {
+        name,
+        required,
+        field: ZodField::Text {
+            min_len: 1,
+            max_len: Some(256),
+            pattern: Some("^[^\\x00-\\x1F\\x7F]+$"),
+            pattern_display: "/^[^\\x00-\\x1F\\x7F]+$/",
+        },
+    }
+}
+
+fn string_field(name: &'static str, required: bool, min_len: usize) -> ZodSpec {
+    ZodSpec {
+        name,
+        required,
+        field: ZodField::Text {
+            min_len,
+            max_len: None,
+            pattern: None,
+            pattern_display: "",
+        },
+    }
+}
+
+fn number_field(name: &'static str, required: bool) -> ZodSpec {
+    ZodSpec {
+        name,
+        required,
+        field: ZodField::AnyNumber,
+    }
+}
+
+fn positive_number_field(name: &'static str, required: bool) -> ZodSpec {
+    ZodSpec {
+        name,
+        required,
+        field: ZodField::Number {
+            min: None,
+            max: None,
+            positive: true,
+            int: false,
+        },
+    }
+}
+
+fn bool_field(name: &'static str) -> ZodSpec {
+    ZodSpec {
+        name,
+        required: false,
+        field: ZodField::Bool,
+    }
+}
+
+fn session_field() -> ZodSpec {
+    string_field("sessionId", false, 0)
+}
+
+fn zod_specs(tool: &str) -> Option<Vec<ZodSpec>> {
+    let specs = match tool {
+        "pan_globe" => vec![
+            lat_field("lat", true),
+            lon_field("lon", true),
+            positive_number_field("alt", true),
+            number_field("heading", false),
+            number_field("pitch", false),
+            number_field("duration", false),
+            session_field(),
+        ],
+        "focus_entity" => vec![
+            entity_id_field("entityId", false),
+            plugin_id_field("pluginId", false),
+            lat_field("lat", false),
+            lon_field("lon", false),
+            session_field(),
+        ],
+        "toggle_layer" => vec![
+            plugin_id_field("layerId", true),
+            bool_field("enabled"),
+            session_field(),
+        ],
+        "set_timeline" => vec![
+            string_field("currentTime", false, 0),
+            ZodSpec {
+                name: "timeWindow",
+                required: false,
+                field: ZodField::Enum(&["1h", "6h", "24h", "48h", "7d"]),
+            },
+            bool_field("isPlaybackMode"),
+            session_field(),
+        ],
+        "fly_to" => vec![
+            lat_field("lat", true),
+            lon_field("lng", true),
+            positive_number_field("altitude", false),
+            session_field(),
+        ],
+        "geocode_location" => vec![
+            string_field("query", true, 1),
+            ZodSpec {
+                name: "limit",
+                required: false,
+                field: ZodField::Number {
+                    min: Some((1.0, true)),
+                    max: Some((20.0, true)),
+                    positive: false,
+                    int: true,
+                },
+            },
+        ],
+        "investigate_area" => vec![
+            string_field("place_name", true, 1),
+            string_field("entity_type", true, 1),
+            positive_number_field("radius_km", false),
+        ],
+        "search_entities" => vec![
+            string_field("query", true, 0),
+            string_field("pluginId", false, 0),
+            number_field("limit", false),
+        ],
+        "get_entities_in_region" => vec![
+            lat_field("north", true),
+            lat_field("south", true),
+            lon_field("east", true),
+            lon_field("west", true),
+            string_field("pluginId", false, 0),
+            number_field("limit", false),
+        ],
+        "get_entity_details" => vec![
+            string_field("pluginId", true, 0),
+            string_field("entityId", true, 0),
+        ],
+        "get_plugin_data" => vec![string_field("pluginId", true, 0)],
+        "find_nearby_entities" => vec![
+            lat_field("lat", false),
+            lon_field("lon", false),
+            string_field("originPluginId", false, 0),
+            string_field("originEntityId", false, 0),
+            number_field("radiusKm", false),
+            number_field("limit", false),
+        ],
+        "save_favorite" => vec![
+            entity_id_field("entityId", true),
+            plugin_id_field("pluginId", true),
+            ZodSpec {
+                name: "name",
+                required: false,
+                field: ZodField::Text {
+                    min_len: 1,
+                    max_len: Some(120),
+                    pattern: None,
+                    pattern_display: "",
+                },
+            },
+        ],
+        "update_favorite" => vec![
+            entity_id_field("favoriteId", true),
+            ZodSpec {
+                name: "name",
+                required: false,
+                field: ZodField::Text {
+                    min_len: 1,
+                    max_len: Some(120),
+                    pattern: None,
+                    pattern_display: "",
+                },
+            },
+            ZodSpec {
+                name: "notes",
+                required: false,
+                field: ZodField::Text {
+                    min_len: 0,
+                    max_len: Some(2000),
+                    pattern: None,
+                    pattern_display: "",
+                },
+            },
+        ],
+        "remove_favorite" => vec![entity_id_field("entityId", true)],
+        "get_regional_analytics" => vec![
+            lat_field("north", true),
+            lat_field("south", true),
+            lon_field("east", true),
+            lon_field("west", true),
+            number_field("clusterResolution", false),
+            number_field("topN", false),
+        ],
+        "set_filter" => vec![plugin_id_field("pluginId", true), session_field()],
+        "clear_filter" => vec![plugin_id_field("pluginId", false), session_field()],
+        "get_plugin_filters" => vec![plugin_id_field("pluginId", true)],
+        _ => return None,
+    };
+    Some(specs)
+}
+
+fn zod_boundary_error(tool: &str, args: &Value) -> Option<String> {
+    let specs = zod_specs(tool)?;
+    let mut issues = Vec::new();
+    for spec in &specs {
+        zod_validate_field(spec, args, &mut issues);
+    }
+    if issues.is_empty() {
+        return None;
+    }
+    Some(format!(
+        "Input validation error: Invalid arguments for tool {tool}: {}",
+        issues.join("\n")
+    ))
+}
+
 async fn active_catalog(state: &AppState, user_id: &str) -> Option<(String, Value)> {
     let session_id = state.resolve_active_session_id(user_id).await?;
     let catalog = state.read_session_catalog(user_id, &session_id).await?;
@@ -1005,6 +1488,9 @@ async fn mcp_post(
                 .pointer("/params/arguments")
                 .cloned()
                 .unwrap_or_else(|| json!({}));
+            if let Some(message) = zod_boundary_error(name, &args) {
+                return Ok(rpc_error(id, -32602, &message));
+            }
             match name {
                 "search_entities" => {
                     let query = args
@@ -2409,7 +2895,7 @@ async fn mcp_post(
                         }
                     }
                     let Some((session_id, catalog)) = active_catalog(&state, &user_id).await else {
-                        return Ok(rpc_error(id, -32601, "Tool not found"));
+                        return Ok(rpc_error(id, -32602, &format!("Tool {name} not found")));
                     };
                     let declared =
                         catalog
@@ -2423,7 +2909,7 @@ async fn mcp_post(
                                 })
                             });
                     if !declared {
-                        return Ok(rpc_error(id, -32601, "Tool not found"));
+                        return Ok(rpc_error(id, -32602, &format!("Tool {name} not found")));
                     }
                     if let Some(tool_entry) = catalog
                         .get("tools")

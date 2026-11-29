@@ -1,4 +1,4 @@
-# FRED Minnesota Leisure Hospitality Employment
+# FRED Minnesota Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-mnleih`.
 

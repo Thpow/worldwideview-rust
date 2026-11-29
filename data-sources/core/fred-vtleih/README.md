@@ -1,4 +1,4 @@
-# FRED Vermont Leisure Hospitality Employment
+# FRED Vermont Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-vtleih`.
 

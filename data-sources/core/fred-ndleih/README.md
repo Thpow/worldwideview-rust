@@ -1,4 +1,4 @@
-# FRED North Dakota Leisure Hospitality Employment
+# FRED North Dakota Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-ndleih`.
 

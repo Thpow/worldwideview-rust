@@ -1,4 +1,4 @@
-# FRED District of Columbia Leisure Hospitality Employment
+# FRED District of Columbia Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-dcleih`.
 

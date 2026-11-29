@@ -1,4 +1,4 @@
-# FRED Connecticut Leisure Hospitality Employment
+# FRED Connecticut Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-ctleih`.
 

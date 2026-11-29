@@ -1,4 +1,4 @@
-# FRED Colorado Leisure Hospitality Employment
+# FRED Colorado Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-coleih`.
 

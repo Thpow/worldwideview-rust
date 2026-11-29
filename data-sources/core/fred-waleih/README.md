@@ -1,4 +1,4 @@
-# FRED Washington Leisure Hospitality Employment
+# FRED Washington Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-waleih`.
 

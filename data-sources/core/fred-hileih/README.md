@@ -1,4 +1,4 @@
-# FRED Hawaii Leisure Hospitality Employment
+# FRED Hawaii Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-hileih`.
 

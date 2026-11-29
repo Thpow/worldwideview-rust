@@ -1,4 +1,4 @@
-# FRED Missouri Leisure Hospitality Employment
+# FRED Missouri Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-moleih`.
 

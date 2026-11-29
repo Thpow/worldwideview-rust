@@ -1,4 +1,4 @@
-# FRED Indiana Leisure Hospitality Employment
+# FRED Indiana Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-inleih`.
 

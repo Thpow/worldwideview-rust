@@ -1,4 +1,4 @@
-# FRED Maine Leisure Hospitality Employment
+# FRED Maine Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-meleih`.
 

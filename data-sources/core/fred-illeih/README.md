@@ -1,4 +1,4 @@
-# FRED Illinois Leisure Hospitality Employment
+# FRED Illinois Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-illeih`.
 

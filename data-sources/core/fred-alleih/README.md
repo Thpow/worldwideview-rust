@@ -1,4 +1,4 @@
-# FRED Alabama Leisure Hospitality Employment
+# FRED Alabama Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-alleih`.
 

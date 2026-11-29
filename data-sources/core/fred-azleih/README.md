@@ -1,4 +1,4 @@
-# FRED Arizona Leisure Hospitality Employment
+# FRED Arizona Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-azleih`.
 

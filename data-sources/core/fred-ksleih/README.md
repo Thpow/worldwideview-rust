@@ -1,4 +1,4 @@
-# FRED Kansas Leisure Hospitality Employment
+# FRED Kansas Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-ksleih`.
 

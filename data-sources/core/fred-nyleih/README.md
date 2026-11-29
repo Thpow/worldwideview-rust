@@ -1,4 +1,4 @@
-# FRED New York Leisure Hospitality Employment
+# FRED New York Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-nyleih`.
 

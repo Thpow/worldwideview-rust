@@ -1,4 +1,4 @@
-# FRED Massachusetts Leisure Hospitality Employment
+# FRED Massachusetts Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-maleih`.
 

@@ -1,4 +1,4 @@
-# FRED Nebraska Leisure Hospitality Employment
+# FRED Nebraska Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-neleih`.
 

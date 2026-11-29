@@ -1,4 +1,4 @@
-# FRED Rhode Island Leisure Hospitality Employment
+# FRED Rhode Island Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-rileih`.
 

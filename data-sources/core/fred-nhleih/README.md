@@ -1,4 +1,4 @@
-# FRED New Hampshire Leisure Hospitality Employment
+# FRED New Hampshire Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-nhleih`.
 

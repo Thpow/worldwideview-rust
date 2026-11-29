@@ -1,4 +1,4 @@
-# FRED Tennessee Leisure Hospitality Employment
+# FRED Tennessee Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-tnleih`.
 

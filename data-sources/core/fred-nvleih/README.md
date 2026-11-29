@@ -1,4 +1,4 @@
-# FRED Nevada Leisure Hospitality Employment
+# FRED Nevada Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-nvleih`.
 

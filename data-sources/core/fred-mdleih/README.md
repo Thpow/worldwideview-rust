@@ -1,4 +1,4 @@
-# FRED Maryland Leisure Hospitality Employment
+# FRED Maryland Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-mdleih`.
 

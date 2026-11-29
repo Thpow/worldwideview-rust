@@ -1,4 +1,4 @@
-# FRED Montana Leisure Hospitality Employment
+# FRED Montana Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-mtleih`.
 

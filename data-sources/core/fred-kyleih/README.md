@@ -1,4 +1,4 @@
-# FRED Kentucky Leisure Hospitality Employment
+# FRED Kentucky Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-kyleih`.
 

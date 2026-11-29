@@ -1,4 +1,4 @@
-# FRED Delaware Leisure Hospitality Employment
+# FRED Delaware Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-deleih`.
 

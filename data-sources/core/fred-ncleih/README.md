@@ -1,4 +1,4 @@
-# FRED North Carolina Leisure Hospitality Employment
+# FRED North Carolina Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-ncleih`.
 

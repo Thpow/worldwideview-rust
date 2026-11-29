@@ -1,4 +1,4 @@
-# FRED Virginia Leisure Hospitality Employment
+# FRED Virginia Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-valeih`.
 

@@ -1,4 +1,4 @@
-# FRED Florida Leisure Hospitality Employment
+# FRED Florida Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-flleih`.
 

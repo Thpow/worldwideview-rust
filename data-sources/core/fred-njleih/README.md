@@ -1,4 +1,4 @@
-# FRED New Jersey Leisure Hospitality Employment
+# FRED New Jersey Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-njleih`.
 

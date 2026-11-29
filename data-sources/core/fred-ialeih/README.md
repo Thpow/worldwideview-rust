@@ -1,4 +1,4 @@
-# FRED Iowa Leisure Hospitality Employment
+# FRED Iowa Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-ialeih`.
 

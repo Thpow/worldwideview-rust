@@ -1,4 +1,4 @@
-# FRED Ohio Leisure Hospitality Employment
+# FRED Ohio Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-ohleih`.
 

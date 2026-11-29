@@ -1,4 +1,4 @@
-# FRED Wyoming Leisure Hospitality Employment
+# FRED Wyoming Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-wyleih`.
 

@@ -1,4 +1,4 @@
-# FRED Michigan Leisure Hospitality Employment
+# FRED Michigan Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-mileih`.
 

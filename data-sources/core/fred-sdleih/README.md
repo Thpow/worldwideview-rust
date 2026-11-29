@@ -1,4 +1,4 @@
-# FRED South Dakota Leisure Hospitality Employment
+# FRED South Dakota Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-sdleih`.
 

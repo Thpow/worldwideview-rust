@@ -1,4 +1,4 @@
-# FRED Alaska Leisure Hospitality Employment
+# FRED Alaska Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-akleih`.
 

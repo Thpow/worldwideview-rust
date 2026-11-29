@@ -1,4 +1,4 @@
-# FRED Arkansas Leisure Hospitality Employment
+# FRED Arkansas Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-arleih`.
 

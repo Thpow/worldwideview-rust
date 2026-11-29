@@ -1,4 +1,4 @@
-# FRED Utah Leisure Hospitality Employment
+# FRED Utah Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-utleih`.
 

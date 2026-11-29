@@ -1,4 +1,4 @@
-# FRED Mississippi Leisure Hospitality Employment
+# FRED Mississippi Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-msleih`.
 

@@ -1,4 +1,4 @@
-# FRED Louisiana Leisure Hospitality Employment
+# FRED Louisiana Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-laleih`.
 

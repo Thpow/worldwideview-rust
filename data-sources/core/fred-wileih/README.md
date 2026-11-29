@@ -1,4 +1,4 @@
-# FRED Wisconsin Leisure Hospitality Employment
+# FRED Wisconsin Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-wileih`.
 

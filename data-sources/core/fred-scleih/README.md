@@ -1,4 +1,4 @@
-# FRED South Carolina Leisure Hospitality Employment
+# FRED South Carolina Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-scleih`.
 

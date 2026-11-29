@@ -1,4 +1,4 @@
-# FRED Pennsylvania Leisure Hospitality Employment
+# FRED Pennsylvania Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-paleih`.
 

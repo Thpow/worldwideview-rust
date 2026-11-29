@@ -1,4 +1,4 @@
-# FRED New Mexico Leisure Hospitality Employment
+# FRED New Mexico Leisure and Hospitality Employment
 
 WorldWideView Rust data-source package for `earth.fred-nmleih`.
 

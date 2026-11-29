@@ -353,3 +353,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned admin user listing search, filter, sort, pagination, response omission, and database-error fallback behavior, with updated admin smoke coverage.
 - Aligned admin user creation and role mutation with upstream optional passwords, exact invalid-role/missing-user failures, full response shapes, and unchecked administrative password hashing.
 - Aligned administrative user updates and query validation with upstream exact role, password, email, ban-expiry, and invalid-search behavior.
+- Aligned administrative ban and unban behavior with upstream target validation, default reasons, full user responses, and transactional session revocation.

@@ -1,0 +1,66 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "fred-series",
+    "headers": {
+      "user-agent": "curl/8.0 (compatible; WorldWideView data integration)"
+    },
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ACTLISCOUUT"
+  },
+  "description": "Official FRED ACTLISCOUUT series for fred utah active listing count with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.",
+  "format": "declarative",
+  "id": "earth.fred-actliscouut",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "FRED Utah Active Listing Count",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Utah housing market",
+    "anchorLatitude": 40.76,
+    "anchorLongitude": -111.89,
+    "assetClass": "housing-inventory",
+    "correlationKeywords": [
+      "Realtor",
+      "housing",
+      "active-listings",
+      "inventory",
+      "Utah",
+      "state-housing",
+      "real-estate"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://fred.stlouisfed.org/series/ACTLISCOUUT",
+    "license": "FRED public graph data; series-specific source terms apply",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.fred-csushpinsa",
+      "earth.fred-mortgage30us",
+      "earth.fred-houst",
+      "earth.fred-utsthpi"
+    ],
+    "theme": "active-listings",
+    "updateStrategy": "poll"
+  }
+}

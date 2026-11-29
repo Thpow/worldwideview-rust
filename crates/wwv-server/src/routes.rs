@@ -1943,6 +1943,7 @@ mod tests {
         assert!(!super::same_origin_browser_request(&headers));
         headers.insert("x-forwarded-proto", "https".parse().unwrap());
         assert!(super::same_origin_browser_request(&headers));
+        headers.remove("x-forwarded-proto");
         headers.insert(axum::http::header::HOST, "[::1]:8080".parse().unwrap());
         headers.insert(
             axum::http::header::ORIGIN,

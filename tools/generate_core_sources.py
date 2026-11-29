@@ -3734,6 +3734,116 @@ NEWS_AND_TRADING_SOURCES.append(dwell_source(
     'Historical average vessel dwell time at berth across US ports through the final published 2023 reading, with rolling port-efficiency key levels and maritime supply-chain baseline correlations.', 'dwell/us-average',
     ['vessel-dwell', 'port-efficiency', 'shipping', 'supply-chain'], ['earth.us-import-friction-board', 'earth.us-ships-awaiting-berth'], 'US container-port system', 39.8, -98.6, color='#38bdf8',
 ))
+
+def faa_airport_source(id_, name, description, event_kind, keywords, related_layers,
+                       color="#f97316"):
+    source = contextualize(
+        manifest(
+            id_, name, description, "aviation", "https://nasstatus.faa.gov/api/airport-events",
+            "faa-airport-events", 60000, color, 500,
+            homepage="https://nasstatus.faa.gov/", license_name="US government public data",
+        ),
+        "US National Airspace System", 39.8, -98.6,
+        "aviation-logistics", "transportation", keywords, related_layers,
+    )
+    source["x-wwv-source"]["eventKind"] = event_kind
+    return source
+
+
+def hazard_context_source(id_, name, description, category, url, fmt, poll_ms, color,
+                          max_entities, keywords, related_layers, anchor_label, latitude, longitude,
+                          mapping_spec=None, array_path=None, license_name="public/open data", homepage=None):
+    return contextualize(
+        manifest(
+            id_, name, description, category, url, fmt, poll_ms, color, max_entities,
+            mapping=mapping_spec, array_path=array_path, license_name=license_name, homepage=homepage,
+        ),
+        anchor_label, latitude, longitude, "physical-hazards", "risk-intelligence",
+        keywords, related_layers,
+    )
+
+NEWS_AND_TRADING_SOURCES.append(faa_airport_source(
+    'earth.faa-active-airport-events', 'FAA Active Airport Events',
+    'All active FAA National Airspace System airport events including ground stops, ground delay programs, closures, delays, deicing, NOTAM restrictions, and runway configurations.', 'all',
+    ['FAA', 'airport-events', 'aviation-logistics', 'ground-delays'], ['earth.adsb-chicago-ord-cargo-traffic', 'earth.adsb-newyork-jfk-cargo-traffic', 'earth.google-news-shipping-supply-chain'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(faa_airport_source(
+    'earth.faa-ground-stops', 'FAA Ground Stops',
+    'Currently active FAA ground stops with airport, reason, facility scope, timing, and aviation-logistics disruption correlations.', 'ground-stops',
+    ['FAA', 'ground-stops', 'aviation-disruption', 'airport-logistics'], ['earth.faa-active-airport-events', 'earth.adsb-newyork-jfk-cargo-traffic'], color='#dc2626',
+))
+NEWS_AND_TRADING_SOURCES.append(faa_airport_source(
+    'earth.faa-ground-delay-programs', 'FAA Ground Delay Programs',
+    'Currently active FAA ground delay programs with average/maximum delay minutes, impacting condition, facility scope, timing, and aviation-flow correlations.', 'ground-delays',
+    ['FAA', 'ground-delay', 'aviation-disruption', 'airport-logistics'], ['earth.faa-active-airport-events', 'earth.adsb-losangeles-lax-cargo-traffic'], color='#ef4444',
+))
+NEWS_AND_TRADING_SOURCES.append(faa_airport_source(
+    'earth.faa-arrival-delays', 'FAA Arrival Delays',
+    'Currently active FAA arrival-delay events with delay ranges, trends, reasons, and airport logistics correlations.', 'arrival-delays',
+    ['FAA', 'arrival-delays', 'aviation-disruption', 'airport-logistics'], ['earth.faa-active-airport-events'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(faa_airport_source(
+    'earth.faa-departure-delays', 'FAA Departure Delays',
+    'Currently active FAA departure-delay events with delay ranges, trends, reasons, and airport logistics correlations.', 'departure-delays',
+    ['FAA', 'departure-delays', 'aviation-disruption', 'airport-logistics'], ['earth.faa-active-airport-events', 'earth.adsb-ontario-ca-cargo-traffic'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(faa_airport_source(
+    'earth.faa-deicing-operations', 'FAA Deicing Operations',
+    'Currently active FAA airport deicing operations with event timing, expiration, winter-weather, and aviation-logistics correlations.', 'deicing',
+    ['FAA', 'deicing', 'winter-weather', 'aviation-logistics'], ['earth.noaa-nws-active-alerts', 'earth.faa-active-airport-events'], color='#38bdf8',
+))
+NEWS_AND_TRADING_SOURCES.append(faa_airport_source(
+    'earth.faa-runway-configurations', 'FAA Runway Configurations',
+    'Current FAA airport runway configurations and arrival rates for active-event airports, supporting capacity and aviation-flow analysis.', 'runway-config',
+    ['FAA', 'runways', 'airport-capacity', 'aviation-logistics'], ['earth.faa-active-airport-events', 'earth.faa-ground-delay-programs'], color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(faa_airport_source(
+    'earth.faa-freeform-notams', 'FAA Freeform Airport NOTAMs',
+    'Current free-form FAA airport NOTAM restrictions and closure-like operational notices with airport, timing, restriction text, and aviation-logistics correlations.', 'freeform-notams',
+    ['FAA', 'NOTAM', 'airport-closures', 'aviation-logistics'], ['earth.faa-active-airport-events', 'earth.adsb-losangeles-lax-cargo-traffic'], color='#a16207',
+))
+NEWS_AND_TRADING_SOURCES.append(hazard_context_source(
+    'earth.usgs-earthquakes-latest-hour', 'USGS Earthquakes Latest Hour',
+    'All detected earthquakes worldwide in the latest hour from the USGS earthquake GeoJSON feed, including magnitude, depth, tsunami flag, significance, and exact epicenter.', "natural-disaster", 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson', "geojson", 60000, "#ef4444", 1000,
+    ['earthquakes', 'seismic-risk', 'infrastructure', 'insurance'], ['earth.nasa-eonet-events', 'earth.noaa-nws-active-alerts'], "Global seismic risk", 20.0, 0.0,
+    homepage="https://earthquake.usgs.gov/",
+))
+NEWS_AND_TRADING_SOURCES.append(hazard_context_source(
+    'earth.usgs-m25-earthquakes-day', 'USGS M2.5+ Earthquakes Day',
+    'Magnitude 2.5+ earthquakes worldwide in the latest day from USGS, including magnitude, depth, tsunami flag, significance, and exact epicenter.', "natural-disaster", 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson', "geojson", 300000, "#ef4444", 1000,
+    ['earthquakes', 'seismic-risk', 'supply-chain', 'insurance'], ['earth.usgs-earthquakes-latest-hour', 'earth.nasa-eonet-events'], "Global seismic risk", 20.0, 0.0,
+    homepage="https://earthquake.usgs.gov/",
+))
+NEWS_AND_TRADING_SOURCES.append(hazard_context_source(
+    'earth.usgs-m45-earthquakes-week', 'USGS M4.5+ Earthquakes Week',
+    'Magnitude 4.5+ earthquakes worldwide in the latest week from USGS, including exact epicenters, tsunami flags, significance, and infrastructure-risk correlations.', "natural-disaster", 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson', "geojson", 300000, "#ef4444", 1000,
+    ['earthquakes', 'seismic-risk', 'ports', 'infrastructure'], ['earth.usgs-m25-earthquakes-day', 'earth.gdacs-alerts'], "Global seismic risk", 20.0, 0.0,
+    homepage="https://earthquake.usgs.gov/",
+))
+NEWS_AND_TRADING_SOURCES.append(hazard_context_source(
+    'earth.usgs-significant-earthquakes-week', 'USGS Significant Earthquakes Week',
+    'Significant earthquakes worldwide in the latest week from USGS, including impact, felt reports, tsunami flag, alert level, and exact epicenter.', "natural-disaster", 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_week.geojson', "geojson", 300000, "#ef4444", 500,
+    ['significant-earthquakes', 'seismic-risk', 'insurance', 'infrastructure'], ['earth.usgs-m45-earthquakes-week', 'earth.gdacs-alerts'], "Global seismic risk", 20.0, 0.0,
+    homepage="https://earthquake.usgs.gov/",
+))
+NEWS_AND_TRADING_SOURCES.append(hazard_context_source(
+    'earth.usgs-significant-earthquakes-month', 'USGS Significant Earthquakes Month',
+    'Significant earthquakes worldwide in the latest month from USGS, including impact, felt reports, tsunami flag, alert level, and exact epicenter.', "natural-disaster", 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson', "geojson", 3600000, "#ef4444", 500,
+    ['significant-earthquakes', 'seismic-risk', 'insurance', 'infrastructure'], ['earth.usgs-significant-earthquakes-week', 'earth.gdacs-alerts'], "Global seismic risk", 20.0, 0.0,
+    homepage="https://earthquake.usgs.gov/",
+))
+NEWS_AND_TRADING_SOURCES.append(hazard_context_source(
+    'earth.usgs-elevated-volcano-alerts', 'USGS Elevated Volcano Alerts',
+    'Currently elevated US volcanoes with exact coordinates, aviation color code, ground alert level, CAP severity/certainty/urgency, observatory, and latest notice links.', 'natural-disaster', 'https://volcanoes.usgs.gov/hans-public/api/volcano/getCapElevated', 'json-mapped', 3600000, '#dc2626', 500,
+    ['volcanoes', 'aviation-hazard', 'natural-disaster', 'insurance'], ['earth.nasa-eonet-events', 'earth.gdacs-alerts'], 'US volcano monitoring network', 38.0, -112.0,
+    mapping_spec=mapping('vnum', 'latitude', 'longitude', label='volcano_name_appended', timestamp='sent_date_cap', altitude='elevation_meters'), homepage='https://www.usgs.gov/volcanoes',
+))
+NEWS_AND_TRADING_SOURCES.append(hazard_context_source(
+    'earth.usgs-monitored-volcano-network', 'USGS Monitored Volcano Network',
+    'Complete USGS-monitored US volcano network with exact coordinates, region, elevation, observatory, threat category, and volcano reference links.', 'natural-disaster', 'https://volcanoes.usgs.gov/hans-public/api/volcano/getUSVolcanoes', 'json-mapped', 86400000, '#f97316', 500,
+    ['volcanoes', 'monitoring-network', 'natural-disaster', 'aviation-hazard'], ['earth.usgs-elevated-volcano-alerts', 'earth.nasa-eonet-events'], 'US volcano monitoring network', 38.0, -112.0,
+    mapping_spec=mapping('vnum', 'latitude', 'longitude', label='volcano_name', altitude='elevation_meters'), homepage='https://www.usgs.gov/volcanoes',
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

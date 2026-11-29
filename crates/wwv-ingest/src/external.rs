@@ -22,6 +22,7 @@ use crate::ercot::{
     parse_ercot_ancillary_services, parse_ercot_dc_tie_flows, parse_ercot_fuel_mix,
     parse_ercot_realtime_prices, parse_ercot_supply_demand, parse_ercot_system_demand,
 };
+use crate::faa::parse_faa_airport_events;
 use crate::finra::parse_finra_short_volume;
 use crate::fred::parse_fred_series;
 use crate::gateio::parse_gateio_futures_positioning;
@@ -1511,6 +1512,33 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 &plugin_id,
                 &context,
                 &dataset_kind,
+                limit,
+            ))
+        }));
+    }
+
+    if format == "faa-airport-events" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "faa-airport-events sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "faa-airport-events sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let event_kind = metadata
+            .get("eventKind")
+            .and_then(Value::as_str)
+            .ok_or_else(|| "faa-airport-events sources require eventKind".to_owned())?
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_faa_airport_events(
+                &payload,
+                &plugin_id,
+                &context,
+                &event_kind,
                 limit,
             ))
         }));

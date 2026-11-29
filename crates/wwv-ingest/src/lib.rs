@@ -16,6 +16,7 @@ mod elexon;
 mod energy;
 mod ercot;
 pub mod external;
+mod faa;
 mod finra;
 pub mod fred;
 pub mod gateio;

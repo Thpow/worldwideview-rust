@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "faa-airport-events",
+    "method": "GET",
+    "pollInterval": 60000,
+    "url": "https://nasstatus.faa.gov/api/airport-events"
+  },
+  "description": "All active FAA National Airspace System airport events including ground stops, ground delay programs, closures, delays, deicing, NOTAM restrictions, and runway configurations.",
+  "format": "declarative",
+  "id": "earth.faa-active-airport-events",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "FAA Active Airport Events",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US National Airspace System",
+    "anchorLatitude": 39.8,
+    "anchorLongitude": -98.6,
+    "assetClass": "transportation",
+    "correlationKeywords": [
+      "FAA",
+      "airport-events",
+      "aviation-logistics",
+      "ground-delays"
+    ],
+    "eventKind": "all",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://nasstatus.faa.gov/",
+    "license": "US government public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.adsb-chicago-ord-cargo-traffic",
+      "earth.adsb-newyork-jfk-cargo-traffic",
+      "earth.google-news-shipping-supply-chain"
+    ],
+    "theme": "aviation-logistics",
+    "updateStrategy": "poll"
+  }
+}

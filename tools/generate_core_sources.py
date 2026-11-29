@@ -2613,6 +2613,57 @@ NEWS_AND_TRADING_SOURCES.append(contextualize(
     ["earth.nasdaq-current-headlines", "earth.nasdaq-trading-halts", "earth.cboe-volatility-term-structure"],
 ))
 
+
+def polymarket_source(id_, name, description, tag_id, anchor_label, latitude, longitude,
+                      keywords, related_layers, color="#8b5cf6"):
+    url = ("https://gamma-api.polymarket.com/markets?active=true&closed=false&limit=100"
+           f"&tag_id={tag_id}")
+    source = rss_news_source(
+        id_, name, description, url, "prediction-markets", anchor_label, latitude, longitude,
+        "prediction-markets", "macro-political-risk", keywords, related_layers, color=color,
+    )
+    source["dataSource"]["format"] = "polymarket-markets"
+    source["dataSource"]["pollInterval"] = 300000
+    source["rendering"]["maxEntities"] = 100
+    source["x-wwv-source"]["license"] = "Polymarket Gamma public API; market content rights remain with Polymarket"
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-gdp-recession-markets', 'Polymarket GDP & Recession Prediction Markets',
+    'Live crowd probabilities, liquidity, spreads, turnover, key probability levels, and MSA for US GDP and recession prediction markets.', 370,
+    'Washington economic policy center', 38.897, -77.036,
+    ['recession', 'GDP', 'macro', 'prediction-markets'], ['earth.worldbank-gdp-growth', 'earth.fred-gdpc1'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-crypto-etf-flow-markets', 'Polymarket Crypto ETF Flow Prediction Markets',
+    'Live crowd probabilities and positioning for Bitcoin and Ethereum ETF flow outcome markets.', 833,
+    'New York digital-asset ETF center', 40.706, -74.011,
+    ['Bitcoin', 'Ethereum', 'ETF-flows', 'crypto', 'prediction-markets'], ['earth.keylevels-etf-ibit', 'earth.options-ibit', 'earth.keylevels-etf-etha'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-international-affairs', 'Polymarket International Affairs Prediction Markets',
+    'Live crowd probabilities, liquidity, turnover, and MSA for geopolitical and international-affairs event risk.', 1396,
+    'Washington geopolitical policy center', 38.897, -77.036,
+    ['geopolitics', 'international-affairs', 'political-risk', 'prediction-markets'], ['earth.worldbank-statements', 'earth.gdelt-global-events'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-recession-watch', 'Polymarket Recession Watch',
+    'Live recession-timing prediction markets with probability key levels, spread/liquidity context, and macro correlations.', 101247,
+    'Washington recession-risk monitoring center', 38.897, -77.036,
+    ['recession', 'macro-risk', 'business-cycle', 'prediction-markets'], ['earth.worldbank-gdp-growth', 'earth.fred-unrate'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-macro-event-risks', 'Polymarket Macro Event Risks',
+    'Live macro-event prediction markets including rates, shipping chokepoints, policy shocks, and systemic risk scenarios.', 101250,
+    'Washington systemic-risk monitoring center', 38.897, -77.036,
+    ['macro-events', 'rates', 'systemic-risk', 'prediction-markets'], ['earth.google-news-central-banks-rates', 'earth.keylevels-treasury-tlt'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-ai-valuation-markets', 'Polymarket AI Valuation Prediction Markets',
+    'Live crowd probabilities and market positioning for OpenAI/AI-sector valuation and technology-event outcomes.', 537,
+    'San Francisco AI technology center', 37.774, -122.419,
+    ['OpenAI', 'AI', 'technology', 'valuation', 'prediction-markets'], ['earth.keylevels-etf-qqq', 'earth.mittechreview-ai-news'],
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

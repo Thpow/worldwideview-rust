@@ -63,6 +63,7 @@ use crate::nyfed::{
     parse_nyfed_reference_rates, parse_nyfed_reverse_repo, parse_nyfed_soma_holdings,
 };
 use crate::nyiso::{parse_nyiso_fuel_mix, parse_nyiso_lbmp, parse_nyiso_load_forecast};
+use crate::polymarket::parse_polymarket_markets;
 use crate::sec_edgar::{parse_sec_company_filings, parse_sec_current_filings_atom};
 use crate::sec_ftd::parse_sec_fails_to_deliver;
 use crate::spp::parse_spp_realtime_prices;
@@ -1411,6 +1412,21 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 .map_err(|error| IngestError::Malformed(error.to_string()))?;
             Ok(parse_worldbank_indicators(
                 &payload, &plugin_id, &context, &spec, limit,
+            ))
+        }));
+    }
+
+    if format == "polymarket-markets" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "polymarket-markets sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_polymarket_markets(
+                &payload, &plugin_id, &context, limit,
             ))
         }));
     }

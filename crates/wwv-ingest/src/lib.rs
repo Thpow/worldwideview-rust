@@ -41,6 +41,7 @@ pub mod news;
 pub mod news_geo;
 mod nyfed;
 mod nyiso;
+mod polymarket;
 pub mod scheduler;
 mod sec_edgar;
 mod sec_ftd;

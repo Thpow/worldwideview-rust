@@ -1,0 +1,66 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "fred-series",
+    "headers": {
+      "user-agent": "curl/8.0 (compatible; WorldWideView data integration)"
+    },
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CFNAIMA3"
+  },
+  "description": "Official FRED CFNAIMA3 series for fred chicago fed national activity 3-month average with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.",
+  "format": "declarative",
+  "id": "earth.fred-cfnaima3",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "FRED Chicago Fed National Activity 3-Month Average",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Chicago Fed District",
+    "anchorLatitude": 41.878,
+    "anchorLongitude": -87.63,
+    "assetClass": "macro",
+    "correlationKeywords": [
+      "Chicago-Fed",
+      "CFNAI",
+      "moving-average",
+      "growth",
+      "survey",
+      "trading-signal"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://fred.stlouisfed.org/series/CFNAIMA3",
+    "license": "FRED public graph data; series-specific source terms apply",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.fred-payems",
+      "earth.fred-indpro",
+      "earth.fred-umcsent",
+      "earth.fred-cpiaucsl",
+      "earth.fred-nfci"
+    ],
+    "theme": "national-activity-trend",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "fred-series",
+    "headers": {
+      "user-agent": "curl/8.0 (compatible; WorldWideView data integration)"
+    },
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FRBKCLMCILA"
+  },
+  "description": "Official FRED FRBKCLMCILA series for fred kansas city fed labor activity level with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.",
+  "format": "declarative",
+  "id": "earth.fred-frbkclmcila",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "FRED Kansas City Fed Labor Activity Level",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Kansas City Fed District",
+    "anchorLatitude": 39.099,
+    "anchorLongitude": -94.579,
+    "assetClass": "macro",
+    "correlationKeywords": [
+      "Kansas-City-Fed",
+      "labor-market",
+      "activity",
+      "employment",
+      "survey",
+      "trading-signal"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://fred.stlouisfed.org/series/FRBKCLMCILA",
+    "license": "FRED public graph data; series-specific source terms apply",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.fred-payems",
+      "earth.fred-indpro",
+      "earth.fred-umcsent",
+      "earth.fred-cpiaucsl",
+      "earth.fred-nfci"
+    ],
+    "theme": "kc-labor-activity",
+    "updateStrategy": "poll"
+  }
+}

@@ -46,7 +46,14 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Synchronize source packages
-        run: python3 tools/sync_data_sources.py --target ${{ github.event.inputs.target || '20000' }} --socrata-target ${{ github.event.inputs.socrata_target || '1500' }} --opendatasoft-target ${{ github.event.inputs.opendatasoft_target || '3200' }} --ckan-arcgis-target ${{ github.event.inputs.ckan_arcgis_target || '300' }} --ckan-open-target ${{ github.event.inputs.ckan_open_target || '1800' }} --europa-target ${{ github.event.inputs.europa_target || '1000' }}
+        env:
+          INPUT_TARGET: ${{ github.event.inputs.target || '20000' }}
+          INPUT_SOCRATA_TARGET: ${{ github.event.inputs.socrata_target || '1500' }}
+          INPUT_OPENDATASOFT_TARGET: ${{ github.event.inputs.opendatasoft_target || '3200' }}
+          INPUT_CKAN_ARCGIS_TARGET: ${{ github.event.inputs.ckan_arcgis_target || '300' }}
+          INPUT_CKAN_OPEN_TARGET: ${{ github.event.inputs.ckan_open_target || '1800' }}
+          INPUT_EUROPA_TARGET: ${{ github.event.inputs.europa_target || '1000' }}
+        run: python3 tools/sync_data_sources.py --target "$INPUT_TARGET" --socrata-target "$INPUT_SOCRATA_TARGET" --opendatasoft-target "$INPUT_OPENDATASOFT_TARGET" --ckan-arcgis-target "$INPUT_CKAN_ARCGIS_TARGET" --ckan-open-target "$INPUT_CKAN_OPEN_TARGET" --europa-target "$INPUT_EUROPA_TARGET"
       - name: Validate ingestion adapters and manifests
         run: cargo test -p wwv-ingest
       - name: Create update branch and PR

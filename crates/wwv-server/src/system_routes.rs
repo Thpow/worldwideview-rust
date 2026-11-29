@@ -15,6 +15,10 @@ async fn glitchtip_tunnel(
     State(state): State<AppState>,
     body: Bytes,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    // demo-gate: allow — public-by-design client-side error-reporting relay
+    // (Sentry tunnel pattern). Keeps the GlitchTip DSN/secret server-side,
+    // requires GLITCHTIP_* env config (500 otherwise), and mutates no DB or
+    // platform state.
     let (Ok(server_url), Ok(project_id), Ok(secret_key)) = (
         std::env::var("GLITCHTIP_SERVER_URL"),
         std::env::var("GLITCHTIP_PROJECT_ID"),

@@ -24,6 +24,10 @@ async fn submit_feedback(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    // demo-gate: allow — public-by-design anonymous feedback submission. Demo
+    // users must be able to report issues; the route validates type/description/
+    // body size, rate-limits, and writes ONLY to the configured webhook — no DB,
+    // no platform state mutation.
     if headers
         .get(header::CONTENT_LENGTH)
         .and_then(|value| value.to_str().ok())

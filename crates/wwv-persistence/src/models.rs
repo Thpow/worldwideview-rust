@@ -42,7 +42,7 @@ pub async fn upsert_favorite(
         r#"INSERT INTO favorites (id,"tenantId","entityId","pluginId",label,"pluginName","userId",notes)
         VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
         ON CONFLICT ("userId","entityId") DO UPDATE SET
-          label=EXCLUDED.label,"pluginName"=EXCLUDED."pluginName",notes=EXCLUDED.notes,"lastSeen"=now()
+          label=EXCLUDED.label,"pluginId"=EXCLUDED."pluginId","pluginName"=EXCLUDED."pluginName","lastSeen"=now()
         RETURNING id,"tenantId","entityId","pluginId",label,"pluginName","lastSeen","userId",notes"#,
     )
     .bind(Uuid::new_v4().to_string())
@@ -69,6 +69,27 @@ pub async fn list_favorites(
     .bind(user_id)
     .bind(tenant_id)
     .fetch_all(pool)
+    .await
+}
+
+pub async fn update_favorite(
+    pool: &PgPool,
+    user_id: &str,
+    entity_id: &str,
+    label: Option<&str>,
+    notes: Option<&str>,
+) -> Result<Option<Favorite>, sqlx::Error> {
+    sqlx::query_as::<_, Favorite>(
+        r#"UPDATE favorites SET
+          label=COALESCE($3,label),notes=COALESCE($4,notes)
+        WHERE "userId"=$1 AND "entityId"=$2
+        RETURNING id,"tenantId","entityId","pluginId",label,"pluginName","lastSeen","userId",notes"#,
+    )
+    .bind(user_id)
+    .bind(entity_id)
+    .bind(label)
+    .bind(notes)
+    .fetch_optional(pool)
     .await
 }
 

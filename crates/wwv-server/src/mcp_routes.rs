@@ -1906,98 +1906,126 @@ async fn mcp_post(
                 }
                 "list_favorites" => {
                     let Some(db) = state.database.as_ref() else {
+                        return Ok(text_result(id, json!("list_favorites failed")));
+                    };
+                    let Ok(favorites) =
+                        wwv_persistence::list_favorites(db.pool(), &user_id, None).await
+                    else {
+                        return Ok(text_result(id, json!("list_favorites failed")));
+                    };
+                    if favorites.is_empty() {
                         return Ok(text_result(
                             id,
-                            json!({"success":false,"error":"database unavailable"}),
+                            json!(serde_json::to_string(&Vec::<Value>::new())
+                                .unwrap_or_else(|_| "[]".into())),
                         ));
-                    };
-                    match wwv_persistence::list_favorites(db.pool(), &user_id, None).await {
-                        Ok(favorites) => Ok(text_result(
-                            id,
-                            json!({"success":true,"favorites":favorites,"count":favorites.len()}),
-                        )),
-                        Err(_) => Ok(text_result(
-                            id,
-                            json!({"success":false,"error":"failed to list favorites"}),
-                        )),
                     }
+                    let has_session = !state.active_sessions(&user_id).await.is_empty();
+                    let results = favorites
+                        .iter()
+                        .map(|fav| {
+                            let live = has_session
+                                && state
+                                    .store
+                                    .layer_entities(&fav.plugin_id)
+                                    .into_iter()
+                                    .any(|entity| entity.id == fav.entity_id);
+                            let mut value = serde_json::to_value(fav).unwrap_or_else(|_| json!({}));
+                            value["status"] = json!(if live { "live" } else { "stale" });
+                            value
+                        })
+                        .collect::<Vec<_>>();
+                    Ok(text_result(
+                        id,
+                        json!(serde_json::to_string(&results).unwrap_or_else(|_| "[]".into())),
+                    ))
                 }
-                "save_favorite" | "update_favorite" => {
+                "save_favorite" => {
                     let (Some(entity_id), Some(plugin_id)) = (
                         args.get("entityId").and_then(Value::as_str),
                         args.get("pluginId").and_then(Value::as_str),
                     ) else {
-                        return Ok(text_result(
-                            id,
-                            json!({"success":false,"error":"entityId and pluginId are required"}),
-                        ));
+                        return Ok(text_result(id, json!("save_favorite failed")));
                     };
-                    let entity = state
-                        .store
-                        .all_entities()
-                        .into_iter()
-                        .find(|entity| entity.id == entity_id && entity.plugin_id == plugin_id);
-                    let label = args
-                        .get("label")
-                        .and_then(Value::as_str)
-                        .map(str::to_owned)
-                        .or_else(|| entity.as_ref().and_then(|e| e.label.clone()))
-                        .unwrap_or_else(|| entity_id.to_owned());
-                    let notes = args.get("notes").and_then(Value::as_str);
                     let Some(db) = state.database.as_ref() else {
-                        return Ok(text_result(
-                            id,
-                            json!({"success":false,"error":"database unavailable"}),
-                        ));
+                        return Ok(text_result(id, json!("save_favorite failed")));
                     };
+                    let existing = wwv_persistence::list_favorites(db.pool(), &user_id, None)
+                        .await
+                        .unwrap_or_default();
+                    if !existing.iter().any(|fav| fav.entity_id == entity_id)
+                        && existing.len() >= 500
+                    {
+                        return Ok(text_result(id, json!("favorite limit of 500 reached")));
+                    }
+                    let label = args
+                        .get("name")
+                        .and_then(Value::as_str)
+                        .unwrap_or(entity_id);
                     match wwv_persistence::upsert_favorite(
                         db.pool(),
                         &user_id,
                         None,
                         entity_id,
                         plugin_id,
-                        &label,
+                        label,
                         plugin_id,
+                        None,
+                    )
+                    .await
+                    {
+                        Ok(_) => Ok(text_result(id, json!(format!("Saved favorite: {label}")))),
+                        Err(_) => Ok(text_result(id, json!("save_favorite failed"))),
+                    }
+                }
+                "update_favorite" => {
+                    let name = args.get("name").and_then(Value::as_str);
+                    let notes = args.get("notes").and_then(Value::as_str);
+                    if name.is_none() && notes.is_none() {
+                        return Ok(text_result(id, json!("update_favorite: nothing to update")));
+                    }
+                    let Some(favorite_id) = args.get("favoriteId").and_then(Value::as_str) else {
+                        return Ok(text_result(id, json!("update_favorite failed")));
+                    };
+                    let Some(db) = state.database.as_ref() else {
+                        return Ok(text_result(id, json!("update_favorite failed")));
+                    };
+                    match wwv_persistence::update_favorite(
+                        db.pool(),
+                        &user_id,
+                        favorite_id,
+                        name,
                         notes,
                     )
                     .await
                     {
-                        Ok(favorite) => {
-                            Ok(text_result(id, json!({"success":true,"favorite":favorite})))
-                        }
-                        Err(_) => Ok(text_result(
+                        Ok(Some(updated)) => Ok(text_result(
                             id,
-                            json!({"success":false,"error":"failed to save favorite"}),
+                            json!(format!("Updated favorite: {}", updated.label)),
                         )),
+                        Ok(None) => Ok(text_result(
+                            id,
+                            json!("update_favorite: favorite not found"),
+                        )),
+                        Err(_) => Ok(text_result(id, json!("update_favorite failed"))),
                     }
                 }
                 "remove_favorite" => {
                     let Some(entity_id) = args.get("entityId").and_then(Value::as_str) else {
-                        return Ok(text_result(
-                            id,
-                            json!({"success":false,"error":"entityId is required"}),
-                        ));
+                        return Ok(text_result(id, json!("remove_favorite failed")));
                     };
                     let Some(db) = state.database.as_ref() else {
-                        return Ok(text_result(
-                            id,
-                            json!({"success":false,"error":"database unavailable"}),
-                        ));
+                        return Ok(text_result(id, json!("remove_favorite failed")));
                     };
                     match wwv_persistence::delete_favorite(db.pool(), &user_id, entity_id).await {
-                        Ok(rows) if rows > 0 => {
-                            Ok(text_result(id, json!({"success":true,"removed":entity_id})))
-                        }
-                        Ok(_) => Ok(text_result(
+                        Ok(rows) if rows > 0 => Ok(text_result(
                             id,
-                            json!({"success":false,"error":"favorite not found"}),
+                            json!(format!("Removed favorite: {entity_id}")),
                         )),
-                        Err(_) => Ok(text_result(
-                            id,
-                            json!({"success":false,"error":"failed to remove favorite"}),
-                        )),
+                        _ => Ok(text_result(id, json!("remove_favorite failed"))),
                     }
                 }
+
                 "list_available_plugins" => {
                     let entities = state.store.all_entities();
                     let catalog = active_catalog(&state, &user_id)

@@ -384,3 +384,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned auth and persistence JSON timestamp serialization with JavaScript millisecond-precision Date output.
 - Scoped dense-cluster grid groups by plugin id so separate layers do not merge into shared upstream stack keys.
 - Extended JavaScript millisecond Date serialization across entity, websocket, camera, marketplace, AI, broker, and API-key wire surfaces.
+- Aligned plugin stream data frames with the upstream snapshot-envelope contract while preserving native declarative-source item mapping.

@@ -241,6 +241,8 @@ window.WwvPluginStreamClient = {
     }));
     if (plugin && typeof plugin.mapWebsocketPayload === "function") {
       entities = plugin.mapWebsocketPayload(frame.payload, existing);
+    } else if (!Array.isArray(frame.payload) && Array.isArray(frame.payload?.items)) {
+      entities = frame.payload.items;
     } else if (!Array.isArray(frame.payload)) {
       console.warn(`stream payload for ${pluginId} requires mapWebsocketPayload`);
       return;

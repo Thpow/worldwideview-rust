@@ -15,6 +15,30 @@ pub async fn stream_events(
     ws.on_upgrade(move |socket| handle_socket(socket, state))
 }
 
+fn layer_fetched_at(state: &AppState, layer_id: &str) -> String {
+    let health = state.seeder_health_snapshot();
+    health
+        .get(layer_id)
+        .and_then(|health| health.last_run)
+        .and_then(chrono::DateTime::from_timestamp_millis)
+        .map(|timestamp| wwv_core::format_js_timestamp(&timestamp))
+        .unwrap_or_else(|| wwv_core::format_js_timestamp(&chrono::Utc::now()))
+}
+
+fn data_frame(state: &AppState, layer_id: &str) -> serde_json::Value {
+    let entities = state.store.layer_entities(layer_id);
+    json!({
+        "type":"data",
+        "pluginId":layer_id,
+        "payload":{
+            "source":layer_id,
+            "fetchedAt":layer_fetched_at(state, layer_id),
+            "items":entities,
+            "totalCount":entities.len(),
+        },
+    })
+}
+
 async fn handle_socket(mut socket: WebSocket, state: AppState) {
     let initial = json!({
         "type": "ready",
@@ -75,12 +99,7 @@ async fn handle_socket(mut socket: WebSocket, state: AppState) {
                                         "status":"error",
                                     }).to_string())
                                 } else {
-                                    Some(json!({
-                                        "type":"data",
-                                        "pluginId":layer,
-                                        "payload":state.store.layer_entities(&layer),
-                                        "fetchedAt":wwv_core::format_js_timestamp(&chrono::Utc::now()),
-                                    }).to_string())
+                                    Some(data_frame(&state, &layer).to_string())
                                 }
                             })
                         };
@@ -112,12 +131,7 @@ async fn handle_socket(mut socket: WebSocket, state: AppState) {
                             if !plugin_id.is_empty() && action == "subscribe" {
                                 subscriptions.insert(plugin_id.clone());
                                 let frame = if state.store.has_layer(&plugin_id) {
-                                    json!({
-                                        "type":"data",
-                                        "pluginId":plugin_id,
-                                        "payload":state.store.layer_entities(&plugin_id),
-                                        "fetchedAt":wwv_core::format_js_timestamp(&chrono::Utc::now()),
-                                    })
+                                    data_frame(&state, &plugin_id)
                                 } else {
                                     json!({"type":"status","pluginId":plugin_id,"status":"error"})
                                 };

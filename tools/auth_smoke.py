@@ -189,4 +189,7 @@ s,b=req('/api/ba/verify-password','POST',{'password':'wrong-password'});check('v
 s,b=req('/api/ba/verify-password','POST',{'password':password});check('verify-password accepts correct password',s==200 and isinstance(b,dict) and b.get('status')==True,f'status={s} payload={b}')
 upper_email=email.upper()
 s,b=req('/api/ba/sign-in/email','POST',{'email':upper_email,'password':password});check('sign-in lowercases email lookup',s==200 and isinstance(b,dict) and b.get('user',{}).get('email')==email,f'status={s} payload={str(b)[:80]}')
+s,h,raw=raw_req('/api/ba/verify-email?token=invalid&callbackURL='+urllib.parse.quote(a.url+'/login',safe=''));check('verify-email redirects trusted callback with error',s==302 and header_location(h)==a.url+'/login?error=INVALID_TOKEN',f'status={s} loc={header_location(h)}')
+s,h,raw=raw_req('/api/ba/verify-email?token=invalid&callbackURL='+urllib.parse.quote(a.url+'/login?mode=reset',safe=''));check('verify-email appends error after existing query',s==302 and header_location(h)==a.url+'/login?mode=reset&error=INVALID_TOKEN',f'status={s} loc={header_location(h)}')
+s,h,raw=raw_req('/api/ba/verify-email?token=invalid&callbackURL='+urllib.parse.quote('https://evil.example.com/login',safe=''));check('verify-email rejects untrusted callback origin',s==403,f'status={s}')
 out={'pass':all(x['pass'] for x in checks),'checks':checks};print(json.dumps(out,indent=2));sys.exit(0 if out['pass'] else 1)

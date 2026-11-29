@@ -425,3 +425,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Restored verify-password route with validation-before-session ordering.
 - Matched admin endpoint zod schema validation before admin authorization.
 - Matched sign-in email lowercase normalization for credential lookup.
+- Trusted the request-host origin for callback validation like upstream baseURL resolution.

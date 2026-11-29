@@ -816,6 +816,17 @@ fn trusted_callback_url(headers: &HeaderMap, url: &str) -> bool {
         return false;
     }
     let mut trusted = configured_trusted_origins();
+    if let Some(host) = headers
+        .get(header::HOST)
+        .and_then(|value| value.to_str().ok())
+        .filter(|value| !value.is_empty())
+    {
+        let proto = headers
+            .get("x-forwarded-proto")
+            .and_then(|value| value.to_str().ok())
+            .unwrap_or("http");
+        trusted.push(format!("{proto}://{host}"));
+    }
     if resolve_server_edition() == wwv_core::Edition::Local {
         if let Some(origin) = headers
             .get(header::ORIGIN)

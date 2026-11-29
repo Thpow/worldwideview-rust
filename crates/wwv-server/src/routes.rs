@@ -1889,6 +1889,24 @@ mod tests {
     use super::valid_session_id;
 
     #[test]
+    fn same_origin_browser_request_requires_matching_origin_host() {
+        let mut headers = axum::http::HeaderMap::new();
+        headers.insert(axum::http::header::HOST, "127.0.0.1:8080".parse().unwrap());
+        headers.insert(
+            axum::http::header::ORIGIN,
+            "http://127.0.0.1:8080".parse().unwrap(),
+        );
+        assert!(super::same_origin_browser_request(&headers));
+        headers.insert(
+            axum::http::header::ORIGIN,
+            "https://evil.example".parse().unwrap(),
+        );
+        assert!(!super::same_origin_browser_request(&headers));
+        headers.remove(axum::http::header::ORIGIN);
+        assert!(!super::same_origin_browser_request(&headers));
+    }
+
+    #[test]
     fn session_id_matches_upstream_36_character_alphabet() {
         assert!(valid_session_id("550e8400-e29b-41d4-a716-446655440000"));
         assert!(valid_session_id(&"a".repeat(36)));

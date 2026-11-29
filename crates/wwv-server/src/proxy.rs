@@ -221,3 +221,56 @@ pub async fn iss_tle(
         "tleTimestamp": data.get("tle_timestamp"),
     })))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // Mirrors upstream src/plugins/iss/issTle.test.ts validation cases: the
+    // route 502s whenever the upstream body lacks non-empty line1/line2 or a
+    // finite tle_timestamp.
+    fn tle_payload() -> Value {
+        json!({
+            "requested_timestamp": 1778894871,
+            "tle_timestamp": 1778772971,
+            "id": "25544",
+            "name": "iss",
+            "header": "ISS (ZARYA)",
+            "line1": "1 25544U 98067A   26134.65013167  .00004878  00000+0  95926-4 0  9996",
+            "line2": "2 25544  51.6311 106.1165 0007514  58.4526 301.7195 15.49215603566555",
+        })
+    }
+
+    #[test]
+    fn valid_tle_accepts_upstream_shape() {
+        assert!(valid_tle(&tle_payload()));
+    }
+
+    #[test]
+    fn valid_tle_rejects_empty_lines() {
+        let mut data = tle_payload();
+        data["line1"] = json!("");
+        assert!(!valid_tle(&data));
+        let mut data = tle_payload();
+        data["line2"] = json!("");
+        assert!(!valid_tle(&data));
+    }
+
+    #[test]
+    fn valid_tle_rejects_null_body() {
+        assert!(!valid_tle(&Value::Null));
+    }
+
+    #[test]
+    fn valid_tle_rejects_missing_or_nonfinite_timestamp() {
+        let mut data = tle_payload();
+        data.as_object_mut().unwrap().remove("tle_timestamp");
+        assert!(!valid_tle(&data));
+        let mut data = tle_payload();
+        data["tle_timestamp"] = json!("1778772971");
+        assert!(!valid_tle(&data));
+        let mut data = tle_payload();
+        data["tle_timestamp"] = json!(null);
+        assert!(!valid_tle(&data));
+    }
+}

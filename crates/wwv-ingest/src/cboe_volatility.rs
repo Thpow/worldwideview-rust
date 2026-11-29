@@ -343,7 +343,6 @@ pub fn parse_cboe_volatility(
             let mut keys = keys;
             keys.push(json!("volatility:cboe"));
             keys.push(json!(format!("volatility:{}", symbol.to_ascii_lowercase())));
-            keys.push(json!("asset-class:equity-options"));
             match symbol.as_str() {
                 "VIX" | "VIX9D" | "VIX3M" | "VVIX" | "SKEW" => {
                     keys.push(json!("underlying:spx"));

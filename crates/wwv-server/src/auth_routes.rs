@@ -28,15 +28,159 @@ use wwv_persistence::{
     verify_password,
 };
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug)]
 struct EmailCredentials {
     email: String,
     password: String,
     name: Option<String>,
-    #[serde(rename = "callbackURL")]
+    image: Option<String>,
     callback_url: Option<String>,
-    #[serde(rename = "rememberMe")]
     remember_me: Option<bool>,
+}
+
+fn zod_type(value: &Value) -> &'static str {
+    match value {
+        Value::Null => "null",
+        Value::Bool(_) => "boolean",
+        Value::Number(_) => "number",
+        Value::String(_) => "string",
+        Value::Array(_) => "array",
+        Value::Object(_) => "object",
+    }
+}
+
+fn validation_error(messages: Vec<String>) -> (StatusCode, Json<Value>) {
+    error(
+        StatusCode::BAD_REQUEST,
+        "VALIDATION_ERROR",
+        &messages.join("; "),
+    )
+}
+
+fn optional_string(
+    body: &serde_json::Map<String, Value>,
+    key: &str,
+    issues: &mut Vec<String>,
+) -> Option<String> {
+    match body.get(key) {
+        None | Some(Value::Null) => None,
+        Some(Value::String(value)) => Some(value.clone()),
+        Some(value) => {
+            issues.push(format!(
+                "[body.{key}] Invalid input: expected string, received {}",
+                zod_type(value)
+            ));
+            None
+        }
+    }
+}
+
+fn optional_bool(
+    body: &serde_json::Map<String, Value>,
+    key: &str,
+    issues: &mut Vec<String>,
+) -> Option<bool> {
+    match body.get(key) {
+        None | Some(Value::Null) => None,
+        Some(Value::Bool(value)) => Some(*value),
+        Some(value) => {
+            issues.push(format!(
+                "[body.{key}] Invalid input: expected boolean, received {}",
+                zod_type(value)
+            ));
+            None
+        }
+    }
+}
+
+fn required_string_field(
+    object: &serde_json::Map<String, Value>,
+    key: &str,
+    issues: &mut Vec<String>,
+) -> Option<String> {
+    match object.get(key) {
+        None => {
+            issues.push(format!(
+                "[body.{key}] Invalid input: expected string, received undefined"
+            ));
+            None
+        }
+        Some(Value::String(value)) => Some(value.clone()),
+        Some(value) => {
+            issues.push(format!(
+                "[body.{key}] Invalid input: expected string, received {}",
+                zod_type(value)
+            ));
+            None
+        }
+    }
+}
+
+fn parse_email_credentials(
+    body: &Value,
+    sign_up: bool,
+) -> Result<EmailCredentials, (StatusCode, Json<Value>)> {
+    let Some(object) = body.as_object() else {
+        return Err(validation_error(vec![format!(
+            "[body] Invalid input: expected object, received {}",
+            zod_type(body)
+        )]));
+    };
+    let mut issues = Vec::new();
+
+    let name = if sign_up {
+        if let Some(Value::String(value)) = object.get("name") {
+            Some(value.clone())
+        } else if let Some(value) = object.get("name") {
+            if !value.is_null() {
+                issues.push(format!(
+                    "[body.name] Invalid input: expected string, received {}",
+                    zod_type(value)
+                ));
+            }
+            None
+        } else {
+            issues
+                .push("[body.name] Invalid input: expected string, received undefined".to_owned());
+            None
+        }
+    } else {
+        None
+    };
+    let email = required_string_field(object, "email", &mut issues);
+    let password = required_string_field(object, "password", &mut issues);
+    let image = if sign_up {
+        optional_string(object, "image", &mut issues)
+    } else {
+        None
+    };
+    let callback_url = optional_string(object, "callbackURL", &mut issues);
+    let remember_me = optional_bool(object, "rememberMe", &mut issues);
+    if sign_up {
+        if let Some(email) = email.as_deref() {
+            if !valid_email(email) {
+                issues.push("[body.email] Invalid email address".to_owned());
+            }
+        }
+        if let Some(password) = password.as_deref() {
+            if password.is_empty() {
+                issues.push(
+                    "[body.password] Too small: expected string to have >=1 characters".to_owned(),
+                );
+            }
+        }
+    }
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
+    Ok(EmailCredentials {
+        email: email.unwrap_or_default(),
+        password: password.unwrap_or_default(),
+        name,
+        image,
+        callback_url,
+        remember_me,
+    })
 }
 
 fn error(status: StatusCode, code: &str, message: &str) -> (StatusCode, Json<Value>) {
@@ -418,15 +562,9 @@ fn random_session_token() -> String {
 async fn sign_up_email(
     State(state): State<AppState>,
     headers: HeaderMap,
-    Json(body): Json<EmailCredentials>,
+    Json(raw_body): Json<Value>,
 ) -> Result<Response, (StatusCode, Json<Value>)> {
-    if body.name.is_none() {
-        return Err(error(
-            StatusCode::BAD_REQUEST,
-            "VALIDATION_ERROR",
-            "[body.name] Invalid input: expected string, received undefined",
-        ));
-    }
+    let body = parse_email_credentials(&raw_body, true)?;
     if let Some(callback_url) = body.callback_url.as_deref() {
         if !trusted_callback_url(&headers, callback_url) {
             return Err(invalid_callback_error());
@@ -491,9 +629,15 @@ async fn sign_up_email(
         .name
         .as_deref()
         .unwrap_or_else(|| normalized_email.split('@').next().unwrap_or("user"));
-    let user = create_user_with_password(db.pool(), name, &normalized_email, &body.password)
-        .await
-        .map_err(|err| error(StatusCode::BAD_REQUEST, "SIGN_UP_FAILED", &err.to_string()))?;
+    let user = create_user_with_password(
+        db.pool(),
+        name,
+        &normalized_email,
+        &body.password,
+        body.image.as_deref(),
+    )
+    .await
+    .map_err(|err| error(StatusCode::BAD_REQUEST, "SIGN_UP_FAILED", &err.to_string()))?;
     let token = random_session_token();
     let remember = body.remember_me != Some(false);
     let (ip_address, user_agent) = request_session_metadata(&headers);
@@ -536,8 +680,9 @@ async fn sign_up_email(
 async fn sign_in_email(
     State(state): State<AppState>,
     headers: HeaderMap,
-    Json(body): Json<EmailCredentials>,
+    Json(raw_body): Json<Value>,
 ) -> Result<Response, (StatusCode, Json<Value>)> {
+    let body = parse_email_credentials(&raw_body, false)?;
     if let Some(callback_url) = body.callback_url.as_deref() {
         if !trusted_callback_url(&headers, callback_url) {
             return Err(invalid_callback_error());

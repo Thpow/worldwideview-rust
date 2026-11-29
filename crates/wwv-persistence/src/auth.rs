@@ -554,18 +554,20 @@ pub async fn create_user_with_password(
     name: &str,
     email: &str,
     password: &str,
+    image: Option<&str>,
 ) -> Result<User, CredentialError> {
     let password_hash = hash_password_unchecked(password)?;
     let user_id = Uuid::new_v4().to_string();
     let account_id = Uuid::new_v4().to_string();
     let mut tx = pool.begin().await?;
     let user = sqlx::query_as::<_, User>(
-        r#"INSERT INTO "user" (id,name,email) VALUES ($1,$2,$3)
+        r#"INSERT INTO "user" (id,name,email,image) VALUES ($1,$2,$3,$4)
         RETURNING id,name,email,"emailVerified",image,role,"createdAt","updatedAt""#,
     )
     .bind(&user_id)
     .bind(name)
     .bind(email)
+    .bind(image)
     .fetch_one(&mut *tx)
     .await?;
     sqlx::query(

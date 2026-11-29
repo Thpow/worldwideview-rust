@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "coingecko-derivatives-positioning",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://api.coingecko.com/api/v3/derivatives"
+  },
+  "description": "Live CoinGecko cross-exchange crypto perpetual positioning, estimated open interest, turnover, basis, spread, venue funding context, key levels, and MSA across high-turnover derivatives markets.",
+  "format": "declarative",
+  "id": "earth.coingecko-derivatives-positioning",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Crypto Derivatives Positioning",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 30
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "CoinGecko Singapore crypto derivatives aggregation",
+    "anchorLatitude": 1.352,
+    "anchorLongitude": 103.819,
+    "assetClass": "crypto",
+    "correlationKeywords": [
+      "crypto",
+      "open-interest",
+      "perpetual-futures",
+      "cross-exchange-positioning"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api.coingecko.com",
+    "license": "public exchange/market data API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.htx-futures-positioning",
+      "earth.bitget-futures-positioning",
+      "earth.edge-crypto-liquidations",
+      "earth.deribit-dvol-index"
+    ],
+    "theme": "crypto",
+    "updateStrategy": "poll"
+  }
+}

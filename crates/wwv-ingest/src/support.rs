@@ -137,6 +137,29 @@ impl HttpSource {
             .to_vec())
     }
 
+    async fn fetch_bytes_respecting_retry_after(&self, url: &str) -> Result<Vec<u8>, IngestError> {
+        for attempt in 0..3 {
+            let mut request = self.client.get(url);
+            for (name, value) in &self.headers {
+                request = request.header(name, value);
+            }
+            let response = request.send().await?;
+            if response.status() == reqwest::StatusCode::TOO_MANY_REQUESTS && attempt < 2 {
+                let wait_seconds = response
+                    .headers()
+                    .get("retry-after")
+                    .and_then(|value| value.to_str().ok())
+                    .and_then(|value| value.parse::<u64>().ok())
+                    .unwrap_or(60)
+                    .min(300);
+                tokio::time::sleep(std::time::Duration::from_secs(wait_seconds)).await;
+                continue;
+            }
+            return Ok(response.error_for_status()?.bytes().await?.to_vec());
+        }
+        unreachable!("retry loop always returns")
+    }
+
     async fn fetch_finra_short_volume_bytes(&self) -> Result<Vec<u8>, IngestError> {
         let mut date = (Utc::now() - chrono::Duration::hours(5)).date_naive();
         let mut last_error = None;
@@ -617,6 +640,40 @@ impl EntitySource for HttpSource {
             }))
             .map_err(|error| {
                 IngestError::Malformed(format!("failed to merge Gate.io payloads: {error}"))
+            })?
+        } else if format == "coingecko-derivatives-positioning" {
+            let mut tickers = Vec::new();
+            for page in 1..=10 {
+                let mut page_url = reqwest::Url::parse(render_url_template(&self.url).as_ref())
+                    .map_err(|error| {
+                        IngestError::Malformed(format!(
+                            "invalid CoinGecko derivatives URL: {error}"
+                        ))
+                    })?;
+                page_url
+                    .query_pairs_mut()
+                    .append_pair("per_page", "250")
+                    .append_pair("page", &page.to_string());
+                let page_bytes = self
+                    .fetch_bytes_respecting_retry_after(page_url.as_str())
+                    .await?;
+                tokio::time::sleep(std::time::Duration::from_secs(15)).await;
+                let page_rows: Vec<Value> =
+                    serde_json::from_slice(&page_bytes).map_err(|error| {
+                        IngestError::Malformed(format!(
+                            "invalid CoinGecko derivatives JSON: {error}"
+                        ))
+                    })?;
+                let row_count = page_rows.len();
+                tickers.extend(page_rows);
+                if row_count < 250 {
+                    break;
+                }
+            }
+            serde_json::to_vec(&tickers).map_err(|error| {
+                IngestError::Malformed(format!(
+                    "failed to merge CoinGecko derivatives pages: {error}"
+                ))
             })?
         } else if format == "htx-futures-positioning" {
             let tickers = self

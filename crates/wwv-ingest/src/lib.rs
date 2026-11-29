@@ -6,6 +6,7 @@ mod caiso;
 pub mod cboe;
 mod cftc;
 mod coinbase;
+mod coingecko;
 mod edgeornot;
 mod elexon;
 mod energy;

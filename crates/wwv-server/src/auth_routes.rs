@@ -60,6 +60,10 @@ fn validation_error(messages: Vec<String>) -> (StatusCode, Json<Value>) {
     )
 }
 
+fn plain_message_error(status: StatusCode, message: &str) -> (StatusCode, Json<Value>) {
+    (status, Json(json!({"message":message})))
+}
+
 fn js_date(value: chrono::DateTime<Utc>) -> Value {
     Value::String(wwv_persistence::format_js_timestamp(&value))
 }
@@ -2515,14 +2519,14 @@ async fn verify_one_time_token(
     State(state): State<AppState>,
     Json(body): Json<Value>,
 ) -> Result<([(header::HeaderName, String); 1], Json<Value>), (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    let token_value = required_string_field(object, "token", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let db = database(&state)?;
-    let Some(token) = body.get("token").and_then(Value::as_str) else {
-        return Err(error(
-            StatusCode::BAD_REQUEST,
-            "BAD_REQUEST",
-            "Invalid token",
-        ));
-    };
+    let token = token_value.as_deref().unwrap_or_default();
     let identifier = format!("one-time-token:{token}");
     let consumed: Option<(String,)> = sqlx::query_as(
         r#"DELETE FROM verification WHERE identifier=$1 AND "expiresAt" > now() RETURNING value"#,
@@ -2538,9 +2542,8 @@ async fn verify_one_time_token(
         )
     })?;
     let Some((session_token,)) = consumed else {
-        return Err(error(
+        return Err(plain_message_error(
             StatusCode::BAD_REQUEST,
-            "BAD_REQUEST",
             "Invalid token",
         ));
     };
@@ -2557,16 +2560,14 @@ async fn verify_one_time_token(
                 )
             })?;
     let Some(session) = session else {
-        return Err(error(
+        return Err(plain_message_error(
             StatusCode::BAD_REQUEST,
-            "BAD_REQUEST",
             "Session not found",
         ));
     };
     if session.expires_at < Utc::now() {
-        return Err(error(
+        return Err(plain_message_error(
             StatusCode::BAD_REQUEST,
-            "BAD_REQUEST",
             "Session expired",
         ));
     }
@@ -2574,7 +2575,7 @@ async fn verify_one_time_token(
         .await
         .ok()
         .flatten()
-        .ok_or_else(|| error(StatusCode::BAD_REQUEST, "BAD_REQUEST", "Session not found"))?;
+        .ok_or_else(|| plain_message_error(StatusCode::BAD_REQUEST, "Session not found"))?;
     Ok((
         [(
             header::SET_COOKIE,

@@ -157,4 +157,6 @@ s,b=req('/api/ba/api-key/get?id=missing');check('api-key get uses standard sessi
 s,b=req('/api/ba/api-key/list');check('api-key list uses standard session unauthorized shape',s==401 and b.get('code')=='UNAUTHORIZED' and b.get('message')=='Unauthorized',f'status={s} payload={b}')
 s,b=req('/api/ba/api-key/delete','POST',{});check('api-key delete validates missing keyId before authentication',s==400 and '[body.keyId] Invalid input: expected string, received undefined' in b.get('message',''),f'status={s} payload={b}')
 s,b=req('/api/ba/api-key/delete','POST',{'keyId':1});check('api-key delete validates keyId type before authentication',s==400 and '[body.keyId] Invalid input: expected string, received number' in b.get('message',''),f'status={s} payload={b}')
+s,b=req('/api/ba/one-time-token/verify','POST',{});check('one-time-token verify validates missing token',s==400 and '[body.token] Invalid input: expected string, received undefined' in b.get('message',''),f'status={s} payload={b}')
+s,b=req('/api/ba/one-time-token/verify','POST',{'token':'invalid'});check('one-time-token invalid error has message without code',s==400 and b.get('message')=='Invalid token' and 'code' not in b,f'status={s} payload={b}')
 out={'pass':all(x['pass'] for x in checks),'checks':checks};print(json.dumps(out,indent=2));sys.exit(0 if out['pass'] else 1)

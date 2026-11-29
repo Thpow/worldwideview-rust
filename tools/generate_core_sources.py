@@ -2813,6 +2813,15 @@ NEWS_AND_TRADING_SOURCES.extend([
     for series,name,keyword in JOLTS_LAYOFF_RATE_SPECS
 ])
 
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(code+"PHCI",f"FRED {state} Coincident Economic Activity Index","growth","macro",[state,"coincident-index","regional-growth","recession-risk"],["earth.fred-usphci","earth.fred-"+code.lower()+"na","earth.fred-"+code.lower()+"rgsp"],anchor_label=f"{state} state capital",latitude=lat,longitude=lon,color="#fefce8")
+    for code,state,capital,lat,lon in FRED_STATE_UNEMPLOYMENT_SPECS
+    if code != "DC"
+])
+NEWS_AND_TRADING_SOURCES.append(
+    fred_series_source("USPHCI","FRED US Coincident Economic Activity Index","growth","macro",["united-states","coincident-index","growth","recession-risk"],["earth.fred-gdpc1","earth.fred-payems","earth.fred-recprousm156n"],color="#fefce8")
+)
+
 REGIONAL_DEPTH_NEWS_SOURCES = [
     rss_news_source("earth.dw-world-news", "DW World News", "Deutsche Welle world headlines geocoded from explicit place mentions for European-perspective geopolitical and macro risk coverage.", "https://rss.dw.com/rdf/rss-en-world", "intelligence", "Berlin media center", 52.520, 13.405, "world-news", "macro-political-risk", ["world-news", "Europe", "geopolitics"], ["earth.bbc-world-news", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.dw-business-news", "DW Business News", "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.", "https://rss.dw.com/rdf/rss-en-bus", "economic", "Berlin financial media center", 52.520, 13.405, "business-news", "multi-asset", ["business", "Europe", "trade", "energy"], ["earth.ecb-press", "earth.google-news-europe-markets"]),

@@ -5177,6 +5177,81 @@ for slug, station, anchor_label, latitude, longitude, water_layer, valid_product
 
 
 
+NOAA_EXPANDED_PORT_STATIONS = [
+    ("charleston","8665530","Charleston South Carolina port",32.780834,-79.923615,"Charleston","southeast-container-port"),
+    ("jacksonville","8720218","Mayport Jacksonville port",30.398167,-81.42789,"Jacksonville","southeast-container-port"),
+    ("portcanaveral","8721604","Port Canaveral Florida",28.4158,-80.5931,"Port-Canaveral","cruise-cargo-port"),
+    ("tampa","8726607","Port Tampa Bay",27.8578,-82.5528,"Tampa","gulf-bulk-port"),
+    ("mobile","8737048","Mobile Alabama State Docks",30.70461,-88.03961,"Mobile","gulf-container-port"),
+    ("neworleans","8760922","Southwest Pass New Orleans approach",28.9322,-89.4075,"New-Orleans","river-energy-port"),
+    ("portaransas","8775237","Port Aransas Corpus Christi approach",27.8397,-97.0725,"Corpus-Christi","energy-export-port"),
+    ("freeport","8772471","Freeport Harbor Texas",28.9357,-95.2942,"Freeport","chemical-energy-port"),
+    ("sabinepass","8770822","Texas Point Sabine Pass",29.6893,-93.8418,"Sabine-Pass","LNG-energy-port"),
+    ("lakecharles","8767816","Lake Charles Louisiana",30.223612,-93.221664,"Lake-Charles","LNG-chemical-port"),
+    ("philadelphia","8545240","Philadelphia Delaware River port",39.933056,-75.14198,"Philadelphia","atlantic-container-port"),
+    ("newhaven","8465705","New Haven Connecticut port",41.2833,-72.9083,"New-Haven","new-england-port"),
+    ("providence","8454000","Providence Rhode Island port",41.807167,-71.400665,"Providence","new-england-port"),
+    ("portlandme","8418150","Portland Maine harbor",43.658054,-70.24416,"Portland-Maine","new-england-energy-port"),
+    ("wilmingtonnc","8658120","Wilmington North Carolina port",34.2267,-77.9533,"Wilmington","southeast-container-port"),
+    ("sanfrancisco","9414290","San Francisco Bay port",37.806305,-122.46589,"San-Francisco","pacific-container-port"),
+    ("oakland","9414750","Alameda Oakland port",37.771954,-122.30026,"Oakland","pacific-container-port"),
+    ("redwoodcity","9414523","Redwood City port",37.506813,-122.21191,"Redwood-City","bulk-cargo-port"),
+    ("portchicago","9415144","Port Chicago California",38.056,-122.0395,"Port-Chicago","bulk-energy-port"),
+    ("sandiego","9410170","San Diego port",32.715557,-117.17667,"San-Diego","pacific-naval-port"),
+    ("longbeach","9410678","Long Beach port",33.7478,-118.2158,"Long-Beach","container-port"),
+    ("tacoma","9446484","Tacoma Washington port",47.2667,-122.4133,"Tacoma","pacific-northwest-port"),
+    ("vancouverwa","9440083","Vancouver Columbia River port",45.631172,-122.69577,"Vancouver","river-bulk-port"),
+    ("anchorage","9455920","Anchorage Alaska port",61.2375,-149.8904,"Anchorage","alaska-logistics-port"),
+    ("juneau","9452210","Juneau Alaska port",58.2988,-134.4106,"Juneau","alaska-marine-port"),
+    ("kahului","1615680","Kahului Hawaii port",20.894945,-156.469,"Kahului","hawaii-island-logistics"),
+    ("hilo","1617760","Hilo Hawaii port",19.730278,-155.05556,"Hilo","hawaii-island-logistics"),
+]
+NOAA_EXPANDED_PORT_PRODUCTS = {
+    "charleston":{"water_temperature","air_temperature","wind","air_pressure"},
+    "jacksonville":{"water_temperature","air_temperature","wind","air_pressure"},
+    "portcanaveral":{"air_temperature","wind","air_pressure"},
+    "tampa":{"air_temperature","wind","air_pressure"},
+    "mobile":{"water_temperature","air_temperature","air_pressure"},
+    "neworleans":{"water_temperature","air_temperature","wind","air_pressure"},
+    "portaransas":{"water_temperature","air_temperature","wind","air_pressure"},
+    "freeport":{"water_temperature","air_temperature","wind","air_pressure"},
+    "sabinepass":{"water_temperature","air_temperature","wind","air_pressure"},
+    "lakecharles":{"water_temperature","air_temperature","air_pressure"},
+    "philadelphia":{"water_temperature","air_temperature","air_pressure"},
+    "newhaven":{"water_temperature","air_temperature","wind","air_pressure"},
+    "providence":{"water_temperature","air_temperature","wind","air_pressure"},
+    "portlandme":{"water_temperature","air_temperature","wind","air_pressure"},
+    "wilmingtonnc":{"water_temperature","air_temperature","air_pressure"},
+    "sanfrancisco":{"air_temperature","wind","air_pressure"},
+    "oakland":{"water_temperature","air_temperature","wind","air_pressure"},
+    "redwoodcity":{"air_temperature","wind","air_pressure"},
+    "portchicago":{"water_temperature","air_temperature","wind","air_pressure"},
+    "sandiego":{"water_temperature","air_pressure"},
+    "longbeach":set(),
+    "tacoma":{"water_temperature","air_pressure"},
+    "vancouverwa":set(),
+    "anchorage":set(),
+    "juneau":{"water_temperature","air_temperature","wind","air_pressure"},
+    "kahului":{"water_temperature","air_temperature","wind","air_pressure"},
+    "hilo":{"air_temperature","wind","air_pressure"},
+}
+for slug,station,anchor_label,latitude,longitude,port_keyword,port_type in NOAA_EXPANDED_PORT_STATIONS:
+    water_layer=f"earth.noaa-water-{slug}"
+    NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+        water_layer,f"NOAA {port_keyword.replace('-',' ')} Port Water Level",
+        f"Live NOAA water-level observations at {anchor_label} for port operations, coastal flooding, shipping access, storm surge and supply-chain risk.",
+        station,anchor_label,latitude,longitude,[port_keyword,"port","water-level","shipping",port_type],["earth.noaa-tide-stations","earth.marinelink-shipping-news","earth.noaa-nws-active-alerts"],
+    ))
+    for product,dataset_kind,product_label,product_meaning,product_color in NOAA_PORT_ENVIRONMENT_PRODUCTS:
+        if product not in NOAA_EXPANDED_PORT_PRODUCTS[slug]:
+            continue
+        NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+            f"earth.noaa-{dataset_kind}-{slug}",f"NOAA {port_keyword.replace('-',' ')} Port {product_label}",
+            f"Live NOAA {product_label.lower()} observations at {anchor_label} for {product_meaning}, with exact station coordinates, quality flags, MSA and shipping correlations.",
+            station,anchor_label,latitude,longitude,[port_keyword,dataset_kind,"port","marine-weather","shipping"],[water_layer,"earth.marinelink-shipping-news"],
+            color=product_color,dataset_kind=dataset_kind,product=product,
+        ))
+
 def ndbc_realtime_source(station, latitude, longitude, anchor_label):
     source=contextualize(
         manifest(f"earth.ndbc-{station}-marine", f"NOAA NDBC {anchor_label} Marine Conditions",

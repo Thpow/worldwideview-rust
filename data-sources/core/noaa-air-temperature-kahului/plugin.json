@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "noaa-coops",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=air_temperature&date=latest&station=1615680&time_zone=gmt&units=english&format=json"
+  },
+  "description": "Live NOAA air temperature observations at Kahului Hawaii port for air temperature affecting port labor, cargo handling, energy demand and coastal operations, with exact station coordinates, quality flags, MSA and shipping correlations.",
+  "format": "declarative",
+  "id": "earth.noaa-air-temperature-kahului",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NOAA Kahului Port Air Temperature",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 10
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Kahului Hawaii port",
+    "anchorLatitude": 20.894945,
+    "anchorLongitude": -156.469,
+    "assetClass": "shipping",
+    "correlationKeywords": [
+      "Kahului",
+      "air-temperature",
+      "port",
+      "marine-weather",
+      "shipping"
+    ],
+    "datasetKind": "air-temperature",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://tidesandcurrents.noaa.gov/",
+    "license": "NOAA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.noaa-water-kahului",
+      "earth.marinelink-shipping-news"
+    ],
+    "theme": "port-water-conditions",
+    "updateStrategy": "poll"
+  }
+}

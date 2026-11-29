@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "noaa-coops",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=air_pressure&date=latest&station=9446484&time_zone=gmt&units=english&format=json"
+  },
+  "description": "Live NOAA air pressure observations at Tacoma Washington port for barometric pressure affecting marine weather, storm development and coastal operations, with exact station coordinates, quality flags, MSA and shipping correlations.",
+  "format": "declarative",
+  "id": "earth.noaa-air-pressure-tacoma",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NOAA Tacoma Port Air Pressure",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 10
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Tacoma Washington port",
+    "anchorLatitude": 47.2667,
+    "anchorLongitude": -122.4133,
+    "assetClass": "shipping",
+    "correlationKeywords": [
+      "Tacoma",
+      "air-pressure",
+      "port",
+      "marine-weather",
+      "shipping"
+    ],
+    "datasetKind": "air-pressure",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://tidesandcurrents.noaa.gov/",
+    "license": "NOAA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.noaa-water-tacoma",
+      "earth.marinelink-shipping-news"
+    ],
+    "theme": "port-water-conditions",
+    "updateStrategy": "poll"
+  }
+}

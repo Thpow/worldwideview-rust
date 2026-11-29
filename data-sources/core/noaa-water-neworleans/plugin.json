@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "noaa-coops",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&date=latest&station=8760922&time_zone=gmt&units=english&format=json&datum=MLLW"
+  },
+  "description": "Live NOAA water-level observations at Southwest Pass New Orleans approach for port operations, coastal flooding, shipping access, storm surge and supply-chain risk.",
+  "format": "declarative",
+  "id": "earth.noaa-water-neworleans",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NOAA New Orleans Port Water Level",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 10
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Southwest Pass New Orleans approach",
+    "anchorLatitude": 28.9322,
+    "anchorLongitude": -89.4075,
+    "assetClass": "shipping",
+    "correlationKeywords": [
+      "New-Orleans",
+      "port",
+      "water-level",
+      "shipping",
+      "river-energy-port"
+    ],
+    "datasetKind": "water-level",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://tidesandcurrents.noaa.gov/",
+    "license": "NOAA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.noaa-tide-stations",
+      "earth.marinelink-shipping-news",
+      "earth.noaa-nws-active-alerts"
+    ],
+    "theme": "port-water-conditions",
+    "updateStrategy": "poll"
+  }
+}

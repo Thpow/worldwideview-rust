@@ -618,6 +618,28 @@ impl EntitySource for HttpSource {
             .map_err(|error| {
                 IngestError::Malformed(format!("failed to merge Gate.io payloads: {error}"))
             })?
+        } else if format == "bitget-futures-positioning" {
+            let tickers = self
+                .fetch_bytes(render_url_template(&self.url).as_ref())
+                .await?;
+            let contracts = self
+                .fetch_bytes(
+                    "https://api.bitget.com/api/v2/mix/market/contracts?productType=USDT-FUTURES",
+                )
+                .await?;
+            let tickers: Value = serde_json::from_slice(&tickers).map_err(|error| {
+                IngestError::Malformed(format!("invalid Bitget futures ticker JSON: {error}"))
+            })?;
+            let contracts: Value = serde_json::from_slice(&contracts).map_err(|error| {
+                IngestError::Malformed(format!("invalid Bitget contract JSON: {error}"))
+            })?;
+            serde_json::to_vec(&json!({
+                "tickerPayload": tickers,
+                "contractPayload": contracts
+            }))
+            .map_err(|error| {
+                IngestError::Malformed(format!("failed to merge Bitget payloads: {error}"))
+            })?
         } else if format == "mexc-futures-positioning" {
             let tickers = self
                 .fetch_bytes(render_url_template(&self.url).as_ref())

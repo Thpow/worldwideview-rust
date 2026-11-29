@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "yahoo-chart-levels",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/ZL%3DF?range=1y&interval=1d"
+  },
+  "description": "Daily market key levels for ZL=F: moving averages (MSA), market-structure trend, 20-day and 52-week support/resistance, ATR, volatility, volume context, and pivot levels derived from one year of Yahoo Finance daily bars.",
+  "format": "declarative",
+  "id": "earth.keylevels-soybeanoil",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Soybean Oil Key Levels",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Chicago Board of Trade",
+    "anchorLatitude": 41.878,
+    "anchorLongitude": -87.632,
+    "assetClass": "agricultural-commodity",
+    "correlationKeywords": [
+      "soybean-oil",
+      "oilseeds",
+      "biofuels",
+      "key-levels"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://finance.yahoo.com/quote/ZL%3DF",
+    "license": "public Yahoo Finance chart API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-soybeans",
+      "earth.usda-nass-news"
+    ],
+    "theme": "market-key-levels",
+    "updateStrategy": "poll"
+  }
+}

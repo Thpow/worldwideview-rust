@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "yahoo-chart-levels",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGDAXI?range=1y&interval=1d"
+  },
+  "description": "Daily market key levels for ^GDAXI: moving averages (MSA), market-structure trend, 20-day and 52-week support/resistance, ATR, volatility, volume context, and pivot levels derived from one year of Yahoo Finance daily bars.",
+  "format": "declarative",
+  "id": "earth.keylevels-dax",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "German DAX Key Levels",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Frankfurt financial center",
+    "anchorLatitude": 50.11,
+    "anchorLongitude": 8.682,
+    "assetClass": "equity-index",
+    "correlationKeywords": [
+      "Germany",
+      "stocks",
+      "Europe",
+      "industrial-policy",
+      "key-levels"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://finance.yahoo.com/quote/%5EGDAXI",
+    "license": "public Yahoo Finance chart API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.economist-europe-news",
+      "earth.keylevels-developed-efa"
+    ],
+    "theme": "market-key-levels",
+    "updateStrategy": "poll"
+  }
+}

@@ -434,7 +434,7 @@ Do not make this repository public until these gaps are closed or explicitly acc
 
 ## Remaining MCP parity gaps (mapped, not yet implemented)
 
-- Static plugin tools: upstream `getStaticPluginTools` merges mcpTools declarations from enabled installed plugins (DB) and `public/plugins-local/*/plugin.json` into tools/list even without an active session; dynamic session-catalog tools override same-named static ones. Rust currently only exposes session-catalog tools. Dispatch for inactive static tools returns `{ error: 'Plugin not active in session', reason: 'no_active_session' }` upstream.
+- ~~Static plugin tools~~ (implemented in 03c394949): upstream `getStaticPluginTools` merges mcpTools declarations from enabled installed plugins (DB) and `public/plugins-local/*/plugin.json` into tools/list even without an active session; dynamic session-catalog tools override same-named static ones. Rust currently only exposes session-catalog tools. Dispatch for inactive static tools returns `{ error: 'Plugin not active in session', reason: 'no_active_session' }` upstream.
 - Plugin tool input validation: upstream validates args against the catalog inputSchema BEFORE enqueueing the browser relay (validateToolArgs), 10-second relay deadline with graceful timeout message.
 - MCP input boundary validation: upstream zod schemas reject out-of-range lat/lon/alt, malformed pluginIds (max 64 chars, `^[a-zA-Z0-9_.-]+$`), entityIds (max 256, no control chars) at the tool boundary inside the MCP SDK; exact error shape not yet verified (needs @modelcontextprotocol/sdk source).
 - verify-email/organization deeper behavioral corners and frontend rendering exactness remain open verification surfaces.

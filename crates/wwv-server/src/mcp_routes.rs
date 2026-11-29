@@ -1723,10 +1723,41 @@ async fn mcp_post(
                     ))
                 }
                 "get_globe_context" => {
-                    let sessions=state.active_sessions(&user_id).await.into_iter().map(|(session_id,last_seen)|json!({"sessionId":session_id,"lastSeen":last_seen})).collect::<Vec<_>>();
+                    let mut sessions = state.active_sessions(&user_id).await;
+                    sessions.sort_by(|a, b| b.1.cmp(&a.1));
+                    let session_count = sessions.len();
+                    let empty_payload = |plugins: Value| json!({"sessionCount":0,"camera":null,"layers":{},"filters":{"note":"No active session -- filter values are not server-tracked."},"plugins":plugins});
+                    let plugins = Value::Array(
+                        state
+                            .manifests
+                            .iter()
+                            .filter(|manifest| state.store.has_layer(&manifest.id))
+                            .map(|manifest| json!({"pluginId":manifest.id,"name":manifest.name}))
+                            .collect(),
+                    );
+                    let Some((active_session, _)) = sessions.first().cloned() else {
+                        return Ok(text_result(id, empty_payload(plugins)));
+                    };
+                    let globe_state = state.read_globe_state(&user_id, &active_session).await;
+                    let catalog = state.read_session_catalog(&user_id, &active_session).await;
+                    let camera = globe_state
+                        .as_ref()
+                        .and_then(|snap| snap.get("viewport"))
+                        .map(|viewport| {
+                            json!({"lat":viewport.get("lat"),"lon":viewport.get("lon"),"altitude":viewport.get("altitude"),"heading":viewport.get("heading"),"pitch":viewport.get("pitch")})
+                        });
+                    let layers = globe_state
+                        .as_ref()
+                        .and_then(|snap| snap.get("layers").cloned())
+                        .unwrap_or_else(|| json!({}));
+                    let definitions = catalog
+                        .as_ref()
+                        .and_then(|cat| cat.get("filterDefinitions").cloned())
+                        .unwrap_or_else(|| json!({}));
+                    let filters = json!({"note":"Applied filter VALUES are not server-tracked. Only filter definitions (fields/types) are available here.","definitions":definitions});
                     Ok(text_result(
                         id,
-                        json!({"success":true,"activeSessionId":state.resolve_active_session_id(&user_id).await,"sessions":sessions,"layers":state.store.summary()}),
+                        json!({"sessionCount":session_count,"camera":camera,"layers":layers,"filters":filters,"plugins":plugins}),
                     ))
                 }
                 "get_regional_analytics" => {

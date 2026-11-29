@@ -2701,6 +2701,14 @@ NEWS_AND_TRADING_SOURCES.extend([
     for series,name,keyword in JOLTS_QUITS_SPECS
 ])
 
+JOLTS_SEPARATIONS_SPECS = [
+    ("JTSTSL","FRED Total Nonfarm Separations","separations"),("JTS1000TSL","FRED Total Private Separations","private-separations"),("JTS2300TSL","FRED Construction Separations","construction-separations"),("JTS3000TSL","FRED Manufacturing Separations","manufacturing-separations"),("JTS3200TSL","FRED Durable Goods Manufacturing Separations","durable-goods-separations"),("JTS4000TSL","FRED Trade Transportation Utilities Separations","trade-transportation-utilities-separations"),("JTS4400TSL","FRED Retail Trade Separations","retail-separations"),("JTS540099TSL","FRED Professional Business Services Separations","professional-services-separations"),("JTS6000TSL","FRED Private Education Health Services Separations","education-health-separations"),("JTS6200TSL","FRED Health Care Social Assistance Separations","healthcare-separations"),("JTS7000TSL","FRED Leisure Hospitality Separations","leisure-hospitality-separations"),("JTS7100TSL","FRED Arts Entertainment Recreation Separations","arts-entertainment-recreation-separations"),("JTS7200TSL","FRED Accommodation Food Services Separations","accommodation-food-separations"),("JTS9000TSL","FRED Government Separations","government-separations"),
+]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(series,name,"labor","macro",[keyword,"labor-market","jolts","labor-turnover"],["earth.fred-jtsqul","earth.fred-jtshil","earth.fred-unrate"],color="#fff1f2")
+    for series,name,keyword in JOLTS_SEPARATIONS_SPECS
+])
+
 REGIONAL_DEPTH_NEWS_SOURCES = [
     rss_news_source("earth.dw-world-news", "DW World News", "Deutsche Welle world headlines geocoded from explicit place mentions for European-perspective geopolitical and macro risk coverage.", "https://rss.dw.com/rdf/rss-en-world", "intelligence", "Berlin media center", 52.520, 13.405, "world-news", "macro-political-risk", ["world-news", "Europe", "geopolitics"], ["earth.bbc-world-news", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.dw-business-news", "DW Business News", "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.", "https://rss.dw.com/rdf/rss-en-bus", "economic", "Berlin financial media center", 52.520, 13.405, "business-news", "multi-asset", ["business", "Europe", "trade", "energy"], ["earth.ecb-press", "earth.google-news-europe-markets"]),

@@ -10,29 +10,35 @@ pub enum LayerEvent {
     Snapshot {
         layer_id: String,
         entities: Vec<GeoEntity>,
+        #[serde(with = "crate::serde_millis::datetime")]
         emitted_at: DateTime<Utc>,
     },
     Upsert {
         entity: Box<GeoEntity>,
+        #[serde(with = "crate::serde_millis::datetime")]
         emitted_at: DateTime<Utc>,
     },
     Remove {
         layer_id: String,
         entity_id: String,
+        #[serde(with = "crate::serde_millis::datetime")]
         emitted_at: DateTime<Utc>,
     },
     Error {
         layer_id: String,
         message: String,
+        #[serde(with = "crate::serde_millis::datetime")]
         emitted_at: DateTime<Utc>,
     },
     GlobeCommand {
         command: Value,
+        #[serde(with = "crate::serde_millis::datetime")]
         emitted_at: DateTime<Utc>,
     },
     SeederHealth {
         layer_id: String,
         health: Box<SeederHealth>,
+        #[serde(with = "crate::serde_millis::datetime")]
         emitted_at: DateTime<Utc>,
     },
 }

@@ -18,6 +18,7 @@ pub type SharedAiIntelligence = Arc<RwLock<AiIntelligenceSnapshot>>;
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct AiIntelligenceSnapshot {
+    #[serde(with = "wwv_core::serde_millis::option_datetime")]
     pub generated_at: Option<DateTime<Utc>>,
     pub status: String,
     pub quotes: Vec<MarketQuote>,
@@ -37,6 +38,7 @@ pub struct MarketQuote {
     pub price: f64,
     pub change_percent: f64,
     pub volume: Option<f64>,
+    #[serde(with = "wwv_core::serde_millis::option_datetime")]
     pub timestamp: Option<DateTime<Utc>>,
 }
 
@@ -48,6 +50,7 @@ pub struct NewsItem {
     pub title: String,
     pub summary: String,
     pub link: String,
+    #[serde(with = "wwv_core::serde_millis::datetime")]
     pub published_at: DateTime<Utc>,
     pub topics: Vec<String>,
     pub impacted_assets: Vec<String>,
@@ -64,6 +67,7 @@ pub struct WorldEvent {
     pub label: String,
     pub latitude: f64,
     pub longitude: f64,
+    #[serde(with = "wwv_core::serde_millis::datetime")]
     pub timestamp: DateTime<Utc>,
     pub kind: String,
     pub severity: f64,
@@ -90,6 +94,7 @@ pub struct OptionSignal {
     pub strategy: String,
     pub confidence: f64,
     pub score: f64,
+    #[serde(with = "wwv_core::serde_millis::datetime")]
     pub generated_at: DateTime<Utc>,
     pub timeframe_days: u32,
     pub thesis: String,
@@ -108,6 +113,7 @@ pub struct EvidenceLink {
     pub source: String,
     pub title: String,
     pub link: String,
+    #[serde(with = "wwv_core::serde_millis::datetime")]
     pub published_at: DateTime<Utc>,
 }
 

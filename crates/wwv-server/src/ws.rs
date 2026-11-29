@@ -79,7 +79,7 @@ async fn handle_socket(mut socket: WebSocket, state: AppState) {
                                         "type":"data",
                                         "pluginId":layer,
                                         "payload":state.store.layer_entities(&layer),
-                                        "fetchedAt":chrono::Utc::now().to_rfc3339(),
+                                        "fetchedAt":wwv_core::format_js_timestamp(&chrono::Utc::now()),
                                     }).to_string())
                                 }
                             })
@@ -116,7 +116,7 @@ async fn handle_socket(mut socket: WebSocket, state: AppState) {
                                         "type":"data",
                                         "pluginId":plugin_id,
                                         "payload":state.store.layer_entities(&plugin_id),
-                                        "fetchedAt":chrono::Utc::now().to_rfc3339(),
+                                        "fetchedAt":wwv_core::format_js_timestamp(&chrono::Utc::now()),
                                     })
                                 } else {
                                     json!({"type":"status","pluginId":plugin_id,"status":"error"})

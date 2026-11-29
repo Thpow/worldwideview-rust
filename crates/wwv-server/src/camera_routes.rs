@@ -89,7 +89,7 @@ impl CameraRegistry {
     }
     fn metadata(&self) -> Vec<Value> {
         let cache = self.cache.read().expect("camera cache poisoned");
-        self.adapters.iter().map(|a|{let c=cache.get(a.id());json!({"id":a.id(),"displayName":a.display_name(),"region":a.region(),"healthy":c.is_some_and(|e|e.error.is_none()),"lastFetchedAt":c.map(|e|e.fetched_at),"lastFeatureCount":c.map(|e|e.data.len()),"lastError":c.and_then(|e|e.error.clone())})}).collect()
+        self.adapters.iter().map(|a|{let c=cache.get(a.id());json!({"id":a.id(),"displayName":a.display_name(),"region":a.region(),"healthy":c.is_some_and(|e|e.error.is_none()),"lastFetchedAt":c.map(|e| wwv_core::format_js_timestamp(&e.fetched_at)),"lastFeatureCount":c.map(|e|e.data.len()),"lastError":c.and_then(|e|e.error.clone())})}).collect()
     }
     async fn fetch_adapter(
         &self,

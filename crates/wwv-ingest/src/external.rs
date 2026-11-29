@@ -8,6 +8,7 @@ use crate::caiso::{
 use crate::cboe::parse_cboe_daily_options_statistics;
 use crate::cboe_volatility::parse_cboe_volatility;
 use crate::cftc::{parse_cftc_cot, parse_cftc_socrata};
+use crate::clinicaltrials::parse_clinicaltrials;
 use crate::coinbase::parse_coinbase_spot_liquidity;
 use crate::coingecko::parse_coingecko_derivatives_positioning;
 use crate::crypto_sentiment::parse_crypto_sentiment_positioning;
@@ -1570,6 +1571,31 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 &plugin_id,
                 &context,
                 &dataset_kind,
+                limit,
+            ))
+        }));
+    }
+
+    if format == "clinicaltrials-study" {
+        let metadata = manifest
+            .source_metadata
+            .as_ref()
+            .ok_or_else(|| "clinicaltrials-study requires context metadata".to_owned())?;
+        let context = context_from_metadata(Some(metadata))
+            .ok_or_else(|| "clinicaltrials-study requires context metadata".to_owned())?;
+        let therapeutic_area = metadata
+            .get("therapeuticArea")
+            .and_then(Value::as_str)
+            .unwrap_or("clinical research")
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_clinicaltrials(
+                &payload,
+                &plugin_id,
+                &context,
+                &therapeutic_area,
                 limit,
             ))
         }));

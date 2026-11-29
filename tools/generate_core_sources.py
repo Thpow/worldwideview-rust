@@ -3173,6 +3173,39 @@ NEWS_AND_TRADING_SOURCES[-1]['dataSource']['url']='https://api.fda.gov/device/pm
 NEWS_AND_TRADING_SOURCES[-1]['dataSource']['format']='openfda-regulatory'
 NEWS_AND_TRADING_SOURCES[-1]['x-wwv-source']['license']='openFDA public API; FDA/public government data terms'
 
+
+def clinicaltrials_source(id_, name, term, therapeutic_area, phase, keywords, related_layers, color="#c084fc"):
+    encoded_term=term.replace(' ','%20')
+    url=(f"https://clinicaltrials.gov/api/v2/studies?query.term={encoded_term}&filter.overallStatus=RECRUITING&"
+         f"filter.advanced=AREA%5BPhase%5D{phase}&pageSize=100&format=json")
+    source = rss_news_source(
+        id_, name,
+        f"ClinicalTrials.gov {therapeutic_area} {phase} recruiting studies with sponsor, enrollment, intervention, completion timing, FDA-regulated flags, results status, biotech-catalyst key levels, MSA, and healthcare correlations.",
+        url, "clinical-trials", "US National Library of Medicine Bethesda", 39.003, -77.101,
+        "clinicaltrials-study", "healthcare-biotech", keywords, related_layers, color=color,
+    )
+    source["dataSource"]["format"] = "clinicaltrials-study"
+    source["dataSource"]["pollInterval"] = 21600000
+    source["rendering"]["maxEntities"] = 100
+    source["x-wwv-source"]["therapeuticArea"] = therapeutic_area
+    source["x-wwv-source"]["license"] = "ClinicalTrials.gov public API; US National Library of Medicine public data terms"
+    return source
+
+NEWS_AND_TRADING_SOURCES.extend([
+    clinicaltrials_source('earth.clinicaltrials-oncology-phase3', 'ClinicalTrials Oncology Phase 3 Catalysts', 'oncology', 'oncology', 'PHASE3', ['oncology','clinical-trials','biotech'], ['earth.openfda-drug-applications','earth.openfda-drug-enforcement','earth.fda-press-releases']),
+    clinicaltrials_source('earth.clinicaltrials-oncology-phase2', 'ClinicalTrials Oncology Phase 2 Pipeline', 'oncology', 'oncology', 'PHASE2', ['oncology','clinical-trials','biotech-pipeline'], ['earth.clinicaltrials-oncology-phase3','earth.openfda-drug-applications','earth.federal-register-fda']),
+    clinicaltrials_source('earth.clinicaltrials-cardiovascular-phase3', 'ClinicalTrials Cardiovascular Phase 3 Catalysts', 'cardiovascular', 'cardiovascular disease', 'PHASE3', ['cardiovascular','clinical-trials','biotech'], ['earth.clinicaltrials-oncology-phase3','earth.openfda-drug-applications','earth.who-health-emergencies-news']),
+    clinicaltrials_source('earth.clinicaltrials-neurology-phase3', 'ClinicalTrials Neurology Phase 3 Catalysts', 'neurology', 'neurology', 'PHASE3', ['neurology','clinical-trials','biotech'], ['earth.clinicaltrials-oncology-phase3','earth.openfda-drug-applications','earth.fda-medwatch']),
+    clinicaltrials_source('earth.clinicaltrials-infectious-phase3', 'ClinicalTrials Infectious Disease Phase 3 Catalysts', 'infectious disease', 'infectious disease', 'PHASE3', ['infectious-disease','clinical-trials','vaccines'], ['earth.who-health-emergencies-news','earth.cdc-health-security-news','earth.clinicaltrials-oncology-phase3']),
+    clinicaltrials_source('earth.clinicaltrials-metabolic-phase3', 'ClinicalTrials Metabolic Phase 3 Catalysts', 'metabolic OR endocrine', 'metabolic/endocrine disease', 'PHASE3', ['metabolic','endocrine','clinical-trials'], ['earth.clinicaltrials-cardiovascular-phase3','earth.openfda-drug-applications','earth.federal-register-fda']),
+    clinicaltrials_source('earth.clinicaltrials-immunology-phase3', 'ClinicalTrials Immunology Phase 3 Catalysts', 'immunology OR autoimmune', 'immunology/autoimmune disease', 'PHASE3', ['immunology','autoimmune','clinical-trials'], ['earth.clinicaltrials-oncology-phase3','earth.openfda-drug-applications','earth.openfda-drug-enforcement']),
+    clinicaltrials_source('earth.clinicaltrials-rare-disease-phase2', 'ClinicalTrials Rare Disease Phase 2 Pipeline', 'rare disease', 'rare disease', 'PHASE2', ['rare-disease','orphan-drugs','clinical-trials'], ['earth.openfda-drug-applications','earth.clinicaltrials-oncology-phase2','earth.federal-register-fda']),
+    clinicaltrials_source('earth.clinicaltrials-gene-therapy-phase2', 'ClinicalTrials Gene Therapy Phase 2 Pipeline', 'gene therapy', 'gene/cell therapy', 'PHASE2', ['gene-therapy','cell-therapy','clinical-trials'], ['earth.clinicaltrials-rare-disease-phase2','earth.openfda-drug-applications','earth.fda-press-releases']),
+    clinicaltrials_source('earth.clinicaltrials-vaccine-phase3', 'ClinicalTrials Vaccine Phase 3 Catalysts', 'vaccine', 'vaccines', 'PHASE3', ['vaccines','immunization','clinical-trials'], ['earth.who-health-emergencies-news','earth.cdc-health-security-news','earth.openfda-drug-applications']),
+    clinicaltrials_source('earth.clinicaltrials-respiratory-phase3', 'ClinicalTrials Respiratory Phase 3 Catalysts', 'respiratory', 'respiratory disease', 'PHASE3', ['respiratory','clinical-trials','biotech'], ['earth.clinicaltrials-infectious-phase3','earth.openfda-drug-applications','earth.who-health-emergencies-news']),
+    clinicaltrials_source('earth.clinicaltrials-hematology-phase3', 'ClinicalTrials Hematology Phase 3 Catalysts', 'hematology OR blood disorder', 'hematology/blood disorders', 'PHASE3', ['hematology','blood-disorders','clinical-trials'], ['earth.clinicaltrials-oncology-phase3','earth.openfda-drug-applications','earth.federal-register-fda']),
+])
+
 def ecb_sdw_source(id_, name, description, dataflow_key, series_label, keywords,
                    related_layers, color="#0ea5e9", unit="percent"):
     url = ("https://data-api.ecb.europa.eu/service/data/" + dataflow_key +

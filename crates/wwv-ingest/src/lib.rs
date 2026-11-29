@@ -6,6 +6,7 @@ mod caiso;
 pub mod cboe;
 mod cboe_volatility;
 mod cftc;
+mod clinicaltrials;
 mod coinbase;
 mod coingecko;
 mod crypto_sentiment;

@@ -29,6 +29,11 @@ ignore = [
     "RUSTSEC-2026-0429", # extract() aborts on oversized symlink entry
     "RUSTSEC-2026-0545", # AES auth check skipped (needs aes-crypto + passwords)
     "RUSTSEC-2026-0548", # ZipStreamReader local/central header mismatch
+    # curve25519-dalek 4.1.3 (via ed25519-dalek) — only the AVX-512 backend
+    # is affected, which requires nightly or explicit avx512 target features;
+    # the workspace builds on stable (rust-version 1.85) where that backend
+    # cannot be selected. No fixed release exists (range ends at 5.0.0).
+    "RUSTSEC-2026-0620",
 ]
 
 [bans]

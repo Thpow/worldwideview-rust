@@ -183,6 +183,7 @@ pub fn parse_news_rss(
     context: &SourceContext,
     limit: usize,
     base_url: Option<&str>,
+    exclude_keywords: &[String],
 ) -> Vec<GeoEntity> {
     let Ok(document) = roxmltree::Document::parse(xml) else {
         return vec![];
@@ -200,6 +201,17 @@ pub fn parse_news_rss(
         };
         let link = resolve_link(child_text(item, &["link"]), base_url);
         let raw_summary = child_text(item, &["description", "summary", "content"]);
+        let filter_text = format!(
+            "{} {}",
+            title.to_lowercase(),
+            raw_summary.as_deref().unwrap_or_default().to_lowercase()
+        );
+        if exclude_keywords
+            .iter()
+            .any(|keyword| filter_text.contains(&keyword.to_lowercase()))
+        {
+            continue;
+        }
         let summary = raw_summary.as_deref().map(strip_markup).unwrap_or_default();
         let source = child_text(item, &["source", "author"]);
         let location_text = format!("{title} {summary}");
@@ -326,7 +338,7 @@ mod tests {
     #[test]
     fn parses_rss_and_infers_explicit_locations() {
         let xml = r#"<rss version='2.0'><channel><item><title>Oil exports disrupted in Kyiv, Ukraine</title><link>https://example.test/a</link><pubDate>Fri, 27 Nov 2026 18:00:00 GMT</pubDate><description>Port and energy traders watch Ukraine.</description><source>Example News</source></item></channel></rss>"#;
-        let entities = parse_news_rss(xml, "test.news", &context(), 10, None);
+        let entities = parse_news_rss(xml, "test.news", &context(), 10, None, &[]);
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].properties["isEventLocation"], json!(true));
         assert!(entities[0].latitude > 45.0);
@@ -344,6 +356,7 @@ mod tests {
             &context(),
             10,
             Some("https://www.eia.gov/rss/todayinenergy.xml"),
+            &[],
         );
         assert_eq!(entities.len(), 2);
         assert_ne!(entities[0].id, entities[1].id);
@@ -358,7 +371,7 @@ mod tests {
     #[test]
     fn rss_parses_two_digit_year_publication_dates() {
         let xml = r#"<rss version='2.0'><channel><item><title>FINRA rule filing</title><link>https://example.test/f</link><pubDate>Wed, 25 Nov 26 12:00:00 +0000</pubDate></item></channel></rss>"#;
-        let entities = parse_news_rss(xml, "test.news", &context(), 10, None);
+        let entities = parse_news_rss(xml, "test.news", &context(), 10, None, &[]);
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].timestamp.year(), 2026);
         assert_eq!(entities[0].timestamp.month(), 11);
@@ -370,7 +383,7 @@ mod tests {
             ("2026-11-25", 25),
         ] {
             let xml = format!("<rss version='2.0'><channel><item><title>FINRA notice</title><link>https://example.test/f</link><pubDate>{raw}</pubDate></item></channel></rss>");
-            let entities = parse_news_rss(&xml, "test.news", &context(), 10, None);
+            let entities = parse_news_rss(&xml, "test.news", &context(), 10, None, &[]);
             assert_eq!(entities.len(), 1);
             assert_eq!(entities[0].timestamp.year(), 2026);
             assert_eq!(entities[0].timestamp.day(), day);
@@ -386,7 +399,7 @@ mod tests {
     #[test]
     fn rss_uses_embedded_datetime_when_item_date_is_missing() {
         let xml = r#"<rss version='2.0'><channel><item><title>Tokenisation standards update</title><link>https://example.test/e</link><description>&lt;time datetime=&quot;2026-11-18T09:51:52+01:00&quot;&gt;18 November 2026&lt;/time&gt;&lt;p&gt;Market data update.&lt;/p&gt;</description></item></channel></rss>"#;
-        let entities = parse_news_rss(xml, "test.news", &context(), 10, None);
+        let entities = parse_news_rss(xml, "test.news", &context(), 10, None, &[]);
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].timestamp.day(), 18);
         assert_eq!(entities[0].timestamp.month(), 11);

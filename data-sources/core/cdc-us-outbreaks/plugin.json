@@ -1,0 +1,64 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://tools.cdc.gov/api/v2/resources/media/285676.rss"
+  },
+  "description": "CDC US outbreak investigations covering foodborne illness, infectious-disease clusters, product exposures, and consumer-health threats for healthcare and consumer-staples market correlation.",
+  "format": "declarative",
+  "id": "earth.cdc-us-outbreaks",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "CDC US Outbreaks",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "CDC Atlanta",
+    "anchorLatitude": 33.749,
+    "anchorLongitude": -84.388,
+    "assetClass": "healthcare-equities",
+    "correlationKeywords": [
+      "CDC",
+      "US-outbreak",
+      "foodborne-illness",
+      "infectious-disease",
+      "recall"
+    ],
+    "excludeKeywords": [
+      "Alfalfa Sprouts",
+      "Coronavirus Disease 2019"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://tools.cdc.gov/api/v2/resources",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.fda-recalls",
+      "earth.fda-medwatch",
+      "earth.cdc-health-security-news"
+    ],
+    "theme": "health-security",
+    "updateStrategy": "poll"
+  }
+}

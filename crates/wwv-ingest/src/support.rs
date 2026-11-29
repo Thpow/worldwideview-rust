@@ -3,7 +3,7 @@ use async_trait::async_trait;
 use chrono::{DateTime, Datelike, NaiveDate, NaiveDateTime, TimeZone, Utc};
 use chrono_tz::America::New_York;
 use chrono_tz::Europe::London;
-use serde_json::{Map, Value};
+use serde_json::{json, Map, Value};
 use std::borrow::Cow;
 use std::sync::{Arc, OnceLock};
 use wwv_core::{
@@ -591,6 +591,33 @@ impl EntitySource for HttpSource {
             "aemo-tradingis" | "aemo-dispatchis" | "aemo-predispatch"
         ) {
             self.fetch_aemo_tradingis_bytes().await?
+        } else if format == "gateio-futures-positioning" {
+            let tickers = self
+                .fetch_bytes(render_url_template(&self.url).as_ref())
+                .await?;
+            let contracts = self
+                .fetch_bytes("https://api.gateio.ws/api/v4/futures/usdt/contracts")
+                .await?;
+            let spot = self
+                .fetch_bytes("https://api.gateio.ws/api/v4/spot/tickers")
+                .await?;
+            let tickers: Value = serde_json::from_slice(&tickers).map_err(|error| {
+                IngestError::Malformed(format!("invalid Gate.io futures ticker JSON: {error}"))
+            })?;
+            let contracts: Value = serde_json::from_slice(&contracts).map_err(|error| {
+                IngestError::Malformed(format!("invalid Gate.io futures contract JSON: {error}"))
+            })?;
+            let spot: Value = serde_json::from_slice(&spot).map_err(|error| {
+                IngestError::Malformed(format!("invalid Gate.io spot ticker JSON: {error}"))
+            })?;
+            serde_json::to_vec(&json!({
+                "tickers": tickers,
+                "contracts": contracts,
+                "spotTickers": spot
+            }))
+            .map_err(|error| {
+                IngestError::Malformed(format!("failed to merge Gate.io payloads: {error}"))
+            })?
         } else if format == "sec-ftd" {
             self.fetch_sec_ftd_bytes().await?
         } else if matches!(

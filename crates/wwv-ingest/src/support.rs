@@ -628,12 +628,19 @@ impl EntitySource for HttpSource {
             let tickers: Value = serde_json::from_slice(&tickers).map_err(|error| {
                 IngestError::Malformed(format!("invalid MEXC futures ticker JSON: {error}"))
             })?;
+            let funding = self
+                .fetch_bytes("https://contract.mexc.com/api/v1/contract/funding_rate")
+                .await?;
             let contracts: Value = serde_json::from_slice(&contracts).map_err(|error| {
                 IngestError::Malformed(format!("invalid MEXC contract detail JSON: {error}"))
             })?;
+            let funding: Value = serde_json::from_slice(&funding).map_err(|error| {
+                IngestError::Malformed(format!("invalid MEXC funding-rate JSON: {error}"))
+            })?;
             serde_json::to_vec(&json!({
                 "tickerPayload": tickers,
-                "contractPayload": contracts
+                "contractPayload": contracts,
+                "fundingPayload": funding
             }))
             .map_err(|error| {
                 IngestError::Malformed(format!("failed to merge MEXC payloads: {error}"))

@@ -37,6 +37,10 @@ struct EmailCredentials {
     remember_me: Option<bool>,
 }
 
+fn js_string_length(value: &str) -> usize {
+    value.encode_utf16().count()
+}
+
 fn zod_type(value: &Value) -> &'static str {
     match value {
         Value::Null => "null",
@@ -158,20 +162,15 @@ fn parse_email_credentials(
         None
     };
     let email = required_string_field(object, "email", &mut issues);
-    let password = required_string_field(object, "password", &mut issues);
-    let image = if sign_up {
-        optional_string(object, "image", &mut issues)
-    } else {
-        None
-    };
-    let callback_url = optional_string(object, "callbackURL", &mut issues);
-    let remember_me = optional_bool(object, "rememberMe", &mut issues);
     if sign_up {
         if let Some(email) = email.as_deref() {
             if !valid_email(email) {
                 issues.push("[body.email] Invalid email address".to_owned());
             }
         }
+    }
+    let password = required_string_field(object, "password", &mut issues);
+    if sign_up {
         if let Some(password) = password.as_deref() {
             if password.is_empty() {
                 issues.push(
@@ -180,6 +179,13 @@ fn parse_email_credentials(
             }
         }
     }
+    let image = if sign_up {
+        optional_string(object, "image", &mut issues)
+    } else {
+        None
+    };
+    let callback_url = optional_string(object, "callbackURL", &mut issues);
+    let remember_me = optional_bool(object, "rememberMe", &mut issues);
     if !issues.is_empty() {
         return Err(validation_error(issues));
     }
@@ -520,12 +526,39 @@ fn valid_email(email: &str) -> bool {
     let Some((local, domain)) = email.split_once('@') else {
         return false;
     };
-    !local.is_empty()
-        && !domain.is_empty()
-        && !email.chars().any(char::is_whitespace)
-        && domain.contains('.')
-        && !domain.starts_with('.')
-        && !domain.ends_with('.')
+    if local.is_empty()
+        || local.starts_with('.')
+        || local.contains("..")
+        || domain.is_empty()
+        || email.matches('@').count() != 1
+    {
+        return false;
+    }
+    let mut local_chars = local.chars();
+    let Some(last) = local_chars.next_back() else {
+        return false;
+    };
+    if !(last.is_ascii_alphanumeric() || matches!(last, '_' | '+' | '-')) {
+        return false;
+    }
+    if !local_chars
+        .all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '_' | '\'' | '+' | '-' | '.'))
+    {
+        return false;
+    }
+    let Some((labels, tld)) = domain.rsplit_once('.') else {
+        return false;
+    };
+    if tld.len() < 2 || !tld.chars().all(|ch| ch.is_ascii_alphabetic()) {
+        return false;
+    }
+    labels.split('.').all(|label| {
+        let mut chars = label.chars();
+        chars
+            .next()
+            .is_some_and(|first| first.is_ascii_alphanumeric())
+            && chars.all(|ch| ch.is_ascii_alphanumeric() || ch == '-')
+    })
 }
 
 fn request_session_metadata(headers: &HeaderMap) -> (Option<String>, Option<String>) {
@@ -596,14 +629,14 @@ async fn sign_up_email(
             "Invalid password",
         ));
     }
-    if body.password.len() < 8 {
+    if js_string_length(&body.password) < 8 {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "PASSWORD_TOO_SHORT",
             "Password too short",
         ));
     }
-    if body.password.len() > 128 {
+    if js_string_length(&body.password) > 128 {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "PASSWORD_TOO_LONG",
@@ -5222,14 +5255,14 @@ async fn change_password(
     }
     let new_password = new_password_value.as_deref().unwrap_or_default();
     let current_password = current_password_value.as_deref().unwrap_or_default();
-    if new_password.len() < 8 {
+    if js_string_length(new_password) < 8 {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "PASSWORD_TOO_SHORT",
             "Password too short",
         ));
     }
-    if new_password.len() > 128 {
+    if js_string_length(new_password) > 128 {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "PASSWORD_TOO_LONG",
@@ -5709,14 +5742,14 @@ async fn reset_password(
         ));
     }
     let new_password = new_password_value.as_deref().unwrap_or_default();
-    if new_password.len() < 8 {
+    if js_string_length(new_password) < 8 {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "PASSWORD_TOO_SHORT",
             "Password too short",
         ));
     }
-    if new_password.len() > 128 {
+    if js_string_length(new_password) > 128 {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "PASSWORD_TOO_LONG",
@@ -6043,14 +6076,14 @@ async fn admin_set_user_password(
             "userId and newPassword are required",
         ));
     }
-    if password.len() < 8 {
+    if js_string_length(password) < 8 {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "PASSWORD_TOO_SHORT",
             "Password too short",
         ));
     }
-    if password.len() > 128 {
+    if js_string_length(password) > 128 {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "PASSWORD_TOO_LONG",
@@ -6461,6 +6494,19 @@ async fn update_user(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    if body.is_array() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "BODY_MUST_BE_AN_OBJECT",
+            "Body must be an object",
+        ));
+    }
+    if !body.is_object() {
+        return Err(validation_error(vec![format!(
+            "[body] Invalid input: expected record, received {}",
+            zod_type(&body)
+        )]));
+    }
     let Some(user_id) = authenticate_session(&state, &headers).await else {
         return Err(error(
             StatusCode::UNAUTHORIZED,

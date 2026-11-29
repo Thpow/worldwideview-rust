@@ -373,3 +373,5 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned disabled change-email/delete-user schema validation ordering and exact composed errors with upstream Better Auth.
 - Aligned send-verification-email and verify-email schema validation plus trusted callback enforcement with upstream Better Auth.
 - Aligned generated Better Auth user, session, account, organization, and verification identifiers to upstream 32-character alphanumeric IDs.
+- Aligned update-user record validation, sign-up validation issue ordering, and JavaScript UTF-16 password length semantics.
+- Aligned email format validation with the exact zod v4 practical-email grammar used by Better Auth.

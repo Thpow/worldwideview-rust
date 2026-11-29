@@ -154,7 +154,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - AI-first market intelligence now has a server-side polling foundation: live ETF quote collection, configurable global/business/government RSS ingestion, keyword-impact classification, correlation against recent geospatial events, ranked options-oriented signals, and recommendation-only Robinhood-compatible intent payloads at `/api/ai/market-intelligence`, `/api/ai/options-signals`, and `/api/ai/robinhood-intents`.
 
-- The upstream `wwv` plugin-authoring CLI is now translated in `crates/wwv-cli`: `create` scaffolds plugins (and websocket seeders) with the exact upstream file tree, prompts, flag-validation messages, and `--yes` failure contract; `config set org` manages `~/.wwvrc`; `publish` resolves plugin directories, org precedence, scoped package renaming, and `npm publish --access public` invocation.
+- The upstream `wwv-ci-probe` plugin ecosystem CI tool is now translated as `crates/wwv-ci-probe` (`wwv-probe` binary): `seeder` polls Redis `data:<name>:live` with the upstream one-second cadence and payload-shape validation, `ws` subscribes to the engine `/stream` socket and waits for a matching `data` message, `id-contract` enforces the ADR-0002 kebab-case seeder name contract, and the 0/1/2 exit-code semantics plus stdout/stderr message contract are preserved.
 
 
 ## Validation performed

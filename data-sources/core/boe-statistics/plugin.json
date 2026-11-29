@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.bankofengland.co.uk/rss/statistics"
+  },
+  "description": "Bank of England statistical releases covering money, credit, banking, interest rates, financial markets, and UK macro-financial conditions.",
+  "format": "declarative",
+  "id": "earth.boe-statistics",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Bank of England Statistics",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Bank of England London",
+    "anchorLatitude": 51.514,
+    "anchorLongitude": -0.089,
+    "assetClass": "rates",
+    "correlationKeywords": [
+      "Bank-of-England",
+      "statistics",
+      "UK-rates",
+      "credit",
+      "banking"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.bankofengland.co.uk",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.boe-publications",
+      "earth.bank-of-england-news",
+      "earth.ecb-statistical-releases"
+    ],
+    "theme": "central-banks",
+    "updateStrategy": "poll"
+  }
+}

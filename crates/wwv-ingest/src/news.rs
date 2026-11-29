@@ -140,6 +140,23 @@ fn parse_full_month_feed_timestamp(raw: &str) -> Option<DateTime<Utc>> {
         .map(|timestamp| DateTime::from_naive_utc_and_offset(timestamp, Utc))
 }
 
+fn fed_statistical_notice_key(url: &str) -> Option<String> {
+    if !url.starts_with("http://www.federalreserve.gov/feeds/")
+        && !url.starts_with("https://www.federalreserve.gov/feeds/")
+    {
+        return None;
+    }
+    let (base, fragment) = url.split_once('#')?;
+    if fragment.len() < 3 || !fragment.chars().all(|ch| ch.is_ascii_digit()) {
+        return None;
+    }
+    let filename = base.rsplit('/').next()?;
+    if !filename.eq_ignore_ascii_case("h10.html") && !filename.eq_ignore_ascii_case("h15.html") {
+        return None;
+    }
+    Some(format!("federal-reserve-statistical-notice:{fragment}"))
+}
+
 fn parse_snb_observation(title: &str) -> Option<(NaiveDate, DateTime<Utc>)> {
     if !title.starts_with("CH:") {
         return None;
@@ -249,6 +266,9 @@ pub fn parse_news_rss(
         }
         properties.insert("title".into(), json!(title));
         properties.insert("newsCategory".into(), json!("world-news-headline"));
+        if let Some(key) = link.as_deref().and_then(fed_statistical_notice_key) {
+            properties.insert("newsItemKey".into(), json!(key));
+        }
         properties.insert("link".into(), link.map(Value::from).unwrap_or(Value::Null));
         properties.insert(
             "publisher".into(),

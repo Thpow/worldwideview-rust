@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.bankofengland.co.uk/rss/speeches"
+  },
+  "description": "Bank of England speeches covering monetary policy, inflation, banking, financial stability, payments, and UK market conditions.",
+  "format": "declarative",
+  "id": "earth.boe-speeches",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Bank of England Speeches",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Bank of England London",
+    "anchorLatitude": 51.514,
+    "anchorLongitude": -0.089,
+    "assetClass": "rates",
+    "correlationKeywords": [
+      "Bank-of-England",
+      "speeches",
+      "sterling",
+      "interest-rates"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.bankofengland.co.uk",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.boe-publications",
+      "earth.bank-of-england-news",
+      "earth.ecb-press"
+    ],
+    "theme": "central-banks",
+    "updateStrategy": "poll"
+  }
+}

@@ -399,3 +399,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Scoped upstream form-CSRF enforcement to credential endpoints after schema validation while keeping router origin validation global.
 - Matched upstream verify-email idempotence so already-verified users are not needlessly updated.
 - Matched upstream trusted-origin wildcard segment semantics and custom-scheme matching rules.
+- Matched upstream update-user atomic profile persistence and invalid-type failure behavior, including nullable images and empty internal-server-error responses.

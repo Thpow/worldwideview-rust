@@ -7328,33 +7328,41 @@ async fn update_user(
         ));
     }
     let db = database(&state)?;
-    if let Some(name) = body.get("name").and_then(Value::as_str) {
-        sqlx::query(r#"UPDATE "user" SET name=$1,"updatedAt"=now() WHERE id=$2"#)
-            .bind(name)
-            .bind(&user_id)
-            .execute(db.pool())
-            .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "USER_UPDATE_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+    let name = body.get("name");
+    let image = body.get("image");
+    if has_name && !name.is_some_and(Value::is_string) {
+        return Ok(StatusCode::INTERNAL_SERVER_ERROR.into_response());
     }
-    if has_image {
-        sqlx::query(r#"UPDATE "user" SET image=$1,"updatedAt"=now() WHERE id=$2"#)
-            .bind(body.get("image").and_then(Value::as_str))
-            .bind(&user_id)
-            .execute(db.pool())
-            .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "USER_UPDATE_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+    if has_image && !image.is_some_and(|value| value.is_string() || value.is_null()) {
+        return Ok(StatusCode::INTERNAL_SERVER_ERROR.into_response());
+    }
+    let update_result = match (has_name, has_image) {
+        (true, true) => {
+            sqlx::query(r#"UPDATE "user" SET name=$1,image=$2,"updatedAt"=now() WHERE id=$3"#)
+                .bind(name.and_then(Value::as_str))
+                .bind(image.and_then(Value::as_str))
+                .bind(&user_id)
+                .execute(db.pool())
+                .await
+        }
+        (true, false) => {
+            sqlx::query(r#"UPDATE "user" SET name=$1,"updatedAt"=now() WHERE id=$2"#)
+                .bind(name.and_then(Value::as_str))
+                .bind(&user_id)
+                .execute(db.pool())
+                .await
+        }
+        (false, true) => {
+            sqlx::query(r#"UPDATE "user" SET image=$1,"updatedAt"=now() WHERE id=$2"#)
+                .bind(image.and_then(Value::as_str))
+                .bind(&user_id)
+                .execute(db.pool())
+                .await
+        }
+        (false, false) => unreachable!(),
+    };
+    if update_result.is_err() {
+        return Ok(StatusCode::INTERNAL_SERVER_ERROR.into_response());
     }
     let mut response = Json(json!({"status":true})).into_response();
     if let Some(token) = session_token_from_headers(&headers, state.secure_cookies) {

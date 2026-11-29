@@ -46,6 +46,7 @@ mod miso_reserve_margin;
 mod nasdaq;
 pub mod news;
 mod news_geo;
+mod noaa_coops;
 mod nyfed;
 mod nyiso;
 mod openmeteo;

@@ -4386,6 +4386,73 @@ NEWS_AND_TRADING_SOURCES.append(rss_news_source(
     'European electronics, semiconductor, embedded-systems, power-electronics and chip-supply-chain news correlated with semiconductor manufacturing and industrial technology.', 'https://www.eenewseurope.com/en/feed/', 'economic', 'Brussels electronics media center', 50.85, 4.352,
     'semiconductor-electronics', 'technology-equity', ['semiconductors', 'electronics', 'Europe', 'power-electronics'], ['earth.semiconductordigest-news', 'earth.options-semiconductor-soxx'], color='#a3e635',
 ))
+
+def noaa_coops_source(id_, name, description, station, anchor_label, latitude, longitude,
+                      keywords, related_layers, color="#22d3ee", dataset_kind="water-level"):
+    url=("https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&date=latest&"
+         f"station={station}&time_zone=gmt&units=english&format=json&datum=MLLW")
+    source=contextualize(
+        manifest(id_,name,description,"economic",url,"noaa-coops",300000,color,10,
+                 homepage="https://tidesandcurrents.noaa.gov/",license_name="NOAA public data"),
+        anchor_label,latitude,longitude,"port-water-conditions","shipping",keywords,related_layers)
+    source["x-wwv-source"]["datasetKind"]=dataset_kind
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-newyork-battery', 'NOAA New York Harbor Water Level',
+    'Live NOAA water-level observations at The Battery for New York/New Jersey port operations, coastal flooding, shipping access and infrastructure risk.', '8518750', 'New York Harbor The Battery', 40.7006, -74.0142,
+    ['New-York', 'port', 'water-level', 'shipping'], ['earth.port-new-york-new-jersey-congestion', 'earth.faa-active-airport-events'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-losangeles', 'NOAA Los Angeles Port Water Level',
+    'Live NOAA water-level observations at Los Angeles for San Pedro Bay port operations, coastal flooding, shipping access and logistics risk.', '9410660', 'Port of Los Angeles', 33.7199, -118.2728,
+    ['Los-Angeles', 'port', 'water-level', 'shipping'], ['earth.port-la-long-beach-congestion', 'earth.los-angeles-import-values'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-galveston', 'NOAA Galveston Water Level',
+    'Live NOAA water-level observations at Galveston Pier 21 for Houston/Gulf energy logistics, coastal flooding, shipping access and hurricane risk.', '8771450', 'Galveston Houston Ship Channel', 29.3108, -94.7939,
+    ['Galveston', 'Houston', 'port', 'energy-logistics'], ['earth.nws-gulf-energy-weather', 'earth.keylevels-wti-crude'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-grandisle', 'NOAA Grand Isle Louisiana Water Level',
+    'Live NOAA water-level observations at Grand Isle for Louisiana offshore energy, Gulf shipping, hurricane surge and coastal-infrastructure risk.', '8761724', 'Grand Isle Louisiana energy coast', 29.2634, -89.9567,
+    ['Louisiana', 'offshore-energy', 'storm-surge', 'shipping'], ['earth.nws-gulf-energy-weather', 'earth.keylevels-natural-gas'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-miami', 'NOAA Miami Virginia Key Water Level',
+    'Live NOAA water-level observations at Virginia Key/Miami for Florida ports, hurricane surge, coastal flooding and marine logistics risk.', '8723214', 'Miami Virginia Key port coast', 25.7314, -80.1618,
+    ['Miami', 'Florida', 'storm-surge', 'ports'], ['earth.nws-florida-citrus-weather', 'earth.nhc-active-tropical-cyclones'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-savannah', 'NOAA Savannah Water Level',
+    'Live NOAA water-level observations at Fort Pulaski/Savannah for container-port operations, coastal flooding, shipping access and hurricane risk.', '8670870', 'Savannah Fort Pulaski port coast', 32.0346, -80.9022,
+    ['Savannah', 'container-port', 'water-level', 'shipping'], ['earth.port-savannah-congestion', 'earth.savannah-ships-awaiting-berth'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-norfolk', 'NOAA Norfolk Water Level',
+    'Live NOAA water-level observations at Sewells Point/Norfolk for Virginia port operations, naval infrastructure, coastal flooding and shipping access.', '8638610', 'Norfolk Sewells Point port coast', 36.9467, -76.33,
+    ['Norfolk', 'naval-infrastructure', 'port', 'water-level'], ['earth.marinelink-shipping-news', 'earth.nhc-atlantic-tropical-outlook'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-baltimore', 'NOAA Baltimore Water Level',
+    'Live NOAA water-level observations at Baltimore for Chesapeake port operations, coastal flooding, shipping access and logistics risk.', '8574680', 'Baltimore Chesapeake port', 39.2667, -76.5783,
+    ['Baltimore', 'Chesapeake', 'container-port', 'shipping'], ['earth.theloadstar-logistics-news', 'earth.freightwaves-logistics-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-boston', 'NOAA Boston Water Level',
+    'Live NOAA water-level observations at Boston for New England port operations, coastal flooding, shipping access and storm risk.', '8443970', 'Boston Harbor port', 42.3539, -71.0503,
+    ['Boston', 'New-England', 'port', 'water-level'], ['earth.nws-northeast-heating-weather', 'earth.marinelink-shipping-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-seattle', 'NOAA Seattle Water Level',
+    'Live NOAA water-level observations at Seattle for Pacific Northwest port operations, coastal flooding, shipping access and export logistics.', '9447130', 'Seattle Puget Sound port', 47.6026, -122.3393,
+    ['Seattle', 'Puget-Sound', 'container-port', 'shipping'], ['earth.nws-pnw-wheat-weather', 'earth.us-ships-awaiting-berth'],
+))
+NEWS_AND_TRADING_SOURCES.append(noaa_coops_source(
+    'earth.noaa-water-honolulu', 'NOAA Honolulu Water Level',
+    'Live NOAA water-level observations at Honolulu for Hawaii port operations, Pacific shipping, coastal flooding and island logistics risk.', '1612340', 'Honolulu Harbor port', 21.3061, -157.865,
+    ['Hawaii', 'Honolulu', 'Pacific-shipping', 'port'], ['earth.nhc-central-pacific-tropical-outlook', 'earth.hormuz-daily-gas-exports'],
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

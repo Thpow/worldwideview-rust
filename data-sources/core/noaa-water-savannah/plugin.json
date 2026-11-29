@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "noaa-coops",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&date=latest&station=8670870&time_zone=gmt&units=english&format=json&datum=MLLW"
+  },
+  "description": "Live NOAA water-level observations at Fort Pulaski/Savannah for container-port operations, coastal flooding, shipping access and hurricane risk.",
+  "format": "declarative",
+  "id": "earth.noaa-water-savannah",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NOAA Savannah Water Level",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 10
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Savannah Fort Pulaski port coast",
+    "anchorLatitude": 32.0346,
+    "anchorLongitude": -80.9022,
+    "assetClass": "shipping",
+    "correlationKeywords": [
+      "Savannah",
+      "container-port",
+      "water-level",
+      "shipping"
+    ],
+    "datasetKind": "water-level",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://tidesandcurrents.noaa.gov/",
+    "license": "NOAA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.port-savannah-congestion",
+      "earth.savannah-ships-awaiting-berth"
+    ],
+    "theme": "port-water-conditions",
+    "updateStrategy": "poll"
+  }
+}

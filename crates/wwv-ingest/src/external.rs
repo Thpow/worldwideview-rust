@@ -66,6 +66,7 @@ use crate::miso_renewables::parse_miso_renewables;
 use crate::miso_reserve_margin::parse_miso_reserve_margin;
 use crate::nasdaq::{parse_nasdaq_calendar, parse_nasdaq_trader_rss};
 use crate::news::parse_news_rss;
+use crate::noaa_coops::parse_noaa_coops;
 use crate::nyfed::{
     parse_nyfed_reference_rates, parse_nyfed_reverse_repo, parse_nyfed_soma_holdings,
 };
@@ -1511,6 +1512,31 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             let payload: Value = serde_json::from_slice(bytes)
                 .map_err(|error| IngestError::Malformed(error.to_string()))?;
             Ok(parse_treasury_fiscal(
+                &payload,
+                &plugin_id,
+                &context,
+                &dataset_kind,
+                limit,
+            ))
+        }));
+    }
+
+    if format == "noaa-coops" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "noaa-coops sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "noaa-coops sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        let dataset_kind = metadata
+            .get("datasetKind")
+            .and_then(Value::as_str)
+            .unwrap_or("water-level")
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_noaa_coops(
                 &payload,
                 &plugin_id,
                 &context,

@@ -1035,10 +1035,19 @@ async fn mcp_post(
                         .and_then(Value::as_u64)
                         .unwrap_or(20)
                         .clamp(1, 20) as usize;
+                    let lower = query.to_lowercase();
                     let entities = state
                         .store
                         .search(query, plugin)
                         .iter()
+                        .filter(|entity| {
+                            entity
+                                .label
+                                .as_deref()
+                                .unwrap_or(&entity.id)
+                                .to_lowercase()
+                                .contains(&lower)
+                        })
                         .filter(|entity| entity_matches_inline_filters(entity, &inline_filters))
                         .take(limit)
                         .map(search_result)
@@ -1091,16 +1100,24 @@ async fn mcp_post(
                         .map(search_result)
                         .collect::<Vec<_>>();
                     if entities.is_empty() {
+                        let store_empty = state.store.summary().total_entities == 0;
+                        let reason = if plugin.is_none() && store_empty {
+                            "plugin_not_streaming"
+                        } else {
+                            "no_data_matches"
+                        };
                         return Ok(text_result(
                             id,
-                            json!({"success":true,"entities":[],"count":0,"emptyReason":"no_data_matches"}),
+                            json!({"success":true,"entities":[],"count":0,"emptyReason":reason}),
                         ));
                     }
-                    let truncated = total > entities.len();
-                    Ok(text_result(
-                        id,
-                        json!({"success":true,"entities":entities,"count":entities.len(),"truncated":truncated,"totalMatched":total}),
-                    ))
+                    let mut payload =
+                        json!({"success":true,"entities":entities,"count":entities.len()});
+                    if total > payload["count"].as_u64().unwrap_or(0) as usize {
+                        payload["truncated"] = json!(true);
+                        payload["totalMatched"] = json!(total);
+                    }
+                    Ok(text_result(id, payload))
                 }
                 "get_entity_details" => {
                     let Some(plugin_id) = args.get("pluginId").and_then(Value::as_str) else {

@@ -389,3 +389,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Translated the OAuth callback catch-all surface, including POST-to-GET redirection, media-type validation, database-backed state parsing, signed state-cookie enforcement, upstream error redirects, and no-provider behavior.
 - Matched upstream search edge behavior for mouse-hover selection, empty-result Escape handling, zero-coordinate place details, and clearing prior entity selections before place navigation.
 - Matched upstream email sign-in edge behavior for invalid-email errors, unvalidated callback redirects, and timing-safe dummy password hashing on missing credentials.
+- Matched upstream revoke-session schema validation and empty-token no-op semantics, including exact null/missing-token validation failures.

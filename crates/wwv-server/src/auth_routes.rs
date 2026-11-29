@@ -6386,20 +6386,20 @@ async fn revoke_session(
         ));
     };
     let db = database(&state)?;
-    let token = body
-        .get("token")
-        .or_else(|| body.get("sessionToken"))
-        .and_then(Value::as_str)
-        .unwrap_or_default();
-    if token.is_empty() {
-        return Err(error(
-            StatusCode::BAD_REQUEST,
-            "SESSION_NOT_FOUND",
-            "Session not found",
-        ));
+    let Some(object) = body.as_object() else {
+        return Err(validation_error(vec![format!(
+            "[body] Invalid input: expected object, received {}",
+            zod_type(&body)
+        )]));
+    };
+    let mut issues = Vec::new();
+    let token = required_string_field(object, "token", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
     }
+    let token = token.unwrap_or_default();
     sqlx::query(r#"DELETE FROM session WHERE token=$1 AND "userId"=$2"#)
-        .bind(token)
+        .bind(&token)
         .bind(&user_id)
         .execute(db.pool())
         .await

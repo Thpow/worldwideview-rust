@@ -843,7 +843,11 @@ pub fn parse_timestamp_str(raw: &str) -> Option<DateTime<Utc>> {
     if let Ok(timestamp) = DateTime::parse_from_rfc3339(raw) {
         return Some(timestamp.with_timezone(&Utc));
     }
-    for format in ["%Y-%m-%dT%H:%M%:z", "%Y-%m-%dT%H:%M%z"] {
+    for format in [
+        "%Y-%m-%dT%H:%M%:z",
+        "%Y-%m-%dT%H:%M%z",
+        "%a, %d %b %y %H:%M:%S %z",
+    ] {
         if let Ok(timestamp) = DateTime::parse_from_str(raw, format) {
             return Some(timestamp.with_timezone(&Utc));
         }

@@ -270,6 +270,15 @@ mod tests {
     }
 
     #[test]
+    fn rss_parses_two_digit_year_publication_dates() {
+        let xml = r#"<rss version='2.0'><channel><item><title>FINRA rule filing</title><link>https://example.test/f</link><pubDate>Wed, 25 Nov 26 12:00:00 +0000</pubDate></item></channel></rss>"#;
+        let entities = parse_news_rss(xml, "test.news", &context(), 10, None);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].timestamp.year(), 2026);
+        assert_eq!(entities[0].timestamp.month(), 11);
+        assert_eq!(entities[0].timestamp.day(), 25);
+
+    #[test]
     fn rss_uses_embedded_datetime_when_item_date_is_missing() {
         let xml = r#"<rss version='2.0'><channel><item><title>Tokenisation standards update</title><link>https://example.test/e</link><description>&lt;time datetime=&quot;2026-11-18T09:51:52+01:00&quot;&gt;18 November 2026&lt;/time&gt;&lt;p&gt;Market data update.&lt;/p&gt;</description></item></channel></rss>"#;
         let entities = parse_news_rss(xml, "test.news", &context(), 10, None);

@@ -115,9 +115,9 @@ pub fn parse_kucoin_futures_positioning(
     );
     let mut p = props(context);
     p.insert("trackedMarketCount".into(), json!(rows.len()));
-    p.insert("tracked24hVolumeUsd".into(), json!(round2(total_volume)));
+    p.insert("tracked24hVolumeUsdt".into(), json!(round2(total_volume)));
     p.insert(
-        "trackedEstimatedOpenInterestUsd".into(),
+        "trackedEstimatedOpenInterestUsdt".into(),
         json!(round2(total_oi)),
     );
     p.insert("openInterestWeightedFundingRate".into(), json!(avg_funding));
@@ -127,8 +127,8 @@ pub fn parse_kucoin_futures_positioning(
     );
     p.insert("topMarketOpenInterestShare".into(), json!(concentration));
     p.insert("positioningState".into(), json!(state));
-    p.insert("openInterestSemantics".into(),json!("Open interest USD uses venue-reported open-interest contracts times contract multiplier and current price. Funding is normalized to an eight-hour interval using venue-reported funding granularity."));
-    p.insert("keyLevels".into(),json!([{"type":"estimated-open-interest","label":"Tracked estimated open interest","value":round2(total_oi),"unit":"USD"},{"type":"volume","label":"Tracked 24h quote turnover","value":round2(total_volume),"unit":"USD"},{"type":"weighted-funding","label":"OI-weighted 8h-normalized funding rate","value":avg_funding*100.,"unit":"percent"}]));
+    p.insert("openInterestSemantics".into(),json!("Open interest USDT uses venue-reported open-interest contracts times contract multiplier and current price. Funding is normalized to an eight-hour interval using venue-reported funding granularity."));
+    p.insert("keyLevels".into(),json!([{"type":"estimated-open-interest","label":"Tracked estimated open interest","value":round2(total_oi),"unit":"USDT"},{"type":"volume","label":"Tracked 24h quote turnover","value":round2(total_volume),"unit":"USDT"},{"type":"weighted-funding","label":"OI-weighted 8h-normalized funding rate","value":avg_funding*100.,"unit":"percent"}]));
     p.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"KuCoin USDT-perpetual positioning across high-turnover markets","trendState":state,"supportLevel":round2(total_volume),"resistanceLevel":round2(total_oi),"openInterestWeightedFundingRatePct":avg_funding*100.,"interpretation":"Positive OI-weighted funding indicates longs paying shorts and crowded long positioning; negative funding indicates shorts paying longs. Confirm with liquidations, basis, spot liquidity, and news before inferring reversal."}));
     p.insert(
         "correlationKeys".into(),
@@ -198,8 +198,8 @@ pub fn parse_kucoin_futures_positioning(
                 json!(funding.map(|v| v * 100.)),
             ),
             ("openInterestContracts", json!(contracts)),
-            ("estimatedOpenInterestUsd", json!(round2(oi_usd))),
-            ("volumeUsd24h", json!(round2(turnover))),
+            ("estimatedOpenInterestUsdt", json!(round2(oi_usd))),
+            ("volumeUsdt24h", json!(round2(turnover))),
             ("change24hPct", json!(change)),
             ("high24h", json!(high)),
             ("low24h", json!(low)),
@@ -209,9 +209,9 @@ pub fn parse_kucoin_futures_positioning(
         ] {
             p.insert(k.into(), v);
         }
-        p.insert("openInterestSemantics".into(),json!("Open interest USD uses venue-reported open-interest contracts times contract multiplier and current price; turnoverOf24h is venue-reported quote turnover."));
-        p.insert("keyLevels".into(),json!([{"type":"day-low","label":"24h low","value":low,"unit":"USDT"},{"type":"index-price","label":"Index price","value":index,"unit":"USDT"},{"type":"day-high","label":"24h high","value":high,"unit":"USDT"}]));
-        p.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"single-contract KuCoin perpetual positioning","trendState":st,"supportLevel":low,"resistanceLevel":high,"midpoint":match(high,low){(Some(h),Some(l))=>Some((h+l)/2.),_=>None},"rangePosition":range_pos,"fundingRatePct":raw_funding.map(|v|v*100.),"normalizedFundingRate8hPct":funding.map(|v|v*100.),"basisPct":basis_pct,"estimatedOpenInterestUsd":round2(oi_usd),"interpretation":"Funding, basis, open interest, and range position describe leverage and liquidity pressure; use liquidation and spot-market confirmation before treating crowded positioning as a reversal signal."}));
+        p.insert("openInterestSemantics".into(),json!("Open interest USDT uses venue-reported open-interest contracts times contract multiplier and current price; turnoverOf24h is venue-reported quote turnover."));
+        p.insert("keyLevels".into(),json!([{"type":"day-low","label":"24h low","value":low,"unit":"USDTT"},{"type":"index-price","label":"Index price","value":index,"unit":"USDTT"},{"type":"day-high","label":"24h high","value":high,"unit":"USDTT"}]));
+        p.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"single-contract KuCoin perpetual positioning","trendState":st,"supportLevel":low,"resistanceLevel":high,"midpoint":match(high,low){(Some(h),Some(l))=>Some((h+l)/2.),_=>None},"rangePosition":range_pos,"fundingRatePct":raw_funding.map(|v|v*100.),"normalizedFundingRate8hPct":funding.map(|v|v*100.),"basisPct":basis_pct,"estimatedOpenInterestUsdt":round2(oi_usd),"interpretation":"Funding, basis, open interest, and range position describe leverage and liquidity pressure; use liquidation and spot-market confirmation before treating crowded positioning as a reversal signal."}));
         p.insert(
             "correlationKeys".into(),
             json!([
@@ -250,7 +250,7 @@ mod tests {
         let e = parse_kucoin_futures_positioning(&p, "x", &c(), 4);
         assert_eq!(e.len(), 3);
         assert_eq!(e[1].properties["asset"], json!("BTC"));
-        assert_eq!(e[1].properties["estimatedOpenInterestUsd"], json!(20000.0));
+        assert_eq!(e[1].properties["estimatedOpenInterestUsdt"], json!(20000.0));
         assert_eq!(e[1].properties["normalizedFundingRate8h"], json!(0.002));
         assert_eq!(e[0].properties["trackedMarketCount"], json!(2));
         assert_eq!(e[0].properties["topMarketOpenInterestShare"], json!(0.6));

@@ -420,6 +420,13 @@ async fn sign_up_email(
     headers: HeaderMap,
     Json(body): Json<EmailCredentials>,
 ) -> Result<Response, (StatusCode, Json<Value>)> {
+    if body.name.is_none() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "VALIDATION_ERROR",
+            "[body.name] Invalid input: expected string, received undefined",
+        ));
+    }
     if let Some(callback_url) = body.callback_url.as_deref() {
         if !trusted_callback_url(&headers, callback_url) {
             return Err(invalid_callback_error());

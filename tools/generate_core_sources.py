@@ -2365,6 +2365,23 @@ FRED_SERIES_SPECS = [
     ("PRS85006092", "FRED US Nonfarm Business Unit Labor Costs", "labor", "macro", ['unit-labor-costs', 'productivity', 'inflation'], ['earth.fred-eciallciv', 'earth.fred-cpiaucsl']),
     ("CE16OV", "FRED US Employment Level", "labor", "macro", ['employment', 'labor', 'growth'], ['earth.fred-clf16ov', 'earth.fred-payems']),
     ("CLF16OV", "FRED US Civilian Labor Force Level", "labor", "macro", ['labor-force', 'employment', 'participation'], ['earth.fred-ce16ov', 'earth.fred-civpart']),
+    ("WLEMUINDXD", "FRED World Uncertainty Index", "uncertainty", "macro-political-risk", ['uncertainty', 'geopolitics', 'risk-appetite'], ['earth.fred-gepucurrent', 'earth.gdelt-global-news-events']),
+    ("GEPUCURRENT", "FRED Global Economic Policy Uncertainty", "uncertainty", "macro-political-risk", ['policy-uncertainty', 'geopolitics', 'risk-appetite'], ['earth.fred-wlemuindxd', 'earth.gdelt-global-news-events']),
+    ("EMVTRADEPOLEMV", "FRED Trade Policy Equity Market Volatility", "uncertainty", "macro-political-risk", ['trade-policy', 'tariffs', 'volatility'], ['earth.fred-gepucurrent', 'earth.ustr-trade-releases']),
+    ("EMVMACROBUS", "FRED Macroeconomic Business Equity Market Volatility", "uncertainty", "macro-political-risk", ['macro-uncertainty', 'business', 'volatility'], ['earth.fred-gepucurrent', 'earth.keylevels-sp500']),
+    ("VXNCLS", "FRED Nasdaq 100 Volatility Index", "volatility", "equity-index", ['VXN', 'Nasdaq', 'volatility', 'options'], ['earth.keylevels-nasdaq', 'earth.options-nasdaq-qqq']),
+    ("RVXCLS", "FRED Russell 2000 Volatility Index", "volatility", "equity-index", ['RVX', 'Russell', 'small-caps', 'volatility'], ['earth.options-russell-iwm', 'earth.keylevels-sp500']),
+    ("OVXCLS", "FRED Crude Oil Volatility Index", "volatility", "energy-commodity", ['OVX', 'oil', 'volatility', 'options'], ['earth.keylevels-wti-crude', 'earth.options-crude-uso']),
+    ("GVZCLS", "FRED Gold Volatility Index", "volatility", "metals-commodity", ['GVZ', 'gold', 'volatility', 'options'], ['earth.keylevels-gold', 'earth.options-gold-gld']),
+    ("BAMLH0A0HYM2EY", "FRED ICE BofA High-Yield Effective Yield", "credit", "credit", ['high-yield', 'effective-yield', 'credit-risk'], ['earth.fred-bamlh0a0hym2', 'earth.options-highyield-hyg']),
+    ("BAMLC0A0CMEY", "FRED ICE BofA Corporate Effective Yield", "credit", "credit", ['investment-grade', 'effective-yield', 'credit-risk'], ['earth.fred-bamlc0a0cm', 'earth.options-corporate-lqd']),
+    ("BAMLC0A1CAAAEY", "FRED ICE BofA AAA Corporate Effective Yield", "credit", "credit", ['AAA', 'corporate-bonds', 'credit-risk'], ['earth.fred-aaa', 'earth.fred-bamlc0a0cmey']),
+    ("BAMLC0A1CAAA", "FRED ICE BofA AAA Corporate Spread", "credit", "credit", ['AAA', 'corporate-spreads', 'credit-risk'], ['earth.fred-aaa10y', 'earth.fred-bamlc0a0cm']),
+    ("BAMLC0A2CAA", "FRED ICE BofA AA Corporate Spread", "credit", "credit", ['AA', 'corporate-spreads', 'credit-risk'], ['earth.fred-bamlc0a1caaa', 'earth.fred-bamlc0a0cm']),
+    ("BAMLC0A3CA", "FRED ICE BofA A Corporate Spread", "credit", "credit", ['A', 'corporate-spreads', 'credit-risk'], ['earth.fred-bamlc0a2caa', 'earth.fred-bamlc0a0cm']),
+    ("NFCILEVERAGE", "FRED Financial Conditions Leverage Subindex", "financial-conditions", "credit", ['financial-conditions', 'leverage', 'credit'], ['earth.fred-nfci', 'earth.fred-bamlh0a0hym2']),
+    ("NFCICREDIT", "FRED Financial Conditions Credit Subindex", "financial-conditions", "credit", ['financial-conditions', 'credit', 'liquidity'], ['earth.fred-nfci', 'earth.fred-totbkcr']),
+    ("NFCIRISK", "FRED Financial Conditions Risk Subindex", "financial-conditions", "credit", ['financial-conditions', 'risk', 'volatility'], ['earth.fred-nfci', 'earth.keylevels-vix']),
 ]
 NEWS_AND_TRADING_SOURCES.extend([
     fred_series_source(*spec[:6], **(

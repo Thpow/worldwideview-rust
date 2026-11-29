@@ -6258,13 +6258,6 @@ async fn change_password(
             "Credential account not found",
         ));
     };
-    if !verify_password(current_password, &existing).unwrap_or(false) {
-        return Err(error(
-            StatusCode::BAD_REQUEST,
-            "INVALID_PASSWORD",
-            "Invalid password",
-        ));
-    }
     let hash = hash_password_unchecked(new_password).map_err(|err| {
         error(
             StatusCode::BAD_REQUEST,
@@ -6272,6 +6265,13 @@ async fn change_password(
             &err.to_string(),
         )
     })?;
+    if !verify_password(current_password, &existing).unwrap_or(false) {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_PASSWORD",
+            "Invalid password",
+        ));
+    }
     sqlx::query(r#"UPDATE account SET password=$1,"updatedAt"=now() WHERE "userId"=$2 AND "providerId"='credential'"#)
         .bind(hash).bind(&user_id).execute(db.pool()).await
         .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "PASSWORD_UPDATE_FAILED", &err.to_string()))?;

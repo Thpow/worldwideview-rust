@@ -5418,6 +5418,16 @@ METRO_HOUSING_METROS = [
     ("45300","Tampa Metro",27.951,-82.457),
     ("19740","Denver Metro",39.739,-104.990),
     ("12580","Baltimore Metro",39.290,-76.612),
+    ("41180","St Louis Metro",38.627,-90.199),
+    ("16740","Charlotte Metro",35.227,-80.843),
+    ("38900","Portland Metro",45.515,-122.679),
+    ("41700","San Antonio Metro",29.424,-98.494),
+    ("36740","Orlando Metro",28.538,-81.379),
+    ("40900","Sacramento Metro",38.582,-121.494),
+    ("38300","Pittsburgh Metro",40.441,-79.996),
+    ("29820","Las Vegas Metro",36.170,-115.140),
+    ("12420","Austin Metro",30.267,-97.743),
+    ("34980","Nashville Metro",36.163,-86.782),
 ]
 METRO_HOUSING_METRICS = [
     ("MEDLISPRI","Median Listing Price","median-listing-price","home-prices","#fb7185",["Realtor","housing","median-listing-price","home-prices"]),

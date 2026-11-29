@@ -2761,7 +2761,7 @@ NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'earth.kalshi-japan-inflation-markets', 'Kalshi Japan Inflation Markets',
     'Live Japan annual-inflation prediction markets with probability levels, yen/rate correlations, and open-interest context.', 'KXJPNCPIYOY',
     'Tokyo macroeconomic center', 35.682, 139.769,
-    ['Japan', 'inflation', 'yen', 'prediction-markets'], ['earth.bank-of-japan-japanese-news', 'earth.keylevels-usdjpy'],
+    ['Japan', 'inflation', 'yen', 'prediction-markets'], ['earth.bank-of-japan-japanese-news', 'earth.keylevels-dollar-yen'],
 ))
 NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'earth.kalshi-housing-starts-markets', 'Kalshi Housing Starts Markets',

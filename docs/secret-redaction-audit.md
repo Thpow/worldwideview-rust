@@ -168,6 +168,22 @@ mcp-invocations 120/60s, mcp-results 60/60s, feedback 5/60s — plus an
 windows/budgets and are wired to the matching routes. Upstream does not
 rate-limit `/api/ba` sign-in itself — no parity gap; not a defect.
 
+### R8 — sibling-subdomain CSRF on cookie-authenticated mutations (FIXED)
+
+`SameSite=Lax` scopes to the site (eTLD+1), not the origin. Tenant
+workspaces resolve under `<name>.app.worldwideview.dev`
+(`tenant_subdomain`), so a page hosted by one tenant can POST
+cross-origin to a sibling host and the browser still attaches the
+victim's session cookie — Lax does not block it. `better_auth_origin_guard`
+only covered `/api/ba/*`; every other mutation route that accepts
+session cookies had no `Origin` validation.
+
+**Fix**: global `session_csrf_guard` middleware (PR `devin/5-csrf-guard`)
+applies `validate_better_auth_origin` to any non-safe method carrying a
+`better-auth.session_token` cookie. Bearer/API-key clients are
+unaffected; Local edition still trusts every origin; `/api/ba/*` keeps
+its stricter guard. Live-verified: foreign origin + cookie → 403.
+
 ### Follow-up unit additions
 
 7. Origin validation for WS upgrade paths (R6), gated to cloud edition if

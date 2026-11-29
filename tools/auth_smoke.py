@@ -155,4 +155,6 @@ s,b=req('/api/ba/api-key/create','POST',{'name':'Bad expiry','expiresIn':'86400'
 s,h,raw=raw_req('/api/ba/api-key/get');check('api-key get validates missing id before authentication',s==400 and b'[query.id] Invalid input: expected string, received undefined' in raw,f'status={s} body={raw[:100]!r}')
 s,b=req('/api/ba/api-key/get?id=missing');check('api-key get uses standard session unauthorized shape',s==401 and b.get('code')=='UNAUTHORIZED' and b.get('message')=='Unauthorized',f'status={s} payload={b}')
 s,b=req('/api/ba/api-key/list');check('api-key list uses standard session unauthorized shape',s==401 and b.get('code')=='UNAUTHORIZED' and b.get('message')=='Unauthorized',f'status={s} payload={b}')
+s,b=req('/api/ba/api-key/delete','POST',{});check('api-key delete validates missing keyId before authentication',s==400 and '[body.keyId] Invalid input: expected string, received undefined' in b.get('message',''),f'status={s} payload={b}')
+s,b=req('/api/ba/api-key/delete','POST',{'keyId':1});check('api-key delete validates keyId type before authentication',s==400 and '[body.keyId] Invalid input: expected string, received number' in b.get('message',''),f'status={s} payload={b}')
 out={'pass':all(x['pass'] for x in checks),'checks':checks};print(json.dumps(out,indent=2));sys.exit(0 if out['pass'] else 1)

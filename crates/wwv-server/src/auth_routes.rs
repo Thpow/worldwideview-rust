@@ -2121,24 +2121,53 @@ async fn update_better_auth_api_key(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    optional_string(object, "configId", &mut issues);
+    let key_id_value = required_string_field(object, "keyId", &mut issues);
+    optional_string(object, "name", &mut issues);
+    optional_bool(object, "enabled", &mut issues);
+    optional_bool(object, "rateLimitEnabled", &mut issues);
+    for (key, nullable) in [
+        ("remaining", false),
+        ("refillAmount", false),
+        ("refillInterval", false),
+        ("expiresIn", true),
+        ("rateLimitTimeWindow", false),
+        ("rateLimitMax", false),
+    ] {
+        if let Some(value) = object.get(key) {
+            if nullable && value.is_null() {
+            } else if !value.is_number() {
+                issues.push(format!(
+                    "[body.{key}] Invalid input: expected number, received {}",
+                    zod_type(value)
+                ));
+            } else if (key == "remaining" || key == "expiresIn")
+                && value.as_f64().is_some_and(|number| number < 1.0)
+            {
+                issues.push(format!("[body.{key}] Too small: expected number to be >=1"));
+            }
+        }
+    }
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let db = database(&state)?;
-    let user_id = require_standard_session(&state, &headers).await?;
-    if body.get("userId").is_some() {
+    let user_id = require_api_key_session(&state, &headers).await?;
+    if object.contains_key("userId") {
         return Err(api_key_error(
             StatusCode::UNAUTHORIZED,
             "UNAUTHORIZED_SESSION",
         ));
     }
-    if server_only_property_present(&body) {
+    if server_only_property_present(&body) || body.get("permissions").is_some() {
         return Err(api_key_error(
             StatusCode::BAD_REQUEST,
             "SERVER_ONLY_PROPERTY",
         ));
     }
-    let key_id = body
-        .get("keyId")
-        .and_then(Value::as_str)
-        .ok_or_else(|| api_key_error(StatusCode::BAD_REQUEST, "KEY_NOT_FOUND"))?;
+    let key_id = key_id_value.as_deref().unwrap_or_default();
     let row = fetch_api_key_by_id(db.pool(), key_id)
         .await
         .map_err(|err| {
@@ -2220,12 +2249,16 @@ async fn delete_better_auth_api_key(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    optional_string(object, "configId", &mut issues);
+    let key_id_value = required_string_field(object, "keyId", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let db = database(&state)?;
     let user_id = require_standard_session(&state, &headers).await?;
-    let key_id = body
-        .get("keyId")
-        .and_then(Value::as_str)
-        .ok_or_else(|| api_key_error(StatusCode::BAD_REQUEST, "KEY_NOT_FOUND"))?;
+    let key_id = key_id_value.as_deref().unwrap_or_default();
     let row = fetch_api_key_by_id(db.pool(), key_id)
         .await
         .map_err(|err| {

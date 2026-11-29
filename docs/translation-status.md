@@ -410,3 +410,6 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Removed HTTP exposure of the upstream server-only API-key verify and delete-all-expired endpoints, preserving catch-all empty 404 behavior.
 - Matched API-key get query validation before authentication and standard session-middleware unauthorized shape on get/list/update/delete.
 - Matched upstream change-password hash-before-verify ordering so invalid-current-password responses carry identical hashing cost.
+- Matched API-key delete body schema validation before session middleware, including required keyId string errors.
+- Corrected API-key update authentication to upstream getSessionFromCtx UNAUTHORIZED_SESSION semantics rather than sessionMiddleware shape.
+- Matched API-key update body schema validation before authentication, including numeric/nullable field types and server-only permission rejection.

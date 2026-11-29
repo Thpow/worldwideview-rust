@@ -6270,19 +6270,9 @@ async fn update_session(
             "Unauthorized",
         ));
     };
-    if body.get("activeOrganizationId").is_some_and(|value| {
-        !value.is_null() && value != &json!(false) && value != &json!(0) && value != &json!("")
-    }) {
-        return Err(error(
-            StatusCode::BAD_REQUEST,
-            "FIELD_NOT_ALLOWED",
-            "activeOrganizationId is not allowed to be set",
-        ));
-    }
-    Err(error(
+    Err((
         StatusCode::BAD_REQUEST,
-        "BAD_REQUEST",
-        "No fields to update",
+        Json(json!({"message":"No fields to update"})),
     ))
 }
 
@@ -6321,23 +6311,22 @@ async fn delete_user(
     State(state): State<AppState>,
     headers: HeaderMap,
     Json(body): Json<Value>,
-) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    let object = json_body_object(&body)?;
+) -> Response {
+    let object = match json_body_object(&body) {
+        Ok(object) => object,
+        Err(err) => return err.into_response(),
+    };
     let mut issues = Vec::new();
     optional_string(object, "callbackURL", &mut issues);
     optional_string(object, "password", &mut issues);
     optional_string(object, "token", &mut issues);
     if !issues.is_empty() {
-        return Err(validation_error(issues));
+        return validation_error(issues).into_response();
     }
     if authenticate_session(&state, &headers).await.is_none() {
-        return Err(error(
-            StatusCode::UNAUTHORIZED,
-            "UNAUTHORIZED",
-            "Unauthorized",
-        ));
+        return error(StatusCode::UNAUTHORIZED, "UNAUTHORIZED", "Unauthorized").into_response();
     }
-    Err(error(StatusCode::NOT_FOUND, "NOT_FOUND", "Not found"))
+    StatusCode::NOT_FOUND.into_response()
 }
 
 async fn delete_user_callback(

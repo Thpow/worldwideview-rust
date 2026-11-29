@@ -1335,7 +1335,7 @@ pub fn parse_ieso_adequacy(
     };
     let timestamp = tightest_row.1;
     let mut system = entity_with_context(
-        format!("ieso-adequacy-{delivery_date}"),
+        "ieso-adequacy".to_owned(),
         plugin_id,
         context,
         timestamp,
@@ -1498,7 +1498,7 @@ pub fn parse_ieso_adequacy(
                 ieso_hour_timestamp(&delivery_date, worst_hour).unwrap_or(tightest_row.1);
             let (location, lat, lon) = ieso_fuel_adequacy_profile(&fuel);
             let mut entity = entity_with_context(
-                format!("ieso-adequacy-{}-{delivery_date}", slug(&fuel)),
+                format!("ieso-adequacy-{}", slug(&fuel)),
                 plugin_id,
                 context,
                 timestamp,
@@ -1652,7 +1652,7 @@ pub fn parse_ieso_da_zonal_price(
         .reduce(|a, b| if a.abs() >= b.abs() { a } else { b });
     let state = price_shape_state(low, high, max_hourly_ramp);
     let mut entity = entity_with_context(
-        format!("ieso-da-zonal-price-{delivery_date}"),
+        "ieso-da-zonal-price".to_owned(),
         plugin_id,
         context,
         peak.1,

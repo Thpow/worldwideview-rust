@@ -394,3 +394,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Matched better-call validation ordering so malformed revoke-session bodies fail schema validation before authentication.
 - Matched better-call validation-before-authentication ordering for password changes and update-session record validation.
 - Matched upstream unlink-account validation precedence, optional-account schema behavior, and twenty-four-hour fresh-session enforcement.
+- Matched upstream credential media negotiation, including form-encoded sign-up/sign-in bodies, exact unsupported-media errors, and invalid-JSON failures.

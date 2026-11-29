@@ -447,7 +447,7 @@ mod tests {
             .as_array()
             .unwrap()
             .iter()
-            .any(|key| key == "ticker:AAPL"));
+            .any(|key| key == "ticker:aapl"));
     }
 
     #[test]

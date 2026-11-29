@@ -1989,6 +1989,19 @@ NEWS_AND_TRADING_SOURCES.extend(GLOBAL_MARKET_NEWS_SOURCES)
 
 NEWS_AND_TRADING_SOURCES.extend(OFFICIAL_AND_DIRECT_NEWS_SOURCES)
 NEWS_AND_TRADING_SOURCES.append(treasury_yield_source())
+NEWS_AND_TRADING_SOURCES.append(contextualize(
+    manifest(
+        "earth.treasury-tga-liquidity", "US Treasury TGA Liquidity",
+        "Official Daily Treasury Statement operating cash balance: TGA opening/closing balance, deposits, withdrawals, daily/monthly liquidity injections or drains, key levels, MSA, and money-market correlations.",
+        "economic", "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance?sort=-record_date&page%5Bsize%5D=40", "treasury-tga-liquidity", 21600000, "#eab308", 1,
+        headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/json"},
+        homepage="https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/operating-cash-balance",
+        license_name="US Treasury FiscalData public data",
+    ),
+    "US Treasury Washington DC", 38.895, -77.036, "treasury-liquidity", "rates",
+    ["Treasury", "TGA", "liquidity", "money-markets", "rates", "central-banks"],
+    ["earth.nyfed-reference-rates", "earth.nyfed-reverse-repo-operations", "earth.nyfed-soma-holdings", "earth.treasury-yield-curve", "earth.treasury-bill-auctions"],
+))
 NEWS_AND_TRADING_SOURCES.append(nyfed_source(
     "earth.nyfed-reference-rates", "NY Fed Reference Rates",
     "Official New York Fed latest SOFR, EFFR, OBFR, TGCR, BGCR, and SOFR averages/index values with percentile dispersion, volume, SOFR-EFFR funding stress, key levels, MSA, and money-market correlations.",

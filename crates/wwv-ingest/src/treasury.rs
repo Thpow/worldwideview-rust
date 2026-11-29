@@ -1,8 +1,10 @@
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
+
 #[cfg(test)]
 use chrono::Timelike;
 use chrono::{Datelike, NaiveDate, Utc};
 use serde_json::{json, Value};
+use std::collections::HashMap;
 use wwv_core::GeoEntity;
 
 fn round_bps(value: f64) -> f64 {
@@ -382,6 +384,192 @@ pub fn parse_treasury_auctions(
         .collect()
 }
 
+fn million_billions(value: Option<f64>) -> Option<f64> {
+    value.map(|value| (value / 1000.0 * 100.0).round() / 100.0)
+}
+
+fn round2(value: Option<f64>) -> Option<f64> {
+    value.map(|value| (value * 100.0).round() / 100.0)
+}
+
+/// Parse Daily Treasury Statement operating cash rows into TGA liquidity injection/drain state.
+pub fn parse_treasury_tga_liquidity(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+) -> Vec<GeoEntity> {
+    let Some(rows) = payload.get("data").and_then(Value::as_array) else {
+        return vec![];
+    };
+    let mut dates = std::collections::BTreeMap::<NaiveDate, HashMap<String, &Value>>::new();
+    for row in rows {
+        let Some(date) = json_date(row, "record_date") else {
+            continue;
+        };
+        let Some(account_type) = json_text(row, "account_type") else {
+            continue;
+        };
+        dates.entry(date).or_default().insert(account_type, row);
+    }
+    let ordered = dates.keys().copied().collect::<Vec<_>>();
+    let Some(latest_date) = ordered.last().copied() else {
+        return vec![];
+    };
+    let Some(latest) = dates.get(&latest_date) else {
+        return vec![];
+    };
+    let Some(opening_row) = latest.get("Treasury General Account (TGA) Opening Balance") else {
+        return vec![];
+    };
+    let Some(closing_row) = latest.get("Treasury General Account (TGA) Closing Balance") else {
+        return vec![];
+    };
+    let deposits_row = latest.get("Total TGA Deposits (Table II)");
+    let withdrawals_row = latest.get("Total TGA Withdrawals (Table II) (-)");
+    let millions = |row: Option<&&Value>, key: &str| row.and_then(|row| json_number(row, key));
+    let opening = million_billions(millions(Some(opening_row), "open_today_bal"));
+    let closing = million_billions(millions(Some(closing_row), "open_today_bal"));
+    let deposits = million_billions(millions(deposits_row, "open_today_bal"));
+    let withdrawals = million_billions(millions(withdrawals_row, "open_today_bal"));
+    let deposits_mtd = million_billions(millions(deposits_row, "open_month_bal"));
+    let withdrawals_mtd = million_billions(millions(withdrawals_row, "open_month_bal"));
+    let month_opening = million_billions(millions(Some(opening_row), "open_month_bal"));
+    let fiscal_year_opening = million_billions(millions(Some(opening_row), "open_fiscal_year_bal"));
+    let tga_change = opening
+        .zip(closing)
+        .map(|(opening, closing)| closing - opening);
+    let flow_net_withdrawals = deposits
+        .zip(withdrawals)
+        .map(|(deposits, withdrawals)| withdrawals - deposits);
+    let mtd_net_withdrawals = deposits_mtd
+        .zip(withdrawals_mtd)
+        .map(|(deposits, withdrawals)| withdrawals - deposits);
+    let month_change = month_opening
+        .zip(closing)
+        .map(|(opening, closing)| closing - opening);
+    let fiscal_year_change = fiscal_year_opening
+        .zip(closing)
+        .map(|(opening, closing)| closing - opening);
+    let five_day_back_closing = ordered
+        .len()
+        .checked_sub(5)
+        .and_then(|index| ordered.get(index))
+        .and_then(|date| dates.get(date))
+        .and_then(|rows| rows.get("Treasury General Account (TGA) Closing Balance"))
+        .and_then(|row| million_billions(json_number(row, "open_today_bal")));
+    let five_day_change = five_day_back_closing
+        .zip(closing)
+        .map(|(previous, closing)| closing - previous);
+    let state = if tga_change.is_some_and(|change| change <= -10.0) {
+        "large-tga-liquidity-injection"
+    } else if tga_change.is_some_and(|change| change >= 10.0) {
+        "large-tga-liquidity-drain"
+    } else if tga_change.is_some_and(|change| change < 0.0) {
+        "tga-liquidity-injection"
+    } else if tga_change.is_some_and(|change| change > 0.0) {
+        "tga-liquidity-drain"
+    } else {
+        "stable-tga-liquidity"
+    };
+    let timestamp = latest_date
+        .and_hms_opt(0, 0, 0)
+        .map(|naive| chrono::DateTime::<Utc>::from_naive_utc_and_offset(naive, Utc))
+        .unwrap_or_else(Utc::now);
+    let mut entity = entity_with_context(
+        "treasury-tga-liquidity".to_owned(),
+        plugin_id,
+        context,
+        timestamp,
+        "US Treasury TGA Liquidity".to_owned(),
+    );
+    let mut properties = shared_correlation_properties(context);
+    properties.insert("newsCategory".into(), json!("treasury-liquidity"));
+    properties.insert(
+        "market".into(),
+        json!("US Treasury Daily Statement operating cash balance"),
+    );
+    properties.insert("recordDate".into(), json!(latest_date.to_string()));
+    properties.insert("openingBalanceBillions".into(), json!(opening));
+    properties.insert("closingBalanceBillions".into(), json!(closing));
+    properties.insert("tgaChangeBillions".into(), json!(round2(tga_change)));
+    properties.insert("depositsBillions".into(), json!(deposits));
+    properties.insert("withdrawalsBillions".into(), json!(withdrawals));
+    properties.insert(
+        "netWithdrawalsBillions".into(),
+        json!(round2(flow_net_withdrawals)),
+    );
+    properties.insert("depositsMonthToDateBillions".into(), json!(deposits_mtd));
+    properties.insert(
+        "withdrawalsMonthToDateBillions".into(),
+        json!(withdrawals_mtd),
+    );
+    properties.insert(
+        "netWithdrawalsMonthToDateBillions".into(),
+        json!(round2(mtd_net_withdrawals)),
+    );
+    properties.insert("monthOpeningBalanceBillions".into(), json!(month_opening));
+    properties.insert(
+        "fiscalYearOpeningBalanceBillions".into(),
+        json!(fiscal_year_opening),
+    );
+    properties.insert(
+        "monthToDateChangeBillions".into(),
+        json!(round2(month_change)),
+    );
+    properties.insert(
+        "fiscalYearToDateChangeBillions".into(),
+        json!(round2(fiscal_year_change)),
+    );
+    properties.insert(
+        "fiveDayChangeBillions".into(),
+        json!(round2(five_day_change)),
+    );
+    properties.insert("liquidityState".into(), json!(state));
+    properties.insert("keyLevels".into(), json!([
+        {"type":"closing-balance","label":"Latest TGA closing balance","value":closing,"unit":"USD billions"},
+        {"type":"opening-balance","label":"Latest TGA opening balance","value":opening,"unit":"USD billions"},
+        {"type":"month-opening-balance","label":"Month-opening TGA balance","value":month_opening,"unit":"USD billions"},
+        {"type":"fiscal-year-opening-balance","label":"Fiscal-year-opening TGA balance","value":fiscal_year_opening,"unit":"USD billions"}
+    ]));
+    properties.insert("marketStructureAnalysis".into(), json!({
+        "alias":"MSA",
+        "scope":"official Daily Treasury Statement operating cash balance",
+        "trendState":state,
+        "supportLevel":month_opening,
+        "resistanceLevel":closing,
+        "tgaChangeBillions":round2(tga_change),
+        "fiveDayChangeBillions":round2(five_day_change),
+        "netWithdrawalsMonthToDateBillions":round2(mtd_net_withdrawals),
+        "interpretation":"A falling TGA generally injects liquidity into the banking system, while a rising TGA drains cash that would otherwise support bank reserves, repo, Treasuries, credit, equities, and crypto."
+    }));
+    properties.insert("timestampMeaning".into(), json!("Entity timestamps use the official Daily Treasury Statement record date at 00:00 UTC rather than the afternoon publication time."));
+    properties.insert("locationType".into(), json!("treasury-liquidity"));
+    properties.insert("isEventLocation".into(), json!(false));
+    properties.insert(
+        "correlationKeys".into(),
+        json!([
+            "rates",
+            "liquidity",
+            "treasury",
+            "tga",
+            "money-markets",
+            "central-banks"
+        ]),
+    );
+    properties.insert(
+        "relatedLayers".into(),
+        json!([
+            "earth.nyfed-reference-rates",
+            "earth.nyfed-reverse-repo-operations",
+            "earth.nyfed-soma-holdings",
+            "earth.treasury-yield-curve",
+            "earth.treasury-bill-auctions"
+        ]),
+    );
+    entity.properties = properties;
+    vec![entity]
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -459,5 +647,73 @@ mod tests {
             json!(4.5)
         );
         assert!(entities[0].properties["indirectSharePct"].as_f64().unwrap() > 80.0);
+    }
+
+    #[test]
+    fn parses_tga_liquidity_injection() {
+        let rows = [
+            (
+                "Treasury General Account (TGA) Opening Balance",
+                "958390",
+                "951593",
+                "984046",
+                "1",
+            ),
+            (
+                "Total TGA Deposits (Table II)",
+                "22637",
+                "2970657",
+                "6417981",
+                "2",
+            ),
+            (
+                "Total TGA Withdrawals (Table II) (-)",
+                "57464",
+                "2998686",
+                "6478463",
+                "3",
+            ),
+            (
+                "Treasury General Account (TGA) Closing Balance",
+                "923563",
+                "923563",
+                "923563",
+                "4",
+            ),
+        ]
+        .iter()
+        .map(|(account_type, today, month, fiscal_year, line)| {
+            json!({
+                "record_date":"2026-11-25",
+                "account_type":account_type,
+                "close_today_bal":"null",
+                "open_today_bal":today,
+                "open_month_bal":month,
+                "open_fiscal_year_bal":fiscal_year,
+                "src_line_nbr":line
+            })
+        })
+        .collect::<Vec<_>>();
+        let payload = json!({"data":rows});
+        let context = SourceContext {
+            latitude: 38.895,
+            longitude: -77.036,
+            anchor_label: "US Treasury".into(),
+            theme: "treasury-liquidity".into(),
+            asset_class: "rates".into(),
+            keywords: vec![],
+            related_layers: vec![],
+        };
+        let entities = parse_treasury_tga_liquidity(&payload, "test.tga", &context);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(
+            entities[0].properties["closingBalanceBillions"],
+            json!(923.56)
+        );
+        assert_eq!(entities[0].properties["tgaChangeBillions"], json!(-34.83));
+        assert_eq!(
+            entities[0].properties["liquidityState"],
+            json!("large-tga-liquidity-injection")
+        );
     }
 }

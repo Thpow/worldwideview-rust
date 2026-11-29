@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.snb.ch/public/rss/en/statistics"
+  },
+  "description": "Swiss National Bank statistical publications covering monetary-policy data, banking statistics, balance sheets, and Swiss financial-system liquidity.",
+  "format": "declarative",
+  "id": "earth.snb-statistical-publications",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "SNB Monetary Statistics",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Swiss National Bank Zurich",
+    "anchorLatitude": 47.376,
+    "anchorLongitude": 8.541,
+    "assetClass": "rates",
+    "correlationKeywords": [
+      "SNB",
+      "statistics",
+      "Swiss-franc",
+      "liquidity",
+      "banking"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.snb.ch/public/rss",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.snb-press-releases",
+      "earth.cftc-swiss-franc-positioning",
+      "earth.ecb-statistical-releases"
+    ],
+    "theme": "central-banks",
+    "updateStrategy": "poll"
+  }
+}

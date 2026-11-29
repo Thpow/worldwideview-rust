@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.snb.ch/public/rss/en/exchangeRates"
+  },
+  "description": "Swiss National Bank daily reference exchange rates, including euro/Swiss-franc and major currency observations for FX key-level correlation.",
+  "format": "declarative",
+  "id": "earth.snb-exchange-rates",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "SNB Reference Exchange Rates",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Swiss National Bank Zurich",
+    "anchorLatitude": 47.376,
+    "anchorLongitude": 8.541,
+    "assetClass": "fx",
+    "correlationKeywords": [
+      "SNB",
+      "Swiss-franc",
+      "exchange-rates",
+      "EURCHF"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.snb.ch/public/rss",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.cftc-swiss-franc-positioning",
+      "earth.keylevels-euro-usd",
+      "earth.ecb-euro-fx-reference"
+    ],
+    "theme": "fx-reference",
+    "updateStrategy": "poll"
+  }
+}

@@ -670,12 +670,12 @@ async fn mcp_post(
             let mut tools = vec![
                 tool(
                     "search_entities",
-                    "Search globally streamed entities by text",
+                    "Full-text search for geospatial entities by name across active plugins. This is a READ-ONLY data tool -- it does NOT require an active globe session. Before calling, verify the plugin is active via tools/list. Returns emptyReason on empty results: 'plugin_not_streaming' (plugin not loaded or not streaming), 'no_data_matches' (query ran but nothing matched). Returns up to 20 results (id, name, lat, lon, pluginId). Optional 'filters' apply inline property filters independent of set_filter state. Example: search_entities({ query: 'flight', pluginId: 'flights' })",
                     json!({"type":"object","properties":{"query":{"type":"string"},"pluginId":{"type":"string"},"limit":{"type":"number"}},"required":["query"]}),
                 ),
                 tool(
                     "get_entities_in_region",
-                    "Get streamed entities inside a WGS84 bounding box",
+                    "Spatial query returning entities within a bounding box (north/south/east/west lat-lon bounds). This is a READ-ONLY data tool -- it does NOT require an active globe session. Before calling, verify the plugin is active via tools/list. Returns emptyReason on empty results: 'plugin_not_streaming' (plugin not loaded or not streaming), 'no_data_matches' (no entities matched the region). Returns up to 100 results per call. IMPORTANT: when 'truncated' is true the returned list is an UNORDERED SAMPLE (not nearest-first). Check 'count' (returned) and 'totalMatched' (total in region, when truncated) to understand coverage. Example: get_entities_in_region({ north: 52, south: 51, east: 0, west: -1, pluginId: 'flights' })",
                     json!({"type":"object","properties":{"north":{"type":"number"},"south":{"type":"number"},"east":{"type":"number"},"west":{"type":"number"},"pluginId":{"type":"string"},"limit":{"type":"number"}},"required":["north","south","east","west"]}),
                 ),
                 tool(
@@ -705,47 +705,47 @@ async fn mcp_post(
                 ),
                 tool(
                     "list_available_plugins",
-                    "List plugin channels currently streaming on this globe",
+                    "List all plugins currently streaming live data from the engine. Returns pluginId, pluginName, entityCount, and entityTypes (queryable field names) for each active plugin. Use this tool BEFORE search_entities or get_entities_in_region to verify the target plugin is actually streaming -- calling those tools with a non-streaming plugin always returns plugin_not_streaming. When the data engine is unreachable the result contains an empty plugins array and a reason field. No parameters required. Example: list_available_plugins({})",
                     json!({"type":"object","properties":{}}),
                 ),
                 tool(
                     "pan_globe",
-                    "Fly the active globe browser camera to coordinates",
+                    "Requires a live, signed-in WorldWideView browser tab; without an open globe tab the command is accepted but has no visible effect. ",
                     json!({"type":"object","properties":{"lat":{"type":"number"},"lon":{"type":"number"},"alt":{"type":"number"},"heading":{"type":"number"},"pitch":{"type":"number"},"duration":{"type":"number"},"sessionId":{"type":"string"}},"required":["lat","lon","alt"]}),
                 ),
                 tool(
                     "focus_entity",
-                    "Point the active globe camera at a known entity or coordinate",
+                    "Requires a live, signed-in WorldWideView browser tab; without an open globe tab the command is accepted but has no visible effect. ",
                     json!({"type":"object","properties":{"entityId":{"type":"string"},"pluginId":{"type":"string"},"lat":{"type":"number"},"lon":{"type":"number"},"sessionId":{"type":"string"}}}),
                 ),
                 tool(
                     "toggle_layer",
-                    "Enable or disable a plugin data layer on the globe",
+                    "Requires a live, signed-in WorldWideView browser tab; without an open globe tab the command is accepted but has no visible effect. ",
                     json!({"type":"object","properties":{"layerId":{"type":"string"},"enabled":{"type":"boolean"},"sessionId":{"type":"string"}},"required":["layerId"]}),
                 ),
                 tool(
                     "set_timeline",
-                    "Set globe timeline position, time window, or playback mode",
+                    "Requires a live, signed-in WorldWideView browser tab; without an open globe tab the command is accepted but has no visible effect. ",
                     json!({"type":"object","properties":{"currentTime":{"type":"string"},"timeWindow":{"type":"string","enum":["1h","6h","24h","48h","7d"]},"isPlaybackMode":{"type":"boolean"},"sessionId":{"type":"string"}}}),
                 ),
                 tool(
                     "geocode_location",
-                    "Resolve a place name or address to coordinates via OpenStreetMap Nominatim",
+                    "Resolve a place name or address to coordinates and a bounding box via OpenStreetMap Nominatim. Use before fly_to to obtain lat/lng from a name; do not guess coordinates. Limitations: Nominatim is rate-limited per user; results are cached 24h; returns 'no results found' when nothing matches. Parameters: query (string, required) - place name or address; limit (integer 1-20, optional, default 5). Output: JSON array sorted by importance, each { lat, lng, name, name_en, type, addresstype, country, display_name, bbox: [west,south,east,north], importance }. Example: geocode_location({ query: 'Paris', limit: 3 }) -> [{ lat: 48.85, lng: 2.35, name: 'Paris', bbox: [...] }].",
                     json!({"type":"object","properties":{"query":{"type":"string"},"limit":{"type":"integer"}},"required":["query"]}),
                 ),
                 tool(
                     "fly_to",
-                    "Fly the live globe camera to explicit coordinates, optionally fitting a bounding box",
+                    "Requires a live, signed-in WorldWideView browser tab; without an open globe tab the command is accepted but has no visible effect. Fly the live globe camera to a geocoded coordinate, optionally fitting a bounding box in view. Requires an active globe session (read globe://sessions first); returns 'no active globe session to control' when no tab is live. Prefer pan_globe for relative panning or focus_entity to snap to a known entity; use fly_to when you have explicit lat/lng (e.g. from geocode_location). Parameters: lat (-90..90, required), lng (-180..180, required), altitude (metres, optional, default 15000), bbox ([west,south,east,north], optional - fit this region in view), sessionId (optional - omit for most-recently-active tab). Example: fly_to({ lat: 48.85, lng: 2.35 }) or fly_to({ lat: 0, lng: 0, bbox: [2.2,48.8,2.5,48.9] }).",
                     json!({"type":"object","properties":{"lat":{"type":"number"},"lng":{"type":"number"},"altitude":{"type":"number"},"bbox":{"type":"array"},"sessionId":{"type":"string"}},"required":["lat","lng"]}),
                 ),
                 tool(
                     "investigate_area",
-                    "Geocode a named place, query matching streaming entities nearby, and pan the globe camera",
+                    "Investigate what is happening near a named place for a given entity type. Geocodes the place, finds a matching streaming plugin, queries entities in the bounding region, pans the camera when a session is active, and returns entities + a human-readable summary. Use this tool when an agent asks 'what is near X?' or 'show me Y around Z'. Prefer this over manual geocode + search_entities sequences. When no matching plugin streams the given entity_type, the summary explains this and suggests list_available_plugins. When no active session is found, entities are still returned but the summary notes the camera pan was skipped. Response is capped at 200 entities total across all matched plugins. When 'truncated' is true, 'cappedTotal' holds the sum of per-plugin results before the global cap (not the true global count, because each plugin is itself queried with its own 100-entity limit). Parameters: place_name (required), entity_type (required, case-insensitive substring match against plugin ids/names), radius_km (optional, default 50). ",
                     json!({"type":"object","properties":{"place_name":{"type":"string"},"entity_type":{"type":"string"},"radius_km":{"type":"number"}},"required":["place_name","entity_type"]}),
                 ),
                 tool(
                     "find_nearby_entities",
-                    "Find streamed entities within a radius of coordinates",
+                    "Server-side proximity search for the nearest entities around a center, sorted by true Haversine great-circle distance (nearest first) with distanceKm on every result. This is a READ-ONLY data tool -- it does NOT require an active globe session. Provide the center either as coordinates (lat + lon) or as an existing entity (originPluginId + originEntityId, resolved server-side). radiusKm defaults to 50 (max 1000); entities farther than radiusKm are excluded. If targetPluginIds is omitted, every active streaming plugin is searched. Optional 'filters' apply inline property filters to candidates (independent of set_filter state). Returns emptyReason 'origin_entity_not_found' when the origin entity does not exist. Example: find_nearby_entities({ lat: 51.5074, lon: -0.1278, radiusKm: 100, targetPluginIds: ['flights'], limit: 10 }) Entity-based example: find_nearby_entities({ originPluginId: 'flights', originEntityId: 'BA123', radiusKm: 250 })",
                     json!({"type":"object","properties":{"lat":{"type":"number"},"lon":{"type":"number"},"radiusKm":{"type":"number"},"pluginId":{"type":"string"},"limit":{"type":"number"}},"required":["lat","lon","radiusKm"]}),
                 ),
                 tool(
@@ -755,32 +755,32 @@ async fn mcp_post(
                 ),
                 tool(
                     "get_globe_context",
-                    "Get active globe sessions and layer state",
+                    "Retrieve the full current globe context in one call: sessionCount, camera viewport, active layers, filter definitions (note: applied values are NOT server-tracked), and streaming plugin list. Use this tool at the start of a session to orient yourself without reading multiple globe:// resources separately. When no browser session is active, returns sessionCount:0 and camera:null without error -- open the app in a browser tab first to create a session. Filters field shows definitions (field names/types) only; applied filter values are browser-side and not tracked by the server. No parameters required. Example: get_globe_context({})",
                     json!({"type":"object","properties":{}}),
                 ),
                 tool(
                     "get_regional_analytics",
-                    "Summarize entity counts, layers, and altitude in a bounding box",
+                    "Compute aggregated geospatial statistics, category/type distributions, and density clusters within a bounding box. Returns totalCount, per-plugin entity counts, optional property breakdown (groupBy), and spatial density clusters without dumping raw entity lists. This is a READ-ONLY data tool -- it does not require an active browser session. Example: get_regional_analytics({ north: 55, south: 50, east: 5, west: -5, groupBy: 'type', clusterResolution: 4 })",
                     json!({"type":"object","properties":{"north":{"type":"number"},"south":{"type":"number"},"east":{"type":"number"},"west":{"type":"number"}},"required":["north","south","east","west"]}),
                 ),
                 tool(
                     "list_favorites",
-                    "List the authenticated user's favorite entities",
+                    "List the authenticated user's bookmarked entities, most recently seen first. Use to find entityIds before calling remove_favorite, or to review which entities are currently live. Limitations: status is 'live' only with an active globe session; with no active session ALL entries are reported 'stale'. Returns [] when there are no favorites. Parameters: none. Output: JSON array, each { id, entityId, pluginId, label, pluginName, lastSeen, notes, status: 'live'|'stale' }. Example: list_favorites({}) -> [{ entityId: 'AFR123', pluginId: 'flights', label: 'Air France 123', notes: null, status: 'live' }].",
                     json!({"type":"object","properties":{}}),
                 ),
                 tool(
                     "save_favorite",
-                    "Save or update a favorite entity",
+                    "Bookmark an entity so the user can return to it later (upsert by entityId -- re-saving updates, not duplicates). Use when the user wants to track a specific entity across sessions. Limitations: entityId must be the exact id used by the plugin; no validation is performed against live data. Parameters: entityId (string, required); pluginId (string, required); name (string, optional, defaults to entityId). Output: 'Saved favorite: <label>'. Example: save_favorite({ entityId: 'AFR123', pluginId: 'flights', name: 'Air France 123' }).",
                     json!({"type":"object","properties":{"entityId":{"type":"string"},"pluginId":{"type":"string"},"label":{"type":"string"},"notes":{"type":"string"}},"required":["entityId","pluginId"]}),
                 ),
                 tool(
                     "update_favorite",
-                    "Update favorite notes or label",
+                    "Rename or annotate an existing bookmarked entity without deleting and re-creating it. Use when the user wants to change the display name or add a personal note to an existing favorite. Limitations: at least one of name or notes must be supplied; favoriteId must match an existing bookmark owned by the user. Parameters: favoriteId (string, required, the entityId of the bookmark); name (string, optional, new display label); notes (string, optional, free-text annotation). Output: 'Updated favorite: <label>' on success, or an error string. Example: update_favorite({ favoriteId: 'AFR123', name: 'Air France 123', notes: 'Check weekly' }).",
                     json!({"type":"object","properties":{"entityId":{"type":"string"},"pluginId":{"type":"string"},"label":{"type":"string"},"notes":{"type":"string"}},"required":["entityId","pluginId"]}),
                 ),
                 tool(
                     "remove_favorite",
-                    "Remove a favorite entity",
+                    "Delete a bookmarked entity from the authenticated user's favorites. Pair with list_favorites to find the correct entityId before removing. Limitations: deletes by exact entityId; removing an entity that is not currently a favorite returns 'remove_favorite failed' (call list_favorites first to confirm it exists). Parameters: entityId (string, required). Output: 'Removed favorite: <entityId>'. Example: remove_favorite({ entityId: 'AFR123' }).",
                     json!({"type":"object","properties":{"entityId":{"type":"string"}},"required":["entityId"]}),
                 ),
             ];

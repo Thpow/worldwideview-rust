@@ -402,6 +402,46 @@ fn append_catalog_tools(tools: &mut Vec<Value>, catalog: Option<&Value>) {
     }
 }
 
+async fn static_plugin_tools(state: &AppState) -> Vec<Value> {
+    let Some(db) = state.database.as_ref() else {
+        return Vec::new();
+    };
+    let rows: Vec<(String, String)> =
+        sqlx::query_as(r#"SELECT "pluginId", config FROM installed_plugins WHERE enabled = TRUE"#)
+            .fetch_all(db.pool())
+            .await
+            .unwrap_or_default();
+    let mut seen: std::collections::HashSet<String> = std::collections::HashSet::new();
+    let mut tools = Vec::new();
+    for (plugin_id, config) in rows {
+        let Ok(manifest) = serde_json::from_str::<Value>(&config) else {
+            continue;
+        };
+        let plugin_id = manifest
+            .get("id")
+            .and_then(Value::as_str)
+            .unwrap_or(&plugin_id)
+            .to_owned();
+        if !seen.insert(plugin_id.clone()) {
+            continue;
+        }
+        let Some(decls) = manifest.get("mcpTools").and_then(Value::as_array) else {
+            continue;
+        };
+        for decl in decls {
+            let Some(name) = decl.get("name").and_then(Value::as_str) else {
+                continue;
+            };
+            tools.push(json!({
+                "name": format!("{plugin_id}__{name}"),
+                "description": decl.get("description").and_then(Value::as_str).unwrap_or_default(),
+                "inputSchema": decl.get("inputSchema").cloned().unwrap_or_else(|| json!({"type":"object"})),
+            }));
+        }
+    }
+    tools
+}
+
 async fn fetch_nominatim(state: &AppState, query: &str, limit: u64) -> Result<Vec<Value>, ()> {
     let now = chrono::Utc::now().timestamp_millis();
     let mut gate = state.nominatim_gate.lock().await;
@@ -784,13 +824,27 @@ async fn mcp_post(
                     json!({"type":"object","properties":{"entityId":{"type":"string"}},"required":["entityId"]}),
                 ),
             ];
+            let mut namespaced: std::collections::HashMap<String, Value> =
+                std::collections::HashMap::new();
+            for tool in static_plugin_tools(&state).await {
+                if let Some(name) = tool.get("name").and_then(Value::as_str) {
+                    namespaced.insert(name.to_owned(), tool);
+                }
+            }
+            let mut catalog_tools = Vec::new();
             append_catalog_tools(
-                &mut tools,
+                &mut catalog_tools,
                 active_catalog(&state, &user_id)
                     .await
                     .map(|(_, catalog)| catalog)
                     .as_ref(),
             );
+            for tool in catalog_tools {
+                if let Some(name) = tool.get("name").and_then(Value::as_str) {
+                    namespaced.insert(name.to_owned(), tool);
+                }
+            }
+            tools.extend(namespaced.into_values());
             Ok(Json(
                 json!({"jsonrpc":"2.0","id":id,"result":{"tools":tools}}),
             ))
@@ -1856,6 +1910,32 @@ async fn mcp_post(
                     }
                 }
                 _ => {
+                    if name.contains("__") {
+                        let known = static_plugin_tools(&state)
+                            .await
+                            .iter()
+                            .filter_map(|tool| tool.get("name").and_then(Value::as_str))
+                            .any(|declared| declared == name);
+                        if known {
+                            let active = active_catalog(&state, &user_id)
+                                .await
+                                .and_then(|(_, catalog)| {
+                                    catalog.get("tools").and_then(Value::as_array).cloned()
+                                })
+                                .is_some_and(|tools| {
+                                    tools.iter().any(|entry| {
+                                        entry.get("namespacedName").and_then(Value::as_str)
+                                            == Some(name)
+                                    })
+                                });
+                            if !active {
+                                return Ok(text_result(
+                                    id,
+                                    json!({"error":"Plugin not active in session","reason":"no_active_session"}),
+                                ));
+                            }
+                        }
+                    }
                     let Some((session_id, catalog)) = active_catalog(&state, &user_id).await else {
                         return Ok(rpc_error(id, -32601, "Tool not found"));
                     };

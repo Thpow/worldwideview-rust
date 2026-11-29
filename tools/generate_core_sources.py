@@ -4676,6 +4676,36 @@ FEDERAL_REGISTER_AGENCIES = [
 for row in FEDERAL_REGISTER_AGENCIES:
     NEWS_AND_TRADING_SOURCES.append(federal_register_source(*row))
 
+
+
+def federal_register_topic_source(id_, name, description, term, topic_focus, keywords, related_layers, color="#7c3aed"):
+    query = f'"{term}"' if " " in term else term
+    encoded=query.replace(" ", "%20").replace(chr(34), "%22")
+    url=(f"https://www.federalregister.gov/api/v1/documents.json?per_page=50&order=newest&conditions%5Bterm%5D={encoded}")
+    source=contextualize(
+        manifest(id_,name,description,"economic",url,"federal-register",3600000,color,50,
+                 homepage="https://www.federalregister.gov/developers/documentation/api/v1",license_name="US government public data"),
+        "Washington DC Federal Register",38.897,-77.036,"thematic-regulatory-policy","multi-asset",keywords,related_layers)
+    source["x-wwv-source"]["agencyFocus"]=topic_focus
+    return source
+
+FEDERAL_REGISTER_TOPICS = [
+    ("earth.federal-register-tariffs", "Federal Register Tariff Policy", "Cross-agency Federal Register tariff, customs, trade-remedy and import-policy documents for trade, inflation, equity-sector and supply-chain correlation.", "tariff", "tariff-trade-policy", ["tariffs", "trade-remedies", "imports", "supply-chain"], ["earth.federal-register-commerce", "earth.google-news-world-markets"], "#ea580c"),
+    ("earth.federal-register-export-controls", "Federal Register Export Controls", "Cross-agency Federal Register export-control, defense-trade, dual-use technology and sanctions-adjacent documents for semiconductor, defense and geopolitical-risk correlation.", "export control", "export-control-policy", ["export-controls", "dual-use", "semiconductors", "defense-trade"], ["earth.federal-register-commerce", "earth.google-news-semiconductor-technology"], "#dc2626"),
+    ("earth.federal-register-sanctions", "Federal Register Sanctions Policy", "Cross-agency Federal Register sanctions, restricted-party, foreign-policy and compliance documents for geopolitical, commodity, shipping and banking-risk correlation.", "sanctions", "sanctions-policy", ["sanctions", "compliance", "geopolitics", "banking"], ["earth.federal-register-state", "earth.google-news-geopolitical-risk"], "#991b1b"),
+    ("earth.federal-register-semiconductors", "Federal Register Semiconductor Policy", "Cross-agency Federal Register semiconductor, chip, export-control, industrial-policy and supply-chain documents for technology-equity and geopolitical correlation.", "semiconductor", "semiconductor-policy", ["semiconductors", "chips", "export-controls", "industrial-policy"], ["earth.google-news-semiconductor-technology", "earth.keylevels-semiconductor-smh"], "#2563eb"),
+    ("earth.federal-register-critical-minerals", "Federal Register Critical Minerals Policy", "Cross-agency Federal Register critical-minerals, mining, battery-materials, defense-supply-chain and resource-security documents for metals and industrial-policy correlation.", "critical minerals", "critical-minerals-policy", ["critical-minerals", "mining", "battery-metals", "resource-security"], ["earth.usgs-mrds-mineral-sites", "earth.miningcom-battery-metals-news"], "#65a30d"),
+    ("earth.federal-register-ai", "Federal Register Artificial Intelligence Policy", "Cross-agency Federal Register artificial-intelligence, algorithm, data-governance, export-control and technology-policy documents for AI-equity and regulatory-risk correlation.", "artificial intelligence", "ai-technology-policy", ["artificial-intelligence", "algorithms", "data-governance", "technology-policy"], ["earth.mittechreview-ai-news", "earth.google-news-cyber-infrastructure"], "#7c3aed"),
+    ("earth.federal-register-digital-assets", "Federal Register Digital Asset Policy", "Cross-agency Federal Register digital-asset, crypto, token, payments and financial-market documents for crypto-regulation and market-structure correlation.", "digital assets", "digital-asset-regulation", ["digital-assets", "crypto", "payments", "market-structure"], ["earth.sec-congressional-testimony", "earth.coindesk-crypto-news"], "#f59e0b"),
+    ("earth.federal-register-cannabis", "Federal Register Cannabis Policy", "Cross-agency Federal Register cannabis, hemp, controlled-substance, agriculture and healthcare documents for cannabis-equity and regulatory-risk correlation.", "cannabis", "cannabis-regulation", ["cannabis", "hemp", "controlled-substances", "regulation"], ["earth.fda-press-releases", "earth.google-news-world-markets"], "#16a34a"),
+    ("earth.federal-register-offshore-wind", "Federal Register Offshore Wind Policy", "Cross-agency Federal Register offshore-wind, leasing, permitting, transmission and marine-environment documents for renewable-energy and infrastructure correlation.", "offshore wind", "offshore-wind-policy", ["offshore-wind", "renewables", "leasing", "transmission"], ["earth.federal-register-interior", "earth.google-news-energy-commodities"], "#0891b2"),
+    ("earth.federal-register-pipelines", "Federal Register Pipeline Policy", "Cross-agency Federal Register pipeline, hazardous-materials, LNG, energy-infrastructure and safety documents for oil, gas and logistics correlation.", "pipeline", "pipeline-energy-policy", ["pipelines", "hazardous-materials", "energy-infrastructure", "safety"], ["earth.federal-register-phmsa", "earth.eia-weekly-natural-gas-storage"], "#b45309"),
+    ("earth.federal-register-lng", "Federal Register LNG Policy", "Cross-agency Federal Register liquefied-natural-gas, export-terminal, pipeline and energy-security documents for gas, shipping and infrastructure correlation.", "liquefied natural gas", "lng-energy-policy", ["LNG", "natural-gas", "export-terminals", "energy-security"], ["earth.federal-register-ferc", "earth.eia-weekly-natural-gas-storage"], "#0284c7"),
+    ("earth.federal-register-ev", "Federal Register Electric Vehicle Policy", "Cross-agency Federal Register electric-vehicle, battery, charging, fuel-economy and industrial-policy documents for auto, battery-metal and energy-transition correlation.", "electric vehicle", "ev-battery-policy", ["electric-vehicles", "batteries", "charging", "fuel-economy"], ["earth.miningcom-battery-metals-news", "earth.google-news-energy-commodities"], "#84cc16"),
+]
+for row in FEDERAL_REGISTER_TOPICS:
+    NEWS_AND_TRADING_SOURCES.append(federal_register_topic_source(*row))
+
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

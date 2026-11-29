@@ -368,3 +368,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned Better Auth credential schema validation for sign-up/sign-in, including exact validation-error composition and sign-up image persistence.
 - Removed the incorrect trusted-origin rejection from sign-up callback URLs because upstream only uses that value for verification links.
 - Aligned change-password and reset-password schema validation with Better Auth composed validation errors.
+- Aligned request-password-reset schema validation and admin list-users enum validation with exact Better Auth error composition.

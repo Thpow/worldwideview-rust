@@ -4434,27 +4434,51 @@ async fn admin_list_users(
         .get("offset")
         .and_then(|raw| raw.parse::<i64>().ok())
         .filter(|value| *value != 0);
-    if query
-        .get("searchValue")
-        .is_some_and(|value| !value.is_empty())
-    {
-        let field = query
-            .get("searchField")
-            .map(String::as_str)
-            .unwrap_or("email");
-        let operator = query
-            .get("searchOperator")
-            .map(String::as_str)
-            .unwrap_or("contains");
-        if !matches!(field, "email" | "name")
-            || !matches!(operator, "contains" | "starts_with" | "ends_with")
-        {
-            return Err(error(
-                StatusCode::BAD_REQUEST,
-                "BAD_REQUEST",
-                "Invalid query parameters",
-            ));
+    let mut validation_messages = Vec::new();
+    if let Some(field) = query.get("searchField") {
+        if !matches!(field.as_str(), "email" | "name") {
+            validation_messages.push(
+                "[query.searchField] Invalid option: expected one of \"email\"|\"name\"".to_owned(),
+            );
         }
+    }
+    if let Some(operator) = query.get("searchOperator") {
+        if !matches!(operator.as_str(), "contains" | "starts_with" | "ends_with") {
+            validation_messages.push(
+                "[query.searchOperator] Invalid option: expected one of \"contains\"|\"starts_with\"|\"ends_with\""
+                    .to_owned(),
+            );
+        }
+    }
+    if let Some(direction) = query.get("sortDirection") {
+        if !matches!(direction.as_str(), "asc" | "desc") {
+            validation_messages.push(
+                "[query.sortDirection] Invalid option: expected one of \"asc\"|\"desc\"".to_owned(),
+            );
+        }
+    }
+    if let Some(operator) = query.get("filterOperator") {
+        if !matches!(
+            operator.as_str(),
+            "eq" | "ne"
+                | "lt"
+                | "lte"
+                | "gt"
+                | "gte"
+                | "in"
+                | "not_in"
+                | "contains"
+                | "starts_with"
+                | "ends_with"
+        ) {
+            validation_messages.push(
+                "[query.filterOperator] Invalid option: expected one of \"eq\"|\"ne\"|\"lt\"|\"lte\"|\"gt\"|\"gte\"|\"in\"|\"not_in\"|\"contains\"|\"starts_with\"|\"ends_with\""
+                    .to_owned(),
+            );
+        }
+    }
+    if !validation_messages.is_empty() {
+        return Err(validation_error(validation_messages));
     }
     let mut count_qb =
         sqlx::QueryBuilder::<sqlx::Postgres>::new(r#"SELECT count(*) FROM "user" WHERE TRUE"#);
@@ -5506,12 +5530,26 @@ async fn verify_email(
     Ok(Json(json!({"status":true,"user":null})).into_response())
 }
 
-async fn request_password_reset(Json(_body): Json<Value>) -> (StatusCode, Json<Value>) {
-    error(
+async fn request_password_reset(
+    Json(body): Json<Value>,
+) -> Result<(StatusCode, Json<Value>), (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    let email = required_string_field(object, "email", &mut issues);
+    if let Some(email) = email.as_deref() {
+        if !valid_email(email) {
+            issues.push("[body.email] Invalid email address".to_owned());
+        }
+    }
+    optional_string(object, "redirectTo", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
+    Err(error(
         StatusCode::BAD_REQUEST,
         "RESET_PASSWORD_DISABLED",
         "Reset password isn't enabled",
-    )
+    ))
 }
 
 async fn reset_password_callback(

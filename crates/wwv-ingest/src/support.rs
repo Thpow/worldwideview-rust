@@ -467,10 +467,21 @@ fn render_url_template(url: &str) -> Cow<'_, str> {
         && !url.contains("{isone-eastern-date-minus1}")
         && !url.contains("{isone-eastern-date-plus1}")
         && !url.contains("{isone-eastern-date-plus2}")
+        && !url.contains("{now-unix-ms}")
+        && !url.contains("{now-unix-ms-minus48h}")
     {
         return Cow::Borrowed(url);
     }
     let mut rendered = url.to_owned();
+    if rendered.contains("{now-unix-ms}") {
+        rendered = rendered.replace("{now-unix-ms}", &Utc::now().timestamp_millis().to_string());
+    }
+    if rendered.contains("{now-unix-ms-minus48h}") {
+        rendered = rendered.replace(
+            "{now-unix-ms-minus48h}",
+            &(Utc::now().timestamp_millis() - 172800000).to_string(),
+        );
+    }
     if rendered.contains("{year}") {
         // At the UTC year boundary it is still the prior evening in US Eastern time;
         // Treasury archives are organized by the US calendar year.

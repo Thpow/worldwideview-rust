@@ -81,6 +81,7 @@ pub struct HttpSource {
     manifest: PluginManifest,
     parser: BytesParser,
     headers: Vec<(String, String)>,
+    secret_values: Vec<String>,
 }
 
 fn shared_http_client() -> reqwest::Client {
@@ -115,12 +116,41 @@ impl HttpSource {
             manifest,
             parser,
             headers: vec![],
+            secret_values: vec![],
         }
     }
 
     pub fn with_header(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
         self.headers.push((name.into(), value.into()));
         self
+    }
+
+    /// Declare secret values that may appear inside request URLs (or
+    /// request headers). Their occurrences are replaced with `[redacted]`
+    /// in HTTP error text before it can reach logs, seeder health, or the
+    /// broadcast bus.
+    pub fn with_secret_values(mut self, values: impl IntoIterator<Item = String>) -> Self {
+        for value in values {
+            if value.len() >= 4 {
+                self.secret_values.push(value.clone());
+                let encoded = urlencoding::encode(&value).into_owned();
+                if encoded != value {
+                    self.secret_values.push(encoded);
+                }
+            }
+        }
+        self
+    }
+
+    fn http_error(&self, error: reqwest::Error) -> IngestError {
+        if self.secret_values.is_empty() {
+            IngestError::Http(error)
+        } else {
+            IngestError::HttpRedacted {
+                status: error.status(),
+                message: Self::redact_secret_values(&error.to_string(), &self.secret_values),
+            }
+        }
     }
 
     async fn fetch_bytes(&self, url: &str) -> Result<Vec<u8>, IngestError> {
@@ -130,11 +160,22 @@ impl HttpSource {
         }
         Ok(request
             .send()
-            .await?
-            .error_for_status()?
+            .await
+            .map_err(|error| self.http_error(error))?
+            .error_for_status()
+            .map_err(|error| self.http_error(error))?
             .bytes()
-            .await?
+            .await
+            .map_err(|error| self.http_error(error))?
             .to_vec())
+    }
+
+    fn redact_secret_values(text: &str, secrets: &[String]) -> String {
+        let mut out = text.to_owned();
+        for secret in secrets {
+            out = out.replace(secret.as_str(), "[redacted]");
+        }
+        out
     }
 
     async fn fetch_bytes_respecting_retry_after(&self, url: &str) -> Result<Vec<u8>, IngestError> {
@@ -143,7 +184,10 @@ impl HttpSource {
             for (name, value) in &self.headers {
                 request = request.header(name, value);
             }
-            let response = request.send().await?;
+            let response = request
+                .send()
+                .await
+                .map_err(|error| self.http_error(error))?;
             if response.status() == reqwest::StatusCode::TOO_MANY_REQUESTS && attempt < 2 {
                 let wait_seconds = response
                     .headers()
@@ -155,7 +199,13 @@ impl HttpSource {
                 tokio::time::sleep(std::time::Duration::from_secs(wait_seconds)).await;
                 continue;
             }
-            return Ok(response.error_for_status()?.bytes().await?.to_vec());
+            return Ok(response
+                .error_for_status()
+                .map_err(|error| self.http_error(error))?
+                .bytes()
+                .await
+                .map_err(|error| self.http_error(error))?
+                .to_vec());
         }
         unreachable!("retry loop always returns")
     }
@@ -459,10 +509,13 @@ impl HttpSource {
         }
         Ok(request
             .send()
-            .await?
-            .error_for_status()?
+            .await
+            .map_err(|error| self.http_error(error))?
+            .error_for_status()
+            .map_err(|error| self.http_error(error))?
             .bytes()
-            .await?
+            .await
+            .map_err(|error| self.http_error(error))?
             .to_vec())
     }
 
@@ -671,9 +724,9 @@ impl EntitySource for HttpSource {
             let url = self.prepare_yahoo_options_url().await?;
             match self.fetch_bytes(&url).await {
                 Ok(bytes) => bytes,
-                Err(IngestError::Http(error))
+                Err(error)
                     if matches!(
-                        error.status(),
+                        error.http_status(),
                         Some(reqwest::StatusCode::UNAUTHORIZED | reqwest::StatusCode::FORBIDDEN)
                     ) =>
                 {
@@ -1771,6 +1824,60 @@ mod tests {
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].latitude, 10.5);
         assert_eq!(entities[0].longitude, -20.25);
+    }
+
+    #[tokio::test]
+    async fn http_errors_redact_declared_secret_values() {
+        let manifest = builtin_manifest(
+            "test.secret-source",
+            "Secret Source",
+            "redaction test",
+            PluginCategory::Custom,
+            "http://127.0.0.1:1/hidden",
+            60_000,
+            "auto-json",
+            "#ffffff",
+            10,
+        );
+        let parser: BytesParser = Arc::new(|_| Ok(Vec::new()));
+        let source = HttpSource::new(
+            "http://127.0.0.1:1/hidden?apikey=sekret-token-123",
+            manifest,
+            parser,
+        )
+        .with_secret_values(["sekret-token-123".to_string()]);
+        let error = source
+            .fetch_bytes("http://127.0.0.1:1/hidden?apikey=sekret-token-123")
+            .await
+            .unwrap_err();
+        let text = error.to_string();
+        assert!(
+            !text.contains("sekret-token-123"),
+            "secret value leaked into error text: {text}"
+        );
+        assert!(text.contains("[redacted]"));
+    }
+
+    #[test]
+    fn sources_without_declared_secrets_keep_plain_errors() {
+        let parser: BytesParser = Arc::new(|_| Ok(Vec::new()));
+        let manifest = builtin_manifest(
+            "test.plain-source",
+            "Plain Source",
+            "redaction test",
+            PluginCategory::Custom,
+            "http://127.0.0.1:1/plain",
+            60_000,
+            "auto-json",
+            "#ffffff",
+            10,
+        );
+        let source = HttpSource::new("http://127.0.0.1:1/plain", manifest, parser);
+        assert!(source.secret_values.is_empty());
+        assert_eq!(
+            HttpSource::redact_secret_values("url has sekret-x inside", &["sekret-x".to_string()]),
+            "url has [redacted] inside"
+        );
     }
 }
 

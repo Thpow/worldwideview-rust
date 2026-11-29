@@ -18,6 +18,7 @@ use crate::ercot::{
 };
 use crate::finra::parse_finra_short_volume;
 use crate::fred::parse_fred_series;
+use crate::gateio::parse_gateio_futures_positioning;
 use crate::gdelt::parse_gdelt_events;
 use crate::ieso::{
     parse_ieso_adequacy, parse_ieso_da_intertie_lmp, parse_ieso_da_zonal_price,
@@ -1142,6 +1143,20 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 IngestError::Malformed(format!("invalid Edge funding JSON: {error}"))
             })?;
             Ok(parse_edge_funding_arbitrage(
+                &payload, &plugin_id, &context, limit,
+            ))
+        }));
+    }
+
+    if format == "gateio-futures-positioning" {
+        let context = context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+            "gateio-futures-positioning sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes).map_err(|error| {
+                IngestError::Malformed(format!("invalid Gate.io futures JSON: {error}"))
+            })?;
+            Ok(parse_gateio_futures_positioning(
                 &payload, &plugin_id, &context, limit,
             ))
         }));

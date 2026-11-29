@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "gateio-futures-positioning",
+    "method": "GET",
+    "pollInterval": 30000,
+    "url": "https://api.gateio.ws/api/v4/futures/usdt/tickers"
+  },
+  "description": "Live Gate.io USDT-perpetual funding, basis, open interest, liquidity, price ranges, key levels, MSA, and cross-exchange derivatives positioning across high-turnover crypto markets.",
+  "format": "declarative",
+  "id": "earth.gateio-futures-positioning",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Gate.io Futures Positioning",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 30
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Singapore crypto derivatives market",
+    "anchorLatitude": 1.352,
+    "anchorLongitude": 103.819,
+    "assetClass": "crypto",
+    "correlationKeywords": [
+      "crypto",
+      "funding-rate",
+      "open-interest",
+      "perpetual-futures"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api.gateio.ws",
+    "license": "public exchange/market data API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.okx-crypto-swap-liquidity",
+      "earth.edge-funding-arbitrage",
+      "earth.edge-crypto-liquidations"
+    ],
+    "theme": "crypto",
+    "updateStrategy": "poll"
+  }
+}

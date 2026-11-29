@@ -2211,7 +2211,7 @@ async fn update_better_auth_api_key(
         let next = value
             .as_str()
             .ok_or_else(|| api_key_error(StatusCode::BAD_REQUEST, "INVALID_NAME_LENGTH"))?;
-        if next.is_empty() || next.len() > 32 {
+        if js_string_length(next) < 1 || js_string_length(next) > 32 {
             return Err(api_key_error(
                 StatusCode::BAD_REQUEST,
                 "INVALID_NAME_LENGTH",

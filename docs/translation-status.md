@@ -414,3 +414,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Corrected API-key update authentication to upstream getSessionFromCtx UNAUTHORIZED_SESSION semantics rather than sessionMiddleware shape.
 - Matched API-key update body schema validation before authentication, including numeric/nullable field types and server-only permission rejection.
 - Matched API-key list duplicate-query validation and sortDirection enum errors before session middleware.
+- Matched API-key update name length validation to JavaScript UTF-16 semantics.

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.sec.gov/news/speeches.rss"
+  },
+  "description": "US Securities and Exchange Commission chair, commissioner, and staff speeches plus public statements covering market structure, crypto, disclosure, enforcement priorities, and securities-rulemaking direction.",
+  "format": "declarative",
+  "id": "earth.sec-speeches-statements",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "SEC Speeches and Public Statements",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US Securities and Exchange Commission Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.029,
+    "assetClass": "equities",
+    "correlationKeywords": [
+      "SEC",
+      "speeches",
+      "market-structure",
+      "crypto",
+      "disclosure"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.sec.gov",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.sec-press-releases",
+      "earth.finra-rule-filings",
+      "earth.options-sp500-spy"
+    ],
+    "theme": "regulation",
+    "updateStrategy": "poll"
+  }
+}

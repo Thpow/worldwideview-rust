@@ -46,6 +46,7 @@ mod sec_edgar;
 mod sec_ftd;
 mod spp;
 pub mod support;
+pub mod synthetic;
 pub mod treasury;
 pub mod usgs;
 pub mod xml_feeds;
@@ -61,6 +62,7 @@ pub use external::{
 pub use iss::IssPositionSource;
 pub use scheduler::{spawn_source_polling, IngestScheduler, SourceRegistration};
 pub use support::HttpSource;
+pub use synthetic::SyntheticLoadSource;
 pub use usgs::UsgsEarthquakeSource;
 
 #[derive(Debug, thiserror::Error)]

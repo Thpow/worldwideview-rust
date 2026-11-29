@@ -66,6 +66,29 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         );
     }
 
+    let loadtest_entities = std::env::var("WWV_LOADTEST_ENTITIES").ok().and_then(|raw| {
+        match raw.trim().parse::<usize>() {
+            Ok(count) if count > 0 => Some(count),
+            _ => {
+                tracing::warn!("invalid WWV_LOADTEST_ENTITIES value: {raw}");
+                None
+            }
+        }
+    });
+    if let Some(count) = loadtest_entities {
+        // Registered disabled so the manifest appears in the catalog but
+        // `WWV_ENABLE_LIVE_INGEST` does not gate (or trigger) polling; the
+        // source is polled explicitly after state construction.
+        scheduler.register(
+            SourceRegistration::new(
+                wwv_ingest::SyntheticLoadSource::new(count),
+                Duration::from_secs(3600),
+            )
+            .with_enabled(false),
+        );
+        info!(count, "synthetic load-test source registered");
+    }
+
     let mut manifests = scheduler.manifests();
     manifests.push(borders_manifest());
     let mut state = AppState::new(manifests);
@@ -122,6 +145,19 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         info!("live ingestion enabled");
     } else {
         info!("live ingestion disabled; set WWV_ENABLE_LIVE_INGEST=true to enable public feed polling");
+    }
+
+    if let Some(count) = loadtest_entities {
+        wwv_ingest::spawn_source_polling(
+            SourceRegistration::new(
+                wwv_ingest::SyntheticLoadSource::new(count),
+                Duration::from_secs(3600),
+            ),
+            state.store.clone(),
+            state.bus.clone(),
+            std::sync::Arc::new(tokio::sync::Semaphore::new(1)),
+        );
+        info!(count, "synthetic load-test polling started");
     }
 
     let bind = std::env::var("WWV_BIND").unwrap_or_else(|_| "127.0.0.1:8080".into());

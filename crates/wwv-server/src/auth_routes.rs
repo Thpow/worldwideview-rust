@@ -60,6 +60,14 @@ fn validation_error(messages: Vec<String>) -> (StatusCode, Json<Value>) {
     )
 }
 
+fn js_date(value: chrono::DateTime<Utc>) -> Value {
+    Value::String(wwv_persistence::format_js_timestamp(&value))
+}
+
+fn js_date_option(value: Option<chrono::DateTime<Utc>>) -> Value {
+    value.map(js_date).unwrap_or(Value::Null)
+}
+
 fn optional_string(
     body: &serde_json::Map<String, Value>,
     key: &str,
@@ -953,12 +961,12 @@ async fn get_session(
             "id": details.id,
             "userId": details.user_id,
             "token": details.token,
-            "expiresAt": details.expires_at,
+            "expiresAt": js_date(details.expires_at),
             "ipAddress": details.ip_address,
             "userAgent": details.user_agent,
             "activeOrganizationId": details.active_organization_id,
-            "createdAt": details.created_at,
-            "updatedAt": details.updated_at,
+            "createdAt": js_date(details.created_at),
+            "updatedAt": js_date(details.updated_at),
         },
         "user": user,
     }))
@@ -1365,16 +1373,16 @@ fn api_key_json(row: &BetterAuthApiKey, plaintext_key: Option<&str>) -> Value {
     let mut value = json!({
         "id": row.id,
         "configId": row.config_id,
-        "createdAt": row.created_at,
-        "updatedAt": row.updated_at,
+        "createdAt": js_date(row.created_at),
+        "updatedAt": js_date(row.updated_at),
         "name": row.name,
         "prefix": row.prefix,
         "start": row.start,
         "enabled": row.enabled,
-        "expiresAt": row.expires_at,
+        "expiresAt": js_date_option(row.expires_at),
         "referenceId": row.reference_id.clone().or_else(|| row.user_id.clone()).or_else(|| row.organization_id.clone()),
-        "lastRefillAt": row.last_refill_at,
-        "lastRequest": row.last_request.or(row.last_used_at),
+        "lastRefillAt": js_date_option(row.last_refill_at),
+        "lastRequest": js_date_option(row.last_request.or(row.last_used_at)),
         "metadata": parse_json_field(row.metadata.as_deref()),
         "rateLimitMax": row.rate_limit_max,
         "rateLimitTimeWindow": row.rate_limit_time_window,
@@ -2280,7 +2288,7 @@ fn organization_json(
         "slug": slug,
         "logo": logo,
         "metadata": parsed_metadata,
-        "createdAt": created_at,
+        "createdAt": js_date(created_at),
     })
 }
 
@@ -2414,7 +2422,7 @@ async fn create_organization(
     }
     let mut organization =
         organization_json(id, name.into(), slug.into(), logo, metadata, Utc::now());
-    organization["members"] = json!([{ "id": member_id, "organizationId": organization["id"], "userId": user, "role": "owner", "createdAt": Utc::now() }]);
+    organization["members"] = json!([{ "id": member_id, "organizationId": organization["id"], "userId": user, "role": "owner", "createdAt": js_date(Utc::now()) }]);
     Ok(Json(organization))
 }
 
@@ -2765,7 +2773,7 @@ async fn organization_members_json(
         .into_iter()
         .map(|(id, org, user, role, created, name, email, image)| {
             json!({
-                "id":id,"organizationId":org,"userId":user,"role":role,"createdAt":created,
+                "id":id,"organizationId":org,"userId":user,"role":role,"createdAt":js_date(created),
                 "user":{"id":user,"name":name,"email":email,"image":image}
             })
         })
@@ -3343,7 +3351,7 @@ async fn leave_organization(
         "organizationId":member_org,
         "userId":member_user,
         "role":role,
-        "createdAt":created,
+        "createdAt":js_date(created),
         "user":{"id":member_user,"name":name,"email":email,"image":image}
     })))
 }
@@ -3365,7 +3373,7 @@ fn invitation_json(row: InvitationRow) -> Value {
         "email": row.2,
         "role": row.3,
         "status": row.4,
-        "expiresAt": row.5,
+        "expiresAt": js_date(row.5),
         "inviterId": row.6,
     })
 }
@@ -3923,7 +3931,7 @@ async fn accept_invitation(
     invitation["status"] = json!("accepted");
     Ok(Json(json!({
         "invitation":invitation,
-        "member":{"id":member_id,"organizationId":row.1,"userId":user_id,"role":row.3,"createdAt":created_at}
+        "member":{"id":member_id,"organizationId":row.1,"userId":user_id,"role":row.3,"createdAt":js_date(created_at)}
     })))
 }
 
@@ -4018,7 +4026,7 @@ async fn get_active_member(
     let row: Option<(String, String, String, String, chrono::DateTime<Utc>)> = sqlx::query_as(r#"SELECT id,"organizationId","userId",role,"createdAt" FROM member WHERE "organizationId"=$1 AND "userId"=$2"#)
         .bind(&organization_id).bind(&user_id).fetch_optional(db.pool()).await
         .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "MEMBER_LOOKUP_FAILED", &err.to_string()))?;
-    Ok(Json(row.map(|(id, org, user, role, created)| json!({"id":id,"organizationId":org,"userId":user,"role":role,"createdAt":created})).unwrap_or(Value::Null)))
+    Ok(Json(row.map(|(id, org, user, role, created)| json!({"id":id,"organizationId":org,"userId":user,"role":role,"createdAt":js_date(created)})).unwrap_or(Value::Null)))
 }
 
 fn organization_role_statements(role: &str) -> &'static [(&'static str, &'static [&'static str])] {
@@ -4301,7 +4309,7 @@ async fn remove_member(
             .ok();
     }
     Ok(Json(
-        json!({"member":{"id":member_id,"organizationId":member_org,"userId":member_user,"role":member_role,"createdAt":member_created}}),
+        json!({"member":{"id":member_id,"organizationId":member_org,"userId":member_user,"role":member_role,"createdAt":js_date(member_created)}}),
     ))
 }
 
@@ -4438,7 +4446,7 @@ async fn update_member_role(
             )
         })?;
     Ok(Json(
-        json!({"id":member_id,"organizationId":organization_id,"userId":target_user_before,"role":new_role,"createdAt":created}),
+        json!({"id":member_id,"organizationId":organization_id,"userId":target_user_before,"role":new_role,"createdAt":js_date(created)}),
     ))
 }
 
@@ -4459,7 +4467,7 @@ fn admin_user_json(
 ) -> Value {
     json!({
         "id":row.0,"name":row.1,"email":row.2,"emailVerified":row.3,"image":row.4,"role":row.5,
-        "banned":row.6,"banReason":row.7,"banExpires":row.8,"createdAt":row.9,"updatedAt":row.10
+        "banned":row.6,"banReason":row.7,"banExpires":js_date_option(row.8),"createdAt":js_date(row.9),"updatedAt":js_date(row.10)
     })
 }
 
@@ -5078,7 +5086,7 @@ async fn admin_list_user_sessions(
         r#"SELECT id,"userId",token,"expiresAt","ipAddress","userAgent","impersonatedBy","createdAt","updatedAt" FROM session WHERE "userId"=$1 ORDER BY "createdAt" DESC"#,
     ).bind(user_id).fetch_all(db.pool()).await
         .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "SESSION_LIST_FAILED", &err.to_string()))?;
-    let sessions: Vec<Value> = rows.into_iter().map(|row| json!({"id":row.0,"userId":row.1,"token":row.2,"expiresAt":row.3,"ipAddress":row.4,"userAgent":row.5,"impersonatedBy":row.6,"createdAt":row.7,"updatedAt":row.8})).collect();
+    let sessions: Vec<Value> = rows.into_iter().map(|row| json!({"id":row.0,"userId":row.1,"token":row.2,"expiresAt":js_date(row.3),"ipAddress":row.4,"userAgent":row.5,"impersonatedBy":row.6,"createdAt":js_date(row.7),"updatedAt":js_date(row.8)})).collect();
     Ok(Json(json!({"sessions":sessions})))
 }
 
@@ -6049,7 +6057,7 @@ async fn list_sessions(
     let sessions: Vec<Value> = rows
         .into_iter()
         .map(|row| {
-            json!({"id":row.0,"userId":row.1,"token":row.2,"expiresAt":row.3,"ipAddress":row.4,"userAgent":row.5,"activeOrganizationId":row.6,"createdAt":row.7,"updatedAt":row.8})
+            json!({"id":row.0,"userId":row.1,"token":row.2,"expiresAt":js_date(row.3),"ipAddress":row.4,"userAgent":row.5,"activeOrganizationId":row.6,"createdAt":js_date(row.7),"updatedAt":js_date(row.8)})
         })
         .collect();
     Ok(Json(Value::Array(sessions)))
@@ -6583,7 +6591,7 @@ async fn admin_impersonate_user(
             })?,
         );
     }
-    let session = json!({"id":session_id,"userId":target_id,"token":token,"expiresAt":expires,"impersonatedBy":actor_id});
+    let session = json!({"id":session_id,"userId":target_id,"token":token,"expiresAt":js_date(expires),"impersonatedBy":actor_id});
     Ok((
         response_headers,
         Json(json!({"session":session,"user":admin_user_json(&target)})),
@@ -6783,7 +6791,7 @@ async fn list_accounts(
         .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "ACCOUNT_LIST_FAILED", &err.to_string()))?;
     let accounts: Vec<Value> = rows.into_iter().map(|row| {
         let scopes: Vec<&str> = row.4.as_deref().unwrap_or_default().split(',').filter(|part| !part.is_empty()).collect();
-        json!({"id":row.0,"userId":row.1,"accountId":row.2,"providerId":row.3,"scopes":scopes,"createdAt":row.5,"updatedAt":row.6})
+        json!({"id":row.0,"userId":row.1,"accountId":row.2,"providerId":row.3,"scopes":scopes,"createdAt":js_date(row.5),"updatedAt":js_date(row.6)})
     }).collect();
     Ok(Json(Value::Array(accounts)))
 }

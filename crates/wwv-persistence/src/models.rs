@@ -20,7 +20,7 @@ pub struct Favorite {
     #[serde(rename = "pluginName")]
     pub plugin_name: String,
     #[sqlx(rename = "lastSeen")]
-    #[serde(rename = "lastSeen")]
+    #[serde(rename = "lastSeen", with = "crate::serde_millis::datetime")]
     pub last_seen: DateTime<Utc>,
     #[sqlx(rename = "userId")]
     #[serde(rename = "userId")]
@@ -141,10 +141,10 @@ pub struct InstalledPlugin {
     pub config: String,
     pub enabled: bool,
     #[sqlx(rename = "installedAt")]
-    #[serde(rename = "installedAt")]
+    #[serde(rename = "installedAt", with = "crate::serde_millis::datetime")]
     pub installed_at: DateTime<Utc>,
     #[sqlx(rename = "updatedAt")]
-    #[serde(rename = "updatedAt")]
+    #[serde(rename = "updatedAt", with = "crate::serde_millis::datetime")]
     pub updated_at: DateTime<Utc>,
 }
 
@@ -208,10 +208,10 @@ pub struct AlertRule {
     pub condition: serde_json::Value,
     pub enabled: bool,
     #[sqlx(rename = "createdAt")]
-    #[serde(rename = "createdAt")]
+    #[serde(rename = "createdAt", with = "crate::serde_millis::datetime")]
     pub created_at: DateTime<Utc>,
     #[sqlx(rename = "updatedAt")]
-    #[serde(rename = "updatedAt")]
+    #[serde(rename = "updatedAt", with = "crate::serde_millis::datetime")]
     pub updated_at: DateTime<Utc>,
 }
 
@@ -315,7 +315,7 @@ pub struct AlertEvent {
     pub entity_id: Option<String>,
     pub summary: String,
     #[sqlx(rename = "matchedAt")]
-    #[serde(rename = "matchedAt")]
+    #[serde(rename = "matchedAt", with = "crate::serde_millis::datetime")]
     pub matched_at: DateTime<Utc>,
 }
 

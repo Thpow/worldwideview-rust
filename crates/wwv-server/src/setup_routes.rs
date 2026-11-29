@@ -184,7 +184,13 @@ async fn create_admin(
     };
     let created = wwv_persistence::create_initial_admin_user(pool, name, email, password, role)
         .await
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, &err.to_string()))?;
+        .map_err(|err| {
+            tracing::error!(error = %err, "initial admin user creation failed");
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "Failed to create admin account",
+            )
+        })?;
     if !created {
         return Err(error(
             StatusCode::BAD_REQUEST,
@@ -214,7 +220,10 @@ async fn ensure_admin(
     match wwv_persistence::seed_initial_admin(pool, &email, &password, role).await {
         Ok(true) => Ok(Json(json!({"seeded":true,"email":email}))),
         Ok(false) => Ok(Json(json!({"seeded":false,"skipped":true}))),
-        Err(err) => Ok(Json(json!({"seeded":false,"error":err.to_string()}))),
+        Err(err) => {
+            tracing::error!(error = %err, "initial admin seed failed");
+            Ok(Json(json!({"seeded":false,"error":"Admin seeding failed"})))
+        }
     }
 }
 

@@ -44,7 +44,25 @@ pub fn parse_coinbase_spot_liquidity(
             let base = product.split('-').next()?.to_owned();
             if matches!(
                 base.as_str(),
-                "EUR" | "GBP" | "JPY" | "CAD" | "AUD" | "CHF" | "USD" | "USDC" | "USDT" | "DAI"
+                "EUR"
+                    | "GBP"
+                    | "JPY"
+                    | "CAD"
+                    | "AUD"
+                    | "CHF"
+                    | "USD"
+                    | "USDC"
+                    | "USDT"
+                    | "DAI"
+                    | "EURC"
+                    | "PYUSD"
+                    | "USDL"
+                    | "USDG"
+                    | "GUSD"
+                    | "TUSD"
+                    | "USDP"
+                    | "FDUSD"
+                    | "USDD"
             ) {
                 return None;
             }

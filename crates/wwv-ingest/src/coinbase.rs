@@ -168,9 +168,6 @@ pub fn parse_coinbase_spot_liquidity(
         properties.insert(
             "correlationKeys".into(),
             json!([
-                "crypto",
-                "spot-liquidity",
-                "market-microstructure",
                 "exchange:coinbase",
                 format!("asset:{}", base.to_ascii_lowercase()),
                 format!("ticker:{}", base.to_ascii_lowercase())

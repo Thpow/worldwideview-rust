@@ -5481,6 +5481,26 @@ NEWS_AND_TRADING_SOURCES.extend([
     for series,name,anchor,latitude,longitude,theme,color,keywords in REGIONAL_ACTIVITY_DETAIL_SPECS
 ])
 
+GROWTH_CREDIT_ACTIVITY_SPECS = [
+    ("PANDI","FRED Chicago Fed Production and Income Activity","Chicago Fed District",41.878,-87.630,"national-production-income","#a78bfa",["Chicago-Fed","CFNAI","production","income","growth"]),
+    ("EUANDH","FRED Chicago Fed Employment Unemployment and Hours Activity","Chicago Fed District",41.878,-87.630,"national-employment-activity","#38bdf8",["Chicago-Fed","CFNAI","employment","hours","labor-market"]),
+    ("CANDH","FRED Chicago Fed Consumption and Housing Activity","Chicago Fed District",41.878,-87.630,"national-consumption-housing","#f59e0b",["Chicago-Fed","CFNAI","consumption","housing","growth"]),
+    ("SOANDI","FRED Chicago Fed Sales Orders and Inventories Activity","Chicago Fed District",41.878,-87.630,"national-orders-inventories","#22c55e",["Chicago-Fed","CFNAI","orders","inventories","growth"]),
+    ("USSLIND","FRED US Leading Index","Federal Reserve Washington DC",38.895,-77.036,"leading-index","#facc15",["leading-index","growth","recession-signal","macro"]),
+    ("TEMPHELPS","FRED Temporary Help Services Employment","Federal Reserve Washington DC",38.895,-77.036,"temporary-help-employment","#38bdf8",["temporary-help","employment","labor-market","leading-indicator"]),
+    ("LNS11300060","FRED Labor Force Participation Rate","Federal Reserve Washington DC",38.895,-77.036,"labor-force-participation","#60a5fa",["labor-force-participation","employment","labor-market","macro"]),
+    ("T1YFF","FRED 1-Year Treasury Minus Fed Funds Yield Spread","Federal Reserve Washington DC",38.895,-77.036,"front-end-yield-spread","#facc15",["yield-curve","Treasury","Fed-funds","interest-rates","recession-signal"]),
+    ("T5YFF","FRED 5-Year Treasury Minus Fed Funds Yield Spread","Federal Reserve Washington DC",38.895,-77.036,"belly-yield-spread","#fde047",["yield-curve","Treasury","Fed-funds","interest-rates","recession-signal"]),
+    ("BAA10Y","FRED Moody's Baa Corporate Bond Minus 10-Year Treasury Yield","Federal Reserve Washington DC",38.895,-77.036,"baa-credit-spread","#ef4444",["credit-spreads","corporate-bonds","Baa","risk-premium","credit"]),
+    ("BAAFFM","FRED Moody's Baa Corporate Bond Minus Fed Funds Spread","Federal Reserve Washington DC",38.895,-77.036,"baa-policy-spread","#f87171",["credit-spreads","corporate-bonds","Baa","Fed-funds","credit"]),
+    ("AAAFFM","FRED Moody's Aaa Corporate Bond Minus Fed Funds Spread","Federal Reserve Washington DC",38.895,-77.036,"aaa-policy-spread","#fb7185",["credit-spreads","corporate-bonds","Aaa","Fed-funds","credit"]),
+]
+GROWTH_CREDIT_RELATED=["earth.fred-cfnai","earth.fred-payems","earth.fred-unrate","earth.fred-umcsent","earth.fred-nfci","earth.fred-recprousm156n"]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(series,name,theme,"macro",keywords+["trading-signal"],GROWTH_CREDIT_RELATED,anchor_label=anchor,latitude=latitude,longitude=longitude,color=color)
+    for series,name,anchor,latitude,longitude,theme,color,keywords in GROWTH_CREDIT_ACTIVITY_SPECS
+])
+
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

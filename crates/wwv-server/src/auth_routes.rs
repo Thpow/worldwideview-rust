@@ -565,11 +565,6 @@ async fn sign_up_email(
     Json(raw_body): Json<Value>,
 ) -> Result<Response, (StatusCode, Json<Value>)> {
     let body = parse_email_credentials(&raw_body, true)?;
-    if let Some(callback_url) = body.callback_url.as_deref() {
-        if !trusted_callback_url(&headers, callback_url) {
-            return Err(invalid_callback_error());
-        }
-    }
     if resolve_server_edition() == wwv_core::Edition::Demo {
         return Err(error(
             StatusCode::BAD_REQUEST,

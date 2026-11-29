@@ -448,6 +448,423 @@ pub fn parse_aemo_dispatchis(
     entities
 }
 
+fn numeric_series(
+    rows: &[(DateTime<Utc>, csv::StringRecord)],
+    index: usize,
+) -> Vec<(DateTime<Utc>, f64)> {
+    rows.iter()
+        .filter_map(|(timestamp, row)| number(row, index).map(|value| (*timestamp, value)))
+        .collect()
+}
+
+fn forward_curve_points(series: &[(DateTime<Utc>, f64)], count: usize) -> Vec<Value> {
+    series
+        .iter()
+        .take(count)
+        .map(|(timestamp, value)| json!({"timestamp": timestamp.to_rfc3339(), "value": value}))
+        .collect()
+}
+
+fn max_abs_ramp(series: &[(DateTime<Utc>, f64)]) -> Option<f64> {
+    series
+        .windows(2)
+        .map(|window| (window[1].1 - window[0].1).abs())
+        .max_by(|left, right| left.partial_cmp(right).unwrap_or(std::cmp::Ordering::Equal))
+}
+
+fn predispatch_directional_limit(
+    flow: f64,
+    export_limit: Option<f64>,
+    import_limit: Option<f64>,
+) -> Option<f64> {
+    let same_direction = [export_limit, import_limit]
+        .into_iter()
+        .flatten()
+        .filter(|limit| {
+            if flow > 0.0 {
+                *limit >= 0.0
+            } else if flow < 0.0 {
+                *limit <= 0.0
+            } else {
+                true
+            }
+        })
+        .map(f64::abs)
+        .filter(|limit| *limit != 0.0)
+        .collect::<Vec<_>>();
+    same_direction
+        .into_iter()
+        .min_by(|left, right| left.partial_cmp(right).unwrap_or(std::cmp::Ordering::Equal))
+        .or_else(|| {
+            if flow >= 0.0 {
+                export_limit.map(f64::abs)
+            } else {
+                import_limit.map(f64::abs)
+            }
+        })
+}
+
+pub fn parse_aemo_predispatch(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let mut reader = csv::ReaderBuilder::new()
+        .has_headers(false)
+        .flexible(true)
+        .from_reader(bytes);
+    let mut prices: HashMap<String, Vec<(DateTime<Utc>, csv::StringRecord)>> = HashMap::new();
+    let mut solutions: HashMap<String, Vec<(DateTime<Utc>, csv::StringRecord)>> = HashMap::new();
+    let mut links: HashMap<String, Vec<(DateTime<Utc>, csv::StringRecord)>> = HashMap::new();
+    for row in reader.records().map_while(Result::ok) {
+        if row.get(0) != Some("D") || row.get(1) != Some("PREDISPATCH") {
+            continue;
+        }
+        let timestamp_index = match row.get(2) {
+            Some("REGION_PRICES") => 28,
+            Some("REGION_SOLUTION") => 66,
+            Some("INTERCONNECTOR_SOLN") => 15,
+            _ => continue,
+        };
+        let Some(timestamp) = nem_timestamp(text(&row, timestamp_index)) else {
+            continue;
+        };
+        match row.get(2) {
+            Some("REGION_PRICES") => {
+                if let Some(region) = text(&row, 6) {
+                    prices.entry(region).or_default().push((timestamp, row));
+                }
+            }
+            Some("REGION_SOLUTION") => {
+                if let Some(region) = text(&row, 6) {
+                    solutions.entry(region).or_default().push((timestamp, row));
+                }
+            }
+            Some("INTERCONNECTOR_SOLN") => {
+                if let Some(id) = text(&row, 6) {
+                    links.entry(id).or_default().push((timestamp, row));
+                }
+            }
+            _ => {}
+        }
+    }
+
+    let mut entities = Vec::new();
+    let mut regions = prices.keys().cloned().collect::<Vec<_>>();
+    regions.sort();
+    for region in regions {
+        if entities.len() >= limit {
+            break;
+        }
+        let Some(price_rows) = prices.get_mut(&region) else {
+            continue;
+        };
+        price_rows.sort_by_key(|(timestamp, _)| *timestamp);
+        let price_series = numeric_series(price_rows, 9);
+        if price_series.len() < 2 {
+            continue;
+        }
+        let first_price = price_series[0].1;
+        let peak = price_series
+            .iter()
+            .map(|(_, value)| *value)
+            .fold(f64::NEG_INFINITY, f64::max);
+        let trough = price_series
+            .iter()
+            .map(|(_, value)| *value)
+            .fold(f64::INFINITY, f64::min);
+        let average =
+            price_series.iter().map(|(_, value)| value).sum::<f64>() / price_series.len() as f64;
+        let spread = peak - trough;
+        let ramp = max_abs_ramp(&price_series);
+        let negative_periods = price_series
+            .iter()
+            .filter(|(_, value)| *value < 0.0)
+            .count();
+        let horizon_end = price_series.last().map(|(timestamp, _)| *timestamp);
+        let state = if negative_periods > 0 {
+            "negative-forward-prices"
+        } else if peak >= 300.0 {
+            "forward-scarcity-spike"
+        } else if ramp.is_some_and(|value| value >= 50.0) || spread >= 100.0 {
+            "volatile-forward-curve"
+        } else if peak >= 100.0 {
+            "elevated-forward-prices"
+        } else {
+            "normal-forward-curve"
+        };
+
+        let mut solution_stats = serde_json::Map::new();
+        if let Some(solution_rows) = solutions.get_mut(&region) {
+            solution_rows.sort_by_key(|(timestamp, _)| *timestamp);
+            let demand = numeric_series(solution_rows, 9);
+            let generation = numeric_series(solution_rows, 10);
+            let renewable = solution_rows
+                .iter()
+                .filter_map(|(timestamp, row)| {
+                    let solar = number(row, 111);
+                    let wind = number(row, 112);
+                    solar
+                        .zip(wind)
+                        .map(|(solar, wind)| solar + wind)
+                        .or(solar)
+                        .or(wind)
+                        .map(|value| (*timestamp, value))
+                })
+                .collect::<Vec<_>>();
+            let storage_generation = numeric_series(solution_rows, 127);
+            let storage_load = numeric_series(solution_rows, 128);
+            let net_interchange = numeric_series(solution_rows, 15);
+            let peak_demand = demand.iter().max_by(|left, right| {
+                left.1
+                    .partial_cmp(&right.1)
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            let margins = demand
+                .iter()
+                .filter_map(|(timestamp, demand_value)| {
+                    generation
+                        .iter()
+                        .find(|(generation_time, _)| generation_time == timestamp)
+                        .map(|(_, generation_value)| (*timestamp, generation_value - demand_value))
+                })
+                .collect::<Vec<_>>();
+            let tightest_margin = margins.iter().min_by(|left, right| {
+                left.1
+                    .partial_cmp(&right.1)
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            let max_renewable_share = renewable
+                .iter()
+                .filter_map(|(timestamp, renewable_value)| {
+                    demand
+                        .iter()
+                        .find(|(demand_time, _)| demand_time == timestamp)
+                        .and_then(|(_, demand_value)| {
+                            (*demand_value != 0.0).then_some(renewable_value / demand_value)
+                        })
+                })
+                .max_by(|left, right| left.partial_cmp(right).unwrap_or(std::cmp::Ordering::Equal));
+            solution_stats.insert(
+                "forwardDemandCurve".into(),
+                json!(forward_curve_points(&demand, usize::MAX)),
+            );
+            solution_stats.insert(
+                "peakForwardDemandMw".into(),
+                json!(peak_demand.map(|(_, value)| *value)),
+            );
+            solution_stats.insert(
+                "peakForwardDemandTime".into(),
+                json!(peak_demand.map(|(timestamp, _)| timestamp.to_rfc3339())),
+            );
+            solution_stats.insert(
+                "minimumForwardSupplyMarginMw".into(),
+                json!(tightest_margin.map(|(_, value)| *value)),
+            );
+            solution_stats.insert(
+                "minimumForwardSupplyMarginTime".into(),
+                json!(tightest_margin.map(|(timestamp, _)| timestamp.to_rfc3339())),
+            );
+            solution_stats.insert(
+                "maximumForwardRenewableShare".into(),
+                json!(max_renewable_share),
+            );
+            solution_stats.insert(
+                "firstNetInterchangeMw".into(),
+                json!(net_interchange.first().map(|(_, value)| *value)),
+            );
+            solution_stats.insert(
+                "firstStorageGenerationMw".into(),
+                json!(storage_generation.first().map(|(_, value)| *value)),
+            );
+            solution_stats.insert(
+                "firstStorageLoadMw".into(),
+                json!(storage_load.first().map(|(_, value)| *value)),
+            );
+        }
+
+        let timestamp = price_series[0].0;
+        let (location, lat, lon) = region_profile(&region);
+        let mut entity = entity_with_context(
+            format!("aemo-predispatch-region-{}", slug(&region)),
+            plugin_id,
+            context,
+            timestamp,
+            format!("AEMO {region} Predispatch Power Curve"),
+        );
+        entity.latitude = lat;
+        entity.longitude = lon;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-markets"));
+        properties.insert(
+            "market".into(),
+            json!("AEMO NEM predispatch forward power prices"),
+        );
+        properties.insert("regionId".into(), json!(region));
+        properties.insert("locationName".into(), json!(location));
+        properties.insert("firstForwardPriceAudMwh".into(), json!(first_price));
+        properties.insert("averageForwardPriceAudMwh".into(), json!(average));
+        properties.insert("peakForwardPriceAudMwh".into(), json!(peak));
+        properties.insert("troughForwardPriceAudMwh".into(), json!(trough));
+        properties.insert("forwardPriceSpreadAudMwh".into(), json!(spread));
+        properties.insert("maximumForwardRampAudMwh".into(), json!(ramp));
+        properties.insert(
+            "negativeForwardPricePeriods".into(),
+            json!(negative_periods),
+        );
+        properties.insert("forwardPeriodCount".into(), json!(price_series.len()));
+        properties.insert(
+            "forecastHorizonEnd".into(),
+            json!(horizon_end.map(|timestamp| timestamp.to_rfc3339())),
+        );
+        properties.insert(
+            "forwardPriceCurve".into(),
+            json!(forward_curve_points(&price_series, usize::MAX)),
+        );
+        properties.insert("forwardCurveState".into(), json!(state));
+        properties.insert("keyLevels".into(), json!([{"type":"forward-support","label":"Predispatch trough price","value":trough,"unit":"AUD/MWh"},{"type":"forward-resistance","label":"Predispatch peak price","value":peak,"unit":"AUD/MWh"},{"type":"forward-midpoint","label":"Predispatch midpoint","value":(peak+trough)/2.0,"unit":"AUD/MWh"},{"type":"forward-average","label":"Predispatch average price","value":average,"unit":"AUD/MWh"}]));
+        for (key, value) in solution_stats {
+            properties.insert(key, value);
+        }
+        properties.insert("marketStructureAnalysis".into(), json!({"alias":"MSA","scope":"AEMO half-hour predispatch forward power curve","trendState":state,"supportLevel":trough,"resistanceLevel":peak,"midpoint":(peak+trough)/2.0,"averageForwardPrice":average,"maximumRamp":ramp,"interpretation":"Predispatch curves expose forward scarcity pricing, renewable-driven troughs, evening ramps, and interconnector congestion before spot prices clear."}));
+        properties.insert("timestampMeaning".into(), json!("AEMO predispatch timestamps use fixed National Electricity Market time (UTC+10) and are converted to UTC; entity timestamps mark the first forward period."));
+        properties.insert("locationType".into(), json!("power-forward-price-curve"));
+        properties.insert("isEventLocation".into(), json!(false));
+        insert_power_correlations(&mut properties, &format!("region:{}", slug(&region)));
+        entity.properties = properties;
+        entities.push(entity);
+    }
+
+    let mut interconnector_ids = links.keys().cloned().collect::<Vec<_>>();
+    interconnector_ids.sort();
+    for id in interconnector_ids {
+        if entities.len() >= limit {
+            break;
+        }
+        let Some(rows) = links.get_mut(&id) else {
+            continue;
+        };
+        rows.sort_by_key(|(timestamp, _)| *timestamp);
+        let flows = rows
+            .iter()
+            .filter_map(|(timestamp, row)| {
+                number(row, 10)
+                    .or_else(|| number(row, 9))
+                    .map(|value| (*timestamp, value, number(row, 16), number(row, 17)))
+            })
+            .collect::<Vec<_>>();
+        if flows.len() < 2 {
+            continue;
+        }
+        let first_flow = flows[0].1;
+        let utilization_rows = flows
+            .iter()
+            .filter_map(|(timestamp, flow, export_limit, import_limit)| {
+                let directional_limit =
+                    predispatch_directional_limit(*flow, *export_limit, *import_limit);
+                directional_limit.and_then(|limit| {
+                    (limit != 0.0).then_some((*timestamp, flow.abs() / limit, limit))
+                })
+            })
+            .collect::<Vec<_>>();
+        let max_utilization = utilization_rows.iter().max_by(|left, right| {
+            left.1
+                .partial_cmp(&right.1)
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
+        let constrained_periods = utilization_rows
+            .iter()
+            .filter(|(_, utilization, _)| *utilization >= 0.8)
+            .count();
+        let violation_periods = rows
+            .iter()
+            .filter(|(_, row)| number(row, 13).is_some_and(|value| value != 0.0))
+            .count();
+        let marginal_values = numeric_series(rows, 12);
+        let max_marginal_value = marginal_values
+            .iter()
+            .map(|(_, value)| *value)
+            .max_by(|left, right| left.partial_cmp(right).unwrap_or(std::cmp::Ordering::Equal));
+        let state = if violation_periods > 0 {
+            "forward-interconnector-violations"
+        } else if max_utilization.is_some_and(|(_, utilization, _)| *utilization >= 0.95) {
+            "forward-interconnector-binding"
+        } else if constrained_periods > 0 {
+            "forward-interconnector-congestion"
+        } else {
+            "normal-forward-interconnector"
+        };
+        let timestamp = flows[0].0;
+        let horizon_end = flows.last().map(|(timestamp, _, _, _)| *timestamp);
+        let directional_limit = max_utilization.map(|(_, _, limit)| limit);
+        let (location, lat, lon) = interconnector_profile(&id);
+        let mut entity = entity_with_context(
+            format!("aemo-predispatch-interconnector-{}", slug(&id)),
+            plugin_id,
+            context,
+            timestamp,
+            format!("AEMO {id} Predispatch Transfer Constraint"),
+        );
+        entity.latitude = lat;
+        entity.longitude = lon;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-markets"));
+        properties.insert(
+            "market".into(),
+            json!("AEMO NEM predispatch interconnector constraints"),
+        );
+        properties.insert("interconnectorId".into(), json!(id));
+        properties.insert("locationName".into(), json!(location));
+        properties.insert("firstForwardFlowMw".into(), json!(first_flow));
+        properties.insert(
+            "maximumForwardLimitUtilization".into(),
+            json!(max_utilization.map(|(_, utilization, _)| utilization)),
+        );
+        properties.insert("maximumDirectionalLimitMw".into(), json!(directional_limit));
+        properties.insert(
+            "maximumConstraintMarginalValueAudMwh".into(),
+            json!(max_marginal_value),
+        );
+        properties.insert(
+            "forwardConstrainedPeriods".into(),
+            json!(constrained_periods),
+        );
+        properties.insert("forwardViolationPeriods".into(), json!(violation_periods));
+        properties.insert("forwardPeriodCount".into(), json!(flows.len()));
+        properties.insert(
+            "forecastHorizonEnd".into(),
+            json!(horizon_end.map(|timestamp| timestamp.to_rfc3339())),
+        );
+        properties.insert(
+            "forwardFlowCurve".into(),
+            json!(forward_curve_points(
+                &flows
+                    .iter()
+                    .map(|(timestamp, flow, _, _)| (*timestamp, *flow))
+                    .collect::<Vec<_>>(),
+                usize::MAX
+            )),
+        );
+        properties.insert("forwardCongestionState".into(), json!(state));
+        properties.insert("keyLevels".into(), json!([{"type":"zero-flow","label":"Zero-flow boundary","value":0.0,"unit":"MW"},{"type":"first-forward-flow","label":"First forward flow","value":first_flow,"unit":"MW"},{"type":"directional-limit","label":"Maximum directional transfer limit","value":directional_limit,"unit":"MW"},{"type":"marginal-value","label":"Maximum forward congestion value","value":max_marginal_value,"unit":"AUD/MWh"}]));
+        properties.insert("marketStructureAnalysis".into(), json!({"alias":"MSA","scope":"AEMO half-hour predispatch interconnector congestion","trendState":state,"supportLevel":0.0,"resistanceLevel":directional_limit,"maximumLimitUtilization":max_utilization.map(|(_, utilization, _)| utilization),"interpretation":"Forward interconnector utilization and marginal values show when transmission constraints will separate regional power prices and cap arbitrage flows."}));
+        properties.insert("timestampMeaning".into(), json!("AEMO predispatch timestamps use fixed National Electricity Market time (UTC+10) and are converted to UTC; entity timestamps mark the first forward period."));
+        properties.insert(
+            "locationType".into(),
+            json!("power-forward-interconnector-constraint"),
+        );
+        properties.insert("isEventLocation".into(), json!(false));
+        insert_power_correlations(&mut properties, &format!("interconnector:{}", slug(&id)));
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -462,6 +879,40 @@ mod tests {
             keywords: vec![],
             related_layers: vec![],
         }
+    }
+
+    #[test]
+    fn parses_aemo_predispatch_forward_curves_and_constraints() {
+        let data =
+            br#"D,PREDISPATCH,REGION_PRICES,,,,NSW1,,,50,,,,,,,,,,,,,,,,,,,2026/11/29 11:30:00
+D,PREDISPATCH,REGION_PRICES,,,,NSW1,,,320,,,,,,,,,,,,,,,,,,,2026/11/29 12:00:00
+D,PREDISPATCH,INTERCONNECTOR_SOLN,,,,NSW1-QLD1,,,,100,,20,0,,2026/11/29 11:30:00,200,-220
+D,PREDISPATCH,INTERCONNECTOR_SOLN,,,,NSW1-QLD1,,,,-533,,45,0,,2026/11/29 12:00:00,-533,-808
+"#;
+        let entities = parse_aemo_predispatch(data, "test", &ctx(), 10);
+        assert_eq!(entities.len(), 2);
+        let region = entities
+            .iter()
+            .find(|entity| entity.properties.get("regionId") == Some(&json!("NSW1")))
+            .unwrap();
+        assert_eq!(region.timestamp.to_rfc3339(), "2026-11-29T01:30:00+00:00");
+        assert_eq!(region.properties["peakForwardPriceAudMwh"], json!(320.0));
+        assert_eq!(
+            region.properties["forwardCurveState"],
+            json!("forward-scarcity-spike")
+        );
+        let link = entities
+            .iter()
+            .find(|entity| entity.properties.get("interconnectorId") == Some(&json!("NSW1-QLD1")))
+            .unwrap();
+        assert_eq!(
+            link.properties["maximumForwardLimitUtilization"],
+            json!(1.0)
+        );
+        assert_eq!(
+            link.properties["forwardCongestionState"],
+            json!("forward-interconnector-binding")
+        );
     }
 
     #[test]

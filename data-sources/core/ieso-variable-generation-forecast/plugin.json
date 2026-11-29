@@ -1,0 +1,68 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "ieso-variable-generation-forecast",
+    "headers": {
+      "accept": "application/xml,text/xml,*/*",
+      "user-agent": "WorldWideView-Rust/0.1"
+    },
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://reports-public.ieso.ca/public/VGForecastSummary/PUB_VGForecastSummary.xml"
+  },
+  "description": "Official IESO hourly wind and solar generation forecasts by market participant/embedded organization type and Ontario zone with peak timing, 24-hour energy, ramp risk, forecast key levels, and market-structure analysis for power and gas trading.",
+  "format": "declarative",
+  "id": "earth.ieso-variable-generation-forecast",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "IESO Ontario Wind Solar Forecast",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 40
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "IESO system operations",
+    "anchorLatitude": 43.653,
+    "anchorLongitude": -79.383,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "wind",
+      "solar",
+      "renewables",
+      "forecast",
+      "ontario",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://reports-public.ieso.ca/public/VGForecastSummary/",
+    "license": "IESO public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.ieso-generation-fuel-mix",
+      "earth.ieso-ontario-zonal-power-prices",
+      "earth.ieso-realtime-intertie-lmp",
+      "earth.eia-weekly-natural-gas-storage"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

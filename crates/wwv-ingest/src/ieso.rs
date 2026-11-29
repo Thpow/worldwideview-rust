@@ -867,6 +867,264 @@ pub fn parse_ieso_rt_intertie_lmp(
     entities
 }
 
+fn fixed_est_naive_timestamp(naive: chrono::NaiveDateTime) -> Option<DateTime<Utc>> {
+    let eastern_standard = FixedOffset::west_opt(5 * 60 * 60)?;
+    Some(
+        eastern_standard
+            .from_local_datetime(&naive)
+            .single()?
+            .with_timezone(&Utc),
+    )
+}
+
+fn ieso_forecast_zone_profile(zone: &str) -> (&str, f64, f64) {
+    match zone {
+        "BRUCE" => ("Bruce", 44.317, -81.600),
+        "EAST" => ("Eastern Ontario", 44.231, -76.486),
+        "ESSA" => ("Essa / Barrie", 44.389, -79.690),
+        "NIAGARA" => ("Niagara", 43.089, -79.084),
+        "NORTHEAST" => ("Northeastern Ontario", 46.490, -80.990),
+        "NORTHWEST" => ("Northwestern Ontario", 48.380, -89.250),
+        "OTTAWA" => ("Ottawa", 45.421, -75.697),
+        "SOUTHWEST" => ("Southwestern Ontario", 42.984, -81.246),
+        "TORONTO" => ("Toronto", 43.653, -79.383),
+        "WEST" => ("Western Ontario", 43.451, -80.492),
+        _ => ("Ontario", 43.653, -79.383),
+    }
+}
+
+pub fn parse_ieso_variable_generation_forecast(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(document) = roxmltree::Document::parse(std::str::from_utf8(bytes).unwrap_or_default())
+    else {
+        return vec![];
+    };
+    let issue_time = document_text(&document, "ForecastTimeStamp")
+        .and_then(|value| chrono::NaiveDateTime::parse_from_str(&value, "%Y-%m-%dT%H:%M:%S").ok())
+        .and_then(fixed_est_naive_timestamp);
+    let mut groups: HashMap<(String, String, String), Vec<(DateTime<Utc>, f64)>> = HashMap::new();
+    for organization in document
+        .descendants()
+        .filter(|n| n.is_element() && n.tag_name().name() == "OrganizationData")
+    {
+        let organization_type =
+            child_text(organization, "OrganizationType").unwrap_or_else(|| "UNKNOWN".into());
+        for fuel_node in organization
+            .children()
+            .filter(|n| n.is_element() && n.tag_name().name() == "FuelData")
+        {
+            let Some(fuel) = child_text(fuel_node, "FuelType") else {
+                continue;
+            };
+            for resource in fuel_node
+                .children()
+                .filter(|n| n.is_element() && n.tag_name().name() == "ResourceData")
+            {
+                let Some(zone) = child_text(resource, "ZoneName") else {
+                    continue;
+                };
+                for energy in resource
+                    .children()
+                    .filter(|n| n.is_element() && n.tag_name().name() == "EnergyForecast")
+                {
+                    let Some(date) = child_text(energy, "ForecastDate") else {
+                        continue;
+                    };
+                    for interval in energy
+                        .children()
+                        .filter(|n| n.is_element() && n.tag_name().name() == "ForecastInterval")
+                    {
+                        let (Some(hour), Some(output)) = (
+                            child_text(interval, "ForecastHour")
+                                .and_then(|v| v.parse::<u32>().ok()),
+                            parse_number(child_text(interval, "MWOutput")),
+                        ) else {
+                            continue;
+                        };
+                        let Some(timestamp) = ieso_hour_timestamp(&date, hour) else {
+                            continue;
+                        };
+                        groups
+                            .entry((organization_type.clone(), fuel.clone(), zone.clone()))
+                            .or_default()
+                            .push((timestamp, output));
+                    }
+                }
+            }
+        }
+    }
+    let mut groups = groups.into_iter().collect::<Vec<_>>();
+    groups.sort_by_key(|(key, _)| {
+        (
+            if key.2 == "OntarioTotal" { 0 } else { 1 },
+            key.0.clone(),
+            key.1.clone(),
+            key.2.clone(),
+        )
+    });
+    let mut entities = Vec::new();
+    for ((organization_type, fuel, zone), mut observations) in groups {
+        observations.sort_by_key(|row| row.0);
+        observations.dedup_by_key(|row| row.0);
+        if observations.is_empty() {
+            continue;
+        }
+        let values = observations.iter().map(|row| row.1).collect::<Vec<_>>();
+        let (low, high, midpoint, average) = ieso_stats(&values);
+        let Some((peak_time, peak_output)) = observations
+            .iter()
+            .max_by(|a, b| a.1.partial_cmp(&b.1).unwrap_or(std::cmp::Ordering::Equal))
+            .copied()
+        else {
+            continue;
+        };
+        let Some((trough_time, trough_output)) = observations
+            .iter()
+            .min_by(|a, b| a.1.partial_cmp(&b.1).unwrap_or(std::cmp::Ordering::Equal))
+            .copied()
+        else {
+            continue;
+        };
+        let next_hour =
+            issue_time.and_then(|issue| observations.iter().find(|row| row.0 >= issue).copied());
+        let day_ahead_cutoff = issue_time.map(|issue| issue + chrono::Duration::hours(24));
+        let next_24h_energy = day_ahead_cutoff.map(|cutoff| {
+            observations
+                .iter()
+                .filter(|row| issue_time.is_some_and(|issue| row.0 >= issue && row.0 < cutoff))
+                .map(|row| row.1)
+                .sum::<f64>()
+        });
+        let max_hourly_ramp = observations
+            .windows(2)
+            .filter(|pair| pair[1].0 - pair[0].0 == chrono::Duration::hours(1))
+            .map(|pair| pair[1].1 - pair[0].1)
+            .reduce(|a, b| if a.abs() >= b.abs() { a } else { b });
+        let range_position = low.zip(high).and_then(|(l, h)| {
+            ((h - l) > 0.0)
+                .then_some(
+                    next_hour
+                        .map(|row| row.1)
+                        .unwrap_or(peak_output)
+                        .max(l)
+                        .min(h)
+                        - l,
+                )
+                .map(|v| v / (h - l))
+        });
+        let state = if max_hourly_ramp.is_some_and(|ramp| ramp.abs() >= 100.0) {
+            "steep-renewable-ramp"
+        } else if peak_output <= 0.0 {
+            "no-forecast-output"
+        } else if range_position.is_some_and(|position| position >= 0.8) {
+            "high-renewable-output"
+        } else {
+            "normal-renewable-output"
+        };
+        let (location, mut lat, mut lon) = ieso_forecast_zone_profile(&zone);
+        if zone == "OntarioTotal" {
+            lat = context.latitude;
+            lon = context.longitude;
+        }
+        let timestamp = peak_time;
+        let mut entity = entity_with_context(
+            format!(
+                "ieso-vg-forecast-{}-{}-{}",
+                slug(&organization_type),
+                slug(&fuel),
+                slug(&zone)
+            ),
+            plugin_id,
+            context,
+            timestamp,
+            format!("IESO {zone} {fuel} Forecast"),
+        );
+        entity.latitude = lat;
+        entity.longitude = lon;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-generation"));
+        properties.insert("market".into(), json!("IESO variable generation forecast"));
+        properties.insert("organizationType".into(), json!(organization_type));
+        properties.insert("fuelType".into(), json!(fuel));
+        properties.insert("zoneName".into(), json!(zone));
+        properties.insert("locationName".into(), json!(location));
+        properties.insert(
+            "forecastIssueTime".into(),
+            json!(issue_time.map(|time| time.to_rfc3339())),
+        );
+        properties.insert(
+            "nextHourForecastMw".into(),
+            json!(next_hour.map(|row| row.1)),
+        );
+        properties.insert(
+            "nextHourTimestamp".into(),
+            json!(next_hour.map(|row| row.0.to_rfc3339())),
+        );
+        properties.insert("forecastLowMw".into(), json!(low));
+        properties.insert("forecastHighMw".into(), json!(high));
+        properties.insert("forecastMidpointMw".into(), json!(midpoint));
+        properties.insert("forecastAverageMw".into(), json!(average));
+        properties.insert("peakForecastMw".into(), json!(peak_output));
+        properties.insert("peakForecastTime".into(), json!(peak_time.to_rfc3339()));
+        properties.insert("troughForecastMw".into(), json!(trough_output));
+        properties.insert("troughForecastTime".into(), json!(trough_time.to_rfc3339()));
+        properties.insert("next24hEnergyMwh".into(), json!(next_24h_energy));
+        properties.insert("maxHourlyRampMw".into(), json!(max_hourly_ramp));
+        properties.insert("forecastRangePosition".into(), json!(range_position));
+        properties.insert("forecastHours".into(), json!(observations.len()));
+        properties.insert("forecastState".into(), json!(state));
+        properties.insert("keyLevels".into(), json!([
+            {"type":"forecast-low","label":"Forecast output low","value":low,"unit":"MW"},
+            {"type":"forecast-midpoint","label":"Forecast output midpoint","value":midpoint,"unit":"MW"},
+            {"type":"next-hour","label":"Next-hour forecast","value":next_hour.map(|row| row.1),"unit":"MW"},
+            {"type":"forecast-high","label":"Peak forecast output","value":high,"unit":"MW"}
+        ]));
+        properties.insert("marketStructureAnalysis".into(), json!({
+            "alias":"MSA",
+            "scope":"IESO hourly variable-generation forecast by organization type, fuel, and zone",
+            "trendState":state,
+            "supportLevel":low,
+            "resistanceLevel":high,
+            "midpointLevel":midpoint,
+            "rangePosition":range_position,
+            "peakForecastMw":peak_output,
+            "peakForecastTime":peak_time.to_rfc3339(),
+            "maxHourlyRampMw":max_hourly_ramp,
+            "next24hEnergyMwh":next_24h_energy,
+            "interpretation":"Ontario wind and solar forecasts frame power-price pressure, natural-gas burn, ramping scarcity, intertie value, and renewable congestion risk. Market-participant and embedded forecasts are separated because they enter market visibility differently."
+        }));
+        properties.insert("timestampMeaning".into(), json!("Entity timestamp is the peak forecast hour. Forecast hours use fixed Eastern Standard Time (UTC-5); forecastIssueTime is the report issue time."));
+        properties.insert("locationType".into(), json!("power-renewable-forecast"));
+        properties.insert("isEventLocation".into(), json!(false));
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:ieso-power"));
+            keys.push(json!("market:canada-energy"));
+            keys.push(json!("theme:renewable-generation"));
+            keys.push(json!(format!("fuel:{}", slug(&fuel))));
+            keys.push(json!(format!("zone:{}", slug(&zone))));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+        if entities.len() >= limit {
+            break;
+        }
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -928,6 +1186,23 @@ mod tests {
         assert_eq!(entity.properties["flowReversalCount"], json!(1));
         assert_eq!(entity.properties["scheduledImportMw"], json!(100.0));
         assert_eq!(entity.properties["scheduledExportMw"], json!(20.0));
+    }
+
+    #[test]
+    fn parses_variable_generation_forecast_levels_ramps_and_fixed_est() {
+        let xml = br#"<Document><DocBody><ForecastTimeStamp>2026-11-28T18:33:25</ForecastTimeStamp><OrganizationData><OrganizationType>MARKET PARTICIPANT</OrganizationType><FuelData><FuelType>Wind</FuelType><ResourceData><ZoneName>TORONTO</ZoneName><EnergyForecast><ForecastDate>2026-11-28</ForecastDate><ForecastInterval><ForecastHour>20</ForecastHour><MWOutput>100</MWOutput></ForecastInterval><ForecastInterval><ForecastHour>21</ForecastHour><MWOutput>250</MWOutput></ForecastInterval></EnergyForecast><EnergyForecast><ForecastDate>2026-11-29</ForecastDate><ForecastInterval><ForecastHour>1</ForecastHour><MWOutput>50</MWOutput></ForecastInterval></EnergyForecast></ResourceData></FuelData></OrganizationData></DocBody></Document>"#;
+        let entities = parse_ieso_variable_generation_forecast(xml, "test", &ctx(), 10);
+        assert_eq!(entities.len(), 1);
+        let entity = &entities[0];
+        assert_eq!(entity.label.as_deref(), Some("IESO TORONTO Wind Forecast"));
+        assert_eq!(entity.timestamp.to_rfc3339(), "2026-11-29T02:00:00+00:00");
+        assert_eq!(entity.properties["forecastLowMw"], json!(50.0));
+        assert_eq!(entity.properties["forecastHighMw"], json!(250.0));
+        assert_eq!(entity.properties["maxHourlyRampMw"], json!(150.0));
+        assert_eq!(
+            entity.properties["forecastState"],
+            json!("steep-renewable-ramp")
+        );
     }
 
     #[test]

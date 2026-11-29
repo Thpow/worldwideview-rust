@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "metno-weather",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "worldwideview-rust/0.343 github.com/Thpow/worldwideview-rust"
+    },
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=45.03&lon=38.98"
+  },
+  "description": "MET Norway forecast for Krasnodar/Russian wheat production with freeze, heat, precipitation, export logistics and Black Sea supply correlations.",
+  "format": "declarative",
+  "id": "earth.metno-russia-wheat-weather",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Russia Wheat Weather Forecast",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 28
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Russia Krasnodar wheat hub",
+    "anchorLatitude": 45.03,
+    "anchorLongitude": 38.98,
+    "assetClass": "agricultural-commodity",
+    "correlationKeywords": [
+      "wheat",
+      "Russia",
+      "Black-Sea",
+      "crop-weather"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.met.no/en/free-meteorological-data",
+    "license": "MET Norway free meteorological data; attribution required",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-wheat",
+      "earth.cftc-wheat-positioning"
+    ],
+    "theme": "global-commodity-weather",
+    "updateStrategy": "poll"
+  }
+}

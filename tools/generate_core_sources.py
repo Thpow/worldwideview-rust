@@ -3954,6 +3954,82 @@ NEWS_AND_TRADING_SOURCES.append(nws_weather_source(
     'National Weather Service seven-day forecast for Pacific Northwest wheat/river logistics with heat, freeze, precipitation, river disruption and crop-export correlations.', 'Pacific Northwest wheat and river logistics hub', 45.52, -122.68,
     'https://api.weather.gov/gridpoints/PQR/113,104/forecast', 'agricultural-commodity', ['wheat', 'crop-weather', 'river-logistics', 'exports'], ['earth.keylevels-wheat', 'earth.usda-nass-news'], color='#facc15',
 ))
+
+def metno_weather_source(id_, name, description, anchor_label, latitude, longitude, asset_class,
+                         keywords, related_layers, color="#38bdf8"):
+    url=(f"https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={latitude}&lon={longitude}")
+    return contextualize(
+        manifest(id_, name, description, "economic", url, "metno-weather", 3600000, color, 28,
+                 headers={"user-agent":"worldwideview-rust/0.343 github.com/Thpow/worldwideview-rust","accept":"application/json"},
+                 homepage="https://www.met.no/en/free-meteorological-data", license_name="MET Norway free meteorological data; attribution required"),
+        anchor_label, latitude, longitude, "global-commodity-weather", asset_class, keywords, related_layers,
+    )
+
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-brazil-soy-weather', 'Brazil Soy Belt Weather Forecast',
+    'MET Norway high-frequency weather forecast for the Mato Grosso soy belt with heat, precipitation, crop stress, export logistics and soybean/corn correlations.', 'Brazil Mato Grosso soy belt', -12.5, -55.7, 'agricultural-commodity',
+    ['soybeans', 'corn', 'Brazil', 'crop-weather'], ['earth.cftc-combined-soybeans-positioning', 'earth.nws-iowa-corn-weather'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-argentina-pampas-weather', 'Argentina Pampas Crop Weather Forecast',
+    'MET Norway forecast for the Argentine Pampas crop belt with heat, rainfall, drought/flood crop stress and wheat/corn/soy export correlations.', 'Argentina Pampas crop belt', -34.6, -58.4, 'agricultural-commodity',
+    ['wheat', 'corn', 'soybeans', 'Argentina'], ['earth.cftc-combined-wheat-positioning', 'earth.cftc-combined-corn-positioning'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-ukraine-wheat-weather', 'Ukraine Wheat Weather Forecast',
+    'MET Norway forecast for Ukraine wheat production with freeze, heat, precipitation, export logistics and Black Sea supply-risk correlations.', 'Ukraine wheat production hub', 50.45, 30.52, 'agricultural-commodity',
+    ['wheat', 'Ukraine', 'Black-Sea', 'crop-weather'], ['earth.keylevels-wheat', 'earth.google-news-russia-ukraine-war'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-russia-wheat-weather', 'Russia Wheat Weather Forecast',
+    'MET Norway forecast for Krasnodar/Russian wheat production with freeze, heat, precipitation, export logistics and Black Sea supply correlations.', 'Russia Krasnodar wheat hub', 45.03, 38.98, 'agricultural-commodity',
+    ['wheat', 'Russia', 'Black-Sea', 'crop-weather'], ['earth.keylevels-wheat', 'earth.cftc-wheat-positioning'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-india-monsoon-weather', 'India Monsoon Crop Weather Forecast',
+    'MET Norway forecast for Maharashtra/India monsoon crop production with extreme heat, rainfall, flood/drought, rice/cotton/sugar and energy-demand correlations.', 'India Maharashtra crop hub', 19.75, 75.71, 'agricultural-commodity',
+    ['monsoon', 'India', 'rice', 'cotton', 'sugar'], ['earth.timesofindia-business-news', 'earth.noaa-planetary-k-index'], color='#fb923c',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-china-grain-weather', 'China Grain Belt Weather Forecast',
+    'MET Norway forecast for Henan/China grain production with heat, rainfall, flood/drought, wheat/corn output and import-demand correlations.', 'China Henan grain production hub', 34.75, 113.62, 'agricultural-commodity',
+    ['China', 'wheat', 'corn', 'crop-weather'], ['earth.cftc-corn-positioning', 'earth.cftc-wheat-positioning'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-australia-wheat-weather', 'Australia Wheat Weather Forecast',
+    'MET Norway forecast for Western Australia wheat production/export regions with heat, rainfall, harvest logistics and global wheat correlations.', 'Western Australia wheat export hub', -31.95, 115.86, 'agricultural-commodity',
+    ['wheat', 'Australia', 'exports', 'crop-weather'], ['earth.keylevels-wheat', 'earth.smh-australia-business'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-canada-canola-weather', 'Canada Canola Weather Forecast',
+    'MET Norway forecast for Saskatchewan canola/wheat production with freeze, heat, rainfall, crop stress and export correlations.', 'Saskatchewan canola production hub', 52.13, -106.67, 'agricultural-commodity',
+    ['canola', 'wheat', 'Canada', 'crop-weather'], ['earth.keylevels-wheat', 'earth.cbc-canada-business'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-france-wheat-weather', 'France Wheat Weather Forecast',
+    'MET Norway forecast for France/EU wheat production with heat, rainfall, crop stress, export competitiveness and European grain correlations.', 'France EU wheat production hub', 48.85, 2.35, 'agricultural-commodity',
+    ['wheat', 'Europe', 'France', 'crop-weather'], ['earth.keylevels-wheat', 'earth.france24-business-news'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-uk-power-weather', 'UK Power and Gas Demand Weather Forecast',
+    'MET Norway forecast for the UK power/gas demand center with heating/cooling demand, wind, storm disruption, gas and electricity correlations.', 'UK power and gas demand hub', 51.5, -0.12, 'energy-commodity',
+    ['UK', 'power', 'natural-gas', 'heating-demand'], ['earth.elexon-gb-system-prices', 'earth.elexon-gb-generation-mix'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-germany-power-weather', 'Germany Power-Demand Weather Forecast',
+    'MET Norway forecast for Germany power demand and renewable generation conditions with heating/cooling demand, wind, solar/cloud cover and electricity correlations.', 'Germany power-demand hub', 52.52, 13.4, 'energy-commodity',
+    ['Germany', 'power', 'renewables', 'heating-demand'], ['earth.elexon-gb-system-prices', 'earth.wri-power-plants'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-japan-energy-weather', 'Japan Energy-Demand Weather Forecast',
+    'MET Norway forecast for Japan power/LNG demand with heating/cooling demand, storm disruption, LNG imports and electricity correlations.', 'Tokyo Japan power and LNG demand hub', 35.68, 139.65, 'energy-commodity',
+    ['Japan', 'LNG', 'power', 'cooling-demand'], ['earth.keylevels-dollar-yen', 'earth.fsa-japan-en-news'], color='#fb923c',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-southafrica-maize-weather', 'South Africa Maize Weather Forecast',
+    'MET Norway forecast for South Africa maize production with heat, rainfall, drought/flood crop stress, food inflation and regional export correlations.', 'South Africa maize production hub', -26.2, 28.0, 'agricultural-commodity',
+    ['maize', 'corn', 'South-Africa', 'crop-weather'], ['earth.cftc-corn-positioning', 'earth.moneyweb-southafrica-markets'], color='#84cc16',
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

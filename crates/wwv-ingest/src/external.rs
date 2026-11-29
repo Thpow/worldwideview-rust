@@ -51,6 +51,7 @@ use crate::market_microstructure::{
     parse_ecb_fx, parse_kraken_orderbook, parse_kraken_perpetuals, parse_okx_options_greeks,
     parse_okx_swap_liquidity,
 };
+use crate::metno_weather::parse_metno_weather;
 use crate::mexc::parse_mexc_futures_positioning;
 use crate::miso::parse_miso_hub_prices;
 use crate::miso_ace::parse_miso_area_control_error;
@@ -1516,6 +1517,22 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 &dataset_kind,
                 limit,
             ))
+        }));
+    }
+
+    if format == "metno-weather" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "metno-weather sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "metno-weather sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_metno_weather(&payload, &plugin_id, &context, limit))
         }));
     }
 

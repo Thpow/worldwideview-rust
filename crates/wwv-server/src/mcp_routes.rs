@@ -1140,38 +1140,57 @@ async fn mcp_post(
                     Ok(text_result(id, json!({"available":true,"filters":filters})))
                 }
                 "focus_entity" => {
-                    let mut lat = args.get("lat").and_then(Value::as_f64);
-                    let mut lon = args.get("lon").and_then(Value::as_f64);
+                    if command_session(&state, &user_id, &args).await.is_none() {
+                        return Ok(text_result(id, json!("no active globe session to control")));
+                    }
+                    let mut resolved_lat = args.get("lat").and_then(Value::as_f64);
+                    let mut resolved_lon = args.get("lon").and_then(Value::as_f64);
                     let entity_id = args.get("entityId").and_then(Value::as_str);
-                    if (lat.is_none() || lon.is_none()) && entity_id.is_some() {
-                        let plugin = args.get("pluginId").and_then(Value::as_str);
-                        if let Some(entity) = state
-                            .store
-                            .search(entity_id.unwrap_or_default(), plugin)
-                            .into_iter()
-                            .find(|entity| entity.id == entity_id.unwrap_or_default())
-                        {
-                            lat = Some(entity.latitude);
-                            lon = Some(entity.longitude);
+                    if resolved_lat.is_none() && resolved_lon.is_none() && entity_id.is_some() {
+                        if let Some(plugin) = args.get("pluginId").and_then(Value::as_str) {
+                            if let Some(entity) = state
+                                .store
+                                .layer_entities(plugin)
+                                .into_iter()
+                                .find(|entity| entity.id == entity_id.unwrap_or_default())
+                            {
+                                resolved_lat = Some(entity.latitude);
+                                resolved_lon = Some(entity.longitude);
+                            }
+                        }
+                        if resolved_lat.is_none() {
+                            return Ok(text_result(
+                                id,
+                                json!(format!(
+                                    "Could not resolve entityId '{}' to coordinates. Provide pluginId to scope the lookup, or include lat/lon directly.",
+                                    entity_id.unwrap_or_default()
+                                )),
+                            ));
                         }
                     }
-                    let (Some(lat), Some(lon)) = (lat, lon) else {
-                        return Ok(text_result(
-                            id,
-                            json!("entity could not be resolved to coordinates"),
-                        ));
-                    };
-                    if !(-90.0..=90.0).contains(&lat) || !(-180.0..=180.0).contains(&lon) {
-                        return Ok(text_result(id, json!("coordinates out of range")));
-                    }
-                    let mut command = json!({"type":"focusEntity","lat":lat,"lon":lon});
+                    let mut command = json!({"type":"focusEntity"});
                     if let Some(entity_id) = entity_id {
                         command["entityId"] = json!(entity_id);
+                    }
+                    if let Some(lat) = resolved_lat {
+                        command["lat"] = json!(lat);
+                    }
+                    if let Some(lon) = resolved_lon {
+                        command["lon"] = json!(lon);
                     }
                     match enqueue_session_command(&state, &user_id, &args, command).await {
                         Ok(_) => Ok(text_result(
                             id,
-                            json!(format!("Focusing entity at lat={lat}, lon={lon}")),
+                            json!(format!(
+                                "Focus entity command enqueued (entityId={}, lat={}, lon={})",
+                                entity_id.unwrap_or("none"),
+                                resolved_lat
+                                    .map(|v| v.to_string())
+                                    .unwrap_or_else(|| "none".into()),
+                                resolved_lon
+                                    .map(|v| v.to_string())
+                                    .unwrap_or_else(|| "none".into())
+                            )),
                         )),
                         Err(error) => Ok(text_result(id, json!(error))),
                     }
@@ -1183,47 +1202,48 @@ async fn mcp_post(
                             json!({"success":false,"error":"layerId is required"}),
                         ));
                     };
+                    if command_session(&state, &user_id, &args).await.is_none() {
+                        return Ok(text_result(id, json!("no active globe session to control")));
+                    }
+                    let is_known = state.manifests.iter().any(|manifest| {
+                        manifest.id == layer_id && state.store.has_layer(&manifest.id)
+                    });
                     let mut command = json!({"type":"toggleLayer","layerId":layer_id});
                     if let Some(enabled) = args.get("enabled").and_then(Value::as_bool) {
                         command["enabled"] = json!(enabled);
                     }
                     match enqueue_session_command(&state, &user_id, &args, command).await {
-                        Ok(_) => Ok(text_result(id, json!(format!("Toggled layer {layer_id}")))),
+                        Ok(_) => {
+                            if !is_known {
+                                return Ok(text_result(
+                                    id,
+                                    json!(format!("Command enqueued, but layerId '{layer_id}' is not a recognized plugin. It may be ignored.")),
+                                ));
+                            }
+                            Ok(text_result(
+                                id,
+                                json!(format!("Layer '{layer_id}' toggle command enqueued")),
+                            ))
+                        }
                         Err(error) => Ok(text_result(id, json!(error))),
                     }
                 }
                 "set_timeline" => {
+                    if command_session(&state, &user_id, &args).await.is_none() {
+                        return Ok(text_result(id, json!("no active globe session to control")));
+                    }
                     let mut command = json!({"type":"setTimeline"});
-                    let mut has_value = false;
                     if let Some(current_time) = args.get("currentTime").and_then(Value::as_str) {
-                        if chrono::DateTime::parse_from_rfc3339(current_time).is_err() {
-                            return Ok(text_result(id, json!("currentTime must be ISO 8601")));
-                        }
                         command["currentTime"] = json!(current_time);
-                        has_value = true;
                     }
                     if let Some(window) = args.get("timeWindow").and_then(Value::as_str) {
-                        if !["1h", "6h", "24h", "48h", "7d"].contains(&window) {
-                            return Ok(text_result(
-                                id,
-                                json!("timeWindow must be one of 1h, 6h, 24h, 48h, 7d"),
-                            ));
-                        }
                         command["timeWindow"] = json!(window);
-                        has_value = true;
                     }
                     if let Some(playback) = args.get("isPlaybackMode").and_then(Value::as_bool) {
                         command["isPlaybackMode"] = json!(playback);
-                        has_value = true;
-                    }
-                    if !has_value {
-                        return Ok(text_result(
-                            id,
-                            json!("at least one timeline value is required"),
-                        ));
                     }
                     match enqueue_session_command(&state, &user_id, &args, command).await {
-                        Ok(_) => Ok(text_result(id, json!("Timeline updated"))),
+                        Ok(_) => Ok(text_result(id, json!("Timeline command enqueued"))),
                         Err(error) => Ok(text_result(id, json!(error))),
                     }
                 }

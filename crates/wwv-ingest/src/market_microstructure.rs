@@ -433,6 +433,14 @@ pub fn parse_kraken_orderbook(
 }
 
 /// Parse Deribit perpetual-futures funding, basis, open interest, and liquidity state.
+fn deribit_asset_slug(asset: &str) -> String {
+    match asset {
+        "BTC" => "bitcoin".to_owned(),
+        "ETH" => "ethereum".to_owned(),
+        _ => asset.to_ascii_lowercase(),
+    }
+}
+
 pub fn parse_deribit_perpetual(
     payload: &Value,
     plugin_id: &str,
@@ -453,11 +461,6 @@ pub fn parse_deribit_perpetual(
     let high = stats.and_then(|value| as_f64(value.get("high")));
     let low = stats.and_then(|value| as_f64(value.get("low")));
     let volume = stats.and_then(|value| as_f64(value.get("volume")));
-    let asset_slug = match asset {
-        "BTC" => "bitcoin",
-        "ETH" => "ethereum",
-        _ => asset.to_ascii_lowercase().as_str(),
-    };
     let timestamp = result
         .get("timestamp")
         .and_then(Value::as_i64)
@@ -823,11 +826,7 @@ pub fn parse_deribit_volatility_index(
         "normal-implied-volatility"
     };
     let timestamp = chrono::DateTime::from_timestamp_millis(timestamp_ms).unwrap_or_else(Utc::now);
-    let asset_slug = match asset {
-        "BTC" => "bitcoin",
-        "ETH" => "ethereum",
-        _ => asset.to_ascii_lowercase().as_str(),
-    };
+    let asset_slug = deribit_asset_slug(asset);
     let mut entity = entity_with_context(
         format!("deribit-dvol-{}", asset.to_ascii_lowercase()),
         plugin_id,
@@ -947,6 +946,7 @@ pub fn parse_deribit_orderbook_depth(
         .and_then(Value::as_i64)
         .and_then(chrono::DateTime::from_timestamp_millis)
         .unwrap_or_else(Utc::now);
+    let asset_slug = deribit_asset_slug(asset);
     let mut entity = entity_with_context(
         format!("deribit-orderbook-{}", asset.to_ascii_lowercase()),
         plugin_id,

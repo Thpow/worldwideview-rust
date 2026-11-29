@@ -2993,6 +2993,58 @@ async fn update_organization(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    let data_value = match object.get("data") {
+        None => {
+            issues
+                .push("[body.data] Invalid input: expected object, received undefined".to_owned());
+            None
+        }
+        Some(Value::Object(_)) => object.get("data"),
+        Some(value) => {
+            issues.push(format!(
+                "[body.data] Invalid input: expected object, received {}",
+                zod_type(value)
+            ));
+            None
+        }
+    };
+    if let Some(Value::Object(data)) = data_value {
+        for key in ["name", "slug"] {
+            match data.get(key) {
+                None | Some(Value::Null) => {}
+                Some(Value::String(value)) if value.is_empty() => issues.push(format!(
+                    "[body.data.{key}] Too small: expected string to have >=1 characters"
+                )),
+                Some(Value::String(_)) => {}
+                Some(value) => issues.push(format!(
+                    "[body.data.{key}] Invalid input: expected string, received {}",
+                    zod_type(value)
+                )),
+            }
+        }
+        if let Some(value) = data.get("logo") {
+            if !value.is_null() && !value.is_string() {
+                issues.push(format!(
+                    "[body.data.logo] Invalid input: expected string, received {}",
+                    zod_type(value)
+                ));
+            }
+        }
+        if let Some(value) = data.get("metadata") {
+            if !value.is_null() && !value.is_object() {
+                issues.push(format!(
+                    "[body.data.metadata] Invalid input: expected record, received {}",
+                    zod_type(value)
+                ));
+            }
+        }
+    }
+    optional_string(object, "organizationId", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let (user_id, token, db) = organization_session_context(&state, &headers).await?;
     let Some(organization_id) = resolve_organization_id(
         db.pool(),

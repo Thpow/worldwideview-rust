@@ -1,4 +1,4 @@
-# SEC Conoco Phillips Corporate Filings
+# SEC ConocoPhillips Corporate Filings
 
 WorldWideView Rust data-source package for `earth.sec-cop-filings`.
 

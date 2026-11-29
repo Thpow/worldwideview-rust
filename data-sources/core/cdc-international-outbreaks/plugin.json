@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://tools.cdc.gov/api/v2/resources/media/733939.rss"
+  },
+  "description": "CDC international outbreak intelligence covering Ebola, dengue, mpox, and other cross-border disease threats for healthcare markets, travel risk, and humanitarian logistics correlation.",
+  "format": "declarative",
+  "id": "earth.cdc-international-outbreaks",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "CDC International Outbreaks",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "CDC Atlanta",
+    "anchorLatitude": 33.749,
+    "anchorLongitude": -84.388,
+    "assetClass": "healthcare-equities",
+    "correlationKeywords": [
+      "CDC",
+      "international-outbreak",
+      "Ebola",
+      "dengue",
+      "mpox"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://tools.cdc.gov/api/v2/resources",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.who-health-emergencies-news",
+      "earth.cdc-health-security-news",
+      "earth.reliefweb-humanitarian-updates"
+    ],
+    "theme": "health-security",
+    "updateStrategy": "poll"
+  }
+}

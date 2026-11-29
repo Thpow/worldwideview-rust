@@ -589,6 +589,30 @@ fn query_values(query: &str) -> HashMap<String, Value> {
         .collect()
 }
 
+fn raw_query_object(raw_query: &Option<String>) -> serde_json::Map<String, Value> {
+    query_values(raw_query.as_deref().unwrap_or_default())
+        .into_iter()
+        .collect()
+}
+
+fn validate_query_string_field(
+    query: &serde_json::Map<String, Value>,
+    key: &str,
+    required: bool,
+) -> Result<Option<String>, (StatusCode, Json<Value>)> {
+    match query.get(key) {
+        None if required => Err(validation_error(vec![format!(
+            "[query.{key}] Invalid input: expected string, received undefined"
+        )])),
+        None => Ok(None),
+        Some(Value::String(value)) => Ok(Some(value.clone())),
+        Some(value) => Err(validation_error(vec![format!(
+            "[query.{key}] Invalid input: expected string, received {}",
+            zod_type(value)
+        )])),
+    }
+}
+
 pub(crate) async fn better_auth_origin_guard(request: Request, next: Next) -> Response {
     if !request.uri().path().starts_with("/api/ba/") {
         return next.run(request).await;
@@ -1159,7 +1183,7 @@ struct SessionDetails {
 async fn get_session(
     State(state): State<AppState>,
     headers: HeaderMap,
-    axum::extract::Query(query): axum::extract::Query<HashMap<String, String>>,
+    axum::extract::RawQuery(raw_query): axum::extract::RawQuery,
 ) -> Result<Response, (StatusCode, Json<Value>)> {
     let db = database(&state)?;
     let Some(token) = session_token_from_headers(&headers, state.secure_cookies) else {
@@ -1185,9 +1209,8 @@ async fn get_session(
         return Ok(Json(Value::Null).into_response());
     };
     let dont_remember = has_dont_remember_cookie(&headers, state.secure_cookies);
-    let disable_refresh = query
-        .get("disableRefresh")
-        .is_some_and(|value| !value.is_empty());
+    let query = raw_query_object(&raw_query);
+    let disable_refresh = query.get("disableRefresh").is_some_and(js_truthy);
     let session_expires_in = Duration::days(7);
     let update_age = Duration::days(1);
     let should_refresh = details.expires_at - session_expires_in + update_age <= Utc::now();
@@ -3682,13 +3705,16 @@ fn parse_invitation_roles(value: Option<&Value>) -> Vec<String> {
 async fn get_invitation(
     State(state): State<AppState>,
     headers: HeaderMap,
-    axum::extract::Query(query): axum::extract::Query<HashMap<String, String>>,
+    axum::extract::RawQuery(raw_query): axum::extract::RawQuery,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    if !query.contains_key("id") {
-        return Err(validation_error(vec![
-            "[query.id] Invalid input: expected string, received undefined".to_owned(),
-        ]));
-    }
+    let query = raw_query_object(&raw_query);
+    let Some(invitation_id) = validate_query_string_field(&query, "id", true)? else {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "BAD_REQUEST",
+            "Invitation not found!",
+        ));
+    };
     let Some(user) = authenticate_session_user(&state, &headers).await else {
         return Err(error(
             StatusCode::UNAUTHORIZED,
@@ -3697,14 +3723,7 @@ async fn get_invitation(
         ));
     };
     let db = database(&state)?;
-    let Some(invitation_id) = query.get("id") else {
-        return Err(error(
-            StatusCode::BAD_REQUEST,
-            "BAD_REQUEST",
-            "Invitation not found!",
-        ));
-    };
-    let Some(row) = invitation_row_by_id(db.pool(), invitation_id).await else {
+    let Some(row) = invitation_row_by_id(db.pool(), &invitation_id).await else {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "BAD_REQUEST",
@@ -3975,9 +3994,11 @@ async fn list_invitations(
 async fn list_user_invitations(
     State(state): State<AppState>,
     headers: HeaderMap,
-    axum::extract::Query(query): axum::extract::Query<HashMap<String, String>>,
+    axum::extract::RawQuery(raw_query): axum::extract::RawQuery,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    if query.get("email").is_some_and(|value| !value.is_empty()) {
+    let query = raw_query_object(&raw_query);
+    let email_query = validate_query_string_field(&query, "email", false)?;
+    if email_query.is_some_and(|value| !value.is_empty()) {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "BAD_REQUEST",
@@ -5699,24 +5720,17 @@ fn parse_oauth_callback_body(
     Ok(Some(object))
 }
 
-fn query_object(query: &HashMap<String, String>) -> serde_json::Map<String, Value> {
-    query
-        .iter()
-        .map(|(key, value)| (key.clone(), Value::String(value.clone())))
-        .collect()
-}
-
 async fn oauth_callback(
     State(state): State<AppState>,
     axum::extract::Path(provider): axum::extract::Path<String>,
     method: axum::http::Method,
     headers: HeaderMap,
-    axum::extract::Query(query): axum::extract::Query<HashMap<String, String>>,
+    axum::extract::RawQuery(raw_query): axum::extract::RawQuery,
     body: bytes::Bytes,
 ) -> Response {
     let base = better_auth_base_url(&headers);
     let default_error_url = format!("{base}/error");
-    let query_object = query_object(&query);
+    let query_object = raw_query_object(&raw_query);
     let query_values = match validate_oauth_callback_fields(&query_object, "query") {
         Ok(values) => values,
         Err(response) => return response,

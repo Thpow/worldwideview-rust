@@ -400,3 +400,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Matched upstream verify-email idempotence so already-verified users are not needlessly updated.
 - Matched upstream trusted-origin wildcard segment semantics and custom-scheme matching rules.
 - Matched upstream update-user atomic profile persistence and invalid-type failure behavior, including nullable images and empty internal-server-error responses.
+- Matched better-call duplicate query-parameter arrays across session refresh, invitation lookup, user invitations, and OAuth callback validation.

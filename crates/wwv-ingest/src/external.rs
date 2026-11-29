@@ -101,6 +101,7 @@ use crate::yahoo::{
 };
 use crate::{EntitySource, IngestError};
 use serde_json::Value;
+use std::ffi::OsStr;
 use std::fs;
 use std::io::{Cursor, Read};
 use std::path::{Path, PathBuf};
@@ -116,7 +117,7 @@ pub struct ExternalSource {
     pub package_path: PathBuf,
 }
 
-fn interpolate_env(raw: &str) -> Result<String, String> {
+fn interpolate_env(raw: &str, secrets: &mut Vec<String>) -> Result<String, String> {
     let mut output = String::new();
     let mut rest = raw;
     while let Some(start) = rest.find("${") {
@@ -128,6 +129,7 @@ fn interpolate_env(raw: &str) -> Result<String, String> {
         let name = &after[..end];
         let value =
             std::env::var(name).map_err(|_| format!("missing environment variable {name}"))?;
+        secrets.push(value.clone());
         output.push_str(&value);
         rest = &after[end + 1..];
     }
@@ -1983,25 +1985,26 @@ fn source_from_manifest(path: &Path, manifest: PluginManifest) -> Result<Externa
         .data_source
         .clone()
         .ok_or_else(|| "manifest has no dataSource".to_owned())?;
+    let mut secret_values: Vec<String> = Vec::new();
     if let Some(requirements) = &manifest.requires {
         for env_var in &requirements.env_vars {
-            if std::env::var(env_var)
-                .ok()
-                .filter(|value| !value.is_empty())
-                .is_none()
-            {
-                return Err(format!(
-                    "required environment variable {env_var} is not set"
-                ));
+            match std::env::var(env_var) {
+                Ok(value) if !value.is_empty() => secret_values.push(value),
+                _ => {
+                    return Err(format!(
+                        "required environment variable {env_var} is not set"
+                    ));
+                }
             }
         }
     }
-    let mut url = interpolate_env(&data_source.url)?;
+    let mut url = interpolate_env(&data_source.url, &mut secret_values)?;
     if let Some(auth) = &data_source.auth {
         if auth.auth_type == "query" {
             let value = std::env::var(&auth.env_var)
                 .map_err(|_| format!("missing auth environment variable {}", auth.env_var))?;
             if !value.is_empty() {
+                secret_values.push(value.clone());
                 let separator = if url.contains('?') { '&' } else { '?' };
                 url = format!(
                     "{url}{separator}{}={}",
@@ -2012,18 +2015,24 @@ fn source_from_manifest(path: &Path, manifest: PluginManifest) -> Result<Externa
         }
     }
     let parser = parser_for_manifest(&manifest)?;
-    let mut source = HttpSource::new(url, manifest.clone(), parser);
+    let mut headers_resolved: Vec<(String, String)> = Vec::new();
     if let Some(headers) = &data_source.headers {
         for (name, value) in headers {
-            source = source.with_header(name.clone(), interpolate_env(value)?);
+            headers_resolved.push((name.clone(), interpolate_env(value, &mut secret_values)?));
         }
     }
     if let Some(auth) = &data_source.auth {
         if auth.auth_type == "header" {
             let value = std::env::var(&auth.env_var)
                 .map_err(|_| format!("missing auth environment variable {}", auth.env_var))?;
-            source = source.with_header(auth.key.clone(), value);
+            secret_values.push(value.clone());
+            headers_resolved.push((auth.key.clone(), value));
         }
+    }
+    let mut source =
+        HttpSource::new(url, manifest.clone(), parser).with_secret_values(secret_values);
+    for (name, value) in headers_resolved {
+        source = source.with_header(name, value);
     }
     Ok(ExternalSource {
         source: Arc::new(source),
@@ -2088,15 +2097,41 @@ pub fn load_external_sources(root: &Path) -> Vec<ExternalSource> {
     loaded
 }
 
+/// Whether a source package path falls under an active profile directory.
+/// Path components are compared per platform so Windows separators match the
+/// same `core`/`generated-*` directories as forward-slash paths.
+fn package_matches_profile(package_path: &Path, profiles: &[&str]) -> bool {
+    profiles.iter().any(|profile| {
+        *profile == "all"
+            || package_path
+                .components()
+                .filter_map(|component| component.as_os_str().to_str())
+                .any(|component| {
+                    component == *profile
+                        || component
+                            .strip_prefix(profile)
+                            .is_some_and(|suffix| suffix.starts_with('-'))
+                        || component
+                            .strip_prefix("generated-")
+                            .is_some_and(|suffix| suffix == *profile)
+                })
+    })
+}
+
+/// Split a `WWV_DATA_SOURCE_DIRS` value into roots using the platform path-list
+/// separator (`:` on Unix, `;` on Windows), which also keeps Windows
+/// drive-letter paths such as `C:\data` intact.
+fn source_root_paths(raw: &OsStr) -> Vec<PathBuf> {
+    std::env::split_paths(raw).collect()
+}
+
 pub fn external_source_roots() -> Vec<PathBuf> {
-    let configured =
-        std::env::var("WWV_DATA_SOURCE_DIRS").unwrap_or_else(|_| "data-sources".into());
-    configured
-        .split(':')
-        .map(str::trim)
-        .filter(|part| !part.is_empty())
-        .map(PathBuf::from)
-        .collect()
+    let configured = std::env::var_os("WWV_DATA_SOURCE_DIRS");
+    source_root_paths(
+        configured
+            .as_deref()
+            .unwrap_or_else(|| OsStr::new("data-sources")),
+    )
 }
 
 #[derive(Debug, Clone, Default)]
@@ -2145,19 +2180,7 @@ pub fn register_external_sources(
                 report.disabled_ids.push(id);
                 continue;
             }
-            let path = external.package_path.to_string_lossy();
-            let profile_match = profiles.iter().any(|profile| {
-                *profile == "all"
-                    || path.split('/').any(|component| {
-                        component == *profile
-                            || component
-                                .strip_prefix(profile)
-                                .is_some_and(|suffix| suffix.starts_with('-'))
-                            || component
-                                .strip_prefix("generated-")
-                                .is_some_and(|suffix| suffix == *profile)
-                    })
-            });
+            let profile_match = package_matches_profile(&external.package_path, &profiles);
             let explicit_match = explicit_enabled
                 .as_ref()
                 .is_some_and(|enabled| enabled.iter().any(|enabled_id| enabled_id == &id));
@@ -2504,5 +2527,52 @@ mod tests {
                 .as_deref()
                 .is_some_and(|color| color.starts_with('#') && color.len() == 7));
         }
+    }
+
+    #[test]
+    fn source_roots_split_with_platform_separator() {
+        let roots = [
+            PathBuf::from("data-sources"),
+            PathBuf::from("extra-sources"),
+        ];
+        let joined = std::env::join_paths(roots.iter()).expect("paths should join");
+        assert_eq!(source_root_paths(&joined), roots);
+    }
+
+    #[test]
+    fn profile_matching_uses_path_components() {
+        assert!(package_matches_profile(
+            Path::new("data-sources/core/example/plugin.json"),
+            &["core"]
+        ));
+        assert!(package_matches_profile(
+            Path::new("data-sources/generated-arcgis/example/plugin.json"),
+            &["arcgis"]
+        ));
+        assert!(package_matches_profile(
+            Path::new("data-sources/core-team/example/plugin.json"),
+            &["core"]
+        ));
+        assert!(!package_matches_profile(
+            Path::new("data-sources/other/example/plugin.json"),
+            &["core"]
+        ));
+        assert!(package_matches_profile(
+            Path::new("data-sources/other/example/plugin.json"),
+            &["all"]
+        ));
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn profile_matching_accepts_windows_separators() {
+        assert!(package_matches_profile(
+            Path::new(r"data-sources\core\example\plugin.json"),
+            &["core"]
+        ));
+        assert!(package_matches_profile(
+            Path::new(r"C:\data\generated-arcgis\example\plugin.json"),
+            &["arcgis"]
+        ));
     }
 }

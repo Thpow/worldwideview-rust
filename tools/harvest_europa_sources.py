@@ -41,6 +41,31 @@ def label(value):
     return "" if value is None else str(value)
 
 
+CREDENTIAL_PARAMS = re.compile(
+    r"^(api[-_]?key|apikey|key|token|access[-_]?token|secret|sig|signature|"
+    r"auth|authorization|password|passwd|pwd|private[-_]?key|client[-_]?secret)$",
+    re.IGNORECASE,
+)
+
+
+def strip_credential_params(url):
+    """Remove credential-looking query params from harvested dataset URLs;
+    publishers occasionally embed live api keys in access/download URLs."""
+    parts = urllib.parse.urlsplit(url)
+    kept = [
+        pair
+        for pair in urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+        if not CREDENTIAL_PARAMS.match(pair[0])
+    ]
+    if len(kept) == len(urllib.parse.parse_qsl(parts.query, keep_blank_values=True)):
+        return url
+    clean = urllib.parse.urlunsplit(
+        (parts.scheme, parts.netloc, parts.path, urllib.parse.urlencode(kept), parts.fragment)
+    )
+    print(f"  stripped credential param from {parts.netloc}{parts.path}")
+    return clean
+
+
 def urls_for(distribution):
     urls = []
     for key in ("download_url", "access_url"):
@@ -55,6 +80,7 @@ def urls_for(distribution):
                     urls.append(item)
     seen = []
     for url in urls:
+        url = strip_credential_params(url)
         if url.startswith(("http://", "https://")) and url not in seen:
             seen.append(url)
     return seen

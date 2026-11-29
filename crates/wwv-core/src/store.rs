@@ -64,6 +64,23 @@ impl EntityStore {
             .collect()
     }
 
+    /// Clone up to `per_layer` entities from each layer, stopping once `total`
+    /// entities have been collected. Bounds snapshot payloads that would
+    /// otherwise scale with total store size.
+    pub fn bounded_snapshot(&self, per_layer: usize, total: usize) -> Vec<GeoEntity> {
+        let guard = self.inner.read().expect("entity store poisoned");
+        let mut entities = Vec::new();
+        for layer in guard.values() {
+            for entity in layer.values().take(per_layer.max(1)) {
+                if entities.len() >= total {
+                    return entities;
+                }
+                entities.push(entity.clone());
+            }
+        }
+        entities
+    }
+
     pub fn has_layer(&self, layer_id: &str) -> bool {
         self.inner
             .read()
@@ -143,6 +160,19 @@ mod tests {
         let entities = store.layer_entities("x");
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].id, "b");
+    }
+
+    #[test]
+    fn bounded_snapshot_caps_per_layer_and_total() {
+        let store = EntityStore::default();
+        for i in 0..5 {
+            store.upsert(entity(&format!("a{i}"), "a", i as f64));
+            store.upsert(entity(&format!("b{i}"), "b", i as f64));
+        }
+        assert_eq!(store.bounded_snapshot(2, 100).len(), 4);
+        assert_eq!(store.bounded_snapshot(10, 7).len(), 7);
+        assert_eq!(store.bounded_snapshot(10, 100).len(), 10);
+        assert_eq!(store.bounded_snapshot(0, 100).len(), 2);
     }
 
     #[test]

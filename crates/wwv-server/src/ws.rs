@@ -11,7 +11,16 @@ use tracing::debug;
 pub async fn stream_events(
     ws: WebSocketUpgrade,
     State(state): State<AppState>,
+    headers: axum::http::HeaderMap,
 ) -> impl IntoResponse {
+    if let Some(origin) = headers
+        .get(axum::http::header::ORIGIN)
+        .and_then(|value| value.to_str().ok())
+    {
+        if !crate::auth_routes::trusted_origin(&headers, origin) {
+            return axum::http::StatusCode::FORBIDDEN.into_response();
+        }
+    }
     ws.on_upgrade(move |socket| handle_socket(socket, state))
 }
 
@@ -39,11 +48,33 @@ fn data_frame(state: &AppState, layer_id: &str) -> serde_json::Value {
     })
 }
 
+/// Maximum entities bundled into the initial `ready` snapshot, configured by
+/// `WWV_WS_READY_ENTITY_CAP`. At large source-package counts an unbounded dump
+/// produces frames too large for clients to parse; per-layer `data`/`snapshot`
+/// broadcasts backfill the remainder after connect. Unset or `0` keeps the
+/// historical unbounded payload.
+fn ready_entity_cap() -> usize {
+    std::env::var("WWV_WS_READY_ENTITY_CAP")
+        .ok()
+        .and_then(|raw| raw.parse::<usize>().ok())
+        .unwrap_or(0)
+}
+
 async fn handle_socket(mut socket: WebSocket, state: AppState) {
+    let summary = state.store.summary();
+    let ready_cap = ready_entity_cap();
+    let entities = if ready_cap > 0 {
+        let per_layer = (ready_cap / summary.layers.len().max(1)).max(1);
+        state.store.bounded_snapshot(per_layer, ready_cap)
+    } else {
+        state.store.all_entities()
+    };
+    let entities_truncated = entities.len() < summary.total_entities;
     let initial = json!({
         "type": "ready",
-        "entities": state.store.all_entities(),
-        "summary": state.store.summary(),
+        "entities": entities,
+        "entitiesTruncated": entities_truncated,
+        "summary": summary,
     });
     if socket
         .send(Message::Text(initial.to_string().into()))

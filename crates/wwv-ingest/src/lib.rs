@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 mod aemo;
 mod bitfinex;
 mod bitget;
@@ -63,6 +65,7 @@ mod sec_ftd;
 mod space_weather;
 mod spp;
 pub mod support;
+pub mod synthetic;
 pub mod treasury;
 mod treasury_fiscal;
 pub mod usgs;
@@ -80,14 +83,33 @@ pub use external::{
 pub use iss::IssPositionSource;
 pub use scheduler::{spawn_source_polling, IngestScheduler, SourceRegistration};
 pub use support::HttpSource;
+pub use synthetic::SyntheticLoadSource;
 pub use usgs::UsgsEarthquakeSource;
 
 #[derive(Debug, thiserror::Error)]
 pub enum IngestError {
     #[error("HTTP request failed: {0}")]
     Http(#[from] reqwest::Error),
+    #[error("HTTP request failed: {message}")]
+    HttpRedacted {
+        status: Option<reqwest::StatusCode>,
+        message: String,
+    },
     #[error("source payload malformed: {0}")]
     Malformed(String),
+}
+
+impl IngestError {
+    /// Status code carried by HTTP failures, if any. Present on both the raw
+    /// and redacted variants so callers can make status-based decisions
+    /// without inspecting error text.
+    pub fn http_status(&self) -> Option<reqwest::StatusCode> {
+        match self {
+            IngestError::Http(error) => error.status(),
+            IngestError::HttpRedacted { status, .. } => *status,
+            _ => None,
+        }
+    }
 }
 
 #[async_trait]

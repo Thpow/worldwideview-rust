@@ -2,7 +2,7 @@ use crate::auth_routes::{
     authenticate_session, authenticate_session_user, configured_admin_password,
 };
 use crate::rate_limit::{
-    enforce_rate_limit, grant_token_limiter, install_limiter, marketplace_api_limiter,
+    client_ip, enforce_rate_limit, grant_token_limiter, install_limiter, marketplace_api_limiter,
 };
 use crate::state::AppState;
 use aes_gcm::aead::Aead;
@@ -618,14 +618,7 @@ fn issue_marketplace_token(user_id: &str) -> Result<String, String> {
 }
 
 fn request_ip(headers: &HeaderMap) -> String {
-    headers
-        .get("x-forwarded-for")
-        .and_then(|value| value.to_str().ok())
-        .and_then(|value| value.split(',').next())
-        .map(str::trim)
-        .filter(|value| !value.is_empty())
-        .unwrap_or("unknown")
-        .to_owned()
+    client_ip(headers)
 }
 
 fn grant_rate_limited(headers: &HeaderMap) -> bool {
@@ -1479,6 +1472,7 @@ mod tests {
 
     #[test]
     fn marketplace_token_is_signed_hs256_jwt() {
+        let _env = crate::TEST_ENV_LOCK.lock().expect("test env lock");
         std::env::set_var("BETTER_AUTH_SECRET", "test-marketplace-secret");
         let token = issue_marketplace_token("user-123").expect("token");
         let parts = token.split('.').collect::<Vec<_>>();
@@ -1494,6 +1488,7 @@ mod tests {
 
     #[test]
     fn credential_encryption_round_trips() {
+        let _env = crate::TEST_ENV_LOCK.lock().expect("test env lock");
         std::env::set_var("ENCRYPTION_MASTER_KEY", "test-master-key");
         let (version, salt, nonce, ciphertext) =
             encrypt_credential("secret-api-key").expect("encrypt");
@@ -1513,5 +1508,22 @@ mod tests {
         ));
         assert!(!safe_redirect_host("https://evil.example/callback"));
         assert!(!safe_redirect_host("javascript:alert(1)"));
+    }
+
+    // Mirrors upstream getClientIp (src/lib/rateLimit.ts) used by the
+    // grant-token limiter: rightmost proxy-appended XFF entry, x-real-ip
+    // fallback.
+    #[test]
+    fn request_ip_uses_rightmost_forwarded_entry() {
+        let mut headers = HeaderMap::new();
+        headers.insert(
+            "x-forwarded-for",
+            HeaderValue::from_static("1.1.1.1, 2.2.2.2, 3.3.3.3"),
+        );
+        assert_eq!(request_ip(&headers), "3.3.3.3");
+
+        let mut headers = HeaderMap::new();
+        headers.insert("x-real-ip", HeaderValue::from_static("6.6.6.6"));
+        assert_eq!(request_ip(&headers), "6.6.6.6");
     }
 }

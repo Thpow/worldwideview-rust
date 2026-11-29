@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! Direct Rust translation of the upstream built-in GeoJSON importer plugin.
 
 use chrono::Utc;

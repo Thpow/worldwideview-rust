@@ -45,15 +45,24 @@ fn check_host_allowlist(hostname: &str) -> Result<(), String> {
     ))
 }
 
-async fn pinned_client(url: &Url, timeout: Duration) -> Result<reqwest::Client, String> {
+async fn pinned_client_inner(
+    url: &Url,
+    timeout: Duration,
+    enforce_allowlist: bool,
+    allow_private: bool,
+) -> Result<reqwest::Client, String> {
     let host = url.host_str().ok_or("SSRF Error: Missing host")?.to_owned();
-    check_host_allowlist(&host)?;
+    if enforce_allowlist {
+        check_host_allowlist(&host)?;
+    }
     if url.scheme() != "http" && url.scheme() != "https" {
         return Err("SSRF Error: Invalid protocol. Only HTTP and HTTPS are allowed.".into());
     }
-    if let Ok(ip) = host.parse::<IpAddr>() {
-        if is_private_ip(ip) {
-            return Err("SSRF Error: Private IP provided in URL.".into());
+    if !allow_private {
+        if let Ok(ip) = host.parse::<IpAddr>() {
+            if is_private_ip(ip) {
+                return Err("SSRF Error: Private IP provided in URL.".into());
+            }
         }
     }
     let port = url
@@ -63,7 +72,7 @@ async fn pinned_client(url: &Url, timeout: Duration) -> Result<reqwest::Client, 
         .await
         .map_err(|error| format!("SSRF Error: DNS resolution failed - {error}"))?;
     let address = resolved
-        .find(|address: &SocketAddr| !is_private_ip(address.ip()))
+        .find(|address: &SocketAddr| allow_private || !is_private_ip(address.ip()))
         .ok_or("SSRF Error: Host resolves to a private IP.")?;
     reqwest::Client::builder()
         .resolve(&host, address)
@@ -71,6 +80,24 @@ async fn pinned_client(url: &Url, timeout: Duration) -> Result<reqwest::Client, 
         .timeout(timeout)
         .build()
         .map_err(|error| format!("SSRF Error: client construction failed - {error}"))
+}
+
+async fn pinned_client(url: &Url, timeout: Duration) -> Result<reqwest::Client, String> {
+    pinned_client_inner(url, timeout, true, false).await
+}
+
+/// DNS-pinned client for the camera connectivity test. Applies the same
+/// scheme validation, literal-IP rejection, DNS resolution pinning, and
+/// redirect refusal as `pinned_client`, but replaces the global
+/// `PROXY_HOST_ALLOWLIST` gate with the caller's own private-host check;
+/// `allow_private` honors `WWV_PROXY_ALLOW_LOCAL` for LAN cameras.
+pub async fn pinned_test_client(
+    target: &str,
+    timeout: Duration,
+    allow_private: bool,
+) -> Result<reqwest::Client, String> {
+    let url = Url::parse(target).map_err(|_| "SSRF Error: Invalid URL".to_owned())?;
+    pinned_client_inner(&url, timeout, false, allow_private).await
 }
 
 pub async fn safe_response(
@@ -88,7 +115,7 @@ pub async fn safe_response(
     request
         .send()
         .await
-        .map_err(|error| format!("Failed to proxy request: {error}"))
+        .map_err(|error| format!("Failed to proxy request: {}", error.without_url()))
 }
 
 pub async fn safe_bytes(
@@ -108,11 +135,36 @@ pub async fn safe_bytes(
     let mut stream = response.bytes_stream();
     let mut body = bytes::BytesMut::new();
     while let Some(chunk) = stream.next().await {
-        let chunk = chunk.map_err(|error| format!("Failed to read proxied body: {error}"))?;
+        let chunk = chunk
+            .map_err(|error| format!("Failed to read proxied body: {}", error.without_url()))?;
         if body.len() + chunk.len() > max_size {
             return Err("SSRF Error: Response size exceeded maximum limit.".into());
         }
         body.extend_from_slice(&chunk);
     }
     Ok((status, content_type, body.freeze()))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // Mirrors upstream src/lib/security/ssrf.spec.ts isPrivateIP assertions.
+    #[test]
+    fn private_ips_are_detected() {
+        for ip in [
+            "127.0.0.1",
+            "10.0.0.1",
+            "192.168.1.1",
+            "172.16.0.1",
+            "::1",
+            "0.0.0.0",
+            "169.254.169.254", // AWS/GCP metadata
+        ] {
+            assert!(is_private_ip(ip.parse().unwrap()), "{ip} should be private");
+        }
+        for ip in ["8.8.8.8", "1.1.1.1"] {
+            assert!(!is_private_ip(ip.parse().unwrap()), "{ip} should be public");
+        }
+    }
 }

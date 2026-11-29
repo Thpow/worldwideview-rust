@@ -7,4 +7,43 @@ services:
       WWV_BIND: 0.0.0.0:8080
       WWV_ENABLE_LIVE_INGEST: "true"
       RUST_LOG: info
+      DATABASE_URL: postgres://wwv:${POSTGRES_PASSWORD:-wwv-local-only}@postgres:5432/wwv
+      REDIS_URL: redis://redis:6379
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-dev-secret-change-me}
+      WWV_EDITION: ${WWV_EDITION:-local}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: wwv
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wwv-local-only}
+      POSTGRES_DB: wwv
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wwv -d wwv"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - redisdata:/data
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:

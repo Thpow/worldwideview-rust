@@ -268,6 +268,15 @@ fn error(status: StatusCode, code: &str, message: &str) -> (StatusCode, Json<Val
     (status, Json(json!({ "code": code, "message": message })))
 }
 
+fn internal_error(code: &str, err: &dyn std::fmt::Display) -> (StatusCode, Json<Value>) {
+    tracing::error!(code, error = %err, "auth endpoint internal error");
+    error(
+        StatusCode::INTERNAL_SERVER_ERROR,
+        code,
+        "Internal server error",
+    )
+}
+
 fn database(state: &AppState) -> Result<&wwv_persistence::Database, (StatusCode, Json<Value>)> {
     state.database.as_ref().ok_or_else(|| {
         error(
@@ -487,7 +496,7 @@ fn configured_trusted_origins() -> Vec<String> {
     origins
 }
 
-fn trusted_origin(headers: &HeaderMap, origin: &str) -> bool {
+pub(crate) fn trusted_origin(headers: &HeaderMap, origin: &str) -> bool {
     let edition = resolve_server_edition();
     if edition == wwv_core::Edition::Local {
         return true;
@@ -516,7 +525,9 @@ fn auth_error_response(status: StatusCode, code: &str, message: &str) -> Respons
     error(status, code, message).into_response()
 }
 
-fn validate_better_auth_origin(headers: &HeaderMap) -> Result<(), (StatusCode, Json<Value>)> {
+pub(crate) fn validate_better_auth_origin(
+    headers: &HeaderMap,
+) -> Result<(), (StatusCode, Json<Value>)> {
     let origin = headers
         .get(header::ORIGIN)
         .and_then(|value| value.to_str().ok())
@@ -727,7 +738,7 @@ pub(crate) async fn better_auth_origin_guard(request: Request, next: Next) -> Re
     let method = parts.method.clone();
     let headers = parts.headers.clone();
     let query_string = parts.uri.query().unwrap_or_default().to_owned();
-    let bytes = match axum::body::to_bytes(body, 64 * 1024 * 1024).await {
+    let bytes = match axum::body::to_bytes(body, crate::routes::max_body_bytes()).await {
         Ok(bytes) => bytes,
         Err(_) => {
             return auth_error_response(
@@ -902,17 +913,21 @@ fn valid_email(email: &str) -> bool {
 }
 
 fn request_session_metadata(headers: &HeaderMap) -> (Option<String>, Option<String>) {
-    let forwarded = headers
-        .get("x-forwarded-for")
-        .and_then(|value| value.to_str().ok())
-        .map(|value| {
-            value
-                .split(',')
-                .map(str::trim)
-                .filter(|value| !value.is_empty())
-                .collect::<Vec<_>>()
-        })
-        .unwrap_or_default();
+    let forwarded = if crate::rate_limit::forwarded_headers_trusted() {
+        headers
+            .get("x-forwarded-for")
+            .and_then(|value| value.to_str().ok())
+            .map(|value| {
+                value
+                    .split(',')
+                    .map(str::trim)
+                    .filter(|value| !value.is_empty())
+                    .collect::<Vec<_>>()
+            })
+            .unwrap_or_default()
+    } else {
+        Vec::new()
+    };
     let mut ip = (forwarded.len() == 1)
         .then(|| {
             forwarded[0]
@@ -1056,13 +1071,7 @@ async fn sign_up_email(
         .bind(&normalized_email)
         .fetch_optional(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "USER_LOOKUP_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("USER_LOOKUP_FAILED", &err))?;
     if existing.is_some() {
         return Err(error(
             StatusCode::UNPROCESSABLE_ENTITY,
@@ -1082,7 +1091,14 @@ async fn sign_up_email(
         body.image.as_deref(),
     )
     .await
-    .map_err(|err| error(StatusCode::BAD_REQUEST, "SIGN_UP_FAILED", &err.to_string()))?;
+    .map_err(|err| {
+        tracing::error!(error = %err, "sign up failed");
+        error(
+            StatusCode::BAD_REQUEST,
+            "SIGN_UP_FAILED",
+            "Failed to create user",
+        )
+    })?;
     let token = random_session_token();
     let remember = body.remember_me != Some(false);
     let (ip_address, user_agent) = request_session_metadata(&headers);
@@ -1095,13 +1111,7 @@ async fn sign_up_email(
         user_agent.as_deref(),
     )
     .await
-    .map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "SESSION_CREATE_FAILED",
-            &err.to_string(),
-        )
-    })?;
+    .map_err(|err| internal_error("SESSION_CREATE_FAILED", &err))?;
     let mut response = (
         StatusCode::OK,
         Json(json!({ "token": token, "user": user })),
@@ -1164,13 +1174,7 @@ async fn sign_in_email(
             .bind(&user_id)
             .fetch_optional(db.pool())
             .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "USER_LOOKUP_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+            .map_err(|err| internal_error("USER_LOOKUP_FAILED", &err))?;
     if let Some((true, expires)) = banned {
         if expires.is_some_and(|expires| expires <= Utc::now()) {
             sqlx::query(r#"UPDATE "user" SET banned=FALSE,"banReason"=NULL,"banExpires"=NULL,"updatedAt"=now() WHERE id=$1"#)
@@ -1198,13 +1202,7 @@ async fn sign_in_email(
         user_agent.as_deref(),
     )
     .await
-    .map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "SESSION_CREATE_FAILED",
-            &err.to_string(),
-        )
-    })?;
+    .map_err(|err| internal_error("SESSION_CREATE_FAILED", &err))?;
     let user = get_session_user(db.pool(), &token)
         .await
         .ok()
@@ -1314,13 +1312,7 @@ async fn get_session(
     .bind(&token)
     .fetch_optional(db.pool())
     .await
-    .map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "SESSION_LOOKUP_FAILED",
-            &err.to_string(),
-        )
-    })?;
+    .map_err(|err| internal_error("SESSION_LOOKUP_FAILED", &err))?;
     let Some(mut details) = details else {
         return Ok(Json(Value::Null).into_response());
     };
@@ -1336,26 +1328,14 @@ async fn get_session(
             .bind(Utc::now() + session_expires_in)
             .execute(db.pool())
             .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "SESSION_UPDATE_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+            .map_err(|err| internal_error("SESSION_UPDATE_FAILED", &err))?;
         details = sqlx::query_as(
             r#"SELECT id,"userId",token,"expiresAt","ipAddress","userAgent","activeOrganizationId","createdAt","updatedAt" FROM session WHERE token=$1"#,
         )
         .bind(&token)
         .fetch_one(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "SESSION_LOOKUP_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("SESSION_LOOKUP_FAILED", &err))?;
     }
     let jwt = issue_session_jwt(db, &user).await?;
     let mut response = Json(json!({
@@ -1559,7 +1539,7 @@ async fn ensure_jwks_key(
     )
     .fetch_optional(pool)
     .await
-    .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "JWKS_LOOKUP_FAILED", &err.to_string()))?;
+    .map_err(|err| internal_error("JWKS_LOOKUP_FAILED", &err))?;
     let (kid, public_text, private_text) = if let Some(row) = row {
         row
     } else {
@@ -1587,13 +1567,7 @@ async fn ensure_jwks_key(
             .bind(encrypted.clone())
             .execute(pool)
             .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "JWKS_CREATE_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+            .map_err(|err| internal_error("JWKS_CREATE_FAILED", &err))?;
         (kid, public_jwk.to_string(), encrypted)
     };
     let public: Value = serde_json::from_str(&public_text).map_err(|_| {
@@ -1661,7 +1635,7 @@ async fn get_jwks(State(state): State<AppState>) -> Result<Json<Value>, (StatusC
     )
     .fetch_all(db.pool())
     .await
-    .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "JWKS_LOOKUP_FAILED", &err.to_string()))?;
+    .map_err(|err| internal_error("JWKS_LOOKUP_FAILED", &err))?;
     let keys = rows
         .into_iter()
         .filter_map(|(public,)| serde_json::from_str::<Value>(&public).ok())
@@ -1692,7 +1666,7 @@ async fn get_auth_jwt(
     Ok(Json(json!({"token":token})))
 }
 
-#[derive(Debug, sqlx::FromRow)]
+#[derive(sqlx::FromRow)]
 struct BetterAuthApiKey {
     id: String,
     #[sqlx(rename = "userId")]
@@ -1735,6 +1709,17 @@ struct BetterAuthApiKey {
     last_request: Option<chrono::DateTime<Utc>>,
     #[sqlx(rename = "requestCount")]
     request_count: i32,
+}
+
+impl std::fmt::Debug for BetterAuthApiKey {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("BetterAuthApiKey")
+            .field("id", &self.id)
+            .field("user_id", &self.user_id)
+            .field("organization_id", &self.organization_id)
+            .field("key", &"[redacted]")
+            .finish_non_exhaustive()
+    }
 }
 
 const API_KEY_SELECT: &str = r#"SELECT id,"userId","organizationId","configId",name,key,start,prefix,metadata,"expiresAt",remaining,"refillAmount","refillInterval","rateLimitEnabled","rateLimitTimeWindow","rateLimitMax",permissions,enabled,"createdAt","updatedAt","lastUsedAt","referenceId","lastRefillAt","lastRequest","requestCount" FROM "apiKey""#;
@@ -2085,16 +2070,10 @@ async fn create_better_auth_api_key(
     .bind(expires_at)
     .execute(db.pool())
     .await
-    .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "API_KEY_CREATE_FAILED", &err.to_string()))?;
+    .map_err(|err| internal_error("API_KEY_CREATE_FAILED", &err))?;
     let row = fetch_api_key_by_id(db.pool(), &id)
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "API_KEY_LOOKUP_FAILED",
-                &err.to_string(),
-            )
-        })?
+        .map_err(|err| internal_error("API_KEY_LOOKUP_FAILED", &err))?
         .ok_or_else(|| api_key_error(StatusCode::NOT_FOUND, "KEY_NOT_FOUND"))?;
     Ok(Json(api_key_json(&row, Some(&plaintext))))
 }
@@ -2113,13 +2092,7 @@ async fn get_better_auth_api_key(
     delete_expired_api_keys(db.pool()).await;
     let row = fetch_api_key_by_id(db.pool(), &id)
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "API_KEY_LOOKUP_FAILED",
-                &err.to_string(),
-            )
-        })?
+        .map_err(|err| internal_error("API_KEY_LOOKUP_FAILED", &err))?
         .ok_or_else(|| api_key_error(StatusCode::NOT_FOUND, "KEY_NOT_FOUND"))?;
     if row.reference_id.as_deref() != Some(user_id.as_str())
         && row.user_id.as_deref() != Some(user_id.as_str())
@@ -2185,13 +2158,7 @@ async fn list_better_auth_api_keys(
     .bind(&user_id)
     .fetch_all(db.pool())
     .await
-    .map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "API_KEY_LOOKUP_FAILED",
-            &err.to_string(),
-        )
-    })?;
+    .map_err(|err| internal_error("API_KEY_LOOKUP_FAILED", &err))?;
     let descending = query
         .get("sortDirection")
         .is_some_and(|value| value == "desc");
@@ -2297,13 +2264,7 @@ async fn update_better_auth_api_key(
     let key_id = key_id_value.as_deref().unwrap_or_default();
     let row = fetch_api_key_by_id(db.pool(), key_id)
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "API_KEY_LOOKUP_FAILED",
-                &err.to_string(),
-            )
-        })?
+        .map_err(|err| internal_error("API_KEY_LOOKUP_FAILED", &err))?
         .ok_or_else(|| api_key_error(StatusCode::NOT_FOUND, "KEY_NOT_FOUND"))?;
     if row.reference_id.as_deref() != Some(user_id.as_str())
         && row.user_id.as_deref() != Some(user_id.as_str())
@@ -2350,23 +2311,11 @@ async fn update_better_auth_api_key(
     .bind(expires_at)
     .execute(db.pool())
     .await
-    .map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "API_KEY_UPDATE_FAILED",
-            &err.to_string(),
-        )
-    })?;
+    .map_err(|err| internal_error("API_KEY_UPDATE_FAILED", &err))?;
     delete_expired_api_keys(db.pool()).await;
     let row = fetch_api_key_by_id(db.pool(), key_id)
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "API_KEY_LOOKUP_FAILED",
-                &err.to_string(),
-            )
-        })?
+        .map_err(|err| internal_error("API_KEY_LOOKUP_FAILED", &err))?
         .ok_or_else(|| api_key_error(StatusCode::NOT_FOUND, "KEY_NOT_FOUND"))?;
     Ok(Json(api_key_json(&row, None)))
 }
@@ -2388,13 +2337,7 @@ async fn delete_better_auth_api_key(
     let key_id = key_id_value.as_deref().unwrap_or_default();
     let row = fetch_api_key_by_id(db.pool(), key_id)
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "API_KEY_LOOKUP_FAILED",
-                &err.to_string(),
-            )
-        })?
+        .map_err(|err| internal_error("API_KEY_LOOKUP_FAILED", &err))?
         .ok_or_else(|| api_key_error(StatusCode::NOT_FOUND, "KEY_NOT_FOUND"))?;
     if row.reference_id.as_deref() != Some(user_id.as_str())
         && row.user_id.as_deref() != Some(user_id.as_str())
@@ -2405,13 +2348,7 @@ async fn delete_better_auth_api_key(
         .bind(key_id)
         .execute(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "API_KEY_DELETE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("API_KEY_DELETE_FAILED", &err))?;
     delete_expired_api_keys(db.pool()).await;
     Ok(Json(json!({"success":true})))
 }
@@ -2458,13 +2395,7 @@ async fn claim_better_auth_api_key_usage(
                     .bind(amount - 1)
                     .execute(pool)
                     .await
-                    .map_err(|err| {
-                        error(
-                            StatusCode::INTERNAL_SERVER_ERROR,
-                            "API_KEY_UPDATE_FAILED",
-                            &err.to_string(),
-                        )
-                    })?;
+                    .map_err(|err| internal_error("API_KEY_UPDATE_FAILED", &err))?;
             } else {
                 let changed = sqlx::query(
                     r#"UPDATE "apiKey" SET remaining=remaining-1 WHERE id=$1 AND remaining > 0"#,
@@ -2472,13 +2403,7 @@ async fn claim_better_auth_api_key_usage(
                 .bind(&row.id)
                 .execute(pool)
                 .await
-                .map_err(|err| {
-                    error(
-                        StatusCode::INTERNAL_SERVER_ERROR,
-                        "API_KEY_UPDATE_FAILED",
-                        &err.to_string(),
-                    )
-                })?;
+                .map_err(|err| internal_error("API_KEY_UPDATE_FAILED", &err))?;
                 if changed.rows_affected() == 0 {
                     return Err(api_key_error(
                         StatusCode::TOO_MANY_REQUESTS,
@@ -2493,13 +2418,7 @@ async fn claim_better_auth_api_key_usage(
             .bind(&row.id)
             .execute(pool)
             .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "API_KEY_UPDATE_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+            .map_err(|err| internal_error("API_KEY_UPDATE_FAILED", &err))?;
             if changed.rows_affected() == 0 {
                 return Err(api_key_error(
                     StatusCode::TOO_MANY_REQUESTS,
@@ -2519,14 +2438,14 @@ async fn claim_better_auth_api_key_usage(
                     .bind(&row.id)
                     .execute(pool)
                     .await
-                    .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "API_KEY_UPDATE_FAILED", &err.to_string()))?;
+                    .map_err(|err| internal_error("API_KEY_UPDATE_FAILED", &err))?;
             } else {
                 let changed = sqlx::query(r#"UPDATE "apiKey" SET "requestCount"="requestCount"+1,"lastRequest"=now(),"lastUsedAt"=now() WHERE id=$1 AND "requestCount" < $2"#)
                     .bind(&row.id)
                     .bind(max)
                     .execute(pool)
                     .await
-                    .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "API_KEY_UPDATE_FAILED", &err.to_string()))?;
+                    .map_err(|err| internal_error("API_KEY_UPDATE_FAILED", &err))?;
                 if changed.rows_affected() == 0 {
                     return Err(api_key_error(
                         StatusCode::TOO_MANY_REQUESTS,
@@ -2540,22 +2459,10 @@ async fn claim_better_auth_api_key_usage(
         .bind(&row.id)
         .execute(pool)
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "API_KEY_UPDATE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("API_KEY_UPDATE_FAILED", &err))?;
     fetch_api_key_by_id(pool, &row.id)
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "API_KEY_LOOKUP_FAILED",
-                &err.to_string(),
-            )
-        })?
+        .map_err(|err| internal_error("API_KEY_LOOKUP_FAILED", &err))?
         .ok_or_else(|| api_key_error(StatusCode::UNAUTHORIZED, "INVALID_API_KEY"))
 }
 
@@ -2606,13 +2513,7 @@ async fn generate_one_time_token(
     .bind(expires)
     .execute(db.pool())
     .await
-    .map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "FAILED_TO_CREATE_VERIFICATION",
-            &err.to_string(),
-        )
-    })?;
+    .map_err(|err| internal_error("FAILED_TO_CREATE_VERIFICATION", &err))?;
     Ok(Json(json!({"token":token})))
 }
 
@@ -2635,14 +2536,7 @@ async fn verify_one_time_token(
     .bind(identifier)
     .fetch_optional(db.pool())
     .await
-    .map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "VERIFICATION_LOOKUP_FAILED",
-            &err.to_string(),
-        )
-        .into_response()
-    })?;
+    .map_err(|err| internal_error("VERIFICATION_LOOKUP_FAILED", &err).into_response())?;
     let Some((session_token,)) = consumed else {
         return Err(plain_message_error(StatusCode::BAD_REQUEST, "Invalid token").into_response());
     };
@@ -2651,14 +2545,7 @@ async fn verify_one_time_token(
             .bind(&session_token)
             .fetch_optional(db.pool())
             .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "SESSION_LOOKUP_FAILED",
-                    &err.to_string(),
-                )
-                .into_response()
-            })?;
+            .map_err(|err| internal_error("SESSION_LOOKUP_FAILED", &err).into_response())?;
     let Some(session) = session else {
         return Err(
             plain_message_error(StatusCode::BAD_REQUEST, "Session not found").into_response(),
@@ -2914,13 +2801,7 @@ async fn create_organization(
         .bind(slug)
         .fetch_optional(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "ORGANIZATION_LOOKUP_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("ORGANIZATION_LOOKUP_FAILED", &err))?;
     if existing.is_some() {
         return Err(error(
             StatusCode::BAD_REQUEST,
@@ -2942,13 +2823,7 @@ async fn create_organization(
         .bind(&metadata)
         .execute(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "ORGANIZATION_CREATE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("ORGANIZATION_CREATE_FAILED", &err))?;
     let member_id = generate_better_auth_id();
     sqlx::query(
         r#"INSERT INTO member (id,"organizationId","userId",role) VALUES ($1,$2,$3,'owner')"#,
@@ -2958,13 +2833,7 @@ async fn create_organization(
     .bind(&user)
     .execute(db.pool())
     .await
-    .map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "MEMBER_CREATE_FAILED",
-            &err.to_string(),
-        )
-    })?;
+    .map_err(|err| internal_error("MEMBER_CREATE_FAILED", &err))?;
     if body
         .get("keepCurrentActiveOrganization")
         .and_then(Value::as_bool)
@@ -3001,13 +2870,7 @@ async fn check_organization_slug(
         .bind(slug)
         .fetch_optional(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "ORGANIZATION_LOOKUP_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("ORGANIZATION_LOOKUP_FAILED", &err))?;
     if exists.is_some() {
         return Err(error(
             StatusCode::BAD_REQUEST,
@@ -3033,7 +2896,7 @@ async fn list_organizations(
     let rows: Vec<(String,String,String,Option<String>,Option<String>,chrono::DateTime<Utc>)> = sqlx::query_as(
         r#"SELECT o.id,o.name,o.slug,o.logo,o.metadata,o."createdAt" FROM organization o JOIN member m ON m."organizationId"=o.id WHERE m."userId"=$1 ORDER BY o."createdAt" ASC"#,
     ).bind(&user).fetch_all(db.pool()).await
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "ORGANIZATION_LIST_FAILED", &err.to_string()))?;
+        .map_err(|err| internal_error("ORGANIZATION_LIST_FAILED", &err))?;
     Ok(Json(Value::Array(
         rows.into_iter()
             .map(|row| organization_json(row.0, row.1, row.2, row.3, row.4, row.5))
@@ -3106,13 +2969,7 @@ async fn set_active_organization(
                     .bind(slug)
                     .fetch_optional(db.pool())
                     .await
-                    .map_err(|err| {
-                        error(
-                            StatusCode::INTERNAL_SERVER_ERROR,
-                            "ORGANIZATION_LOOKUP_FAILED",
-                            &err.to_string(),
-                        )
-                    })?;
+                    .map_err(|err| internal_error("ORGANIZATION_LOOKUP_FAILED", &err))?;
         }
     }
     let Some(organization_id) = organization_id else {
@@ -3128,13 +2985,7 @@ async fn set_active_organization(
             .bind(&user)
             .fetch_optional(db.pool())
             .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "MEMBERSHIP_LOOKUP_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+            .map_err(|err| internal_error("MEMBERSHIP_LOOKUP_FAILED", &err))?;
     if member.is_none() {
         sqlx::query(r#"UPDATE session SET "activeOrganizationId"=NULL WHERE token=$1"#)
             .bind(&token)
@@ -3160,13 +3011,7 @@ async fn set_active_organization(
     .bind(&organization_id)
     .fetch_optional(db.pool())
     .await
-    .map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "ORGANIZATION_LOOKUP_FAILED",
-            &err.to_string(),
-        )
-    })?;
+    .map_err(|err| internal_error("ORGANIZATION_LOOKUP_FAILED", &err))?;
     let Some(row) = row else {
         return Err(error(
             StatusCode::BAD_REQUEST,
@@ -3179,13 +3024,7 @@ async fn set_active_organization(
         .bind(&token)
         .execute(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "SESSION_UPDATE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("SESSION_UPDATE_FAILED", &err))?;
     Ok(Json(organization_json(
         row.0, row.1, row.2, row.3, row.4, row.5,
     )))
@@ -3251,13 +3090,7 @@ async fn resolve_organization_id(
             .bind(slug)
             .fetch_optional(pool)
             .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "ORGANIZATION_LOOKUP_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+            .map_err(|err| internal_error("ORGANIZATION_LOOKUP_FAILED", &err))?;
         return Ok(id);
     }
     Ok(active_organization_id(pool, token).await)
@@ -3294,7 +3127,7 @@ async fn organization_members_json(
     .bind(organization_id)
     .fetch_all(pool)
     .await
-    .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "MEMBER_LIST_FAILED", &err.to_string()))?;
+    .map_err(|err| internal_error("MEMBER_LIST_FAILED", &err))?;
     Ok(rows
         .into_iter()
         .map(|(id, org, user, role, created, name, email, image)| {
@@ -3342,13 +3175,7 @@ async fn get_full_organization(
             .bind(slug)
             .fetch_optional(db.pool())
             .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "ORGANIZATION_LOOKUP_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+            .map_err(|err| internal_error("ORGANIZATION_LOOKUP_FAILED", &err))?;
         if resolved.is_none() {
             return Err(error(
                 StatusCode::BAD_REQUEST,
@@ -3408,13 +3235,7 @@ async fn get_full_organization(
     .bind(&organization_id)
     .fetch_all(db.pool())
     .await
-    .map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "INVITATION_LIST_FAILED",
-            &err.to_string(),
-        )
-    })?;
+    .map_err(|err| internal_error("INVITATION_LIST_FAILED", &err))?;
     organization["members"] = Value::Array(members);
     organization["invitations"] =
         Value::Array(invitations.into_iter().map(invitation_json).collect());
@@ -3443,13 +3264,7 @@ async fn resolve_member_query_organization(
             .bind(slug)
             .fetch_optional(pool)
             .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "ORGANIZATION_LOOKUP_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+            .map_err(|err| internal_error("ORGANIZATION_LOOKUP_FAILED", &err))?;
         let Some(resolved) = resolved else {
             return Err(error(
                 StatusCode::BAD_REQUEST,
@@ -3749,13 +3564,7 @@ async fn update_organization(
                 .bind(&organization_id)
                 .fetch_optional(db.pool())
                 .await
-                .map_err(|err| {
-                    error(
-                        StatusCode::INTERNAL_SERVER_ERROR,
-                        "ORGANIZATION_LOOKUP_FAILED",
-                        &err.to_string(),
-                    )
-                })?;
+                .map_err(|err| internal_error("ORGANIZATION_LOOKUP_FAILED", &err))?;
         if collision.is_some() {
             return Err(error(
                 StatusCode::BAD_REQUEST,
@@ -3853,13 +3662,7 @@ async fn delete_organization(
         .bind(organization_id)
         .execute(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "ORGANIZATION_DELETE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("ORGANIZATION_DELETE_FAILED", &err))?;
     if active_organization_id(db.pool(), &token).await.as_deref() == Some(organization_id) {
         sqlx::query(r#"UPDATE session SET "activeOrganizationId"=NULL WHERE token=$1"#)
             .bind(&token)
@@ -3896,13 +3699,7 @@ async fn leave_organization(
     .bind(&user_id)
     .fetch_optional(db.pool())
     .await
-    .map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "MEMBER_LOOKUP_FAILED",
-            &err.to_string(),
-        )
-    })?;
+    .map_err(|err| internal_error("MEMBER_LOOKUP_FAILED", &err))?;
     let Some((member_id, member_org, member_user, role, created, name, email, image)) = member
     else {
         return Err(error(
@@ -3931,13 +3728,7 @@ async fn leave_organization(
         .bind(&member_id)
         .execute(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "MEMBER_DELETE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("MEMBER_DELETE_FAILED", &err))?;
     if active_organization_id(db.pool(), &token).await.as_deref() == Some(organization_id) {
         sqlx::query(r#"UPDATE session SET "activeOrganizationId"=NULL WHERE token=$1"#)
             .bind(&token)
@@ -4062,13 +3853,7 @@ async fn get_invitation(
             .bind(&row.1)
             .fetch_optional(db.pool())
             .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "ORGANIZATION_LOOKUP_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+            .map_err(|err| internal_error("ORGANIZATION_LOOKUP_FAILED", &err))?;
     let Some((organization_name, organization_slug)) = organization else {
         return Err(error(
             StatusCode::BAD_REQUEST,
@@ -4083,13 +3868,7 @@ async fn get_invitation(
     .bind(&row.1)
     .fetch_optional(db.pool())
     .await
-    .map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "INVITER_LOOKUP_FAILED",
-            &err.to_string(),
-        )
-    })?;
+    .map_err(|err| internal_error("INVITER_LOOKUP_FAILED", &err))?;
     let Some(inviter_email) = inviter_email else {
         return Err(error(
             StatusCode::BAD_REQUEST,
@@ -4194,7 +3973,7 @@ async fn invite_member(
     }
     let existing_member: Option<String> = sqlx::query_scalar(r#"SELECT m.id FROM member m JOIN "user" u ON u.id=m."userId" WHERE lower(u.email)=$1 AND m."organizationId"=$2"#)
         .bind(&email).bind(&organization_id).fetch_optional(db.pool()).await
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "MEMBER_LOOKUP_FAILED", &err.to_string()))?;
+        .map_err(|err| internal_error("MEMBER_LOOKUP_FAILED", &err))?;
     if existing_member.is_some() {
         return Err(error(
             StatusCode::BAD_REQUEST,
@@ -4204,7 +3983,7 @@ async fn invite_member(
     }
     let pending: Option<InvitationRow> = sqlx::query_as::<_, InvitationRow>(r#"SELECT id,"organizationId",email,role,status,"expiresAt","inviterId" FROM invitation WHERE lower(email)=$1 AND "organizationId"=$2 AND status='pending' AND "expiresAt" > now() ORDER BY "expiresAt" DESC LIMIT 1"#)
         .bind(&email).bind(&organization_id).fetch_optional(db.pool()).await
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "INVITATION_LOOKUP_FAILED", &err.to_string()))?;
+        .map_err(|err| internal_error("INVITATION_LOOKUP_FAILED", &err))?;
     if let Some(existing) = pending {
         if body.get("resend").and_then(Value::as_bool) == Some(true) {
             let expires = Utc::now() + Duration::hours(48);
@@ -4230,13 +4009,7 @@ async fn invite_member(
     .bind(&organization_id)
     .fetch_one(db.pool())
     .await
-    .map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "INVITATION_LOOKUP_FAILED",
-            &err.to_string(),
-        )
-    })?;
+    .map_err(|err| internal_error("INVITATION_LOOKUP_FAILED", &err))?;
     if pending_count >= 100 {
         return Err(error(
             StatusCode::FORBIDDEN,
@@ -4250,7 +4023,7 @@ async fn invite_member(
     sqlx::query(r#"INSERT INTO invitation (id,"organizationId",email,role,status,"expiresAt","inviterId") VALUES ($1,$2,$3,$4,'pending',$5,$6)"#)
         .bind(&id).bind(&organization_id).bind(&email).bind(&role).bind(expires).bind(&user_id)
         .execute(db.pool()).await
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "INVITATION_CREATE_FAILED", &err.to_string()))?;
+        .map_err(|err| internal_error("INVITATION_CREATE_FAILED", &err))?;
     Ok(Json(invitation_json((
         id,
         organization_id,
@@ -4289,7 +4062,7 @@ async fn list_invitations(
     }
     let rows: Vec<InvitationRow> = sqlx::query_as(r#"SELECT id,"organizationId",email,role,status,"expiresAt","inviterId" FROM invitation WHERE "organizationId"=$1 ORDER BY "expiresAt" DESC"#)
         .bind(&organization_id).fetch_all(db.pool()).await
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "INVITATION_LIST_FAILED", &err.to_string()))?;
+        .map_err(|err| internal_error("INVITATION_LIST_FAILED", &err))?;
     Ok(Json(Value::Array(
         rows.into_iter().map(invitation_json).collect(),
     )))
@@ -4328,7 +4101,7 @@ async fn list_user_invitations(
     let db = database(&state)?;
     let rows: Vec<InvitationRow> = sqlx::query_as(r#"SELECT id,"organizationId",email,role,status,"expiresAt","inviterId" FROM invitation WHERE lower(email)=lower($1) AND status='pending' ORDER BY "expiresAt" DESC"#)
         .bind(email).fetch_all(db.pool()).await
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "INVITATION_LIST_FAILED", &err.to_string()))?;
+        .map_err(|err| internal_error("INVITATION_LIST_FAILED", &err))?;
     Ok(Json(Value::Array(
         rows.into_iter().map(invitation_json).collect(),
     )))
@@ -4378,13 +4151,7 @@ async fn cancel_invitation(
         .bind(invitation_id)
         .execute(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "INVITATION_UPDATE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("INVITATION_UPDATE_FAILED", &err))?;
     let mut invitation = invitation_json(row);
     invitation["status"] = json!("canceled");
     Ok(Json(invitation))
@@ -4459,25 +4226,17 @@ async fn accept_invitation(
             "Organization membership limit reached",
         ));
     }
-    let mut tx = db.pool().begin().await.map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "INVITATION_TRANSACTION_FAILED",
-            &err.to_string(),
-        )
-    })?;
+    let mut tx = db
+        .pool()
+        .begin()
+        .await
+        .map_err(|err| internal_error("INVITATION_TRANSACTION_FAILED", &err))?;
     let updated =
         sqlx::query("UPDATE invitation SET status='accepted' WHERE id=$1 AND status='pending'")
             .bind(invitation_id)
             .execute(&mut *tx)
             .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "INVITATION_UPDATE_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+            .map_err(|err| internal_error("INVITATION_UPDATE_FAILED", &err))?;
     if updated.rows_affected() == 0 {
         tx.rollback().await.ok();
         return Err(error(
@@ -4493,7 +4252,7 @@ async fn accept_invitation(
         .execute(&mut *tx).await
     {
         tx.rollback().await.ok();
-        return Err(error(StatusCode::INTERNAL_SERVER_ERROR, "MEMBER_CREATE_FAILED", &err.to_string()));
+        return Err(internal_error("MEMBER_CREATE_FAILED", &err));
     }
     if let Err(err) = sqlx::query(r#"UPDATE session SET "activeOrganizationId"=$1 WHERE token=$2"#)
         .bind(&row.1)
@@ -4502,19 +4261,11 @@ async fn accept_invitation(
         .await
     {
         tx.rollback().await.ok();
-        return Err(error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "SESSION_UPDATE_FAILED",
-            &err.to_string(),
-        ));
+        return Err(internal_error("SESSION_UPDATE_FAILED", &err));
     }
-    tx.commit().await.map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "INVITATION_TRANSACTION_FAILED",
-            &err.to_string(),
-        )
-    })?;
+    tx.commit()
+        .await
+        .map_err(|err| internal_error("INVITATION_TRANSACTION_FAILED", &err))?;
     let mut invitation = invitation_json(row.clone());
     invitation["status"] = json!("accepted");
     Ok(Json(json!({
@@ -4570,13 +4321,7 @@ async fn reject_invitation(
         .bind(invitation_id)
         .execute(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "INVITATION_UPDATE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("INVITATION_UPDATE_FAILED", &err))?;
     let mut invitation = invitation_json(row);
     invitation["status"] = json!("rejected");
     Ok(Json(json!({"invitation":invitation,"member":null})))
@@ -4613,7 +4358,7 @@ async fn get_active_member(
     };
     let row: Option<(String, String, String, String, chrono::DateTime<Utc>)> = sqlx::query_as(r#"SELECT id,"organizationId","userId",role,"createdAt" FROM member WHERE "organizationId"=$1 AND "userId"=$2"#)
         .bind(&organization_id).bind(&user_id).fetch_optional(db.pool()).await
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "MEMBER_LOOKUP_FAILED", &err.to_string()))?;
+        .map_err(|err| internal_error("MEMBER_LOOKUP_FAILED", &err))?;
     Ok(Json(row.map(|(id, org, user, role, created)| json!({"id":id,"organizationId":org,"userId":user,"role":role,"createdAt":js_date(created)})).unwrap_or(Value::Null)))
 }
 
@@ -4710,13 +4455,7 @@ async fn organization_has_permission(
             .bind(&token)
             .fetch_optional(db.pool())
             .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "SESSION_LOOKUP_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+            .map_err(|err| internal_error("SESSION_LOOKUP_FAILED", &err))?;
     let organization_id = body
         .get("organizationId")
         .and_then(Value::as_str)
@@ -4886,13 +4625,7 @@ async fn remove_member(
         .bind(&member_id)
         .execute(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "MEMBER_DELETE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("MEMBER_DELETE_FAILED", &err))?;
     if member_user == user_id
         && active_organization_id(db.pool(), &token).await.as_deref()
             == Some(organization_id.as_str())
@@ -5033,13 +4766,7 @@ async fn update_member_role(
         .bind(member_id)
         .execute(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "MEMBER_UPDATE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("MEMBER_UPDATE_FAILED", &err))?;
     Ok(Json(
         json!({"id":member_id,"organizationId":organization_id,"userId":target_user_before,"role":new_role,"createdAt":js_date(created)}),
     ))
@@ -5408,13 +5135,7 @@ async fn admin_set_role(
         .bind(user_id)
         .execute(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "USER_UPDATE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("USER_UPDATE_FAILED", &err))?;
     let Some(row) = user_row_by_id(db.pool(), user_id).await else {
         return Err(error(
             StatusCode::INTERNAL_SERVER_ERROR,
@@ -5515,13 +5236,11 @@ async fn admin_create_user(
     }
     let user_id = generate_better_auth_id();
     let role = roles.join(",");
-    let mut tx = db.pool().begin().await.map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "FAILED_TO_CREATE_USER",
-            &err.to_string(),
-        )
-    })?;
+    let mut tx = db
+        .pool()
+        .begin()
+        .await
+        .map_err(|err| internal_error("FAILED_TO_CREATE_USER", &err))?;
     sqlx::query(r#"INSERT INTO "user" (id,name,email,role) VALUES ($1,$2,$3,$4)"#)
         .bind(&user_id)
         .bind(name)
@@ -5529,13 +5248,7 @@ async fn admin_create_user(
         .bind(&role)
         .execute(&mut *tx)
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "FAILED_TO_CREATE_USER",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("FAILED_TO_CREATE_USER", &err))?;
     if let Some(password) = body
         .get("password")
         .and_then(Value::as_str)
@@ -5554,17 +5267,11 @@ async fn admin_create_user(
             .bind(hash)
             .execute(&mut *tx)
             .await
-            .map_err(|err| {
-                error(StatusCode::INTERNAL_SERVER_ERROR, "FAILED_TO_CREATE_USER", &err.to_string())
-            })?;
+            .map_err(|err| internal_error("FAILED_TO_CREATE_USER", &err))?;
     }
-    tx.commit().await.map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "FAILED_TO_CREATE_USER",
-            &err.to_string(),
-        )
-    })?;
+    tx.commit()
+        .await
+        .map_err(|err| internal_error("FAILED_TO_CREATE_USER", &err))?;
     let Some(row) = user_row_by_id(db.pool(), &user_id).await else {
         return Err(error(
             StatusCode::INTERNAL_SERVER_ERROR,
@@ -5623,44 +5330,26 @@ async fn admin_ban_user(
         .get("banExpiresIn")
         .and_then(Value::as_i64)
         .map(|seconds| Utc::now() + Duration::seconds(seconds));
-    let mut tx = db.pool().begin().await.map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "USER_UPDATE_FAILED",
-            &err.to_string(),
-        )
-    })?;
+    let mut tx = db
+        .pool()
+        .begin()
+        .await
+        .map_err(|err| internal_error("USER_UPDATE_FAILED", &err))?;
     sqlx::query(r#"UPDATE "user" SET banned=TRUE,"banReason"=$1,"banExpires"=$2,"updatedAt"=now() WHERE id=$3"#)
         .bind(&reason)
         .bind(expires)
         .bind(user_id)
         .execute(&mut *tx)
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "USER_UPDATE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("USER_UPDATE_FAILED", &err))?;
     sqlx::query(r#"DELETE FROM session WHERE "userId"=$1"#)
         .bind(user_id)
         .execute(&mut *tx)
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "USER_UPDATE_FAILED",
-                &err.to_string(),
-            )
-        })?;
-    tx.commit().await.map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "USER_UPDATE_FAILED",
-            &err.to_string(),
-        )
-    })?;
+        .map_err(|err| internal_error("USER_UPDATE_FAILED", &err))?;
+    tx.commit()
+        .await
+        .map_err(|err| internal_error("USER_UPDATE_FAILED", &err))?;
     let Some(row) = user_row_by_id(db.pool(), user_id).await else {
         return Err(error(
             StatusCode::INTERNAL_SERVER_ERROR,
@@ -5713,13 +5402,7 @@ async fn admin_unban_user(
         .bind(user_id)
         .execute(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "USER_UPDATE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("USER_UPDATE_FAILED", &err))?;
     let Some(row) = user_row_by_id(db.pool(), user_id).await else {
         return Err(error(
             StatusCode::INTERNAL_SERVER_ERROR,
@@ -5746,7 +5429,7 @@ async fn admin_list_user_sessions(
     let rows: Vec<(String,String,String,chrono::DateTime<Utc>,Option<String>,Option<String>,Option<String>,chrono::DateTime<Utc>,chrono::DateTime<Utc>)> = sqlx::query_as(
         r#"SELECT id,"userId",token,"expiresAt","ipAddress","userAgent","impersonatedBy","createdAt","updatedAt" FROM session WHERE "userId"=$1 ORDER BY "createdAt" DESC"#,
     ).bind(user_id).fetch_all(db.pool()).await
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "SESSION_LIST_FAILED", &err.to_string()))?;
+        .map_err(|err| internal_error("SESSION_LIST_FAILED", &err))?;
     let sessions: Vec<Value> = rows.into_iter().map(|row| json!({"id":row.0,"userId":row.1,"token":row.2,"expiresAt":js_date(row.3),"ipAddress":row.4,"userAgent":row.5,"impersonatedBy":row.6,"createdAt":js_date(row.7),"updatedAt":js_date(row.8)})).collect();
     Ok(Json(json!({"sessions":sessions})))
 }
@@ -5772,13 +5455,7 @@ async fn admin_revoke_user_session(
     };
     delete_session_by_token(db.pool(), token)
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "SESSION_DELETE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("SESSION_DELETE_FAILED", &err))?;
     Ok(Json(json!({"success":true})))
 }
 
@@ -5799,13 +5476,7 @@ async fn admin_revoke_user_sessions(
         .bind(user_id)
         .execute(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "SESSION_DELETE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("SESSION_DELETE_FAILED", &err))?;
     Ok(Json(json!({"success":true})))
 }
 
@@ -5864,13 +5535,7 @@ async fn admin_remove_user(
         .bind(user_id)
         .execute(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "USER_DELETE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("USER_DELETE_FAILED", &err))?;
     Ok(Json(json!({"success":true})))
 }
 
@@ -6427,14 +6092,7 @@ async fn account_info(
         };
         let rows = match result {
             Ok(rows) => rows,
-            Err(err) => {
-                return error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "ACCOUNT_LOOKUP_FAILED",
-                    &err.to_string(),
-                )
-                .into_response()
-            }
+            Err(err) => return internal_error("ACCOUNT_LOOKUP_FAILED", &err).into_response(),
         };
         if rows.len() > 1 {
             return error(
@@ -6479,13 +6137,7 @@ async fn unlink_account(
         .bind(&user_id)
         .fetch_one(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "ACCOUNT_LOOKUP_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("ACCOUNT_LOOKUP_FAILED", &err))?;
     if count == 1 {
         return Err(error(
             StatusCode::BAD_REQUEST,
@@ -6511,13 +6163,7 @@ async fn unlink_account(
             .execute(db.pool())
             .await
     }
-    .map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "ACCOUNT_DELETE_FAILED",
-            &err.to_string(),
-        )
-    })?
+    .map_err(|err| internal_error("ACCOUNT_DELETE_FAILED", &err))?
     .rows_affected();
     if deleted == 0 {
         return Err(error(
@@ -6572,13 +6218,7 @@ async fn change_password(
     .bind(&user_id)
     .fetch_optional(db.pool())
     .await
-    .map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "ACCOUNT_LOOKUP_FAILED",
-            &err.to_string(),
-        )
-    })?
+    .map_err(|err| internal_error("ACCOUNT_LOOKUP_FAILED", &err))?
     .flatten();
     let Some(existing) = existing else {
         return Err(error(
@@ -6603,7 +6243,7 @@ async fn change_password(
     }
     sqlx::query(r#"UPDATE account SET password=$1,"updatedAt"=now() WHERE "userId"=$2 AND "providerId"='credential'"#)
         .bind(hash).bind(&user_id).execute(db.pool()).await
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "PASSWORD_UPDATE_FAILED", &err.to_string()))?;
+        .map_err(|err| internal_error("PASSWORD_UPDATE_FAILED", &err))?;
     let current_token =
         session_token_from_headers(&headers, state.secure_cookies).unwrap_or_default();
     let user = get_session_user(db.pool(), &current_token)
@@ -6633,13 +6273,7 @@ async fn change_password(
             user_agent.as_deref(),
         )
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "FAILED_TO_GET_SESSION",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("FAILED_TO_GET_SESSION", &err))?;
         let dont_remember = has_dont_remember_cookie(&headers, state.secure_cookies);
         response_headers.append(
             header::SET_COOKIE,
@@ -6869,13 +6503,7 @@ async fn verify_email(
             .bind(&email)
             .fetch_optional(db.pool())
             .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "USER_LOOKUP_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+            .map_err(|err| internal_error("USER_LOOKUP_FAILED", &err))?;
     let Some((user_id, already_verified)) = user_row else {
         return Ok(verification_error("USER_NOT_FOUND", "User not found"));
     };
@@ -6884,13 +6512,7 @@ async fn verify_email(
             .bind(&user_id)
             .execute(db.pool())
             .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "USER_UPDATE_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+            .map_err(|err| internal_error("USER_UPDATE_FAILED", &err))?;
     }
     if let Some(url) = callback_url.filter(|url| !url.is_empty()) {
         let mut response = StatusCode::FOUND.into_response();
@@ -6956,13 +6578,7 @@ async fn reset_password_callback(
     .bind(format!("reset-password:{token}"))
     .fetch_one(db.pool())
     .await
-    .map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "VERIFICATION_LOOKUP_FAILED",
-            &err.to_string(),
-        )
-    })?;
+    .map_err(|err| internal_error("VERIFICATION_LOOKUP_FAILED", &err))?;
     let host = headers
         .get(header::HOST)
         .and_then(|value| value.to_str().ok())
@@ -7054,19 +6670,13 @@ async fn reset_password(
         r#"SELECT value,"expiresAt" FROM verification WHERE identifier=$1 ORDER BY "createdAt" DESC LIMIT 1"#,
     )
     .bind(&identifier).fetch_optional(db.pool()).await
-    .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR,"VERIFICATION_LOOKUP_FAILED",&err.to_string()))?;
+    .map_err(|err| internal_error("VERIFICATION_LOOKUP_FAILED", &err))?;
     if row.is_some() {
         sqlx::query("DELETE FROM verification WHERE identifier=$1")
             .bind(&identifier)
             .execute(db.pool())
             .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "VERIFICATION_DELETE_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+            .map_err(|err| internal_error("VERIFICATION_DELETE_FAILED", &err))?;
     }
     let Some((user_id, expires_at)) = row else {
         return Err(error(
@@ -7091,12 +6701,12 @@ async fn reset_password(
     })?;
     let updated = sqlx::query(r#"UPDATE account SET password=$1,"updatedAt"=now() WHERE "userId"=$2 AND "providerId"='credential'"#)
         .bind(&hash).bind(&user_id).execute(db.pool()).await
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR,"PASSWORD_UPDATE_FAILED",&err.to_string()))?
+        .map_err(|err| internal_error("PASSWORD_UPDATE_FAILED", &err))?
         .rows_affected();
     if updated == 0 {
         sqlx::query(r#"INSERT INTO account (id,"userId","accountId","providerId",password) VALUES ($1,$2,$2,'credential',$3)"#)
             .bind(generate_better_auth_id()).bind(&user_id).bind(&hash).execute(db.pool()).await
-            .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR,"ACCOUNT_CREATE_FAILED",&err.to_string()))?;
+            .map_err(|err| internal_error("ACCOUNT_CREATE_FAILED", &err))?;
     }
     Ok(Json(json!({"status":true})))
 }
@@ -7125,13 +6735,7 @@ async fn authenticate_fresh_session(
             .bind(&token)
             .fetch_optional(db.pool())
             .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "SESSION_LOOKUP_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+            .map_err(|err| internal_error("SESSION_LOOKUP_FAILED", &err))?;
     if current_created.is_none_or(|created| Utc::now() - created >= Duration::days(1)) {
         return Err(error(
             StatusCode::FORBIDDEN,
@@ -7154,7 +6758,7 @@ async fn list_sessions(
     .bind(&user_id)
     .fetch_all(db.pool())
     .await
-    .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "SESSION_LIST_FAILED", &err.to_string()))?;
+    .map_err(|err| internal_error("SESSION_LIST_FAILED", &err))?;
     let sessions: Vec<Value> = rows
         .into_iter()
         .map(|row| {
@@ -7194,13 +6798,7 @@ async fn revoke_session(
         .bind(&user_id)
         .execute(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "SESSION_DELETE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("SESSION_DELETE_FAILED", &err))?;
     Ok(Json(json!({"status":true})))
 }
 
@@ -7220,13 +6818,7 @@ async fn revoke_sessions(
         .bind(&user_id)
         .execute(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "SESSION_DELETE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("SESSION_DELETE_FAILED", &err))?;
     Ok(Json(json!({"status":true})))
 }
 
@@ -7254,13 +6846,7 @@ async fn revoke_other_sessions(
         .bind(current)
         .execute(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "SESSION_DELETE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("SESSION_DELETE_FAILED", &err))?;
     Ok(Json(json!({"status":true})))
 }
 
@@ -7408,12 +6994,12 @@ async fn admin_set_user_password(
     })?;
     let updated = sqlx::query(r#"UPDATE account SET password=$1,"updatedAt"=now() WHERE "userId"=$2 AND "providerId"='credential'"#)
         .bind(&hash).bind(user_id).execute(db.pool()).await
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "PASSWORD_UPDATE_FAILED", &err.to_string()))?
+        .map_err(|err| internal_error("PASSWORD_UPDATE_FAILED", &err))?
         .rows_affected();
     if updated == 0 {
         sqlx::query(r#"INSERT INTO account (id,"userId","accountId","providerId",password) VALUES ($1,$2,$3,'credential',$4)"#)
             .bind(generate_better_auth_id()).bind(user_id).bind(user_id).bind(&hash).execute(db.pool()).await
-            .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "ACCOUNT_CREATE_FAILED", &err.to_string()))?;
+            .map_err(|err| internal_error("ACCOUNT_CREATE_FAILED", &err))?;
     }
     Ok(Json(json!({"status":true})))
 }
@@ -7506,13 +7092,7 @@ async fn admin_update_user(
         .bind(&email)
         .fetch_optional(db.pool())
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "USER_UPDATE_FAILED",
-                &err.to_string(),
-            )
-        })?;
+        .map_err(|err| internal_error("USER_UPDATE_FAILED", &err))?;
         if existing.as_deref().is_some_and(|id| id != user_id) {
             return Err(error(
                 StatusCode::BAD_REQUEST,
@@ -7536,13 +7116,11 @@ async fn admin_update_user(
             "User not found",
         ));
     }
-    let mut tx = db.pool().begin().await.map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "USER_UPDATE_FAILED",
-            &err.to_string(),
-        )
-    })?;
+    let mut tx = db
+        .pool()
+        .begin()
+        .await
+        .map_err(|err| internal_error("USER_UPDATE_FAILED", &err))?;
     let mut qb =
         sqlx::QueryBuilder::<sqlx::Postgres>::new(r#"UPDATE "user" SET "updatedAt"=now()"#);
     if let Some(value) = data.get("name").and_then(Value::as_str) {
@@ -7580,33 +7158,20 @@ async fn admin_update_user(
         qb.push(r#","banExpires"="#).push_bind(expires);
     }
     qb.push(" WHERE id=").push_bind(user_id.to_owned());
-    qb.build().execute(&mut *tx).await.map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "USER_UPDATE_FAILED",
-            &err.to_string(),
-        )
-    })?;
+    qb.build()
+        .execute(&mut *tx)
+        .await
+        .map_err(|err| internal_error("USER_UPDATE_FAILED", &err))?;
     if data.get("banned").and_then(Value::as_bool) == Some(true) {
         sqlx::query(r#"DELETE FROM session WHERE "userId"=$1"#)
             .bind(user_id)
             .execute(&mut *tx)
             .await
-            .map_err(|err| {
-                error(
-                    StatusCode::INTERNAL_SERVER_ERROR,
-                    "USER_UPDATE_FAILED",
-                    &err.to_string(),
-                )
-            })?;
+            .map_err(|err| internal_error("USER_UPDATE_FAILED", &err))?;
     }
-    tx.commit().await.map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "USER_UPDATE_FAILED",
-            &err.to_string(),
-        )
-    })?;
+    tx.commit()
+        .await
+        .map_err(|err| internal_error("USER_UPDATE_FAILED", &err))?;
     let Some(row) = user_row_by_id(db.pool(), user_id).await else {
         return Err(error(
             StatusCode::INTERNAL_SERVER_ERROR,
@@ -7684,7 +7249,7 @@ async fn admin_impersonate_user(
     let expires = Utc::now() + Duration::hours(1);
     sqlx::query(r#"INSERT INTO session (id,"userId",token,"expiresAt","impersonatedBy") VALUES ($1,$2,$3,$4,$5)"#)
         .bind(&session_id).bind(target_id).bind(&token).bind(expires).bind(&actor_id).execute(db.pool()).await
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "FAILED_TO_CREATE_USER", &err.to_string()))?;
+        .map_err(|err| internal_error("FAILED_TO_CREATE_USER", &err))?;
     let original_dont_remember = has_dont_remember_cookie(&headers, state.secure_cookies);
     let admin_cookie_payload = if original_dont_remember {
         format!("{admin_token}:true")
@@ -7729,14 +7294,7 @@ async fn admin_stop_impersonating(
     .bind(&current_token)
     .fetch_optional(db.pool())
     .await
-    .map_err(|err| {
-        error(
-            StatusCode::INTERNAL_SERVER_ERROR,
-            "SESSION_LOOKUP_FAILED",
-            &err.to_string(),
-        )
-        .into_response()
-    })?;
+    .map_err(|err| internal_error("SESSION_LOOKUP_FAILED", &err).into_response())?;
     let Some((_, Some(admin_id))) = row else {
         return Err((
             StatusCode::BAD_REQUEST,
@@ -7760,14 +7318,7 @@ async fn admin_stop_impersonating(
     };
     let admin_user = get_session_user(db.pool(), &admin_token)
         .await
-        .map_err(|err| {
-            error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "SESSION_LOOKUP_FAILED",
-                &err.to_string(),
-            )
-            .into_response()
-        })?
+        .map_err(|err| internal_error("SESSION_LOOKUP_FAILED", &err).into_response())?
         .filter(|user| user.id == admin_id);
     let Some(admin_user) = admin_user else {
         return Err(error(
@@ -7930,7 +7481,7 @@ async fn list_accounts(
     let rows: Vec<(String,String,String,String,Option<String>,chrono::DateTime<Utc>,chrono::DateTime<Utc>)> = sqlx::query_as(
         r#"SELECT id,"userId","accountId","providerId",scope,"createdAt","updatedAt" FROM account WHERE "userId"=$1 ORDER BY "createdAt" ASC"#,
     ).bind(&user_id).fetch_all(db.pool()).await
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "ACCOUNT_LIST_FAILED", &err.to_string()))?;
+        .map_err(|err| internal_error("ACCOUNT_LIST_FAILED", &err))?;
     let accounts: Vec<Value> = rows.into_iter().map(|row| {
         let scopes: Vec<&str> = row.4.as_deref().unwrap_or_default().split(',').filter(|part| !part.is_empty()).collect();
         json!({"id":row.0,"userId":row.1,"accountId":row.2,"providerId":row.3,"scopes":scopes,"createdAt":js_date(row.5),"updatedAt":js_date(row.6)})
@@ -8215,10 +7766,17 @@ pub fn auth_router() -> Router<AppState> {
 
 #[cfg(test)]
 mod tests {
-    use super::{matches_origin_pattern, session_cookie, verify_cookie_value, wildcard_match};
+    use super::{
+        matches_origin_pattern, session_cookie, trusted_origin, verify_cookie_value, wildcard_match,
+    };
+    use axum::http::{header, HeaderMap, HeaderValue};
+    use std::sync::Mutex;
+
+    static ENV_LOCK: Mutex<()> = Mutex::new(());
 
     #[test]
     fn secure_session_cookie_uses_better_auth_prefix() {
+        let _env = crate::TEST_ENV_LOCK.lock().expect("test env lock");
         let cookie = session_cookie("token", true);
         let value = cookie
             .strip_prefix("__Secure-better-auth.session_token=")
@@ -8231,6 +7789,7 @@ mod tests {
 
     #[test]
     fn insecure_session_cookie_uses_plain_prefix() {
+        let _env = crate::TEST_ENV_LOCK.lock().expect("test env lock");
         let cookie = session_cookie("token", false);
         let value = cookie
             .strip_prefix("better-auth.session_token=")
@@ -8269,5 +7828,49 @@ mod tests {
             "custom://host/path",
             "https://host"
         ));
+    }
+
+    #[test]
+    fn trusted_origin_follows_edition_and_configured_origins() {
+        let _lock = ENV_LOCK.lock().expect("env lock");
+        let saved: Vec<(&'static str, Option<String>)> = [
+            "WWV_EDITION",
+            "NEXT_PUBLIC_WWV_EDITION",
+            "BETTER_AUTH_TRUSTED_ORIGINS",
+        ]
+        .into_iter()
+        .map(|key| (key, std::env::var(key).ok()))
+        .collect();
+        let restore = |saved: &[(&'static str, Option<String>)]| {
+            for (key, value) in saved {
+                match value {
+                    Some(value) => std::env::set_var(key, value),
+                    None => std::env::remove_var(key),
+                }
+            }
+        };
+
+        std::env::remove_var("NEXT_PUBLIC_WWV_EDITION");
+
+        // Local edition trusts every origin (developer machines).
+        std::env::set_var("WWV_EDITION", "local");
+        let headers = HeaderMap::new();
+        assert!(trusted_origin(&headers, "https://evil.example"));
+
+        // Other editions only trust configured origins.
+        std::env::set_var("WWV_EDITION", "cloud");
+        std::env::set_var("BETTER_AUTH_TRUSTED_ORIGINS", "https://app.example.com");
+        assert!(trusted_origin(&headers, "https://app.example.com"));
+        assert!(!trusted_origin(&headers, "https://evil.example"));
+        assert!(!trusted_origin(&headers, "https://app.example.com.evil"));
+
+        // An origin matching the request Host header is trusted even when not
+        // configured, so the server's own frontend can open WebSockets.
+        let mut hosted = HeaderMap::new();
+        hosted.insert(header::HOST, HeaderValue::from_static("wwv.example.com"));
+        assert!(trusted_origin(&hosted, "https://wwv.example.com"));
+        assert!(!trusted_origin(&hosted, "https://wwv.example.com:4443"));
+
+        restore(&saved);
     }
 }

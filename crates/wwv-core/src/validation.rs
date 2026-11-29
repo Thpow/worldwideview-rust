@@ -48,7 +48,7 @@ fn is_safe_tool_name(name: &str) -> bool {
             .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_'))
 }
 
-fn entry_host_allowed(entry: &str) -> bool {
+pub(crate) fn entry_host_allowed(entry: &str) -> bool {
     let Ok(url) = Url::parse(entry) else {
         return false;
     };
@@ -128,7 +128,7 @@ pub fn validate_manifest_value(manifest: &Value) -> ValidationResult {
                     && bytes.get(1) != Some(&b'\\'));
             if !is_relative && !entry_host_allowed(entry) {
                 errors.push(
-                    "entry URL must be a relative path, CDN, localhost, or worldwideview.dev domain"
+                    "entry URL must be a relative path, CDN, localhost, or worldwideview.dev domain"  // lint-url: allow
                         .into(),
                 );
             }

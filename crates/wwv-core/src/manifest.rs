@@ -384,10 +384,28 @@ impl PluginManifest {
         if self.version.trim().is_empty() {
             return Err(ManifestValidationError::MissingVersion);
         }
+        if self.capabilities.is_empty() {
+            return Err(ManifestValidationError::CapabilitiesEmpty);
+        }
         if matches!(self.format, PluginFormat::Bundle)
             && self.entry.as_deref().unwrap_or_default().is_empty()
         {
             return Err(ManifestValidationError::BundleMissingEntry);
+        }
+        if let Some(entry) = self
+            .entry
+            .as_deref()
+            .map(str::trim)
+            .filter(|e| !e.is_empty())
+        {
+            if !entry_url_allowed(entry) {
+                return Err(ManifestValidationError::EntryUrlNotAllowed(
+                    entry.to_owned(),
+                ));
+            }
+        }
+        if matches!(self.plugin_type, PluginType::Extension) && self.extends.is_empty() {
+            return Err(ManifestValidationError::ExtensionMissingExtends);
         }
         for source in &self.local_data {
             if source.name.trim().is_empty() {
@@ -425,6 +443,22 @@ impl PluginManifest {
     }
 }
 
+/// Entry-URL allowlist check, mirroring upstream `validateManifest.ts`.
+///
+/// A relative entry starts with `./` or `/` — but NOT `//host` or `/\\host`,
+/// which resolve to an external origin when dynamically imported. Absolute
+/// URLs delegate to the shared parsed-hostname allowlist in
+/// [`crate::validation::entry_host_allowed`].
+fn entry_url_allowed(entry: &str) -> bool {
+    if entry.starts_with("./") {
+        return true;
+    }
+    if let Some(rest) = entry.strip_prefix('/') {
+        return !rest.starts_with('/') && !rest.starts_with('\\');
+    }
+    crate::validation::entry_host_allowed(entry)
+}
+
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum ManifestValidationError {
     #[error("plugin id is empty or contains unsupported characters")]
@@ -433,8 +467,14 @@ pub enum ManifestValidationError {
     MissingName,
     #[error("plugin version is missing")]
     MissingVersion,
+    #[error("capabilities must be a non-empty array")]
+    CapabilitiesEmpty,
     #[error("bundle plugins must declare an entry")]
     BundleMissingEntry,
+    #[error("entry URL must be a relative path, CDN, localhost, or worldwideview.dev domain: {0}")]
+    EntryUrlNotAllowed(String),
+    #[error("extension plugins require a non-empty extends array")]
+    ExtensionMissingExtends,
     #[error("local data name must be a non-empty string")]
     LocalDataMissingName,
     #[error("local data type is invalid; must be one of: geojson, route: {0}")]
@@ -492,6 +532,74 @@ mod tests {
             m.validate(),
             Err(ManifestValidationError::BundleMissingEntry)
         );
+    }
+
+    // Mirrors upstream validateManifest.test.ts: capabilities must be a
+    // non-empty array.
+    #[test]
+    fn capabilities_must_be_non_empty() {
+        let mut m = manifest();
+        m.capabilities.clear();
+        assert_eq!(
+            m.validate(),
+            Err(ManifestValidationError::CapabilitiesEmpty)
+        );
+    }
+
+    // Mirrors upstream validateManifest.test.ts: extension plugins require a
+    // non-empty extends array.
+    #[test]
+    fn extension_requires_extends() {
+        let mut m = manifest();
+        m.plugin_type = PluginType::Extension;
+        assert_eq!(
+            m.validate(),
+            Err(ManifestValidationError::ExtensionMissingExtends)
+        );
+        m.extends = vec!["base-plugin".into()];
+        assert!(m.validate().is_ok());
+    }
+
+    // Mirrors upstream validateManifest.test.ts entry-URL allowlist cases:
+    // relative paths and allowlisted hosts pass; substring-bypass and
+    // protocol tricks are rejected.
+    #[test]
+    fn entry_url_allowlist_matches_upstream() {
+        let mut m = manifest();
+        m.format = PluginFormat::Bundle;
+        for ok in [
+            "./dist/main.mjs",
+            "/plugins/x/main.mjs",
+            "https://unpkg.com/pkg@1/main.mjs",
+            "https://cdn.jsdelivr.net/npm/pkg",
+            "https://worldwideview.dev/x.mjs",
+            "https://plugins.worldwideview.dev/x.mjs",
+            "http://localhost:3000/x.mjs",
+            "http://127.0.0.1/x.mjs",
+            "http://[::1]/x.mjs",
+        ] {
+            m.entry = Some(ok.into());
+            assert!(m.validate().is_ok(), "{ok} should be allowed");
+        }
+        for bad in [
+            "https://evil.com/x.mjs",
+            "http://worldwideview.dev/x.mjs", // http non-localhost rejected
+            "https://unpkg.com.evil.com/x.mjs",
+            "https://sub.worldwideview.dev.evil.com/x.mjs",
+            "//evil.com/x.mjs",
+            "/\\evil.com/x.mjs",
+            "javascript:alert(1)",
+            "data:text/html,x",
+            "ftp://unpkg.com/x.mjs",
+            "not-a-url",
+        ] {
+            m.entry = Some(bad.into());
+            assert_eq!(
+                m.validate(),
+                Err(ManifestValidationError::EntryUrlNotAllowed(bad.into())),
+                "{bad} should be rejected"
+            );
+        }
     }
 
     #[test]

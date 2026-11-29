@@ -1,7 +1,7 @@
 use crate::auth_routes::authenticate_session;
 use crate::rate_limit::{camera_proxy_limiter, enforce_rate_limit};
 use crate::resolve_server_edition;
-use crate::safe_fetch::{safe_bytes, safe_response};
+use crate::safe_fetch::{pinned_test_client, safe_bytes, safe_response};
 use crate::state::AppState;
 use axum::body::Body;
 use axum::extract::{Query, State};
@@ -147,13 +147,17 @@ async fn camera_test(
         return Err(error(StatusCode::FORBIDDEN, "Private URL not allowed"));
     }
     let start = Instant::now();
-    let client = reqwest::Client::builder()
-        .timeout(Duration::from_secs(30))
-        .build()
-        .map_err(|_| {
+    let allow_local = std::env::var("WWV_PROXY_ALLOW_LOCAL").is_ok_and(|value| value == "true");
+    let client = pinned_test_client(target, Duration::from_secs(30), allow_local)
+        .await
+        .map_err(|message| {
             error(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "Client construction failed",
+                if message.contains("SSRF Error") {
+                    StatusCode::FORBIDDEN
+                } else {
+                    StatusCode::INTERNAL_SERVER_ERROR
+                },
+                &message,
             )
         })?;
     let head = client
@@ -177,7 +181,7 @@ async fn camera_test(
                 let message = if timeout {
                     "Connection timed out".to_owned()
                 } else {
-                    err.to_string()
+                    err.without_url().to_string()
                 };
                 return Ok(Json(json!({
                     "status":if timeout{"timeout"}else{"error"},
@@ -404,4 +408,48 @@ pub fn camera_proxy_router() -> Router<AppState> {
                 ))
                 .options(camera_stream_preflight),
         )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // Mirrors upstream src/lib/security/hostAllowlist.spec.ts assertions.
+    #[test]
+    fn host_allowlist_matches_exact_and_subdomains_only() {
+        const ALLOWED: &str = "balticlivecam.com";
+        assert!(host_allowlisted(
+            "https://balticlivecam.com/camera/1",
+            ALLOWED
+        ));
+        assert!(host_allowlisted(
+            "https://camera.balticlivecam.com/live",
+            ALLOWED
+        ));
+        assert!(!host_allowlisted(
+            "https://evil.com/balticlivecam.com/cam",
+            ALLOWED
+        ));
+        assert!(!host_allowlisted(
+            "https://balticlivecam.com.evil.com/cam",
+            ALLOWED
+        ));
+        assert!(!host_allowlisted(
+            "https://notbalticlivecam.com/cam",
+            ALLOWED
+        ));
+        assert!(host_allowlisted(
+            "https://user:pass@balticlivecam.com/cam",
+            ALLOWED
+        ));
+        assert!(!host_allowlisted(
+            "https://user:pass@balticlivecam.com.evil.com/cam",
+            ALLOWED
+        ));
+        assert!(!host_allowlisted("ftp://balticlivecam.com/cam", ALLOWED));
+        assert!(!host_allowlisted("file:///etc/passwd", ALLOWED));
+        assert!(!host_allowlisted("", ALLOWED));
+        assert!(!host_allowlisted("not a url at all", ALLOWED));
+        assert!(host_allowlisted("balticlivecam.com/live", ALLOWED));
+    }
 }

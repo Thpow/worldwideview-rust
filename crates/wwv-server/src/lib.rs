@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 pub mod agent_routes;
 pub mod ai;
 pub mod ai_routes;
@@ -27,3 +29,8 @@ mod ws;
 
 pub use routes::{resolve_server_edition, router};
 pub use state::AppState;
+
+#[cfg(test)]
+// Serializes tests that mutate or read process env (e.g. BETTER_AUTH_SECRET)
+// so a set_var in one test cannot race a read in another running in parallel.
+pub(crate) static TEST_ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());

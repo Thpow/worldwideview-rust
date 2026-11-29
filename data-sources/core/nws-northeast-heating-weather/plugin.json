@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "nws-weather",
+    "method": "GET",
+    "pollInterval": 1800000,
+    "url": "https://api.weather.gov/gridpoints/OKX/33,42/forecast"
+  },
+  "description": "National Weather Service seven-day forecast for the New York/Northeast heating-demand hub with freeze, heating-degree implications, natural-gas, power and transportation-disruption correlations.",
+  "format": "declarative",
+  "id": "earth.nws-northeast-heating-weather",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "US Northeast Heating-Demand Weather Forecast",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 14
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York Northeast heating-demand hub",
+    "anchorLatitude": 40.71,
+    "anchorLongitude": -74.01,
+    "assetClass": "energy-commodity",
+    "correlationKeywords": [
+      "heating-demand",
+      "natural-gas",
+      "power",
+      "winter-storm"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.weather.gov/",
+    "license": "US government public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-natural-gas",
+      "earth.noaa-nws-active-alerts"
+    ],
+    "theme": "commodity-weather",
+    "updateStrategy": "poll"
+  }
+}

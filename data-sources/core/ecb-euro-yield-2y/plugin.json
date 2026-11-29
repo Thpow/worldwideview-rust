@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "official-rates",
+  "dataSource": {
+    "format": "ecb-sdw-series",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y?format=jsondata&lastNObservations=24"
+  },
+  "description": "Official ECB euro-area AAA yield-curve 2-year spot rate with moving averages/MSA, momentum, support/resistance, and front-end rates correlations.",
+  "format": "declarative",
+  "id": "earth.ecb-euro-yield-2y",
+  "mcpCapabilities": [
+    "point-layer",
+    "official-rates",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ECB Euro AAA Yield Curve 2Y",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 20
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "ECB Frankfurt",
+    "anchorLatitude": 50.11,
+    "anchorLongitude": 8.682,
+    "assetClass": "euro-sovereign-rates",
+    "correlationKeywords": [
+      "ECB",
+      "euro-rates",
+      "2Y-yield",
+      "yield-curve"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://data-api.ecb.europa.eu/service/data",
+    "license": "ECB Statistical Data Warehouse public data API; ECB data terms apply",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.ecb-euro-yield-1y",
+      "earth.keylevels-euro-usd"
+    ],
+    "seriesLabel": "Euro-area AAA 2Y yield",
+    "seriesUnit": "percent",
+    "theme": "ecb-rates",
+    "updateStrategy": "poll"
+  }
+}

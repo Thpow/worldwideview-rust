@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "noaa-coops",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=air_pressure&date=latest&station=8761724&time_zone=gmt&units=english&format=json"
+  },
+  "description": "Live NOAA air pressure observations at Grand Isle Louisiana energy coast for barometric pressure affecting marine weather, storm development and coastal operations, with exact station coordinates, quality flags, MSA and shipping correlations.",
+  "format": "declarative",
+  "id": "earth.noaa-air-pressure-grandisle",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NOAA Grand Isle Louisiana energy Air Pressure",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 10
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Grand Isle Louisiana energy coast",
+    "anchorLatitude": 29.2634,
+    "anchorLongitude": -89.9567,
+    "assetClass": "shipping",
+    "correlationKeywords": [
+      "air-pressure",
+      "port",
+      "marine-weather",
+      "shipping"
+    ],
+    "datasetKind": "air-pressure",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://tidesandcurrents.noaa.gov/",
+    "license": "NOAA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.noaa-water-grandisle",
+      "earth.marinelink-shipping-news"
+    ],
+    "theme": "port-water-conditions",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.utilitydive.com/feeds/news/"
+  },
+  "description": "Utility Dive utility regulation, grid reliability, power markets, renewables, transmission and electricity-policy news correlated with power prices, weather and infrastructure.",
+  "format": "declarative",
+  "id": "earth.utilitydive-power-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Utility Dive Power Market News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Washington energy policy center",
+    "anchorLatitude": 38.895,
+    "anchorLongitude": -77.036,
+    "assetClass": "energy-commodity",
+    "correlationKeywords": [
+      "utilities",
+      "power-markets",
+      "grid",
+      "renewables"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.utilitydive.com/feeds",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.wri-power-plants",
+      "earth.elexon-gb-system-prices"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

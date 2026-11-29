@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://spaceflightnow.com/feed/"
+  },
+  "description": "Spaceflight Now coverage of rocket launches, spacecraft missions, launch delays, space infrastructure, crewed flight, and aerospace operational catalysts.",
+  "format": "declarative",
+  "id": "earth.spaceflightnow-launch-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Spaceflight Now Launch News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Cape Canaveral Spaceport",
+    "anchorLatitude": 28.3922,
+    "anchorLongitude": -80.6077,
+    "assetClass": "defense-geopolitical-risk",
+    "correlationKeywords": [
+      "rocket-launches",
+      "spacecraft",
+      "launch-delays",
+      "space-infrastructure",
+      "crewed-flight",
+      "aerospace-operations"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://spaceflightnow.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.middleeastmonitor-geopolitics",
+      "earth.aviationweek-aerospace-news",
+      "earth.reliefweb-humanitarian-updates"
+    ],
+    "theme": "space-security",
+    "updateStrategy": "poll"
+  }
+}

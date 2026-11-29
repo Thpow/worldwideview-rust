@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "nws-weather",
+    "method": "GET",
+    "pollInterval": 1800000,
+    "url": "https://api.weather.gov/gridpoints/HGX/63,95/forecast"
+  },
+  "description": "National Weather Service seven-day forecast for Houston/Gulf Coast energy infrastructure with hurricane, flood, heat, refinery disruption, shipping and crude-oil correlations.",
+  "format": "declarative",
+  "id": "earth.nws-gulf-energy-weather",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "US Gulf Energy Infrastructure Weather Forecast",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 14
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US Gulf energy infrastructure hub",
+    "anchorLatitude": 29.76,
+    "anchorLongitude": -95.37,
+    "assetClass": "energy-commodity",
+    "correlationKeywords": [
+      "hurricanes",
+      "refineries",
+      "crude-oil",
+      "natural-gas"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.weather.gov/",
+    "license": "US government public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.nhc-active-tropical-cyclones",
+      "earth.keylevels-wti-crude",
+      "earth.hormuz-oil-products-tankers"
+    ],
+    "theme": "commodity-weather",
+    "updateStrategy": "poll"
+  }
+}

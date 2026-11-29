@@ -1,0 +1,63 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "corporate-fundamentals",
+  "dataSource": {
+    "format": "sec-company-facts",
+    "headers": {
+      "user-agent": "WorldWideView/0.1 market-intelligence-research"
+    },
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json"
+  },
+  "description": "Microsoft SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.",
+  "format": "declarative",
+  "id": "earth.sec-microsoft-fundamentals",
+  "mcpCapabilities": [
+    "point-layer",
+    "corporate-fundamentals",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Microsoft SEC Fundamentals",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 12
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Microsoft Redmond headquarters",
+    "anchorLatitude": 47.674,
+    "anchorLongitude": -122.121,
+    "assetClass": "equities",
+    "companyName": "Microsoft",
+    "correlationKeywords": [
+      "MSFT",
+      "Microsoft",
+      "fundamentals",
+      "mega-cap-tech"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://data.sec.gov/api/xbrl",
+    "license": "SEC EDGAR public companyfacts API; US government/public filing data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-microsoft",
+      "earth.options-microsoft"
+    ],
+    "theme": "company-fundamentals",
+    "ticker": "MSFT",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "prediction-markets",
+  "dataSource": {
+    "format": "kalshi-markets",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://api.elections.kalshi.com/trade-api/v2/markets?status=open&limit=100&series_ticker=KXBTCVSGOLD"
+  },
+  "description": "Live regulated Bitcoin-versus-gold performance markets with probability key levels, liquidity, turnover, and macro-asset correlations.",
+  "format": "declarative",
+  "id": "earth.kalshi-bitcoin-gold-relative-value",
+  "mcpCapabilities": [
+    "point-layer",
+    "prediction-markets",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Kalshi Bitcoin vs Gold Relative Value",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York digital-asset market center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "Bitcoin",
+      "gold",
+      "relative-value",
+      "prediction-markets"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api.elections.kalshi.com/trade-api",
+    "license": "Kalshi public market-data API; market content rights remain with Kalshi",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-bitcoin",
+      "earth.keylevels-etf-gld"
+    ],
+    "theme": "prediction-markets",
+    "updateStrategy": "poll"
+  }
+}

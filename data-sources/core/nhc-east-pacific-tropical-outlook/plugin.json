@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.nhc.noaa.gov/index-ep.xml"
+  },
+  "description": "National Hurricane Center Eastern Pacific tropical cyclone outlooks, advisories, watches, warnings, and disturbance intelligence for Mexico/US West Coast risk correlation.",
+  "format": "declarative",
+  "id": "earth.nhc-east-pacific-tropical-outlook",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NHC East Pacific Tropical Cyclone Outlook",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "NHC tropical basin",
+    "anchorLatitude": 15.0,
+    "anchorLongitude": -110.0,
+    "assetClass": "insurance-risk",
+    "correlationKeywords": [
+      "hurricanes",
+      "tropical-cyclones",
+      "weather-risk",
+      "insurance"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.nhc-active-tropical-cyclones",
+      "earth.kalshi-hurricane-risk-markets",
+      "earth.noaa-nws-active-alerts"
+    ],
+    "theme": "tropical-cyclones",
+    "updateStrategy": "poll"
+  }
+}

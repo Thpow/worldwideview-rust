@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.hydroreview.com/feed/"
+  },
+  "description": "hydropower, dam, water-resource, pumped-storage and grid-reliability news",
+  "format": "declarative",
+  "id": "earth.hydroreview-hydropower-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Hydro Review Hydropower News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York hydropower media",
+    "anchorLatitude": 40.713,
+    "anchorLongitude": -74.006,
+    "assetClass": "renewable-energy",
+    "correlationKeywords": [
+      "hydropower",
+      "dams",
+      "water",
+      "grid-reliability"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.hydroreview.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.utilitydive-power-news",
+      "earth.federal-register-ferc"
+    ],
+    "theme": "hydropower",
+    "updateStrategy": "poll"
+  }
+}

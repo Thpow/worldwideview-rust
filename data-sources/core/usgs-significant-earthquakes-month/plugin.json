@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson"
+  },
+  "description": "Significant earthquakes worldwide in the latest month from USGS, including impact, felt reports, tsunami flag, alert level, and exact epicenter.",
+  "format": "declarative",
+  "id": "earth.usgs-significant-earthquakes-month",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "USGS Significant Earthquakes Month",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Global seismic risk",
+    "anchorLatitude": 20.0,
+    "anchorLongitude": 0.0,
+    "assetClass": "risk-intelligence",
+    "correlationKeywords": [
+      "significant-earthquakes",
+      "seismic-risk",
+      "insurance",
+      "infrastructure"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://earthquake.usgs.gov/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.usgs-significant-earthquakes-week",
+      "earth.gdacs-alerts"
+    ],
+    "theme": "physical-hazards",
+    "updateStrategy": "poll"
+  }
+}

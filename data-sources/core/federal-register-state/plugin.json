@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "federal-register",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=50&order=newest&conditions%5Bagencies%5D%5B%5D=state-department"
+  },
+  "description": "Official State Department Federal Register rules and notices for sanctions, export controls, visas, foreign-policy and geopolitical-risk correlation.",
+  "format": "declarative",
+  "id": "earth.federal-register-state",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Federal Register State Department Documents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 50
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "agencyFocus": "foreign-policy-sanctions",
+    "anchorLabel": "Washington DC Federal Register",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "State-Department",
+      "sanctions",
+      "export-controls",
+      "geopolitics"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.federalregister.gov/developers/documentation/api/v1",
+    "license": "US government public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-geopolitical-risk",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "regulatory-policy",
+    "updateStrategy": "poll"
+  }
+}

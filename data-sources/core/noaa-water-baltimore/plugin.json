@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "noaa-coops",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&date=latest&station=8574680&time_zone=gmt&units=english&format=json&datum=MLLW"
+  },
+  "description": "Live NOAA water-level observations at Baltimore for Chesapeake port operations, coastal flooding, shipping access and logistics risk.",
+  "format": "declarative",
+  "id": "earth.noaa-water-baltimore",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NOAA Baltimore Water Level",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 10
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Baltimore Chesapeake port",
+    "anchorLatitude": 39.2667,
+    "anchorLongitude": -76.5783,
+    "assetClass": "shipping",
+    "correlationKeywords": [
+      "Baltimore",
+      "Chesapeake",
+      "container-port",
+      "shipping"
+    ],
+    "datasetKind": "water-level",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://tidesandcurrents.noaa.gov/",
+    "license": "NOAA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.theloadstar-logistics-news",
+      "earth.freightwaves-logistics-news"
+    ],
+    "theme": "port-water-conditions",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,5 +1,8 @@
 #![forbid(unsafe_code)]
 
+mod cli_config;
+mod commands;
+
 use clap::{Parser, Subcommand};
 use std::path::PathBuf;
 use wwv_ingest::{
@@ -16,6 +19,12 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
+    /// Scaffold a new WorldWideView plugin.
+    Create(commands::create::CreateArgs),
+    /// Publish the plugin to NPM and notify the WWV Marketplace.
+    Publish(commands::publish::PublishArgs),
+    /// Manage WWV CLI configuration.
+    Config(commands::config::ConfigArgs),
     /// Validate a plugin manifest JSON file.
     ValidateManifest { path: String },
     /// Fetch one snapshot from a built-in public source.
@@ -36,6 +45,9 @@ enum BuiltinSource {
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let cli = Cli::parse();
     match cli.command {
+        Commands::Create(args) => commands::create::run(args),
+        Commands::Publish(args) => commands::publish::run(args),
+        Commands::Config(args) => commands::config::run(args),
         Commands::ValidateManifest { path } => {
             let raw = std::fs::read_to_string(path)?;
             let manifest: wwv_core::PluginManifest = serde_json::from_str(&raw)?;

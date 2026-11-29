@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.feedstuffs.com/rss.xml"
+  },
+  "description": "Feedstuffs coverage of animal agriculture, feed grains, livestock health, meat processing, input costs, exports, and protein supply-chain catalysts.",
+  "format": "declarative",
+  "id": "earth.feedstuffs-livestock-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Feedstuffs Livestock News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Iowa Agricultural Markets",
+    "anchorLatitude": 41.5868,
+    "anchorLongitude": -93.625,
+    "assetClass": "commodities",
+    "correlationKeywords": [
+      "animal-agriculture",
+      "feed-grains",
+      "livestock-health",
+      "meat-processing",
+      "input-costs",
+      "exports"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.usda-nass-news",
+      "earth.beefcentral-livestock-news",
+      "earth.graincentral-grain-news"
+    ],
+    "theme": "agricultural-commodities",
+    "updateStrategy": "poll"
+  }
+}

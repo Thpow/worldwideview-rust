@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "federal-register",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=50&order=newest&conditions%5Bterm%5D=%22critical%20minerals%22"
+  },
+  "description": "Cross-agency Federal Register critical-minerals, mining, battery-materials, defense-supply-chain and resource-security documents for metals and industrial-policy correlation.",
+  "format": "declarative",
+  "id": "earth.federal-register-critical-minerals",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Federal Register Critical Minerals Policy",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 50
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "agencyFocus": "critical-minerals-policy",
+    "anchorLabel": "Washington DC Federal Register",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "critical-minerals",
+      "mining",
+      "battery-metals",
+      "resource-security"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.federalregister.gov/developers/documentation/api/v1",
+    "license": "US government public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.usgs-mrds-mineral-sites",
+      "earth.miningcom-battery-metals-news"
+    ],
+    "theme": "thematic-regulatory-policy",
+    "updateStrategy": "poll"
+  }
+}

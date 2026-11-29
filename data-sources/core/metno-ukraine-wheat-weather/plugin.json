@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "metno-weather",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "worldwideview-rust/0.343 github.com/Thpow/worldwideview-rust"
+    },
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=50.45&lon=30.52"
+  },
+  "description": "MET Norway forecast for Ukraine wheat production with freeze, heat, precipitation, export logistics and Black Sea supply-risk correlations.",
+  "format": "declarative",
+  "id": "earth.metno-ukraine-wheat-weather",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Ukraine Wheat Weather Forecast",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 28
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Ukraine wheat production hub",
+    "anchorLatitude": 50.45,
+    "anchorLongitude": 30.52,
+    "assetClass": "agricultural-commodity",
+    "correlationKeywords": [
+      "wheat",
+      "Ukraine",
+      "Black-Sea",
+      "crop-weather"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.met.no/en/free-meteorological-data",
+    "license": "MET Norway free meteorological data; attribution required",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-wheat",
+      "earth.google-news-russia-ukraine-war"
+    ],
+    "theme": "global-commodity-weather",
+    "updateStrategy": "poll"
+  }
+}

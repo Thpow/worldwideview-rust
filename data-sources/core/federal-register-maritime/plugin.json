@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "federal-register",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=50&order=newest&conditions%5Bagencies%5D%5B%5D=federal-maritime-commission"
+  },
+  "description": "Official Federal Maritime Commission Federal Register rules and notices for ocean shipping, carrier alliances, port fees and container-logistics correlation.",
+  "format": "declarative",
+  "id": "earth.federal-register-maritime",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Federal Register Maritime Commission Documents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 50
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "agencyFocus": "maritime-shipping-regulation",
+    "anchorLabel": "Washington DC Federal Register",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "maritime",
+      "ocean-shipping",
+      "container-freight",
+      "ports"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.federalregister.gov/developers/documentation/api/v1",
+    "license": "US government public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.marinelink-shipping-news",
+      "earth.port-la-long-beach-congestion"
+    ],
+    "theme": "regulatory-policy",
+    "updateStrategy": "poll"
+  }
+}

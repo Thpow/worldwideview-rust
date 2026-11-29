@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://e.vnexpress.net/rss/business.rss"
+  },
+  "description": "VnExpress business coverage of Vietnamese manufacturing, exports, foreign investment, banking, property, technology, infrastructure, and supply-chain catalysts.",
+  "format": "declarative",
+  "id": "earth.vnexpress-vietnam-business",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "VnExpress Vietnam Business News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Hanoi Financial District",
+    "anchorLatitude": 21.0278,
+    "anchorLongitude": 105.8342,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "Vietnam",
+      "manufacturing",
+      "exports",
+      "foreign-investment",
+      "banking",
+      "property",
+      "supply-chain"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://e.vnexpress.net",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.scmp-business-news",
+      "earth.nikkei-asia-news",
+      "earth.investing-market-news"
+    ],
+    "theme": "southeast-asia-markets",
+    "updateStrategy": "poll"
+  }
+}

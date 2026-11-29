@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "metno-weather",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "worldwideview-rust/0.343 github.com/Thpow/worldwideview-rust"
+    },
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=-12.5&lon=-55.7"
+  },
+  "description": "MET Norway high-frequency weather forecast for the Mato Grosso soy belt with heat, precipitation, crop stress, export logistics and soybean/corn correlations.",
+  "format": "declarative",
+  "id": "earth.metno-brazil-soy-weather",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Brazil Soy Belt Weather Forecast",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 28
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Brazil Mato Grosso soy belt",
+    "anchorLatitude": -12.5,
+    "anchorLongitude": -55.7,
+    "assetClass": "agricultural-commodity",
+    "correlationKeywords": [
+      "soybeans",
+      "corn",
+      "Brazil",
+      "crop-weather"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.met.no/en/free-meteorological-data",
+    "license": "MET Norway free meteorological data; attribution required",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.cftc-combined-soybeans-positioning",
+      "earth.nws-iowa-corn-weather"
+    ],
+    "theme": "global-commodity-weather",
+    "updateStrategy": "poll"
+  }
+}

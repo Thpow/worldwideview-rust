@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.marinelog.com/feed/"
+  },
+  "description": "commercial vessels, shipbuilding, offshore, ports, maritime regulation and shipping-technology news",
+  "format": "declarative",
+  "id": "earth.marinelog-maritime-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Marine Log Maritime News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York maritime media",
+    "anchorLatitude": 40.713,
+    "anchorLongitude": -74.006,
+    "assetClass": "shipping",
+    "correlationKeywords": [
+      "vessels",
+      "shipbuilding",
+      "ports",
+      "maritime-regulation"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.marinelog.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.shiptech-maritime-news",
+      "earth.federal-register-maritime"
+    ],
+    "theme": "commercial-maritime",
+    "updateStrategy": "poll"
+  }
+}

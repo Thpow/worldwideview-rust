@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.pv-magazine.com/feed/"
+  },
+  "description": "photovoltaic, solar-storage, grid, project, manufacturing and renewable-energy-policy news",
+  "format": "declarative",
+  "id": "earth.pvmagazine-solar-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "PV Magazine Solar Energy News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Berlin solar-energy media",
+    "anchorLatitude": 52.52,
+    "anchorLongitude": 13.405,
+    "assetClass": "renewable-energy",
+    "correlationKeywords": [
+      "solar",
+      "photovoltaics",
+      "storage",
+      "renewables"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.pv-magazine.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.solarpowerworld-solar-news",
+      "earth.google-news-energy-commodities"
+    ],
+    "theme": "solar-energy",
+    "updateStrategy": "poll"
+  }
+}

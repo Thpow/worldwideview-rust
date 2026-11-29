@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.rigzone.com/news/rss/rigzone_latest.aspx"
+  },
+  "description": "oil, gas, offshore drilling, upstream employment, rig activity and energy-project news",
+  "format": "declarative",
+  "id": "earth.rigzone-oilgas-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Rigzone Oil and Gas News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Houston energy media",
+    "anchorLatitude": 29.76,
+    "anchorLongitude": -95.37,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "oil",
+      "natural-gas",
+      "offshore-drilling",
+      "rigs"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.rigzone.com/news",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.eia-weekly-petroleum-balance",
+      "earth.keylevels-energy-xle"
+    ],
+    "theme": "upstream-energy",
+    "updateStrategy": "poll"
+  }
+}

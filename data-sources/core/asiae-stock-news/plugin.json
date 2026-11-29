@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://view.asiae.co.kr/rss/stock.htm"
+  },
+  "description": "Asia Economy Korean stock-market, listed-company, sector, and investor headlines for Korean equity and Asia-Pacific risk correlation.",
+  "format": "declarative",
+  "id": "earth.asiae-stock-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Asia Economy Stock News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Seoul financial center",
+    "anchorLatitude": 37.566,
+    "anchorLongitude": 126.978,
+    "assetClass": "asia-pacific-equities",
+    "correlationKeywords": [
+      "South-Korea",
+      "stocks",
+      "equities",
+      "listed-companies"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://view.asiae.co.kr",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.korea-herald-business-news",
+      "earth.google-news-asia-pacific-markets"
+    ],
+    "theme": "korean-equities-news",
+    "updateStrategy": "poll"
+  }
+}

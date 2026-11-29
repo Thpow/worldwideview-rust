@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "industrial",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.chemengonline.com/feed/"
+  },
+  "description": "chemical plants, process industries, petrochemicals, industrial operations and engineering technology news",
+  "format": "declarative",
+  "id": "earth.chemeng-chemicals-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "industrial",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Chemical Engineering News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York chemical-industry media",
+    "anchorLatitude": 40.713,
+    "anchorLongitude": -74.006,
+    "assetClass": "industrials",
+    "correlationKeywords": [
+      "chemicals",
+      "petrochemicals",
+      "process-industries",
+      "industrial-operations"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.chemengonline.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.federal-register-epa",
+      "earth.eia-weekly-petroleum-balance"
+    ],
+    "theme": "chemical-industry",
+    "updateStrategy": "poll"
+  }
+}

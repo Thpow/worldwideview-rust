@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.theafricareport.com/feed/"
+  },
+  "description": "The Africa Report coverage of African business, finance, commodities, infrastructure, politics, development finance, and cross-border investment catalysts.",
+  "format": "declarative",
+  "id": "earth.theafricareport-business",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "The Africa Report Business News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Johannesburg Financial District",
+    "anchorLatitude": -26.2041,
+    "anchorLongitude": 28.0473,
+    "assetClass": "frontier-markets",
+    "correlationKeywords": [
+      "Africa",
+      "business",
+      "finance",
+      "commodities",
+      "infrastructure",
+      "development-finance",
+      "investment"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.theafricareport.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.worldbank-gdp-growth",
+      "earth.reliefweb-humanitarian-updates",
+      "earth.investing-market-news"
+    ],
+    "theme": "africa-mena-markets",
+    "updateStrategy": "poll"
+  }
+}

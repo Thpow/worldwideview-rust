@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "maritime-chokepoint",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://hormuz.data-tracking.net/api/incidents"
+  },
+  "description": "Exact-location UKMTO maritime-security warnings, advisories, hijacks, suspicious activity, projectile incidents, and vessel-affecting events around the Gulf/Red Sea region.",
+  "format": "declarative",
+  "id": "earth.ukmto-maritime-security-incidents",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "UKMTO Maritime Security Incidents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 150
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Western Indian Ocean maritime security theater",
+    "anchorLatitude": 16.0,
+    "anchorLongitude": 48.0,
+    "assetClass": "energy-logistics",
+    "correlationKeywords": [
+      "UKMTO",
+      "maritime-security",
+      "Red-Sea",
+      "Hormuz"
+    ],
+    "datasetKind": "ukmto-incidents",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://hormuz.data-tracking.net/",
+    "license": "CC BY 4.0; UKMTO incident text under Open Government Licence v3.0",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.bab-el-mandeb-live-ships",
+      "earth.hormuz-strait-live-traffic",
+      "earth.polymarket-iran-conflict-risk"
+    ],
+    "theme": "maritime-chokepoints",
+    "updateStrategy": "poll"
+  }
+}

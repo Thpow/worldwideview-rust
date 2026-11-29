@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "prediction-markets",
+  "dataSource": {
+    "format": "polymarket-markets",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://gamma-api.polymarket.com/markets?active=true&closed=false&limit=100&tag_id=101737"
+  },
+  "description": "Live tariff and trade-policy outcome markets with probability levels, commodity/industrial correlations, and policy-risk context.",
+  "format": "declarative",
+  "id": "earth.polymarket-tariff-trade-risk",
+  "mcpCapabilities": [
+    "point-layer",
+    "prediction-markets",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Polymarket Tariff & Trade Risk Markets",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Washington trade-policy center",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "tariffs",
+      "trade-policy",
+      "Section-232",
+      "prediction-markets"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "Polymarket Gamma public API; market content rights remain with Polymarket",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.ustr-trade-releases",
+      "earth.keylevels-copper"
+    ],
+    "theme": "prediction-markets",
+    "updateStrategy": "poll"
+  }
+}

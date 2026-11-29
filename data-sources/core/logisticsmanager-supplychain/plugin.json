@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.logisticsmanager.com/feed/"
+  },
+  "description": "Logistics Manager coverage of warehousing, distribution, freight forwarding, inventory strategy, transport costs, supply-chain technology, and logistics disruption.",
+  "format": "declarative",
+  "id": "earth.logisticsmanager-supplychain",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Logistics Manager Supply Chain News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "London Logistics Hub",
+    "anchorLatitude": 51.507,
+    "anchorLongitude": -0.1276,
+    "assetClass": "commodities",
+    "correlationKeywords": [
+      "warehousing",
+      "distribution",
+      "freight-forwarding",
+      "inventory-strategy",
+      "transport-costs",
+      "logistics-disruption"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.logisticsmanager.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.freightwaves-logistics-news",
+      "earth.gcaptain-maritime-news",
+      "earth.adsb-hongkong-cargo-traffic"
+    ],
+    "theme": "supply-chain-logistics",
+    "updateStrategy": "poll"
+  }
+}

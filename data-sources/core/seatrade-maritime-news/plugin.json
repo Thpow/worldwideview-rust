@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.seatrade-maritime.com/rss.xml"
+  },
+  "description": "Seatrade Maritime coverage of shipping markets, ports, containers, tankers, dry bulk, maritime security, decarbonization, and ocean freight catalysts.",
+  "format": "declarative",
+  "id": "earth.seatrade-maritime-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Seatrade Maritime News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Singapore Port",
+    "anchorLatitude": 1.2644,
+    "anchorLongitude": 103.84,
+    "assetClass": "commodities",
+    "correlationKeywords": [
+      "shipping",
+      "ports",
+      "containers",
+      "tankers",
+      "dry-bulk",
+      "maritime-security",
+      "ocean-freight"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.freightwaves-logistics-news",
+      "earth.gcaptain-maritime-news",
+      "earth.adsb-hongkong-cargo-traffic"
+    ],
+    "theme": "maritime-logistics",
+    "updateStrategy": "poll"
+  }
+}

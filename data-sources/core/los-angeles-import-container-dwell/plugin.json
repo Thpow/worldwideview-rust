@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "logistics",
+  "dataSource": {
+    "format": "dwell-port-logistics",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://the-dwell.com/api/v1/series/boxdwell/los-angeles-import-containers.json"
+  },
+  "description": "Daily share of import containers dwelling nine days or longer at the Port of Los Angeles, with aging-container and terminal-congestion correlations.",
+  "format": "declarative",
+  "id": "earth.los-angeles-import-container-dwell",
+  "mcpCapabilities": [
+    "point-layer",
+    "logistics",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Los Angeles Import Container Dwell",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 180
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Port of Los Angeles",
+    "anchorLatitude": 33.73,
+    "anchorLongitude": -118.26,
+    "assetClass": "supply-chain",
+    "correlationKeywords": [
+      "container-dwell",
+      "Los-Angeles",
+      "port-congestion",
+      "terminal-operations"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://the-dwell.com/",
+    "license": "Free to use and republish with attribution; underlying figures are public records",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.port-la-long-beach-congestion",
+      "earth.la-long-beach-ships-awaiting-berth"
+    ],
+    "theme": "port-logistics",
+    "updateStrategy": "poll"
+  }
+}

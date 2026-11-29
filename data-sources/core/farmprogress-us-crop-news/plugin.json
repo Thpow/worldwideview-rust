@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.farmprogress.com/rss.xml"
+  },
+  "description": "Farm Progress US crop, weather, grain-market, input-cost and farm-policy news correlated with corn, wheat, soybean positioning and US crop-weather forecasts.",
+  "format": "declarative",
+  "id": "earth.farmprogress-us-crop-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Farm Progress US Crop News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US Midwest agricultural center",
+    "anchorLatitude": 41.586,
+    "anchorLongitude": -93.625,
+    "assetClass": "agricultural-commodity",
+    "correlationKeywords": [
+      "corn",
+      "soybeans",
+      "wheat",
+      "farm-policy"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-corn",
+      "earth.nws-iowa-corn-weather"
+    ],
+    "theme": "agricultural-markets",
+    "updateStrategy": "poll"
+  }
+}

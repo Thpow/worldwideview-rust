@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "metno-weather",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "worldwideview-rust/0.343 github.com/Thpow/worldwideview-rust"
+    },
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=-16.4&lon=-71.54"
+  },
+  "description": "MET Norway forecast for Peru copper-mining regions with precipitation, heat, flood/landslide disruption, power demand and copper correlations.",
+  "format": "declarative",
+  "id": "earth.metno-peru-copper-weather",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Peru Copper Mining Weather Forecast",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 28
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Peru copper mining hub",
+    "anchorLatitude": -16.4,
+    "anchorLongitude": -71.54,
+    "assetClass": "metals-commodity",
+    "correlationKeywords": [
+      "copper",
+      "Peru",
+      "mining",
+      "landslide-risk"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.met.no/en/free-meteorological-data",
+    "license": "MET Norway free meteorological data; attribution required",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-copper",
+      "earth.cftc-copper-positioning"
+    ],
+    "theme": "global-commodity-weather",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "maritime-chokepoint",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://hormuz.data-tracking.net/api/bypass?hours=24"
+  },
+  "description": "Exact-location live and recent ship-to-ship transfer events around Fujairah/Khor Fakkan with vessel pairs, estimated barrels, duration, closest approach, open status, and sanctions exposure.",
+  "format": "declarative",
+  "id": "earth.fujairah-sts-transfers",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Fujairah Ship-to-Ship Transfers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Fujairah ship-to-ship transfer area",
+    "anchorLatitude": 25.14,
+    "anchorLongitude": 56.54,
+    "assetClass": "energy-logistics",
+    "correlationKeywords": [
+      "Fujairah",
+      "ship-to-ship",
+      "STS",
+      "dark-fleet"
+    ],
+    "datasetKind": "fujairah-sts-transfers",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://hormuz.data-tracking.net/",
+    "license": "CC BY 4.0; UKMTO incident text under Open Government Licence v3.0",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.hormuz-sanctioned-vessels",
+      "earth.ukmto-maritime-security-incidents",
+      "earth.hormuz-crude-oil-tankers"
+    ],
+    "theme": "maritime-chokepoints",
+    "updateStrategy": "poll"
+  }
+}

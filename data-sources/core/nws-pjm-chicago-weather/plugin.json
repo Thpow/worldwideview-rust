@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "nws-weather",
+    "method": "GET",
+    "pollInterval": 1800000,
+    "url": "https://api.weather.gov/gridpoints/LOT/76,73/forecast"
+  },
+  "description": "National Weather Service seven-day forecast for the Chicago/PJM power-demand hub with heating/cooling implications, storm disruption risk, power and natural-gas correlations.",
+  "format": "declarative",
+  "id": "earth.nws-pjm-chicago-weather",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "PJM Chicago Power-Demand Weather Forecast",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 14
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Chicago PJM power-demand hub",
+    "anchorLatitude": 41.88,
+    "anchorLongitude": -87.63,
+    "assetClass": "energy-commodity",
+    "correlationKeywords": [
+      "PJM",
+      "power",
+      "natural-gas",
+      "heating-demand"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.weather.gov/",
+    "license": "US government public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-natural-gas",
+      "earth.wri-power-plants"
+    ],
+    "theme": "commodity-weather",
+    "updateStrategy": "poll"
+  }
+}

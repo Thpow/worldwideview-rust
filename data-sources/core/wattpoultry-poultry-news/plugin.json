@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.wattagnet.com/rss"
+  },
+  "description": "poultry production, processing, feed, disease, trade and animal-protein market news",
+  "format": "declarative",
+  "id": "earth.wattpoultry-poultry-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "WATTPoultry Industry News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Illinois poultry media",
+    "anchorLatitude": 41.878,
+    "anchorLongitude": -87.63,
+    "assetClass": "agricultural-commodity",
+    "correlationKeywords": [
+      "poultry",
+      "animal-protein",
+      "feed",
+      "avian-influenza"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.google-news-agriculture-food",
+      "earth.usda-nass-news"
+    ],
+    "theme": "poultry-protein",
+    "updateStrategy": "poll"
+  }
+}

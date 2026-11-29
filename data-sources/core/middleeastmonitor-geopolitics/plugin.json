@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.middleeastmonitor.com/feed/"
+  },
+  "description": "Middle East Monitor coverage of regional conflict, diplomacy, sanctions, energy security, shipping risk, political instability, and geopolitical market catalysts.",
+  "format": "declarative",
+  "id": "earth.middleeastmonitor-geopolitics",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Middle East Monitor Geopolitics News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Istanbul Regional Hub",
+    "anchorLatitude": 41.0082,
+    "anchorLongitude": 28.9784,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "Middle-East",
+      "conflict",
+      "diplomacy",
+      "sanctions",
+      "energy-security",
+      "shipping-risk",
+      "political-instability"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.middleeastmonitor.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.worldbank-gdp-growth",
+      "earth.reliefweb-humanitarian-updates",
+      "earth.investing-market-news"
+    ],
+    "theme": "geopolitical-risk",
+    "updateStrategy": "poll"
+  }
+}

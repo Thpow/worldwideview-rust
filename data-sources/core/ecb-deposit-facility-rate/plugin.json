@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "official-rates",
+  "dataSource": {
+    "format": "ecb-sdw-series",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.4F.KR.DFR.LEV?format=jsondata&lastNObservations=24"
+  },
+  "description": "Official ECB deposit facility policy rate with moving averages/MSA, rate momentum, key levels, and front-end euro-rates correlations.",
+  "format": "declarative",
+  "id": "earth.ecb-deposit-facility-rate",
+  "mcpCapabilities": [
+    "point-layer",
+    "official-rates",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ECB Deposit Facility Rate",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 20
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "ECB Frankfurt",
+    "anchorLatitude": 50.11,
+    "anchorLongitude": 8.682,
+    "assetClass": "euro-sovereign-rates",
+    "correlationKeywords": [
+      "ECB",
+      "policy-rate",
+      "deposit-facility",
+      "euro-rates"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://data-api.ecb.europa.eu/service/data",
+    "license": "ECB Statistical Data Warehouse public data API; ECB data terms apply",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.ecb-main-refinancing-rate",
+      "earth.ecb-euro-yield-1y"
+    ],
+    "seriesLabel": "ECB deposit facility rate",
+    "seriesUnit": "percent",
+    "theme": "ecb-rates",
+    "updateStrategy": "poll"
+  }
+}

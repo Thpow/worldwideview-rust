@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "noaa-coops",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&date=latest&station=1612340&time_zone=gmt&units=english&format=json&datum=MLLW"
+  },
+  "description": "Live NOAA water-level observations at Honolulu for Hawaii port operations, Pacific shipping, coastal flooding and island logistics risk.",
+  "format": "declarative",
+  "id": "earth.noaa-water-honolulu",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NOAA Honolulu Water Level",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 10
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Honolulu Harbor port",
+    "anchorLatitude": 21.3061,
+    "anchorLongitude": -157.865,
+    "assetClass": "shipping",
+    "correlationKeywords": [
+      "Hawaii",
+      "Honolulu",
+      "Pacific-shipping",
+      "port"
+    ],
+    "datasetKind": "water-level",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://tidesandcurrents.noaa.gov/",
+    "license": "NOAA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.nhc-central-pacific-tropical-outlook",
+      "earth.hormuz-daily-gas-exports"
+    ],
+    "theme": "port-water-conditions",
+    "updateStrategy": "poll"
+  }
+}

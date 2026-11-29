@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.windpowerengineering.com/feed/"
+  },
+  "description": "wind turbines, wind farms, blades, grid integration, offshore wind and renewable-energy engineering news",
+  "format": "declarative",
+  "id": "earth.windpowerengineering-wind-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Windpower Engineering News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Wisconsin wind-energy media",
+    "anchorLatitude": 43.073,
+    "anchorLongitude": -89.401,
+    "assetClass": "renewable-energy",
+    "correlationKeywords": [
+      "wind-energy",
+      "turbines",
+      "offshore-wind",
+      "grid-integration"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.windpowerengineering.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.federal-register-offshore-wind",
+      "earth.utilitydive-power-news"
+    ],
+    "theme": "wind-energy",
+    "updateStrategy": "poll"
+  }
+}

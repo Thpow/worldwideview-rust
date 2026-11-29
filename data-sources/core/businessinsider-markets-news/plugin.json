@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://markets.businessinsider.com/rss/news"
+  },
+  "description": "Business Insider markets coverage of equities, crypto, commodities, rates, volatility, positioning, and investor sentiment.",
+  "format": "declarative",
+  "id": "earth.businessinsider-markets-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Business Insider Markets News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York Financial District",
+    "anchorLatitude": 40.707,
+    "anchorLongitude": -74.011,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "markets",
+      "equities",
+      "crypto",
+      "commodities",
+      "rates",
+      "investor-sentiment"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://markets.businessinsider.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.investing-market-news",
+      "earth.cnbc-investing-news",
+      "earth.deribit-bitcoin-dvol-volatility"
+    ],
+    "theme": "global-markets",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.itworld.co.kr/rss"
+  },
+  "description": "ITWorld Korea enterprise-technology, semiconductor, artificial-intelligence, cybersecurity, software, cloud, and IT-industry headlines for Korean technology-equity correlation.",
+  "format": "declarative",
+  "id": "earth.itworld-korea-technology-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ITWorld Korea Technology News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Seoul technology center",
+    "anchorLatitude": 37.566,
+    "anchorLongitude": 126.978,
+    "assetClass": "technology-equities",
+    "correlationKeywords": [
+      "South-Korea",
+      "technology",
+      "semiconductors",
+      "AI",
+      "cybersecurity",
+      "software"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.hankyung-finance-news",
+      "earth.asiae-stock-news"
+    ],
+    "theme": "korean-technology-news",
+    "updateStrategy": "poll"
+  }
+}

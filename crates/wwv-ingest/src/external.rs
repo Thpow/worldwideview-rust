@@ -8,9 +8,12 @@ use crate::caiso::{
 use crate::cboe::parse_cboe_daily_options_statistics;
 use crate::cboe_volatility::parse_cboe_volatility;
 use crate::cftc::{parse_cftc_cot, parse_cftc_socrata};
+use crate::clinicaltrials::parse_clinicaltrials;
 use crate::coinbase::parse_coinbase_spot_liquidity;
 use crate::coingecko::parse_coingecko_derivatives_positioning;
 use crate::crypto_sentiment::parse_crypto_sentiment_positioning;
+use crate::dwell::parse_dwell_series;
+use crate::ecb_sdw::parse_ecb_sdw_series;
 use crate::edgeornot::{parse_edge_crypto_liquidations, parse_edge_funding_arbitrage};
 use crate::elexon::{
     parse_elexon_generation_mix, parse_elexon_market_index, parse_elexon_system_prices,
@@ -20,10 +23,13 @@ use crate::ercot::{
     parse_ercot_ancillary_services, parse_ercot_dc_tie_flows, parse_ercot_fuel_mix,
     parse_ercot_realtime_prices, parse_ercot_supply_demand, parse_ercot_system_demand,
 };
+use crate::faa::parse_faa_airport_events;
+use crate::federal_register::parse_federal_register;
 use crate::finra::parse_finra_short_volume;
 use crate::fred::parse_fred_series;
 use crate::gateio::parse_gateio_futures_positioning;
 use crate::gdelt::parse_gdelt_events;
+use crate::hormuz::parse_hormuz_crossings;
 use crate::htx::parse_htx_futures_positioning;
 use crate::ieso::{
     parse_ieso_adequacy, parse_ieso_da_intertie_lmp, parse_ieso_da_zonal_price,
@@ -38,13 +44,16 @@ use crate::isone::{
     parse_isone_single_source_contingency, parse_isone_transfer_capability,
     parse_isone_transmission_outages, parse_isone_zonal_load,
 };
+use crate::kalshi::parse_kalshi_markets;
 use crate::kucoin::parse_kucoin_futures_positioning;
+use crate::maritime_chokepoint::parse_maritime_chokepoint;
 use crate::market_microstructure::{
     parse_coinbase_orderbook, parse_deribit_futures_term_structure, parse_deribit_options,
     parse_deribit_orderbook_depth, parse_deribit_perpetual, parse_deribit_volatility_index,
     parse_ecb_fx, parse_kraken_orderbook, parse_kraken_perpetuals, parse_okx_options_greeks,
     parse_okx_swap_liquidity,
 };
+use crate::metno_weather::parse_metno_weather;
 use crate::mexc::parse_mexc_futures_positioning;
 use crate::miso::parse_miso_hub_prices;
 use crate::miso_ace::parse_miso_area_control_error;
@@ -58,13 +67,21 @@ use crate::miso_regional_transfer::parse_miso_regional_transfer;
 use crate::miso_renewables::parse_miso_renewables;
 use crate::miso_reserve_margin::parse_miso_reserve_margin;
 use crate::nasdaq::{parse_nasdaq_calendar, parse_nasdaq_trader_rss};
+use crate::ndbc_realtime::parse_ndbc_realtime;
 use crate::news::parse_news_rss;
+use crate::noaa_coops::parse_noaa_coops;
 use crate::nyfed::{
     parse_nyfed_reference_rates, parse_nyfed_reverse_repo, parse_nyfed_soma_holdings,
 };
 use crate::nyiso::{parse_nyiso_fuel_mix, parse_nyiso_lbmp, parse_nyiso_load_forecast};
+use crate::openfda_enforcement::parse_openfda_enforcement;
+use crate::openfda_regulatory::parse_openfda_regulatory;
+use crate::openmeteo::parse_nws_weather;
+use crate::polymarket::parse_polymarket_markets;
+use crate::sec_company::parse_sec_company_facts;
 use crate::sec_edgar::{parse_sec_company_filings, parse_sec_current_filings_atom};
 use crate::sec_ftd::parse_sec_fails_to_deliver;
+use crate::space_weather::parse_space_weather;
 use crate::spp::parse_spp_realtime_prices;
 use crate::support::{
     parse_auto_csv, parse_csv_records, parse_json_bytes, BytesParser, CsvRecordMapping, HttpSource,
@@ -73,6 +90,8 @@ use crate::support::{
 use crate::treasury::{
     parse_treasury_auctions, parse_treasury_tga_liquidity, parse_treasury_yield_curve,
 };
+use crate::treasury_fiscal::parse_treasury_fiscal;
+use crate::worldbank::{parse_worldbank_indicators, parse_worldbank_news, WorldBankIndicatorSpec};
 use crate::xml_feeds::{
     parse_gdacs_rss, parse_georss, parse_gml_features, parse_kml, parse_ndbc_stations,
     parse_unesco_world_heritage,
@@ -1364,6 +1383,466 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 &plugin_id,
                 &context,
                 limit,
+            ))
+        }));
+    }
+
+    if format == "worldbank-news" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "worldbank-news sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_worldbank_news(&payload, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "worldbank-indicator" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "worldbank-indicator sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "worldbank-indicator sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let spec = WorldBankIndicatorSpec {
+            code: metadata
+                .get("indicatorCode")
+                .and_then(Value::as_str)
+                .ok_or_else(|| "worldbank-indicator sources require indicatorCode".to_owned())?
+                .to_owned(),
+            name: metadata
+                .get("indicatorName")
+                .and_then(Value::as_str)
+                .ok_or_else(|| "worldbank-indicator sources require indicatorName".to_owned())?
+                .to_owned(),
+            unit: metadata
+                .get("indicatorUnit")
+                .and_then(Value::as_str)
+                .unwrap_or("value")
+                .to_owned(),
+        };
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_worldbank_indicators(
+                &payload, &plugin_id, &context, &spec, limit,
+            ))
+        }));
+    }
+
+    if format == "sec-company-facts" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "sec-company-facts sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "sec-company-facts sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let ticker = metadata
+            .get("ticker")
+            .and_then(Value::as_str)
+            .ok_or_else(|| "sec-company-facts sources require ticker".to_owned())?
+            .to_owned();
+        let company_name = metadata
+            .get("companyName")
+            .and_then(Value::as_str)
+            .ok_or_else(|| "sec-company-facts sources require companyName".to_owned())?
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_sec_company_facts(
+                &payload,
+                &plugin_id,
+                &context,
+                &ticker,
+                &company_name,
+                limit,
+            ))
+        }));
+    }
+
+    if format == "ecb-sdw-series" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "ecb-sdw-series sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "ecb-sdw-series sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let series_label = metadata
+            .get("seriesLabel")
+            .and_then(Value::as_str)
+            .ok_or_else(|| "ecb-sdw-series sources require seriesLabel".to_owned())?
+            .to_owned();
+        let unit = metadata
+            .get("seriesUnit")
+            .and_then(Value::as_str)
+            .unwrap_or("percent")
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_ecb_sdw_series(
+                &payload,
+                &plugin_id,
+                &context,
+                &series_label,
+                &unit,
+                limit,
+            ))
+        }));
+    }
+
+    if format == "treasury-fiscal" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "treasury-fiscal sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "treasury-fiscal sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let dataset_kind = metadata
+            .get("datasetKind")
+            .and_then(Value::as_str)
+            .ok_or_else(|| "treasury-fiscal sources require datasetKind".to_owned())?
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_treasury_fiscal(
+                &payload,
+                &plugin_id,
+                &context,
+                &dataset_kind,
+                limit,
+            ))
+        }));
+    }
+
+    if format == "openfda-enforcement" {
+        let metadata = manifest
+            .source_metadata
+            .as_ref()
+            .ok_or_else(|| "openfda-enforcement requires context metadata".to_owned())?;
+        let context = context_from_metadata(Some(metadata))
+            .ok_or_else(|| "openfda-enforcement requires context metadata".to_owned())?;
+        let product_kind = metadata
+            .get("productKind")
+            .and_then(Value::as_str)
+            .unwrap_or("drug")
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_openfda_enforcement(
+                &payload,
+                &plugin_id,
+                &context,
+                &product_kind,
+                limit,
+            ))
+        }));
+    }
+
+    if format == "openfda-regulatory" {
+        let metadata = manifest
+            .source_metadata
+            .as_ref()
+            .ok_or_else(|| "openfda-regulatory requires context metadata".to_owned())?;
+        let context = context_from_metadata(Some(metadata))
+            .ok_or_else(|| "openfda-regulatory requires context metadata".to_owned())?;
+        let dataset_kind = metadata
+            .get("datasetKind")
+            .and_then(Value::as_str)
+            .unwrap_or("drug-application")
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_openfda_regulatory(
+                &payload,
+                &plugin_id,
+                &context,
+                &dataset_kind,
+                limit,
+            ))
+        }));
+    }
+
+    if format == "clinicaltrials-study" {
+        let metadata = manifest
+            .source_metadata
+            .as_ref()
+            .ok_or_else(|| "clinicaltrials-study requires context metadata".to_owned())?;
+        let context = context_from_metadata(Some(metadata))
+            .ok_or_else(|| "clinicaltrials-study requires context metadata".to_owned())?;
+        let therapeutic_area = metadata
+            .get("therapeuticArea")
+            .and_then(Value::as_str)
+            .unwrap_or("clinical research")
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_clinicaltrials(
+                &payload,
+                &plugin_id,
+                &context,
+                &therapeutic_area,
+                limit,
+            ))
+        }));
+    }
+
+    if format == "federal-register" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "federal-register sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "federal-register sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let agency_focus = metadata
+            .get("agencyFocus")
+            .and_then(Value::as_str)
+            .unwrap_or("regulatory")
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_federal_register(
+                &payload,
+                &plugin_id,
+                &context,
+                &agency_focus,
+                limit,
+            ))
+        }));
+    }
+
+    if format == "ndbc-realtime" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "ndbc-realtime sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "ndbc-realtime sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let station_id = metadata
+            .get("stationId")
+            .and_then(Value::as_str)
+            .unwrap_or("unknown")
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let text = decode_xml_bytes(bytes);
+            Ok(parse_ndbc_realtime(
+                &text,
+                &plugin_id,
+                &context,
+                &station_id,
+            ))
+        }));
+    }
+
+    if format == "noaa-coops" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "noaa-coops sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "noaa-coops sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        let dataset_kind = metadata
+            .get("datasetKind")
+            .and_then(Value::as_str)
+            .unwrap_or("water-level")
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_noaa_coops(
+                &payload,
+                &plugin_id,
+                &context,
+                &dataset_kind,
+                limit,
+            ))
+        }));
+    }
+
+    if format == "metno-weather" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "metno-weather sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "metno-weather sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_metno_weather(&payload, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "nws-weather" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "nws-weather sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "nws-weather sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_nws_weather(&payload, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "space-weather" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "space-weather sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "space-weather sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let dataset_kind = metadata
+            .get("datasetKind")
+            .and_then(Value::as_str)
+            .ok_or_else(|| "space-weather sources require datasetKind".to_owned())?
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_space_weather(
+                &payload,
+                &plugin_id,
+                &context,
+                &dataset_kind,
+                limit,
+            ))
+        }));
+    }
+
+    if format == "faa-airport-events" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "faa-airport-events sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "faa-airport-events sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let event_kind = metadata
+            .get("eventKind")
+            .and_then(Value::as_str)
+            .ok_or_else(|| "faa-airport-events sources require eventKind".to_owned())?
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_faa_airport_events(
+                &payload,
+                &plugin_id,
+                &context,
+                &event_kind,
+                limit,
+            ))
+        }));
+    }
+
+    if format == "dwell-port-logistics" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "dwell-port-logistics sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_dwell_series(&payload, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "maritime-chokepoint" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "maritime-chokepoint sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "maritime-chokepoint sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let dataset_kind = metadata
+            .get("datasetKind")
+            .and_then(Value::as_str)
+            .ok_or_else(|| "maritime-chokepoint sources require datasetKind".to_owned())?
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_maritime_chokepoint(
+                &payload,
+                &plugin_id,
+                &context,
+                &dataset_kind,
+                limit,
+            ))
+        }));
+    }
+
+    if format == "hormuz-crossings" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "hormuz-crossings sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_hormuz_crossings(
+                &payload, &plugin_id, &context, limit,
+            ))
+        }));
+    }
+
+    if format == "kalshi-markets" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "kalshi-markets sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_kalshi_markets(&payload, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "polymarket-markets" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "polymarket-markets sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_polymarket_markets(
+                &payload, &plugin_id, &context, limit,
             ))
         }));
     }

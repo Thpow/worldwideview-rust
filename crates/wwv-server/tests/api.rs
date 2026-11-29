@@ -257,14 +257,20 @@ async fn globe_state_is_public_and_reports_entity_summary() {
 #[tokio::test]
 async fn globe_state_write_requires_authenticated_session() {
     // The /api/globe prefix passes the outer gate, but the write handler
-    // authenticates internally; without a valid session both anonymous
-    // and cookie-shaped requests are rejected.
-    for headers in [
-        vec![("content-type", "application/json")],
-        vec![
-            ("content-type", "application/json"),
-            ("cookie", "better-auth.session_token=test"),
-        ],
+    // Anonymous writes are auth-gated; cookie-shaped writes without a valid
+    // origin are rejected by the session CSRF guard before session validation.
+    for (headers, expected) in [
+        (
+            vec![("content-type", "application/json")],
+            StatusCode::UNAUTHORIZED,
+        ),
+        (
+            vec![
+                ("content-type", "application/json"),
+                ("cookie", "better-auth.session_token=test"),
+            ],
+            StatusCode::FORBIDDEN,
+        ),
     ] {
         let mut builder = Request::builder().method("POST").uri("/api/globe/state");
         for (name, value) in headers {
@@ -274,7 +280,7 @@ async fn globe_state_write_requires_authenticated_session() {
             .oneshot(builder.body(Body::from("{}")).unwrap())
             .await
             .unwrap();
-        assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
+        assert_eq!(response.status(), expected);
     }
 }
 

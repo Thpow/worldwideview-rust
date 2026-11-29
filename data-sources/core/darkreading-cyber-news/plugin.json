@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "cyber",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.darkreading.com/rss.xml"
+  },
+  "description": "Dark Reading coverage of enterprise cybersecurity, vulnerabilities, ransomware, cloud security, threat intelligence, regulation, and operational-risk catalysts.",
+  "format": "declarative",
+  "id": "earth.darkreading-cyber-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "cyber",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Dark Reading Cybersecurity News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York Cybersecurity Hub",
+    "anchorLatitude": 40.7128,
+    "anchorLongitude": -74.006,
+    "assetClass": "equities",
+    "correlationKeywords": [
+      "enterprise-cybersecurity",
+      "vulnerabilities",
+      "ransomware",
+      "cloud-security",
+      "threat-intelligence"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.wsj-technology-news",
+      "earth.defenseone-security-news",
+      "earth.cnbc-investing-news"
+    ],
+    "theme": "cybersecurity-risk",
+    "updateStrategy": "poll"
+  }
+}

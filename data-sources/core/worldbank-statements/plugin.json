@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "worldbank-news",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://search.worldbank.org/api/v2/news?format=json&rows=100&fct=displayconttype_exact,topic_exact,lang_exact,count_exact,admreg_exact&src=cq55&apilang=en&lang_exact=English&displayconttype_exact=Statement&os=0"
+  },
+  "description": "World Bank official statements and speeches covering global development policy, financing, debt sustainability, crisis response, and institutional governance.",
+  "format": "declarative",
+  "id": "earth.worldbank-statements",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "World Bank Statements",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "World Bank Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "World-Bank",
+      "statements",
+      "development-policy",
+      "debt-sustainability",
+      "crisis-response"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://search.worldbank.org/api",
+    "license": "World Bank public search API; content rights remain with the World Bank",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.worldbank-press-releases",
+      "earth.un-news",
+      "earth.bis-media-releases"
+    ],
+    "theme": "development-macro",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.fsa.go.jp/fsaNewsListAll_rss2.xml"
+  },
+  "description": "Japan Financial Services Agency Japanese notices covering financial regulation, securities, banking, insurance, crypto-assets, enforcement, and market supervision.",
+  "format": "declarative",
+  "id": "earth.fsa-japan-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Japan FSA Notices",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Japan Financial Services Agency Tokyo",
+    "anchorLatitude": 35.676,
+    "anchorLongitude": 139.65,
+    "assetClass": "japan-equities",
+    "correlationKeywords": [
+      "Japan",
+      "FSA",
+      "financial-regulation",
+      "securities",
+      "banking",
+      "crypto-assets"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.fsa-japan-en-news",
+      "earth.bank-of-japan-news",
+      "earth.nikkei-asia-news"
+    ],
+    "theme": "financial-regulation",
+    "updateStrategy": "poll"
+  }
+}

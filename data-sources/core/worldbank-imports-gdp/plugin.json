@@ -1,0 +1,65 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "worldbank-indicator",
+    "license": "World Bank public API; CC-BY-4.0 data terms",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api.worldbank.org/v2/country/all/indicator/NE.IMP.GNFS.ZS?format=json&per_page=2000&date=2019:2026"
+  },
+  "description": "Imports of goods and services as a share of GDP across World Bank economies for demand exposure, input-cost, energy, food-security, and supply-chain correlation.",
+  "format": "declarative",
+  "id": "earth.worldbank-imports-gdp",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "World Bank Imports Share of GDP",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 300
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "World Bank Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "World-Bank",
+      "imports",
+      "trade-exposure",
+      "supply-chain",
+      "energy",
+      "food-security"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api.worldbank.org/v2/country/all",
+    "indicatorCode": "NE.IMP.GNFS.ZS",
+    "indicatorName": "Imports of goods and services (% of GDP)",
+    "indicatorUnit": "percent",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.ustr-trade-releases",
+      "earth.worldbank-publications",
+      "earth.reliefweb-humanitarian-updates"
+    ],
+    "theme": "development-macro",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://devpolicy.org/feed/"
+  },
+  "description": "Development Policy Centre coverage of Pacific development finance, labor mobility, infrastructure, climate adaptation, aid flows, and regional macro-political risk.",
+  "format": "declarative",
+  "id": "earth.devpolicy-pacific-development",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "DevPolicy Pacific Development News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Canberra Policy Center",
+    "anchorLatitude": -35.2809,
+    "anchorLongitude": 149.13,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "Pacific",
+      "development-finance",
+      "labor-mobility",
+      "infrastructure",
+      "climate-adaptation",
+      "aid-flows"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://devpolicy.org",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.rba-media-releases",
+      "earth.nikkei-asia-news",
+      "earth.worldbank-exports-gdp"
+    ],
+    "theme": "pacific-development",
+    "updateStrategy": "poll"
+  }
+}

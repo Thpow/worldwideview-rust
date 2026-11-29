@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "maritime-chokepoint",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://hormuz.data-tracking.net/api/inventories/series?key=jodi/jp/crude"
+  },
+  "description": "Monthly Japan crude-oil inventory history from JODI with sequential changes and Asian energy-security correlations.",
+  "format": "declarative",
+  "id": "earth.inventory-japan-crude-jodi",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Japan Crude Inventories (JODI)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 104
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Global energy inventory hubs",
+    "anchorLatitude": 20.0,
+    "anchorLongitude": 0.0,
+    "assetClass": "energy-logistics",
+    "correlationKeywords": [
+      "energy-inventories",
+      "crude-oil",
+      "inventory-history"
+    ],
+    "datasetKind": "energy-inventory-series",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://hormuz.data-tracking.net/",
+    "license": "CC BY 4.0; UKMTO incident text under Open Government Licence v3.0",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.global-energy-inventory-monitor",
+      "earth.keylevels-wti-crude",
+      "earth.eia-weekly-crude-stocks"
+    ],
+    "theme": "maritime-chokepoints",
+    "updateStrategy": "poll"
+  }
+}

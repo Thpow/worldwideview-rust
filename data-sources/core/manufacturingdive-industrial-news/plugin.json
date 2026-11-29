@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.manufacturingdive.com/feeds/news/"
+  },
+  "description": "US manufacturing, factory investment, supply-chain, automation, labor and industrial-policy news correlated with production, sector ETFs and logistics.",
+  "format": "declarative",
+  "id": "earth.manufacturingdive-industrial-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Manufacturing Dive News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Washington manufacturing policy center",
+    "anchorLatitude": 38.895,
+    "anchorLongitude": -77.036,
+    "assetClass": "industrial-equity",
+    "correlationKeywords": [
+      "manufacturing",
+      "factories",
+      "supply-chain",
+      "automation"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.manufacturingdive.com/feeds",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.fred-indpro",
+      "earth.options-industrials-xli"
+    ],
+    "theme": "manufacturing-industrial",
+    "updateStrategy": "poll"
+  }
+}

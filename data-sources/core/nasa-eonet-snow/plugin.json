@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 1800000,
+    "url": "https://eonet.gsfc.nasa.gov/api/v3/events/geojson?status=open&category=snow"
+  },
+  "description": "Open NASA EONET snow and ice storms events with live event locations, timestamps and category-specific natural-hazard market-risk correlation.",
+  "format": "declarative",
+  "id": "earth.nasa-eonet-snow",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster"
+  ],
+  "name": "NASA EONET Snow and Ice Storms",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "snow",
+      "energy-demand",
+      "transport",
+      "agriculture"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://eonet.gsfc.nasa.gov/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.noaa-nws-active-alerts",
+      "earth.gdacs-alerts"
+    ],
+    "theme": "natural-hazard-market-risk",
+    "updateStrategy": "poll"
+  }
+}

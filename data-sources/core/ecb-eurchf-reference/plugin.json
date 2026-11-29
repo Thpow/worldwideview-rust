@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "official-rates",
+  "dataSource": {
+    "format": "ecb-sdw-series",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.CHF.EUR.SP00.A?format=jsondata&lastNObservations=24"
+  },
+  "description": "Official ECB euro/Swiss-franc reference-rate time series with moving averages/MSA, momentum, support/resistance, and safe-haven FX correlations.",
+  "format": "declarative",
+  "id": "earth.ecb-eurchf-reference",
+  "mcpCapabilities": [
+    "point-layer",
+    "official-rates",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "ECB EUR/CHF Reference Rate",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 20
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "ECB Frankfurt",
+    "anchorLatitude": 50.11,
+    "anchorLongitude": 8.682,
+    "assetClass": "euro-sovereign-rates",
+    "correlationKeywords": [
+      "ECB",
+      "EURCHF",
+      "Swiss-franc",
+      "reference-rate"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://data-api.ecb.europa.eu/service/data",
+    "license": "ECB Statistical Data Warehouse public data API; ECB data terms apply",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-usdchf",
+      "earth.snb-interest-rates"
+    ],
+    "seriesLabel": "ECB EUR/CHF reference rate",
+    "seriesUnit": "CHF-per-EUR",
+    "theme": "ecb-rates",
+    "updateStrategy": "poll"
+  }
+}

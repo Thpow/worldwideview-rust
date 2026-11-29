@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://canada.constructconnect.com/joc/feed"
+  },
+  "description": "Journal of Commerce coverage of Canadian construction, infrastructure, labor, procurement, industrial projects, housing, and construction-cost catalysts.",
+  "format": "declarative",
+  "id": "earth.constructconnect-canada-construction",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Construct Connect Canada Construction News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Vancouver Commercial Center",
+    "anchorLatitude": 49.2827,
+    "anchorLongitude": -123.1207,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "Canada",
+      "construction",
+      "infrastructure",
+      "labor",
+      "procurement",
+      "industrial-projects",
+      "housing"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://canada.constructconnect.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.bank-of-canada-press",
+      "earth.producer-agriculture-news",
+      "earth.investing-market-news"
+    ],
+    "theme": "canada-markets",
+    "updateStrategy": "poll"
+  }
+}

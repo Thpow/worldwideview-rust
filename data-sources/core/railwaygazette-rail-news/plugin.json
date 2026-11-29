@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.railwaygazette.com/rss"
+  },
+  "description": "Railway Gazette coverage of rail infrastructure, freight rail, rolling stock, signaling, cross-border corridors, public investment, and logistics-capacity catalysts.",
+  "format": "declarative",
+  "id": "earth.railwaygazette-rail-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Railway Gazette Rail News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "London Rail Hub",
+    "anchorLatitude": 51.507,
+    "anchorLongitude": -0.1276,
+    "assetClass": "commodities",
+    "correlationKeywords": [
+      "rail",
+      "freight-rail",
+      "rolling-stock",
+      "signaling",
+      "cross-border-corridors",
+      "logistics-capacity"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.freightwaves-logistics-news",
+      "earth.gcaptain-maritime-news",
+      "earth.adsb-hongkong-cargo-traffic"
+    ],
+    "theme": "rail-logistics",
+    "updateStrategy": "poll"
+  }
+}

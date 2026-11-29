@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.canadianminingjournal.com/feed/"
+  },
+  "description": "Canadian Mining Journal coverage of Canadian mining projects, critical minerals, exploration, mine operations, permitting, processing, and commodity supply catalysts.",
+  "format": "declarative",
+  "id": "earth.canadianminingjournal-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Canadian Mining Journal News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Toronto Mining Finance Hub",
+    "anchorLatitude": 43.6532,
+    "anchorLongitude": -79.3832,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "Canada",
+      "mining",
+      "critical-minerals",
+      "exploration",
+      "mine-operations",
+      "permitting",
+      "commodity-supply"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.canadianminingjournal.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.bank-of-canada-press",
+      "earth.producer-agriculture-news",
+      "earth.investing-market-news"
+    ],
+    "theme": "canada-markets",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "openfda-enforcement",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://api.fda.gov/device/enforcement.json?limit=100&sort=report_date:desc"
+  },
+  "description": "Latest FDA medical-device enforcement recalls with classification severity, firm, reason, distribution, termination status and healthcare-equipment trading correlation.",
+  "format": "declarative",
+  "id": "earth.openfda-device-enforcement",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "openFDA Medical Device Recall Enforcement",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "United States FDA regulatory center",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "healthcare",
+    "correlationKeywords": [
+      "FDA",
+      "medical-devices",
+      "recalls",
+      "healthcare"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://open.fda.gov/apis/",
+    "license": "US government public data",
+    "packageVersion": 1,
+    "productKind": "medical-device",
+    "relatedLayers": [
+      "earth.fda-medwatch",
+      "earth.healthcaredive-healthcare-news"
+    ],
+    "theme": "product-recall-regulation",
+    "updateStrategy": "poll"
+  }
+}

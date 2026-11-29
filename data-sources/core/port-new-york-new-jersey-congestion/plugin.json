@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "logistics",
+  "dataSource": {
+    "format": "dwell-port-logistics",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://the-dwell.com/api/v1/series/port/new-york-new-jersey.json"
+  },
+  "description": "Composite New York/New Jersey port congestion read combining truck planning time, loaded imports, and trailing-normal supply-chain context.",
+  "format": "declarative",
+  "id": "earth.port-new-york-new-jersey-congestion",
+  "mcpCapabilities": [
+    "point-layer",
+    "logistics",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NY/NJ Port Congestion",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 180
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Port of New York and New Jersey",
+    "anchorLatitude": 40.68,
+    "anchorLongitude": -74.02,
+    "assetClass": "supply-chain",
+    "correlationKeywords": [
+      "NY-NJ",
+      "port-congestion",
+      "containers",
+      "trucking"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://the-dwell.com/",
+    "license": "Free to use and republish with attribution; underlying figures are public records",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.new-york-new-jersey-truck-planning-index",
+      "earth.freightwaves-logistics-news"
+    ],
+    "theme": "port-logistics",
+    "updateStrategy": "poll"
+  }
+}

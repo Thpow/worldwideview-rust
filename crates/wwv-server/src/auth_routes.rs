@@ -6176,23 +6176,28 @@ async fn oauth_provider_not_supported(
     State(state): State<AppState>,
     headers: HeaderMap,
     Json(body): Json<Value>,
-) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    if authenticate_session(&state, &headers).await.is_none() {
-        return Err(error(
-            StatusCode::UNAUTHORIZED,
-            "UNAUTHORIZED",
-            "Unauthorized",
-        ));
+) -> Response {
+    let object = match json_body_object(&body) {
+        Ok(object) => object,
+        Err(err) => return err.into_response(),
+    };
+    let mut issues = Vec::new();
+    let provider_value = required_string_field(object, "providerId", &mut issues);
+    optional_string(object, "accountId", &mut issues);
+    optional_string(object, "userId", &mut issues);
+    if !issues.is_empty() {
+        return validation_error(issues).into_response();
     }
-    let provider = body
-        .get("providerId")
-        .and_then(Value::as_str)
-        .unwrap_or_default();
-    Err(error(
+    if authenticate_session(&state, &headers).await.is_none() {
+        return StatusCode::UNAUTHORIZED.into_response();
+    }
+    let provider = provider_value.unwrap_or_default();
+    error(
         StatusCode::BAD_REQUEST,
         "PROVIDER_NOT_SUPPORTED",
         &format!("Provider {provider} is not supported."),
-    ))
+    )
+    .into_response()
 }
 
 async fn account_info(

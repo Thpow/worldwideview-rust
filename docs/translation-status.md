@@ -418,3 +418,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Matched one-time-token verify schema validation and plain-message error shapes for invalid, missing, and expired sessions.
 - Matched sign-in social schema validation before provider lookup, including union-collapsed provider errors.
 - Matched link-social schema validation before session middleware on the no-provider surface.
+- Matched get-access-token and refresh-token schema validation before authentication plus empty unauthorized responses.

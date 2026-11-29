@@ -164,4 +164,7 @@ s,b=req('/api/ba/sign-in/social','POST',{'provider':1});check('sign-in social va
 s,b=req('/api/ba/sign-in/social','POST',{'provider':'google'});check('sign-in social unconfigured provider is not found',s==404 and b.get('code')=='PROVIDER_NOT_FOUND' and b.get('message')=='Provider not found',f'status={s} payload={b}')
 s,b=req('/api/ba/link-social','POST',{});check('link-social validates missing provider before authentication',s==400 and '[body.provider] Invalid input' in b.get('message',''),f'status={s} payload={b}')
 s,b=req('/api/ba/link-social','POST',{'provider':'google'});check('link-social requires authentication after validation',s==401 and b.get('code')=='UNAUTHORIZED',f'status={s} payload={b}')
+s,b=req('/api/ba/get-access-token','POST',{});check('get-access-token validates missing providerId before authentication',s==400 and '[body.providerId] Invalid input: expected string, received undefined' in b.get('message',''),f'status={s} payload={b}')
+s,b=req('/api/ba/refresh-token','POST',{'providerId':1});check('refresh-token validates providerId type before authentication',s==400 and '[body.providerId] Invalid input: expected string, received number' in b.get('message',''),f'status={s} payload={b}')
+s,h,raw=raw_req('/api/ba/get-access-token','POST',{'providerId':'google'});check('get-access-token unauthenticated response is empty',s==401 and raw==b'',f'status={s} body={raw[:80]!r}')
 out={'pass':all(x['pass'] for x in checks),'checks':checks};print(json.dumps(out,indent=2));sys.exit(0 if out['pass'] else 1)

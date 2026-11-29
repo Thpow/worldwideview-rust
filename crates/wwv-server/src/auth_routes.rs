@@ -3399,6 +3399,9 @@ fn parse_invitation_roles(value: Option<&Value>) -> Vec<String> {
         Some(Value::Array(roles)) => roles
             .iter()
             .filter_map(Value::as_str)
+            .flat_map(|role| role.split(','))
+            .map(str::trim)
+            .filter(|role| !role.is_empty())
             .map(str::to_owned)
             .collect(),
         _ => Vec::new(),
@@ -3498,6 +3501,28 @@ async fn invite_member(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    required_string_field(object, "email", &mut issues);
+    match object.get("role") {
+        Some(Value::String(_)) => {}
+        Some(Value::Array(values)) if values.iter().all(Value::is_string) => {}
+        _ => issues.push("[body.role] Invalid input".to_owned()),
+    }
+    optional_string(object, "organizationId", &mut issues);
+    optional_bool(object, "resend", &mut issues);
+    if let Some(value) = object.get("teamId") {
+        let valid = value.is_string()
+            || value
+                .as_array()
+                .is_some_and(|values| values.iter().all(Value::is_string));
+        if !valid {
+            issues.push("[body.teamId] Invalid input".to_owned());
+        }
+    }
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let (user_id, token, db) = organization_session_context(&state, &headers).await?;
     let Some(organization_id) = resolve_organization_id(
         db.pool(),
@@ -3532,9 +3557,8 @@ async fn invite_member(
         .get("email")
         .and_then(Value::as_str)
         .unwrap_or_default()
-        .trim()
         .to_lowercase();
-    if !email.contains('@') || email.starts_with('@') || email.ends_with('@') {
+    if !valid_email(&email) {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "INVALID_EMAIL",
@@ -3547,12 +3571,8 @@ async fn invite_member(
         .filter(|role| !matches!(role.as_str(), "owner" | "admin" | "member"))
         .cloned()
         .collect::<Vec<_>>();
-    if roles.is_empty() || !invalid_roles.is_empty() {
-        let message = if invalid_roles.is_empty() {
-            "Role not found".to_owned()
-        } else {
-            format!("Role not found: {}", invalid_roles.join(", "))
-        };
+    if !invalid_roles.is_empty() {
+        let message = format!("ROLE_NOT_FOUND: {}", invalid_roles.join(", "));
         return Err(error(StatusCode::BAD_REQUEST, "ROLE_NOT_FOUND", &message));
     }
     if roles.iter().any(|role| role == "owner")
@@ -3708,6 +3728,12 @@ async fn cancel_invitation(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    required_string_field(object, "invitationId", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let (user_id, _, db) = organization_session_context(&state, &headers).await?;
     let Some(invitation_id) = body.get("invitationId").and_then(Value::as_str) else {
         return Err(error(
@@ -3758,6 +3784,12 @@ async fn accept_invitation(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    required_string_field(object, "invitationId", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let (user_id, token, db) = organization_session_context(&state, &headers).await?;
     let Some(invitation_id) = body.get("invitationId").and_then(Value::as_str) else {
         return Err(error(
@@ -3885,6 +3917,12 @@ async fn reject_invitation(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    required_string_field(object, "invitationId", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let (user_id, _, db) = organization_session_context(&state, &headers).await?;
     let Some(invitation_id) = body.get("invitationId").and_then(Value::as_str) else {
         return Err(error(

@@ -2793,6 +2793,54 @@ NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'Texas fuel-market center', 30.267, -97.743,
     ['Texas', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline', 'earth.oilprice-energy-news'],
 ))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-interest-rate-risk', 'Polymarket Interest Rate Risk Markets',
+    'Live interest-rate outcome markets with crowd probabilities, spreads, liquidity, key probability levels, MSA, and bond-market correlations.', 131,
+    'Washington rates-risk monitoring center', 38.897, -77.036,
+    ['interest-rates', 'bonds', 'central-banks', 'prediction-markets'], ['earth.kalshi-fed-rate-markets', 'earth.keylevels-treasury-tlt'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-global-recession-risk', 'Polymarket Global Recession Risk Markets',
+    'Live country and global recession-timing markets with probability levels, turnover, and macro-cycle correlations.', 100201,
+    'Washington recession-risk monitoring center', 38.897, -77.036,
+    ['recession', 'global-growth', 'business-cycle', 'prediction-markets'], ['earth.polymarket-recession-watch', 'earth.kalshi-sahm-recession-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-sp500-event-risk', 'Polymarket S&P 500 Event Risk Markets',
+    'Live equity-index and cross-asset performance prediction markets tied to S&P 500 event risk, volatility, and positioning.', 102849,
+    'New York equity-index center', 40.706, -74.011,
+    ['SP500', 'equities', 'event-risk', 'prediction-markets'], ['earth.keylevels-etf-spy', 'earth.options-sp500-spy'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-gold-price-risk', 'Polymarket Gold Price Risk Markets',
+    'Live COMEX gold price prediction markets with probability key levels, spread/liquidity context, and metals correlations.', 103264,
+    'New York metals market center', 40.706, -74.011,
+    ['gold', 'COMEX', 'metals', 'prediction-markets'], ['earth.keylevels-etf-gld', 'earth.options-gold-gld'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-fed-leadership-risk', 'Polymarket Fed Leadership Risk Markets',
+    'Live Federal Reserve leadership and policy-governance prediction markets with probability levels and rates correlations.', 103339,
+    'Washington monetary-policy center', 38.897, -77.036,
+    ['Federal-Reserve', 'Fed-Chair', 'policy-risk', 'prediction-markets'], ['earth.fed-monetary-policy', 'earth.kalshi-fed-rate-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-tariff-trade-risk', 'Polymarket Tariff & Trade Risk Markets',
+    'Live tariff and trade-policy outcome markets with probability levels, commodity/industrial correlations, and policy-risk context.', 101737,
+    'Washington trade-policy center', 38.897, -77.036,
+    ['tariffs', 'trade-policy', 'Section-232', 'prediction-markets'], ['earth.ustr-trade-releases', 'earth.keylevels-copper'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-world-affairs-risk', 'Polymarket World Affairs Risk Markets',
+    'Live world-leadership and geopolitical-event prediction markets with probability levels, liquidity, turnover, and sovereign-risk correlations.', 366,
+    'Washington geopolitical policy center', 38.897, -77.036,
+    ['geopolitics', 'world-affairs', 'sovereign-risk', 'prediction-markets'], ['earth.polymarket-international-affairs', 'earth.worldbank-statements'],
+))
+NEWS_AND_TRADING_SOURCES.append(polymarket_source(
+    'earth.polymarket-iran-conflict-risk', 'Polymarket Iran Conflict Risk Markets',
+    'Live Iran conflict and escalation prediction markets with probability levels, oil/chokepoint correlations, and geopolitical-risk context.', 104010,
+    'Washington geopolitical policy center', 38.897, -77.036,
+    ['Iran', 'conflict-risk', 'oil', 'prediction-markets'], ['earth.keylevels-wti-crude', 'earth.oilprice-energy-news'],
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

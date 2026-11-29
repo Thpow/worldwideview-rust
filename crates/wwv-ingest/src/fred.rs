@@ -39,6 +39,17 @@ fn key_level(name: &str, value: Option<f64>, kind: &str) -> Option<Value> {
     value.map(|value| json!({"name":name,"price":round_value(value),"type":kind}))
 }
 
+fn window_key_level(
+    label: &str,
+    period: usize,
+    observations: usize,
+    value: Option<f64>,
+    kind: &str,
+) -> Option<Value> {
+    let window = observations.min(period);
+    key_level(&format!("{window}-observation {label}"), value, kind)
+}
+
 fn series_id(plugin_id: &str, fallback: &str) -> String {
     plugin_id
         .rsplit("fred-")
@@ -172,12 +183,12 @@ pub fn parse_fred_series(bytes: &[u8], plugin_id: &str, context: &SourceContext)
             .unwrap_or(Value::Null),
     );
     let key_levels = [
-        key_level("20-observation high", high20, "macro-resistance"),
-        key_level("20-observation low", low20, "macro-support"),
-        key_level("60-observation high", high60, "macro-resistance"),
-        key_level("60-observation low", low60, "macro-support"),
-        key_level("252-observation high", high252, "macro-resistance"),
-        key_level("252-observation low", low252, "macro-support"),
+        window_key_level("high", 20, values.len(), high20, "macro-resistance"),
+        window_key_level("low", 20, values.len(), low20, "macro-support"),
+        window_key_level("high", 60, values.len(), high60, "macro-resistance"),
+        window_key_level("low", 60, values.len(), low60, "macro-support"),
+        window_key_level("high", 252, values.len(), high252, "macro-resistance"),
+        window_key_level("low", 252, values.len(), low252, "macro-support"),
     ]
     .into_iter()
     .flatten()
@@ -230,13 +241,14 @@ mod tests {
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].properties["seriesId"], json!("DGS10"));
         assert_eq!(entities[0].properties["value"], json!(4.3));
-        assert!(
-            entities[0].properties["keyLevels"]
-                .as_array()
-                .unwrap()
-                .len()
-                >= 6
-        );
+        let key_levels = entities[0].properties["keyLevels"].as_array().unwrap();
+        assert!(key_levels.len() >= 6);
+        assert!(key_levels
+            .iter()
+            .all(|level| level["name"] != json!("252-observation high")));
+        assert!(key_levels
+            .iter()
+            .any(|level| level["name"] == json!("30-observation high")));
     }
     #[test]
     fn flat_series_does_not_cast_falling_votes() {

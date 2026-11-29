@@ -2739,6 +2739,60 @@ NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'Johannesburg macroeconomic center', -26.204, 28.047,
     ['South-Africa', 'GDP', 'emerging-markets', 'prediction-markets'], ['earth.moneyweb-southafrica-markets', 'earth.worldbank-gdp-growth'],
 ))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-pce-inflation-markets', 'Kalshi PCE Inflation Markets',
+    'Live regulated headline-PCE inflation markets with probability levels, spreads, turnover, and policy-rate correlations.', 'KXPCEHEAD',
+    'Washington inflation statistics center', 38.897, -77.036,
+    ['PCE', 'inflation', 'Federal-Reserve', 'prediction-markets'], ['earth.kalshi-fed-rate-markets', 'earth.worldbank-inflation-cpi'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-monthly-cpi-markets', 'Kalshi Monthly CPI Markets',
+    'Live regulated month-over-month CPI outcome markets with probability key levels, open interest, and macro correlations.', 'KXECONSTATCPI',
+    'Washington inflation statistics center', 38.897, -77.036,
+    ['CPI', 'inflation', 'monthly-data', 'prediction-markets'], ['earth.kalshi-us-cpi-markets', 'earth.kalshi-fed-rate-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-monthly-core-cpi-markets', 'Kalshi Monthly Core CPI Markets',
+    'Live regulated month-over-month core-CPI markets with probability regimes, spreads, and policy-rate correlations.', 'KXECONSTATCPICORE',
+    'Washington inflation statistics center', 38.897, -77.036,
+    ['core-CPI', 'inflation', 'monthly-data', 'prediction-markets'], ['earth.kalshi-core-inflation-markets', 'earth.kalshi-fed-rate-markets'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-japan-inflation-markets', 'Kalshi Japan Inflation Markets',
+    'Live Japan annual-inflation prediction markets with probability levels, yen/rate correlations, and open-interest context.', 'KXJPNCPIYOY',
+    'Tokyo macroeconomic center', 35.682, 139.769,
+    ['Japan', 'inflation', 'yen', 'prediction-markets'], ['earth.bank-of-japan-japanese-news', 'earth.keylevels-usdjpy'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-housing-starts-markets', 'Kalshi Housing Starts Markets',
+    'Live regulated US housing-starts prediction markets with probability levels, open interest, and real-estate/rate correlations.', 'KXHOUSINGSTART',
+    'Washington housing-market monitoring center', 38.897, -77.036,
+    ['housing-starts', 'construction', 'real-estate', 'prediction-markets'], ['earth.kalshi-us-housing-inventory', 'earth.keylevels-realestate-xlre'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-alaska-crude-markets', 'Kalshi Alaska Crude Production Markets',
+    'Live Alaska crude-oil production prediction markets with probability levels and energy-supply correlations.', 'KXAKCRUDEOIL',
+    'Alaska energy production center', 61.218, -149.9,
+    ['Alaska', 'crude-oil', 'production', 'prediction-markets'], ['earth.keylevels-wti-crude', 'earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-newmexico-crude-markets', 'Kalshi New Mexico Crude Production Markets',
+    'Live New Mexico crude-oil production prediction markets with probability levels and shale-supply correlations.', 'KXNMCOIL',
+    'New Mexico energy production center', 35.687, -105.938,
+    ['New-Mexico', 'crude-oil', 'shale', 'prediction-markets'], ['earth.keylevels-wti-crude', 'earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-newyork-gasoline-markets', 'Kalshi New York Gasoline Price Markets',
+    'Live New York gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.', 'KXAAAGASCDNY',
+    'New York fuel-market center', 40.706, -74.011,
+    ['New-York', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline', 'earth.oilprice-energy-news'],
+))
+NEWS_AND_TRADING_SOURCES.append(kalshi_source(
+    'earth.kalshi-texas-gasoline-markets', 'Kalshi Texas Gasoline Price Markets',
+    'Live Texas gasoline-price prediction markets with probability levels, consumer-inflation correlations, and energy-risk context.', 'KXAAAGASMTX',
+    'Texas fuel-market center', 30.267, -97.743,
+    ['Texas', 'gasoline', 'fuel-prices', 'prediction-markets'], ['earth.keylevels-gasoline', 'earth.oilprice-energy-news'],
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

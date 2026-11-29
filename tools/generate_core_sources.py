@@ -2639,6 +2639,31 @@ NEWS_AND_TRADING_SOURCES.extend([
     for code, state, capital, lat, lon in FRED_STATE_UNEMPLOYMENT_SPECS
 ])
 
+
+FRED_STATE_CONS_CODES = {'AL','AK','AZ','AR','CA','CO','CT','FL','GA','ID','IL','IN','IA','KS','KY','LA','ME','MA','MI','MN','MS','MO','MT','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'}
+FRED_STATE_TRAD_CODES = {'AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'}
+
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(code + "HOWN", f"FRED {state} Homeownership Rate", "housing", "macro", [state,"homeownership","housing","regional-economy"], ["earth.fred-ussthpi", "earth.fred-"+code.lower()+"sthpi", "earth.fred-"+code.lower()+"pop"], anchor_label=f"{state} state capital", latitude=lat, longitude=lon, color="#ecfdf5")
+    for code,state,capital,lat,lon in FRED_STATE_UNEMPLOYMENT_SPECS
+])
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(code + "MFGN", f"FRED {state} Manufacturing Employment", "labor", "macro", [state,"manufacturing-employment","labor-market","industrial-production"], ["earth.fred-payems", "earth.fred-"+code.lower()+"na", "earth.fred-"+code.lower()+"rgsp"], anchor_label=f"{state} state capital", latitude=lat, longitude=lon, color="#eef2ff")
+    for code,state,capital,lat,lon in FRED_STATE_UNEMPLOYMENT_SPECS
+])
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(code + "GOVT", f"FRED {state} Government Employment", "labor", "macro", [state,"government-employment","labor-market","public-sector"], ["earth.fred-payems", "earth.fred-"+code.lower()+"na", "earth.treasury-monthly-outlays"], anchor_label=f"{state} state capital", latitude=lat, longitude=lon, color="#f5f3ff")
+    for code,state,capital,lat,lon in FRED_STATE_UNEMPLOYMENT_SPECS
+])
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(code + "CONS", f"FRED {state} Construction Employment", "labor", "macro", [state,"construction-employment","labor-market","housing"], ["earth.fred-payems", "earth.fred-"+code.lower()+"sthpi", "earth.fred-"+code.lower()+"na"], anchor_label=f"{state} state capital", latitude=lat, longitude=lon, color="#fff7ed")
+    for code,state,capital,lat,lon in FRED_STATE_UNEMPLOYMENT_SPECS if code in FRED_STATE_CONS_CODES
+])
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(code + "TRAD", f"FRED {state} Trade Transportation Utilities Employment", "labor", "macro", [state,"trade-employment","transportation-employment","utilities-employment"], ["earth.fred-payems", "earth.fred-"+code.lower()+"na", "earth.fred-"+code.lower()+"rgsp"], anchor_label=f"{state} state capital", latitude=lat, longitude=lon, color="#fffbeb")
+    for code,state,capital,lat,lon in FRED_STATE_UNEMPLOYMENT_SPECS if code in FRED_STATE_TRAD_CODES
+])
+
 REGIONAL_DEPTH_NEWS_SOURCES = [
     rss_news_source("earth.dw-world-news", "DW World News", "Deutsche Welle world headlines geocoded from explicit place mentions for European-perspective geopolitical and macro risk coverage.", "https://rss.dw.com/rdf/rss-en-world", "intelligence", "Berlin media center", 52.520, 13.405, "world-news", "macro-political-risk", ["world-news", "Europe", "geopolitics"], ["earth.bbc-world-news", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.dw-business-news", "DW Business News", "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.", "https://rss.dw.com/rdf/rss-en-bus", "economic", "Berlin financial media center", 52.520, 13.405, "business-news", "multi-asset", ["business", "Europe", "trade", "energy"], ["earth.ecb-press", "earth.google-news-europe-markets"]),

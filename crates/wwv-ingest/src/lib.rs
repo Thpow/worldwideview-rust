@@ -15,6 +15,7 @@ mod finra;
 pub mod fred;
 pub mod gateio;
 mod gdelt;
+mod htx;
 mod ieso;
 mod isone;
 pub mod iss;

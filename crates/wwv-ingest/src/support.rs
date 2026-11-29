@@ -618,6 +618,32 @@ impl EntitySource for HttpSource {
             .map_err(|error| {
                 IngestError::Malformed(format!("failed to merge Gate.io payloads: {error}"))
             })?
+        } else if format == "htx-futures-positioning" {
+            let tickers = self
+                .fetch_bytes(render_url_template(&self.url).as_ref())
+                .await?;
+            let contracts = self
+                .fetch_bytes("https://api.hbdm.com/linear-swap-api/v1/swap_contract_info")
+                .await?;
+            let open_interest = self
+                .fetch_bytes("https://api.hbdm.com/linear-swap-api/v1/swap_open_interest")
+                .await?;
+            let funding = self
+                .fetch_bytes("https://api.hbdm.com/linear-swap-api/v1/swap_batch_funding_rate")
+                .await?;
+            let tickers: Value = serde_json::from_slice(&tickers).map_err(|error| {
+                IngestError::Malformed(format!("invalid HTX market JSON: {error}"))
+            })?;
+            let contracts: Value = serde_json::from_slice(&contracts).map_err(|error| {
+                IngestError::Malformed(format!("invalid HTX contract JSON: {error}"))
+            })?;
+            let open_interest: Value = serde_json::from_slice(&open_interest).map_err(|error| {
+                IngestError::Malformed(format!("invalid HTX open-interest JSON: {error}"))
+            })?;
+            let funding: Value = serde_json::from_slice(&funding).map_err(|error| {
+                IngestError::Malformed(format!("invalid HTX funding JSON: {error}"))
+            })?;
+            serde_json::to_vec(&json!({"tickerPayload":tickers,"contractPayload":contracts,"openInterestPayload":open_interest,"fundingPayload":funding})).map_err(|error| IngestError::Malformed(format!("failed to merge HTX payloads: {error}")))?
         } else if format == "bitget-futures-positioning" {
             let tickers = self
                 .fetch_bytes(render_url_template(&self.url).as_ref())

@@ -1,0 +1,68 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "aemo-tradingis",
+    "headers": {
+      "accept": "text/html,text/xml,*/*",
+      "user-agent": "WorldWideView-Rust/0.1"
+    },
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://nemweb.com.au/Reports/CURRENT/TradingIS_Reports/"
+  },
+  "description": "Official AEMO five-minute National Electricity Market regional power prices, frequency-control ancillary-service prices, and signed interconnector flows across NSW, Queensland, South Australia, Tasmania, and Victoria with scarcity states, key levels, MSA, and energy-trading correlations.",
+  "format": "declarative",
+  "id": "earth.aemo-nem-power-market",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "AEMO Australian NEM Power Market",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 12
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "AEMO National Electricity Market",
+    "anchorLatitude": -33.8688,
+    "anchorLongitude": 151.2093,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "australia",
+      "nem",
+      "interconnector",
+      "ancillary-services",
+      "energy-trading",
+      "scarcity"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://nemweb.com.au/Reports/CURRENT/TradingIS_Reports/",
+    "license": "AEMO public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.eia-weekly-natural-gas-storage",
+      "earth.elexon-system-prices",
+      "earth.ieso-realtime-intertie-or-lmp",
+      "earth.gdelt-global-news-events"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

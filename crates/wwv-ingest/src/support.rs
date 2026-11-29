@@ -215,6 +215,60 @@ impl HttpSource {
             .await
     }
 
+    async fn fetch_aemo_tradingis_bytes(&self) -> Result<Vec<u8>, IngestError> {
+        let index_url = render_url_template(&self.url);
+        let index = self.fetch_bytes(index_url.as_ref()).await?;
+        let html = String::from_utf8_lossy(&index);
+        let mut latest_link = None;
+        let mut offset = 0;
+        loop {
+            let remainder = &html[offset..];
+            let upper = remainder.find("HREF=\"");
+            let lower = remainder.find("href=\"");
+            let Some(relative) = (match (upper, lower) {
+                (Some(left), Some(right)) => Some(left.min(right)),
+                (Some(left), None) => Some(left),
+                (None, Some(right)) => Some(right),
+                (None, None) => None,
+            }) else {
+                break;
+            };
+            let start = offset + relative + 6;
+            let Some(end) = html[start..].find('\"') else {
+                break;
+            };
+            let candidate = &html[start..start + end];
+            if candidate.to_ascii_lowercase().ends_with(".zip") {
+                latest_link = Some(candidate.to_owned());
+            }
+            offset = start + end + 1;
+        }
+        let Some(link) = latest_link else {
+            return Err(IngestError::Malformed(
+                "AEMO NEMWEB directory did not contain a TradingIS zip link".into(),
+            ));
+        };
+        let base = url::Url::parse(index_url.as_ref()).map_err(|error| {
+            IngestError::Malformed(format!("invalid AEMO directory URL: {error}"))
+        })?;
+        let zip_url = base
+            .join(&link)
+            .map_err(|error| IngestError::Malformed(format!("invalid AEMO zip URL: {error}")))?;
+        let zip_bytes = self.fetch_bytes(zip_url.as_str()).await?;
+        let mut archive =
+            zip::ZipArchive::new(std::io::Cursor::new(zip_bytes)).map_err(|error| {
+                IngestError::Malformed(format!("invalid AEMO zip archive: {error}"))
+            })?;
+        let mut file = archive.by_index(0).map_err(|error| {
+            IngestError::Malformed(format!("AEMO zip archive is empty: {error}"))
+        })?;
+        let mut inner = Vec::new();
+        std::io::Read::read_to_end(&mut file, &mut inner).map_err(|error| {
+            IngestError::Malformed(format!("could not read AEMO zip member: {error}"))
+        })?;
+        Ok(inner)
+    }
+
     async fn fetch_isone_csv_bytes(&self) -> Result<Vec<u8>, IngestError> {
         // ISO-NE's report download endpoint returns 403 unless the anonymous
         // load-balancer/session cookies issued by the public reports page are sent.
@@ -456,6 +510,8 @@ impl EntitySource for HttpSource {
             || format == "isone-transmission-outages"
         {
             self.fetch_isone_csv_bytes().await?
+        } else if format == "aemo-tradingis" {
+            self.fetch_aemo_tradingis_bytes().await?
         } else if matches!(
             format.as_str(),
             "nyiso-lbmp" | "nyiso-fuel-mix" | "nyiso-load-forecast"

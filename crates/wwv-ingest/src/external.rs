@@ -1,3 +1,4 @@
+use crate::aemo::parse_aemo_tradingis;
 use crate::caiso::{
     parse_caiso_fuel_mix, parse_caiso_lmp, parse_caiso_net_demand, parse_caiso_ra_capacity,
 };
@@ -684,6 +685,17 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_miso_hub_prices(bytes, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "aemo-tradingis" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "aemo-tradingis sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_aemo_tradingis(bytes, &plugin_id, &context, limit))
         }));
     }
 

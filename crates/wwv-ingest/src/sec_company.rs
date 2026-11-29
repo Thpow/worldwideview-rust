@@ -1,0 +1,299 @@
+use crate::support::{as_f64, parse_timestamp_str};
+use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
+use chrono::Utc;
+use serde_json::{json, Value};
+use std::collections::BTreeMap;
+use wwv_core::GeoEntity;
+
+fn text(value: Option<&Value>) -> Option<String> {
+    value
+        .and_then(Value::as_str)
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+        .map(str::to_owned)
+}
+
+fn mean(values: &[f64]) -> Option<f64> {
+    if values.is_empty() {
+        None
+    } else {
+        Some(values.iter().sum::<f64>() / values.len() as f64)
+    }
+}
+
+fn metric_groups() -> Vec<(&'static str, Vec<&'static str>)> {
+    vec![
+        (
+            "Revenue",
+            vec![
+                "RevenueFromContractWithCustomerExcludingAssessedTax",
+                "Revenues",
+            ],
+        ),
+        ("Net income", vec!["NetIncomeLoss"]),
+        ("Operating income", vec!["OperatingIncomeLoss"]),
+        ("Assets", vec!["Assets"]),
+        ("Liabilities", vec!["Liabilities"]),
+        ("Cash", vec!["CashAndCashEquivalentsAtCarryingValue"]),
+        (
+            "Long-term debt",
+            vec!["LongTermDebt", "LongTermDebtNoncurrent"],
+        ),
+        (
+            "Operating cash flow",
+            vec!["NetCashProvidedByUsedInOperatingActivities"],
+        ),
+        (
+            "Stockholders equity",
+            vec![
+                "StockholdersEquity",
+                "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+            ],
+        ),
+    ]
+}
+
+fn observations_for_metric(
+    facts: &Value,
+    aliases: &[&str],
+) -> Option<(String, String, Vec<Value>)> {
+    let gaap = facts
+        .get("facts")
+        .and_then(|facts| facts.get("us-gaap"))
+        .or_else(|| facts.get("us-gaap"))?
+        .as_object()?;
+    for alias in aliases {
+        let Some(metric) = gaap.get(*alias) else {
+            continue;
+        };
+        let units = metric.get("units")?.as_object()?;
+        let (unit, observations) = units
+            .get("USD")
+            .and_then(Value::as_array)
+            .map(|rows| ("USD".to_owned(), rows.clone()))
+            .or_else(|| {
+                units.iter().next().and_then(|(unit, rows)| {
+                    rows.as_array().map(|rows| (unit.clone(), rows.clone()))
+                })
+            })?;
+        if !observations.is_empty() {
+            return Some(((*alias).to_owned(), unit, observations));
+        }
+    }
+    None
+}
+
+fn dedupe_rows(rows: Vec<Value>) -> Vec<Value> {
+    let mut by_end = BTreeMap::<String, Value>::new();
+    for row in rows {
+        let Some(end) = text(row.get("end")) else {
+            continue;
+        };
+        if as_f64(row.get("val")).is_none() {
+            continue;
+        }
+        match by_end
+            .get(&end)
+            .and_then(|existing| text(existing.get("filed")))
+        {
+            Some(existing_filed)
+                if text(row.get("filed")).is_some_and(|filed| filed < existing_filed) => {}
+            _ => {
+                by_end.insert(end, row);
+            }
+        }
+    }
+    by_end.into_values().collect()
+}
+
+fn rounded_magnitude(value: f64) -> f64 {
+    10f64.powf(value.abs().max(1.0).log10().floor())
+}
+
+pub fn parse_sec_company_facts(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+    ticker: &str,
+    company_name: &str,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    let cik = payload
+        .get("cik")
+        .and_then(Value::as_u64)
+        .map(|value| value.to_string())
+        .unwrap_or_else(|| "unknown".into());
+    let mut entities = Vec::new();
+    for (metric_label, aliases) in metric_groups() {
+        if entities.len() >= limit {
+            break;
+        }
+        let Some((metric_code, unit, raw_rows)) = observations_for_metric(&payload, &aliases)
+        else {
+            continue;
+        };
+        let rows = dedupe_rows(raw_rows);
+        let values = rows
+            .iter()
+            .filter_map(|row| as_f64(row.get("val")))
+            .collect::<Vec<_>>();
+        let Some(latest) = rows.last() else {
+            continue;
+        };
+        let Some(value) = as_f64(latest.get("val")) else {
+            continue;
+        };
+        let end = text(latest.get("end")).unwrap_or_else(|| "unknown".into());
+        let timestamp = parse_timestamp_str(&end).unwrap_or_else(Utc::now);
+        let previous = rows
+            .iter()
+            .rev()
+            .nth(1)
+            .and_then(|row| as_f64(row.get("val")));
+        let change = previous.map(|previous| value - previous);
+        let change_percent = previous.and_then(|previous| {
+            if previous.abs() > f64::EPSILON {
+                Some((value - previous) / previous.abs() * 100.0)
+            } else {
+                None
+            }
+        });
+        let recent = values.iter().rev().take(4).copied().collect::<Vec<_>>();
+        let sma4 = mean(&recent);
+        let support = recent.iter().copied().reduce(f64::min);
+        let resistance = recent.iter().copied().reduce(f64::max);
+        let trend = match sma4 {
+            Some(average) if value > average => "improving-fundamental-trend",
+            Some(average) if value < average => "weakening-fundamental-trend",
+            _ => "mixed-fundamental-structure",
+        };
+        let magnitude = rounded_magnitude(value);
+        let pivot = (value / magnitude).round() * magnitude;
+        let label = format!("{company_name} {metric_label} — {end}");
+        let mut entity = entity_with_context(
+            format!("{cik}-{metric_code}-{end}"),
+            plugin_id,
+            context,
+            timestamp,
+            label.clone(),
+        );
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("title".into(), json!(label));
+        properties.insert("publisher".into(), json!("SEC EDGAR Company Facts"));
+        properties.insert("newsCategory".into(), json!("corporate-fundamentals"));
+        properties.insert("ticker".into(), json!(ticker));
+        properties.insert("companyName".into(), json!(company_name));
+        properties.insert("cik".into(), json!(cik));
+        properties.insert("metric".into(), json!(metric_label));
+        properties.insert("metricCode".into(), json!(metric_code));
+        properties.insert("periodEnd".into(), json!(end));
+        properties.insert(
+            "fiscalYear".into(),
+            latest.get("fy").cloned().unwrap_or(Value::Null),
+        );
+        properties.insert(
+            "fiscalPeriod".into(),
+            text(latest.get("fp"))
+                .map(Value::from)
+                .unwrap_or(Value::Null),
+        );
+        properties.insert(
+            "form".into(),
+            text(latest.get("form"))
+                .map(Value::from)
+                .unwrap_or(Value::Null),
+        );
+        properties.insert(
+            "filed".into(),
+            text(latest.get("filed"))
+                .map(Value::from)
+                .unwrap_or(Value::Null),
+        );
+        properties.insert("value".into(), json!(value));
+        properties.insert("valueUsdBn".into(), json!(value / 1_000_000_000.0));
+        properties.insert("unit".into(), json!(unit));
+        properties.insert(
+            "previousValue".into(),
+            previous.map(Value::from).unwrap_or(Value::Null),
+        );
+        properties.insert(
+            "change".into(),
+            change.map(Value::from).unwrap_or(Value::Null),
+        );
+        properties.insert(
+            "changePercent".into(),
+            change_percent.map(Value::from).unwrap_or(Value::Null),
+        );
+        properties.insert("sma4".into(), sma4.map(Value::from).unwrap_or(Value::Null));
+        properties.insert(
+            "support4".into(),
+            support.map(Value::from).unwrap_or(Value::Null),
+        );
+        properties.insert(
+            "resistance4".into(),
+            resistance.map(Value::from).unwrap_or(Value::Null),
+        );
+        properties.insert("history".into(), json!(rows.iter().rev().take(12).map(|row| json!({
+            "end":row.get("end"),"value":row.get("val"),"fiscalYear":row.get("fy"),"fiscalPeriod":row.get("fp"),"form":row.get("form"),"filed":row.get("filed")
+        })).collect::<Vec<_>>()));
+        properties.insert("keyLevels".into(), json!([
+            {"name":"reported fundamental level","price":value,"type":"reported-value"},
+            {"name":"nearest lower order-of-magnitude level","price":pivot-magnitude,"type":"fundamental-support"},
+            {"name":"nearest order-of-magnitude pivot","price":pivot,"type":"fundamental-pivot"},
+            {"name":"nearest upper order-of-magnitude level","price":pivot+magnitude,"type":"fundamental-resistance"},
+            {"name":"four-report moving average (MSA)","price":sma4,"type":"moving-average"}
+        ]));
+        properties.insert("marketStructureAnalysis".into(), json!({
+            "alias":"MSA",
+            "method":"SEC XBRL fundamentals with sequential momentum, four-report moving average, recent support/resistance, and order-of-magnitude key levels.",
+            "trend":trend,
+            "value":value,
+            "sma4":sma4,
+            "support4":support,
+            "resistance4":resistance
+        }));
+        properties.insert("isEventLocation".into(), json!(false));
+        properties.insert("geographicMeaning".into(), json!("Coordinates represent the company's headquarters/corporate center, not the filing location."));
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!(ticker.to_ascii_lowercase()));
+            keys.push(json!(format!("company:{ticker}")));
+            keys.push(json!("corporate-fundamentals"));
+            keys.push(json!("sec-edgar"));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::yahoo::SourceContext;
+
+    #[test]
+    fn parses_company_facts_metric() {
+        let payload = json!({"cik":320193,"facts":{"us-gaap":{"Revenues":{"units":{"USD":[
+            {"end":"2025-09-30","val":100000000000.0,"fy":2025,"fp":"FY","form":"10-K","filed":"2025-10-31"},
+            {"end":"2026-09-30","val":110000000000.0,"fy":2026,"fp":"FY","form":"10-K","filed":"2026-10-31"}
+        ]}}}}});
+        let context = SourceContext {
+            latitude: 37.3,
+            longitude: -122.0,
+            anchor_label: "Cupertino".into(),
+            theme: "fundamentals".into(),
+            asset_class: "equities".into(),
+            keywords: vec![],
+            related_layers: vec![],
+        };
+        let rows = parse_sec_company_facts(&payload, "earth.test", &context, "AAPL", "Apple", 10);
+        assert!(!rows.is_empty());
+        assert_eq!(rows[0].properties["ticker"], json!("AAPL"));
+    }
+}

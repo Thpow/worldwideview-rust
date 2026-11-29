@@ -45,6 +45,7 @@ mod nyfed;
 mod nyiso;
 mod polymarket;
 pub mod scheduler;
+mod sec_company;
 mod sec_edgar;
 mod sec_ftd;
 mod spp;

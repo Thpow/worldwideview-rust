@@ -2973,6 +2973,72 @@ NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
     'Official ECB euro/Swiss-franc reference-rate time series with moving averages/MSA, momentum, support/resistance, and safe-haven FX correlations.', 'EXR/D.CHF.EUR.SP00.A', 'ECB EUR/CHF reference rate',
     ['ECB', 'EURCHF', 'Swiss-franc', 'reference-rate'], ['earth.keylevels-usdchf', 'earth.snb-interest-rates'], unit='CHF-per-EUR',
 ))
+
+def sec_company_facts_source(id_, name, description, cik, ticker, company_name,
+                             anchor_label, latitude, longitude, keywords, related_layers,
+                             color="#22c55e"):
+    url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
+    source = rss_news_source(
+        id_, name, description, url, "corporate-fundamentals", anchor_label, latitude, longitude,
+        "company-fundamentals", "equities", keywords, related_layers, color=color,
+        headers={"user-agent":"WorldWideView/0.1 market-intelligence-research"},
+    )
+    source["dataSource"]["format"] = "sec-company-facts"
+    source["dataSource"]["pollInterval"] = 86400000
+    source["rendering"]["maxEntities"] = 12
+    source["x-wwv-source"]["ticker"] = ticker
+    source["x-wwv-source"]["companyName"] = company_name
+    source["x-wwv-source"]["license"] = "SEC EDGAR public companyfacts API; US government/public filing data"
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-apple-fundamentals', 'Apple SEC Fundamentals',
+    'Apple SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000320193', 'AAPL', 'Apple',
+    'Apple Cupertino headquarters', 37.323, -122.032,
+    ['AAPL', 'Apple', 'fundamentals', 'mega-cap-tech'], ['earth.keylevels-apple', 'earth.options-apple'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-microsoft-fundamentals', 'Microsoft SEC Fundamentals',
+    'Microsoft SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000789019', 'MSFT', 'Microsoft',
+    'Microsoft Redmond headquarters', 47.674, -122.121,
+    ['MSFT', 'Microsoft', 'fundamentals', 'mega-cap-tech'], ['earth.keylevels-microsoft', 'earth.options-microsoft'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-nvidia-fundamentals', 'NVIDIA SEC Fundamentals',
+    'NVIDIA SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001045810', 'NVDA', 'NVIDIA',
+    'NVIDIA Santa Clara headquarters', 37.37, -121.963,
+    ['NVDA', 'NVIDIA', 'fundamentals', 'semiconductors'], ['earth.keylevels-nvidia', 'earth.options-nvidia'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-alphabet-fundamentals', 'Alphabet SEC Fundamentals',
+    'Alphabet SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001652044', 'GOOGL', 'Alphabet',
+    'Alphabet Mountain View headquarters', 37.422, -122.084,
+    ['GOOGL', 'Alphabet', 'fundamentals', 'mega-cap-tech'], ['earth.keylevels-alphabet', 'earth.options-alphabet'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-amazon-fundamentals', 'Amazon SEC Fundamentals',
+    'Amazon SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001018724', 'AMZN', 'Amazon',
+    'Amazon Seattle headquarters', 47.606, -122.332,
+    ['AMZN', 'Amazon', 'fundamentals', 'mega-cap-tech'], ['earth.keylevels-amazon', 'earth.options-amazon'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-tesla-fundamentals', 'Tesla SEC Fundamentals',
+    'Tesla SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0001318605', 'TSLA', 'Tesla',
+    'Tesla Austin headquarters', 30.267, -97.743,
+    ['TSLA', 'Tesla', 'fundamentals', 'EV'], ['earth.keylevels-tesla', 'earth.options-tesla'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-jpmorgan-fundamentals', 'JPMorgan SEC Fundamentals',
+    'JPMorgan SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000019617', 'JPM', 'JPMorgan Chase',
+    'JPMorgan New York headquarters', 40.706, -74.011,
+    ['JPM', 'JPMorgan', 'fundamentals', 'banks'], ['earth.keylevels-jpmorgan', 'earth.options-jpmorgan'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-exxon-fundamentals', 'Exxon Mobil SEC Fundamentals',
+    'Exxon Mobil SEC XBRL fundamentals across revenue, income, assets, cash, debt, equity, and operating cash flow with key levels, MSA, and ticker correlations.', '0000034088', 'XOM', 'Exxon Mobil',
+    'Exxon Mobil Irving headquarters', 32.814, -96.949,
+    ['XOM', 'Exxon', 'fundamentals', 'energy'], ['earth.keylevels-exxon', 'earth.options-exxon'],
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

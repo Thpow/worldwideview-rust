@@ -66,6 +66,7 @@ use crate::nyfed::{
 };
 use crate::nyiso::{parse_nyiso_fuel_mix, parse_nyiso_lbmp, parse_nyiso_load_forecast};
 use crate::polymarket::parse_polymarket_markets;
+use crate::sec_company::parse_sec_company_facts;
 use crate::sec_edgar::{parse_sec_company_filings, parse_sec_current_filings_atom};
 use crate::sec_ftd::parse_sec_fails_to_deliver;
 use crate::spp::parse_spp_realtime_prices;
@@ -1415,6 +1416,39 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 .map_err(|error| IngestError::Malformed(error.to_string()))?;
             Ok(parse_worldbank_indicators(
                 &payload, &plugin_id, &context, &spec, limit,
+            ))
+        }));
+    }
+
+    if format == "sec-company-facts" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "sec-company-facts sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "sec-company-facts sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let ticker = metadata
+            .get("ticker")
+            .and_then(Value::as_str)
+            .ok_or_else(|| "sec-company-facts sources require ticker".to_owned())?
+            .to_owned();
+        let company_name = metadata
+            .get("companyName")
+            .and_then(Value::as_str)
+            .ok_or_else(|| "sec-company-facts sources require companyName".to_owned())?
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_sec_company_facts(
+                &payload,
+                &plugin_id,
+                &context,
+                &ticker,
+                &company_name,
+                limit,
             ))
         }));
     }

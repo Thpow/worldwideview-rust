@@ -1,0 +1,68 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "ieso-adequacy",
+    "headers": {
+      "accept": "application/xml,text/xml,*/*",
+      "user-agent": "WorldWideView-Rust/0.1"
+    },
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://reports-public.ieso.ca/public/Adequacy3/PUB_Adequacy3.xml"
+  },
+  "description": "Official IESO hourly supply-adequacy outlook with forecast demand, total requirements, excess capacity/energy, reserve requirements, fuel capacity and outage risk, scarcity states, key levels, and market-structure analysis for Ontario power trading.",
+  "format": "declarative",
+  "id": "earth.ieso-supply-adequacy",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "IESO Ontario Supply Adequacy",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 9
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "IESO system operations",
+    "anchorLatitude": 43.653,
+    "anchorLongitude": -79.383,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "adequacy",
+      "capacity",
+      "reserve-margin",
+      "scarcity",
+      "ontario",
+      "energy-trading"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://reports-public.ieso.ca/public/Adequacy3/",
+    "license": "IESO public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.ieso-generation-fuel-mix",
+      "earth.ieso-variable-generation-forecast",
+      "earth.ieso-ontario-zonal-power-prices",
+      "earth.eia-weekly-natural-gas-storage"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

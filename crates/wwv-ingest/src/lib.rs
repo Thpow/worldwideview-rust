@@ -7,6 +7,7 @@ pub mod cboe;
 mod cftc;
 mod coinbase;
 mod coingecko;
+mod crypto_sentiment;
 mod edgeornot;
 mod elexon;
 mod energy;

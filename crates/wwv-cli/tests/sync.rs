@@ -225,8 +225,10 @@ fn stale_dist_triggers_build_path_and_fails_cleanly_without_vite() {
             "worldwideview": { "id": "stale" }
         }),
     );
-    // Source newer than dist -> not fresh -> build attempted.
+    // Source newer than dist -> not fresh -> build attempted. Age the dist
+    // explicitly: write-order mtimes can collide on CI filesystems.
     std::fs::write(dir.join("src/index.ts"), "export default 2\n").unwrap();
+    age_file(&dir.join("dist/frontend.mjs"), 600);
     // Remove node/npm from PATH so the build cannot succeed.
     let (code, stdout, stderr) = {
         let output = Command::new(CLI)

@@ -12,8 +12,17 @@ def req(path,method='GET',body=None):
   try:payload=json.loads(raw or b'null')
   except Exception:payload=raw.decode(errors='replace')
   return e.code,payload
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+ def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+no_redirect_op=urllib.request.build_opener(NoRedirect,urllib.request.HTTPCookieProcessor(jar))
+def raw_req(path,method='GET',body=None):
+ data=None if body is None else json.dumps(body).encode();r=urllib.request.Request(a.url+path,data=data,method=method,headers={'Content-Type':'application/json','Origin':a.url})
+ try:
+  with no_redirect_op.open(r,timeout=15) as x:return x.status,dict(x.headers),x.read()
+ except urllib.error.HTTPError as e:return e.code,dict(e.headers),e.read()
 checks=[]
 def check(name,ok,detail=''):checks.append({'name':name,'pass':bool(ok),'detail':detail})
+def header_location(h):return h.get('Location') or h.get('location','')
 email=f'wwv-smoke-{int(time.time()*1000)}@example.com';password='Sm0ke-Trail-923x'
 s,b=req('/api/ba/sign-up/email','POST',{'name':'Smoke Test','email':email,'password':password});check('email sign-up creates session',s==200 and b.get('user',{}).get('email')==email and len(jar)>0,f'status={s}')
 s,b=req('/api/ba/session');check('session endpoint returns user',s==200 and b and b.get('user',{}).get('email')==email,f'status={s}')
@@ -56,5 +65,9 @@ s,b=req('/api/ba/sign-out','POST',{});check('sign-out succeeds',s==200 and b.get
 s,b=req('/api/ba/session');check('sign-out invalidates session',s==200 and b is None,f'status={s}')
 s,b=req('/api/v1/entities/search?q=quake');check('protected API rejects signed-out session',s==401,f'status={s}')
 s,b=req('/api/ba/sign-in/email','POST',{'email':email,'password':password});check('email sign-in creates fresh session',s==200 and b.get('user',{}).get('email')==email,f'status={s}')
+s,h,raw=raw_req('/api/ba/callback/google');loc=header_location(h);check('oauth callback missing state redirects to error',s==302 and 'error=state_not_found' in loc,f'status={s} location={loc}')
+s,h,raw=raw_req('/api/ba/callback/google?state=missing&code=abc');loc=header_location(h);check('oauth callback unknown state redirects mismatch',s==302 and 'error=state_mismatch' in loc,f'status={s} location={loc}')
+s,h,raw=raw_req('/api/ba/callback/google','POST',{'code':'abc','state':'body'});loc=header_location(h);check('oauth callback post redirects to get callback',s==302 and '/api/ba/callback/google?code=abc&state=body' in loc,f'status={s} location={loc}')
+s,h,raw=raw_req('/api/ba/callback/google','POST',{'code':None});check('oauth callback validates nullable fields',s==400 and b'received null' in raw,f'status={s}')
 s,b=req('/api/ba/sign-out','POST',{});check('cleanup sign-out succeeds',s==200,f'status={s}')
 out={'pass':all(x['pass'] for x in checks),'checks':checks};print(json.dumps(out,indent=2));sys.exit(0 if out['pass'] else 1)

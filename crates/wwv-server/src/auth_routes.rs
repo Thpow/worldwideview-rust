@@ -5278,6 +5278,314 @@ async fn better_auth_error_page(
     axum::response::Html(html).into_response()
 }
 
+fn better_auth_base_url(headers: &HeaderMap) -> String {
+    let host = headers
+        .get(header::HOST)
+        .and_then(|value| value.to_str().ok())
+        .unwrap_or("localhost");
+    let scheme = headers
+        .get("x-forwarded-proto")
+        .and_then(|value| value.to_str().ok())
+        .unwrap_or("http");
+    format!("{scheme}://{host}/api/ba")
+}
+
+fn oauth_form_encode(pairs: &[(&str, &str)]) -> String {
+    let mut serializer = url::form_urlencoded::Serializer::new(String::new());
+    for (key, value) in pairs {
+        serializer.append_pair(key, value);
+    }
+    serializer.finish()
+}
+
+fn oauth_redirect(location: String, expire_state_cookie: Option<bool>) -> Response {
+    let mut response = StatusCode::FOUND.into_response();
+    if let Ok(value) = HeaderValue::from_str(&location) {
+        response.headers_mut().insert(header::LOCATION, value);
+    }
+    if let Some(secure) = expire_state_cookie {
+        let name = if secure {
+            "__Secure-better-auth.state"
+        } else {
+            "better-auth.state"
+        };
+        let cookie = format!(
+            "{name}=; Max-Age=0; Path=/; HttpOnly{}; SameSite=Lax",
+            if secure { "; Secure" } else { "" }
+        );
+        if let Ok(value) = HeaderValue::from_str(&cookie) {
+            response.headers_mut().append(header::SET_COOKIE, value);
+        }
+    }
+    response
+}
+
+fn oauth_error_redirect(
+    error_url: &str,
+    code: &str,
+    description: Option<&str>,
+    expire_state_cookie: Option<bool>,
+) -> Response {
+    let mut pairs = vec![("error", code)];
+    if let Some(description) = description {
+        pairs.push(("error_description", description));
+    }
+    let separator = if error_url.contains('?') { "&" } else { "?" };
+    oauth_redirect(
+        format!("{error_url}{separator}{}", oauth_form_encode(&pairs)),
+        expire_state_cookie,
+    )
+}
+
+fn validate_oauth_callback_fields(
+    values: &serde_json::Map<String, Value>,
+    source: &str,
+) -> Result<HashMap<String, String>, Response> {
+    const FIELDS: [&str; 6] = [
+        "code",
+        "error",
+        "device_id",
+        "error_description",
+        "state",
+        "user",
+    ];
+    let mut issues = Vec::new();
+    let mut parsed = HashMap::new();
+    for key in FIELDS {
+        match values.get(key) {
+            None => {}
+            Some(Value::String(value)) => {
+                parsed.insert(key.to_owned(), value.clone());
+            }
+            Some(value) => issues.push(format!(
+                "[{source}.{key}] Invalid input: expected string, received {}",
+                zod_type(value)
+            )),
+        }
+    }
+    if issues.is_empty() {
+        Ok(parsed)
+    } else {
+        Err(validation_error(issues).into_response())
+    }
+}
+
+fn parse_oauth_callback_body(
+    headers: &HeaderMap,
+    body: &[u8],
+) -> Result<Option<serde_json::Map<String, Value>>, Response> {
+    const ALLOWED: &str = "application/x-www-form-urlencoded, application/json";
+    let content_type = headers
+        .get(header::CONTENT_TYPE)
+        .and_then(|value| value.to_str().ok())
+        .unwrap_or_default();
+    let normalized = content_type
+        .split(';')
+        .next()
+        .unwrap_or_default()
+        .trim()
+        .to_ascii_lowercase();
+    if body.is_empty() && normalized.is_empty() {
+        return Ok(None);
+    }
+    let json_media = normalized == "application/json"
+        || (normalized.starts_with("application/") && normalized.ends_with("+json"));
+    let form_media = normalized == "application/x-www-form-urlencoded";
+    if !json_media && !form_media {
+        let message = if content_type.is_empty() {
+            format!("Content-Type is required. Allowed types: {ALLOWED}")
+        } else {
+            format!("Content-Type \"{content_type}\" is not allowed. Allowed types: {ALLOWED}")
+        };
+        return Err(error(
+            StatusCode::UNSUPPORTED_MEDIA_TYPE,
+            "UNSUPPORTED_MEDIA_TYPE",
+            &message,
+        )
+        .into_response());
+    }
+    if json_media {
+        if body.is_empty() {
+            return Ok(None);
+        }
+        let value: Value = serde_json::from_slice(body).map_err(|_| {
+            error(
+                StatusCode::BAD_REQUEST,
+                "BAD_REQUEST",
+                "Invalid JSON in request body",
+            )
+            .into_response()
+        })?;
+        return match value {
+            Value::Object(object) => Ok(Some(object)),
+            Value::Null => Err(validation_error(vec![
+                "[body] Invalid input: expected object, received null".to_owned(),
+            ])
+            .into_response()),
+            other => Err(validation_error(vec![format!(
+                "[body] Invalid input: expected object, received {}",
+                zod_type(&other)
+            )])
+            .into_response()),
+        };
+    }
+    let mut object = serde_json::Map::new();
+    for (key, value) in url::form_urlencoded::parse(body) {
+        object.insert(key.into_owned(), Value::String(value.into_owned()));
+    }
+    Ok(Some(object))
+}
+
+fn query_object(query: &HashMap<String, String>) -> serde_json::Map<String, Value> {
+    query
+        .iter()
+        .map(|(key, value)| (key.clone(), Value::String(value.clone())))
+        .collect()
+}
+
+async fn oauth_callback(
+    State(state): State<AppState>,
+    axum::extract::Path(provider): axum::extract::Path<String>,
+    method: axum::http::Method,
+    headers: HeaderMap,
+    axum::extract::Query(query): axum::extract::Query<HashMap<String, String>>,
+    body: bytes::Bytes,
+) -> Response {
+    let base = better_auth_base_url(&headers);
+    let default_error_url = format!("{base}/error");
+    let query_object = query_object(&query);
+    let query_values = match validate_oauth_callback_fields(&query_object, "query") {
+        Ok(values) => values,
+        Err(response) => return response,
+    };
+    if method == axum::http::Method::POST {
+        let body_object = match parse_oauth_callback_body(&headers, &body) {
+            Ok(value) => value.unwrap_or_default(),
+            Err(response) => return response,
+        };
+        let body_values = match validate_oauth_callback_fields(&body_object, "body") {
+            Ok(values) => values,
+            Err(response) => return response,
+        };
+        let mut merged = body_values;
+        for (key, value) in query_values {
+            merged.insert(key, value);
+        }
+        let mut pairs = Vec::new();
+        for key in [
+            "code",
+            "error",
+            "device_id",
+            "error_description",
+            "state",
+            "user",
+        ] {
+            if let Some(value) = merged.get(key) {
+                pairs.push((key, value.as_str()));
+            }
+        }
+        return oauth_redirect(
+            format!("{base}/callback/{provider}?{}", oauth_form_encode(&pairs)),
+            None,
+        );
+    }
+
+    let Some(state_value) = query_values.get("state").filter(|value| !value.is_empty()) else {
+        return oauth_error_redirect(&default_error_url, "state_not_found", None, None);
+    };
+    let db = match database(&state) {
+        Ok(db) => db,
+        Err(_) => {
+            return oauth_error_redirect(&default_error_url, "internal_server_error", None, None)
+        }
+    };
+    let verification: Result<Option<(String,)>, sqlx::Error> = sqlx::query_as(
+        r#"SELECT value FROM verification WHERE identifier=$1 ORDER BY "createdAt" DESC LIMIT 1"#,
+    )
+    .bind(state_value)
+    .fetch_optional(db.pool())
+    .await;
+    let state_json = match verification {
+        Ok(Some((state_json,))) => state_json,
+        Ok(None) => return oauth_error_redirect(&default_error_url, "state_mismatch", None, None),
+        Err(_) => {
+            return oauth_error_redirect(&default_error_url, "internal_server_error", None, None)
+        }
+    };
+    let parsed: Result<Value, _> = serde_json::from_str(&state_json);
+    let Ok(parsed) = parsed else {
+        return oauth_error_redirect(&default_error_url, "internal_server_error", None, None);
+    };
+    let Some(parsed_object) = parsed.as_object() else {
+        return oauth_error_redirect(&default_error_url, "internal_server_error", None, None);
+    };
+    let valid_shape = parsed_object
+        .get("callbackURL")
+        .is_some_and(Value::is_string)
+        && parsed_object
+            .get("codeVerifier")
+            .is_some_and(Value::is_string)
+        && parsed_object.get("expiresAt").is_some_and(Value::is_number);
+    if !valid_shape {
+        return oauth_error_redirect(&default_error_url, "internal_server_error", None, None);
+    }
+    let parsed_error_url = parsed_object
+        .get("errorURL")
+        .and_then(Value::as_str)
+        .filter(|value| !value.is_empty())
+        .unwrap_or(&default_error_url)
+        .to_owned();
+    if parsed_object
+        .get("oauthState")
+        .and_then(Value::as_str)
+        .is_some_and(|stored| stored != state_value)
+    {
+        return oauth_error_redirect(&parsed_error_url, "state_security_mismatch", None, None);
+    }
+    let state_cookie_name = if state.secure_cookies {
+        "__Secure-better-auth.state"
+    } else {
+        "better-auth.state"
+    };
+    let signed_state = cookie_value_named(&headers, state_cookie_name)
+        .and_then(|value| verify_cookie_value(&value));
+    if signed_state.as_deref() != Some(state_value.as_str()) {
+        return oauth_error_redirect(&parsed_error_url, "state_security_mismatch", None, None);
+    }
+    let _ = sqlx::query("DELETE FROM verification WHERE identifier=$1")
+        .bind(state_value)
+        .execute(db.pool())
+        .await;
+    let expire_cookie = Some(state.secure_cookies);
+    let expires_at_ms = parsed_object
+        .get("expiresAt")
+        .and_then(Value::as_f64)
+        .unwrap_or_default();
+    if expires_at_ms < chrono::Utc::now().timestamp_millis() as f64 {
+        return oauth_error_redirect(&parsed_error_url, "state_mismatch", None, expire_cookie);
+    }
+    if let Some(error_code) = query_values.get("error").filter(|value| !value.is_empty()) {
+        return oauth_error_redirect(
+            &parsed_error_url,
+            error_code,
+            query_values.get("error_description").map(String::as_str),
+            expire_cookie,
+        );
+    }
+    if query_values
+        .get("code")
+        .is_none_or(|value| value.is_empty())
+    {
+        return oauth_error_redirect(&parsed_error_url, "no_code", None, expire_cookie);
+    }
+    oauth_error_redirect(
+        &parsed_error_url,
+        "oauth_provider_not_found",
+        None,
+        expire_cookie,
+    )
+}
+
 async fn social_provider_not_found() -> (StatusCode, Json<Value>) {
     error(
         StatusCode::NOT_FOUND,
@@ -7002,6 +7310,10 @@ pub fn auth_router() -> Router<AppState> {
             post(update_member_role),
         )
         .route("/api/ba/error", get(better_auth_error_page))
+        .route(
+            "/api/ba/callback/{provider}",
+            get(oauth_callback).post(oauth_callback),
+        )
         .route("/api/ba/sign-in/social", post(social_provider_not_found))
         .route("/api/ba/link-social", post(link_social_provider_not_found))
         .route(

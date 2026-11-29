@@ -38,6 +38,7 @@ use crate::market_microstructure::{
     parse_deribit_orderbook_depth, parse_deribit_perpetual, parse_deribit_volatility_index,
     parse_ecb_fx, parse_kraken_orderbook, parse_kraken_perpetuals, parse_okx_swap_liquidity,
 };
+use crate::mexc::parse_mexc_futures_positioning;
 use crate::miso::parse_miso_hub_prices;
 use crate::miso_ace::parse_miso_area_control_error;
 use crate::miso_ancillary::parse_miso_ancillary_prices;
@@ -1143,6 +1144,20 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 IngestError::Malformed(format!("invalid Edge funding JSON: {error}"))
             })?;
             Ok(parse_edge_funding_arbitrage(
+                &payload, &plugin_id, &context, limit,
+            ))
+        }));
+    }
+
+    if format == "mexc-futures-positioning" {
+        let context = context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+            "mexc-futures-positioning sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes).map_err(|error| {
+                IngestError::Malformed(format!("invalid MEXC futures JSON: {error}"))
+            })?;
+            Ok(parse_mexc_futures_positioning(
                 &payload, &plugin_id, &context, limit,
             ))
         }));

@@ -1,0 +1,64 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "headers": {
+      "accept": "application/rss+xml,application/xml,text/xml,*/*",
+      "user-agent": "Mozilla/5.0"
+    },
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://rbi.org.in/speeches_rss.xml"
+  },
+  "description": "Reserve Bank of India governor and deputy-governor speeches covering monetary policy, inflation, banking, payments, and financial-market development for India macro correlation.",
+  "format": "declarative",
+  "id": "earth.rbi-speeches",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Reserve Bank of India Speeches",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Reserve Bank of India Mumbai",
+    "anchorLatitude": 19.076,
+    "anchorLongitude": 72.877,
+    "assetClass": "rates",
+    "correlationKeywords": [
+      "RBI",
+      "India",
+      "rupee",
+      "interest-rates",
+      "inflation"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https:/",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.times-of-india-business-news",
+      "earth.hindu-business-news",
+      "earth.google-news-asia-pacific-markets"
+    ],
+    "theme": "central-banks",
+    "updateStrategy": "poll"
+  }
+}

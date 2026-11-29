@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.hkma.gov.hk/eng/other-information/rss/rss_press-release.xml"
+  },
+  "description": "Hong Kong Monetary Authority press releases covering currency-board operations, Exchange Fund bills, banking regulation, digital assets, and Hong Kong financial-system liquidity.",
+  "format": "declarative",
+  "id": "earth.hkma-press-releases",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Hong Kong Monetary Authority Releases",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Hong Kong Monetary Authority",
+    "anchorLatitude": 22.281,
+    "anchorLongitude": 114.158,
+    "assetClass": "rates",
+    "correlationKeywords": [
+      "HKMA",
+      "Hong-Kong-dollar",
+      "banking",
+      "China",
+      "liquidity"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.hkma.gov.hk/eng/other-information",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.scmp-china-news",
+      "earth.keylevels-dollar-yen",
+      "earth.google-news-asia-pacific-markets"
+    ],
+    "theme": "central-banks",
+    "updateStrategy": "poll"
+  }
+}

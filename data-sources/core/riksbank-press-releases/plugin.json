@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.riksbank.se/en-gb/rss/press-releases/"
+  },
+  "description": "Sveriges Riksbank monetary-policy decisions, minutes, balance-sheet operations, and financial-stability announcements for Swedish rates, krona, and European macro correlation.",
+  "format": "declarative",
+  "id": "earth.riksbank-press-releases",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Riksbank Policy Releases",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Sveriges Riksbank Stockholm",
+    "anchorLatitude": 59.329,
+    "anchorLongitude": 18.068,
+    "assetClass": "rates",
+    "correlationKeywords": [
+      "Riksbank",
+      "Sweden",
+      "krona",
+      "interest-rates"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.riksbank.se/en-gb/rss",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.ecb-press",
+      "earth.keylevels-euro-usd",
+      "earth.google-news-central-banks-rates"
+    ],
+    "theme": "central-banks",
+    "updateStrategy": "poll"
+  }
+}

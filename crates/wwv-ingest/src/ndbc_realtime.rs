@@ -1,5 +1,5 @@
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
-use chrono::{DateTime, NaiveDate, Utc};
+use chrono::{DateTime, Duration, NaiveDate, Utc};
 use serde_json::{json, Value};
 use wwv_core::GeoEntity;
 
@@ -10,26 +10,76 @@ fn numeric(parts: &[&str], index: usize) -> Option<f64> {
         .and_then(|value| value.parse::<f64>().ok())
 }
 
-fn first_numeric(rows: &[(DateTime<Utc>, Vec<Option<f64>>)], index: usize) -> Option<f64> {
-    rows.iter()
-        .filter_map(|(_, values)| values.get(index).copied().flatten())
-        .next()
+fn first_numeric_with_time(
+    rows: &[(DateTime<Utc>, Vec<Option<f64>>)],
+    index: usize,
+) -> Option<(DateTime<Utc>, f64)> {
+    rows.iter().find_map(|(timestamp, values)| {
+        values
+            .get(index)
+            .copied()
+            .flatten()
+            .map(|value| (*timestamp, value))
+    })
 }
 
-fn numeric_at(
-    rows: &[(DateTime<Utc>, Vec<Option<f64>>)],
-    row_index: usize,
-    field_index: usize,
-) -> Option<f64> {
-    rows.get(row_index)
-        .and_then(|(_, values)| values.get(field_index).copied().flatten())
-        .or_else(|| {
-            rows.iter()
-                .skip(row_index.saturating_sub(2))
-                .take(5)
-                .filter_map(|(_, values)| values.get(field_index).copied().flatten())
-                .next()
+fn first_numeric(rows: &[(DateTime<Utc>, Vec<Option<f64>>)], index: usize) -> Option<f64> {
+    first_numeric_with_time(rows, index).map(|(_, value)| value)
+}
+
+fn sample_interval_seconds(rows: &[(DateTime<Utc>, Vec<Option<f64>>)]) -> i64 {
+    let mut deltas = rows
+        .windows(2)
+        .filter_map(|window| {
+            let delta = (window[0].0 - window[1].0).num_seconds();
+            (delta > 0).then_some(delta)
         })
+        .collect::<Vec<_>>();
+    deltas.sort_unstable();
+    deltas.get(deltas.len() / 2).copied().unwrap_or(600).max(60)
+}
+
+fn numeric_near_time(
+    rows: &[(DateTime<Utc>, Vec<Option<f64>>)],
+    field_index: usize,
+    seconds_ago: i64,
+    reference_time: DateTime<Utc>,
+) -> Option<f64> {
+    let target = reference_time - Duration::seconds(seconds_ago);
+    let field_rows = rows
+        .iter()
+        .filter(|(_, values)| values.get(field_index).copied().flatten().is_some())
+        .cloned()
+        .collect::<Vec<_>>();
+    let interval = sample_interval_seconds(&field_rows);
+    let tolerance = (interval / 2).max(300);
+    rows.iter()
+        .filter_map(|(timestamp, values)| {
+            if *timestamp >= reference_time {
+                return None;
+            }
+            let distance = (*timestamp - target).num_seconds().abs();
+            if distance > tolerance {
+                return None;
+            }
+            values
+                .get(field_index)
+                .copied()
+                .flatten()
+                .map(|value| (distance, value))
+        })
+        .min_by_key(|(distance, _)| *distance)
+        .map(|(_, value)| value)
+}
+
+fn numeric_change_near_time(
+    rows: &[(DateTime<Utc>, Vec<Option<f64>>)],
+    field_index: usize,
+    seconds_ago: i64,
+) -> Option<f64> {
+    let (reference_time, latest) = first_numeric_with_time(rows, field_index)?;
+    numeric_near_time(rows, field_index, seconds_ago, reference_time)
+        .map(|baseline| latest - baseline)
 }
 
 pub fn parse_ndbc_realtime(
@@ -75,6 +125,10 @@ pub fn parse_ndbc_realtime(
     }
     let timestamp = rows[0].0;
 
+    let wind_observed_at = first_numeric_with_time(&rows, 6).map(|(time, _)| time.to_rfc3339());
+    let wave_observed_at = first_numeric_with_time(&rows, 8).map(|(time, _)| time.to_rfc3339());
+    let pressure_observed_at =
+        first_numeric_with_time(&rows, 12).map(|(time, _)| time.to_rfc3339());
     let wind_ms = first_numeric(&rows, 6);
     let gust_ms = first_numeric(&rows, 7);
     let wave_m = first_numeric(&rows, 8);
@@ -88,18 +142,10 @@ pub fn parse_ndbc_realtime(
     let wind_knots = wind_ms.map(|value| value * 1.94384);
     let gust_knots = gust_ms.map(|value| value * 1.94384);
     let wave_feet = wave_m.map(|value| value * 3.28084);
-    let pressure_change_1h = pressure_mb
-        .zip(numeric_at(&rows, 6, 12))
-        .map(|(latest, prior)| latest - prior);
-    let pressure_change_6h = pressure_mb
-        .zip(numeric_at(&rows, 36, 12))
-        .map(|(latest, prior)| latest - prior);
-    let wind_change_1h = wind_knots
-        .zip(numeric_at(&rows, 6, 6).map(|value| value * 1.94384))
-        .map(|(latest, prior)| latest - prior);
-    let wave_change_1h = wave_m
-        .zip(numeric_at(&rows, 6, 8))
-        .map(|(latest, prior)| latest - prior);
+    let pressure_change_1h = numeric_change_near_time(&rows, 12, 3600);
+    let pressure_change_6h = numeric_change_near_time(&rows, 12, 21600);
+    let wind_change_1h = numeric_change_near_time(&rows, 6, 3600).map(|value| value * 1.94384);
+    let wave_change_1h = numeric_change_near_time(&rows, 8, 3600);
     let risk_state = if wind_knots.is_some_and(|value| value >= 48.0)
         || wave_m.is_some_and(|value| value >= 6.0)
     {
@@ -132,6 +178,18 @@ pub fn parse_ndbc_realtime(
     properties.insert("publisher".into(), json!("NOAA National Data Buoy Center"));
     properties.insert("stationId".into(), json!(station_id));
     properties.insert("stationName".into(), json!(context.anchor_label));
+    properties.insert(
+        "windObservedAt".into(),
+        wind_observed_at.map(Value::from).unwrap_or(Value::Null),
+    );
+    properties.insert(
+        "waveObservedAt".into(),
+        wave_observed_at.map(Value::from).unwrap_or(Value::Null),
+    );
+    properties.insert(
+        "pressureObservedAt".into(),
+        pressure_observed_at.map(Value::from).unwrap_or(Value::Null),
+    );
     properties.insert("riskState".into(), json!(risk_state));
     properties.insert(
         "windSpeedMs".into(),
@@ -287,5 +345,22 @@ mod tests {
             .as_deref()
             .unwrap_or_default()
             .contains("wind 17.5 kt"));
+    }
+
+    #[test]
+    fn hourly_rows_use_elapsed_time_for_trends() {
+        let mut lines = vec![
+            "#YY  MM DD hh mm WDIR WSPD GST  WVHT   DPD   APD MWD   PRES  ATMP  WTMP  DEWP  VIS PTDY  TIDE".to_owned(),
+            "#yr  mo dy hr mn degT m/s  m/s     m   sec   sec degT   hPa  degC  degC  degC  nmi  hPa    ft".to_owned(),
+        ];
+        for hour in (0..=8).rev() {
+            let pressure = 1000.0 + hour as f64;
+            lines.push(format!(
+                "2026 11 29 {hour:02} 00 180  9.0 11.0   1.5    12   5.9 280 {pressure:.1}  20.0  18.4    MM   MM -0.0    MM"
+            ));
+        }
+        let rows = parse_ndbc_realtime(&lines.join("\n"), "earth.test", &ctx(), "41038");
+        assert_eq!(rows[0].properties["pressureChange1hMb"], json!(1.0));
+        assert_eq!(rows[0].properties["pressureChange6hMb"], json!(6.0));
     }
 }

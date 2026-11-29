@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://feeds.a.dj.com/rss/WSJcomUSBusiness.xml"
+  },
+  "description": "Wall Street Journal US business coverage of corporate earnings, industrial strategy, labor, consumer demand, regulation, and sector-level trading catalysts.",
+  "format": "declarative",
+  "id": "earth.wsj-us-business-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Wall Street Journal US Business News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York Financial District",
+    "anchorLatitude": 40.707,
+    "anchorLongitude": -74.011,
+    "assetClass": "equities",
+    "correlationKeywords": [
+      "business",
+      "earnings",
+      "labor",
+      "consumer-demand",
+      "regulation"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://feeds.a.dj.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.cnbc-investing-news",
+      "earth.nasdaq-trader-current-headlines",
+      "earth.sec-edgar-latest-filings"
+    ],
+    "theme": "global-markets",
+    "updateStrategy": "poll"
+  }
+}

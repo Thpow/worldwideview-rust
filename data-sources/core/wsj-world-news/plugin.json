@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://feeds.a.dj.com/rss/RSSWorldNews.xml"
+  },
+  "description": "Wall Street Journal world coverage of geopolitics, policy, conflict, sanctions, trade, energy security, and macro-sensitive global events.",
+  "format": "declarative",
+  "id": "earth.wsj-world-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Wall Street Journal World News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York Financial District",
+    "anchorLatitude": 40.707,
+    "anchorLongitude": -74.011,
+    "assetClass": "geopolitical-risk",
+    "correlationKeywords": [
+      "geopolitics",
+      "policy",
+      "conflict",
+      "sanctions",
+      "trade",
+      "energy-security"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://feeds.a.dj.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.reuters-world-news",
+      "earth.ft-alphaville-markets",
+      "earth.reliefweb-humanitarian-updates"
+    ],
+    "theme": "global-markets",
+    "updateStrategy": "poll"
+  }
+}

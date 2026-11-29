@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.axios.com/feeds/feed.rss"
+  },
+  "description": "Axios coverage of fast-moving business, policy, technology, energy, geopolitical, and macro-sensitive developments.",
+  "format": "declarative",
+  "id": "earth.axios-global-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Axios Global News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Washington DC",
+    "anchorLatitude": 38.907,
+    "anchorLongitude": -77.037,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "business",
+      "policy",
+      "technology",
+      "energy",
+      "geopolitics",
+      "macro"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.axios.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.wsj-world-news",
+      "earth.cnbc-investing-news",
+      "earth.reliefweb-humanitarian-updates"
+    ],
+    "theme": "global-markets",
+    "updateStrategy": "poll"
+  }
+}

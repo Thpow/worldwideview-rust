@@ -1580,6 +1580,19 @@ for source in NEWS_AND_TRADING_SOURCES:
         source["mcpCapabilities"].extend(["news", "trading-correlation", "geolocated-events"])
 
 
+def nyfed_source(id_, name, description, url, fmt, max_entities, poll_ms, keywords, related_layers, color="#38bdf8"):
+    return contextualize(
+        manifest(
+            id_, name, description, "economic", url, fmt, poll_ms, color, max_entities,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/json"},
+            homepage="https://markets.newyorkfed.org/static/docs/markets-api.html",
+            license_name="Federal Reserve Bank of New York public markets data",
+        ),
+        "Federal Reserve Bank of New York", 40.708, -74.008, "money-markets", "rates",
+        keywords, related_layers,
+    )
+
+
 def treasury_yield_source():
     url = (
         "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
@@ -1976,6 +1989,27 @@ NEWS_AND_TRADING_SOURCES.extend(GLOBAL_MARKET_NEWS_SOURCES)
 
 NEWS_AND_TRADING_SOURCES.extend(OFFICIAL_AND_DIRECT_NEWS_SOURCES)
 NEWS_AND_TRADING_SOURCES.append(treasury_yield_source())
+NEWS_AND_TRADING_SOURCES.append(nyfed_source(
+    "earth.nyfed-reference-rates", "NY Fed Reference Rates",
+    "Official New York Fed latest SOFR, EFFR, OBFR, TGCR, BGCR, and SOFR averages/index values with percentile dispersion, volume, SOFR-EFFR funding stress, key levels, MSA, and money-market correlations.",
+    "https://markets.newyorkfed.org/api/rates/all/latest.json", "nyfed-reference-rates", 6, 21600000,
+    ["rates", "liquidity", "money-markets", "SOFR", "EFFR", "central-banks"],
+    ["earth.treasury-yield-curve", "earth.treasury-note-auctions", "earth.fred-sofr", "earth.google-news-central-banks-rates"],
+))
+NEWS_AND_TRADING_SOURCES.append(nyfed_source(
+    "earth.nyfed-reverse-repo-operations", "NY Fed Reverse Repo Liquidity",
+    "Official New York Fed reverse-repo operation results with accepted/submitted amounts, allocation ratio, counterparties, award rate, recent liquidity drainage/absorption, key levels, MSA, and money-market correlations.",
+    "https://markets.newyorkfed.org/api/rp/reverserepo/all/results/last/5.json", "nyfed-reverse-repo", 1, 3600000,
+    ["rates", "liquidity", "reverse-repo", "money-markets", "central-banks"],
+    ["earth.nyfed-reference-rates", "earth.treasury-bill-auctions", "earth.fred-sofr", "earth.google-news-central-banks-rates"], "#22d3ee",
+))
+NEWS_AND_TRADING_SOURCES.append(nyfed_source(
+    "earth.nyfed-soma-holdings", "NY Fed SOMA Holdings",
+    "Official Federal Reserve SOMA balance-sheet holdings with total size, weekly/four-week runoff or expansion, bills, notes/bonds, TIPS, MBS, agencies, key levels, MSA, and liquidity correlations.",
+    "https://markets.newyorkfed.org/api/soma/summary.json", "nyfed-soma-holdings", 1, 21600000,
+    ["rates", "liquidity", "SOMA", "balance-sheet", "quantitative-tightening", "central-banks"],
+    ["earth.nyfed-reference-rates", "earth.nyfed-reverse-repo-operations", "earth.treasury-yield-curve", "earth.fred-sofr"], "#818cf8",
+))
 
 
 

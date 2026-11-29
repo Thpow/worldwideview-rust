@@ -44,6 +44,9 @@ use crate::miso_regional_transfer::parse_miso_regional_transfer;
 use crate::miso_renewables::parse_miso_renewables;
 use crate::miso_reserve_margin::parse_miso_reserve_margin;
 use crate::news::parse_news_rss;
+use crate::nyfed::{
+    parse_nyfed_reference_rates, parse_nyfed_reverse_repo, parse_nyfed_soma_holdings,
+};
 use crate::nyiso::{parse_nyiso_fuel_mix, parse_nyiso_lbmp, parse_nyiso_load_forecast};
 use crate::sec_edgar::{parse_sec_company_filings, parse_sec_current_filings_atom};
 use crate::spp::parse_spp_realtime_prices;
@@ -306,6 +309,29 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 ))
             } else {
                 Ok(parse_ecb_fx(&decode_xml_bytes(bytes), &plugin_id, &context))
+            }
+        }));
+    }
+
+    if matches!(
+        format.as_str(),
+        "nyfed-reference-rates" | "nyfed-reverse-repo" | "nyfed-soma-holdings"
+    ) {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                format!("{format} sources require x-wwv-source anchorLatitude and anchorLongitude")
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            if format == "nyfed-reference-rates" {
+                Ok(parse_nyfed_reference_rates(
+                    &payload, &plugin_id, &context, limit,
+                ))
+            } else if format == "nyfed-reverse-repo" {
+                Ok(parse_nyfed_reverse_repo(&payload, &plugin_id, &context))
+            } else {
+                Ok(parse_nyfed_soma_holdings(&payload, &plugin_id, &context))
             }
         }));
     }

@@ -26,6 +26,7 @@ mod miso_renewables;
 mod miso_reserve_margin;
 pub mod news;
 pub mod news_geo;
+mod nyfed;
 mod nyiso;
 pub mod scheduler;
 mod sec_edgar;

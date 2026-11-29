@@ -403,3 +403,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Matched better-call duplicate query-parameter arrays across session refresh, invitation lookup, user invitations, and OAuth callback validation.
 - Matched better-call exact-method routing so unsupported Better Auth methods, including automatic HEAD/OPTIONS handling, return upstream empty 404 responses.
 - Matched Better Auth admin query-validation ordering and duplicate-id array semantics before administrative authentication.
+- Matched Better Auth organization query validation, duplicate filter arrays, invitation-list membership semantics, and unknown-query-key stripping.

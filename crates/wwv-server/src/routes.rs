@@ -260,8 +260,8 @@ async fn auth_gate(State(state): State<AppState>, request: Request, next: Next) 
     Redirect::temporary("/login").into_response()
 }
 
-async fn unknown_better_auth_endpoint() -> (StatusCode, &'static str) {
-    (StatusCode::NOT_FOUND, "Not Found")
+async fn unknown_better_auth_endpoint() -> StatusCode {
+    StatusCode::NOT_FOUND
 }
 
 pub fn router(state: AppState) -> Router {

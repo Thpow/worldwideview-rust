@@ -1,10 +1,10 @@
-# WHO Global Health News
+# WHO Africa Health News
 
 WorldWideView Rust data-source package for `earth.who-health-emergencies-news`.
 
-World Health Organization disease-outbreak, health-emergency, policy, and public-health announcements correlated with healthcare markets, travel risk, and humanitarian operations.
+World Health Organization Regional Office for Africa current health, outbreak-response, public-health, and humanitarian news correlated with healthcare markets, travel risk, and humanitarian operations.
 
-- Upstream: https://www.who.int
+- Upstream: https://www.afro.who.int
 - Runtime contract: `plugin.json`
 - Format adapter: `news-rss`
 - Poll interval: 900000 ms

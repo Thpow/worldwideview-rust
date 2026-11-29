@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.cdc-health-security-news`.
 
-US Centers for Disease Control and Prevention media, outbreak, travel-health, and public-health security updates for healthcare-market and travel-risk correlation.
+US Centers for Disease Control and Prevention online-newsroom media, outbreak, travel-health, and public-health security updates for healthcare-market and travel-risk correlation.
 
 - Upstream: https://tools.cdc.gov/api/v2/resources
 - Runtime contract: `plugin.json`

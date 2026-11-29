@@ -2,6 +2,7 @@ use crate::news_geo::infer_locations;
 use crate::support::parse_timestamp_str;
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
 use chrono::{DateTime, Datelike, NaiveDate, NaiveDateTime, TimeZone, Timelike, Utc};
+use chrono_tz::Asia::Kolkata;
 use chrono_tz::Europe::London;
 use serde_json::{json, Value};
 use wwv_core::GeoEntity;
@@ -139,6 +140,13 @@ fn parse_full_month_feed_timestamp(raw: &str) -> Option<DateTime<Utc>> {
         .map(|timestamp| DateTime::from_naive_utc_and_offset(timestamp, Utc))
 }
 
+fn parse_rbi_feed_timestamp(raw: &str) -> Option<DateTime<Utc>> {
+    NaiveDateTime::parse_from_str(raw.trim(), "%a, %d %b %Y %H:%M:%S")
+        .ok()
+        .and_then(|local| Kolkata.from_local_datetime(&local).single())
+        .map(|timestamp| timestamp.with_timezone(&Utc))
+}
+
 fn timestamp(raw: Option<String>) -> DateTime<Utc> {
     raw.and_then(|value| {
         DateTime::parse_from_rfc2822(&value)
@@ -147,6 +155,7 @@ fn timestamp(raw: Option<String>) -> DateTime<Utc> {
             .or_else(|| parse_timestamp_str(&value))
             .or_else(|| parse_yearless_rfc2822(&value))
             .or_else(|| parse_full_month_feed_timestamp(&value))
+            .or_else(|| parse_rbi_feed_timestamp(&value))
     })
     .unwrap_or_else(Utc::now)
 }

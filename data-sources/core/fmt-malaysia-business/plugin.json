@@ -1,0 +1,63 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.freemalaysiatoday.com/category/business/feed"
+  },
+  "description": "Free Malaysia Today business coverage of Malaysian markets, ringgit, banking, energy, plantations, technology, infrastructure, and policy catalysts.",
+  "format": "declarative",
+  "id": "earth.fmt-malaysia-business",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Free Malaysia Today Business News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Kuala Lumpur Financial District",
+    "anchorLatitude": 3.139,
+    "anchorLongitude": 101.6869,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "Malaysia",
+      "markets",
+      "ringgit",
+      "banking",
+      "energy",
+      "plantations",
+      "technology",
+      "infrastructure"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.freemalaysiatoday.com/category",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.scmp-business-news",
+      "earth.nikkei-asia-news",
+      "earth.investing-market-news"
+    ],
+    "theme": "southeast-asia-markets",
+    "updateStrategy": "poll"
+  }
+}

@@ -5377,8 +5377,20 @@ async fn update_session(
 async fn change_email(
     State(state): State<AppState>,
     headers: HeaderMap,
-    Json(_body): Json<Value>,
+    Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    let new_email = required_string_field(object, "newEmail", &mut issues);
+    if let Some(new_email) = new_email.as_deref() {
+        if !valid_email(new_email) {
+            issues.push("[body.newEmail] Invalid email address".to_owned());
+        }
+    }
+    optional_string(object, "callbackURL", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     if authenticate_session(&state, &headers).await.is_none() {
         return Err(error(
             StatusCode::UNAUTHORIZED,
@@ -5396,8 +5408,16 @@ async fn change_email(
 async fn delete_user(
     State(state): State<AppState>,
     headers: HeaderMap,
-    Json(_body): Json<Value>,
+    Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    optional_string(object, "callbackURL", &mut issues);
+    optional_string(object, "password", &mut issues);
+    optional_string(object, "token", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     if authenticate_session(&state, &headers).await.is_none() {
         return Err(error(
             StatusCode::UNAUTHORIZED,
@@ -5408,8 +5428,15 @@ async fn delete_user(
     Err(error(StatusCode::NOT_FOUND, "NOT_FOUND", "Not found"))
 }
 
-async fn delete_user_callback() -> (StatusCode, Json<Value>) {
-    error(StatusCode::NOT_FOUND, "NOT_FOUND", "Not found")
+async fn delete_user_callback(
+    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+) -> Result<(StatusCode, Json<Value>), (StatusCode, Json<Value>)> {
+    if query.get("token").is_none() {
+        return Err(validation_error(vec![
+            "[query.token] Invalid input: expected string, received undefined".to_owned(),
+        ]));
+    }
+    Err(error(StatusCode::NOT_FOUND, "NOT_FOUND", "Not found"))
 }
 
 fn verify_email_token(token: &str) -> Result<String, &'static str> {

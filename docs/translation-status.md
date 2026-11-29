@@ -370,3 +370,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned change-password and reset-password schema validation with Better Auth composed validation errors.
 - Aligned request-password-reset schema validation and admin list-users enum validation with exact Better Auth error composition.
 - Aligned reset-password callback query validation, trusted-callback enforcement, and absolute redirect construction with upstream behavior.
+- Aligned disabled change-email/delete-user schema validation ordering and exact composed errors with upstream Better Auth.

@@ -2898,7 +2898,7 @@ NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
 ))
 
 def ecb_sdw_source(id_, name, description, dataflow_key, series_label, keywords,
-                   related_layers, color="#0ea5e9"):
+                   related_layers, color="#0ea5e9", unit="percent"):
     url = ("https://data-api.ecb.europa.eu/service/data/" + dataflow_key +
            "?format=jsondata&lastNObservations=24")
     source = rss_news_source(
@@ -2909,7 +2909,7 @@ def ecb_sdw_source(id_, name, description, dataflow_key, series_label, keywords,
     source["dataSource"]["pollInterval"] = 3600000
     source["rendering"]["maxEntities"] = 20
     source["x-wwv-source"]["seriesLabel"] = series_label
-    source["x-wwv-source"]["seriesUnit"] = "percent"
+    source["x-wwv-source"]["seriesUnit"] = unit
     source["x-wwv-source"]["license"] = "ECB Statistical Data Warehouse public data API; ECB data terms apply"
     return source
 
@@ -2937,6 +2937,41 @@ NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
     'earth.ecb-euro-yield-30y', 'ECB Euro AAA Yield Curve 30Y',
     'Official ECB euro-area AAA yield-curve 30-year spot rate with moving averages/MSA, momentum, support/resistance, and long-end rates correlations.', 'YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_30Y', 'Euro-area AAA 30Y yield',
     ['ECB', 'euro-rates', '30Y-yield', 'yield-curve'], ['earth.ecb-euro-yield-10y', 'earth.keylevels-realestate-xlre'],
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-main-refinancing-rate', 'ECB Main Refinancing Rate',
+    'Official ECB main refinancing operations policy rate with moving averages/MSA, rate momentum, key levels, and euro-rates correlations.', 'FM/B.U2.EUR.4F.KR.MRR_FR.LEV', 'ECB main refinancing rate',
+    ['ECB', 'policy-rate', 'main-refinancing', 'euro-rates'], ['earth.polymarket-interest-rate-risk', 'earth.keylevels-euro-usd'], unit='percent',
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-deposit-facility-rate', 'ECB Deposit Facility Rate',
+    'Official ECB deposit facility policy rate with moving averages/MSA, rate momentum, key levels, and front-end euro-rates correlations.', 'FM/B.U2.EUR.4F.KR.DFR.LEV', 'ECB deposit facility rate',
+    ['ECB', 'policy-rate', 'deposit-facility', 'euro-rates'], ['earth.ecb-main-refinancing-rate', 'earth.ecb-euro-yield-1y'], unit='percent',
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-marginal-lending-rate', 'ECB Marginal Lending Rate',
+    'Official ECB marginal lending policy rate with moving averages/MSA, rate momentum, key levels, and bank-funding correlations.', 'FM/B.U2.EUR.4F.KR.MLFR.LEV', 'ECB marginal lending rate',
+    ['ECB', 'policy-rate', 'marginal-lending', 'bank-funding'], ['earth.ecb-main-refinancing-rate', 'earth.ecb-deposit-facility-rate'], unit='percent',
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-eurusd-reference', 'ECB EUR/USD Reference Rate',
+    'Official ECB euro/US-dollar reference-rate time series with moving averages/MSA, momentum, support/resistance, and FX correlations.', 'EXR/D.USD.EUR.SP00.A', 'ECB EUR/USD reference rate',
+    ['ECB', 'EURUSD', 'FX', 'reference-rate'], ['earth.keylevels-euro-usd', 'earth.kalshi-fed-rate-markets'], unit='USD-per-EUR',
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-eurgbp-reference', 'ECB EUR/GBP Reference Rate',
+    'Official ECB euro/sterling reference-rate time series with moving averages/MSA, momentum, support/resistance, and FX correlations.', 'EXR/D.GBP.EUR.SP00.A', 'ECB EUR/GBP reference rate',
+    ['ECB', 'EURGBP', 'sterling', 'reference-rate'], ['earth.keylevels-gbpusd', 'earth.boe-statistics'], unit='GBP-per-EUR',
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-eurjpy-reference', 'ECB EUR/JPY Reference Rate',
+    'Official ECB euro/yen reference-rate time series with moving averages/MSA, momentum, support/resistance, and FX correlations.', 'EXR/D.JPY.EUR.SP00.A', 'ECB EUR/JPY reference rate',
+    ['ECB', 'EURJPY', 'yen', 'reference-rate'], ['earth.keylevels-eurjpy', 'earth.bank-of-japan-japanese-news'], unit='JPY-per-EUR',
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-eurchf-reference', 'ECB EUR/CHF Reference Rate',
+    'Official ECB euro/Swiss-franc reference-rate time series with moving averages/MSA, momentum, support/resistance, and safe-haven FX correlations.', 'EXR/D.CHF.EUR.SP00.A', 'ECB EUR/CHF reference rate',
+    ['ECB', 'EURCHF', 'Swiss-franc', 'reference-rate'], ['earth.keylevels-usdchf', 'earth.snb-interest-rates'], unit='CHF-per-EUR',
 ))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 

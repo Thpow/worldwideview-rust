@@ -283,6 +283,19 @@ def rss_news_source(id_, name, description, url, category, anchor_label, latitud
 
 
 
+def nasdaq_trader_source(id_, name, description, url, theme, keywords, related_layers,
+                         max_entities=100, color="#38bdf8"):
+    return contextualize(
+        manifest(
+            id_, name, description, "economic", url, "nasdaq-trader-rss", 300000,
+            color, max_entities, homepage="https://www.nasdaqtrader.com/Trader.aspx",
+            license_name="Nasdaq Trader public RSS data; usage subject to Nasdaq terms",
+            cluster_enabled=True,
+        ),
+        "Nasdaq New York", 40.756, -73.986, theme, "equities", keywords,
+        related_layers,
+    )
+
 
 def sec_company_filings_source(id_, name, cik, ticker, company, anchor_label, latitude,
                                longitude, sector, keywords, related_layers,
@@ -1830,6 +1843,9 @@ GLOBAL_MARKET_NEWS_SOURCES = [
     rss_news_source("earth.finra-official-news", "FINRA Official News", "FINRA regulatory, market-structure, broker-dealer, short-sale, transparency, and enforcement releases relevant to equity market microstructure.", "https://feeds.feedburner.com/FINRANews", "economic", "FINRA Washington DC", 38.897, -77.029, "regulation", "equities", ["FINRA", "market-structure", "short-selling", "broker-dealers", "enforcement"], ["earth.finra-daily-short-volume", "earth.sec-fails-to-deliver", "earth.sec-press-releases"], color="#93c5fd"),
     rss_news_source("earth.esma-official-news", "ESMA Official News", "European Securities and Markets Authority releases covering EU markets, derivatives, MiFID, clearing, disclosure, and financial-market regulation.", "https://www.esma.europa.eu/rss.xml", "economic", "ESMA Paris", 48.856, 2.352, "regulation", "multi-asset", ["ESMA", "Europe", "MiFID", "derivatives", "regulation"], ["earth.ecb-press", "earth.france24-business-news", "earth.keylevels-euro-usd"], color="#93c5fd"),
     rss_news_source("earth.nasdaq-markets-news", "Nasdaq Markets News", "Nasdaq market, equities, ETF, macro, and trading headlines correlated with index key levels, options positioning, and market microstructure.", "https://www.nasdaq.com/feed/rssoutbound?category=Markets", "economic", "Nasdaq New York", 40.756, -73.986, "markets-news", "equities", ["Nasdaq", "equities", "ETF", "markets", "trading"], ["earth.options-nasdaq-qqq", "earth.keylevels-nasdaq", "earth.finra-daily-short-volume"], color="#38bdf8"),
+    nasdaq_trader_source("earth.nasdaq-current-headlines", "Nasdaq Trader Current Headlines", "Official Nasdaq Trader operational, market-data, connectivity, corporate-action, technical-alert, and market-notice headlines with alert metadata and equity/options microstructure correlations.", "https://www.nasdaqtrader.com/rss.aspx?feed=currentheadlines", "market-operations", ["Nasdaq", "market-operations", "technical-alerts", "corporate-actions", "market-data"], ["earth.nasdaq-trading-halts", "earth.options-nasdaq-qqq", "earth.keylevels-nasdaq", "earth.finra-daily-short-volume"]),
+    nasdaq_trader_source("earth.nasdaq-trading-halts", "Nasdaq Trading Halts", "Official Nasdaq Trader equity trading-halt feed with issue symbols, halt/resumption times, reason codes, LULD pause threshold prices, key levels, MSA, and ticker correlations for equity and options trading.", "https://www.nasdaqtrader.com/rss.aspx?feed=tradehalts", "trading-halts", ["Nasdaq", "trading-halts", "LULD", "market-microstructure", "liquidity"], ["earth.nasdaq-current-headlines", "earth.finra-daily-short-volume", "earth.sec-fails-to-deliver", "earth.options-nasdaq-qqq"], max_entities=100, color="#fb7185"),
+    rss_news_source("earth.finra-upc-advisories", "FINRA UPC Advisories", "FINRA UPC advisories covering unusual price, volume, corporate-action, and trading-integrity alerts relevant to equity microstructure, halts, and short-term trading risk.", "https://feeds.feedburner.com/FINRAUPCAdvisories", "economic", "FINRA Washington DC", 38.897, -77.029, "trading-advisories", "equities", ["FINRA", "UPC", "trading-advisories", "market-microstructure", "unusual-activity"], ["earth.nasdaq-trading-halts", "earth.finra-daily-short-volume", "earth.sec-fails-to-deliver"], color="#93c5fd"),
     rss_news_source("earth.thedefiant-defi-news", "The Defiant DeFi News", "The Defiant decentralized-finance, protocol, stablecoin, crypto-market, and infrastructure headlines correlated with exchange positioning and risk events.", "https://thedefiant.io/feed", "economic", "New York crypto media center", 40.706, -74.011, "crypto-news", "crypto", ["DeFi", "crypto", "stablecoins", "protocols", "markets"], ["earth.edge-crypto-liquidations", "earth.okx-crypto-swap-liquidity", "earth.gateio-futures-positioning"], color="#f59e0b"),
 ]
 

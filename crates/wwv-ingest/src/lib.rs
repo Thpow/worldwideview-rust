@@ -35,6 +35,7 @@ mod miso_outages;
 mod miso_regional_transfer;
 mod miso_renewables;
 mod miso_reserve_margin;
+mod nasdaq;
 pub mod news;
 pub mod news_geo;
 mod nyfed;

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "nasdaq-trader-rss",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://www.nasdaqtrader.com/rss.aspx?feed=tradehalts"
+  },
+  "description": "Official Nasdaq Trader equity trading-halt feed with issue symbols, halt/resumption times, reason codes, LULD pause threshold prices, key levels, MSA, and ticker correlations for equity and options trading.",
+  "format": "declarative",
+  "id": "earth.nasdaq-trading-halts",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Nasdaq Trading Halts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Nasdaq New York",
+    "anchorLatitude": 40.756,
+    "anchorLongitude": -73.986,
+    "assetClass": "equities",
+    "correlationKeywords": [
+      "Nasdaq",
+      "trading-halts",
+      "LULD",
+      "market-microstructure",
+      "liquidity"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.nasdaqtrader.com/Trader.aspx",
+    "license": "Nasdaq Trader public RSS data; usage subject to Nasdaq terms",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.nasdaq-current-headlines",
+      "earth.finra-daily-short-volume",
+      "earth.sec-fails-to-deliver",
+      "earth.options-nasdaq-qqq"
+    ],
+    "theme": "trading-halts",
+    "updateStrategy": "poll"
+  }
+}

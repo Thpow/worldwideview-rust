@@ -1,7 +1,7 @@
 use crate::news_geo::infer_locations;
 use crate::support::parse_timestamp_str;
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
-use chrono::{DateTime, Datelike, Utc};
+use chrono::{DateTime, Datelike, Timelike, Utc};
 use serde_json::{json, Value};
 use wwv_core::GeoEntity;
 

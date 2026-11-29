@@ -287,6 +287,60 @@ async fn unknown_better_auth_endpoint() -> StatusCode {
     StatusCode::NOT_FOUND
 }
 
+/// Maximum request body size for extractor-buffered bodies. Defaults to
+/// axum's built-in 2 MiB limit so behavior is unchanged unless
+/// `WWV_MAX_BODY_BYTES` is set. Shared with the Better-Auth origin guard
+/// so its pre-buffering cannot exceed the extractor bound.
+pub(crate) fn max_body_bytes() -> usize {
+    std::env::var("WWV_MAX_BODY_BYTES")
+        .ok()
+        .and_then(|value| value.parse::<usize>().ok())
+        .filter(|value| *value > 0)
+        .unwrap_or(2 * 1024 * 1024)
+}
+
+/// API paths whose responses are long-lived streams or upgrades; they
+/// are exempt from the request timeout since the handler future itself
+/// resolves quickly but the connection is intentionally held open.
+const STREAMING_API_PREFIXES: &[&str] = &[
+    "/api/stream",
+    "/api/globe/commands/stream",
+    "/api/agent/stream",
+    "/api/mcp",
+    "/api/camera/proxy/stream",
+];
+
+/// Upper bound on handler execution time for non-streaming API routes.
+/// Override with `WWV_REQUEST_TIMEOUT_MS`.
+fn request_timeout_budget() -> Duration {
+    Duration::from_millis(
+        std::env::var("WWV_REQUEST_TIMEOUT_MS")
+            .ok()
+            .and_then(|value| value.parse::<u64>().ok())
+            .filter(|value| *value > 0)
+            .unwrap_or(600_000),
+    )
+}
+
+async fn request_timeout(request: Request, next: Next) -> Response {
+    let path = request.uri().path();
+    let exempt = !path.starts_with("/api")
+        || STREAMING_API_PREFIXES
+            .iter()
+            .any(|prefix| path == *prefix || path.starts_with(&format!("{prefix}/")));
+    if exempt {
+        return next.run(request).await;
+    }
+    match tokio::time::timeout(request_timeout_budget(), next.run(request)).await {
+        Ok(response) => response,
+        Err(_) => (
+            StatusCode::GATEWAY_TIMEOUT,
+            Json(json!({"error":"Request timed out"})),
+        )
+            .into_response(),
+    }
+}
+
 pub fn router(state: AppState) -> Router {
     Router::new()
         .merge(auth_router())
@@ -388,6 +442,8 @@ pub fn router(state: AppState) -> Router {
             auth_gate,
         ))
         .layer(axum::middleware::from_fn(session_csrf_guard))
+        .layer(axum::extract::DefaultBodyLimit::max(max_body_bytes()))
+        .layer(axum::middleware::from_fn(request_timeout))
         .with_state(state)
 }
 

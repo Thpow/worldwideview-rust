@@ -618,7 +618,7 @@ fn issue_marketplace_token(user_id: &str) -> Result<String, String> {
 }
 
 fn request_ip(headers: &HeaderMap) -> String {
-    client_ip(headers)
+    client_ip(headers, None)
 }
 
 fn grant_rate_limited(headers: &HeaderMap) -> bool {

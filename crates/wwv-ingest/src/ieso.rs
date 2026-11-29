@@ -688,6 +688,155 @@ pub fn parse_ieso_intertie_flows(
     entities
 }
 
+fn ieso_intertie_lmp_profile(name: &str) -> (&str, f64, f64) {
+    if name.starts_with("PQ.") {
+        ("Quebec interface", 45.5, -73.6)
+    } else if name.starts_with("MB.") {
+        ("Manitoba interface", 49.9, -97.1)
+    } else if name.starts_with("MN.") {
+        ("Minnesota interface", 46.8, -92.1)
+    } else if name.starts_with("MI.") || name.contains("MISI") {
+        ("Michigan interface", 42.7, -84.5)
+    } else if name.contains("NYSI") || name.starts_with("NY.") {
+        ("New York interface", 43.0, -76.0)
+    } else {
+        (name, 45.0, -75.0)
+    }
+}
+
+pub fn parse_ieso_rt_intertie_lmp(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(document) = roxmltree::Document::parse(std::str::from_utf8(bytes).unwrap_or_default())
+    else {
+        return vec![];
+    };
+    let (Some(date), Some(hour)) = (
+        document_text(&document, "DeliveryDate"),
+        document_text(&document, "DeliveryHour").and_then(|v| v.parse::<u32>().ok()),
+    ) else {
+        return vec![];
+    };
+    let mut entities = Vec::new();
+    for price_node in document
+        .descendants()
+        .filter(|n| n.is_element() && n.tag_name().name() == "IntertieLMPrice")
+        .take(limit)
+    {
+        let Some(name) = child_text(price_node, "IntertiePLName") else {
+            continue;
+        };
+        let mut components: HashMap<String, HashMap<u32, f64>> = HashMap::new();
+        for component in price_node
+            .children()
+            .filter(|n| n.is_element() && n.tag_name().name() == "Components")
+        {
+            let Some(kind) = child_text(component, "LMPComponent") else {
+                continue;
+            };
+            for interval_node in component
+                .children()
+                .filter(|n| n.is_element() && n.tag_name().name() == "IntervalLMP")
+            {
+                let (Some(interval), Some(value)) = (
+                    child_text(interval_node, "Interval").and_then(|v| v.parse::<u32>().ok()),
+                    parse_number(child_text(interval_node, "LMP")),
+                ) else {
+                    continue;
+                };
+                components
+                    .entry(kind.clone())
+                    .or_default()
+                    .insert(interval, value);
+            }
+        }
+        let Some(lmps) = components.get("Intertie LMP") else {
+            continue;
+        };
+        let mut rows = lmps
+            .iter()
+            .filter_map(|(interval, lmp)| {
+                ieso_interval_timestamp(&date, hour, *interval).map(|time| (*interval, time, *lmp))
+            })
+            .collect::<Vec<_>>();
+        rows.sort_by_key(|r| r.1);
+        let Some((latest_interval, latest_time, latest_lmp)) = rows.last().copied() else {
+            continue;
+        };
+        let empty = HashMap::new();
+        let losses = components.get("Energy Loss Price").unwrap_or(&empty);
+        let congestions = components.get("Energy Congestion Price").unwrap_or(&empty);
+        let loss = losses.get(&latest_interval).copied();
+        let congestion = congestions.get(&latest_interval).copied();
+        let values = rows.iter().map(|r| r.2).collect::<Vec<_>>();
+        let (low, high, midpoint, average) = ieso_stats(&values);
+        let range_position = low
+            .zip(high)
+            .and_then(|(l, h)| ((h - l) > 0.0).then_some((latest_lmp - l) / (h - l)));
+        let state = if congestion.is_some_and(|v| v.abs() >= 5.0) {
+            "congested-interface"
+        } else if range_position.is_some_and(|v| v >= 0.8) {
+            "upper-price-range"
+        } else if range_position.is_some_and(|v| v <= 0.2) {
+            "lower-price-range"
+        } else {
+            "mid-range-price"
+        };
+        let (location, lat, lon) = ieso_intertie_lmp_profile(&name);
+        let mut entity = entity_with_context(
+            format!("ieso-rt-intertie-lmp-{}", slug(&name)),
+            plugin_id,
+            context,
+            latest_time,
+            format!("IESO {name} Real-Time Intertie LMP"),
+        );
+        entity.latitude = lat;
+        entity.longitude = lon;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-markets"));
+        properties.insert("market".into(), json!("IESO real-time intertie energy LMP"));
+        properties.insert("pricingLocation".into(), json!(name));
+        properties.insert("locationName".into(), json!(location));
+        properties.insert("latestLmp".into(), json!(latest_lmp));
+        properties.insert("latestLossPrice".into(), json!(loss));
+        properties.insert("latestCongestionPrice".into(), json!(congestion));
+        properties.insert("deliveryHour".into(), json!(hour));
+        properties.insert("deliveryInterval".into(), json!(latest_interval));
+        properties.insert("operatingHourLow".into(), json!(low));
+        properties.insert("operatingHourHigh".into(), json!(high));
+        properties.insert("operatingHourMidpoint".into(), json!(midpoint));
+        properties.insert("operatingHourAverage".into(), json!(average));
+        properties.insert("operatingHourRangePosition".into(), json!(range_position));
+        properties.insert("priceState".into(), json!(state));
+        properties.insert("keyLevels".into(), json!([{"type":"hour-low","label":"Current-hour LMP low","value":low,"unit":"CAD/MWh"},{"type":"hour-midpoint","label":"Current-hour LMP midpoint","value":midpoint,"unit":"CAD/MWh"},{"type":"latest-lmp","label":"Latest intertie LMP","value":latest_lmp,"unit":"CAD/MWh"},{"type":"hour-high","label":"Current-hour LMP high","value":high,"unit":"CAD/MWh"}]));
+        properties.insert("marketStructureAnalysis".into(), json!({"alias":"MSA","scope":"IESO five-minute real-time intertie energy prices","trendState":state,"supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"rangePosition":range_position,"congestionPrice":congestion,"lossPrice":loss,"interpretation":"Real-time intertie LMPs expose Ontario power-arbitrage value, congestion rents, scarcity pricing, and price convergence or divergence with neighboring markets."}));
+        properties.insert("timestampMeaning".into(), json!("IESO delivery hour/interval values use fixed Eastern Standard Time (UTC-5) throughout the year and are converted to UTC. Empty future intervals are ignored."));
+        properties.insert("locationType".into(), json!("power-intertie-price"));
+        properties.insert("isEventLocation".into(), json!(false));
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:ieso-power"));
+            keys.push(json!("market:canada-energy"));
+            keys.push(json!("theme:power-transmission"));
+            keys.push(json!(format!("intertie:{}", slug(&name))));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

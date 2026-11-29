@@ -172,11 +172,11 @@ pub fn parse_crypto_sentiment_positioning(
         let sentiment_ts = ts(latest.get("timestamp"));
         let state = classification.to_ascii_lowercase().replace(' ', "-");
         let mut e = entity_with_context(
-            "crypto-fear-greed-index".into(),
+            "bitcoin-fear-greed-index".into(),
             plugin_id,
             context,
             sentiment_ts,
-            "Crypto Fear Greed Index".into(),
+            "Bitcoin Fear Greed Index".into(),
         );
         e.properties = props(context, "crypto-market-sentiment");
         e.properties.insert("indexValue".into(), json!(value));
@@ -186,19 +186,26 @@ pub fn parse_crypto_sentiment_positioning(
             .insert("historicalAverage".into(), json!(average));
         e.properties
             .insert("deviationFromAverage".into(), json!(value - average));
+        e.properties.insert("asset".into(), json!("BTC"));
+        e.properties.insert(
+            "sentimentAssetScope".into(),
+            json!("Alternative.me calculates this index for Bitcoin, not the full crypto market"),
+        );
         e.properties.insert(
             "dataCredit".into(),
-            json!("Data: Alternative.me Fear & Greed Index"),
+            json!("Data: Alternative.me Bitcoin Fear & Greed Index"),
         );
         finish(
             &mut e,
             &state,
-            "crypto fear and greed sentiment index",
+            "Bitcoin-only fear and greed sentiment index",
             json!([{"type":"sentiment","label":"Fear and greed index","value":value,"unit":"0-100"},{"type":"historical-average","label":"Available-history average","value":average,"unit":"0-100"},{"type":"deviation","label":"Deviation from average","value":value-average,"unit":"points"}]),
             json!({"indexValue":value,"classification":classification,"historicalAverage":average,"deviationFromAverage":value-average,"historyLength":history.len()}),
             vec![
                 "crypto".into(),
                 "market-sentiment".into(),
+                "asset:bitcoin".into(),
+                "ticker:btc".into(),
                 "fear-greed".into(),
                 "aggregator:alternativeme".into(),
             ],
@@ -229,5 +236,10 @@ mod tests {
         assert_eq!(e.len(), 4);
         assert_eq!(e[3].properties["indexValue"], json!(20.));
         assert_eq!(e[0].properties["volumeToMarketCapRatio"], json!(0.1));
+        assert_eq!(e[3].properties["asset"], json!("BTC"));
+        assert!(e[3]
+            .label
+            .as_deref()
+            .is_some_and(|label| label.contains("Bitcoin")));
     }
 }

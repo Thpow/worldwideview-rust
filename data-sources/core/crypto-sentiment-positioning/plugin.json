@@ -10,7 +10,7 @@
     "pollInterval": 300000,
     "url": "https://api.coingecko.com/api/v3/global"
   },
-  "description": "Live global crypto market capitalization, turnover liquidity, Bitcoin/Ethereum dominance, breadth, and fear/greed sentiment with key levels, MSA, and cross-market trading correlations.",
+  "description": "Live global crypto market capitalization, turnover liquidity, Bitcoin/Ethereum dominance, breadth, and Bitcoin-specific fear/greed sentiment with key levels, MSA, and cross-market trading correlations.",
   "format": "declarative",
   "id": "earth.crypto-sentiment-positioning",
   "mcpCapabilities": [
@@ -51,7 +51,8 @@
     "relatedLayers": [
       "earth.coingecko-derivatives-positioning",
       "earth.edge-crypto-liquidations",
-      "earth.deribit-dvol-index",
+      "earth.deribit-bitcoin-dvol-volatility",
+      "earth.deribit-ethereum-dvol-volatility",
       "earth.coindesk-crypto-news"
     ],
     "theme": "crypto",

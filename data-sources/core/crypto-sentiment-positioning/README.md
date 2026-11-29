@@ -2,7 +2,7 @@
 
 WorldWideView Rust data-source package for `earth.crypto-sentiment-positioning`.
 
-Live global crypto market capitalization, turnover liquidity, Bitcoin/Ethereum dominance, breadth, and fear/greed sentiment with key levels, MSA, and cross-market trading correlations.
+Live global crypto market capitalization, turnover liquidity, Bitcoin/Ethereum dominance, breadth, and Bitcoin-specific fear/greed sentiment with key levels, MSA, and cross-market trading correlations.
 
 - Upstream: https://api.coingecko.com
 - Runtime contract: `plugin.json`

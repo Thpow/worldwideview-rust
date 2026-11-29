@@ -679,9 +679,14 @@ impl EntitySource for HttpSource {
             let global = self
                 .fetch_bytes(render_url_template(&self.url).as_ref())
                 .await?;
-            let fear_greed = self
-                .fetch_bytes("https://api.alternative.me/fng/?limit=10")
-                .await?;
+            let fear_greed = shared_http_client()
+                .get("https://api.alternative.me/fng/?limit=10")
+                .send()
+                .await?
+                .error_for_status()?
+                .bytes()
+                .await?
+                .to_vec();
             let global: Value = serde_json::from_slice(&global).map_err(|error| {
                 IngestError::Malformed(format!("invalid CoinGecko global JSON: {error}"))
             })?;

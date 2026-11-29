@@ -1515,6 +1515,10 @@ mod tests {
     // fallback.
     #[test]
     fn request_ip_uses_rightmost_forwarded_entry() {
+        static ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _lock = ENV_LOCK.lock().expect("env lock");
+        let saved = std::env::var("WWV_BEHIND_PROXY").ok();
+        std::env::set_var("WWV_BEHIND_PROXY", "1");
         let mut headers = HeaderMap::new();
         headers.insert(
             "x-forwarded-for",
@@ -1525,5 +1529,9 @@ mod tests {
         let mut headers = HeaderMap::new();
         headers.insert("x-real-ip", HeaderValue::from_static("6.6.6.6"));
         assert_eq!(request_ip(&headers), "6.6.6.6");
+        match saved {
+            Some(value) => std::env::set_var("WWV_BEHIND_PROXY", value),
+            None => std::env::remove_var("WWV_BEHIND_PROXY"),
+        }
     }
 }

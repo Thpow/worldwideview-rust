@@ -132,4 +132,7 @@ s,b=req('/api/ba/revoke-session','POST',{'token':''});check('revoke-session vali
 s,b=req('/api/ba/change-password','POST',{});check('change-password validation precedes authentication',s==400 and b.get('code')=='VALIDATION_ERROR',f'status={s}')
 s,b=req('/api/ba/unlink-account','POST',{});check('unlink-account validation precedes authentication',s==400 and b.get('code')=='VALIDATION_ERROR',f'status={s}')
 s,b=req('/api/ba/unlink-account','POST',{'providerId':'credential'});check('unlink-account valid shape then requires authentication',s==401,f'status={s}')
+s,h,raw=raw_req('/api/ba/admin/get-user');check('admin get-user validates missing id before authentication',s==400 and b'[query.id] Invalid input: expected string, received undefined' in raw,f'status={s} body={raw[:100]!r}')
+s,h,raw=raw_req('/api/ba/admin/get-user?id=one&id=two');check('admin get-user duplicate id validates as array',s==400 and b'[query.id] Invalid input: expected string, received array' in raw,f'status={s} body={raw[:100]!r}')
+s,h,raw=raw_req('/api/ba/admin/list-users?searchField=invalid');check('admin list-users validates enum before authentication',s==400 and b'[query.searchField] Invalid option' in raw,f'status={s} body={raw[:100]!r}')
 out={'pass':all(x['pass'] for x in checks),'checks':checks};print(json.dumps(out,indent=2));sys.exit(0 if out['pass'] else 1)

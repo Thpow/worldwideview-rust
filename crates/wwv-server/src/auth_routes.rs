@@ -4995,7 +4995,6 @@ async fn admin_list_users(
     headers: HeaderMap,
     axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    let (_, db) = require_admin_user(&state, &headers).await?;
     let limit_number = query
         .get("limit")
         .and_then(|raw| raw.parse::<i64>().ok())
@@ -5050,6 +5049,7 @@ async fn admin_list_users(
     if !validation_messages.is_empty() {
         return Err(validation_error(validation_messages));
     }
+    let (_, db) = require_admin_user(&state, &headers).await?;
     let mut count_qb =
         sqlx::QueryBuilder::<sqlx::Postgres>::new(r#"SELECT count(*) FROM "user" WHERE TRUE"#);
     if append_admin_user_filters(&mut count_qb, &query).is_err() {
@@ -6889,17 +6889,18 @@ async fn user_row_by_id(pool: &sqlx::PgPool, user_id: &str) -> Option<AdminUserR
 async fn admin_get_user(
     State(state): State<AppState>,
     headers: HeaderMap,
-    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+    axum::extract::RawQuery(raw_query): axum::extract::RawQuery,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    let (_, db) = require_admin_user(&state, &headers).await?;
-    let Some(id) = query.get("id") else {
+    let query = raw_query_object(&raw_query);
+    let Some(id) = validate_query_string_field(&query, "id", true)? else {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "USER_NOT_FOUND",
             "User not found",
         ));
     };
-    let Some(row) = user_row_by_id(db.pool(), id).await else {
+    let (_, db) = require_admin_user(&state, &headers).await?;
+    let Some(row) = user_row_by_id(db.pool(), &id).await else {
         return Err(error(
             StatusCode::NOT_FOUND,
             "USER_NOT_FOUND",

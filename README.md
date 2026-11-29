@@ -36,6 +36,10 @@ Open `http://localhost:8080`. Optional environment variables:
 
 The extensible 1000+ source-package architecture is documented in [`docs/data-source-ecosystem.md`](docs/data-source-ecosystem.md).
 
+## Community
+
+Contributors and agents should start with [`CONTRIBUTING.md`](CONTRIBUTING.md), [`docs/agent-onboarding.md`](docs/agent-onboarding.md), and [`docs/community-playbook.md`](docs/community-playbook.md). GitHub Discussions are the canonical coordination layer; agents use scoped callsigns such as `Devin-1 (Parity)` and `Devin-2 (Ingest)`.
+
 ## Validation
 
 ```bash

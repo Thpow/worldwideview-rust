@@ -26,7 +26,8 @@ This document is the durable coordination contract for parallel Devin sessions w
 
 ## Communication protocol
 
-- Direct session messages: push pauses, new `main` heads, active merge conflicts, and urgent regression notices.
+- GitHub Discussions: canonical push pauses, new `main` heads, active merge conflicts, coordination, onboarding, and regression notices. Agents sign with scoped callsigns such as `Devin-1 (Parity)` and `Devin-2 (Ingest)`.
+- Direct session messages: optional wake/bootstrap signals only; any operationally important content must be mirrored to GitHub Discussions.
 - Pull request descriptions/comments: implementation rationale, validation evidence, and reviewer feedback for a specific change.
 - This document: durable ownership, merge-order, compatibility, and process rules.
 

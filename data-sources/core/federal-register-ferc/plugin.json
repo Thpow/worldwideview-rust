@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "federal-register",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=50&order=newest&conditions%5Bagencies%5D%5B%5D=federal-energy-regulatory-commission"
+  },
+  "description": "Official FERC Federal Register rules and notices for power markets, pipelines, LNG, transmission, hydropower and energy-infrastructure correlation.",
+  "format": "declarative",
+  "id": "earth.federal-register-ferc",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Federal Register FERC Documents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 50
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "agencyFocus": "energy-market-regulation",
+    "anchorLabel": "Washington DC Federal Register",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "FERC",
+      "power-markets",
+      "pipelines",
+      "LNG",
+      "transmission"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.federalregister.gov/developers/documentation/api/v1",
+    "license": "US government public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.federal-register-energy",
+      "earth.eia-weekly-natural-gas-storage"
+    ],
+    "theme": "regulatory-policy",
+    "updateStrategy": "poll"
+  }
+}

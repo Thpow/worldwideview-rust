@@ -1128,6 +1128,463 @@ pub fn parse_ieso_variable_generation_forecast(
     entities
 }
 
+fn child_node<'a, 'input>(
+    node: roxmltree::Node<'a, 'input>,
+    name: &str,
+) -> Option<roxmltree::Node<'a, 'input>> {
+    node.children()
+        .find(|child| child.is_element() && child.tag_name().name() == name)
+}
+
+fn hourly_section_values(
+    section: Option<roxmltree::Node<'_, '_>>,
+    item_name: &str,
+    value_names: &[&str],
+) -> HashMap<u32, f64> {
+    let mut values = HashMap::new();
+    let Some(section) = section else {
+        return values;
+    };
+    for item in section
+        .children()
+        .filter(|node| node.is_element() && node.tag_name().name() == item_name)
+    {
+        let Some(hour) =
+            child_text(item, "DeliveryHour").and_then(|value| value.parse::<u32>().ok())
+        else {
+            continue;
+        };
+        let value = value_names
+            .iter()
+            .find_map(|name| parse_number(child_text(item, name)));
+        if let Some(value) = value {
+            values.insert(hour, value);
+        }
+    }
+    values
+}
+
+fn aligned_hourly_stats(
+    values: &HashMap<u32, f64>,
+) -> (Option<f64>, Option<f64>, Option<f64>, Option<f64>) {
+    ieso_stats(&values.values().copied().collect::<Vec<_>>())
+}
+
+fn ieso_fuel_adequacy_profile(fuel: &str) -> (&'static str, f64, f64) {
+    match fuel {
+        "Nuclear" => ("Bruce nuclear region", 44.317, -81.600),
+        "Gas" => ("Greater Toronto gas fleet", 43.653, -79.383),
+        "Hydro" => ("Niagara hydroelectric region", 43.089, -79.084),
+        "Wind" => ("Southwestern Ontario wind fleet", 42.700, -81.200),
+        "Solar" => ("Southwestern Ontario solar fleet", 42.400, -82.000),
+        "Biofuel" => ("Southern Ontario biofuel resources", 42.984, -81.246),
+        "Storage" => ("Ontario storage fleet", 43.653, -79.383),
+        _ => ("Ontario", 43.653, -79.383),
+    }
+}
+
+pub fn parse_ieso_adequacy(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(document) = roxmltree::Document::parse(std::str::from_utf8(bytes).unwrap_or_default())
+    else {
+        return vec![];
+    };
+    let Some(delivery_date) = document_text(&document, "DeliveryDate") else {
+        return vec![];
+    };
+    let report_created_at = document_text(&document, "CreatedAt")
+        .and_then(|value| chrono::NaiveDateTime::parse_from_str(&value, "%Y-%m-%dT%H:%M:%S").ok())
+        .and_then(fixed_est_naive_timestamp);
+    let Some(doc_body) = document
+        .descendants()
+        .find(|node| node.is_element() && node.tag_name().name() == "DocBody")
+    else {
+        return vec![];
+    };
+    let supply = child_node(doc_body, "ForecastSupply");
+    let demand = child_node(doc_body, "ForecastDemand");
+    let capacity = hourly_section_values(
+        supply.and_then(|node| child_node(node, "Capacities")),
+        "Capacity",
+        &["EnergyMW"],
+    );
+    let total_supply = hourly_section_values(
+        supply.and_then(|node| child_node(node, "TotalSupplies")),
+        "Supply",
+        &["EnergyMW"],
+    );
+    let ontario_demand = demand.and_then(|node| child_node(node, "OntarioDemand"));
+    let forecast_demand = hourly_section_values(
+        ontario_demand.and_then(|node| child_node(node, "ForecastOntDemand")),
+        "Demand",
+        &["EnergyMW"],
+    );
+    let requirements = hourly_section_values(
+        demand.and_then(|node| child_node(node, "TotalRequirements")),
+        "Requirement",
+        &["EnergyMW"],
+    );
+    let excess_capacity_reported = hourly_section_values(
+        demand.and_then(|node| child_node(node, "ExcessCapacities")),
+        "Capacity",
+        &["EnergyMW"],
+    );
+    let excess_energy_reported = hourly_section_values(
+        demand.and_then(|node| child_node(node, "ExcessEnergies")),
+        "Energy",
+        &["EnergyMWhr", "EnergyMW"],
+    );
+    let reserve_holdback = demand.and_then(|node| child_node(node, "GenerationReserveHoldback"));
+    let total_reserve = hourly_section_values(
+        reserve_holdback.and_then(|node| child_node(node, "TotalORReserve")),
+        "ORReserve",
+        &["EnergyMW"],
+    );
+    let ten_minute_reserve = hourly_section_values(
+        reserve_holdback.and_then(|node| child_node(node, "Min10MinOR")),
+        "Min10OR",
+        &["EnergyMW"],
+    );
+    let spinning_reserve = hourly_section_values(
+        reserve_holdback.and_then(|node| child_node(node, "Min10MinSpinOR")),
+        "Min10SpinOR",
+        &["EnergyMW"],
+    );
+    let uncertainty = hourly_section_values(
+        reserve_holdback.and_then(|node| child_node(node, "LoadForecastUncertainties")),
+        "Uncertainty",
+        &["EnergyMW"],
+    );
+
+    let mut rows = Vec::new();
+    for hour in 1..=24u32 {
+        let Some(requirement) = requirements.get(&hour).copied() else {
+            continue;
+        };
+        let demand_mw = forecast_demand.get(&hour).copied();
+        let supply_mw = total_supply.get(&hour).copied();
+        let excess_capacity = excess_capacity_reported
+            .get(&hour)
+            .copied()
+            .or_else(|| supply_mw.map(|supply| supply - requirement));
+        let excess_energy = excess_energy_reported.get(&hour).copied();
+        let Some(timestamp) = ieso_hour_timestamp(&delivery_date, hour) else {
+            continue;
+        };
+        rows.push((
+            hour,
+            timestamp,
+            requirement,
+            demand_mw,
+            supply_mw,
+            excess_capacity,
+            excess_energy,
+        ));
+    }
+    if rows.is_empty() {
+        return vec![];
+    }
+    let demand_values = forecast_demand.values().copied().collect::<Vec<_>>();
+    let (demand_low, demand_high, demand_midpoint, demand_average) = ieso_stats(&demand_values);
+    let (supply_low, supply_high, _, _) = aligned_hourly_stats(&total_supply);
+    let (requirement_low, requirement_high, _, _) = aligned_hourly_stats(&requirements);
+    let tightest = rows
+        .iter()
+        .filter_map(|row| row.5.map(|excess| (row, excess)))
+        .min_by(|(_, left), (_, right)| left.total_cmp(right));
+    let peak_demand = rows
+        .iter()
+        .filter_map(|row| row.3.map(|demand| (row, demand)))
+        .max_by(|(_, left), (_, right)| left.total_cmp(right));
+    let Some((tightest_row, min_excess_capacity)) = tightest else {
+        return vec![];
+    };
+    let reserve_margin_pct =
+        (tightest_row.2 != 0.0).then_some(min_excess_capacity / tightest_row.2 * 100.0);
+    let shortfall_hours = rows
+        .iter()
+        .filter(|row| row.5.is_some_and(|excess| excess < 0.0))
+        .count();
+    let max_demand_ramp = rows
+        .windows(2)
+        .filter(|pair| pair[1].0 == pair[0].0 + 1)
+        .filter_map(|pair| {
+            pair[0]
+                .3
+                .zip(pair[1].3)
+                .map(|(before, after)| after - before)
+        })
+        .reduce(|a, b| if a.abs() >= b.abs() { a } else { b });
+    let adequacy_state = if shortfall_hours > 0 {
+        "capacity-shortfall"
+    } else if min_excess_capacity < 1500.0 {
+        "critical-capacity-cushion"
+    } else if min_excess_capacity < 4000.0 {
+        "tight-capacity-cushion"
+    } else if min_excess_capacity > 8000.0 {
+        "ample-capacity-cushion"
+    } else {
+        "normal-capacity-cushion"
+    };
+    let timestamp = tightest_row.1;
+    let mut system = entity_with_context(
+        format!("ieso-adequacy-{delivery_date}"),
+        plugin_id,
+        context,
+        timestamp,
+        "IESO Ontario Supply Adequacy".to_owned(),
+    );
+    let mut properties = shared_correlation_properties(context);
+    properties.insert("newsCategory".into(), json!("power-markets"));
+    properties.insert("market".into(), json!("IESO supply adequacy"));
+    properties.insert("deliveryDate".into(), json!(delivery_date));
+    properties.insert(
+        "reportCreatedAt".into(),
+        json!(report_created_at.map(|time| time.to_rfc3339())),
+    );
+    properties.insert("adequacyState".into(), json!(adequacy_state));
+    properties.insert("minimumExcessCapacityMw".into(), json!(min_excess_capacity));
+    properties.insert("minimumExcessCapacityHour".into(), json!(tightest_row.0));
+    properties.insert(
+        "minimumExcessCapacityTime".into(),
+        json!(timestamp.to_rfc3339()),
+    );
+    properties.insert("minimumReserveMarginPct".into(), json!(reserve_margin_pct));
+    properties.insert("shortfallHours".into(), json!(shortfall_hours));
+    properties.insert("minimumExcessEnergyMwh".into(), json!(tightest_row.6));
+    properties.insert("tightestHourRequirementMw".into(), json!(tightest_row.2));
+    properties.insert("tightestHourForecastDemandMw".into(), json!(tightest_row.3));
+    properties.insert("tightestHourSupplyMw".into(), json!(tightest_row.4));
+    properties.insert(
+        "tightestHourReserveRequirementMw".into(),
+        json!(total_reserve.get(&tightest_row.0).copied()),
+    );
+    properties.insert(
+        "tightestHourTenMinuteReserveMw".into(),
+        json!(ten_minute_reserve.get(&tightest_row.0).copied()),
+    );
+    properties.insert(
+        "tightestHourSpinningReserveMw".into(),
+        json!(spinning_reserve.get(&tightest_row.0).copied()),
+    );
+    properties.insert(
+        "tightestHourLoadForecastUncertaintyMw".into(),
+        json!(uncertainty.get(&tightest_row.0).copied()),
+    );
+    properties.insert("forecastDemandLowMw".into(), json!(demand_low));
+    properties.insert("forecastDemandHighMw".into(), json!(demand_high));
+    properties.insert("forecastDemandMidpointMw".into(), json!(demand_midpoint));
+    properties.insert("forecastDemandAverageMw".into(), json!(demand_average));
+    properties.insert(
+        "peakDemandMw".into(),
+        json!(peak_demand.map(|(_, demand)| demand)),
+    );
+    properties.insert(
+        "peakDemandTime".into(),
+        json!(peak_demand.map(|(row, _)| row.1.to_rfc3339())),
+    );
+    properties.insert("maxDemandRampMw".into(), json!(max_demand_ramp));
+    properties.insert("supplyLowMw".into(), json!(supply_low));
+    properties.insert("supplyHighMw".into(), json!(supply_high));
+    properties.insert("requirementLowMw".into(), json!(requirement_low));
+    properties.insert("requirementHighMw".into(), json!(requirement_high));
+    properties.insert(
+        "installedCapacityLowMw".into(),
+        json!(capacity.values().copied().reduce(f64::min)),
+    );
+    properties.insert(
+        "installedCapacityHighMw".into(),
+        json!(capacity.values().copied().reduce(f64::max)),
+    );
+    properties.insert("keyLevels".into(), json!([{"type":"demand-low","label":"Forecast demand low","value":demand_low,"unit":"MW"},{"type":"demand-midpoint","label":"Forecast demand midpoint","value":demand_midpoint,"unit":"MW"},{"type":"minimum-capacity-cushion","label":"Minimum excess capacity","value":min_excess_capacity,"unit":"MW"},{"type":"demand-high","label":"Forecast demand high","value":demand_high,"unit":"MW"}]));
+    properties.insert("marketStructureAnalysis".into(), json!({"alias":"MSA","scope":"IESO hourly supply adequacy","trendState":adequacy_state,"supportLevel":demand_low,"resistanceLevel":demand_high,"midpointLevel":demand_midpoint,"capacityCushionMw":min_excess_capacity,"reserveMarginPct":reserve_margin_pct,"interpretation":"Ontario adequacy shows scarcity risk before real-time power prices react. Falling excess capacity, negative cushions, or tight evening ramps can precede power-price volatility, gas burn, and intertie arbitrage."}));
+    properties.insert("timestampMeaning".into(), json!("Entity time is the forecast delivery hour with the smallest excess-capacity cushion. IESO adequacy hours use fixed Eastern Standard Time (UTC-5) throughout the year and are converted to UTC."));
+    properties.insert("locationType".into(), json!("power-system-adequacy"));
+    properties.insert("isEventLocation".into(), json!(false));
+    if let Some(keys) = properties
+        .get("correlationKeys")
+        .and_then(Value::as_array)
+        .cloned()
+    {
+        let mut keys = keys;
+        keys.push(json!("energy:ieso-power"));
+        keys.push(json!("energy:ieso-renewables"));
+        keys.push(json!("market:canada-energy"));
+        keys.push(json!("theme:power-scarcity"));
+        properties.insert("correlationKeys".into(), json!(keys));
+    }
+    system.properties = properties;
+    let mut entities = vec![system];
+
+    if let Some(resources) = supply.and_then(|node| child_node(node, "InternalResources")) {
+        let mut resource_nodes = resources
+            .children()
+            .filter(|node| node.is_element() && node.tag_name().name() == "InternalResource")
+            .collect::<Vec<_>>();
+        resource_nodes.sort_by_key(|node| child_text(*node, "FuelType").unwrap_or_default());
+        for resource in resource_nodes {
+            if entities.len() >= limit {
+                break;
+            }
+            let Some(fuel) = child_text(resource, "FuelType") else {
+                continue;
+            };
+            let capacities = hourly_section_values(
+                child_node(resource, "Capacities"),
+                "Capacity",
+                &["EnergyMW"],
+            );
+            let outages =
+                hourly_section_values(child_node(resource, "Outages"), "Outage", &["EnergyMW"]);
+            let offers = hourly_section_values(
+                child_node(resource, "Offers"),
+                "Offer",
+                &["EnergyMW", "EnergyMWhr"],
+            );
+            let schedules = hourly_section_values(
+                child_node(resource, "Schedules"),
+                "Schedule",
+                &["EnergyMW", "EnergyMWhr"],
+            );
+            let forecasts = hourly_section_values(
+                child_node(resource, "Forecasts"),
+                "Forecast",
+                &["EnergyMW", "EnergyMWhr"],
+            );
+            let forecast_energies = hourly_section_values(
+                child_node(resource, "ForecastEnergies"),
+                "ForecastEnergy",
+                &["EnergyMWhr", "EnergyMW"],
+            );
+            let offer_forecasts = hourly_section_values(
+                child_node(resource, "OfferForecasts"),
+                "OfferForecast",
+                &["EnergyMW", "EnergyMWhr"],
+            );
+            if capacities.is_empty() && outages.is_empty() {
+                continue;
+            }
+            let (capacity_low, capacity_high, _, _) = aligned_hourly_stats(&capacities);
+            let (outage_low, outage_high, _, _) = aligned_hourly_stats(&outages);
+            let outage_ratio = capacity_high
+                .zip(outage_high)
+                .and_then(|(capacity, outage)| (capacity != 0.0).then_some(outage / capacity));
+            let worst_hour = outages
+                .iter()
+                .max_by(|(_, left), (_, right)| left.total_cmp(right))
+                .map(|(hour, _)| *hour)
+                .unwrap_or(tightest_row.0);
+            let available_capacity_low = capacities
+                .iter()
+                .filter_map(|(hour, capacity)| outages.get(hour).map(|outage| capacity - outage))
+                .reduce(f64::min);
+            let fuel_state = if outage_ratio.is_some_and(|ratio| ratio >= 0.5) {
+                "outage-heavy-resource"
+            } else if outage_ratio.is_some_and(|ratio| ratio >= 0.2) {
+                "elevated-resource-outages"
+            } else if available_capacity_low.is_some_and(|available| available <= 0.0) {
+                "fully-unavailable-resource"
+            } else {
+                "normal-resource-adequacy"
+            };
+            let timestamp =
+                ieso_hour_timestamp(&delivery_date, worst_hour).unwrap_or(tightest_row.1);
+            let (location, lat, lon) = ieso_fuel_adequacy_profile(&fuel);
+            let mut entity = entity_with_context(
+                format!("ieso-adequacy-{}-{delivery_date}", slug(&fuel)),
+                plugin_id,
+                context,
+                timestamp,
+                format!("IESO {fuel} Adequacy"),
+            );
+            entity.latitude = lat;
+            entity.longitude = lon;
+            let mut properties = shared_correlation_properties(context);
+            properties.insert("newsCategory".into(), json!("power-generation"));
+            properties.insert("market".into(), json!("IESO fuel supply adequacy"));
+            properties.insert("fuelType".into(), json!(fuel));
+            properties.insert("deliveryDate".into(), json!(delivery_date));
+            properties.insert("adequacyState".into(), json!(fuel_state));
+            properties.insert("capacityLowMw".into(), json!(capacity_low));
+            properties.insert("capacityHighMw".into(), json!(capacity_high));
+            properties.insert("outageLowMw".into(), json!(outage_low));
+            properties.insert("outageHighMw".into(), json!(outage_high));
+            properties.insert("outageRatio".into(), json!(outage_ratio));
+            properties.insert(
+                "availableCapacityLowMw".into(),
+                json!(available_capacity_low),
+            );
+            properties.insert(
+                "offeredLowMw".into(),
+                json!(offers.values().copied().reduce(f64::min)),
+            );
+            properties.insert(
+                "offeredHighMw".into(),
+                json!(offers.values().copied().reduce(f64::max)),
+            );
+            properties.insert(
+                "scheduledLowMw".into(),
+                json!(schedules.values().copied().reduce(f64::min)),
+            );
+            properties.insert(
+                "scheduledHighMw".into(),
+                json!(schedules.values().copied().reduce(f64::max)),
+            );
+            properties.insert(
+                "forecastLowMw".into(),
+                json!(forecasts.values().copied().reduce(f64::min)),
+            );
+            properties.insert(
+                "forecastHighMw".into(),
+                json!(forecasts.values().copied().reduce(f64::max)),
+            );
+            properties.insert(
+                "forecastEnergyLowMwh".into(),
+                json!(forecast_energies.values().copied().reduce(f64::min)),
+            );
+            properties.insert(
+                "forecastEnergyHighMwh".into(),
+                json!(forecast_energies.values().copied().reduce(f64::max)),
+            );
+            properties.insert(
+                "offerForecastLowMw".into(),
+                json!(offer_forecasts.values().copied().reduce(f64::min)),
+            );
+            properties.insert(
+                "offerForecastHighMw".into(),
+                json!(offer_forecasts.values().copied().reduce(f64::max)),
+            );
+            properties.insert("locationName".into(), json!(location));
+            properties.insert("timestampMeaning".into(), json!("Entity time is the delivery hour with the largest reported fuel outage, or the system-tightest hour when no outage series is available."));
+            properties.insert("locationType".into(), json!("power-fuel-adequacy"));
+            properties.insert("isEventLocation".into(), json!(false));
+            if let Some(keys) = properties
+                .get("correlationKeys")
+                .and_then(Value::as_array)
+                .cloned()
+            {
+                let mut keys = keys;
+                keys.push(json!("energy:ieso-power"));
+                keys.push(json!("market:canada-energy"));
+                keys.push(json!("theme:power-scarcity"));
+                keys.push(json!(format!("fuel:{}", slug(&fuel))));
+                properties.insert("correlationKeys".into(), json!(keys));
+            }
+            entity.properties = properties;
+            entities.push(entity);
+        }
+    }
+    entities.truncate(limit);
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1205,6 +1662,37 @@ mod tests {
         assert_eq!(
             entity.properties["forecastState"],
             json!("steep-renewable-ramp")
+        );
+    }
+
+    #[test]
+    fn parses_adequacy_system_cushion_fuel_outages_and_fixed_est() {
+        let xml = br#"<Document><DocBody><DeliveryDate>2026-12-01</DeliveryDate><ForecastSupply><Capacities><Capacity><DeliveryHour>1</DeliveryHour><EnergyMW>30000</EnergyMW></Capacity></Capacities><InternalResources><InternalResource><FuelType>Nuclear</FuelType><Capacities><Capacity><DeliveryHour>1</DeliveryHour><EnergyMW>10000</EnergyMW></Capacity></Capacities><Outages><Outage><DeliveryHour>1</DeliveryHour><EnergyMW>5000</EnergyMW></Outage></Outages></InternalResource></InternalResources><TotalSupplies><Supply><DeliveryHour>1</DeliveryHour><EnergyMW>25000</EnergyMW></Supply><Supply><DeliveryHour>2</DeliveryHour><EnergyMW>24000</EnergyMW></Supply></TotalSupplies></ForecastSupply><ForecastDemand><OntarioDemand><ForecastOntDemand><Demand><DeliveryHour>1</DeliveryHour><EnergyMW>18000</EnergyMW></Demand><Demand><DeliveryHour>2</DeliveryHour><EnergyMW>19000</EnergyMW></Demand></ForecastOntDemand></OntarioDemand><GenerationReserveHoldback><TotalORReserve><ORReserve><DeliveryHour>2</DeliveryHour><EnergyMW>1400</EnergyMW></ORReserve></TotalORReserve></GenerationReserveHoldback><TotalRequirements><Requirement><DeliveryHour>1</DeliveryHour><EnergyMW>20000</EnergyMW></Requirement><Requirement><DeliveryHour>2</DeliveryHour><EnergyMW>22000</EnergyMW></Requirement></TotalRequirements><ExcessCapacities><Capacity><DeliveryHour>1</DeliveryHour><EnergyMW>5000</EnergyMW></Capacity><Capacity><DeliveryHour>2</DeliveryHour><EnergyMW>2000</EnergyMW></Capacity></ExcessCapacities></ForecastDemand></DocBody></Document>"#;
+        let entities = parse_ieso_adequacy(xml, "test", &ctx(), 10);
+        assert_eq!(entities.len(), 2);
+        let system = &entities[0];
+        assert_eq!(
+            system.label.as_deref(),
+            Some("IESO Ontario Supply Adequacy")
+        );
+        assert_eq!(system.timestamp.to_rfc3339(), "2026-12-01T07:00:00+00:00");
+        assert_eq!(system.properties["minimumExcessCapacityMw"], json!(2000.0));
+        assert_eq!(
+            system.properties["adequacyState"],
+            json!("tight-capacity-cushion")
+        );
+        assert_eq!(
+            system.properties["tightestHourReserveRequirementMw"],
+            json!(1400.0)
+        );
+        let nuclear = entities
+            .iter()
+            .find(|entity| entity.properties.get("fuelType") == Some(&json!("Nuclear")))
+            .unwrap();
+        assert_eq!(nuclear.properties["outageHighMw"], json!(5000.0));
+        assert_eq!(
+            nuclear.properties["adequacyState"],
+            json!("outage-heavy-resource")
         );
     }
 

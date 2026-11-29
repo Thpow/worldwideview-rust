@@ -726,6 +726,23 @@ def ieso_variable_generation_forecast_source():
     )
 
 
+def ieso_adequacy_source():
+    return contextualize(
+        manifest(
+            "earth.ieso-supply-adequacy", "IESO Ontario Supply Adequacy",
+            "Official IESO hourly supply-adequacy outlook with forecast demand, total requirements, excess capacity/energy, reserve requirements, fuel capacity and outage risk, scarcity states, key levels, and market-structure analysis for Ontario power trading.",
+            "energy", "https://reports-public.ieso.ca/public/Adequacy3/PUB_Adequacy3.xml", "ieso-adequacy", 900000,
+            "#f97316", 9,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/xml,text/xml,*/*"},
+            homepage="https://reports-public.ieso.ca/public/Adequacy3/",
+            license_name="IESO public market data",
+        ),
+        "IESO system operations", 43.653, -79.383, "power-markets", "energy",
+        ["power", "electricity", "adequacy", "capacity", "reserve-margin", "scarcity", "ontario", "energy-trading"],
+        ["earth.ieso-generation-fuel-mix", "earth.ieso-variable-generation-forecast", "earth.ieso-ontario-zonal-power-prices", "earth.eia-weekly-natural-gas-storage"],
+    )
+
+
 def miso_power_price_source():
     return contextualize(
         manifest(
@@ -1808,6 +1825,7 @@ NEWS_AND_TRADING_SOURCES.append(ieso_fuel_mix_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_intertie_flows_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_rt_intertie_lmp_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_variable_generation_forecast_source())
+NEWS_AND_TRADING_SOURCES.append(ieso_adequacy_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_fuel_mix_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_supply_demand_source())

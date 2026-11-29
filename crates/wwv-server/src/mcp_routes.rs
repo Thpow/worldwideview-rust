@@ -1680,44 +1680,134 @@ async fn mcp_post(
                     ))
                 }
                 "find_nearby_entities" => {
-                    let (Some(lat), Some(lon), Some(radius_km)) = (
-                        args.get("lat").and_then(Value::as_f64),
-                        args.get("lon").and_then(Value::as_f64),
-                        args.get("radiusKm").and_then(Value::as_f64),
-                    ) else {
+                    let origin_plugin = args.get("originPluginId").and_then(Value::as_str);
+                    let origin_entity = args.get("originEntityId").and_then(Value::as_str);
+                    let has_origin = origin_plugin.is_some() || origin_entity.is_some();
+                    if has_origin && (origin_plugin.is_none() || origin_entity.is_none()) {
                         return Ok(text_result(
                             id,
-                            json!({"success":false,"error":"lat, lon, and radiusKm are required"}),
+                            json!({"success":false,"entities":[],"count":0,"error":"originPluginId and originEntityId must be provided together"}),
                         ));
+                    }
+                    if !has_origin
+                        && (args.get("lat").and_then(Value::as_f64).is_none()
+                            || args.get("lon").and_then(Value::as_f64).is_none())
+                    {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":false,"entities":[],"count":0,"error":"A center is required: provide lat + lon or originPluginId + originEntityId"}),
+                        ));
+                    }
+                    let (center_lat, center_lon, origin_label) = if has_origin {
+                        let plugin_id = origin_plugin.unwrap_or_default();
+                        let entity_id = origin_entity.unwrap_or_default();
+                        let found = state
+                            .store
+                            .layer_entities(plugin_id)
+                            .into_iter()
+                            .find(|entity| entity.id == entity_id);
+                        let Some(origin) = found else {
+                            return Ok(text_result(
+                                id,
+                                json!({"success":false,"entities":[],"count":0,"emptyReason":"origin_entity_not_found"}),
+                            ));
+                        };
+                        (
+                            origin.latitude,
+                            origin.longitude,
+                            Some(origin.label.clone()),
+                        )
+                    } else {
+                        (
+                            args.get("lat").and_then(Value::as_f64).unwrap_or(0.0),
+                            args.get("lon").and_then(Value::as_f64).unwrap_or(0.0),
+                            None,
+                        )
                     };
-                    let plugin = args.get("pluginId").and_then(Value::as_str);
+                    let radius_km = args
+                        .get("radiusKm")
+                        .and_then(Value::as_f64)
+                        .unwrap_or(50.0)
+                        .clamp(0.001, 1000.0);
                     let limit = args
                         .get("limit")
                         .and_then(Value::as_u64)
                         .unwrap_or(20)
                         .clamp(1, 100) as usize;
-                    let mut entities = state
-                        .store
-                        .all_entities()
-                        .into_iter()
-                        .filter(|entity| plugin.is_none_or(|p| entity.plugin_id == p))
-                        .filter_map(|entity| {
-                            let dlat = (entity.latitude - lat).to_radians();
-                            let dlon = (entity.longitude - lon).to_radians();
+                    let target_ids: Vec<String> =
+                        match args.get("targetPluginIds").and_then(Value::as_array) {
+                            Some(list) if !list.is_empty() => {
+                                let mut seen = std::collections::HashSet::new();
+                                list.iter()
+                                    .filter_map(Value::as_str)
+                                    .filter(|id| seen.insert((*id).to_owned()))
+                                    .map(str::to_owned)
+                                    .collect()
+                            }
+                            _ => state
+                                .manifests
+                                .iter()
+                                .filter(|manifest| state.store.has_layer(&manifest.id))
+                                .map(|manifest| manifest.id.clone())
+                                .collect(),
+                        };
+                    let inline_filters = match parse_inline_filters(&args) {
+                        Ok(filters) => filters,
+                        Err(error) => return Ok(text_result(id, json!({"error":error}))),
+                    };
+                    let bbox = radius_bbox(center_lat, center_lon, radius_km);
+                    let entity_centered = has_origin;
+                    let mut found: Vec<(f64, wwv_core::GeoEntity)> = Vec::new();
+                    for plugin_id in &target_ids {
+                        for candidate in state
+                            .store
+                            .region(bbox, Some(plugin_id))
+                            .into_iter()
+                            .take(200)
+                        {
+                            if entity_centered
+                                && candidate.plugin_id == origin_plugin.unwrap_or_default()
+                                && candidate.id == origin_entity.unwrap_or_default()
+                            {
+                                continue;
+                            }
+                            if !entity_matches_inline_filters(&candidate, &inline_filters) {
+                                continue;
+                            }
+                            let dlat = (candidate.latitude - center_lat).to_radians();
+                            let dlon = (candidate.longitude - center_lon).to_radians();
                             let a = (dlat / 2.0).sin().powi(2)
-                                + lat.to_radians().cos()
-                                    * entity.latitude.to_radians().cos()
+                                + center_lat.to_radians().cos()
+                                    * candidate.latitude.to_radians().cos()
                                     * (dlon / 2.0).sin().powi(2);
-                            let distance = 6371.0 * 2.0 * a.sqrt().atan2((1.0 - a).sqrt());
-                            (distance <= radius_km).then(|| (distance, entity))
+                            let distance = 2.0 * 6371.0 * a.min(1.0).sqrt().asin();
+                            if distance > radius_km {
+                                continue;
+                            }
+                            found.push((distance, candidate));
+                        }
+                    }
+                    found.sort_by(|a, b| a.0.total_cmp(&b.0));
+                    let rows = found
+                        .into_iter()
+                        .take(limit)
+                        .map(|(distance, entity)| {
+                            let mut row = search_result(&entity);
+                            row["distanceKm"] = json!(distance);
+                            row
                         })
                         .collect::<Vec<_>>();
-                    entities.sort_by(|a, b| a.0.total_cmp(&b.0));
-                    let total = entities.len();
-                    let rows=entities.into_iter().take(limit).map(|(distance,entity)|json!({"id":entity.id,"pluginId":entity.plugin_id,"name":entity.label,"latitude":entity.latitude,"longitude":entity.longitude,"distanceKm":distance})).collect::<Vec<_>>();
+                    let mut center = json!({"latitude":center_lat,"longitude":center_lon});
+                    if entity_centered {
+                        center["originPluginId"] = json!(origin_plugin.unwrap_or_default());
+                        center["originEntityId"] = json!(origin_entity.unwrap_or_default());
+                        if let Some(label) = origin_label {
+                            center["originLabel"] = json!(label);
+                        }
+                    }
                     Ok(text_result(
                         id,
-                        json!({"success":true,"entities":rows,"count":rows.len(),"totalMatches":total}),
+                        json!({"success":true,"center":center,"radiusKm":radius_km,"count":rows.len(),"entities":rows}),
                     ))
                 }
                 "get_globe_context" => {

@@ -8,6 +8,7 @@ use crate::caiso::{
 use crate::cboe::parse_cboe_daily_options_statistics;
 use crate::cftc::{parse_cftc_cot, parse_cftc_socrata};
 use crate::coinbase::parse_coinbase_spot_liquidity;
+use crate::coingecko::parse_coingecko_derivatives_positioning;
 use crate::edgeornot::{parse_edge_crypto_liquidations, parse_edge_funding_arbitrage};
 use crate::elexon::{
     parse_elexon_generation_mix, parse_elexon_market_index, parse_elexon_system_prices,
@@ -1175,6 +1176,20 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 IngestError::Malformed(format!("invalid HTX futures JSON: {error}"))
             })?;
             Ok(parse_htx_futures_positioning(
+                &payload, &plugin_id, &context, limit,
+            ))
+        }));
+    }
+
+    if format == "coingecko-derivatives-positioning" {
+        let context = context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+            "coingecko-derivatives-positioning sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes).map_err(|error| {
+                IngestError::Malformed(format!("invalid CoinGecko derivatives JSON: {error}"))
+            })?;
+            Ok(parse_coingecko_derivatives_positioning(
                 &payload, &plugin_id, &context, limit,
             ))
         }));

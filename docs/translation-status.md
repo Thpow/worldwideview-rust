@@ -432,6 +432,11 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Matched upstream MCP server instructions, resource registrations, and state template reads.
 - Matched upstream MCP input schema field detail for data-query tools.
 
+
+## MCP verification pass (0.292.x series, local commits pending push)
+
+Verified against upstream source and corrected: plugin tool dispatch contracts (validateToolArgs verbatim messages, isError flags, not-active/timeout/enqueue shapes), static plugin catalog DB+filesystem scan, get_plugin_data top-level response contract with capturedAt/truncated/totalMatched, search_entities label-or-id match semantics, region query conditional truncation metadata and empty-store plugin_not_streaming, set_filter unknown-plugin warning, streaming plugin entity-type derivation from property keys, geocode rate-limit constant retryAfterMs, verbatim tool descriptions for all 22 base tools plus per-field schema descriptions, prompt registration descriptions, initialize/capabilities/serverInfo shape, and HTTP gate error shapes (401/403/429). Remaining open surfaces: zod-boundary rejection exactness (needs @modelcontextprotocol/sdk runtime behavior, unavailable), frontend rendering exactness, organization deeper flows.
+
 ## Remaining MCP parity gaps (mapped, not yet implemented)
 
 - ~~Static plugin tools~~ (implemented in 03c394949): upstream `getStaticPluginTools` merges mcpTools declarations from enabled installed plugins (DB) and `public/plugins-local/*/plugin.json` into tools/list even without an active session; dynamic session-catalog tools override same-named static ones. Rust currently only exposes session-catalog tools. Dispatch for inactive static tools returns `{ error: 'Plugin not active in session', reason: 'no_active_session' }` upstream.

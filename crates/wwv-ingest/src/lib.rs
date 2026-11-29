@@ -2,6 +2,7 @@ mod aemo;
 mod caiso;
 pub mod cboe;
 mod cftc;
+mod coinbase;
 mod edgeornot;
 mod elexon;
 mod energy;

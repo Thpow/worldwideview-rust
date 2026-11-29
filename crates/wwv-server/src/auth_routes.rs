@@ -24,7 +24,8 @@ use std::collections::HashMap;
 use uuid::Uuid;
 use wwv_persistence::{
     authenticate_password, create_session_with_metadata, create_user_with_password,
-    delete_session_by_token, get_session_user, hash_password, verify_password,
+    delete_session_by_token, get_session_user, hash_password, hash_password_unchecked,
+    verify_password,
 };
 
 #[derive(Debug, Deserialize)]
@@ -4309,8 +4310,15 @@ async fn admin_set_role(
     {
         return Err(error(
             StatusCode::BAD_REQUEST,
-            "INVALID_ROLE",
-            "Invalid role",
+            "YOU_ARE_NOT_ALLOWED_TO_SET_NON_EXISTENT_VALUE",
+            "You are not allowed to set a non-existent role value",
+        ));
+    }
+    if user_row_by_id(db.pool(), user_id).await.is_none() {
+        return Err(error(
+            StatusCode::NOT_FOUND,
+            "USER_NOT_FOUND",
+            "User not found",
         ));
     }
     let role = roles.join(",");
@@ -4326,7 +4334,14 @@ async fn admin_set_role(
                 &err.to_string(),
             )
         })?;
-    Ok(Json(json!({"user":{"id":user_id,"role":role}})))
+    let Some(row) = user_row_by_id(db.pool(), user_id).await else {
+        return Err(error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "USER_UPDATE_FAILED",
+            "User update failed",
+        ));
+    };
+    Ok(Json(json!({"user":admin_user_json(&row)})))
 }
 
 async fn admin_create_user(
@@ -4338,40 +4353,120 @@ async fn admin_create_user(
     let email = body
         .get("email")
         .and_then(Value::as_str)
-        .unwrap_or_default();
-    let password = body
-        .get("password")
-        .and_then(Value::as_str)
-        .unwrap_or_default();
+        .unwrap_or_default()
+        .trim()
+        .to_lowercase();
     let name = body
         .get("name")
         .and_then(Value::as_str)
-        .unwrap_or_else(|| email.split('@').next().unwrap_or("user"));
-    if email.is_empty() || password.is_empty() {
+        .unwrap_or_default()
+        .trim();
+    if name.is_empty() {
         return Err(error(
             StatusCode::BAD_REQUEST,
-            "INVALID_INPUT",
-            "Email and password are required",
+            "BAD_REQUEST",
+            "name is required",
         ));
     }
-    let user = create_user_with_password(db.pool(), name, email, password)
+    if email.is_empty() || !email.contains('@') || email.starts_with('@') || email.ends_with('@') {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "INVALID_EMAIL",
+            "Invalid email",
+        ));
+    }
+    let exists: bool =
+        sqlx::query_scalar(r#"SELECT EXISTS(SELECT 1 FROM "user" WHERE lower(email)=lower($1))"#)
+            .bind(&email)
+            .fetch_one(db.pool())
+            .await
+            .unwrap_or(false);
+    if exists {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL",
+            "User already exists. Use another email.",
+        ));
+    }
+    let requested_role = body
+        .get("role")
+        .or_else(|| body.get("data").and_then(|data| data.get("role")));
+    let roles = if requested_role.is_some() {
+        parse_invitation_roles(requested_role)
+    } else {
+        vec!["user".to_owned()]
+    };
+    if roles.is_empty()
+        || roles
+            .iter()
+            .any(|role| !matches!(role.as_str(), "admin" | "user"))
+    {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "YOU_ARE_NOT_ALLOWED_TO_SET_NON_EXISTENT_VALUE",
+            "You are not allowed to set a non-existent role value",
+        ));
+    }
+    let user_id = Uuid::new_v4().to_string();
+    let role = roles.join(",");
+    let mut tx = db.pool().begin().await.map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "FAILED_TO_CREATE_USER",
+            &err.to_string(),
+        )
+    })?;
+    sqlx::query(r#"INSERT INTO "user" (id,name,email,role) VALUES ($1,$2,$3,$4)"#)
+        .bind(&user_id)
+        .bind(name)
+        .bind(&email)
+        .bind(&role)
+        .execute(&mut *tx)
         .await
         .map_err(|err| {
             error(
-                StatusCode::BAD_REQUEST,
-                "USER_CREATE_FAILED",
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "FAILED_TO_CREATE_USER",
                 &err.to_string(),
             )
         })?;
-    if let Some(role) = body.get("role").and_then(Value::as_str) {
-        sqlx::query(r#"UPDATE "user" SET role=$1 WHERE id=$2"#)
-            .bind(role)
-            .bind(&user.id)
-            .execute(db.pool())
+    if let Some(password) = body
+        .get("password")
+        .and_then(Value::as_str)
+        .filter(|password| !password.is_empty())
+    {
+        let hash = hash_password_unchecked(password).map_err(|err| {
+            error(
+                StatusCode::BAD_REQUEST,
+                "INVALID_PASSWORD",
+                &err.to_string(),
+            )
+        })?;
+        sqlx::query(r#"INSERT INTO account (id,"userId","accountId","providerId",password) VALUES ($1,$2,$2,'credential',$3)"#)
+            .bind(Uuid::new_v4().to_string())
+            .bind(&user_id)
+            .bind(hash)
+            .execute(&mut *tx)
             .await
-            .ok();
+            .map_err(|err| {
+                error(StatusCode::INTERNAL_SERVER_ERROR, "FAILED_TO_CREATE_USER", &err.to_string())
+            })?;
     }
-    Ok(Json(json!({"user":user})))
+    tx.commit().await.map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "FAILED_TO_CREATE_USER",
+            &err.to_string(),
+        )
+    })?;
+    let Some(row) = user_row_by_id(db.pool(), &user_id).await else {
+        return Err(error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "FAILED_TO_CREATE_USER",
+            "Failed to create user",
+        ));
+    };
+    Ok(Json(json!({"user":admin_user_json(&row)})))
 }
 
 async fn admin_ban_user(

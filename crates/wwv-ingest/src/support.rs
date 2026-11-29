@@ -216,6 +216,18 @@ impl HttpSource {
         let mut combined = String::from(
             r#"<?xml version="1.0" encoding="utf-8"?><rss version="2.0" xmlns:ndaq="http://www.nasdaqtrader.com/"><channel>"#,
         );
+        let pub_time = |item: &str| {
+            item.find("<pubDate>")
+                .and_then(|start| {
+                    let start = start + "<pubDate>".len();
+                    item[start..].find("</pubDate>").and_then(|end| {
+                        DateTime::parse_from_rfc2822(item[start..start + end].trim()).ok()
+                    })
+                })
+                .map(|timestamp| timestamp.timestamp())
+                .unwrap_or(0)
+        };
+        items.sort_by_key(|item| std::cmp::Reverse(pub_time(item)));
         for item in items {
             combined.push_str(&item);
         }

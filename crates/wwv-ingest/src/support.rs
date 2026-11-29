@@ -865,7 +865,7 @@ pub fn parse_timestamp_str(raw: &str) -> Option<DateTime<Utc>> {
     for format in ["%Y-%m-%d", "%b %d, %Y"] {
         if let Ok(date) = NaiveDate::parse_from_str(raw, format) {
             return date
-                .and_hms_opt(0, 0, 0)
+                .and_hms_opt(12, 0, 0)
                 .map(|timestamp| DateTime::from_naive_utc_and_offset(timestamp, Utc));
         }
     }

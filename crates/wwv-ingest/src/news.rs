@@ -284,6 +284,9 @@ mod tests {
             assert_eq!(entities.len(), 1);
             assert_eq!(entities[0].timestamp.year(), 2026);
             assert_eq!(entities[0].timestamp.day(), day);
+            if raw == "Nov 25, 2026" {
+                assert_eq!(entities[0].timestamp.hour(), 12);
+            }
         }
     }
 

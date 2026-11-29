@@ -2481,6 +2481,15 @@ FRED_SERIES_SPECS = [
     ("DEXUSUK", "FRED US Dollar per British Pound", "currencies", "fx", ["GBPUSD", "sterling", "dollar"], ["earth.fred-dtwexbgs", "earth.bank-of-england-news"], "London financial center", 51.507, -0.128),
     ("DEXUSNZ", "FRED US Dollar per New Zealand Dollar", "currencies", "fx", ["NZDUSD", "dollar", "New-Zealand"], ["earth.fred-dtwexbgs", "earth.rnz-newzealand-business"], "Wellington financial center", -41.286, 174.776),
     ("DEXVZUS", "FRED Venezuelan Bolivar per US Dollar", "currencies", "fx", ["USDVES", "Venezuela", "dollar", "crisis"], ["earth.fred-dtwexbgs", "earth.google-news-latin-america-commodities"], "Caracas financial center", 10.481, -66.904),
+    ("AMTMNO", "FRED Manufacturers New Orders", "manufacturing", "macro", ["manufacturing-orders", "industrial-demand", "growth"], ["earth.fred-dgorder", "earth.fred-indpro"]),
+    ("NEWORDER", "FRED Durable Goods New Orders ex Defense", "manufacturing", "macro", ["durable-goods", "new-orders", "capital-goods"], ["earth.fred-dgorder", "earth.fred-amtmno"]),
+    ("INVCMRMT", "FRED Manufacturing and Trade Inventories", "manufacturing", "macro", ["inventories", "supply-chain", "manufacturing"], ["earth.fred-isratio", "earth.fred-indpro"]),
+    ("ISRATIO", "FRED Manufacturing and Trade Inventory Sales Ratio", "manufacturing", "macro", ["inventory-sales-ratio", "supply-chain", "recession"], ["earth.fred-invcmrmt", "earth.fred-amtmno"]),
+    ("IPMAN", "FRED Manufacturing Industrial Production", "manufacturing", "macro", ["manufacturing-production", "industrial-output", "growth"], ["earth.fred-indpro", "earth.fred-tcu"]),
+    ("IPMINE", "FRED Mining Industrial Production", "commodities", "commodities", ["mining-production", "energy-production", "metals"], ["earth.fred-indpro", "earth.miningcom-global-news"]),
+    ("IPUTIL", "FRED Utilities Industrial Production", "utilities", "utilities", ["utility-production", "power-demand", "energy"], ["earth.utilitydive-power-news", "earth.fred-indpro"]),
+    ("IPN213111N", "FRED Oil and Gas Extraction Production", "energy", "energy-commodity", ["oil-production", "gas-production", "energy-output"], ["earth.eia-weekly-petroleum-balance", "earth.rigzone-oilgas-news"], "Houston energy market", 29.76, -95.37),
+    ("IPG3361T3S", "FRED Motor Vehicle and Parts Production", "manufacturing", "industrials", ["vehicle-production", "autos", "manufacturing"], ["earth.electrek-ev-energy-news", "earth.fred-ipman"]),
 ]
 NEWS_AND_TRADING_SOURCES.extend([
     fred_series_source(*spec[:6], **(

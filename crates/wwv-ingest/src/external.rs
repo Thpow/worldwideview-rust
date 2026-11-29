@@ -11,6 +11,7 @@ use crate::cftc::{parse_cftc_cot, parse_cftc_socrata};
 use crate::coinbase::parse_coinbase_spot_liquidity;
 use crate::coingecko::parse_coingecko_derivatives_positioning;
 use crate::crypto_sentiment::parse_crypto_sentiment_positioning;
+use crate::ecb_sdw::parse_ecb_sdw_series;
 use crate::edgeornot::{parse_edge_crypto_liquidations, parse_edge_funding_arbitrage};
 use crate::elexon::{
     parse_elexon_generation_mix, parse_elexon_market_index, parse_elexon_system_prices,
@@ -1414,6 +1415,39 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 .map_err(|error| IngestError::Malformed(error.to_string()))?;
             Ok(parse_worldbank_indicators(
                 &payload, &plugin_id, &context, &spec, limit,
+            ))
+        }));
+    }
+
+    if format == "ecb-sdw-series" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "ecb-sdw-series sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "ecb-sdw-series sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let series_label = metadata
+            .get("seriesLabel")
+            .and_then(Value::as_str)
+            .ok_or_else(|| "ecb-sdw-series sources require seriesLabel".to_owned())?
+            .to_owned();
+        let unit = metadata
+            .get("seriesUnit")
+            .and_then(Value::as_str)
+            .unwrap_or("percent")
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_ecb_sdw_series(
+                &payload,
+                &plugin_id,
+                &context,
+                &series_label,
+                &unit,
+                limit,
             ))
         }));
     }

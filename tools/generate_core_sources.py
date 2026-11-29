@@ -2896,6 +2896,48 @@ NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
     'Official Treasury auction results with bid-to-cover, accepted/tendered demand, yields/prices, key financing levels, MSA, and rates correlations.', 'auction-result', 'v1/accounting/od/auctions_query?sort=-auction_date&page%5Bsize%5D=100',
     ['Treasury', 'auction-results', 'bond-demand', 'rates'], ['earth.treasury-upcoming-auctions', 'earth.keylevels-treasury-tlt'],
 ))
+
+def ecb_sdw_source(id_, name, description, dataflow_key, series_label, keywords,
+                   related_layers, color="#0ea5e9"):
+    url = ("https://data-api.ecb.europa.eu/service/data/" + dataflow_key +
+           "?format=jsondata&lastNObservations=24")
+    source = rss_news_source(
+        id_, name, description, url, "official-rates", "ECB Frankfurt", 50.110, 8.682,
+        "ecb-rates", "euro-sovereign-rates", keywords, related_layers, color=color,
+    )
+    source["dataSource"]["format"] = "ecb-sdw-series"
+    source["dataSource"]["pollInterval"] = 3600000
+    source["rendering"]["maxEntities"] = 20
+    source["x-wwv-source"]["seriesLabel"] = series_label
+    source["x-wwv-source"]["seriesUnit"] = "percent"
+    source["x-wwv-source"]["license"] = "ECB Statistical Data Warehouse public data API; ECB data terms apply"
+    return source
+
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-euro-yield-1y', 'ECB Euro AAA Yield Curve 1Y',
+    'Official ECB euro-area AAA yield-curve 1-year spot rate with moving averages/MSA, momentum, support/resistance, and rates correlations.', 'YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_1Y', 'Euro-area AAA 1Y yield',
+    ['ECB', 'euro-rates', '1Y-yield', 'yield-curve'], ['earth.keylevels-euro-usd', 'earth.polymarket-interest-rate-risk'],
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-euro-yield-2y', 'ECB Euro AAA Yield Curve 2Y',
+    'Official ECB euro-area AAA yield-curve 2-year spot rate with moving averages/MSA, momentum, support/resistance, and front-end rates correlations.', 'YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y', 'Euro-area AAA 2Y yield',
+    ['ECB', 'euro-rates', '2Y-yield', 'yield-curve'], ['earth.ecb-euro-yield-1y', 'earth.keylevels-euro-usd'],
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-euro-yield-5y', 'ECB Euro AAA Yield Curve 5Y',
+    'Official ECB euro-area AAA yield-curve 5-year spot rate with moving averages/MSA, momentum, support/resistance, and belly-curve correlations.', 'YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_5Y', 'Euro-area AAA 5Y yield',
+    ['ECB', 'euro-rates', '5Y-yield', 'yield-curve'], ['earth.ecb-euro-yield-2y', 'earth.ecb-euro-yield-10y'],
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-euro-yield-10y', 'ECB Euro AAA Yield Curve 10Y',
+    'Official ECB euro-area AAA yield-curve 10-year spot rate with moving averages/MSA, momentum, support/resistance, and benchmark-rates correlations.', 'YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y', 'Euro-area AAA 10Y yield',
+    ['ECB', 'euro-rates', '10Y-yield', 'yield-curve'], ['earth.keylevels-euro-usd', 'earth.polymarket-interest-rate-risk'],
+))
+NEWS_AND_TRADING_SOURCES.append(ecb_sdw_source(
+    'earth.ecb-euro-yield-30y', 'ECB Euro AAA Yield Curve 30Y',
+    'Official ECB euro-area AAA yield-curve 30-year spot rate with moving averages/MSA, momentum, support/resistance, and long-end rates correlations.', 'YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_30Y', 'Euro-area AAA 30Y yield',
+    ['ECB', 'euro-rates', '30Y-yield', 'yield-curve'], ['earth.ecb-euro-yield-10y', 'earth.keylevels-realestate-xlre'],
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

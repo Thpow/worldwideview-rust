@@ -64,12 +64,33 @@ impl RateLimiter {
     }
 }
 
-pub fn client_ip(headers: &HeaderMap) -> String {
-    if let Some(override_header) = std::env::var("WWV_TRUSTED_IP_HEADER")
+fn trusted_ip_header() -> Option<String> {
+    std::env::var("WWV_TRUSTED_IP_HEADER")
         .ok()
         .map(|value| value.trim().to_ascii_lowercase())
         .filter(|value| !value.is_empty())
-    {
+}
+
+// Forwarded headers (X-Forwarded-For/X-Real-IP) are only honored when the
+// operator declares a trusted proxy — directly exposed deployments would
+// otherwise let any client spoof its IP and evade rate limits.
+fn behind_trusted_proxy() -> bool {
+    std::env::var("WWV_BEHIND_PROXY").is_ok_and(|value| {
+        matches!(
+            value.trim().to_ascii_lowercase().as_str(),
+            "1" | "true" | "yes"
+        )
+    })
+}
+
+// Whether any operator-declared proxy trust exists — forwarded headers are
+// only honored when this is true. Shared with session-metadata reporting.
+pub(crate) fn forwarded_headers_trusted() -> bool {
+    trusted_ip_header().is_some() || behind_trusted_proxy()
+}
+
+pub fn client_ip(headers: &HeaderMap, peer: Option<std::net::SocketAddr>) -> String {
+    if let Some(override_header) = trusted_ip_header() {
         if let Some(value) = headers
             .get(&override_header)
             .and_then(|value| value.to_str().ok())
@@ -79,26 +100,31 @@ pub fn client_ip(headers: &HeaderMap) -> String {
             return value.to_owned();
         }
     }
-    if let Some(value) = headers
-        .get("x-forwarded-for")
-        .and_then(|value| value.to_str().ok())
-    {
-        if let Some(rightmost) = value
-            .split(',')
-            .next_back()
-            .map(str::trim)
-            .filter(|ip| !ip.is_empty())
+    if behind_trusted_proxy() {
+        if let Some(value) = headers
+            .get("x-forwarded-for")
+            .and_then(|value| value.to_str().ok())
         {
-            return rightmost.to_owned();
+            if let Some(rightmost) = value
+                .split(',')
+                .next_back()
+                .map(str::trim)
+                .filter(|ip| !ip.is_empty())
+            {
+                return rightmost.to_owned();
+            }
+        }
+        if let Some(value) = headers
+            .get("x-real-ip")
+            .and_then(|value| value.to_str().ok())
+            .map(str::trim)
+            .filter(|value| !value.is_empty())
+        {
+            return value.to_owned();
         }
     }
-    headers
-        .get("x-real-ip")
-        .and_then(|value| value.to_str().ok())
-        .map(str::trim)
-        .filter(|value| !value.is_empty())
-        .unwrap_or("unknown")
-        .to_owned()
+    peer.map(|peer| peer.ip().to_string())
+        .unwrap_or_else(|| "unknown".to_owned())
 }
 
 pub async fn enforce_rate_limit(
@@ -106,7 +132,11 @@ pub async fn enforce_rate_limit(
     request: Request,
     next: Next,
 ) -> Response {
-    if let Some(response) = limiter.check(&client_ip(request.headers())) {
+    let peer = request
+        .extensions()
+        .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
+        .map(|info| info.0);
+    if let Some(response) = limiter.check(&client_ip(request.headers(), peer)) {
         return response;
     }
     next.run(request).await
@@ -168,13 +198,47 @@ mod tests {
         assert!(limiter.check("ip-2").is_none());
     }
 
+    static ENV_LOCK: Mutex<()> = Mutex::new(());
+
     #[test]
     fn client_ip_uses_rightmost_forwarded_ip() {
+        let _lock = ENV_LOCK.lock().expect("env lock");
+        let saved = std::env::var("WWV_BEHIND_PROXY").ok();
+        std::env::set_var("WWV_BEHIND_PROXY", "1");
+
         let mut headers = HeaderMap::new();
         headers.insert(
             "x-forwarded-for",
             axum::http::HeaderValue::from_static("1.2.3.4, 5.6.7.8"),
         );
-        assert_eq!(client_ip(&headers), "5.6.7.8");
+        assert_eq!(client_ip(&headers, None), "5.6.7.8");
+
+        match saved {
+            Some(value) => std::env::set_var("WWV_BEHIND_PROXY", value),
+            None => std::env::remove_var("WWV_BEHIND_PROXY"),
+        }
+    }
+
+    #[test]
+    fn client_ip_ignores_forwarded_headers_without_trusted_proxy() {
+        let _lock = ENV_LOCK.lock().expect("env lock");
+        let saved = std::env::var("WWV_BEHIND_PROXY").ok();
+        std::env::remove_var("WWV_BEHIND_PROXY");
+        std::env::remove_var("WWV_TRUSTED_IP_HEADER");
+
+        let mut headers = HeaderMap::new();
+        headers.insert(
+            "x-forwarded-for",
+            axum::http::HeaderValue::from_static("9.9.9.9"),
+        );
+        headers.insert("x-real-ip", axum::http::HeaderValue::from_static("8.8.8.8"));
+        let peer = "203.0.113.7:1234".parse().unwrap();
+        assert_eq!(client_ip(&headers, Some(peer)), "203.0.113.7");
+        assert_eq!(client_ip(&headers, None), "unknown");
+
+        match saved {
+            Some(value) => std::env::set_var("WWV_BEHIND_PROXY", value),
+            None => std::env::remove_var("WWV_BEHIND_PROXY"),
+        }
     }
 }

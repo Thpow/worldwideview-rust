@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.paymentsdive.com/feeds/news/"
+  },
+  "description": "payments, card networks, fintech, merchant acquiring and digital-transaction news",
+  "format": "declarative",
+  "id": "earth.paymentsdive-payments-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Payments Dive Payments News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Washington DC payments media",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "financials",
+    "correlationKeywords": [
+      "payments",
+      "fintech",
+      "cards",
+      "merchant-acquiring"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.paymentsdive.com/feeds",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.bankingdive-banking-news",
+      "earth.federal-register-digital-assets"
+    ],
+    "theme": "payments-fintech",
+    "updateStrategy": "poll"
+  }
+}

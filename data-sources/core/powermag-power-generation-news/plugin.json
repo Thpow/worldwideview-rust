@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.powermag.com/feed/"
+  },
+  "description": "power-generation, grid, nuclear, gas, coal, renewables and plant-operations news",
+  "format": "declarative",
+  "id": "earth.powermag-power-generation-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Power Magazine Generation News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York power-market media",
+    "anchorLatitude": 40.713,
+    "anchorLongitude": -74.006,
+    "assetClass": "utilities",
+    "correlationKeywords": [
+      "power-generation",
+      "grid",
+      "nuclear",
+      "natural-gas"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.powermag.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.utilitydive-power-news",
+      "earth.federal-register-nrc"
+    ],
+    "theme": "power-generation",
+    "updateStrategy": "poll"
+  }
+}

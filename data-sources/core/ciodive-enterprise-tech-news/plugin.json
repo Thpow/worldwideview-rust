@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "technology",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.ciodive.com/feeds/news/"
+  },
+  "description": "enterprise technology, cloud, AI adoption, IT spending and digital-transformation news",
+  "format": "declarative",
+  "id": "earth.ciodive-enterprise-tech-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "technology",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "CIO Dive Enterprise Technology News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Washington DC technology media",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "technology",
+    "correlationKeywords": [
+      "CIO",
+      "cloud",
+      "AI",
+      "IT-spending"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.ciodive.com/feeds",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.mittechreview-ai-news",
+      "earth.google-news-cyber-infrastructure"
+    ],
+    "theme": "enterprise-technology",
+    "updateStrategy": "poll"
+  }
+}

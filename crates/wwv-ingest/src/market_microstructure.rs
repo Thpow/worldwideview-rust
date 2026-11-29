@@ -1093,7 +1093,10 @@ pub fn parse_deribit_futures_term_structure(
                 DateTime::<Utc>::from_naive_utc_and_offset(expiry_settlement, Utc)
                     .signed_duration_since(timestamp)
                     .num_seconds();
-            let days = (seconds_to_expiry.max(3600) as f64) / 86400.0;
+            if seconds_to_expiry <= 0 {
+                return None;
+            }
+            let days = seconds_to_expiry as f64 / 86400.0;
             let basis = mark - spot_reference;
             let basis_pct = basis / spot_reference * 100.0;
             let annualized_basis_pct = (days > 0.0).then_some(basis_pct * 365.0 / days);

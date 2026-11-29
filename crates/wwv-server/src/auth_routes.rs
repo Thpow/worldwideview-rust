@@ -60,6 +60,20 @@ fn validation_error(messages: Vec<String>) -> (StatusCode, Json<Value>) {
     )
 }
 
+fn admin_role_union_issue(object: &serde_json::Map<String, Value>, issues: &mut Vec<String>) {
+    if let Some(role) = object.get("role") {
+        let valid = role.is_string()
+            || role
+                .as_array()
+                .is_some_and(|items| items.iter().all(Value::is_string));
+        if !valid {
+            issues.push("[body.role] Invalid input".to_owned());
+        }
+    } else {
+        issues.push("[body.role] Invalid input".to_owned());
+    }
+}
+
 fn js_coerce_number(text: &str) -> Option<f64> {
     let trimmed = text.trim();
     if trimmed.is_empty() {
@@ -5344,6 +5358,12 @@ async fn admin_set_role(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    admin_role_union_issue(object, &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let (_, db) = require_admin_user(&state, &headers).await?;
     let Some(user_id) = body.get("userId").and_then(Value::as_str) else {
         return Err(error(
@@ -5399,6 +5419,31 @@ async fn admin_create_user(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    required_string_field(object, "email", &mut issues);
+    optional_string(object, "password", &mut issues);
+    required_string_field(object, "name", &mut issues);
+    if let Some(role) = object.get("role") {
+        let valid = role.is_string()
+            || role
+                .as_array()
+                .is_some_and(|items| items.iter().all(Value::is_string));
+        if !valid {
+            issues.push("[body.role] Invalid input".to_owned());
+        }
+    }
+    if let Some(data) = object.get("data") {
+        if !data.is_object() {
+            issues.push(format!(
+                "[body.data] Invalid input: expected record, received {}",
+                zod_type(data)
+            ));
+        }
+    }
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let (_, db) = require_admin_user(&state, &headers).await?;
     let email = body
         .get("email")
@@ -5524,6 +5569,21 @@ async fn admin_ban_user(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    match object.get("data") {
+        Some(Value::Object(_)) => {}
+        Some(value) => issues.push(format!(
+            "[body.data] Invalid input: expected record, received {}",
+            zod_type(value)
+        )),
+        None => {
+            issues.push("[body.data] Invalid input: expected record, received undefined".to_owned())
+        }
+    }
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let (actor_id, db) = require_admin_user(&state, &headers).await?;
     let user_id = body
         .get("userId")
@@ -5606,6 +5666,27 @@ async fn admin_unban_user(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    match object.get("newPassword") {
+        Some(Value::String(text)) if !text.is_empty() => {}
+        Some(Value::String(_)) => {
+            issues.push("[body.newPassword] newPassword cannot be empty".to_owned())
+        }
+        Some(value) => issues.push(format!(
+            "[body.newPassword] Invalid input: expected string, received {}",
+            zod_type(value)
+        )),
+        None => issues.push(
+            "[body.newPassword] Invalid input: expected string, received undefined".to_owned(),
+        ),
+    }
+    if object.get("userId").is_some_and(|v| v.as_str() == Some("")) {
+        issues.push("[body.userId] userId cannot be empty".to_owned());
+    }
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let (_, db) = require_admin_user(&state, &headers).await?;
     let user_id = body
         .get("userId")
@@ -5665,6 +5746,12 @@ async fn admin_revoke_user_session(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    required_string_field(object, "sessionToken", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let (_, db) = require_admin_user(&state, &headers).await?;
     let Some(token) = body.get("sessionToken").and_then(Value::as_str) else {
         return Err(error(
@@ -5717,6 +5804,20 @@ async fn admin_remove_user(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    optional_string(object, "banReason", &mut issues);
+    if let Some(value) = object.get("banExpiresIn") {
+        if !value.is_number() {
+            issues.push(format!(
+                "[body.banExpiresIn] Invalid input: expected number, received {}",
+                zod_type(value)
+            ));
+        }
+    }
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let (actor_id, db) = require_admin_user(&state, &headers).await?;
     let Some(user_id) = body.get("userId").and_then(Value::as_str) else {
         return Err(error(

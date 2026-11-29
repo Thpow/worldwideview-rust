@@ -2709,6 +2709,14 @@ NEWS_AND_TRADING_SOURCES.extend([
     for series,name,keyword in JOLTS_SEPARATIONS_SPECS
 ])
 
+JOLTS_LAYOFFS_SPECS = [
+    ("JTULDL","FRED Total Nonfarm Layoffs and Discharges NSA","layoffs-discharges"),("JTU1000LDL","FRED Total Private Layoffs and Discharges NSA","private-layoffs"),("JTU2300LDL","FRED Construction Layoffs and Discharges NSA","construction-layoffs"),("JTU3000LDL","FRED Manufacturing Layoffs and Discharges NSA","manufacturing-layoffs"),("JTU3200LDL","FRED Durable Goods Manufacturing Layoffs and Discharges NSA","durable-goods-layoffs"),("JTU4000LDL","FRED Trade Transportation Utilities Layoffs and Discharges NSA","trade-transportation-utilities-layoffs"),("JTU4400LDL","FRED Retail Trade Layoffs and Discharges NSA","retail-layoffs"),("JTU540099LDL","FRED Professional Business Services Layoffs and Discharges NSA","professional-services-layoffs"),("JTU6000LDL","FRED Private Education Health Services Layoffs and Discharges NSA","education-health-layoffs"),("JTU6200LDL","FRED Health Care Social Assistance Layoffs and Discharges NSA","healthcare-layoffs"),("JTU7000LDL","FRED Leisure Hospitality Layoffs and Discharges NSA","leisure-hospitality-layoffs"),("JTU7100LDL","FRED Arts Entertainment Recreation Layoffs and Discharges NSA","arts-entertainment-recreation-layoffs"),("JTU7200LDL","FRED Accommodation Food Services Layoffs and Discharges NSA","accommodation-food-layoffs"),("JTU9000LDL","FRED Government Layoffs and Discharges NSA","government-layoffs"),
+]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(series,name,"labor","macro",[keyword,"labor-market","jolts","layoffs","labor-turnover"],["earth.fred-jtstsl","earth.fred-jtsqul","earth.fred-unrate"],color="#fef2f2")
+    for series,name,keyword in JOLTS_LAYOFFS_SPECS
+])
+
 REGIONAL_DEPTH_NEWS_SOURCES = [
     rss_news_source("earth.dw-world-news", "DW World News", "Deutsche Welle world headlines geocoded from explicit place mentions for European-perspective geopolitical and macro risk coverage.", "https://rss.dw.com/rdf/rss-en-world", "intelligence", "Berlin media center", 52.520, 13.405, "world-news", "macro-political-risk", ["world-news", "Europe", "geopolitics"], ["earth.bbc-world-news", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.dw-business-news", "DW Business News", "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.", "https://rss.dw.com/rdf/rss-en-bus", "economic", "Berlin financial media center", 52.520, 13.405, "business-news", "multi-asset", ["business", "Europe", "trade", "energy"], ["earth.ecb-press", "earth.google-news-europe-markets"]),

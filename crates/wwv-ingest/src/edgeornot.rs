@@ -42,15 +42,18 @@ fn base_properties(context: &SourceContext, category: &str) -> serde_json::Map<S
         json!("Data: Edge or Not — https://edgeornot.com"),
     );
     properties.insert("licenseName".into(), json!("CC BY 4.0"));
-    properties.insert(
-        "relatedLayers".into(),
-        json!([
-            "earth.deribit-bitcoin-perpetual",
-            "earth.deribit-ethereum-perpetual",
-            "earth.kraken-crypto-perpetuals",
-            "earth.okx-crypto-swap-liquidity"
-        ]),
-    );
+    let mut related_layers = context.related_layers.clone();
+    for layer in [
+        "earth.deribit-bitcoin-perpetual",
+        "earth.deribit-ethereum-perpetual",
+        "earth.kraken-crypto-perpetuals",
+        "earth.okx-crypto-swap-liquidity",
+    ] {
+        if !related_layers.iter().any(|existing| existing == layer) {
+            related_layers.push(layer.to_owned());
+        }
+    }
+    properties.insert("relatedLayers".into(), json!(related_layers));
     properties
 }
 

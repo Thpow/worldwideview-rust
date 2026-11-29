@@ -10339,6 +10339,9 @@ fn apply_globe_command(state: Rc<RefCell<FrontendState>>, command: &Value) {
                 sync_dynamic_plugin_stream(&state, layer);
                 if enabled {
                     trigger_dynamic_plugin_fetch(state.clone(), layer.to_owned());
+                    subscribe_main_stream_layer(layer);
+                } else {
+                    unsubscribe_main_stream_layer(layer);
                 }
                 sync(&state);
             }
@@ -10502,17 +10505,25 @@ fn apply_stream_event(state: Rc<RefCell<FrontendState>>, event: Value) {
     }
 }
 
-fn subscribe_main_stream_layer(plugin_id: &str) {
+fn send_main_stream_layer_action(plugin_id: &str, action: &str) {
     MAIN_STREAM_SOCKET.with(|slot| {
         let borrowed = slot.borrow();
         let Some(socket) = borrowed.as_ref() else {
             return;
         };
         if socket.ready_state() == web_sys::WebSocket::OPEN {
-            let frame = serde_json::json!({"action":"subscribe","pluginId":plugin_id}).to_string();
+            let frame = serde_json::json!({"action":action,"pluginId":plugin_id}).to_string();
             socket.send_with_str(&frame).ok();
         }
     });
+}
+
+fn subscribe_main_stream_layer(plugin_id: &str) {
+    send_main_stream_layer_action(plugin_id, "subscribe");
+}
+
+fn unsubscribe_main_stream_layer(plugin_id: &str) {
+    send_main_stream_layer_action(plugin_id, "unsubscribe");
 }
 
 fn subscribe_active_main_stream_layers(state: &Rc<RefCell<FrontendState>>) {
@@ -11486,6 +11497,8 @@ pub fn start() {
                     if !enabled {
                         trigger_dynamic_plugin_fetch(click_state.clone(), plugin_id.clone());
                         subscribe_main_stream_layer(&plugin_id);
+                    } else {
+                        unsubscribe_main_stream_layer(&plugin_id);
                     }
                     sync(&click_state);
                     return;

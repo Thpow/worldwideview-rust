@@ -562,12 +562,16 @@ async fn public_config_js(
         .ok()
         .and_then(|value| value.parse::<usize>().ok())
         .unwrap_or(200);
-    let active_source_count = catalog_ids(&state, "activeIds").len()
-        + state
+    let mut active_source_ids = catalog_ids(&state, "activeIds");
+    active_source_ids.extend(
+        state
             .activated_source_ids
             .read()
             .expect("activated sources poisoned")
-            .len();
+            .iter()
+            .cloned(),
+    );
+    let active_source_count = active_source_ids.len();
     let auto_enable_active_sources =
         configured_auto_enable.unwrap_or(active_source_count <= auto_enable_limit);
     let engine_config = json!({
@@ -579,7 +583,8 @@ async fn public_config_js(
         "autoEnableActiveSources": auto_enable_active_sources,
         "defaultEntityBudget": std::env::var("WWV_DEFAULT_LAYER_ENTITY_BUDGET").ok().and_then(|v| v.parse::<u32>().ok()).unwrap_or(5_000),
         "streamInitialEntityCap": std::env::var("WWV_STREAM_INITIAL_ENTITY_CAP").ok().and_then(|v| v.parse::<u32>().ok()).unwrap_or(5_000),
-        "compactManifestCatalog": std::env::var("WWV_COMPACT_MANIFEST_CATALOG").ok().as_deref() == Some("true"),
+        "compactManifestCatalog": std::env::var("WWV_COMPACT_MANIFEST_CATALOG")
+            .is_ok_and(|value| matches!(value.as_str(), "true" | "1" | "yes")),
     });
     let bing_config = json!({
         "key": std::env::var("NEXT_PUBLIC_BING_MAPS_KEY").ok().filter(|value| !value.is_empty()),

@@ -44,6 +44,7 @@ mod miso_regional_transfer;
 mod miso_renewables;
 mod miso_reserve_margin;
 mod nasdaq;
+mod ndbc_realtime;
 pub mod news;
 mod news_geo;
 mod noaa_coops;

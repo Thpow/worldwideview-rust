@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "ndbc-realtime",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://www.ndbc.noaa.gov/data/realtime2/46071.txt"
+  },
+  "description": "Live NOAA buoy 46071 wind, gust, wave, pressure, air-temperature and sea-temperature observations at WESTERN ALEUTIANS - 14NM SOUTH OF AMCHITKA IS, AK for offshore energy, shipping, port-approach, hurricane, fisheries and insurance-risk correlation.",
+  "format": "declarative",
+  "id": "earth.ndbc-46071-marine",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NOAA NDBC Western Aleutians - 14NM SOUTH OF Amchitka IS, AK Marine Conditions",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "WESTERN ALEUTIANS - 14NM SOUTH OF AMCHITKA IS, AK",
+    "anchorLatitude": 51.035,
+    "anchorLongitude": 179.808,
+    "assetClass": "shipping",
+    "correlationKeywords": [
+      "marine-weather",
+      "offshore-energy",
+      "shipping",
+      "hurricane",
+      "sea-state"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.ndbc.noaa.gov/",
+    "license": "NOAA public data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.noaa-ndbc-buoys",
+      "earth.noaa-nws-active-alerts",
+      "earth.marinelink-shipping-news",
+      "earth.digitraffic-ais-vessels"
+    ],
+    "stationId": "46071",
+    "theme": "marine-weather",
+    "updateStrategy": "poll"
+  }
+}

@@ -65,6 +65,7 @@ use crate::miso_regional_transfer::parse_miso_regional_transfer;
 use crate::miso_renewables::parse_miso_renewables;
 use crate::miso_reserve_margin::parse_miso_reserve_margin;
 use crate::nasdaq::{parse_nasdaq_calendar, parse_nasdaq_trader_rss};
+use crate::ndbc_realtime::parse_ndbc_realtime;
 use crate::news::parse_news_rss;
 use crate::noaa_coops::parse_noaa_coops;
 use crate::nyfed::{
@@ -1517,6 +1518,31 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 &context,
                 &dataset_kind,
                 limit,
+            ))
+        }));
+    }
+
+    if format == "ndbc-realtime" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "ndbc-realtime sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "ndbc-realtime sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let station_id = metadata
+            .get("stationId")
+            .and_then(Value::as_str)
+            .unwrap_or("unknown")
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let text = decode_xml_bytes(bytes);
+            Ok(parse_ndbc_realtime(
+                &text,
+                &plugin_id,
+                &context,
+                &station_id,
             ))
         }));
     }

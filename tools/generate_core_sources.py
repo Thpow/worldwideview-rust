@@ -4519,6 +4519,95 @@ for slug, station, anchor_label, latitude, longitude, water_layer, valid_product
             dataset_kind=dataset_kind, product=product,
         ))
 
+
+
+def ndbc_realtime_source(station, latitude, longitude, anchor_label):
+    source=contextualize(
+        manifest(f"earth.ndbc-{station}-marine", f"NOAA NDBC {anchor_label} Marine Conditions",
+            f"Live NOAA buoy {station} wind, gust, wave, pressure, air-temperature and sea-temperature observations at {anchor_label} for offshore energy, shipping, port-approach, hurricane, fisheries and insurance-risk correlation.",
+            "maritime", f"https://www.ndbc.noaa.gov/data/realtime2/{station}.txt", "ndbc-realtime", 300000, "#0284c7", 1,
+            homepage="https://www.ndbc.noaa.gov/", license_name="NOAA public data"),
+        anchor_label, latitude, longitude, "marine-weather", "shipping",
+        ["marine-weather", "offshore-energy", "shipping", "hurricane", "sea-state"],
+        ["earth.noaa-ndbc-buoys", "earth.noaa-nws-active-alerts", "earth.marinelink-shipping-news", "earth.digitraffic-ais-vessels"],
+    )
+    source["x-wwv-source"]["stationId"] = station
+    return source
+
+NDBC_REALTIME_STATIONS = [
+    ('42001', 25.922, -89.638, 'MID GULF - 180 nm South of Southwest Pass, LA'),
+    ('42002', 25.95, -93.78, 'WEST GULF - 207 NM East of Brownsville, TX'),
+    ('42035', 29.235, -94.41, 'GALVESTON,TX - 22 NM East of Galveston, TX'),
+    ('42036', 28.5, -84.505, 'WEST TAMPA - 112 NM WNW of Tampa, FL'),
+    ('42039', 28.768, -86.024, 'PENSACOLA - 115NM SSE of Pensacola, FL'),
+    ('46026', 37.75, -122.838, 'SAN FRANCISCO - 18NM West of San Francisco, CA'),
+    ('51001', 24.475, -162.03, 'NORTHWESTERN HAWAII ONE - 188 NM NW of Kauai Island, HI'),
+    ('44009', 38.46, -74.692, 'DELAWARE BAY 26 NM Southeast of Cape May, NJ'),
+    ('44025', 40.258, -73.175, 'LONG ISLAND - 30 NM South of Islip, NY'),
+    ('44065', 40.368, -73.701, 'New York Harbor Entrance - 15 NM SE of Breezy Point , NY'),
+    ('46042', 36.787, -122.408, 'MONTEREY - 27NM WNW of Monterey, CA'),
+    ('46059', 38.067, -129.895, 'WEST CALIFORNIA - 357NM West of San Francisco, CA'),
+    ('46069', 33.657, -120.227, 'SOUTH SANTA ROSA - 14 NM SW of Santa Rosa Island, CA'),
+    ('41004', 32.502, -79.099, 'EDISTO - 41 NM Southeast of Charleston, SC'),
+    ('41008', 31.4, -80.866, 'GRAYS REEF - 40 NM Southeast of Savannah, GA'),
+    ('41009', 28.508, -80.185, 'CANAVERAL 20 NM East of Cape Canaveral, FL'),
+    ('41010', 28.86, -78.478, 'CANAVERAL EAST - 120NM East of Cape Canaveral'),
+    ('41013', 33.436, -77.764, 'Frying Pan Shoals, NC'),
+    ('41025', 35.026, -75.38, 'Diamond Shoals, NC'),
+    ('41044', 21.582, -58.63, 'NE ST MARTIN - 330 NM NE St Martin Is'),
+    ('41046', 23.84, -68.34, 'EAST BAHAMAS - 335 NM East of San Salvador Is, Bahamas'),
+    ('41047', 27.557, -71.48, 'NE BAHAMAS - 350 NM ENE of Nassau, Bahamas'),
+    ('41048', 31.878, -69.722, 'WEST BERMUDA - 240 NM West of Bermuda'),
+    ('41049', 27.505, -62.271, 'SOUTH BERMUDA - 300 NM SSE of Bermuda'),
+    ('42055', 22.14, -94.112, 'BAY OF CAMPECHE - 214 NM NE of Veracruz, MX'),
+    ('42056', 19.82, -84.98, 'Yucatan Basin - 120 NM ESE of Cozumel, MX'),
+    ('42057', 16.975, -81.578, 'Western Caribbean - 195 NM WSW of Negril, Jamaica'),
+    ('42058', 14.114, -75.949, 'Central Caribbean - 210 NM SSE of Kingston, Jamaica'),
+    ('42060', 16.428, -63.21, 'Caribbean Valley - 63 NM WSW of Montserrat'),
+    ('46001', 56.296, -148.027, 'WESTERN GULF OF ALASKA - 175NM SE of Kodiak, AK'),
+    ('46002', 42.56, -130.523, 'WEST OREGON - 275NM West of Coos Bay, OR'),
+    ('46005', 46.147, -131.077, 'WEST WASHINGTON - 300NM West of Aberdeen, WA'),
+    ('46006', 40.73, -137.42, 'SOUTHEAST PAPA - 600NM West of Eureka, CA'),
+    ('46011', 34.937, -120.999, 'SANTA MARIA - 21NM NW of Point Arguello, CA'),
+    ('46015', 42.754, -124.839, 'PORT ORFORD - 15 NM West of Port Orford, OR'),
+    ('46022', 40.716, -124.54, 'EEL RIVER - 17NM WSW of Eureka, CA'),
+    ('46025', 33.765, -119.077, 'Santa Monica Basin - 33NM WSW of Santa Monica, CA'),
+    ('46028', 35.763, -121.9, 'CAPE SAN MARTIN - 55NM West NW of Morro Bay, CA'),
+    ('46035', 57.034, -177.468, 'CENTRAL BERING SEA - 310 NM North of Adak, AK'),
+    ('46047', 32.418, -119.535, 'TANNER BANK - 121 NM West of San Diego, CA'),
+    ('46050', 44.679, -124.535, 'STONEWALL BANK - 20NM West of Newport, OR'),
+    ('46053', 34.246, -119.842, 'EAST SANTA BARBARA - 12NM Southwest of Santa Barbara, CA'),
+    ('46054', 34.274, -120.468, 'WEST SANTA BARBARA 38 NM West of Santa Barbara, CA'),
+    ('46060', 60.571, -146.795, 'WEST ORCA BAY - 8NM NW of Hinchinbrook Is., AK'),
+    ('46061', 60.231, -146.84, 'Seal Rocks - Between Montague and Hinchinbrook Islands, AK'),
+    ('46066', 52.776, -154.992, 'SOUTH KODIAK - 310NM SSW of Kodiak, AK'),
+    ('46070', 55.048, 175.246, 'SOUTHWEST BERING SEA - 142NM NNE OF ATTU IS, AK'),
+    ('46071', 51.035, 179.808, 'WESTERN ALEUTIANS - 14NM SOUTH OF AMCHITKA IS, AK'),
+    ('46072', 51.645, -172.145, 'CENTRAL ALEUTIANS 230 NM SW Dutch Harbor'),
+    ('46073', 54.985, -171.874, 'SOUTHEAST BERING SEA - 205 NM WNW of Dutch Harbor, AK'),
+    ('46075', 53.93, -160.763, 'SHUMAGIN ISLANDS - 85NM South of Sand Point, AK'),
+    ('46076', 59.508, -148.005, 'CAPE CLEARE - 17 NM South of Montague Is, AK'),
+    ('46077', 57.869, -154.211, 'SHELIKOF STRAIT, AK'),
+    ('46078', 55.561, -152.599, 'ALBATROSS BANK - 104NM South of Kodiak Is., AK'),
+    ('46080', 57.91, -150.129, 'PORTLOCK BANK - 76 NM ENE of Kodiak, AK'),
+    ('46081', 60.802, -148.283, 'Western Prince William Sound'),
+    ('46082', 59.67, -143.353, 'Cape Suckling - 35 NM SE of Kayak Is, AK'),
+    ('46083', 58.276, -138.024, 'FAIRWEATHER GROUND - 105 NM West of Juneau, AK'),
+    ('46084', 56.614, -136.04, 'CAPE EDGECUMBE - 25NM SSW of Cape Edgecumbe, AK'),
+    ('46085', 55.84, -142.895, 'CENTRAL GULF OF ALASKA - 265NM West of Cape Ommaney, AK'),
+    ('46086', 32.504, -118.029, 'SAN CLEMENTE BASIN - 27NM SE Of San Clemente Is, CA'),
+    ('46087', 48.493, -124.727, 'Neah Bay - 6 NM North of Cape Flattery, WA (Traffic Separation Lighted Buoy)'),
+    ('46088', 48.332, -123.179, 'NEW DUNGENESS - 17 NM NE of Port Angeles, WA'),
+    ('46089', 45.928, -125.815, 'TILLAMOOK, OR - 85 NM WNW of Tillamook, OR'),
+    ('51000', 23.534, -153.752, 'NORTHERN HAWAII ONE - 245NM NE of Honolulu HI'),
+    ('51002', 17.07, -157.755, 'SOUTHWEST HAWAII - 215NM SSW of Hilo, HI'),
+    ('51003', 19.151, -160.617, 'WESTERN HAWAII - 205 NM SW of Honolulu, HI'),
+    ('51004', 17.504, -152.197, 'SOUTHEAST HAWAII - 205 NM Southeast of Hilo, HI'),
+    ('51101', 24.34, -162.073, 'NORTHWESTERN HAWAII TWO - 186 NM NW of Kauai Is., HI')
+]
+for station, latitude, longitude, anchor_label in NDBC_REALTIME_STATIONS:
+    NEWS_AND_TRADING_SOURCES.append(ndbc_realtime_source(station, latitude, longitude, anchor_label))
+
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

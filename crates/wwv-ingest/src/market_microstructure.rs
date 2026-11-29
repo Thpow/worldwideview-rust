@@ -1017,11 +1017,16 @@ pub fn parse_deribit_orderbook_depth(
 
 fn deribit_expiry_date(instrument: &str) -> Option<NaiveDate> {
     let token = instrument.split('-').nth(1)?;
-    if token.len() != 7 || token.eq_ignore_ascii_case("PERPETUAL") {
+    if !(6..=7).contains(&token.len()) || token.eq_ignore_ascii_case("PERPETUAL") {
         return None;
     }
-    let day = token.get(..2)?.parse::<u32>().ok()?;
-    let month = match token.get(2..5)?.to_ascii_uppercase().as_str() {
+    let day_len = token.len() - 5;
+    let day = token.get(..day_len)?.parse::<u32>().ok()?;
+    let month = match token
+        .get(day_len..day_len + 3)?
+        .to_ascii_uppercase()
+        .as_str()
+    {
         "JAN" => 1,
         "FEB" => 2,
         "MAR" => 3,
@@ -1036,7 +1041,7 @@ fn deribit_expiry_date(instrument: &str) -> Option<NaiveDate> {
         "DEC" => 12,
         _ => return None,
     };
-    let year = 2000 + token.get(5..7)?.parse::<i32>().ok()?;
+    let year = 2000 + token.get(token.len() - 2..)?.parse::<i32>().ok()?;
     NaiveDate::from_ymd_opt(year, month, day)
 }
 
@@ -1077,14 +1082,18 @@ pub fn parse_deribit_futures_term_structure(
         .max()
         .unwrap_or_else(|| Utc::now().timestamp_millis());
     let timestamp = chrono::DateTime::from_timestamp_millis(now_ms).unwrap_or_else(Utc::now);
-    let today = timestamp.date_naive();
     let mut futures = rows
         .iter()
         .filter_map(|row| {
             let instrument = row.get("instrument_name").and_then(Value::as_str)?;
             let expiry = deribit_expiry_date(instrument)?;
             let mark = as_f64(row.get("mark_price"))?;
-            let days = (expiry - today).num_days().max(0) as f64;
+            let expiry_settlement = expiry.and_hms_opt(8, 0, 0)?;
+            let seconds_to_expiry =
+                DateTime::<Utc>::from_naive_utc_and_offset(expiry_settlement, Utc)
+                    .signed_duration_since(timestamp)
+                    .num_seconds();
+            let days = (seconds_to_expiry.max(3600) as f64) / 86400.0;
             let basis = mark - spot_reference;
             let basis_pct = basis / spot_reference * 100.0;
             let annualized_basis_pct = (days > 0.0).then_some(basis_pct * 365.0 / days);
@@ -1121,14 +1130,20 @@ pub fn parse_deribit_futures_term_structure(
     let negative = futures.iter().filter(|future| future.5 < 0.0).count();
     let state = if positive > 0 && negative > 0 {
         "mixed-futures-curve"
-    } else if slope_pct >= 1.0 {
-        "steep-contango-curve"
-    } else if slope_pct > 0.0 {
-        "contango-curve"
-    } else if slope_pct <= -1.0 {
-        "steep-backwardation-curve"
+    } else if negative > 0 {
+        if slope_pct.abs() >= 1.0 {
+            "steep-backwardation-curve"
+        } else {
+            "backwardation-curve"
+        }
+    } else if positive > 0 {
+        if slope_pct.abs() >= 1.0 {
+            "steep-contango-curve"
+        } else {
+            "contango-curve"
+        }
     } else {
-        "backwardation-curve"
+        "flat-futures-curve"
     };
     let mut entities = Vec::new();
     let mut aggregate = entity_with_context(

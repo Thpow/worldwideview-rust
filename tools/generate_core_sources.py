@@ -4030,6 +4030,106 @@ NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
     'MET Norway forecast for South Africa maize production with heat, rainfall, drought/flood crop stress, food inflation and regional export correlations.', 'South Africa maize production hub', -26.2, 28.0, 'agricultural-commodity',
     ['maize', 'corn', 'South-Africa', 'crop-weather'], ['earth.cftc-corn-positioning', 'earth.moneyweb-southafrica-markets'], color='#84cc16',
 ))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-qatar-lng-weather', 'Qatar LNG Export Weather Forecast',
+    'MET Norway forecast for Ras Laffan/Qatar LNG export infrastructure with extreme heat, storm disruption, shipping, gas and global LNG correlations.', 'Qatar Ras Laffan LNG export hub', 25.92, 51.61, 'energy-commodity',
+    ['LNG', 'Qatar', 'gas-exports', 'shipping'], ['earth.keylevels-natural-gas', 'earth.bab-el-mandeb-live-ships'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-uae-energy-weather', 'UAE Energy and Power Weather Forecast',
+    'MET Norway forecast for UAE power demand, energy infrastructure and Gulf export logistics with extreme heat, cooling demand, storm and crude correlations.', 'UAE energy and power hub', 25.2, 55.27, 'energy-commodity',
+    ['UAE', 'power', 'crude-oil', 'cooling-demand'], ['earth.keylevels-wti-crude', 'earth.hormuz-crude-oil-tankers'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-saudi-energy-weather', 'Saudi Energy Infrastructure Weather Forecast',
+    'MET Norway forecast for Saudi Arabia energy demand and infrastructure with extreme heat, cooling demand, dust/storm disruption, crude and gas correlations.', 'Saudi Arabia energy infrastructure hub', 24.71, 46.68, 'energy-commodity',
+    ['Saudi-Arabia', 'crude-oil', 'power', 'cooling-demand'], ['earth.inventory-saudi-crude', 'earth.keylevels-wti-crude'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-egypt-power-weather', 'Egypt Power and Gas Weather Forecast',
+    'MET Norway forecast for Egypt power/gas demand and Suez logistics with heat, cooling demand, storm disruption and regional energy correlations.', 'Egypt power gas and Suez logistics hub', 30.04, 31.24, 'energy-commodity',
+    ['Egypt', 'natural-gas', 'power', 'Suez'], ['earth.dailynewsegypt-business', 'earth.keylevels-natural-gas'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-norway-power-weather', 'Norway Power Weather Forecast',
+    'MET Norway forecast for Norway hydropower and electricity demand with precipitation, temperature, reservoir implications, wind and Nordic power correlations.', 'Norway hydropower demand hub', 59.91, 10.75, 'energy-commodity',
+    ['Norway', 'hydropower', 'Nordic-power', 'precipitation'], ['earth.elexon-gb-system-prices', 'earth.wri-power-plants'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-sweden-power-weather', 'Sweden Power Weather Forecast',
+    'MET Norway forecast for Sweden electricity demand and Nordic generation conditions with heating demand, wind, precipitation and power-price correlations.', 'Sweden Nordic power hub', 59.33, 18.07, 'energy-commodity',
+    ['Sweden', 'Nordic-power', 'wind', 'heating-demand'], ['earth.elexon-gb-system-prices', 'earth.wri-power-plants'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-spain-solar-weather', 'Spain Solar and Power Weather Forecast',
+    'MET Norway forecast for Spain solar/power generation and demand with heat, cloud cover, wind, cooling demand and Iberian power correlations.', 'Spain solar power hub', 40.42, -3.7, 'energy-commodity',
+    ['Spain', 'solar', 'power', 'cooling-demand'], ['earth.elexon-gb-system-prices', 'earth.wri-power-plants'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-italy-power-weather', 'Italy Power and Gas Weather Forecast',
+    'MET Norway forecast for Italy power/gas demand with heating/cooling demand, storm disruption, LNG imports and European energy correlations.', 'Italy power and gas demand hub', 45.46, 9.19, 'energy-commodity',
+    ['Italy', 'power', 'natural-gas', 'LNG'], ['earth.keylevels-natural-gas', 'earth.elexon-gb-system-prices'], color='#60a5fa',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-turkey-energy-weather', 'Turkey Energy and Bosphorus Weather Forecast',
+    'MET Norway forecast for Turkey energy demand and Bosphorus logistics with heat, winter demand, storm disruption, gas and shipping correlations.', 'Turkey energy and Bosphorus logistics hub', 41.01, 28.98, 'energy-commodity',
+    ['Turkey', 'natural-gas', 'power', 'Bosphorus'], ['earth.keylevels-natural-gas', 'earth.bab-el-mandeb-live-ships'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-korea-energy-weather', 'South Korea Power and LNG Weather Forecast',
+    'MET Norway forecast for South Korea power/LNG demand with heating/cooling demand, typhoon disruption, LNG imports and manufacturing-energy correlations.', 'South Korea power and LNG demand hub', 37.57, 126.98, 'energy-commodity',
+    ['South-Korea', 'LNG', 'power', 'manufacturing'], ['earth.inventory-south-korea-crude', 'earth.korea-herald-business-news'], color='#fb923c',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-china-power-weather', 'China Power-Demand Weather Forecast',
+    'MET Norway forecast for Beijing/China power and industrial energy demand with heat, cold, storm disruption, coal/gas/power and manufacturing correlations.', 'China Beijing power-demand hub', 39.9, 116.41, 'energy-commodity',
+    ['China', 'power', 'coal', 'natural-gas'], ['earth.metno-china-grain-weather', 'earth.keylevels-china-fxi'], color='#ef4444',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-vietnam-rice-weather', 'Vietnam Mekong Rice Weather Forecast',
+    'MET Norway forecast for Vietnam Mekong rice production/export regions with monsoon rainfall, flood/drought, heat and global rice correlations.', 'Vietnam Mekong rice export hub', 10.03, 105.78, 'agricultural-commodity',
+    ['rice', 'Vietnam', 'monsoon', 'exports'], ['earth.cftc-rough-rice-positioning', 'earth.vnexpress-vietnam-business'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-thailand-rice-weather', 'Thailand Rice Weather Forecast',
+    'MET Norway forecast for Thailand rice production with monsoon rainfall, heat, flood/drought, export logistics and global rice correlations.', 'Thailand rice production hub', 13.76, 100.5, 'agricultural-commodity',
+    ['rice', 'Thailand', 'monsoon', 'exports'], ['earth.cftc-rough-rice-positioning', 'earth.bangkokpost-thailand-business'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-indonesia-palm-weather', 'Indonesia Palm Oil Weather Forecast',
+    'MET Norway forecast for Sumatra/Indonesia palm-oil production with rainfall, heat, drought/flood stress, export logistics and vegetable-oil correlations.', 'Indonesia Sumatra palm-oil hub', 0.51, 101.45, 'agricultural-commodity',
+    ['palm-oil', 'Indonesia', 'vegetable-oils', 'exports'], ['earth.cftc-soybean-oil-positioning', 'earth.keylevels-soybeanoil'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-malaysia-palm-weather', 'Malaysia Palm Oil Weather Forecast',
+    'MET Norway forecast for Malaysia palm-oil production/export regions with rainfall, heat, drought/flood stress, logistics and vegetable-oil correlations.', 'Malaysia palm-oil export hub', 3.14, 101.7, 'agricultural-commodity',
+    ['palm-oil', 'Malaysia', 'vegetable-oils', 'exports'], ['earth.cftc-soybean-oil-positioning', 'earth.fmt-malaysia-business'], color='#84cc16',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-chile-copper-weather', 'Chile Copper Mining Weather Forecast',
+    'MET Norway forecast for Chile copper-mining regions with heat, precipitation, water stress, power demand, mine disruption and copper correlations.', 'Chile copper mining hub', -33.45, -70.66, 'metals-commodity',
+    ['copper', 'Chile', 'mining', 'water-risk'], ['earth.keylevels-copper', 'earth.cftc-copper-positioning'], color='#fb923c',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-peru-copper-weather', 'Peru Copper Mining Weather Forecast',
+    'MET Norway forecast for Peru copper-mining regions with precipitation, heat, flood/landslide disruption, power demand and copper correlations.', 'Peru copper mining hub', -16.4, -71.54, 'metals-commodity',
+    ['copper', 'Peru', 'mining', 'landslide-risk'], ['earth.keylevels-copper', 'earth.cftc-copper-positioning'], color='#fb923c',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-mexico-energy-weather', 'Mexico Energy and Crop Weather Forecast',
+    'MET Norway forecast for Mexico power demand and crop production with heat, rainfall, drought/flood stress, energy demand and agricultural correlations.', 'Mexico energy and crop hub', 19.43, -99.13, 'energy-commodity',
+    ['Mexico', 'power', 'corn', 'energy-demand'], ['earth.elfinanciero-mexico-markets', 'earth.kalshi-newmexico-crude-markets'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-morocco-wheat-weather', 'Morocco Wheat and Phosphate Weather Forecast',
+    'MET Norway forecast for Morocco wheat/phosphate production with heat, rainfall, drought stress, food inflation and fertilizer/mining correlations.', 'Morocco wheat and phosphate hub', 33.57, -7.59, 'agricultural-commodity',
+    ['wheat', 'Morocco', 'phosphate', 'drought'], ['earth.keylevels-wheat', 'earth.cftc-wheat-positioning'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(metno_weather_source(
+    'earth.metno-bangladesh-rice-weather', 'Bangladesh Rice Monsoon Weather Forecast',
+    'MET Norway forecast for Bangladesh rice production with monsoon rainfall, flooding, heat, food-security and global rice correlations.', 'Bangladesh rice production hub', 23.81, 90.41, 'agricultural-commodity',
+    ['rice', 'Bangladesh', 'monsoon', 'food-security'], ['earth.cftc-rough-rice-positioning', 'earth.reliefweb-humanitarian-updates'], color='#84cc16',
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

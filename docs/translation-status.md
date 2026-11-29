@@ -377,3 +377,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned email format validation with the exact zod v4 practical-email grammar used by Better Auth.
 - Aligned organization update nested schema validation, including required data and exact field error composition.
 - Aligned organization creation schema validation and nullability semantics with upstream zod optional/nullish behavior.
+- Aligned organization slug-check and deletion schema validation, including upstream empty-slug semantics.

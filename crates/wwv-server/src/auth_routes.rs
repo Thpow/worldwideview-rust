@@ -2422,15 +2422,14 @@ async fn check_organization_slug(
     State(state): State<AppState>,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    let db = database(&state)?;
-    let slug = body.get("slug").and_then(Value::as_str).unwrap_or_default();
-    if slug.is_empty() {
-        return Err(error(
-            StatusCode::BAD_REQUEST,
-            "BAD_REQUEST",
-            "Organization slug is required",
-        ));
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    let slug_value = required_string_field(object, "slug", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
     }
+    let db = database(&state)?;
+    let slug = slug_value.as_deref().unwrap_or_default();
     let exists: Option<(String,)> = sqlx::query_as("SELECT id FROM organization WHERE slug=$1")
         .bind(slug)
         .fetch_optional(db.pool())
@@ -3160,6 +3159,12 @@ async fn delete_organization(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    required_string_field(object, "organizationId", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
     let (user_id, token, db) = organization_session_context(&state, &headers).await?;
     let Some(organization_id) = body.get("organizationId").and_then(Value::as_str) else {
         return Err(error(

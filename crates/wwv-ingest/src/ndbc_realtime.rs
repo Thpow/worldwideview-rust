@@ -55,6 +55,9 @@ fn numeric_near_time(
     let tolerance = (interval / 2).max(300);
     rows.iter()
         .filter_map(|(timestamp, values)| {
+            if *timestamp >= reference_time {
+                return None;
+            }
             let distance = (*timestamp - target).num_seconds().abs();
             if distance > tolerance {
                 return None;

@@ -743,6 +743,40 @@ def ieso_adequacy_source():
     )
 
 
+def ieso_dayahead_zonal_price_source():
+    return contextualize(
+        manifest(
+            "earth.ieso-dayahead-zonal-power-price", "IESO Day-Ahead Ontario Power Price",
+            "Official IESO hourly day-ahead Ontario zonal electricity prices with peak/trough timing, loss and congestion components, hourly ramp risk, key levels, and market-structure analysis for power and gas trading.",
+            "energy", "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice.xml", "ieso-da-zonal-price", 900000,
+            "#f97316", 1,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/xml,text/xml,*/*"},
+            homepage="https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/",
+            license_name="IESO public market data",
+        ),
+        "IESO system operations", 43.653, -79.383, "power-markets", "energy",
+        ["power", "electricity", "day-ahead", "ontario", "energy-trading", "scarcity", "natural-gas"],
+        ["earth.ieso-ontario-zonal-power-prices", "earth.ieso-supply-adequacy", "earth.ieso-generation-fuel-mix", "earth.eia-weekly-natural-gas-storage"],
+    )
+
+
+def ieso_dayahead_intertie_lmp_source():
+    return contextualize(
+        manifest(
+            "earth.ieso-dayahead-intertie-lmp", "IESO Day-Ahead Intertie Power Prices",
+            "Official IESO hourly day-ahead intertie energy LMPs across Quebec, New York, Michigan, Minnesota, and Manitoba interfaces with loss/congestion components, forward key levels, and market-structure analysis for power arbitrage trading.",
+            "energy", "https://reports-public.ieso.ca/public/DAHourlyIntertieLMP/PUB_DAHourlyIntertieLMP.xml", "ieso-da-intertie-lmp", 900000,
+            "#38bdf8", 18,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/xml,text/xml,*/*"},
+            homepage="https://reports-public.ieso.ca/public/DAHourlyIntertieLMP/",
+            license_name="IESO public market data",
+        ),
+        "IESO system operations", 43.653, -79.383, "power-markets", "energy",
+        ["power", "electricity", "day-ahead", "intertie", "lmp", "congestion", "ontario", "energy-trading"],
+        ["earth.ieso-realtime-intertie-lmp", "earth.ieso-intertie-flows", "earth.ieso-dayahead-zonal-power-price", "earth.nyiso-real-time-power-prices"],
+    )
+
+
 def miso_power_price_source():
     return contextualize(
         manifest(
@@ -1826,6 +1860,8 @@ NEWS_AND_TRADING_SOURCES.append(ieso_intertie_flows_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_rt_intertie_lmp_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_variable_generation_forecast_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_adequacy_source())
+NEWS_AND_TRADING_SOURCES.append(ieso_dayahead_zonal_price_source())
+NEWS_AND_TRADING_SOURCES.append(ieso_dayahead_intertie_lmp_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_fuel_mix_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_supply_demand_source())

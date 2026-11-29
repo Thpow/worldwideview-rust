@@ -1,0 +1,67 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "energy",
+  "dataSource": {
+    "format": "ieso-da-zonal-price",
+    "headers": {
+      "accept": "application/xml,text/xml,*/*",
+      "user-agent": "WorldWideView-Rust/0.1"
+    },
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/PUB_DAHourlyOntarioZonalPrice.xml"
+  },
+  "description": "Official IESO hourly day-ahead Ontario zonal electricity prices with peak/trough timing, loss and congestion components, hourly ramp risk, key levels, and market-structure analysis for power and gas trading.",
+  "format": "declarative",
+  "id": "earth.ieso-dayahead-zonal-power-price",
+  "mcpCapabilities": [
+    "point-layer",
+    "energy",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "IESO Day-Ahead Ontario Power Price",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "IESO system operations",
+    "anchorLatitude": 43.653,
+    "anchorLongitude": -79.383,
+    "assetClass": "energy",
+    "correlationKeywords": [
+      "power",
+      "electricity",
+      "day-ahead",
+      "ontario",
+      "energy-trading",
+      "scarcity",
+      "natural-gas"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://reports-public.ieso.ca/public/DAHourlyOntarioZonalPrice/",
+    "license": "IESO public market data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.ieso-ontario-zonal-power-prices",
+      "earth.ieso-supply-adequacy",
+      "earth.ieso-generation-fuel-mix",
+      "earth.eia-weekly-natural-gas-storage"
+    ],
+    "theme": "power-markets",
+    "updateStrategy": "poll"
+  }
+}

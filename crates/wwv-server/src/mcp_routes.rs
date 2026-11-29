@@ -292,6 +292,57 @@ fn string_list(entity: &wwv_core::GeoEntity, key: &str) -> Vec<String> {
         .unwrap_or_default()
 }
 
+fn merge_string_list_property(
+    primary: &mut wwv_core::GeoEntity,
+    duplicate: &wwv_core::GeoEntity,
+    key: &str,
+) {
+    let mut values = string_list(primary, key);
+    for value in string_list(duplicate, key) {
+        if !values.contains(&value) {
+            values.push(value);
+        }
+    }
+    if !values.is_empty() {
+        primary.properties.insert(key.into(), json!(values));
+    }
+}
+
+fn merge_duplicate_metadata(primary: &mut wwv_core::GeoEntity, duplicate: &wwv_core::GeoEntity) {
+    merge_string_list_property(primary, duplicate, "correlationKeys");
+    merge_string_list_property(primary, duplicate, "relatedLayers");
+    if duplicate.plugin_id != primary.plugin_id {
+        let mut plugin_ids = string_list(primary, "duplicatePluginIds");
+        if !plugin_ids.contains(&duplicate.plugin_id) {
+            plugin_ids.push(duplicate.plugin_id.clone());
+        }
+        primary
+            .properties
+            .insert("duplicatePluginIds".into(), json!(plugin_ids));
+    }
+}
+
+fn dedupe_entities_with_merged_metadata<'a>(
+    entities: impl Iterator<Item = &'a wwv_core::GeoEntity>,
+    limit: usize,
+) -> Vec<wwv_core::GeoEntity> {
+    let mut positions = std::collections::HashMap::<String, usize>::new();
+    let mut deduped = Vec::<wwv_core::GeoEntity>::new();
+    for entity in entities {
+        let identity = item_identity(entity);
+        if let Some(position) = positions.get(&identity).copied() {
+            merge_duplicate_metadata(&mut deduped[position], entity);
+        } else {
+            positions.insert(identity, deduped.len());
+            deduped.push(entity.clone());
+        }
+        if deduped.len() >= limit {
+            break;
+        }
+    }
+    deduped
+}
+
 fn item_identity(entity: &wwv_core::GeoEntity) -> String {
     if let Some(key) = entity.properties.get("newsItemKey").and_then(Value::as_str) {
         return key.to_owned();
@@ -2286,22 +2337,13 @@ async fn mcp_post(
                         .unwrap_or(5)
                         .clamp(1, 10) as usize;
                     let matches = state.store.search(query, None);
-                    let mut seen_items = std::collections::HashSet::new();
-                    let mut signals = matches
-                        .iter()
-                        .filter(|entity| is_trading_signal(entity))
-                        .filter(|entity| seen_items.insert(item_identity(entity)))
-                        .take(limit)
-                        .cloned()
-                        .collect::<Vec<_>>();
+                    let mut signals = dedupe_entities_with_merged_metadata(
+                        matches.iter().filter(|entity| is_trading_signal(entity)),
+                        limit,
+                    );
                     if signals.is_empty() {
-                        let mut fallback_items = std::collections::HashSet::new();
-                        signals = matches
-                            .iter()
-                            .filter(|entity| fallback_items.insert(item_identity(entity)))
-                            .take(limit.min(3))
-                            .cloned()
-                            .collect();
+                        signals =
+                            dedupe_entities_with_merged_metadata(matches.iter(), limit.min(3));
                     }
                     let all = state.store.all_entities();
                     let correlations = signals

@@ -3,7 +3,7 @@ use crate::support::parse_timestamp_str;
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
 use chrono::{DateTime, Datelike, NaiveDate, NaiveDateTime, TimeZone, Timelike, Utc};
 use chrono_tz::Asia::Kolkata;
-use chrono_tz::Europe::London;
+use chrono_tz::Europe::{London, Zurich};
 use serde_json::{json, Value};
 use wwv_core::GeoEntity;
 
@@ -140,6 +140,23 @@ fn parse_full_month_feed_timestamp(raw: &str) -> Option<DateTime<Utc>> {
         .map(|timestamp| DateTime::from_naive_utc_and_offset(timestamp, Utc))
 }
 
+fn parse_snb_observation(title: &str) -> Option<(NaiveDate, DateTime<Utc>)> {
+    if !title.starts_with("CH:") {
+        return None;
+    }
+    let date = title
+        .split_whitespace()
+        .find_map(|part| NaiveDate::parse_from_str(part, "%Y-%m-%d").ok())?;
+    let hour = if title.contains("Daily rates") {
+        11
+    } else {
+        18
+    };
+    let local = date.and_hms_opt(hour, 0, 0)?;
+    let timestamp = Zurich.from_local_datetime(&local).single()?;
+    Some((date, timestamp.with_timezone(&Utc)))
+}
+
 fn parse_rbi_feed_timestamp(raw: &str) -> Option<DateTime<Utc>> {
     NaiveDateTime::parse_from_str(raw.trim(), "%a, %d %b %Y %H:%M:%S")
         .ok()
@@ -194,23 +211,30 @@ pub fn parse_news_rss(
         let id = child_text(item, &["guid", "id"])
             .or_else(|| link.clone())
             .unwrap_or_else(|| entities.len().to_string());
-        let mut entity = entity_with_context(
-            id,
-            plugin_id,
-            context,
-            timestamp(
-                child_text(item, &["pubDate", "published", "updated", "date"]).or_else(|| {
-                    raw_summary
-                        .as_deref()
-                        .and_then(embedded_datetime)
-                        .map(|value| value.to_rfc3339())
-                }),
-            ),
-            title.clone(),
-        );
+        let snb_observation = parse_snb_observation(&title);
+        let timestamp = snb_observation
+            .as_ref()
+            .map(|(_, timestamp)| *timestamp)
+            .unwrap_or_else(|| {
+                timestamp(
+                    child_text(item, &["pubDate", "published", "updated", "date"]).or_else(|| {
+                        raw_summary
+                            .as_deref()
+                            .and_then(embedded_datetime)
+                            .map(|value| value.to_rfc3339())
+                    }),
+                )
+            });
+        let mut entity = entity_with_context(id, plugin_id, context, timestamp, title.clone());
         entity.latitude = latitude;
         entity.longitude = longitude;
         let mut properties = shared_correlation_properties(context);
+        if let Some((observation_date, _)) = snb_observation {
+            properties.insert(
+                "observationDate".into(),
+                json!(observation_date.to_string()),
+            );
+        }
         properties.insert("title".into(), json!(title));
         properties.insert("newsCategory".into(), json!("world-news-headline"));
         properties.insert("link".into(), link.map(Value::from).unwrap_or(Value::Null));
@@ -266,11 +290,18 @@ pub fn parse_news_rss(
         entity.properties = properties;
         entities.push(entity);
     }
-    let mut seen_ids = std::collections::HashSet::new();
+    let mut id_counts = std::collections::HashMap::<String, usize>::new();
+    for entity in &entities {
+        *id_counts.entry(entity.id.clone()).or_default() += 1;
+    }
     for entity in &mut entities {
-        if !seen_ids.insert(entity.id.clone()) {
+        if id_counts.get(&entity.id).copied().unwrap_or_default() > 1 {
             let label = entity.label.clone().unwrap_or_default();
             entity.id = format!("{}-{:x}", entity.id, stable_hash(&label));
+            entity.properties.insert(
+                "newsItemKey".into(),
+                json!(format!("{}:{}", entity.plugin_id, entity.id)),
+            );
         }
     }
     entities

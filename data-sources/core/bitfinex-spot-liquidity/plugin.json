@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "bitfinex-spot-liquidity",
+    "method": "GET",
+    "pollInterval": 30000,
+    "url": "https://api-pub.bitfinex.com/v2/tickers?symbols=ALL"
+  },
+  "description": "Live Bitfinex spot-market estimated turnover, spreads, price ranges, concentration, key levels, MSA, and cross-exchange crypto liquidity correlations across high-turnover USD markets.",
+  "format": "declarative",
+  "id": "earth.bitfinex-spot-liquidity",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Bitfinex Spot Liquidity",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 30
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Bitfinex Hong Kong crypto market",
+    "anchorLatitude": 22.319,
+    "anchorLongitude": 114.169,
+    "assetClass": "crypto",
+    "correlationKeywords": [
+      "crypto",
+      "spot-liquidity",
+      "market-microstructure",
+      "exchange"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api-pub.bitfinex.com/v2/tickers?symbols=ALL",
+    "license": "public exchange/market data API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.bitstamp-spot-liquidity",
+      "earth.coinbase-spot-liquidity",
+      "earth.edge-crypto-liquidations"
+    ],
+    "theme": "crypto",
+    "updateStrategy": "poll"
+  }
+}

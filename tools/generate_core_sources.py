@@ -3147,6 +3147,32 @@ NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
     ['Treasury', 'auction-results', 'bond-demand', 'rates'], ['earth.treasury-upcoming-auctions', 'earth.keylevels-treasury-tlt'],
 ))
 
+
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.openfda-drug-applications', 'FDA Drug Applications & Approvals',
+    'Official Drugs@FDA applications and latest submission actions with approval status, sponsor, product, review priority, regulatory-catalyst MSA, and healthcare correlations.', 'drug-application', 'drug/drugsfda.json?limit=100&sort=submissions.submission_status_date:desc',
+    ['FDA', 'drug-approvals', 'healthcare', 'regulatory-catalyst'], ['earth.openfda-drug-enforcement', 'earth.federal-register-fda', 'earth.fda-press-releases'],
+))
+NEWS_AND_TRADING_SOURCES[-1]['dataSource']['url']='https://api.fda.gov/drug/drugsfda.json?limit=100&sort=submissions.submission_status_date%3Adesc'
+NEWS_AND_TRADING_SOURCES[-1]['dataSource']['format']='openfda-regulatory'
+NEWS_AND_TRADING_SOURCES[-1]['x-wwv-source']['license']='openFDA public API; FDA/public government data terms'
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.openfda-device-510k-clearances', 'FDA Device 510(k) Clearances',
+    'Official FDA 510(k) medical-device clearance decisions with applicant, device, product code, advisory committee, regulatory-catalyst MSA, and medtech correlations.', 'device-510k', 'device/510k.json?limit=100&sort=decision_date:desc',
+    ['FDA', 'medical-devices', 'medtech', 'regulatory-catalyst'], ['earth.openfda-device-enforcement', 'earth.federal-register-fda', 'earth.fda-medwatch'],
+))
+NEWS_AND_TRADING_SOURCES[-1]['dataSource']['url']='https://api.fda.gov/device/510k.json?limit=100&sort=decision_date%3Adesc'
+NEWS_AND_TRADING_SOURCES[-1]['dataSource']['format']='openfda-regulatory'
+NEWS_AND_TRADING_SOURCES[-1]['x-wwv-source']['license']='openFDA public API; FDA/public government data terms'
+NEWS_AND_TRADING_SOURCES.append(treasury_fiscal_source(
+    'earth.openfda-device-pma-decisions', 'FDA Device PMA Decisions',
+    'Official FDA premarket-approval device decisions and supplements with applicant, trade/generic product names, review pathway, expedited flags, regulatory-catalyst MSA, and medtech correlations.', 'device-pma', 'device/pma.json?limit=100&sort=decision_date:desc',
+    ['FDA', 'PMA', 'medical-devices', 'regulatory-catalyst'], ['earth.openfda-device-510k-clearances', 'earth.openfda-device-enforcement', 'earth.federal-register-fda'],
+))
+NEWS_AND_TRADING_SOURCES[-1]['dataSource']['url']='https://api.fda.gov/device/pma.json?limit=100&sort=decision_date%3Adesc'
+NEWS_AND_TRADING_SOURCES[-1]['dataSource']['format']='openfda-regulatory'
+NEWS_AND_TRADING_SOURCES[-1]['x-wwv-source']['license']='openFDA public API; FDA/public government data terms'
+
 def ecb_sdw_source(id_, name, description, dataflow_key, series_label, keywords,
                    related_layers, color="#0ea5e9", unit="percent"):
     url = ("https://data-api.ecb.europa.eu/service/data/" + dataflow_key +

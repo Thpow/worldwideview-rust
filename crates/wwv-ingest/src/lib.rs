@@ -52,6 +52,7 @@ mod noaa_coops;
 mod nyfed;
 mod nyiso;
 mod openfda_enforcement;
+mod openfda_regulatory;
 mod openmeteo;
 mod polymarket;
 pub mod scheduler;

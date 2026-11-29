@@ -74,6 +74,7 @@ use crate::nyfed::{
 };
 use crate::nyiso::{parse_nyiso_fuel_mix, parse_nyiso_lbmp, parse_nyiso_load_forecast};
 use crate::openfda_enforcement::parse_openfda_enforcement;
+use crate::openfda_regulatory::parse_openfda_regulatory;
 use crate::openmeteo::parse_nws_weather;
 use crate::polymarket::parse_polymarket_markets;
 use crate::sec_company::parse_sec_company_facts;
@@ -1544,6 +1545,31 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 &plugin_id,
                 &context,
                 &product_kind,
+                limit,
+            ))
+        }));
+    }
+
+    if format == "openfda-regulatory" {
+        let metadata = manifest
+            .source_metadata
+            .as_ref()
+            .ok_or_else(|| "openfda-regulatory requires context metadata".to_owned())?;
+        let context = context_from_metadata(Some(metadata))
+            .ok_or_else(|| "openfda-regulatory requires context metadata".to_owned())?;
+        let dataset_kind = metadata
+            .get("datasetKind")
+            .and_then(Value::as_str)
+            .unwrap_or("drug-application")
+            .to_owned();
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_openfda_regulatory(
+                &payload,
+                &plugin_id,
+                &context,
+                &dataset_kind,
                 limit,
             ))
         }));

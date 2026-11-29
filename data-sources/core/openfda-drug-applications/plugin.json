@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "fiscal-markets",
+  "dataSource": {
+    "format": "openfda-regulatory",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://api.fda.gov/drug/drugsfda.json?limit=100&sort=submissions.submission_status_date%3Adesc"
+  },
+  "description": "Official Drugs@FDA applications and latest submission actions with approval status, sponsor, product, review priority, regulatory-catalyst MSA, and healthcare correlations.",
+  "format": "declarative",
+  "id": "earth.openfda-drug-applications",
+  "mcpCapabilities": [
+    "point-layer",
+    "fiscal-markets",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "FDA Drug Applications & Approvals",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 150
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US Treasury Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "rates-sovereign-liquidity",
+    "correlationKeywords": [
+      "FDA",
+      "drug-approvals",
+      "healthcare",
+      "regulatory-catalyst"
+    ],
+    "datasetKind": "drug-application",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service",
+    "license": "openFDA public API; FDA/public government data terms",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.openfda-drug-enforcement",
+      "earth.federal-register-fda",
+      "earth.fda-press-releases"
+    ],
+    "theme": "treasury-fiscal",
+    "updateStrategy": "poll"
+  }
+}

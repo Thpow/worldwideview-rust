@@ -5469,7 +5469,6 @@ REGIONAL_ACTIVITY_DETAIL_SPECS = [
     ("SHCDFSA066MSFRBPHI","FRED Philadelphia Fed Manufacturing Shipments","Philadelphia Fed District",39.953,-75.165,"philly-fed-shipments","#06b6d4",["Philadelphia-Fed","regional-Fed","manufacturing","shipments"]),
     ("AWBNDIF066MSFRBPHI","FRED Philadelphia Fed Manufacturing Average Workweek","Philadelphia Fed District",39.953,-75.165,"philly-fed-workweek","#facc15",["Philadelphia-Fed","regional-Fed","manufacturing","workweek","labor"]),
     ("NFBNDIF066MSFRBPHI","FRED Philadelphia Fed Manufacturing Full-Time Employment","Philadelphia Fed District",39.953,-75.165,"philly-fed-fulltime-employment","#60a5fa",["Philadelphia-Fed","regional-Fed","manufacturing","employment"]),
-    ("CFNAI","FRED Chicago Fed National Activity Index","Chicago Fed District",41.878,-87.630,"national-activity","#a78bfa",["Chicago-Fed","CFNAI","national-activity","growth"]),
     ("CFNAIDIFF","FRED Chicago Fed National Activity Diffusion Index","Chicago Fed District",41.878,-87.630,"national-activity-diffusion","#c4b5fd",["Chicago-Fed","CFNAI","diffusion-index","growth"]),
     ("CFNAIMA3","FRED Chicago Fed National Activity 3-Month Average","Chicago Fed District",41.878,-87.630,"national-activity-trend","#8b5cf6",["Chicago-Fed","CFNAI","moving-average","growth"]),
     ("CFSBCACTIVITYMFG","FRED Chicago Fed Manufacturing Activity Index","Chicago Fed District",41.878,-87.630,"chicago-manufacturing-activity","#818cf8",["Chicago-Fed","regional-Fed","manufacturing","activity"]),

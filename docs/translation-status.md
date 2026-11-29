@@ -417,3 +417,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Matched API-key update name length validation to JavaScript UTF-16 semantics.
 - Matched one-time-token verify schema validation and plain-message error shapes for invalid, missing, and expired sessions.
 - Matched sign-in social schema validation before provider lookup, including union-collapsed provider errors.
+- Matched link-social schema validation before session middleware on the no-provider surface.

@@ -162,4 +162,6 @@ s,b=req('/api/ba/one-time-token/verify','POST',{'token':'invalid'});check('one-t
 s,b=req('/api/ba/sign-in/social','POST',{});check('sign-in social validates missing provider',s==400 and '[body.provider] Invalid input' in b.get('message',''),f'status={s} payload={b}')
 s,b=req('/api/ba/sign-in/social','POST',{'provider':1});check('sign-in social validates provider type',s==400 and '[body.provider] Invalid input' in b.get('message',''),f'status={s} payload={b}')
 s,b=req('/api/ba/sign-in/social','POST',{'provider':'google'});check('sign-in social unconfigured provider is not found',s==404 and b.get('code')=='PROVIDER_NOT_FOUND' and b.get('message')=='Provider not found',f'status={s} payload={b}')
+s,b=req('/api/ba/link-social','POST',{});check('link-social validates missing provider before authentication',s==400 and '[body.provider] Invalid input' in b.get('message',''),f'status={s} payload={b}')
+s,b=req('/api/ba/link-social','POST',{'provider':'google'});check('link-social requires authentication after validation',s==401 and b.get('code')=='UNAUTHORIZED',f'status={s} payload={b}')
 out={'pass':all(x['pass'] for x in checks),'checks':checks};print(json.dumps(out,indent=2));sys.exit(0 if out['pass'] else 1)

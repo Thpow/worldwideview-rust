@@ -6125,15 +6125,51 @@ async fn social_provider_not_found(
 async fn link_social_provider_not_found(
     State(state): State<AppState>,
     headers: HeaderMap,
-) -> (StatusCode, Json<Value>) {
+    Json(body): Json<Value>,
+) -> Response {
+    let object = match json_body_object(&body) {
+        Ok(object) => object,
+        Err(err) => return err.into_response(),
+    };
+    let mut issues = Vec::new();
+    for key in ["callbackURL", "errorCallbackURL"] {
+        optional_string(object, key, &mut issues);
+    }
+    match object.get("provider") {
+        Some(Value::String(_)) => {}
+        _ => issues.push("[body.provider] Invalid input".to_owned()),
+    }
+    for key in ["requestSignUp", "disableRedirect"] {
+        optional_bool(object, key, &mut issues);
+    }
+    if let Some(value) = object.get("scopes") {
+        if !value.is_array() {
+            issues.push(format!(
+                "[body.scopes] Invalid input: expected array, received {}",
+                zod_type(value)
+            ));
+        }
+    }
+    if let Some(value) = object.get("idToken") {
+        if !value.is_object() {
+            issues.push(format!(
+                "[body.idToken] Invalid input: expected object, received {}",
+                zod_type(value)
+            ));
+        }
+    }
+    if !issues.is_empty() {
+        return validation_error(issues).into_response();
+    }
     if authenticate_session(&state, &headers).await.is_none() {
-        return error(StatusCode::UNAUTHORIZED, "UNAUTHORIZED", "Unauthorized");
+        return error(StatusCode::UNAUTHORIZED, "UNAUTHORIZED", "Unauthorized").into_response();
     }
     error(
         StatusCode::NOT_FOUND,
         "PROVIDER_NOT_FOUND",
         "Provider not found",
     )
+    .into_response()
 }
 
 async fn oauth_provider_not_supported(

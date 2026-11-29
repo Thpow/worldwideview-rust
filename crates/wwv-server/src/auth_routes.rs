@@ -5474,7 +5474,7 @@ async fn reset_password(
             "Invalid token",
         ));
     }
-    let hash = hash_password(new_password).map_err(|err| {
+    let hash = hash_password_unchecked(new_password).map_err(|err| {
         error(
             StatusCode::BAD_REQUEST,
             "INVALID_PASSWORD",
@@ -6399,7 +6399,6 @@ pub fn auth_router() -> Router<AppState> {
         .route("/api/ba/delete-user", post(delete_user))
         .route("/api/ba/delete-user/callback", get(delete_user_callback))
         .route("/api/ba/list-accounts", get(list_accounts))
-        .route("/api/ba/verify-password", post(verify_user_password))
         .route("/api/ba/ok", get(ba_ok))
         .route("/api/ba/session", get(get_session))
         .route("/api/ba/jwks", get(get_jwks))

@@ -7718,15 +7718,11 @@ async fn admin_impersonate_user(
 async fn admin_stop_impersonating(
     State(state): State<AppState>,
     headers: HeaderMap,
-) -> Result<(HeaderMap, Json<Value>), (StatusCode, Json<Value>)> {
+) -> Result<(HeaderMap, Json<Value>), Response> {
     let Some(current_token) = session_token_from_headers(&headers, state.secure_cookies) else {
-        return Err(error(
-            StatusCode::UNAUTHORIZED,
-            "UNAUTHORIZED",
-            "Unauthorized",
-        ));
+        return Err(StatusCode::UNAUTHORIZED.into_response());
     };
-    let db = database(&state)?;
+    let db = database(&state).map_err(|err| err.into_response())?;
     let row: Option<(String, Option<String>)> = sqlx::query_as(
         r#"SELECT "userId","impersonatedBy" FROM session WHERE token=$1 AND "expiresAt">now()"#,
     )
@@ -7739,13 +7735,14 @@ async fn admin_stop_impersonating(
             "SESSION_LOOKUP_FAILED",
             &err.to_string(),
         )
+        .into_response()
     })?;
     let Some((_, Some(admin_id))) = row else {
-        return Err(error(
+        return Err((
             StatusCode::BAD_REQUEST,
-            "NOT_IMPERSONATING",
-            "You are not impersonating anyone",
-        ));
+            Json(json!({"message":"You are not impersonating anyone"})),
+        )
+            .into_response());
     };
     let signed = cookie_value_named(&headers, admin_cookie_name(state.secure_cookies))
         .and_then(|value| verify_cookie_value(&value));
@@ -7754,7 +7751,8 @@ async fn admin_stop_impersonating(
             StatusCode::INTERNAL_SERVER_ERROR,
             "FAILED_TO_FIND_ADMIN_SESSION",
             "Failed to find admin session",
-        ));
+        )
+        .into_response());
     };
     let (admin_token, original_dont_remember) = match admin_payload.split_once(':') {
         Some((token, marker)) => (token.to_owned(), !marker.is_empty()),
@@ -7768,6 +7766,7 @@ async fn admin_stop_impersonating(
                 "SESSION_LOOKUP_FAILED",
                 &err.to_string(),
             )
+            .into_response()
         })?
         .filter(|user| user.id == admin_id);
     let Some(admin_user) = admin_user else {
@@ -7775,7 +7774,8 @@ async fn admin_stop_impersonating(
             StatusCode::INTERNAL_SERVER_ERROR,
             "FAILED_TO_FIND_ADMIN_SESSION",
             "Failed to find admin session",
-        ));
+        )
+        .into_response());
     };
     delete_session_by_token(db.pool(), &current_token)
         .await
@@ -7797,6 +7797,7 @@ async fn admin_stop_impersonating(
                     "COOKIE_FAILED",
                     "Cookie failed",
                 )
+                .into_response()
             })?,
         );
     }

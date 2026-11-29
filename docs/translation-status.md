@@ -408,3 +408,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Matched Better Auth delete-user callback and account-info query validation, provider disambiguation, and empty unauthorized response semantics.
 - Matched API-key creation schema validation, server-only ordering, nullable remaining semantics, exact error messages, and fractional expiration precision.
 - Removed HTTP exposure of the upstream server-only API-key verify and delete-all-expired endpoints, preserving catch-all empty 404 behavior.
+- Matched API-key get query validation before authentication and standard session-middleware unauthorized shape on get/list/update/delete.

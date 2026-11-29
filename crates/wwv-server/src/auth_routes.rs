@@ -1766,6 +1766,15 @@ async fn require_api_key_session(
         .ok_or_else(|| api_key_error(StatusCode::UNAUTHORIZED, "UNAUTHORIZED_SESSION"))
 }
 
+async fn require_standard_session(
+    state: &AppState,
+    headers: &HeaderMap,
+) -> Result<String, (StatusCode, Json<Value>)> {
+    authenticate_session(state, headers)
+        .await
+        .ok_or_else(|| error(StatusCode::UNAUTHORIZED, "UNAUTHORIZED", "Unauthorized"))
+}
+
 async fn fetch_api_key_by_id(
     pool: &sqlx::PgPool,
     id: &str,
@@ -2030,15 +2039,16 @@ async fn create_better_auth_api_key(
 async fn get_better_auth_api_key(
     State(state): State<AppState>,
     headers: HeaderMap,
-    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+    axum::extract::RawQuery(raw_query): axum::extract::RawQuery,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let query = raw_query_object(&raw_query);
+    let id = validate_query_string_field(&query, "id", true)?;
+    validate_query_string_field(&query, "configId", false)?;
     let db = database(&state)?;
-    let user_id = require_api_key_session(&state, &headers).await?;
-    let id = query
-        .get("id")
-        .ok_or_else(|| api_key_error(StatusCode::BAD_REQUEST, "KEY_NOT_FOUND"))?;
+    let user_id = require_standard_session(&state, &headers).await?;
+    let id = id.unwrap_or_default();
     delete_expired_api_keys(db.pool()).await;
-    let row = fetch_api_key_by_id(db.pool(), id)
+    let row = fetch_api_key_by_id(db.pool(), &id)
         .await
         .map_err(|err| {
             error(
@@ -2062,7 +2072,7 @@ async fn list_better_auth_api_keys(
     axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
     let db = database(&state)?;
-    let user_id = require_api_key_session(&state, &headers).await?;
+    let user_id = require_standard_session(&state, &headers).await?;
     delete_expired_api_keys(db.pool()).await;
     let mut rows = sqlx::query_as::<_, BetterAuthApiKey>(&format!(
         "{API_KEY_SELECT} WHERE COALESCE(\"referenceId\",\"userId\")=$1"
@@ -2112,7 +2122,7 @@ async fn update_better_auth_api_key(
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
     let db = database(&state)?;
-    let user_id = require_api_key_session(&state, &headers).await?;
+    let user_id = require_standard_session(&state, &headers).await?;
     if body.get("userId").is_some() {
         return Err(api_key_error(
             StatusCode::UNAUTHORIZED,
@@ -2211,7 +2221,7 @@ async fn delete_better_auth_api_key(
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
     let db = database(&state)?;
-    let user_id = require_api_key_session(&state, &headers).await?;
+    let user_id = require_standard_session(&state, &headers).await?;
     let key_id = body
         .get("keyId")
         .and_then(Value::as_str)

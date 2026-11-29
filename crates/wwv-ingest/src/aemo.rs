@@ -187,11 +187,12 @@ pub fn parse_aemo_tradingis(
         if entities.len() >= limit {
             break;
         }
-        let Some(flow) = number(&row, 9) else {
+        let metered_flow = number(&row, 8);
+        let calculated_flow = number(&row, 9);
+        let Some(flow) = metered_flow.or(calculated_flow) else {
             continue;
         };
         let timestamp = nem_timestamp(text(&row, 4)).unwrap_or_else(Utc::now);
-        let metered_flow = number(&row, 8);
         let losses = number(&row, 10);
         let state = if flow < 0.0 {
             "reverse-interconnector-flow"

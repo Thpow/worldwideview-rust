@@ -414,6 +414,92 @@ fn validate_tool_args(args: &Value, schema: &Value) -> Vec<String> {
 // "Input validation error: Invalid arguments for tool <name>: <issues>" where each
 // issue is "<message> at <path>" (path omitted when empty) joined by newlines.
 
+fn enrich_schema_constraints(schema: &mut Value, specs: &[ZodSpec]) {
+    let Some(properties) = schema.get_mut("properties").and_then(Value::as_object_mut) else {
+        return;
+    };
+    for spec in specs {
+        let Some(property) = properties.get_mut(spec.name) else {
+            continue;
+        };
+        match &spec.field {
+            ZodField::Number {
+                min,
+                max,
+                positive,
+                int,
+            } => {
+                if *int {
+                    property["type"] = json!("integer");
+                }
+                if *positive {
+                    property["exclusiveMinimum"] = json!(0);
+                }
+                if let Some((bound, inclusive)) = min {
+                    if *inclusive {
+                        property["minimum"] = zod_schema_number(*bound);
+                    } else {
+                        property["exclusiveMinimum"] = zod_schema_number(*bound);
+                    }
+                }
+                if let Some((bound, inclusive)) = max {
+                    if *inclusive {
+                        property["maximum"] = zod_schema_number(*bound);
+                    } else {
+                        property["exclusiveMaximum"] = zod_schema_number(*bound);
+                    }
+                }
+            }
+            ZodField::Text {
+                min_len,
+                max_len,
+                pattern,
+                ..
+            } => {
+                if *min_len > 0 {
+                    property["minLength"] = json!(min_len);
+                }
+                if let Some(cap) = max_len {
+                    property["maxLength"] = json!(cap);
+                }
+                if let Some(regex) = pattern {
+                    property["pattern"] = json!(regex);
+                }
+            }
+            ZodField::Enum(options) => {
+                property["enum"] = json!(options);
+            }
+            _ => {}
+        }
+    }
+}
+
+fn zod_schema_number(number: f64) -> Value {
+    if number.fract() == 0.0 && number.abs() < 1e15 {
+        json!(number as i64)
+    } else {
+        json!(number)
+    }
+}
+
+fn enrich_tool_schema(tool: &mut Value) {
+    let Some(name) = tool.get("name").and_then(Value::as_str) else {
+        return;
+    };
+    let Some(specs) = zod_specs(name) else {
+        return;
+    };
+    if let Some(schema) = tool.get_mut("inputSchema") {
+        enrich_schema_constraints(schema, &specs);
+        if let Some(object) = schema.as_object_mut() {
+            object.insert(
+                "$schema".into(),
+                json!("http://json-schema.org/draft-07/schema#"),
+            );
+        }
+    }
+}
+
 fn zod_parsed_type(value: &Value) -> &'static str {
     match value {
         Value::Null => "null",
@@ -1407,6 +1493,9 @@ async fn mcp_post(
                 }
             }
             tools.extend(namespaced.into_values());
+            for tool in tools.iter_mut() {
+                enrich_tool_schema(tool);
+            }
             Ok(Json(
                 json!({"jsonrpc":"2.0","id":id,"result":{"tools":tools}}),
             ))

@@ -73,7 +73,7 @@ use crate::support::{
 use crate::treasury::{
     parse_treasury_auctions, parse_treasury_tga_liquidity, parse_treasury_yield_curve,
 };
-use crate::worldbank::parse_worldbank_news;
+use crate::worldbank::{parse_worldbank_indicators, parse_worldbank_news, WorldBankIndicatorSpec};
 use crate::xml_feeds::{
     parse_gdacs_rss, parse_georss, parse_gml_features, parse_kml, parse_ndbc_stations,
     parse_unesco_world_heritage,
@@ -1377,6 +1377,41 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             let payload: Value = serde_json::from_slice(bytes)
                 .map_err(|error| IngestError::Malformed(error.to_string()))?;
             Ok(parse_worldbank_news(&payload, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "worldbank-indicator" {
+        let metadata = manifest.source_metadata.as_ref().ok_or_else(|| {
+            "worldbank-indicator sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let context = context_from_metadata(Some(metadata)).ok_or_else(|| {
+            "worldbank-indicator sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        let spec = WorldBankIndicatorSpec {
+            code: metadata
+                .get("indicatorCode")
+                .and_then(Value::as_str)
+                .ok_or_else(|| "worldbank-indicator sources require indicatorCode".to_owned())?
+                .to_owned(),
+            name: metadata
+                .get("indicatorName")
+                .and_then(Value::as_str)
+                .ok_or_else(|| "worldbank-indicator sources require indicatorName".to_owned())?
+                .to_owned(),
+            unit: metadata
+                .get("indicatorUnit")
+                .and_then(Value::as_str)
+                .unwrap_or("value")
+                .to_owned(),
+        };
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_worldbank_indicators(
+                &payload, &plugin_id, &context, &spec, limit,
+            ))
         }));
     }
 

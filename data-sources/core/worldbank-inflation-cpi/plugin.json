@@ -1,0 +1,65 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "worldbank-indicator",
+    "license": "World Bank public API; CC-BY-4.0 data terms",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?format=json&per_page=2000&date=2019:2026"
+  },
+  "description": "Annual consumer-price inflation observations across World Bank economies for inflation-regime, rates, FX, commodity, and sovereign-risk correlation.",
+  "format": "declarative",
+  "id": "earth.worldbank-inflation-cpi",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "World Bank Consumer Inflation",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 300
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "World Bank Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "World-Bank",
+      "inflation",
+      "CPI",
+      "rates",
+      "FX",
+      "country-risk"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api.worldbank.org/v2/country/all",
+    "indicatorCode": "FP.CPI.TOTL.ZG",
+    "indicatorName": "Inflation, consumer prices (annual %)",
+    "indicatorUnit": "percent",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.fred-cpi-inflation",
+      "earth.google-news-central-banks-rates",
+      "earth.worldbank-publications"
+    ],
+    "theme": "development-macro",
+    "updateStrategy": "poll"
+  }
+}

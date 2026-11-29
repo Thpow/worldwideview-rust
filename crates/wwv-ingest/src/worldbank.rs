@@ -125,6 +125,136 @@ pub fn parse_worldbank_news(
         .collect()
 }
 
+#[derive(Debug, Clone)]
+pub struct WorldBankIndicatorSpec {
+    pub code: String,
+    pub name: String,
+    pub unit: String,
+}
+
+pub fn parse_worldbank_indicators(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+    spec: &WorldBankIndicatorSpec,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    let Some(records) = payload.get(1).and_then(Value::as_array) else {
+        return vec![];
+    };
+    let mut by_country = std::collections::HashMap::<String, Vec<&Value>>::new();
+    for record in records {
+        let Some(iso3) = text(record.get("countryiso3code")) else {
+            continue;
+        };
+        if record.get("value").is_none_or(Value::is_null) {
+            continue;
+        }
+        by_country.entry(iso3).or_default().push(record);
+    }
+    let mut entities = Vec::new();
+    for (iso3, mut observations) in by_country {
+        observations.sort_by(|left, right| {
+            text(right.get("date"))
+                .unwrap_or_default()
+                .cmp(&text(left.get("date")).unwrap_or_default())
+        });
+        let Some(latest) = observations.first().copied() else {
+            continue;
+        };
+        let country = latest
+            .get("country")
+            .and_then(|country| text(country.get("value")))
+            .unwrap_or_else(|| iso3.clone());
+        let Some(location) = infer_locations(&country).into_iter().next() else {
+            continue;
+        };
+        let Some(year) = text(latest.get("date")).and_then(|value| value.parse::<i32>().ok())
+        else {
+            continue;
+        };
+        let Some(value) = latest.get("value").and_then(Value::as_f64) else {
+            continue;
+        };
+        let timestamp = chrono::NaiveDate::from_ymd_opt(year, 12, 31)
+            .and_then(|date| date.and_hms_opt(0, 0, 0))
+            .map(|time| chrono::DateTime::<Utc>::from_naive_utc_and_offset(time, Utc))
+            .unwrap_or_else(Utc::now);
+        let label = format!("{country} {}", spec.name);
+        let mut entity = entity_with_context(
+            format!("{}-{}", spec.code, iso3),
+            plugin_id,
+            context,
+            timestamp,
+            label,
+        );
+        entity.latitude = location.latitude;
+        entity.longitude = location.longitude;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("title".into(), json!(format!("{} {}", spec.name, year)));
+        properties.insert("newsCategory".into(), json!("macro-indicator"));
+        properties.insert("publisher".into(), json!("World Bank"));
+        properties.insert("indicatorCode".into(), json!(spec.code));
+        properties.insert("indicatorName".into(), json!(spec.name));
+        properties.insert("country".into(), json!(country));
+        properties.insert("countryCode".into(), json!(iso3));
+        properties.insert("countryCodeAlpha2".into(), json!(location.country_code));
+        properties.insert("year".into(), json!(year));
+        properties.insert("value".into(), json!(value));
+        properties.insert("unit".into(), json!(spec.unit));
+        properties.insert("isEventLocation".into(), json!(true));
+        properties.insert("geographicMeaning".into(), json!(
+            "Coordinates identify the country whose annual World Bank macroeconomic observation is represented."
+        ));
+        properties.insert("locationName".into(), json!(location.name));
+        properties.insert("locationCountry".into(), json!(location.country));
+        properties.insert("locationCountryCode".into(), json!(location.country_code));
+        if let Some(previous) = observations
+            .get(1)
+            .and_then(|row| row.get("value"))
+            .and_then(Value::as_f64)
+        {
+            properties.insert("previousValue".into(), json!(previous));
+            properties.insert("change".into(), json!(value - previous));
+            if previous != 0.0 {
+                properties.insert(
+                    "changePercent".into(),
+                    json!(((value / previous) - 1.0) * 100.0),
+                );
+            }
+        }
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!(format!("indicator:{}", spec.code)));
+            keys.push(json!(format!("place:{}", location.country_code)));
+            keys.push(json!(format!("place:{}", iso3)));
+            keys.push(json!(format!("place-name:{}", country)));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities.sort_by(|left, right| {
+        right
+            .properties
+            .get("year")
+            .and_then(Value::as_i64)
+            .cmp(&left.properties.get("year").and_then(Value::as_i64))
+            .then_with(|| {
+                left.properties
+                    .get("country")
+                    .and_then(Value::as_str)
+                    .cmp(&right.properties.get("country").and_then(Value::as_str))
+            })
+    });
+    entities.truncate(limit);
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -148,5 +278,27 @@ mod tests {
         assert!(entities[0].properties["correlationKeys"]
             .to_string()
             .contains("place:TZ"));
+    }
+    #[test]
+    fn parses_latest_worldbank_indicator_by_country() {
+        let payload = json!([{},[{"indicator":{"id":"NY.GDP.MKTP.KD.ZG","value":"GDP growth (annual %)"},"country":{"id":"BR","value":"Brazil"},"countryiso3code":"BRA","date":"2024","value":3.4},{"indicator":{"id":"NY.GDP.MKTP.KD.ZG","value":"GDP growth (annual %)"},"country":{"id":"BR","value":"Brazil"},"countryiso3code":"BRA","date":"2023","value":2.9}]]);
+        let context = SourceContext {
+            latitude: 38.9,
+            longitude: -77.0,
+            anchor_label: "World Bank Washington DC".into(),
+            theme: "development-macro".into(),
+            asset_class: "macro-political-risk".into(),
+            keywords: vec![],
+            related_layers: vec![],
+        };
+        let spec = WorldBankIndicatorSpec {
+            code: "NY.GDP.MKTP.KD.ZG".into(),
+            name: "GDP Growth".into(),
+            unit: "percent".into(),
+        };
+        let entities = parse_worldbank_indicators(&payload, "earth.test", &context, &spec, 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].properties["countryCode"], json!("BRA"));
+        assert_eq!(entities[0].properties["value"], json!(3.4));
     }
 }

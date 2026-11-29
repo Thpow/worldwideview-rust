@@ -1,0 +1,64 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "worldbank-indicator",
+    "license": "World Bank public API; CC-BY-4.0 data terms",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api.worldbank.org/v2/country/all/indicator/BN.CAB.XOKA.GD.ZS?format=json&per_page=2000&date=2019:2026"
+  },
+  "description": "Current-account balance as a share of GDP across World Bank economies for external imbalance, FX, sovereign-credit, and capital-flow correlation.",
+  "format": "declarative",
+  "id": "earth.worldbank-current-account",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "World Bank Current Account Balance",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 300
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "World Bank Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "World-Bank",
+      "current-account",
+      "external-balance",
+      "FX",
+      "sovereign-risk"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api.worldbank.org/v2/country/all",
+    "indicatorCode": "BN.CAB.XOKA.GD.ZS",
+    "indicatorName": "Current account balance (% of GDP)",
+    "indicatorUnit": "percent",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.worldbank-publications",
+      "earth.google-news-central-banks-rates",
+      "earth.ecb-euro-fx-reference"
+    ],
+    "theme": "development-macro",
+    "updateStrategy": "poll"
+  }
+}

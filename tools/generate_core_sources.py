@@ -299,6 +299,24 @@ def worldbank_news_source(id_, name, description, content_type, anchor_label, la
     return source
 
 
+def worldbank_indicator_source(id_, name, description, indicator_code, indicator_name,
+                               unit, keywords, related_layers, color="#facc15"):
+    url = (f"https://api.worldbank.org/v2/country/all/indicator/{indicator_code}"
+           "?format=json&per_page=2000&date=2019:2026")
+    source = rss_news_source(
+        id_, name, description, url, "economic", "World Bank Washington DC", 38.897, -77.036,
+        "development-macro", "macro-political-risk", keywords, related_layers, color=color,
+    )
+    source["dataSource"]["format"] = "worldbank-indicator"
+    source["dataSource"]["pollInterval"] = 86400000
+    source["dataSource"]["license"] = "World Bank public API; CC-BY-4.0 data terms"
+    source["rendering"]["maxEntities"] = 300
+    source["x-wwv-source"]["indicatorCode"] = indicator_code
+    source["x-wwv-source"]["indicatorName"] = indicator_name
+    source["x-wwv-source"]["indicatorUnit"] = unit
+    return source
+
+
 def exclude_terms(source, terms):
     source["x-wwv-source"]["excludeKeywords"] = terms
     return source
@@ -1894,6 +1912,14 @@ GLOBAL_MARKET_NEWS_SOURCES = [
     worldbank_news_source("earth.worldbank-feature-stories", "World Bank Feature Stories", "World Bank feature stories covering country development, energy, infrastructure, food security, jobs, climate adaptation, and logistic disruption.", "Feature Story", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "development", "infrastructure", "energy", "food-security", "jobs"], ["earth.worldbank-press-releases", "earth.reliefweb-humanitarian-updates", "earth.gdacs-alerts"], color="#38bdf8"),
     worldbank_news_source("earth.worldbank-publications", "World Bank Publications", "World Bank publications covering country economic updates, development research, trade, poverty, debt, infrastructure, and macro-policy analysis.", "Publication", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "publications", "economic-updates", "trade", "debt", "macro-policy"], ["earth.worldbank-press-releases", "earth.bis-fsi-publications", "earth.google-news-central-banks-rates"], color="#38bdf8"),
     worldbank_news_source("earth.worldbank-statements", "World Bank Statements", "World Bank official statements and speeches covering global development policy, financing, debt sustainability, crisis response, and institutional governance.", "Statement", "World Bank Washington DC", 38.897, -77.036, ["World-Bank", "statements", "development-policy", "debt-sustainability", "crisis-response"], ["earth.worldbank-press-releases", "earth.un-news", "earth.bis-media-releases"], color="#38bdf8"),
+    worldbank_indicator_source("earth.worldbank-gdp-growth", "World Bank GDP Growth", "Annual GDP growth observations across World Bank economies for country macro momentum, capital-flow, commodity-demand, and sovereign-risk correlation.", "NY.GDP.MKTP.KD.ZG", "GDP growth (annual %)", "percent", ["World-Bank", "GDP", "growth", "macro-momentum", "country-risk"], ["earth.worldbank-publications", "earth.google-news-central-banks-rates", "earth.fred-gdp-growth"]),
+    worldbank_indicator_source("earth.worldbank-inflation-cpi", "World Bank Consumer Inflation", "Annual consumer-price inflation observations across World Bank economies for inflation-regime, rates, FX, commodity, and sovereign-risk correlation.", "FP.CPI.TOTL.ZG", "Inflation, consumer prices (annual %)", "percent", ["World-Bank", "inflation", "CPI", "rates", "FX", "country-risk"], ["earth.fred-cpi-inflation", "earth.google-news-central-banks-rates", "earth.worldbank-publications"]),
+    worldbank_indicator_source("earth.worldbank-unemployment", "World Bank Unemployment", "Annual unemployment observations across World Bank economies for labor-market stress, consumer demand, political risk, and macro-cycle correlation.", "SL.UEM.TOTL.ZS", "Unemployment, total (% of labor force)", "percent", ["World-Bank", "unemployment", "labor-market", "consumer-demand", "political-risk"], ["earth.fred-unemployment-rate", "earth.worldbank-publications", "earth.google-news-central-banks-rates"]),
+    worldbank_indicator_source("earth.worldbank-current-account", "World Bank Current Account Balance", "Current-account balance as a share of GDP across World Bank economies for external imbalance, FX, sovereign-credit, and capital-flow correlation.", "BN.CAB.XOKA.GD.ZS", "Current account balance (% of GDP)", "percent", ["World-Bank", "current-account", "external-balance", "FX", "sovereign-risk"], ["earth.worldbank-publications", "earth.google-news-central-banks-rates", "earth.ecb-euro-fx-reference"]),
+    worldbank_indicator_source("earth.worldbank-fdi-inflows", "World Bank FDI Inflows", "Foreign direct investment net inflows as a share of GDP across World Bank economies for capital-flow, growth, geopolitical-risk, and emerging-market correlation.", "BX.KLT.DINV.WD.GD.ZS", "Foreign direct investment, net inflows (% of GDP)", "percent", ["World-Bank", "FDI", "capital-flows", "emerging-markets", "growth"], ["earth.worldbank-publications", "earth.worldbank-gdp-growth", "earth.google-news-central-banks-rates"]),
+    worldbank_indicator_source("earth.worldbank-government-debt", "World Bank Government Debt", "Central government debt as a share of GDP across World Bank economies for fiscal-sustainability, sovereign-credit, rates, and crisis-risk correlation.", "GC.DOD.TOTL.GD.ZS", "Central government debt, total (% of GDP)", "percent", ["World-Bank", "government-debt", "fiscal-risk", "sovereign-credit", "rates"], ["earth.worldbank-current-account", "earth.google-news-central-banks-rates", "earth.bis-media-releases"]),
+    worldbank_indicator_source("earth.worldbank-exports-gdp", "World Bank Exports Share of GDP", "Exports of goods and services as a share of GDP across World Bank economies for trade exposure, commodity demand, tariff shock, and supply-chain correlation.", "NE.EXP.GNFS.ZS", "Exports of goods and services (% of GDP)", "percent", ["World-Bank", "exports", "trade-exposure", "supply-chain", "tariffs"], ["earth.ustr-trade-policy-news", "earth.worldbank-publications", "earth.gdacs-alerts"]),
+    worldbank_indicator_source("earth.worldbank-imports-gdp", "World Bank Imports Share of GDP", "Imports of goods and services as a share of GDP across World Bank economies for demand exposure, input-cost, energy, food-security, and supply-chain correlation.", "NE.IMP.GNFS.ZS", "Imports of goods and services (% of GDP)", "percent", ["World-Bank", "imports", "trade-exposure", "supply-chain", "energy", "food-security"], ["earth.ustr-trade-policy-news", "earth.worldbank-publications", "earth.reliefweb-humanitarian-updates"]),
     # Global outlets
     rss_news_source("earth.nyt-world-news", "New York Times World News", "New York Times world headlines geocoded from explicit place mentions for geopolitical and macro risk correlation.", "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", "intelligence", "New York media center", 40.712, -74.006, "world-news", "macro-political-risk", ["world-news", "geopolitics", "United-States"], ["earth.gdelt-global-news-events", "earth.bbc-world-news"]),
     rss_news_source("earth.nyt-business-news", "New York Times Business News", "New York Times business, markets, technology, energy, labor, and trade headlines correlated with macro and market key levels.", "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml", "economic", "New York financial center", 40.706, -74.011, "business-news", "multi-asset", ["business", "markets", "technology", "energy"], ["earth.google-news-world-markets", "earth.keylevels-sp500"]),

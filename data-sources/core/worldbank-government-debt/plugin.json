@@ -1,0 +1,64 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "worldbank-indicator",
+    "license": "World Bank public API; CC-BY-4.0 data terms",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api.worldbank.org/v2/country/all/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=2000&date=2019:2026"
+  },
+  "description": "Central government debt as a share of GDP across World Bank economies for fiscal-sustainability, sovereign-credit, rates, and crisis-risk correlation.",
+  "format": "declarative",
+  "id": "earth.worldbank-government-debt",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "World Bank Government Debt",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 300
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "World Bank Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "macro-political-risk",
+    "correlationKeywords": [
+      "World-Bank",
+      "government-debt",
+      "fiscal-risk",
+      "sovereign-credit",
+      "rates"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api.worldbank.org/v2/country/all",
+    "indicatorCode": "GC.DOD.TOTL.GD.ZS",
+    "indicatorName": "Central government debt, total (% of GDP)",
+    "indicatorUnit": "percent",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.worldbank-current-account",
+      "earth.google-news-central-banks-rates",
+      "earth.bis-media-releases"
+    ],
+    "theme": "development-macro",
+    "updateStrategy": "poll"
+  }
+}

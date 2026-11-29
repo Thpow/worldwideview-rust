@@ -5,18 +5,33 @@ use chrono::{DateTime, Datelike, Utc};
 use serde_json::{json, Value};
 use wwv_core::GeoEntity;
 
+fn text_content(node: roxmltree::Node<'_, '_>) -> String {
+    node.descendants()
+        .filter(|descendant| descendant.is_text())
+        .filter_map(|descendant| descendant.text())
+        .collect::<Vec<_>>()
+        .join("")
+}
+
 fn child_text(node: roxmltree::Node<'_, '_>, names: &[&str]) -> Option<String> {
     node.children()
         .filter(|child| child.is_element() && names.contains(&child.tag_name().name()))
         .filter_map(|child| {
-            if child.tag_name().name() == "link" && child.text().is_none() {
+            let text = text_content(child);
+            if child.tag_name().name() == "link" && text.is_empty() {
                 child.attribute("href").map(str::to_owned)
             } else {
-                child.text().map(str::to_owned)
+                Some(text)
             }
         })
         .map(|value| value.trim().to_owned())
         .find(|value| !value.is_empty())
+}
+
+fn embedded_datetime(raw: &str) -> Option<DateTime<Utc>> {
+    let start = raw.find("datetime=\"")? + 10;
+    let end = raw[start..].find('"')? + start;
+    parse_timestamp_str(&raw[start..end])
 }
 
 fn strip_markup(raw: &str) -> String {
@@ -112,9 +127,8 @@ pub fn parse_news_rss(
             continue;
         };
         let link = resolve_link(child_text(item, &["link"]), base_url);
-        let summary = child_text(item, &["description", "summary", "content"])
-            .map(|value| strip_markup(&value))
-            .unwrap_or_default();
+        let raw_summary = child_text(item, &["description", "summary", "content"]);
+        let summary = raw_summary.as_deref().map(strip_markup).unwrap_or_default();
         let source = child_text(item, &["source", "author"]);
         let location_text = format!("{title} {summary}");
         let locations = infer_locations(&location_text);
@@ -129,10 +143,14 @@ pub fn parse_news_rss(
             id,
             plugin_id,
             context,
-            timestamp(child_text(
-                item,
-                &["pubDate", "published", "updated", "date"],
-            )),
+            timestamp(
+                child_text(item, &["pubDate", "published", "updated", "date"]).or_else(|| {
+                    raw_summary
+                        .as_deref()
+                        .and_then(embedded_datetime)
+                        .map(|value| value.to_rfc3339())
+                }),
+            ),
             title.clone(),
         );
         entity.latitude = latitude;
@@ -249,5 +267,14 @@ mod tests {
         );
         assert_eq!(entities[0].timestamp.month(), 10);
         assert_eq!(entities[0].timestamp.day(), 9);
+    }
+
+    #[test]
+    fn rss_uses_embedded_datetime_when_item_date_is_missing() {
+        let xml = r#"<rss version='2.0'><channel><item><title>Tokenisation standards update</title><link>https://example.test/e</link><description>&lt;time datetime=&quot;2026-11-18T09:51:52+01:00&quot;&gt;18 November 2026&lt;/time&gt;&lt;p&gt;Market data update.&lt;/p&gt;</description></item></channel></rss>"#;
+        let entities = parse_news_rss(xml, "test.news", &context(), 10, None);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].timestamp.day(), 18);
+        assert_eq!(entities[0].timestamp.month(), 11);
     }
 }

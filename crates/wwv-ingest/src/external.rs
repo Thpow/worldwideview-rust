@@ -14,7 +14,7 @@ use crate::ercot::{
 use crate::finra::parse_finra_short_volume;
 use crate::fred::parse_fred_series;
 use crate::gdelt::parse_gdelt_events;
-use crate::ieso::parse_ieso_zonal_prices;
+use crate::ieso::{parse_ieso_fuel_mix, parse_ieso_intertie_flows, parse_ieso_zonal_prices};
 use crate::isone::{
     parse_isone_dart_lmp, parse_isone_dayahead_demand, parse_isone_dayahead_lmp,
     parse_isone_dispatch_fuel_mix, parse_isone_fiveminute_lmp, parse_isone_fiveminute_system_load,
@@ -763,6 +763,28 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_ercot_dc_tie_flows(bytes, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "ieso-fuel-mix" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "ieso-fuel-mix sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_ieso_fuel_mix(bytes, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "ieso-intertie-flows" {
+        let context = context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+            "ieso-intertie-flows sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_ieso_intertie_flows(
+                bytes, &plugin_id, &context, limit,
+            ))
         }));
     }
 

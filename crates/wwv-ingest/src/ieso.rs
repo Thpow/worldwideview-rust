@@ -1,7 +1,9 @@
 use crate::support::valid_coordinates;
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
 use chrono::{DateTime, FixedOffset, NaiveDate, TimeZone, Utc};
+use chrono_tz::America::Toronto;
 use serde_json::{json, Value};
+use std::collections::HashMap;
 use wwv_core::GeoEntity;
 
 #[derive(Clone)]
@@ -336,6 +338,356 @@ pub fn parse_ieso_zonal_prices(
     entities
 }
 
+fn ieso_hour_timestamp(date: &str, hour: u32) -> Option<DateTime<Utc>> {
+    let date = NaiveDate::parse_from_str(date, "%Y-%m-%d").ok()?;
+    if !(1..=24).contains(&hour) {
+        return None;
+    }
+    let naive = date.and_hms_opt(0, 0, 0)? + chrono::Duration::hours(hour as i64);
+    let eastern_standard = FixedOffset::west_opt(5 * 60 * 60)?;
+    Some(
+        eastern_standard
+            .from_local_datetime(&naive)
+            .single()?
+            .with_timezone(&Utc),
+    )
+}
+
+fn ieso_interval_timestamp(date: &str, hour: u32, interval: u32) -> Option<DateTime<Utc>> {
+    let date = NaiveDate::parse_from_str(date, "%Y-%m-%d").ok()?;
+    if !(1..=24).contains(&hour) || !(1..=12).contains(&interval) {
+        return None;
+    }
+    let naive = date.and_hms_opt(0, 0, 0)?
+        + chrono::Duration::hours((hour - 1) as i64)
+        + chrono::Duration::minutes(interval as i64 * 5);
+    let eastern_standard = FixedOffset::west_opt(5 * 60 * 60)?;
+    Some(
+        eastern_standard
+            .from_local_datetime(&naive)
+            .single()?
+            .with_timezone(&Utc),
+    )
+}
+
+fn ieso_stats(values: &[f64]) -> (Option<f64>, Option<f64>, Option<f64>, Option<f64>) {
+    let low = values.iter().copied().reduce(f64::min);
+    let high = values.iter().copied().reduce(f64::max);
+    (
+        low,
+        high,
+        low.zip(high).map(|(l, h)| (l + h) / 2.0),
+        (!values.is_empty()).then_some(values.iter().sum::<f64>() / values.len() as f64),
+    )
+}
+
+pub fn parse_ieso_fuel_mix(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(document) = roxmltree::Document::parse(std::str::from_utf8(bytes).unwrap_or_default())
+    else {
+        return vec![];
+    };
+    let mut latest_day: Option<String> = None;
+    for daily in document
+        .descendants()
+        .filter(|n| n.is_element() && n.tag_name().name() == "DailyData")
+    {
+        let Some(day) = child_text(daily, "Day") else {
+            continue;
+        };
+        latest_day = Some(match latest_day {
+            Some(existing) if existing >= day => existing,
+            _ => day,
+        });
+    }
+    let Some(latest_day) = latest_day else {
+        return vec![];
+    };
+    let mut rows: HashMap<String, Vec<(DateTime<Utc>, f64, Option<i64>)>> = HashMap::new();
+    for daily in document
+        .descendants()
+        .filter(|n| n.is_element() && n.tag_name().name() == "DailyData")
+    {
+        let Some(day) = child_text(daily, "Day") else {
+            continue;
+        };
+        if day != latest_day {
+            continue;
+        }
+        for hourly in daily
+            .children()
+            .filter(|n| n.is_element() && n.tag_name().name() == "HourlyData")
+        {
+            let Some(hour) = child_text(hourly, "Hour").and_then(|v| v.parse::<u32>().ok()) else {
+                continue;
+            };
+            let Some(timestamp) = ieso_hour_timestamp(&day, hour) else {
+                continue;
+            };
+            for fuel_node in hourly
+                .children()
+                .filter(|n| n.is_element() && n.tag_name().name() == "FuelTotal")
+            {
+                let Some(fuel) = child_text(fuel_node, "Fuel") else {
+                    continue;
+                };
+                let energy = fuel_node
+                    .children()
+                    .find(|n| n.is_element() && n.tag_name().name() == "EnergyValue");
+                let output = energy.and_then(|n| parse_number(child_text(n, "Output")));
+                let quality = energy
+                    .and_then(|n| child_text(n, "OutputQuality"))
+                    .and_then(|v| v.parse::<i64>().ok());
+                if let Some(output) = output {
+                    rows.entry(fuel)
+                        .or_default()
+                        .push((timestamp, output, quality));
+                }
+            }
+        }
+    }
+    let mut fuels = rows.into_iter().collect::<Vec<_>>();
+    fuels.sort_by_key(|(fuel, _)| fuel.clone());
+    let latest_time = fuels.iter().flat_map(|(_, r)| r.iter().map(|x| x.0)).max();
+    let positive_total = fuels
+        .iter()
+        .filter_map(|(_, rows)| {
+            rows.iter()
+                .filter(|r| Some(r.0) == latest_time)
+                .map(|r| r.1)
+                .next()
+        })
+        .filter(|v| *v > 0.0)
+        .sum::<f64>();
+    let mut entities = Vec::new();
+    for (fuel, mut rows) in fuels.into_iter() {
+        rows.sort_by_key(|r| r.0);
+        let Some((latest_time, latest, quality)) = rows.last().copied() else {
+            continue;
+        };
+        let values = rows.iter().map(|r| r.1).collect::<Vec<_>>();
+        let (low, high, midpoint, average) = ieso_stats(&values);
+        let range_position = low
+            .zip(high)
+            .and_then(|(l, h)| ((h - l) > 0.0).then_some((latest - l) / (h - l)));
+        let share = (latest > 0.0 && positive_total > 0.0).then_some(latest / positive_total);
+        let day_change = values.first().map(|first| latest - first);
+        let trend = if range_position.is_some_and(|v| v >= 0.8) {
+            "near-operating-day-high"
+        } else if range_position.is_some_and(|v| v <= 0.2) {
+            "near-operating-day-low"
+        } else {
+            "mid-range-output"
+        };
+        let mut entity = entity_with_context(
+            format!("ieso-fuel-{}", slug(&fuel)),
+            plugin_id,
+            context,
+            latest_time,
+            format!("IESO {fuel} Output"),
+        );
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-generation"));
+        properties.insert("market".into(), json!("IESO generator output by fuel"));
+        properties.insert("fuelType".into(), json!(fuel));
+        properties.insert("latestOutputMw".into(), json!(latest));
+        properties.insert("outputQuality".into(), json!(quality));
+        properties.insert("positiveOutputShare".into(), json!(share));
+        properties.insert("operatingDayLowMw".into(), json!(low));
+        properties.insert("operatingDayHighMw".into(), json!(high));
+        properties.insert("operatingDayMidpointMw".into(), json!(midpoint));
+        properties.insert("operatingDayAverageMw".into(), json!(average));
+        properties.insert("operatingDayRangePosition".into(), json!(range_position));
+        properties.insert("operatingDayChangeMw".into(), json!(day_change));
+        properties.insert("trendState".into(), json!(trend));
+        properties.insert("keyLevels".into(),json!([{"type":"operating-day-low","label":"Operating-day output low","value":low,"unit":"MW"},{"type":"operating-day-midpoint","label":"Operating-day output midpoint","value":midpoint,"unit":"MW"},{"type":"latest-output","label":"Latest output","value":latest,"unit":"MW"},{"type":"operating-day-high","label":"Operating-day output high","value":high,"unit":"MW"}]));
+        properties.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"IESO hourly generator output by fuel type","trendState":trend,"supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"rangePosition":range_position,"positiveOutputShare":share,"operatingDayChangeMw":day_change,"outputQuality":quality,"interpretation":"Ontario fuel-level output frames power-price formation, natural-gas burn, nuclear baseload, hydro flexibility, wind/solar ramp risk, and intertie value."}));
+        properties.insert("timestampMeaning".into(),json!("IESO hour-ending values use fixed Eastern Standard Time (UTC-5) throughout the year and are converted to UTC. OutputQuality is preserved because some reported values are estimates."));
+        properties.insert("locationName".into(), json!(context.anchor_label));
+        properties.insert("locationType".into(), json!("power-generation-fuel-mix"));
+        properties.insert("isEventLocation".into(), json!(false));
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:ieso-power"));
+            keys.push(json!("market:canada-energy"));
+            keys.push(json!(format!("fuel:{}", slug(&fuel))));
+            if fuel == "GAS" {
+                keys.push(json!("commodity:natural-gas"));
+            }
+            if matches!(fuel.as_str(), "WIND" | "SOLAR" | "HYDRO" | "BIOFUEL") {
+                keys.push(json!("theme:renewable-generation"));
+            }
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities.truncate(limit);
+    entities
+}
+
+fn intertie_profile(name: &str) -> (&str, f64, f64) {
+    match name {
+        "MANITOBA" => ("Manitoba interface", 49.9, -97.1),
+        "MANITOBA SK" => ("Manitoba-Saskatchewan interface", 49.0, -101.4),
+        "MICHIGAN" => ("Michigan interface", 42.7, -84.5),
+        "MINNESOTA" => ("Minnesota interface", 46.8, -92.1),
+        "NEW-YORK" => ("New York interface", 43.0, -76.0),
+        _ if name.starts_with("PQ.") => ("Quebec interface", 45.5, -73.6),
+        _ => (name, 45.0, -75.0),
+    }
+}
+
+pub fn parse_ieso_intertie_flows(
+    bytes: &[u8],
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if !valid_coordinates(context.latitude, context.longitude) || limit == 0 {
+        return vec![];
+    }
+    let Ok(document) = roxmltree::Document::parse(std::str::from_utf8(bytes).unwrap_or_default())
+    else {
+        return vec![];
+    };
+    let Some(date) = document_text(&document, "Date") else {
+        return vec![];
+    };
+    let mut entities = Vec::new();
+    for zone_node in document
+        .descendants()
+        .filter(|n| n.is_element() && n.tag_name().name() == "IntertieZone")
+        .take(limit)
+    {
+        let Some(zone) = child_text(zone_node, "IntertieZoneName") else {
+            continue;
+        };
+        let mut schedules = HashMap::new();
+        for schedule in zone_node
+            .descendants()
+            .filter(|n| n.is_element() && n.tag_name().name() == "Schedule")
+        {
+            let Some(hour) = child_text(schedule, "Hour").and_then(|v| v.parse::<u32>().ok())
+            else {
+                continue;
+            };
+            let import = parse_number(child_text(schedule, "Import")).unwrap_or(0.0);
+            let export = parse_number(child_text(schedule, "Export")).unwrap_or(0.0);
+            schedules.insert(hour, (import, export));
+        }
+        let mut actuals = Vec::new();
+        for actual in zone_node
+            .descendants()
+            .filter(|n| n.is_element() && n.tag_name().name() == "Actual")
+        {
+            let (Some(hour), Some(interval)) = (
+                child_text(actual, "Hour").and_then(|v| v.parse::<u32>().ok()),
+                child_text(actual, "Interval").and_then(|v| v.parse::<u32>().ok()),
+            ) else {
+                continue;
+            };
+            let Some(flow) = parse_number(child_text(actual, "Flow")) else {
+                continue;
+            };
+            let Some(timestamp) = ieso_interval_timestamp(&date, hour, interval) else {
+                continue;
+            };
+            actuals.push((timestamp, hour, flow));
+        }
+        actuals.sort_by_key(|r| r.0);
+        let Some((latest_time, latest_hour, latest_flow)) = actuals.last().copied() else {
+            continue;
+        };
+        let values = actuals.iter().map(|r| r.2).collect::<Vec<_>>();
+        let (low, high, midpoint, average) = ieso_stats(&values);
+        let range_position = low
+            .zip(high)
+            .and_then(|(l, h)| ((h - l) > 0.0).then_some((latest_flow - l) / (h - l)));
+        let mut last_sign = None;
+        let mut reversal_count = 0;
+        for (_, _, flow) in &actuals {
+            if *flow == 0.0 {
+                continue;
+            }
+            let sign = flow.signum();
+            if last_sign.is_some_and(|last| last != sign) {
+                reversal_count += 1;
+            }
+            last_sign = Some(sign);
+        }
+        let scheduled = schedules.get(&latest_hour).copied();
+        let scheduled_net = scheduled.map(|(import, export)| import - export);
+        let schedule_error = scheduled_net.map(|net| latest_flow + net); // actual sign appears opposite schedule import-positive convention
+        let (location, lat, lon) = intertie_profile(&zone);
+        let state = if latest_flow.abs() >= 500.0 {
+            "large-intertie-flow"
+        } else if reversal_count > 0 {
+            "flow-direction-variable"
+        } else {
+            "steady-intertie-flow"
+        };
+        let mut entity = entity_with_context(
+            format!("ieso-intertie-{}", slug(&zone)),
+            plugin_id,
+            context,
+            latest_time,
+            format!("IESO {zone} Intertie Flow"),
+        );
+        entity.latitude = lat;
+        entity.longitude = lon;
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("power-transmission"));
+        properties.insert("market".into(), json!("IESO intertie schedule and flow"));
+        properties.insert("intertieZone".into(), json!(zone));
+        properties.insert("locationName".into(), json!(location));
+        properties.insert("latestFlowMw".into(), json!(latest_flow));
+        properties.insert("latestHour".into(), json!(latest_hour));
+        properties.insert("scheduledImportMw".into(), json!(scheduled.map(|v| v.0)));
+        properties.insert("scheduledExportMw".into(), json!(scheduled.map(|v| v.1)));
+        properties.insert("scheduledNetImportMw".into(), json!(scheduled_net));
+        properties.insert("signedScheduleFlowDeltaMw".into(), json!(schedule_error));
+        properties.insert("operatingDayLowMw".into(), json!(low));
+        properties.insert("operatingDayHighMw".into(), json!(high));
+        properties.insert("operatingDayMidpointMw".into(), json!(midpoint));
+        properties.insert("operatingDayAverageMw".into(), json!(average));
+        properties.insert("operatingDayRangePosition".into(), json!(range_position));
+        properties.insert("flowReversalCount".into(), json!(reversal_count));
+        properties.insert("flowState".into(), json!(state));
+        properties.insert("keyLevels".into(),json!([{"type":"flow-low","label":"Operating-day flow low","value":low,"unit":"MW"},{"type":"flow-midpoint","label":"Operating-day flow midpoint","value":midpoint,"unit":"MW"},{"type":"latest-flow","label":"Latest flow","value":latest_flow,"unit":"MW"},{"type":"flow-high","label":"Operating-day flow high","value":high,"unit":"MW"}]));
+        properties.insert("marketStructureAnalysis".into(),json!({"alias":"MSA","scope":"IESO five-minute actual intertie flow versus hourly schedule","trendState":state,"supportLevel":low,"resistanceLevel":high,"midpointLevel":midpoint,"rangePosition":range_position,"flowReversalCount":reversal_count,"scheduledNetImportMw":scheduled_net,"interpretation":"Ontario intertie flows reveal regional power arbitrage, scarcity imports/exports, transmission stress, and price convergence or divergence with neighboring markets. Signs are preserved exactly as published by IESO."}));
+        properties.insert("timestampMeaning".into(),json!("IESO hour/interval values use fixed Eastern Standard Time (UTC-5) throughout the year and are converted to UTC; flow sign conventions are preserved without reinterpretation."));
+        properties.insert("locationType".into(), json!("power-intertie"));
+        properties.insert("isEventLocation".into(), json!(false));
+        if let Some(keys) = properties
+            .get("correlationKeys")
+            .and_then(Value::as_array)
+            .cloned()
+        {
+            let mut keys = keys;
+            keys.push(json!("energy:ieso-power"));
+            keys.push(json!("market:canada-energy"));
+            keys.push(json!("theme:power-transmission"));
+            keys.push(json!(format!("intertie:{}", slug(&zone))));
+            properties.insert("correlationKeys".into(), json!(keys));
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -350,6 +702,53 @@ mod tests {
             keywords: vec![],
             related_layers: vec![],
         }
+    }
+
+    #[test]
+    fn parses_ieso_fuel_mix_levels_quality_and_shares() {
+        let xml = br#"<Document><DocBody><DailyData><Day>2026-11-27</Day><HourlyData><Hour>1</Hour><FuelTotal><Fuel>GAS</Fuel><EnergyValue><OutputQuality>-1</OutputQuality><Output>1000</Output></EnergyValue></FuelTotal><FuelTotal><Fuel>WIND</Fuel><EnergyValue><OutputQuality>0</OutputQuality><Output>500</Output></EnergyValue></FuelTotal></HourlyData><HourlyData><Hour>2</Hour><FuelTotal><Fuel>GAS</Fuel><EnergyValue><OutputQuality>-1</OutputQuality><Output>1200</Output></EnergyValue></FuelTotal><FuelTotal><Fuel>WIND</Fuel><EnergyValue><OutputQuality>0</OutputQuality><Output>400</Output></EnergyValue></FuelTotal></HourlyData></DailyData></DocBody></Document>"#;
+        let entities = parse_ieso_fuel_mix(xml, "test", &ctx(), 10);
+        assert_eq!(entities.len(), 2);
+        let gas = entities
+            .iter()
+            .find(|entity| {
+                entity
+                    .label
+                    .as_deref()
+                    .is_some_and(|label| label.contains("GAS"))
+            })
+            .unwrap();
+        assert_eq!(gas.properties["latestOutputMw"], json!(1200.0));
+        assert_eq!(gas.properties["outputQuality"], json!(-1));
+        assert_eq!(gas.properties["operatingDayLowMw"], json!(1000.0));
+        assert_eq!(gas.properties["operatingDayHighMw"], json!(1200.0));
+        assert_eq!(gas.properties["positiveOutputShare"], json!(0.75));
+    }
+
+    #[test]
+    fn ieso_fuel_mix_uses_latest_delivery_day_and_keeps_hour_24() {
+        let xml = br#"<Document><DocBody><DailyData><Day>2026-11-26</Day><HourlyData><Hour>1</Hour><FuelTotal><Fuel>CONTROL ACTIONS</Fuel><EnergyValue><OutputQuality>0</OutputQuality><Output>9999</Output></EnergyValue></FuelTotal></HourlyData></DailyData><DailyData><Day>2026-11-27</Day><HourlyData><Hour>24</Hour><FuelTotal><Fuel>WIND</Fuel><EnergyValue><OutputQuality>0</OutputQuality><Output>500</Output></EnergyValue></FuelTotal></HourlyData></DailyData></DocBody></Document>"#;
+        let entities = parse_ieso_fuel_mix(xml, "test", &ctx(), 1);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].label.as_deref(), Some("IESO WIND Output"));
+        assert_eq!(
+            entities[0].timestamp.to_rfc3339(),
+            "2026-11-28T05:00:00+00:00"
+        );
+        assert_eq!(entities[0].properties["latestOutputMw"], json!(500.0));
+    }
+
+    #[test]
+    fn parses_ieso_intertie_flows_schedules_levels_and_reversals() {
+        let xml = br#"<Document><DocHeader><Date>2026-11-28</Date></DocHeader><DocBody><IntertieZone><IntertieZoneName>NEW-YORK</IntertieZoneName><Schedules><Schedule><Hour>1</Hour><Import>100</Import><Export>20</Export></Schedule></Schedules><Actuals><Actual><Hour>1</Hour><Interval>1</Interval><Flow>10</Flow></Actual><Actual><Hour>1</Hour><Interval>2</Interval><Flow>0</Flow></Actual><Actual><Hour>1</Hour><Interval>3</Interval><Flow>-20</Flow></Actual></Actuals></IntertieZone></DocBody></Document>"#;
+        let entities = parse_ieso_intertie_flows(xml, "test", &ctx(), 10);
+        assert_eq!(entities.len(), 1);
+        let entity = &entities[0];
+        assert_eq!(entity.label.as_deref(), Some("IESO NEW-YORK Intertie Flow"));
+        assert_eq!(entity.properties["latestFlowMw"], json!(-20.0));
+        assert_eq!(entity.properties["flowReversalCount"], json!(1));
+        assert_eq!(entity.properties["scheduledImportMw"], json!(100.0));
+        assert_eq!(entity.properties["scheduledExportMw"], json!(20.0));
     }
 
     #[test]

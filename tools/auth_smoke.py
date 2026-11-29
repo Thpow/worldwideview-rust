@@ -159,4 +159,7 @@ s,b=req('/api/ba/api-key/delete','POST',{});check('api-key delete validates miss
 s,b=req('/api/ba/api-key/delete','POST',{'keyId':1});check('api-key delete validates keyId type before authentication',s==400 and '[body.keyId] Invalid input: expected string, received number' in b.get('message',''),f'status={s} payload={b}')
 s,b=req('/api/ba/one-time-token/verify','POST',{});check('one-time-token verify validates missing token',s==400 and '[body.token] Invalid input: expected string, received undefined' in b.get('message',''),f'status={s} payload={b}')
 s,b=req('/api/ba/one-time-token/verify','POST',{'token':'invalid'});check('one-time-token invalid error has message without code',s==400 and b.get('message')=='Invalid token' and 'code' not in b,f'status={s} payload={b}')
+s,b=req('/api/ba/sign-in/social','POST',{});check('sign-in social validates missing provider',s==400 and '[body.provider] Invalid input' in b.get('message',''),f'status={s} payload={b}')
+s,b=req('/api/ba/sign-in/social','POST',{'provider':1});check('sign-in social validates provider type',s==400 and '[body.provider] Invalid input' in b.get('message',''),f'status={s} payload={b}')
+s,b=req('/api/ba/sign-in/social','POST',{'provider':'google'});check('sign-in social unconfigured provider is not found',s==404 and b.get('code')=='PROVIDER_NOT_FOUND' and b.get('message')=='Provider not found',f'status={s} payload={b}')
 out={'pass':all(x['pass'] for x in checks),'checks':checks};print(json.dumps(out,indent=2));sys.exit(0 if out['pass'] else 1)

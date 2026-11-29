@@ -6073,12 +6073,53 @@ async fn oauth_callback(
     )
 }
 
-async fn social_provider_not_found() -> (StatusCode, Json<Value>) {
-    error(
+async fn social_provider_not_found(
+    Json(body): Json<Value>,
+) -> Result<(StatusCode, Json<Value>), (StatusCode, Json<Value>)> {
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    for key in ["callbackURL", "newUserCallbackURL", "errorCallbackURL"] {
+        optional_string(object, key, &mut issues);
+    }
+    match object.get("provider") {
+        Some(Value::String(_)) => {}
+        _ => issues.push("[body.provider] Invalid input".to_owned()),
+    }
+    optional_bool(object, "disableRedirect", &mut issues);
+    optional_bool(object, "requestSignUp", &mut issues);
+    if let Some(value) = object.get("scopes") {
+        if !value.is_array() {
+            issues.push(format!(
+                "[body.scopes] Invalid input: expected array, received {}",
+                zod_type(value)
+            ));
+        } else {
+            for (index, item) in value.as_array().into_iter().flatten().enumerate() {
+                if !item.is_string() {
+                    issues.push(format!(
+                        "[body.scopes.{index}] Invalid input: expected string, received {}",
+                        zod_type(item)
+                    ));
+                }
+            }
+        }
+    }
+    if let Some(value) = object.get("idToken") {
+        if !value.is_object() {
+            issues.push(format!(
+                "[body.idToken] Invalid input: expected object, received {}",
+                zod_type(value)
+            ));
+        }
+    }
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
+    Ok(error(
         StatusCode::NOT_FOUND,
         "PROVIDER_NOT_FOUND",
         "Provider not found",
-    )
+    ))
 }
 
 async fn link_social_provider_not_found(
@@ -6088,7 +6129,11 @@ async fn link_social_provider_not_found(
     if authenticate_session(&state, &headers).await.is_none() {
         return error(StatusCode::UNAUTHORIZED, "UNAUTHORIZED", "Unauthorized");
     }
-    social_provider_not_found().await
+    error(
+        StatusCode::NOT_FOUND,
+        "PROVIDER_NOT_FOUND",
+        "Provider not found",
+    )
 }
 
 async fn oauth_provider_not_supported(

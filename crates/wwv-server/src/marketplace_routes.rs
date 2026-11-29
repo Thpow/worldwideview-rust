@@ -1499,6 +1499,109 @@ mod tests {
         );
     }
 
+    // Mirrors upstream src/lib/marketplace/marketplaceToken.test.ts
+    // verify-side cases: valid round-trip plus rejection of tampered,
+    // foreign-secret, wrong-claim, subject-less, and expired tokens.
+    // Upstream's revokeMarketplaceToken jti set has no call sites upstream,
+    // so revocation is intentionally unported (gap-by-absence).
+    fn sign_test_token(secret: &str, payload: &Value) -> String {
+        let header = base64url(br#"{"alg":"HS256","typ":"JWT"}"#);
+        let payload = base64url(payload.to_string().as_bytes());
+        let signing_input = format!("{header}.{payload}");
+        let mut mac = <HmacSha256 as Mac>::new_from_slice(secret.as_bytes()).expect("mac");
+        mac.update(signing_input.as_bytes());
+        format!(
+            "{signing_input}.{}",
+            base64url(&mac.finalize().into_bytes())
+        )
+    }
+
+    fn marketplace_claims() -> Value {
+        let now = chrono::Utc::now().timestamp();
+        serde_json::json!({
+            "scope":"marketplace",
+            "sub":"user-123",
+            "iss":"worldwideview",
+            "aud":"worldwideview-marketplace",
+            "jti":"test-jti",
+            "iat":now,
+            "exp":now + 14_400,
+        })
+    }
+
+    #[test]
+    fn marketplace_token_verifies_fresh_issue() {
+        let _env = crate::TEST_ENV_LOCK.lock().expect("test env lock");
+        std::env::set_var("BETTER_AUTH_SECRET", "test-marketplace-secret");
+        let token = issue_marketplace_token("user-123").expect("issue");
+        assert_eq!(verify_marketplace_token(&token), Some("user-123".into()));
+    }
+
+    #[test]
+    fn marketplace_token_rejects_tampered_signature() {
+        let _env = crate::TEST_ENV_LOCK.lock().expect("test env lock");
+        std::env::set_var("BETTER_AUTH_SECRET", "test-marketplace-secret");
+        let token = issue_marketplace_token("user-123").expect("issue");
+        let (head, sig) = token.rsplit_once('.').expect("parts");
+        let tampered = format!("{head}.{}", &sig[..sig.len() - 2]);
+        assert_eq!(verify_marketplace_token(&tampered), None);
+    }
+
+    #[test]
+    fn marketplace_token_rejects_wrong_secret() {
+        let _env = crate::TEST_ENV_LOCK.lock().expect("test env lock");
+        std::env::set_var("BETTER_AUTH_SECRET", "test-marketplace-secret");
+        let token = sign_test_token("a-different-secret", &marketplace_claims());
+        assert_eq!(verify_marketplace_token(&token), None);
+    }
+
+    #[test]
+    fn marketplace_token_rejects_wrong_claims_and_missing_subject() {
+        let _env = crate::TEST_ENV_LOCK.lock().expect("test env lock");
+        std::env::set_var("BETTER_AUTH_SECRET", "test-marketplace-secret");
+        for (key, bad) in [("scope", "admin"), ("iss", "other"), ("aud", "other")] {
+            let mut claims = marketplace_claims();
+            claims[key] = serde_json::json!(bad);
+            assert_eq!(
+                verify_marketplace_token(&sign_test_token("test-marketplace-secret", &claims)),
+                None,
+                "{key} mismatch must reject"
+            );
+        }
+        let mut claims = marketplace_claims();
+        claims.as_object_mut().expect("obj").remove("sub");
+        assert_eq!(
+            verify_marketplace_token(&sign_test_token("test-marketplace-secret", &claims)),
+            None
+        );
+    }
+
+    #[test]
+    fn marketplace_token_rejects_expired() {
+        let _env = crate::TEST_ENV_LOCK.lock().expect("test env lock");
+        std::env::set_var("BETTER_AUTH_SECRET", "test-marketplace-secret");
+        let mut claims = marketplace_claims();
+        claims["exp"] = serde_json::json!(chrono::Utc::now().timestamp() - 60);
+        assert_eq!(
+            verify_marketplace_token(&sign_test_token("test-marketplace-secret", &claims)),
+            None
+        );
+    }
+
+    // Mirrors upstream src/lib/auth/encryption.spec.ts tamper cases.
+    #[test]
+    fn credential_decryption_rejects_tampered_ciphertext() {
+        let _env = crate::TEST_ENV_LOCK.lock().expect("test env lock");
+        std::env::set_var("ENCRYPTION_MASTER_KEY", "test-master-key");
+        let (_, salt, nonce, ciphertext) = encrypt_credential("secret-api-key").expect("encrypt");
+        let (body, tag) = ciphertext.split_once('.').expect("payload parts");
+        let flipped = BASE64.encode([b'X']);
+        assert!(decrypt_credential(&salt, &nonce, &format!("{flipped}.{tag}")).is_err());
+        assert!(decrypt_credential(&salt, &nonce, &format!("{body}.{flipped}")).is_err());
+        assert!(decrypt_credential(&salt, &nonce, "not-a-payload").is_err());
+        assert!(decrypt_credential(&salt, &nonce, "bogus.tag").is_err());
+    }
+
     #[test]
     fn marketplace_redirect_hosts_are_allowlisted() {
         assert!(safe_redirect_host("http://localhost:3000/callback"));

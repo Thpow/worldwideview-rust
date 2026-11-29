@@ -4,7 +4,7 @@ WorldWideView Rust data-source package for `earth.larepublica-colombia-business`
 
 La República coverage of Colombian business, finance, infrastructure, energy, trade, consumption, fiscal policy, and regional market catalysts.
 
-- Upstream: https:/
+- Upstream: https://www.larepublica.co
 - Runtime contract: `plugin.json`
 - Format adapter: `news-rss`
 - Poll interval: 900000 ms

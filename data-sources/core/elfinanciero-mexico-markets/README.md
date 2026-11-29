@@ -4,7 +4,7 @@ WorldWideView Rust data-source package for `earth.elfinanciero-mexico-markets`.
 
 El Financiero coverage of Mexican markets, banking, peso rates, corporate activity, energy, trade, fiscal policy, and North American supply chains.
 
-- Upstream: https://www.elfinanciero.com.mx
+- Upstream: https://www.elfinanciero.com.mx/arc/outboundfeeds/rss
 - Runtime contract: `plugin.json`
 - Format adapter: `news-rss`
 - Poll interval: 900000 ms

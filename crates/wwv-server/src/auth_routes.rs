@@ -3,7 +3,6 @@ use crate::rate_limit::{enforce_rate_limit, key_verify_limiter};
 use crate::resolve_server_edition;
 use crate::state::AppState;
 use aes_gcm::{aead::Aead, Aes256Gcm, KeyInit, Nonce};
-use rand::RngExt;
 use axum::extract::{Request, State};
 use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
 use axum::middleware::Next;
@@ -17,6 +16,7 @@ use base64::{
 use chrono::{Duration, Utc};
 use ed25519_dalek::{Signer, SigningKey};
 use hmac::{Hmac, Mac};
+use rand::RngExt;
 use serde::Deserialize;
 use serde_json::{json, Value};
 use sha2::Sha256;
@@ -6857,7 +6857,8 @@ fn auth_secret() -> String {
 fn signed_cookie_value(value: &str) -> String {
     use hmac::{Hmac, KeyInit, Mac};
     use sha2::Sha256;
-    let mut mac = <Hmac<Sha256> as KeyInit>::new_from_slice(auth_secret().as_bytes()).expect("hmac");
+    let mut mac =
+        <Hmac<Sha256> as KeyInit>::new_from_slice(auth_secret().as_bytes()).expect("hmac");
     mac.update(value.as_bytes());
     format!("{}.{}", value, hex::encode(mac.finalize().into_bytes()))
 }

@@ -1,0 +1,62 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.rnz.co.nz/rss/business.xml"
+  },
+  "description": "Radio New Zealand business coverage of New Zealand macro policy, agriculture, housing, infrastructure, energy, trade, and market-sensitive developments.",
+  "format": "declarative",
+  "id": "earth.rnz-newzealand-business",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "RNZ New Zealand Business News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Wellington Financial District",
+    "anchorLatitude": -41.2865,
+    "anchorLongitude": 174.7762,
+    "assetClass": "multi-asset",
+    "correlationKeywords": [
+      "New-Zealand",
+      "macro-policy",
+      "agriculture",
+      "housing",
+      "infrastructure",
+      "energy",
+      "trade"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.rnz.co.nz",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.rba-media-releases",
+      "earth.nikkei-asia-news",
+      "earth.worldbank-exports-gdp"
+    ],
+    "theme": "oceania-markets",
+    "updateStrategy": "poll"
+  }
+}

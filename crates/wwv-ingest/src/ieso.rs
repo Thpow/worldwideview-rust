@@ -994,11 +994,14 @@ pub fn parse_ieso_variable_generation_forecast(
         };
         let next_hour =
             issue_time.and_then(|issue| observations.iter().find(|row| row.0 >= issue).copied());
-        let day_ahead_cutoff = issue_time.map(|issue| issue + chrono::Duration::hours(24));
-        let next_24h_energy = day_ahead_cutoff.map(|cutoff| {
+        let energy_window_start = next_hour
+            .map(|row| row.0)
+            .or_else(|| observations.first().map(|row| row.0));
+        let next_24h_energy = energy_window_start.map(|start| {
+            let cutoff = start + chrono::Duration::hours(24);
             observations
                 .iter()
-                .filter(|row| issue_time.is_some_and(|issue| row.0 >= issue && row.0 < cutoff))
+                .filter(|row| row.0 >= start && row.0 < cutoff)
                 .map(|row| row.1)
                 .sum::<f64>()
         });

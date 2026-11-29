@@ -1,5 +1,5 @@
 use crate::yahoo::{entity_with_context, shared_correlation_properties, SourceContext};
-use chrono::{DateTime, NaiveDate, Utc};
+use chrono::{DateTime, Duration, NaiveDate, Utc};
 use serde_json::{json, Value};
 use wwv_core::GeoEntity;
 
@@ -16,20 +16,41 @@ fn first_numeric(rows: &[(DateTime<Utc>, Vec<Option<f64>>)], index: usize) -> Op
         .next()
 }
 
-fn numeric_at(
-    rows: &[(DateTime<Utc>, Vec<Option<f64>>)],
-    row_index: usize,
-    field_index: usize,
-) -> Option<f64> {
-    rows.get(row_index)
-        .and_then(|(_, values)| values.get(field_index).copied().flatten())
-        .or_else(|| {
-            rows.iter()
-                .skip(row_index.saturating_sub(2))
-                .take(5)
-                .filter_map(|(_, values)| values.get(field_index).copied().flatten())
-                .next()
+fn sample_interval_seconds(rows: &[(DateTime<Utc>, Vec<Option<f64>>)]) -> i64 {
+    let mut deltas = rows
+        .windows(2)
+        .filter_map(|window| {
+            let delta = (window[0].0 - window[1].0).num_seconds();
+            (delta > 0).then_some(delta)
         })
+        .collect::<Vec<_>>();
+    deltas.sort_unstable();
+    deltas.get(deltas.len() / 2).copied().unwrap_or(600).max(60)
+}
+
+fn numeric_near_time(
+    rows: &[(DateTime<Utc>, Vec<Option<f64>>)],
+    field_index: usize,
+    seconds_ago: i64,
+) -> Option<f64> {
+    let latest = rows.first()?.0;
+    let target = latest - Duration::seconds(seconds_ago);
+    let interval = sample_interval_seconds(rows);
+    let tolerance = (interval * 3 / 2).max(300);
+    rows.iter()
+        .filter_map(|(timestamp, values)| {
+            let distance = (*timestamp - target).num_seconds().abs();
+            if distance > tolerance {
+                return None;
+            }
+            values
+                .get(field_index)
+                .copied()
+                .flatten()
+                .map(|value| (distance, value))
+        })
+        .min_by_key(|(distance, _)| *distance)
+        .map(|(_, value)| value)
 }
 
 pub fn parse_ndbc_realtime(
@@ -89,16 +110,16 @@ pub fn parse_ndbc_realtime(
     let gust_knots = gust_ms.map(|value| value * 1.94384);
     let wave_feet = wave_m.map(|value| value * 3.28084);
     let pressure_change_1h = pressure_mb
-        .zip(numeric_at(&rows, 6, 12))
+        .zip(numeric_near_time(&rows, 12, 3600))
         .map(|(latest, prior)| latest - prior);
     let pressure_change_6h = pressure_mb
-        .zip(numeric_at(&rows, 36, 12))
+        .zip(numeric_near_time(&rows, 12, 21600))
         .map(|(latest, prior)| latest - prior);
     let wind_change_1h = wind_knots
-        .zip(numeric_at(&rows, 6, 6).map(|value| value * 1.94384))
+        .zip(numeric_near_time(&rows, 6, 3600).map(|value| value * 1.94384))
         .map(|(latest, prior)| latest - prior);
     let wave_change_1h = wave_m
-        .zip(numeric_at(&rows, 6, 8))
+        .zip(numeric_near_time(&rows, 8, 3600))
         .map(|(latest, prior)| latest - prior);
     let risk_state = if wind_knots.is_some_and(|value| value >= 48.0)
         || wave_m.is_some_and(|value| value >= 6.0)
@@ -287,5 +308,22 @@ mod tests {
             .as_deref()
             .unwrap_or_default()
             .contains("wind 17.5 kt"));
+    }
+
+    #[test]
+    fn hourly_rows_use_elapsed_time_for_trends() {
+        let mut lines = vec![
+            "#YY  MM DD hh mm WDIR WSPD GST  WVHT   DPD   APD MWD   PRES  ATMP  WTMP  DEWP  VIS PTDY  TIDE".to_owned(),
+            "#yr  mo dy hr mn degT m/s  m/s     m   sec   sec degT   hPa  degC  degC  degC  nmi  hPa    ft".to_owned(),
+        ];
+        for hour in (0..=8).rev() {
+            let pressure = 1000.0 + hour as f64;
+            lines.push(format!(
+                "2026 11 29 {hour:02} 00 180  9.0 11.0   1.5    12   5.9 280 {pressure:.1}  20.0  18.4    MM   MM -0.0    MM"
+            ));
+        }
+        let rows = parse_ndbc_realtime(&lines.join("\n"), "earth.test", &ctx(), "41038");
+        assert_eq!(rows[0].properties["pressureChange1hMb"], json!(1.0));
+        assert_eq!(rows[0].properties["pressureChange6hMb"], json!(6.0));
     }
 }

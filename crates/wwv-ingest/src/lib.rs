@@ -1,3 +1,4 @@
+mod aemo;
 mod caiso;
 pub mod cboe;
 mod cftc;

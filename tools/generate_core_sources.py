@@ -1624,6 +1624,24 @@ CHART_LEVEL_SPECS = [
     ("earth.keylevels-feedercattle", "Feeder Cattle Key Levels", "GF=F", "agricultural-commodity", "Chicago Mercantile Exchange", 41.878, -87.632, ['feeder-cattle', 'livestock', 'protein', 'key-levels'], ['earth.beefcentral-livestock-news', 'earth.keylevels-livecattle']),
     ("earth.keylevels-lumber", "Lumber Key Levels", "LBR=F", "materials-commodity", "Chicago Mercantile Exchange", 41.878, -87.632, ['lumber', 'housing', 'construction', 'key-levels'], ['earth.constructconnect-canada-construction', 'earth.keylevels-realestate-xlre']),
 
+    ("earth.keylevels-etf-spy", "SPY S&P 500 ETF Key Levels", "SPY", "equity-index", "New York financial center", 40.706, -74.011, ['SPY', 'stocks', 'risk-sentiment', 'key-levels'], ["earth.options-sp500-spy", "earth.keylevels-sp500"]),
+    ("earth.keylevels-etf-qqq", "QQQ Nasdaq 100 ETF Key Levels", "QQQ", "equity-index", "New York financial center", 40.706, -74.011, ['QQQ', 'technology', 'stocks', 'key-levels'], ["earth.options-nasdaq-qqq", "earth.keylevels-nasdaq100"]),
+    ("earth.keylevels-etf-iwm", "IWM Russell 2000 ETF Key Levels", "IWM", "equity-index", "New York financial center", 40.706, -74.011, ['IWM', 'small-caps', 'stocks', 'key-levels'], ["earth.options-russell-iwm", "earth.keylevels-russell2000"]),
+    ("earth.keylevels-etf-dia", "DIA Dow Jones ETF Key Levels", "DIA", "equity-index", "New York financial center", 40.706, -74.011, ['DIA', 'Dow', 'blue-chips', 'key-levels'], ["earth.options-dow-dia", "earth.keylevels-dowjones"]),
+    ("earth.keylevels-etf-gld", "GLD Gold ETF Key Levels", "GLD", "metals-commodity", "New York financial center", 40.706, -74.011, ['GLD', 'gold', 'metals', 'key-levels'], ["earth.options-gold-gld", "earth.keylevels-gold"]),
+    ("earth.keylevels-etf-slv", "SLV Silver ETF Key Levels", "SLV", "metals-commodity", "New York financial center", 40.706, -74.011, ['SLV', 'silver', 'metals', 'key-levels'], ["earth.options-silver-slv", "earth.keylevels-silver"]),
+    ("earth.keylevels-etf-uso", "USO Crude Oil ETF Key Levels", "USO", "energy-commodity", "New York financial center", 40.706, -74.011, ['USO', 'crude-oil', 'energy', 'key-levels'], ["earth.options-crude-uso", "earth.keylevels-wti-crude"]),
+    ("earth.keylevels-etf-ung", "UNG Natural Gas ETF Key Levels", "UNG", "energy-commodity", "New York financial center", 40.706, -74.011, ['UNG', 'natural-gas', 'energy', 'key-levels'], ["earth.options-natural-gas-ung", "earth.keylevels-natural-gas"]),
+    ("earth.keylevels-etf-xbi", "XBI Biotech ETF Key Levels", "XBI", "healthcare-equity", "New York financial center", 40.706, -74.011, ['XBI', 'biotech', 'healthcare', 'key-levels'], ["earth.options-biotech-xbi", "earth.keylevels-biotech-xbi"]),
+    ("earth.keylevels-etf-soxx", "SOXX Semiconductor ETF Key Levels", "SOXX", "technology-equity", "New York financial center", 40.706, -74.011, ['SOXX', 'semiconductors', 'technology', 'key-levels'], ["earth.options-semiconductor-soxx", "earth.keylevels-semiconductor-index"]),
+    ("earth.keylevels-etf-ewz", "EWZ Brazil ETF Key Levels", "EWZ", "equity-index", "New York financial center", 40.706, -74.011, ['EWZ', 'Brazil', 'emerging-markets', 'key-levels'], ["earth.options-brazil-ewz", "earth.keylevels-brazil-ewz"]),
+    ("earth.keylevels-etf-ewj", "EWJ Japan ETF Key Levels", "EWJ", "equity-index", "New York financial center", 40.706, -74.011, ['EWJ', 'Japan', 'yen', 'key-levels'], ["earth.options-japan-ewj", "earth.keylevels-japan-ewj"]),
+    ("earth.keylevels-etf-fxi", "FXI China Large-Cap ETF Key Levels", "FXI", "equity-index", "New York financial center", 40.706, -74.011, ['FXI', 'China', 'stocks', 'key-levels'], ["earth.options-china-fxi", "earth.keylevels-china-fxi"]),
+    ("earth.keylevels-etf-eem", "EEM Emerging Markets ETF Key Levels", "EEM", "equity-index", "New York financial center", 40.706, -74.011, ['EEM', 'emerging-markets', 'stocks', 'key-levels'], ["earth.options-emerging-eem", "earth.keylevels-emerging-eem"]),
+    ("earth.keylevels-etf-efa", "EFA Developed Markets ETF Key Levels", "EFA", "equity-index", "New York financial center", 40.706, -74.011, ['EFA', 'developed-markets', 'stocks', 'key-levels'], ["earth.options-developed-efa", "earth.keylevels-developed-efa"]),
+    ("earth.keylevels-etf-lqd", "LQD Investment-Grade Corporate Bond ETF Key Levels", "LQD", "credit", "New York financial center", 40.706, -74.011, ['LQD', 'investment-grade', 'credit', 'key-levels'], ["earth.options-corporate-lqd", "earth.keylevels-corporate-lqd"]),
+    ("earth.keylevels-etf-hyg", "HYG High-Yield Bond ETF Key Levels", "HYG", "credit", "New York financial center", 40.706, -74.011, ['HYG', 'high-yield', 'credit', 'key-levels'], ["earth.options-highyield-hyg", "earth.keylevels-highyield-hyg"]),
+
 ]
 
 OPTIONS_SPECS = [

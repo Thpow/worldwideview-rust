@@ -181,5 +181,6 @@ Useful overrides:
 - `WWV_AUTO_ENABLE_ACTIVE_SOURCES`: force browser auto-enable on/off.
 - `WWV_AUTO_ENABLE_ACTIVE_SOURCE_LIMIT`: when the explicit boolean is unset, active sources auto-enable only up to this count (default 200).
 - `WWV_INGEST_CONCURRENCY`: simultaneous upstream fetches.
+- `WWV_ALLOW_UNAUTHENTICATED_LOCAL`: local-loopback-only escape hatch used by the launcher when no `DATABASE_URL` account system exists; never enable it on a shared/public instance.
 
 Do not use `WWV_DATA_SOURCE_PROFILE=all` for browser operation at current catalog scale; reserve it for offline validation or specialized backfill workers.

@@ -209,7 +209,7 @@ async fn session_csrf_guard(request: Request, next: Next) -> Response {
 
 async fn auth_gate(State(state): State<AppState>, request: Request, next: Next) -> Response {
     let path = request.uri().path().to_owned();
-    if resolve_server_edition() == wwv_core::Edition::Demo {
+    if resolve_server_edition() == wwv_core::Edition::Demo || allow_unauthenticated_local() {
         return next.run(request).await;
     }
     if path.starts_with("/api") {
@@ -520,6 +520,12 @@ pub fn resolve_server_edition() -> wwv_core::Edition {
         }
     }
     wwv_core::Edition::Local
+}
+
+fn allow_unauthenticated_local() -> bool {
+    resolve_server_edition() == wwv_core::Edition::Local
+        && std::env::var("WWV_ALLOW_UNAUTHENTICATED_LOCAL")
+            .is_ok_and(|value| matches!(value.as_str(), "true" | "1" | "yes"))
 }
 
 async fn public_config_js(
@@ -996,7 +1002,7 @@ async fn activate_data_source(
     headers: HeaderMap,
     Path(source_id): Path<String>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    if authenticate_request(&state, &headers).await.is_none() {
+    if !allow_unauthenticated_local() && authenticate_request(&state, &headers).await.is_none() {
         return Err(api_error(
             StatusCode::UNAUTHORIZED,
             "Authentication required",

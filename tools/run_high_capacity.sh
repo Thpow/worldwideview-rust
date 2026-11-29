@@ -7,6 +7,12 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 export WWV_ENABLE_LIVE_INGEST="${WWV_ENABLE_LIVE_INGEST:-true}"
+if [[ -z "${DATABASE_URL:-}" && -z "${WWV_ALLOW_UNAUTHENTICATED_LOCAL+x}" ]]; then
+  # The high-capacity launcher is a local loopback run mode. Without a database
+  # there is no account system to authenticate against, so opt this invocation
+  # into local unauthenticated access rather than stranding the catalog login.
+  export WWV_ALLOW_UNAUTHENTICATED_LOCAL=true
+fi
 export WWV_DATA_SOURCE_PROFILE="${WWV_DATA_SOURCE_PROFILE:-on-demand}"
 if [[ -z "${WWV_ENABLED_SOURCES+x}" ]]; then
   export WWV_ENABLED_SOURCES="earth.gdelt-global-news-events,earth.nasa-eonet-events,earth.noaa-space-weather-alerts,earth.reliefweb-humanitarian-updates,earth.sec-edgar-latest-filings,earth.fred-dgs10,earth.fred-unrate,earth.fred-cpiaucsl,earth.fred-vixcls,earth.fred-dcoilwtico,earth.opensky-aircraft"
@@ -22,6 +28,7 @@ cat <<'MSG'
 Starting WorldWideView in high-capacity mode.
 Open http://localhost:8080 and use the data-source catalog search to activate more layers on demand.
 Set WWV_ENABLED_SOURCES to override the small starter set.
+When DATABASE_URL is unset this launcher enables unauthenticated local access; do not expose that instance beyond loopback.
 MSG
 
 exec cargo run --release -p wwv-server

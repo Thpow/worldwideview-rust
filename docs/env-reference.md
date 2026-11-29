@@ -65,6 +65,7 @@ marked **[secret]** — never log or echo them (see
 | `WWV_DEFAULT_LAYER_ENTITY_BUDGET` | `5000` | Browser per-layer rendering budget |
 | `WWV_COMPACT_MANIFEST_CATALOG` | off | Serve active/native manifests only to the browser |
 | `WWV_AUTO_ENABLE_ACTIVE_SOURCES` / `WWV_AUTO_ENABLE_ACTIVE_SOURCE_LIMIT` | auto ≤200 | Browser startup auto-enable controls |
+| `WWV_ALLOW_UNAUTHENTICATED_LOCAL` | off | Loopback-only no-database local access escape hatch |
 | `WWV_SOURCE_HTTP_TIMEOUT_MS` | — | Per-request feed timeout |
 | `WWV_AI_NEWS_FEEDS` / `WWV_AI_REFRESH_SECONDS` / `WWV_DISABLE_AI_INTELLIGENCE` | — | AI news layer controls |
 | `WWV_TRADING_MODE` / `WWV_TRADING_AUTONOMY` | — | Execution layer gating |

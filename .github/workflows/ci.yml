@@ -27,6 +27,15 @@ jobs:
           python3 tools/check_wasm_bridge.py
       - name: Test
         run: cargo test --workspace
+      - name: Security smoke
+        run: |
+          cargo build -p wwv-server
+          WWV_DATA_SOURCE_DIRS=/nonexistent WWV_BIND=127.0.0.1:18099 ./target/debug/wwv-server &
+          for i in $(seq 1 90); do
+            curl -fsS -o /dev/null http://127.0.0.1:18099/api/public-config.js && break
+            sleep 1
+          done
+          python3 tools/security_smoke.py --url http://127.0.0.1:18099
       - name: Core source packages are generator-current
         run: |
           python3 tools/generate_core_sources.py

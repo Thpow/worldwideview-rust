@@ -2717,6 +2717,14 @@ NEWS_AND_TRADING_SOURCES.extend([
     for series,name,keyword in JOLTS_LAYOFFS_SPECS
 ])
 
+NATIONAL_SECTOR_EMPLOYMENT_SPECS = [
+    ("USPRIV","FRED Total Private Payroll Employment","private-payrolls"),("USMINE","FRED Mining and Logging Payroll Employment","mining-logging-payrolls"),("USCONS","FRED Construction Payroll Employment","construction-payrolls"),("MANEMP","FRED Manufacturing Payroll Employment","manufacturing-payrolls"),("DMANEMP","FRED Durable Goods Manufacturing Payroll Employment","durable-goods-payrolls"),("NDMANEMP","FRED Nondurable Goods Manufacturing Payroll Employment","nondurable-goods-payrolls"),("USTPU","FRED Trade Transportation Utilities Payroll Employment","trade-transportation-utilities-payrolls"),("USWTRADE","FRED Wholesale Trade Payroll Employment","wholesale-trade-payrolls"),("USTRADE","FRED Retail Trade Payroll Employment","retail-trade-payrolls"),("USINFO","FRED Information Payroll Employment","information-payrolls"),("USFIRE","FRED Financial Activities Payroll Employment","financial-activities-payrolls"),("USPBS","FRED Professional Business Services Payroll Employment","professional-business-services-payrolls"),("USEHS","FRED Private Education Health Services Payroll Employment","education-health-payrolls"),("USLAH","FRED Leisure and Hospitality Payroll Employment","leisure-hospitality-payrolls"),("USSERV","FRED Other Services Payroll Employment","other-services-payrolls"),("USGOVT","FRED Government Payroll Employment","government-payrolls"),
+]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(series,name,"labor","macro",[keyword,"labor-market","payrolls","employment"],["earth.fred-payems","earth.fred-unrate","earth.fred-jtshil"],color="#f0fdf4")
+    for series,name,keyword in NATIONAL_SECTOR_EMPLOYMENT_SPECS
+])
+
 REGIONAL_DEPTH_NEWS_SOURCES = [
     rss_news_source("earth.dw-world-news", "DW World News", "Deutsche Welle world headlines geocoded from explicit place mentions for European-perspective geopolitical and macro risk coverage.", "https://rss.dw.com/rdf/rss-en-world", "intelligence", "Berlin media center", 52.520, 13.405, "world-news", "macro-political-risk", ["world-news", "Europe", "geopolitics"], ["earth.bbc-world-news", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.dw-business-news", "DW Business News", "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.", "https://rss.dw.com/rdf/rss-en-bus", "economic", "Berlin financial media center", 52.520, 13.405, "business-news", "multi-asset", ["business", "Europe", "trade", "energy"], ["earth.ecb-press", "earth.google-news-europe-markets"]),

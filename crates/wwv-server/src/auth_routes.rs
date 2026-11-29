@@ -4502,13 +4502,17 @@ async fn admin_ban_user(
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
     let (actor_id, db) = require_admin_user(&state, &headers).await?;
-    let Some(user_id) = body.get("userId").and_then(Value::as_str) else {
+    let user_id = body
+        .get("userId")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    if user_row_by_id(db.pool(), user_id).await.is_none() {
         return Err(error(
-            StatusCode::BAD_REQUEST,
+            StatusCode::NOT_FOUND,
             "USER_NOT_FOUND",
             "User not found",
         ));
-    };
+    }
     if user_id == actor_id {
         return Err(error(
             StatusCode::BAD_REQUEST,
@@ -4516,42 +4520,62 @@ async fn admin_ban_user(
             "You cannot ban yourself",
         ));
     }
-    let target_role: Option<String> = sqlx::query_scalar(r#"SELECT role FROM "user" WHERE id=$1"#)
-        .bind(user_id)
-        .fetch_optional(db.pool())
-        .await
-        .ok()
-        .flatten();
-    if target_role
-        .as_deref()
-        .map(|role| role.split(',').any(|part| part.trim() == "admin"))
-        .unwrap_or(false)
-    {
-        return Err(error(
-            StatusCode::FORBIDDEN,
-            "YOU_CANNOT_BAN_AN_ADMIN",
-            "You cannot ban an admin",
-        ));
-    }
     let reason = body
         .get("banReason")
         .and_then(Value::as_str)
-        .map(str::to_owned);
+        .filter(|value| !value.is_empty())
+        .unwrap_or("No reason")
+        .to_owned();
     let expires = body
         .get("banExpiresIn")
         .and_then(Value::as_i64)
         .map(|seconds| Utc::now() + Duration::seconds(seconds));
+    let mut tx = db.pool().begin().await.map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "USER_UPDATE_FAILED",
+            &err.to_string(),
+        )
+    })?;
     sqlx::query(r#"UPDATE "user" SET banned=TRUE,"banReason"=$1,"banExpires"=$2,"updatedAt"=now() WHERE id=$3"#)
-        .bind(&reason).bind(expires).bind(user_id).execute(db.pool()).await
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "USER_UPDATE_FAILED", &err.to_string()))?;
+        .bind(&reason)
+        .bind(expires)
+        .bind(user_id)
+        .execute(&mut *tx)
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "USER_UPDATE_FAILED",
+                &err.to_string(),
+            )
+        })?;
     sqlx::query(r#"DELETE FROM session WHERE "userId"=$1"#)
         .bind(user_id)
-        .execute(db.pool())
+        .execute(&mut *tx)
         .await
-        .ok();
-    Ok(Json(
-        json!({"user":{"id":user_id,"banned":true,"banReason":reason,"banExpires":expires}}),
-    ))
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "USER_UPDATE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    tx.commit().await.map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "USER_UPDATE_FAILED",
+            &err.to_string(),
+        )
+    })?;
+    let Some(row) = user_row_by_id(db.pool(), user_id).await else {
+        return Err(error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "USER_UPDATE_FAILED",
+            "User update failed",
+        ));
+    };
+    Ok(Json(json!({"user":admin_user_json(&row)})))
 }
 
 async fn admin_unban_user(
@@ -4560,17 +4584,36 @@ async fn admin_unban_user(
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
     let (_, db) = require_admin_user(&state, &headers).await?;
-    let Some(user_id) = body.get("userId").and_then(Value::as_str) else {
+    let user_id = body
+        .get("userId")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    if user_row_by_id(db.pool(), user_id).await.is_none() {
         return Err(error(
-            StatusCode::BAD_REQUEST,
+            StatusCode::NOT_FOUND,
             "USER_NOT_FOUND",
             "User not found",
         ));
-    };
+    }
     sqlx::query(r#"UPDATE "user" SET banned=FALSE,"banReason"=NULL,"banExpires"=NULL,"updatedAt"=now() WHERE id=$1"#)
-        .bind(user_id).execute(db.pool()).await
-        .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "USER_UPDATE_FAILED", &err.to_string()))?;
-    Ok(Json(json!({"user":{"id":user_id,"banned":false}})))
+        .bind(user_id)
+        .execute(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "USER_UPDATE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+    let Some(row) = user_row_by_id(db.pool(), user_id).await else {
+        return Err(error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "USER_UPDATE_FAILED",
+            "User update failed",
+        ));
+    };
+    Ok(Json(json!({"user":admin_user_json(&row)})))
 }
 
 async fn admin_list_user_sessions(

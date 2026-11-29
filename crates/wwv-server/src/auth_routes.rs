@@ -4198,6 +4198,11 @@ fn append_admin_user_filters<'a>(
             .get("searchOperator")
             .map(String::as_str)
             .unwrap_or("contains");
+        if !matches!(field, "email" | "name")
+            || !matches!(operator, "contains" | "starts_with" | "ends_with")
+        {
+            return Err(());
+        }
         append_condition(qb, field, operator, value)?;
     }
     if let Some(value) = query.get("filterValue") {
@@ -4232,6 +4237,28 @@ async fn admin_list_users(
         .get("offset")
         .and_then(|raw| raw.parse::<i64>().ok())
         .filter(|value| *value != 0);
+    if query
+        .get("searchValue")
+        .is_some_and(|value| !value.is_empty())
+    {
+        let field = query
+            .get("searchField")
+            .map(String::as_str)
+            .unwrap_or("email");
+        let operator = query
+            .get("searchOperator")
+            .map(String::as_str)
+            .unwrap_or("contains");
+        if !matches!(field, "email" | "name")
+            || !matches!(operator, "contains" | "starts_with" | "ends_with")
+        {
+            return Err(error(
+                StatusCode::BAD_REQUEST,
+                "BAD_REQUEST",
+                "Invalid query parameters",
+            ));
+        }
+    }
     let mut count_qb =
         sqlx::QueryBuilder::<sqlx::Postgres>::new(r#"SELECT count(*) FROM "user" WHERE TRUE"#);
     if append_admin_user_filters(&mut count_qb, &query).is_err() {
@@ -5427,11 +5454,76 @@ async fn admin_update_user(
             "No data to update",
         ));
     }
-    if data.contains_key("id") || data.contains_key("password") {
+    if data.contains_key("password") {
         return Err(error(
             StatusCode::BAD_REQUEST,
-            "INVALID_FIELD",
-            "id/password cannot be updated here",
+            "PASSWORD_CANNOT_BE_UPDATED_VIA_UPDATE_USER",
+            "Password cannot be updated through update-user. Use the set-user-password endpoint instead",
+        ));
+    }
+    let mut role_value = None;
+    if let Some(value) = data.get("role") {
+        let roles = parse_invitation_roles(Some(value));
+        if roles.is_empty() {
+            return Err(error(
+                StatusCode::BAD_REQUEST,
+                "INVALID_ROLE_TYPE",
+                "Invalid role type",
+            ));
+        }
+        if roles
+            .iter()
+            .any(|role| !matches!(role.as_str(), "admin" | "user"))
+        {
+            return Err(error(
+                StatusCode::BAD_REQUEST,
+                "YOU_ARE_NOT_ALLOWED_TO_SET_NON_EXISTENT_VALUE",
+                "You are not allowed to set a non-existent role value",
+            ));
+        }
+        role_value = Some(roles.join(","));
+    }
+    let mut email_value = None;
+    if let Some(value) = data.get("email") {
+        let email = value.as_str().unwrap_or_default().trim().to_lowercase();
+        if email.is_empty()
+            || !email.contains('@')
+            || email.starts_with('@')
+            || email.ends_with('@')
+        {
+            return Err(error(
+                StatusCode::BAD_REQUEST,
+                "INVALID_EMAIL",
+                "Invalid email",
+            ));
+        }
+        let existing = sqlx::query_scalar::<_, String>(
+            r#"SELECT id FROM "user" WHERE lower(email)=lower($1)"#,
+        )
+        .bind(&email)
+        .fetch_optional(db.pool())
+        .await
+        .map_err(|err| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "USER_UPDATE_FAILED",
+                &err.to_string(),
+            )
+        })?;
+        if existing.as_deref().is_some_and(|id| id != user_id) {
+            return Err(error(
+                StatusCode::BAD_REQUEST,
+                "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL",
+                "User already exists. Use another email.",
+            ));
+        }
+        email_value = Some(email);
+    }
+    if data.get("banned").and_then(Value::as_bool) == Some(true) && user_id == actor_id {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "YOU_CANNOT_BAN_YOURSELF",
+            "You cannot ban yourself",
         ));
     }
     if user_row_by_id(db.pool(), user_id).await.is_none() {
@@ -5441,88 +5533,77 @@ async fn admin_update_user(
             "User not found",
         ));
     }
-    if let Some(name) = data.get("name").and_then(Value::as_str) {
-        sqlx::query(r#"UPDATE "user" SET name=$1,"updatedAt"=now() WHERE id=$2"#)
-            .bind(name)
-            .bind(user_id)
-            .execute(db.pool())
-            .await
-            .ok();
+    let mut tx = db.pool().begin().await.map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "USER_UPDATE_FAILED",
+            &err.to_string(),
+        )
+    })?;
+    let mut qb =
+        sqlx::QueryBuilder::<sqlx::Postgres>::new(r#"UPDATE "user" SET "updatedAt"=now()"#);
+    if let Some(value) = data.get("name").and_then(Value::as_str) {
+        qb.push(",name=").push_bind(value.to_owned());
     }
-    if let Some(email) = data.get("email").and_then(Value::as_str) {
-        let email = email.to_lowercase();
-        sqlx::query(r#"UPDATE "user" SET email=$1,"updatedAt"=now() WHERE id=$2"#)
-            .bind(email)
+    if let Some(email) = email_value {
+        qb.push(",email=").push_bind(email);
+    }
+    if let Some(value) = data.get("emailVerified").and_then(Value::as_bool) {
+        qb.push(r#","emailVerified"="#).push_bind(value);
+    }
+    if data.contains_key("image") {
+        qb.push(",image=")
+            .push_bind(data.get("image").and_then(Value::as_str).map(str::to_owned));
+    }
+    if let Some(role) = role_value {
+        qb.push(",role=").push_bind(role);
+    }
+    if let Some(value) = data.get("banned").and_then(Value::as_bool) {
+        qb.push(",banned=").push_bind(value);
+    }
+    if data.contains_key("banReason") {
+        qb.push(r#","banReason"="#).push_bind(
+            data.get("banReason")
+                .and_then(Value::as_str)
+                .map(str::to_owned),
+        );
+    }
+    if data.contains_key("banExpires") {
+        let expires = data
+            .get("banExpires")
+            .and_then(Value::as_str)
+            .and_then(|value| chrono::DateTime::parse_from_rfc3339(value).ok())
+            .map(|value| value.with_timezone(&Utc));
+        qb.push(r#","banExpires"="#).push_bind(expires);
+    }
+    qb.push(" WHERE id=").push_bind(user_id.to_owned());
+    qb.build().execute(&mut *tx).await.map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "USER_UPDATE_FAILED",
+            &err.to_string(),
+        )
+    })?;
+    if data.get("banned").and_then(Value::as_bool) == Some(true) {
+        sqlx::query(r#"DELETE FROM session WHERE "userId"=$1"#)
             .bind(user_id)
-            .execute(db.pool())
+            .execute(&mut *tx)
             .await
             .map_err(|err| {
                 error(
-                    StatusCode::BAD_REQUEST,
-                    "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL",
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "USER_UPDATE_FAILED",
                     &err.to_string(),
                 )
             })?;
     }
-    if let Some(verified) = data.get("emailVerified").and_then(Value::as_bool) {
-        sqlx::query(r#"UPDATE "user" SET "emailVerified"=$1,"updatedAt"=now() WHERE id=$2"#)
-            .bind(verified)
-            .bind(user_id)
-            .execute(db.pool())
-            .await
-            .ok();
-    }
-    if data.contains_key("image") {
-        sqlx::query(r#"UPDATE "user" SET image=$1,"updatedAt"=now() WHERE id=$2"#)
-            .bind(data.get("image").and_then(Value::as_str))
-            .bind(user_id)
-            .execute(db.pool())
-            .await
-            .ok();
-    }
-    if data.contains_key("role") {
-        let roles = parse_invitation_roles(data.get("role"));
-        if roles
-            .iter()
-            .any(|role| !matches!(role.as_str(), "admin" | "user"))
-        {
-            return Err(error(
-                StatusCode::BAD_REQUEST,
-                "INVALID_ROLE",
-                "Invalid role",
-            ));
-        }
-        sqlx::query(r#"UPDATE "user" SET role=$1,"updatedAt"=now() WHERE id=$2"#)
-            .bind(roles.join(","))
-            .bind(user_id)
-            .execute(db.pool())
-            .await
-            .ok();
-    }
-    if let Some(banned) = data.get("banned").and_then(Value::as_bool) {
-        if banned && user_id == actor_id {
-            return Err(error(
-                StatusCode::BAD_REQUEST,
-                "YOU_CANNOT_BAN_YOURSELF",
-                "You cannot ban yourself",
-            ));
-        }
-        let reason = data.get("banReason").and_then(Value::as_str);
-        sqlx::query(r#"UPDATE "user" SET banned=$1,"banReason"=$2,"updatedAt"=now() WHERE id=$3"#)
-            .bind(banned)
-            .bind(reason)
-            .bind(user_id)
-            .execute(db.pool())
-            .await
-            .ok();
-        if banned {
-            sqlx::query(r#"DELETE FROM session WHERE "userId"=$1"#)
-                .bind(user_id)
-                .execute(db.pool())
-                .await
-                .ok();
-        }
-    }
+    tx.commit().await.map_err(|err| {
+        error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "USER_UPDATE_FAILED",
+            &err.to_string(),
+        )
+    })?;
     let Some(row) = user_row_by_id(db.pool(), user_id).await else {
         return Err(error(
             StatusCode::INTERNAL_SERVER_ERROR,

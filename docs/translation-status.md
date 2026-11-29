@@ -352,3 +352,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned organization member-removal owner protections, permission ordering, exact comma-role owner counting, and owner-removal smoke coverage.
 - Aligned admin user listing search, filter, sort, pagination, response omission, and database-error fallback behavior, with updated admin smoke coverage.
 - Aligned admin user creation and role mutation with upstream optional passwords, exact invalid-role/missing-user failures, full response shapes, and unchecked administrative password hashing.
+- Aligned administrative user updates and query validation with upstream exact role, password, email, ban-expiry, and invalid-search behavior.

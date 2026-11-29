@@ -1,0 +1,65 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "nyfed-reverse-repo",
+    "headers": {
+      "accept": "application/json",
+      "user-agent": "WorldWideView-Rust/0.1"
+    },
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://markets.newyorkfed.org/api/rp/reverserepo/all/results/last/5.json"
+  },
+  "description": "Official New York Fed reverse-repo operation results with accepted/submitted amounts, allocation ratio, counterparties, award rate, recent liquidity drainage/absorption, key levels, MSA, and money-market correlations.",
+  "format": "declarative",
+  "id": "earth.nyfed-reverse-repo-operations",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "NY Fed Reverse Repo Liquidity",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Federal Reserve Bank of New York",
+    "anchorLatitude": 40.708,
+    "anchorLongitude": -74.008,
+    "assetClass": "rates",
+    "correlationKeywords": [
+      "rates",
+      "liquidity",
+      "reverse-repo",
+      "money-markets",
+      "central-banks"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://markets.newyorkfed.org/static/docs/markets-api.html",
+    "license": "Federal Reserve Bank of New York public markets data",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.nyfed-reference-rates",
+      "earth.treasury-bill-auctions",
+      "earth.fred-sofr",
+      "earth.google-news-central-banks-rates"
+    ],
+    "theme": "money-markets",
+    "updateStrategy": "poll"
+  }
+}

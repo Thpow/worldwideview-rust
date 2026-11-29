@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "yahoo-chart-levels",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLC?range=1y&interval=1d"
+  },
+  "description": "Daily market key levels for XLC: moving averages (MSA), market-structure trend, 20-day and 52-week support/resistance, ATR, volatility, volume context, and pivot levels derived from one year of Yahoo Finance daily bars.",
+  "format": "declarative",
+  "id": "earth.keylevels-communication-xlc",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "XLC Communication Services Key Levels",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 1
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York financial center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "technology-equity",
+    "correlationKeywords": [
+      "communication-services",
+      "advertising",
+      "media",
+      "key-levels"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://finance.yahoo.com/quote/XLC",
+    "license": "public Yahoo Finance chart API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.options-communication-xlc"
+    ],
+    "theme": "market-key-levels",
+    "updateStrategy": "poll"
+  }
+}

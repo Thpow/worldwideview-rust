@@ -2789,6 +2789,30 @@ NEWS_AND_TRADING_SOURCES.extend([
     for metric,metric_name,keyword in JOLTS_RATE_METRIC_SPECS
 ])
 
+JOLTS_LAYOFF_RATE_SPECS = [
+    ("JTSLDR","FRED Total Nonfarm Layoffs and Discharges Rate","total-nonfarm-layoffs-rate"),
+    ("JTS1000LDR","FRED Total Private Layoffs and Discharges Rate","total-private-layoffs-rate"),
+    ("JTS9000LDR","FRED Government Layoffs and Discharges Rate","government-layoffs-rate"),
+    ("JTULDR","FRED Total Nonfarm Layoffs and Discharges Rate NSA","total-nonfarm-layoffs-rate-nsa"),
+    ("JTU1000LDR","FRED Total Private Layoffs and Discharges Rate NSA","total-private-layoffs-rate-nsa"),
+    ("JTU2300LDR","FRED Construction Layoffs and Discharges Rate NSA","construction-layoffs-rate-nsa"),
+    ("JTU3000LDR","FRED Manufacturing Layoffs and Discharges Rate NSA","manufacturing-layoffs-rate-nsa"),
+    ("JTU3200LDR","FRED Durable Goods Manufacturing Layoffs and Discharges Rate NSA","durable-goods-manufacturing-layoffs-rate-nsa"),
+    ("JTU4000LDR","FRED Trade Transportation Utilities Layoffs and Discharges Rate NSA","trade-transportation-utilities-layoffs-rate-nsa"),
+    ("JTU4400LDR","FRED Retail Trade Layoffs and Discharges Rate NSA","retail-trade-layoffs-rate-nsa"),
+    ("JTU540099LDR","FRED Professional and Business Services Layoffs and Discharges Rate NSA","professional-and-business-services-layoffs-rate-nsa"),
+    ("JTU6000LDR","FRED Private Education and Health Services Layoffs and Discharges Rate NSA","private-education-and-health-services-layoffs-rate-nsa"),
+    ("JTU6200LDR","FRED Health Care and Social Assistance Layoffs and Discharges Rate NSA","health-care-and-social-assistance-layoffs-rate-nsa"),
+    ("JTU7000LDR","FRED Leisure and Hospitality Layoffs and Discharges Rate NSA","leisure-and-hospitality-layoffs-rate-nsa"),
+    ("JTU7100LDR","FRED Arts Entertainment and Recreation Layoffs and Discharges Rate NSA","arts-entertainment-and-recreation-layoffs-rate-nsa"),
+    ("JTU7200LDR","FRED Accommodation and Food Services Layoffs and Discharges Rate NSA","accommodation-and-food-services-layoffs-rate-nsa"),
+    ("JTU9000LDR","FRED Government Layoffs and Discharges Rate NSA","government-layoffs-rate-nsa"),
+]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(series,name,"labor","macro",[keyword,"labor-market","labor-turnover","layoffs","employment-risk"],["earth.fred-unrate","earth.fred-icsa","earth.fred-payems"],color="#fafafa")
+    for series,name,keyword in JOLTS_LAYOFF_RATE_SPECS
+])
+
 REGIONAL_DEPTH_NEWS_SOURCES = [
     rss_news_source("earth.dw-world-news", "DW World News", "Deutsche Welle world headlines geocoded from explicit place mentions for European-perspective geopolitical and macro risk coverage.", "https://rss.dw.com/rdf/rss-en-world", "intelligence", "Berlin media center", 52.520, 13.405, "world-news", "macro-political-risk", ["world-news", "Europe", "geopolitics"], ["earth.bbc-world-news", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.dw-business-news", "DW Business News", "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.", "https://rss.dw.com/rdf/rss-en-bus", "economic", "Berlin financial media center", 52.520, 13.405, "business-news", "multi-asset", ["business", "Europe", "trade", "energy"], ["earth.ecb-press", "earth.google-news-europe-markets"]),

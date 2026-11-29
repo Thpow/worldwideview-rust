@@ -5431,7 +5431,7 @@ METRO_HOUSING_METRICS = [
 ]
 METRO_HOUSING_RELATED=["earth.fred-csushpinsa","earth.fred-mortgage30us","earth.fred-houst"]
 NEWS_AND_TRADING_SOURCES.extend([
-    fred_series_source(metric+code,f"FRED {metro} {metric_name}",theme,asset,keywords+[metro.split()[0],"metro-housing","real-estate"],METRO_HOUSING_RELATED,anchor_label=metro,latitude=latitude,longitude=longitude,color=color)
+    fred_series_source(metric+code,f"FRED {metro} {metric_name}",theme,asset,keywords+[metro,"metro-housing","real-estate"],METRO_HOUSING_RELATED,anchor_label=metro,latitude=latitude,longitude=longitude,color=color)
     for code,metro,latitude,longitude in METRO_HOUSING_METROS
     for metric,metric_name,theme,asset,color,keywords in METRO_HOUSING_METRICS
 ])

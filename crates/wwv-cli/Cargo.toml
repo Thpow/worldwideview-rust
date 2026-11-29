@@ -1,11 +1,15 @@
 [package]
 name = "wwv-cli"
 
-version = "0.373.0"
+version = "0.370.1"
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
+
+[[bin]]
+name = "wwv"
+path = "src/main.rs"
 
 [dependencies]
 clap.workspace = true

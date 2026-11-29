@@ -1,7 +1,7 @@
 [package]
 name = "wwv-plugin-sdk"
 
-version = "0.373.0"
+version = "0.370.1"
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
@@ -18,4 +18,4 @@ thiserror.workspace = true
 wwv-core = { path = "../wwv-core" }
 
 [dev-dependencies]
-tokio.workspace = true
+tokio = { workspace = true, features = ["macros", "rt"] }

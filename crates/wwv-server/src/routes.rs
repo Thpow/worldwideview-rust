@@ -36,9 +36,10 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::time::Duration;
 use tower::Layer as _;
+use tower_http::catch_panic::CatchPanicLayer;
 use tower_http::services::{ServeDir, ServeFile};
 use tower_http::set_header::SetResponseHeaderLayer;
-use tower_http::trace::TraceLayer;
+use tower_http::trace::{MakeSpan, TraceLayer};
 use wwv_core::globe_command::is_valid_globe_command;
 use wwv_core::{BoundingBox, EntitySummary, GeoEntity, PluginManifest};
 use wwv_ingest::{
@@ -287,6 +288,25 @@ async fn unknown_better_auth_endpoint() -> StatusCode {
     StatusCode::NOT_FOUND
 }
 
+
+/// Request span that records the URI path only. Query strings carry secrets
+/// on several routes (`?url=`, `?token=`, OAuth `?code=`/`?state=`), so the
+/// tower-http default of logging the full URI would put them in logs
+/// whenever a debug/trace filter is enabled.
+#[derive(Clone)]
+struct PathOnlyMakeSpan;
+
+impl<B> MakeSpan<B> for PathOnlyMakeSpan {
+    fn make_span(&mut self, request: &Request<B>) -> tracing::Span {
+        tracing::debug_span!(
+            "request",
+            method = %request.method(),
+            uri = %request.uri().path(),
+            version = ?request.version(),
+        )
+    }
+}
+
 /// Maximum request body size for extractor-buffered bodies. Defaults to
 /// axum's built-in 2 MiB limit so behavior is unchanged unless
 /// `WWV_MAX_BODY_BYTES` is set. Shared with the Better-Auth origin guard
@@ -311,7 +331,9 @@ const STREAMING_API_PREFIXES: &[&str] = &[
 ];
 
 /// Upper bound on handler execution time for non-streaming API routes.
-/// Override with `WWV_REQUEST_TIMEOUT_MS`.
+/// Default 10 minutes comfortably exceeds the largest internal upstream
+/// budget (the 300s camera stream proxy) while bounding runaway
+/// handlers; override with `WWV_REQUEST_TIMEOUT_MS`.
 fn request_timeout_budget() -> Duration {
     Duration::from_millis(
         std::env::var("WWV_REQUEST_TIMEOUT_MS")
@@ -342,7 +364,7 @@ async fn request_timeout(request: Request, next: Next) -> Response {
 }
 
 pub fn router(state: AppState) -> Router {
-    Router::new()
+    let router = Router::new()
         .merge(auth_router())
         .merge(user_router())
         .merge(alert_router())
@@ -435,7 +457,7 @@ pub fn router(state: AppState) -> Router {
                     )
                     .layer(ServeDir::new("web").fallback(ServeFile::new("web/index.html"))),
                 )
-                .layer(TraceLayer::new_for_http()),
+                .layer(TraceLayer::new_for_http().make_span_with(PathOnlyMakeSpan)),
         )
         .layer(axum::middleware::from_fn_with_state(
             state.clone(),
@@ -444,7 +466,50 @@ pub fn router(state: AppState) -> Router {
         .layer(axum::middleware::from_fn(session_csrf_guard))
         .layer(axum::extract::DefaultBodyLimit::max(max_body_bytes()))
         .layer(axum::middleware::from_fn(request_timeout))
+        .layer(SetResponseHeaderLayer::overriding(
+            header::X_CONTENT_TYPE_OPTIONS,
+            HeaderValue::from_static("nosniff"),
+        ))
+        .layer(SetResponseHeaderLayer::overriding(
+            header::X_FRAME_OPTIONS,
+            HeaderValue::from_static("SAMEORIGIN"),
+        ))
+        .layer(SetResponseHeaderLayer::overriding(
+            header::REFERRER_POLICY,
+            HeaderValue::from_static("strict-origin-when-cross-origin"),
+        ))
+        .layer(SetResponseHeaderLayer::overriding(
+            header::HeaderName::from_static("permissions-policy"),
+            HeaderValue::from_static("camera=(), microphone=(), geolocation=()"),
+        ))
+        .layer(SetResponseHeaderLayer::overriding(
+            header::STRICT_TRANSPORT_SECURITY,
+            HeaderValue::from_static("max-age=31536000"),
+        ));
+    let router = match csp_header() {
+        Some((name, value)) => router.layer(SetResponseHeaderLayer::overriding(name, value)),
+        None => router,
+    };
+    router
+        .layer(CatchPanicLayer::new())
         .with_state(state)
+}
+
+const DEFAULT_CSP: &str = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' ws: wss: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-src 'self' https:; frame-ancestors 'self'; object-src 'none'; base-uri 'self'";
+
+fn csp_header() -> Option<(header::HeaderName, HeaderValue)> {
+    let policy = std::env::var("WWV_CSP").unwrap_or_else(|_| DEFAULT_CSP.to_string());
+    if policy.trim().is_empty() || policy.trim() == "off" {
+        return None;
+    }
+    let name = if std::env::var("WWV_CSP_ENFORCE").is_ok_and(|v| v == "true") {
+        header::CONTENT_SECURITY_POLICY
+    } else {
+        header::CONTENT_SECURITY_POLICY_REPORT_ONLY
+    };
+    HeaderValue::from_str(policy.trim())
+        .ok()
+        .map(|value| (name, value))
 }
 
 pub fn resolve_server_edition() -> wwv_core::Edition {

@@ -366,7 +366,6 @@ mod tests {
         assert_eq!(entities[0].label.as_deref(), Some("Ship A"));
     }
 
-    #[test]
     // Mirrors upstream DeclarativePlugin.test.ts getPollingInterval cases.
     #[test]
     fn polling_interval_returns_manifest_and_default() {

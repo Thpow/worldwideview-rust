@@ -1377,6 +1377,21 @@ pub fn parse_okx_swap_liquidity(
                     | "MKR"
                     | "LDO"
                     | "CRV"
+                    | "ZEC"
+                    | "HYPE"
+                    | "WLFI"
+                    | "TRUMP"
+                    | "PIEVERSE"
+                    | "BTW"
+                    | "O"
+                    | "AKE"
+                    | "MMT"
+                    | "LAB"
+                    | "PUMP"
+                    | "NIGHT"
+                    | "INIT"
+                    | "PONS"
+                    | "NES"
             ) {
                 return None;
             }

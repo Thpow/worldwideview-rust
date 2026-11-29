@@ -1195,16 +1195,27 @@ async fn mcp_post(
                     let Some(filters) = args.get("filters").and_then(Value::as_object) else {
                         return Ok(text_result(id, json!("filters must be an object")));
                     };
+                    let is_known = state.store.has_layer(plugin_id);
                     let command =
                         json!({"type":"setFilter","pluginId":plugin_id,"filters":filters});
                     match enqueue_session_command(&state, &user_id, &args, command).await {
-                        Ok(_) => Ok(text_result(
-                            id,
-                            json!(format!(
-                                "set_filter command enqueued for '{plugin_id}' ({} filter(s))",
-                                filters.len()
-                            )),
-                        )),
+                        Ok(_) => {
+                            if !is_known {
+                                return Ok(text_result(
+                                    id,
+                                    json!(format!(
+                                        "Command enqueued, but pluginId '{plugin_id}' is not a recognized plugin. It may be ignored."
+                                    )),
+                                ));
+                            }
+                            Ok(text_result(
+                                id,
+                                json!(format!(
+                                    "set_filter command enqueued for '{plugin_id}' ({} filter(s))",
+                                    filters.len()
+                                )),
+                            ))
+                        }
                         Err(error) => Ok(text_result(id, json!(error))),
                     }
                 }

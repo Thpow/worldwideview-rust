@@ -1,7 +1,7 @@
 [package]
 name = "wwv-cli"
 
-version = "0.292.13"
+version = "0.292.14"
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
@@ -13,3 +13,10 @@ serde_json.workspace = true
 tokio.workspace = true
 wwv-core = { path = "../wwv-core" }
 wwv-ingest = { path = "../wwv-ingest" }
+
+[[bin]]
+name = "wwv"
+path = "src/main.rs"
+
+[dev-dependencies]
+tempfile = "3"

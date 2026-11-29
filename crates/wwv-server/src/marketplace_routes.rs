@@ -618,7 +618,7 @@ fn issue_marketplace_token(user_id: &str) -> Result<String, String> {
 }
 
 fn request_ip(headers: &HeaderMap) -> String {
-    client_ip(headers)
+    client_ip(headers, None)
 }
 
 fn grant_rate_limited(headers: &HeaderMap) -> bool {
@@ -1515,15 +1515,27 @@ mod tests {
     // fallback.
     #[test]
     fn request_ip_uses_rightmost_forwarded_entry() {
-        let mut headers = HeaderMap::new();
-        headers.insert(
-            "x-forwarded-for",
-            HeaderValue::from_static("1.1.1.1, 2.2.2.2, 3.3.3.3"),
-        );
-        assert_eq!(request_ip(&headers), "3.3.3.3");
+        let _env = crate::TEST_ENV_LOCK.lock().expect("test env lock");
+        let saved = std::env::var("WWV_BEHIND_PROXY").ok();
+        std::env::set_var("WWV_BEHIND_PROXY", "1");
+        let result = std::panic::catch_unwind(|| {
+            let mut headers = HeaderMap::new();
+            headers.insert(
+                "x-forwarded-for",
+                HeaderValue::from_static("1.1.1.1, 2.2.2.2, 3.3.3.3"),
+            );
+            assert_eq!(request_ip(&headers), "3.3.3.3");
 
-        let mut headers = HeaderMap::new();
-        headers.insert("x-real-ip", HeaderValue::from_static("6.6.6.6"));
-        assert_eq!(request_ip(&headers), "6.6.6.6");
+            let mut headers = HeaderMap::new();
+            headers.insert("x-real-ip", HeaderValue::from_static("6.6.6.6"));
+            assert_eq!(request_ip(&headers), "6.6.6.6");
+        });
+        match saved {
+            Some(value) => std::env::set_var("WWV_BEHIND_PROXY", value),
+            None => std::env::remove_var("WWV_BEHIND_PROXY"),
+        }
+        if let Err(payload) = result {
+            std::panic::resume_unwind(payload);
+        }
     }
 }

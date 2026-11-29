@@ -525,7 +525,9 @@ fn auth_error_response(status: StatusCode, code: &str, message: &str) -> Respons
     error(status, code, message).into_response()
 }
 
-fn validate_better_auth_origin(headers: &HeaderMap) -> Result<(), (StatusCode, Json<Value>)> {
+pub(crate) fn validate_better_auth_origin(
+    headers: &HeaderMap,
+) -> Result<(), (StatusCode, Json<Value>)> {
     let origin = headers
         .get(header::ORIGIN)
         .and_then(|value| value.to_str().ok())

@@ -1,7 +1,7 @@
 use crate::agent_routes::agent_router;
 use crate::ai_routes::ai_router;
 use crate::alert_routes::alert_router;
-use crate::auth_routes::{auth_router, authenticate_request};
+use crate::auth_routes::{auth_router, authenticate_request, validate_better_auth_origin};
 use crate::camera_proxy_routes::camera_proxy_router;
 use crate::camera_routes::camera_router;
 use crate::dev_routes::dev_router;
@@ -36,7 +36,6 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::time::Duration;
 use tower::Layer as _;
-use tower_http::catch_panic::CatchPanicLayer;
 use tower_http::services::{ServeDir, ServeFile};
 use tower_http::set_header::SetResponseHeaderLayer;
 use tower_http::trace::TraceLayer;
@@ -185,6 +184,29 @@ async fn resolve_workspace_gate(
         .expect("workspace gate cache poisoned")
         .insert(subdomain.to_owned(), info.clone());
     Some(info)
+}
+
+// Cross-site request forgery guard for cookie-authenticated mutations.
+// SameSite=Lax does not treat sibling subdomains as cross-site, so a page on
+// one tenant subdomain can otherwise POST to another host under the same
+// parent domain with the victim's session cookie attached. Bearer/API-key
+// clients carry no session cookie and are unaffected; /api/ba/* keeps its
+// stricter media-type-aware guard.
+async fn session_csrf_guard(request: Request, next: Next) -> Response {
+    let safe_method = matches!(
+        request.method(),
+        &axum::http::Method::GET | &axum::http::Method::HEAD | &axum::http::Method::OPTIONS
+    );
+    if safe_method
+        || request.uri().path().starts_with("/api/ba/")
+        || !has_better_auth_cookie(request.headers())
+    {
+        return next.run(request).await;
+    }
+    if let Err(err) = validate_better_auth_origin(request.headers()) {
+        return err.into_response();
+    }
+    next.run(request).await
 }
 
 async fn auth_gate(State(state): State<AppState>, request: Request, next: Next) -> Response {
@@ -365,7 +387,7 @@ pub fn router(state: AppState) -> Router {
             state.clone(),
             auth_gate,
         ))
-        .layer(CatchPanicLayer::new())
+        .layer(axum::middleware::from_fn(session_csrf_guard))
         .with_state(state)
 }
 

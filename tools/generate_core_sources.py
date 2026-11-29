@@ -2002,6 +2002,19 @@ NEWS_AND_TRADING_SOURCES.append(contextualize(
     ["Treasury", "TGA", "liquidity", "money-markets", "rates", "central-banks"],
     ["earth.nyfed-reference-rates", "earth.nyfed-reverse-repo-operations", "earth.nyfed-soma-holdings", "earth.treasury-yield-curve", "earth.treasury-bill-auctions"],
 ))
+NEWS_AND_TRADING_SOURCES.append(contextualize(
+    manifest(
+        "earth.sec-fails-to-deliver", "SEC Market Fails-To-Deliver",
+        "Official SEC NSCC fails-to-deliver settlement balances: aggregate market settlement stress, top failed securities, dollar exposure, concentration, daily balance momentum, key levels, MSA, and short-selling correlations.",
+        "market", "https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data", "sec-ftd", 21600000, "#ef4444", 31,
+        headers={"user-agent": "WorldWideView-Rust/0.1 research@worldwideview.invalid", "accept": "text/html,application/zip,text/plain"},
+        homepage="https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data",
+        license_name="SEC public data",
+    ),
+    "US Securities and Exchange Commission Washington DC", 38.8977, -77.0365, "settlement-risk", "equities",
+    ["SEC", "fails-to-deliver", "settlement-risk", "short-selling", "borrow-scarcity", "market-microstructure"],
+    ["earth.finra-short-sale-volume", "earth.sec-edgar-filings", "earth.cboe-options-statistics"],
+))
 NEWS_AND_TRADING_SOURCES.append(nyfed_source(
     "earth.nyfed-reference-rates", "NY Fed Reference Rates",
     "Official New York Fed latest SOFR, EFFR, OBFR, TGCR, BGCR, and SOFR averages/index values with percentile dispersion, volume, SOFR-EFFR funding stress, key levels, MSA, and money-market correlations.",

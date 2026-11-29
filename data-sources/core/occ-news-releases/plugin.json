@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www2.occ.gov/rss/occ_news.xml"
+  },
+  "description": "Office of the Comptroller of the Currency news releases covering national-bank supervision, enforcement, chartering, bank regulation, and financial-system policy.",
+  "format": "declarative",
+  "id": "earth.occ-news-releases",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "OCC Banking News Releases",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "OCC Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.029,
+    "assetClass": "bank-equities",
+    "correlationKeywords": [
+      "OCC",
+      "banking",
+      "supervision",
+      "enforcement",
+      "national-banks"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www2.occ.gov",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.fdic-press-releases",
+      "earth.federal-reserve-press",
+      "earth.options-financial-xlf"
+    ],
+    "theme": "banking-regulation",
+    "updateStrategy": "poll"
+  }
+}

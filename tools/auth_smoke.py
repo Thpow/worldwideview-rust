@@ -167,4 +167,16 @@ s,b=req('/api/ba/link-social','POST',{'provider':'google'});check('link-social r
 s,b=req('/api/ba/get-access-token','POST',{});check('get-access-token validates missing providerId before authentication',s==400 and '[body.providerId] Invalid input: expected string, received undefined' in b.get('message',''),f'status={s} payload={b}')
 s,b=req('/api/ba/refresh-token','POST',{'providerId':1});check('refresh-token validates providerId type before authentication',s==400 and '[body.providerId] Invalid input: expected string, received number' in b.get('message',''),f'status={s} payload={b}')
 s,h,raw=raw_req('/api/ba/get-access-token','POST',{'providerId':'google'});check('get-access-token unauthenticated response is empty',s==401 and raw==b'',f'status={s} body={raw[:80]!r}')
+s,b=req('/api/ba/sign-in/email','POST',{'email':email,'password':password})
+uid=None
+if s==200:
+ s,b=req('/api/ba/get-session');uid=b.get('user',{}).get('id') if isinstance(b,dict) else None
+s,b=req('/api/ba/api-key/create','POST',{'name':'UpdateUserIdKey'}) if uid else (0,{})
+key_id=b.get('id') if s==200 else None
+s,b=req('/api/ba/api-key/update','POST',{'keyId':key_id,'userId':uid,'name':'CoercedMatch'}) if key_id else (0,{})
+check('api-key update accepts matching userId',s==200 and b.get('name')=='CoercedMatch',f'status={s} payload={str(b)[:90]}')
+s,b=req('/api/ba/api-key/update','POST',{'keyId':key_id,'userId':'other-user'}) if key_id else (0,{})
+check('api-key update rejects mismatched userId with unauthorized session',s==401 and isinstance(b,dict) and b.get('code')=='UNAUTHORIZED_SESSION',f'status={s} payload={b}')
+s,b=req('/api/ba/api-key/update','POST',{'keyId':key_id,'userId':12345}) if key_id else (0,{})
+check('api-key update coerces numeric userId before comparison',s==401 and isinstance(b,dict) and b.get('code')=='UNAUTHORIZED_SESSION',f'status={s} payload={b}')
 out={'pass':all(x['pass'] for x in checks),'checks':checks};print(json.dumps(out,indent=2));sys.exit(0 if out['pass'] else 1)

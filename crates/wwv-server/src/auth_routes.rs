@@ -60,6 +60,21 @@ fn validation_error(messages: Vec<String>) -> (StatusCode, Json<Value>) {
     )
 }
 
+fn js_coerce_string(value: &Value) -> String {
+    match value {
+        Value::String(text) => text.clone(),
+        Value::Number(number) => number.to_string(),
+        Value::Bool(flag) => flag.to_string(),
+        Value::Null => "null".to_owned(),
+        Value::Array(items) => items
+            .iter()
+            .map(js_coerce_string)
+            .collect::<Vec<_>>()
+            .join(","),
+        Value::Object(_) => "[object Object]".to_owned(),
+    }
+}
+
 fn plain_message_error(status: StatusCode, message: &str) -> (StatusCode, Json<Value>) {
     (status, Json(json!({"message":message})))
 }
@@ -2181,11 +2196,25 @@ async fn update_better_auth_api_key(
     }
     let db = database(&state)?;
     let user_id = require_api_key_session(&state, &headers).await?;
-    if object.contains_key("userId") {
-        return Err(api_key_error(
-            StatusCode::UNAUTHORIZED,
-            "UNAUTHORIZED_SESSION",
-        ));
+    if let Some(value) = object.get("userId") {
+        let coerced = match value {
+            Value::String(text) => text.clone(),
+            Value::Number(number) => number.to_string(),
+            Value::Bool(flag) => flag.to_string(),
+            Value::Null => "null".to_owned(),
+            Value::Array(items) => items
+                .iter()
+                .map(js_coerce_string)
+                .collect::<Vec<_>>()
+                .join(","),
+            Value::Object(_) => "[object Object]".to_owned(),
+        };
+        if coerced != user_id {
+            return Err(api_key_error(
+                StatusCode::UNAUTHORIZED,
+                "UNAUTHORIZED_SESSION",
+            ));
+        }
     }
     if server_only_property_present(&body) || body.get("permissions").is_some() {
         return Err(api_key_error(

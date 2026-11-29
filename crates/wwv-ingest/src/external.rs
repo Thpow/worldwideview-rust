@@ -29,18 +29,9 @@ use crate::isone::{
     parse_isone_transmission_outages, parse_isone_zonal_load,
 };
 use crate::market_microstructure::{
-<<<<<<< HEAD
     parse_coinbase_orderbook, parse_deribit_futures_term_structure, parse_deribit_options,
     parse_deribit_orderbook_depth, parse_deribit_perpetual, parse_deribit_volatility_index,
     parse_ecb_fx, parse_kraken_orderbook, parse_kraken_perpetuals,
-||||||| 96acbc465
-    parse_coinbase_orderbook, parse_deribit_options, parse_deribit_perpetual, parse_ecb_fx,
-    parse_kraken_orderbook, parse_kraken_perpetuals,
-=======
-    parse_coinbase_orderbook, parse_deribit_options, parse_deribit_orderbook_depth,
-    parse_deribit_perpetual, parse_deribit_volatility_index, parse_ecb_fx, parse_kraken_orderbook,
-    parse_kraken_perpetuals,
->>>>>>> origin/main
 };
 use crate::miso::parse_miso_hub_prices;
 use crate::miso_ace::parse_miso_area_control_error;

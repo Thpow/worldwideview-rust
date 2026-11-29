@@ -52,8 +52,24 @@ fn rate_limited_gate(retry_after_ms: i64) -> McpError {
     }
 }
 fn text_result(id: Value, value: Value) -> Json<Value> {
+    let text = match &value {
+        Value::String(text) => text.clone(),
+        other => other.to_string(),
+    };
+    Json(json!({"jsonrpc":"2.0","id":id,"result":{"content":[{"type":"text","text":text}]}}))
+}
+
+fn text_result_str(id: Value, text: &str) -> Json<Value> {
+    Json(json!({"jsonrpc":"2.0","id":id,"result":{"content":[{"type":"text","text":text}]}}))
+}
+
+fn text_result_error(id: Value, value: Value) -> Json<Value> {
+    let text = match &value {
+        Value::String(text) => text.clone(),
+        other => other.to_string(),
+    };
     Json(
-        json!({"jsonrpc":"2.0","id":id,"result":{"content":[{"type":"text","text":value.to_string()}]}}),
+        json!({"jsonrpc":"2.0","id":id,"result":{"content":[{"type":"text","text":text}],"isError":true}}),
     )
 }
 const MCP_SERVER_INSTRUCTIONS: &str = "You are a geospatial intelligence assistant connected to WorldWideView, a live 3D globe that streams real-world data in real time. You control the globe and query its data on behalf of the authenticated user. All state is scoped to your API key: you only ever see and control your own sessions and data.\n\nMENTAL MODEL\n- Globe: a 3D interactive viewer running in the user's browser. Think of it as a live map you can steer.\n- Plugins: data layers loaded onto the globe (e.g. flights, earthquakes, shipping). Each plugin streams its own live data.\n- Sessions: open browser tabs showing the globe. Each tab is an independent session identified by a UUID.\n\nCAPABILITIES\n- Globe command tools (require a live browser session): pan_globe, focus_entity, toggle_layer, set_timeline.\n- Data query tools (server-side, NO session required): search_entities, get_entities_in_region, get_entity_details, get_plugin_data, find_nearby_entities.\n- Discovery tools: list_available_plugins, get_globe_context, investigate_area.\n- Filter tools: set_filter, clear_filter, get_plugin_filters.\n- Resources (read): globe://sessions, globe://state/{sessionId}, globe://layers.\n- Plugin tools (dynamic): extra tools named \"<pluginId>__<toolName>\" appear after a browser tab loads that plugin. This server is stateless; re-call tools/list to discover them after enabling a plugin.\n\nTWO TOOL CATEGORIES\n1. Data query tools (search_entities, get_entities_in_region, get_entity_details, get_plugin_data, find_nearby_entities) run on the server and return real data WITHOUT a browser session. emptyReason values: \"plugin_not_streaming\" (plugin not active), \"no_data_matches\" (query ran, nothing matched).\n2. Command tools (pan_globe, focus_entity, toggle_layer, set_timeline, set_filter, clear_filter) enqueue browser commands. They require an active globe session and return \"no active globe session to control\" when none exists.\n\nDATA AVAILABILITY\n- list_available_plugins returns { \"plugins\": [] } with reason \"engine_unreachable\" when the data engine is down, or reason \"no_active_plugins\" when the engine is up but no plugins are streaming.\n- Data query tools return emptyReason \"plugin_not_streaming\" when the plugin is not loaded, and \"no_data_matches\" when the plugin is streaming but no entities matched.\n- Large result sets from get_entities_in_region or get_plugin_data are capped and return \"truncated\": true plus \"totalMatched\" for the full count.\n- investigate_area uses \"cappedTotal\" instead of \"totalMatched\" because each matched plugin is itself capped at 100 entities, so the summed value is not the true global total.\n\nRESPONSE SHAPES\n- Data tool success: { \"success\": true, \"entities\": [...], \"count\": N }\n- Data tool empty: { \"success\": true, \"entities\": [], \"count\": 0, \"emptyReason\": \"...\" }\n- Truncated result (region/snapshot capped): adds \"truncated\": true, \"totalMatched\": N\n- investigate_area truncated: adds \"truncated\": true, \"cappedTotal\": N (sum of per-plugin capped results)\n- Discovery (list_available_plugins): { \"plugins\": [...] } or { \"plugins\": [], \"reason\": \"engine_unreachable\" | \"no_active_plugins\" }\n- Command success: plain text confirmation\n- Command no-session: plain text \"no active globe session to control\"\n- Command unknown id: plain text warning including \"is not a recognized plugin\"\n\nWORKFLOWS (follow these sequences, order matters)\nRule 1: Before any command tool, READ globe://sessions to discover active sessions. Calling a command without knowing the active session may target the wrong tab.\nRule 2: Before calling get_plugin_data or get_entities_in_region, call list_available_plugins to confirm the plugin is active.\nRule 3: Before focus_entity or pan_globe for a named place, geocode the place name first.\n\nSESSIONS\n- To discover sessions, READ globe://sessions. It returns tabs active in the last ~45 seconds.\n- Every command tool takes an optional sessionId. Omit to target the most-recently-active tab.\n- To see what a tab currently shows, read globe://state/{sessionId}.\n\nCOORDINATES\n- latitude in [-90, 90], longitude in [-180, 180], altitude greater than 0 metres.";
@@ -326,20 +342,24 @@ fn is_trading_signal(entity: &wwv_core::GeoEntity) -> bool {
         || entity.properties.contains_key("keyLevels")
 }
 
-fn json_type_valid(value: &Value, expected: &str) -> bool {
-    match expected {
-        "string" => value.is_string(),
-        "number" => value.is_number(),
-        "integer" => value.as_f64().is_some_and(|number| number.fract() == 0.0),
-        "boolean" => value.is_boolean(),
-        "array" => value.is_array(),
-        "object" => value.is_object(),
-        "null" => value.is_null(),
-        _ => true,
+fn js_typeof(value: &Value) -> &'static str {
+    match value {
+        Value::Null => "null",
+        Value::Bool(_) => "boolean",
+        Value::Number(_) => "number",
+        Value::String(_) => "string",
+        Value::Array(_) | Value::Object(_) => "object",
     }
 }
 
-fn validate_tool_args(args: &Value, schema: &Value) -> Result<(), String> {
+fn js_string(value: &Value) -> String {
+    match value {
+        Value::String(text) => text.clone(),
+        other => other.to_string(),
+    }
+}
+
+fn validate_tool_args(args: &Value, schema: &Value) -> Vec<String> {
     let mut errors = Vec::new();
     let empty = serde_json::Map::new();
     let properties = schema
@@ -348,36 +368,45 @@ fn validate_tool_args(args: &Value, schema: &Value) -> Result<(), String> {
         .unwrap_or(&empty);
     if let Some(required) = schema.get("required").and_then(Value::as_array) {
         for key in required.iter().filter_map(Value::as_str) {
-            if args.get(key).is_none() {
-                errors.push(format!("Missing required property: {key}"));
-            }
-        }
-    }
-    if let Some(object) = args.as_object() {
-        for (key, value) in object {
-            let Some(property) = properties.get(key) else {
-                continue;
+            let missing = match args.get(key) {
+                None => true,
+                Some(Value::Null) => true,
+                Some(_) => false,
             };
-            if let Some(expected) = property.get("type").and_then(Value::as_str) {
-                if !json_type_valid(value, expected) {
-                    errors.push(format!("Property {key} must be of type {expected}"));
-                    continue;
-                }
-            }
-            if let Some(enum_values) = property.get("enum").and_then(Value::as_array) {
-                if !enum_values.iter().any(|allowed| allowed == value) {
-                    errors.push(format!(
-                        "Property {key} must be one of the allowed enum values"
-                    ));
-                }
+            if missing {
+                errors.push(format!("Missing required argument: \"{key}\""));
             }
         }
     }
-    if errors.is_empty() {
-        Ok(())
-    } else {
-        Err(errors.join("; "))
+    for (key, property) in properties {
+        let Some(value) = args.get(key) else {
+            continue;
+        };
+        if let Some(expected) = property.get("type").and_then(Value::as_str) {
+            let type_ok = !value.is_null() && js_typeof(value) == expected;
+            if !type_ok {
+                errors.push(format!(
+                    "Argument \"{key}\" must be of type {expected}, got {}",
+                    js_typeof(value)
+                ));
+                continue;
+            }
+        }
+        if let Some(enum_values) = property.get("enum").and_then(Value::as_array) {
+            if !enum_values.is_empty() && !enum_values.iter().any(|allowed| allowed == value) {
+                let allowed = enum_values
+                    .iter()
+                    .map(|v| format!("\"{}\"", js_string(v)))
+                    .collect::<Vec<_>>()
+                    .join(", ");
+                errors.push(format!(
+                    "Argument \"{key}\" must be one of [{allowed}], got \"{}\"",
+                    js_string(value)
+                ));
+            }
+        }
     }
+    errors
 }
 
 async fn active_catalog(state: &AppState, user_id: &str) -> Option<(String, Value)> {
@@ -422,21 +451,67 @@ async fn static_plugin_tools(state: &AppState) -> Vec<Value> {
             .and_then(Value::as_str)
             .unwrap_or(&plugin_id)
             .to_owned();
-        if !seen.insert(plugin_id.clone()) {
+        if seen.contains(&plugin_id) {
             continue;
         }
         let Some(decls) = manifest.get("mcpTools").and_then(Value::as_array) else {
             continue;
         };
+        if decls.is_empty() {
+            continue;
+        }
+        seen.insert(plugin_id.clone());
         for decl in decls {
             let Some(name) = decl.get("name").and_then(Value::as_str) else {
                 continue;
             };
             tools.push(json!({
                 "name": format!("{plugin_id}__{name}"),
+                "pluginId": plugin_id,
                 "description": decl.get("description").and_then(Value::as_str).unwrap_or_default(),
                 "inputSchema": decl.get("inputSchema").cloned().unwrap_or_else(|| json!({"type":"object"})),
             }));
+        }
+    }
+    if let Ok(entries) = std::fs::read_dir("public/plugins-local") {
+        for entry in entries.flatten() {
+            let folder = entry.file_name().to_string_lossy().to_string();
+            if seen.contains(&folder) {
+                continue;
+            }
+            let manifest_path = entry.path().join("plugin.json");
+            let Ok(content) = std::fs::read_to_string(&manifest_path) else {
+                continue;
+            };
+            let Ok(manifest) = serde_json::from_str::<Value>(&content) else {
+                continue;
+            };
+            let plugin_id = manifest
+                .get("id")
+                .and_then(Value::as_str)
+                .unwrap_or(&folder)
+                .to_owned();
+            if seen.contains(&plugin_id) {
+                continue;
+            }
+            let Some(decls) = manifest.get("mcpTools").and_then(Value::as_array) else {
+                continue;
+            };
+            if decls.is_empty() {
+                continue;
+            }
+            seen.insert(plugin_id.clone());
+            for decl in decls {
+                let Some(name) = decl.get("name").and_then(Value::as_str) else {
+                    continue;
+                };
+                tools.push(json!({
+                    "name": format!("{plugin_id}__{name}"),
+                    "pluginId": plugin_id,
+                    "description": decl.get("description").and_then(Value::as_str).unwrap_or_default(),
+                    "inputSchema": decl.get("inputSchema").cloned().unwrap_or_else(|| json!({"type":"object"})),
+                }));
+            }
         }
     }
     tools
@@ -828,7 +903,11 @@ async fn mcp_post(
                 std::collections::HashMap::new();
             for tool in static_plugin_tools(&state).await {
                 if let Some(name) = tool.get("name").and_then(Value::as_str) {
-                    namespaced.insert(name.to_owned(), tool);
+                    let mut listed = tool.clone();
+                    if let Some(object) = listed.as_object_mut() {
+                        object.remove("pluginId");
+                    }
+                    namespaced.insert(name.to_owned(), listed);
                 }
             }
             let mut catalog_tools = Vec::new();
@@ -2261,8 +2340,8 @@ async fn mcp_post(
                 }
                 _ => {
                     if name.contains("__") {
-                        let known = static_plugin_tools(&state)
-                            .await
+                        let static_tools = static_plugin_tools(&state).await;
+                        let known = static_tools
                             .iter()
                             .filter_map(|tool| tool.get("name").and_then(Value::as_str))
                             .any(|declared| declared == name);
@@ -2279,9 +2358,24 @@ async fn mcp_post(
                                     })
                                 });
                             if !active {
-                                return Ok(text_result(
+                                let plugin_id = static_tools
+                                    .iter()
+                                    .find(|tool| {
+                                        tool.get("name").and_then(Value::as_str) == Some(name)
+                                    })
+                                    .and_then(|tool| {
+                                        tool.get("pluginId")
+                                            .and_then(Value::as_str)
+                                            .map(str::to_owned)
+                                    })
+                                    .unwrap_or_else(|| {
+                                        name.split_once("__")
+                                            .map(|(prefix, _)| prefix.to_owned())
+                                            .unwrap_or_default()
+                                    });
+                                return Ok(text_result_error(
                                     id,
-                                    json!({"error":"Plugin not active in session","reason":"no_active_session"}),
+                                    json!({"error":"Plugin not active in session","reason":"no_active_session","pluginId":plugin_id,"tool":name}),
                                 ));
                             }
                         }
@@ -2317,8 +2411,12 @@ async fn mcp_post(
                             .get("inputSchema")
                             .cloned()
                             .unwrap_or_else(|| json!({"type":"object"}));
-                        if let Err(error) = validate_tool_args(&args, &schema) {
-                            return Ok(text_result(id, json!({"success":false,"error":error})));
+                        let errors = validate_tool_args(&args, &schema);
+                        if !errors.is_empty() {
+                            return Ok(text_result_error(
+                                id,
+                                json!({"error":format!("Validation failed: {}",errors.join("; ")),"errors":errors}),
+                            ));
                         }
                     }
                     let invocation = json!({
@@ -2330,9 +2428,9 @@ async fn mcp_post(
                         .map(|value| value.len() > 64 * 1024)
                         .unwrap_or(true)
                     {
-                        return Ok(text_result(
+                        return Ok(text_result_error(
                             id,
-                            json!({"success":false,"error":"args payload too large"}),
+                            json!({"error":"Failed to enqueue tool invocation: args payload too large"}),
                         ));
                     }
                     let request_id = invocation
@@ -2352,11 +2450,15 @@ async fn mcp_post(
                         )
                         .await
                     {
-                        return Ok(text_result(id, result));
+                        let text = match &result {
+                            Value::String(text) => text.clone(),
+                            other => other.to_string(),
+                        };
+                        return Ok(text_result_str(id, &text));
                     }
-                    return Ok(text_result(
+                    return Ok(text_result_error(
                         id,
-                        json!({"success":false,"error":"Plugin tool did not respond before the deadline."}),
+                        json!({"error":"Plugin tool timed out: no response from the browser before the deadline.","timedOut":true,"tool":name}),
                     ));
                 }
             }

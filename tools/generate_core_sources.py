@@ -5436,6 +5436,30 @@ NEWS_AND_TRADING_SOURCES.extend([
     for metric,metric_name,theme,asset,color,keywords in METRO_HOUSING_METRICS
 ])
 
+REGIONAL_FED_SURVEY_SPECS = [
+    ("GACDISA066MSFRBNY","FRED New York Empire Manufacturing Current Conditions","New York Fed District",40.713,-74.006,"empire-current","#60a5fa",["Empire-State","regional-Fed","manufacturing","current-conditions"]),
+    ("GAFDISA066MSFRBNY","FRED New York Empire Manufacturing Future Conditions","New York Fed District",40.713,-74.006,"empire-future","#93c5fd",["Empire-State","regional-Fed","manufacturing","forward-guidance"]),
+    ("GACDFSA066MSFRBPHI","FRED Philadelphia Fed Manufacturing Current Activity","Philadelphia Fed District",39.953,-75.165,"philly-fed-current","#a78bfa",["Philadelphia-Fed","regional-Fed","manufacturing","current-activity"]),
+    ("GAFDFSA066MSFRBPHI","FRED Philadelphia Fed Manufacturing Future Activity","Philadelphia Fed District",39.953,-75.165,"philly-fed-future","#c4b5fd",["Philadelphia-Fed","regional-Fed","manufacturing","forward-guidance"]),
+    ("GABNDIF066MSFRBPHI","FRED Philadelphia Fed Manufacturing Firm Current Activity","Philadelphia Fed District",39.953,-75.165,"philly-fed-firm-current","#8b5cf6",["Philadelphia-Fed","regional-Fed","manufacturing","firm-activity"]),
+    ("GAFBNDIF066MSFRBPHI","FRED Philadelphia Fed Manufacturing Firm Future Activity","Philadelphia Fed District",39.953,-75.165,"philly-fed-firm-future","#d8b4fe",["Philadelphia-Fed","regional-Fed","manufacturing","firm-outlook"]),
+    ("GARBNDIF066MSFRBPHI","FRED Philadelphia Fed Manufacturing Regional Current Activity","Philadelphia Fed District",39.953,-75.165,"philly-fed-region-current","#7c3aed",["Philadelphia-Fed","regional-Fed","manufacturing","regional-activity"]),
+    ("BACTSAMFRBDAL","FRED Dallas Fed Manufacturing Current Business Activity","Dallas Fed District",32.777,-96.797,"dallas-fed-current","#fb923c",["Dallas-Fed","regional-Fed","manufacturing","current-activity"]),
+    ("FBACTSAMFRBDAL","FRED Dallas Fed Manufacturing Future Business Activity","Dallas Fed District",32.777,-96.797,"dallas-fed-future","#fdba74",["Dallas-Fed","regional-Fed","manufacturing","forward-guidance"]),
+    ("COLKSAMFRBDAL","FRED Dallas Fed Manufacturing Current Company Outlook","Dallas Fed District",32.777,-96.797,"dallas-fed-outlook","#f97316",["Dallas-Fed","regional-Fed","manufacturing","company-outlook"]),
+    ("FCOLKSAMFRBDAL","FRED Dallas Fed Manufacturing Future Company Outlook","Dallas Fed District",32.777,-96.797,"dallas-fed-future-outlook","#fed7aa",["Dallas-Fed","regional-Fed","manufacturing","forward-guidance"]),
+    ("VNWOSAMFRBDAL","FRED Dallas Fed Manufacturing New Orders","Dallas Fed District",32.777,-96.797,"dallas-fed-new-orders","#22c55e",["Dallas-Fed","regional-Fed","manufacturing","new-orders"]),
+    ("NEMPSAMFRBDAL","FRED Dallas Fed Manufacturing Employment","Dallas Fed District",32.777,-96.797,"dallas-fed-employment","#38bdf8",["Dallas-Fed","regional-Fed","manufacturing","employment"]),
+    ("PRMSAMFRBDAL","FRED Dallas Fed Manufacturing Raw Materials Prices Paid","Dallas Fed District",32.777,-96.797,"dallas-fed-input-prices","#ef4444",["Dallas-Fed","regional-Fed","manufacturing","input-prices","inflation"]),
+    ("PFGSAMFRBDAL","FRED Dallas Fed Manufacturing Finished Goods Prices Received","Dallas Fed District",32.777,-96.797,"dallas-fed-output-prices","#f43f5e",["Dallas-Fed","regional-Fed","manufacturing","output-prices","inflation"]),
+    ("T10YFF","FRED 10-Year Treasury Minus Fed Funds Yield Spread","Federal Reserve Washington DC",38.895,-77.036,"yield-curve-spread","#facc15",["yield-curve","Treasury","Fed-funds","recession-signal","interest-rates"]),
+]
+REGIONAL_FED_RELATED=["earth.fred-umcsent","earth.fred-nfci","earth.fred-indpro","earth.fred-payems","earth.fred-cpiaucsl"]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(series,name,theme,"macro",keywords+["survey","diffusion-index","trading-signal"],REGIONAL_FED_RELATED,anchor_label=anchor,latitude=latitude,longitude=longitude,color=color)
+    for series,name,anchor,latitude,longitude,theme,color,keywords in REGIONAL_FED_SURVEY_SPECS
+])
+
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

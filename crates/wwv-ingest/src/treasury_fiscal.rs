@@ -99,6 +99,66 @@ pub fn parse_treasury_fiscal(
                     format!("auction-result-{}-{}", text(row.get("cusip"))?, text(row.get("auction_date")).unwrap_or_else(|| record_date.clone())),
                     format!("{} {} Treasury auction result", text(row.get("security_term"))?, text(row.get("security_type"))?),
                 ),
+                "dts-debt-transactions" => (
+                    format!("{}|{}|{}|{}", text(row.get("transaction_type"))?, text(row.get("security_market"))?, text(row.get("security_type"))?, record_date),
+                    format!("Treasury {} {}", text(row.get("transaction_type"))?, text(row.get("security_type"))?),
+                ),
+                "dts-cash-adjustments" => (
+                    format!("{}|{}|{}|{}", text(row.get("transaction_type"))?, text(row.get("adj_type"))?, text(row.get("src_line_nbr"))?, record_date),
+                    format!("Treasury cash adjustment {}", text(row.get("adj_type"))?),
+                ),
+                "dts-debt-limit" => (
+                    format!("{}|{}|{}", text(row.get("debt_catg"))?, text(row.get("src_line_nbr"))?, record_date),
+                    format!("Treasury debt-limit {}", text(row.get("debt_catg"))?),
+                ),
+                "dts-tax-transfers" => (
+                    format!("{}|{}|{}", text(row.get("classification"))?, text(row.get("src_line_nbr"))?, record_date),
+                    format!("Treasury tax transfer {}", text(row.get("classification"))?),
+                ),
+                "dts-tax-refunds" => (
+                    format!("{}|{}|{}", text(row.get("tax_refund_type"))?, text(row.get("src_line_nbr"))?, record_date),
+                    format!("Treasury tax refund {}", text(row.get("tax_refund_type"))?),
+                ),
+                "mspd-summary" => (
+                    format!("{}|{}|{}", text(row.get("security_type_desc"))?, text(row.get("security_class_desc"))?, record_date),
+                    format!("Treasury securities {} {}", text(row.get("security_type_desc"))?, text(row.get("security_class_desc"))?),
+                ),
+                "mspd-debt-limit" => (
+                    format!("{}|{}|{}", text(row.get("debt_limit_desc"))?, text(row.get("src_line_nbr"))?, record_date),
+                    format!("Treasury statutory debt-limit {}", text(row.get("debt_limit_desc"))?),
+                ),
+                "mspd-marketable" => (
+                    format!("{}|{}|{}", text(row.get("security_class2_desc"))?, text(row.get("issue_date"))?, record_date),
+                    format!("Treasury marketable security {}", text(row.get("security_class2_desc"))?),
+                ),
+                "mspd-nonmarketable" => (
+                    format!("{}|{}|{}|{}", text(row.get("security_class1_desc"))?, text(row.get("security_class2_desc"))?, text(row.get("src_line_nbr"))?, record_date),
+                    format!("Treasury nonmarketable security {}", text(row.get("security_class2_desc"))?),
+                ),
+                "mspd-strips" => (
+                    format!("{}|{}", text(row.get("cusip"))?, record_date),
+                    format!("Treasury stripped security {}", text(row.get("cusip"))?),
+                ),
+                "fed-debt-daily-activity" => (
+                    format!("{}|{}|{}", text(row.get("type"))?, text(row.get("src_line_nbr"))?, record_date),
+                    format!("Federal debt daily activity {}", text(row.get("type"))?),
+                ),
+                "fed-debt-daily-summary" => (
+                    format!("summary|{}", record_date),
+                    "Federal debt daily summary".into(),
+                ),
+                "mts-summary" | "mts-receipts" | "mts-outlays" | "mts-financing" | "mts-agency-investments" => (
+                    format!("{}|{}|{}", text(row.get("classification_id"))?, text(row.get("src_line_nbr"))?, record_date),
+                    format!("Monthly Treasury {}", text(row.get("classification_desc"))?),
+                ),
+                "receipts-department" => (
+                    format!("{}|{}", text(row.get("receipt_line_item_nm"))?, record_date),
+                    format!("Treasury receipt {}", text(row.get("receipt_line_item_nm"))?),
+                ),
+                "historical-debt" => (
+                    format!("historical-debt|{}", record_date),
+                    "US historical federal debt outstanding".into(),
+                ),
                 _ => return None,
             };
 
@@ -112,6 +172,21 @@ pub fn parse_treasury_fiscal(
 
             for key in [
                 "debt_held_public_amt", "intragov_hold_amt", "tot_pub_debt_out_amt",
+                "debt_held_public_mil_amt", "intragov_hold_mil_amt", "total_mil_amt",
+                "adj_today_amt", "adj_mtd_amt", "adj_fytd_amt", "today_amt", "mtd_amt", "fytd_amt",
+                "tax_refund_today_amt", "tax_refund_mtd_amt", "tax_refund_fytd_amt",
+                "issued_amt", "inflation_adj_amt", "redeemed_amt", "outstanding_amt",
+                "prior_month_outstanding_amt", "current_month_issued_amt", "current_month_redeemed_amt", "current_month_outstanding_amt",
+                "portion_unstripped_amt", "portion_stripped_amt", "reconstituted_amt",
+                "public_prin_borrowings_amt", "public_prin_repayments_amt", "public_interest_accrued_amt", "public_interest_paid_amt",
+                "public_net_unamortized_amt", "public_net_amortization_amt", "intragov_prin_net_increase_amt",
+                "intragov_interest_accrued_amt", "intragov_interest_paid_amt", "intragov_net_unamortized_amt", "intragov_net_amortization_amt",
+                "public_principal_mil_amt", "public_accr_int_pay_mil_amt", "public_net_unamortized_mil_amt",
+                "intragov_principal_mil_amt", "intragov_accr_int_pay_mil_amt", "intragov_net_unamort_mil_amt",
+                "current_month_gross_rcpt_amt", "current_month_gross_outly_amt", "current_month_dfct_sur_amt",
+                "current_month_net_txn_amt", "fytd_net_txn_amt", "prior_fytd_net_txn_amt",
+                "begin_year_acct_bal_amt", "begin_month_acct_bal_amt", "close_month_acct_bal_amt",
+                "receipt_amt", "debt_outstanding_amt",
                 "avg_interest_rate_amt", "month_expense_amt", "fytd_expense_amt",
                 "close_today_bal", "open_today_bal", "open_month_bal", "open_fiscal_year_bal",
                 "transaction_today_amt", "transaction_mtd_amt", "transaction_fytd_amt",
@@ -126,6 +201,10 @@ pub fn parse_treasury_fiscal(
             }
             for key in [
                 "security_type_desc", "security_desc", "expense_catg_desc", "expense_group_desc",
+                "security_class_desc", "security_class1_desc", "security_class2_desc", "security_class3_desc",
+                "debt_limit_desc", "debt_limit_class1_desc", "debt_limit_class2_desc", "type",
+                "adj_type", "debt_catg", "classification", "classification_id", "classification_desc",
+                "tax_refund_type", "receipt_line_item_nm", "series_cd", "interest_rate_pct", "yield_pct",
                 "expense_type_desc", "account_type", "transaction_type", "transaction_catg",
                 "transaction_catg_desc", "country", "currency", "country_currency_desc",
                 "effective_date", "security_type", "security_term", "cusip", "auction_date",
@@ -163,6 +242,24 @@ pub fn parse_treasury_fiscal(
                 "tga-balance" => numeric(row, "open_today_bal").or_else(|| numeric(row, "close_today_bal")),
                 "tga-flow" => numeric(row, "transaction_today_amt"),
                 "fx" => numeric(row, "exchange_rate"),
+                "dts-debt-transactions" => numeric(row, "transaction_today_amt"),
+                "dts-cash-adjustments" => numeric(row, "adj_today_amt"),
+                "dts-debt-limit" => numeric(row, "close_today_bal"),
+                "dts-tax-transfers" => numeric(row, "today_amt"),
+                "dts-tax-refunds" => numeric(row, "tax_refund_today_amt"),
+                "mspd-summary" => numeric(row, "total_mil_amt"),
+                "mspd-debt-limit" => numeric(row, "total_mil_amt"),
+                "mspd-marketable" => numeric(row, "outstanding_amt"),
+                "mspd-nonmarketable" => numeric(row, "current_month_outstanding_amt"),
+                "mspd-strips" => numeric(row, "outstanding_amt"),
+                "fed-debt-daily-activity" => numeric(row, "public_prin_borrowings_amt"),
+                "fed-debt-daily-summary" => numeric(row, "public_principal_mil_amt"),
+                "mts-summary" => numeric(row, "current_month_dfct_sur_amt"),
+                "mts-receipts" => numeric(row, "current_month_gross_rcpt_amt"),
+                "mts-outlays" => numeric(row, "current_month_gross_outly_amt"),
+                "mts-financing" | "mts-agency-investments" => numeric(row, "current_month_net_txn_amt"),
+                "receipts-department" => numeric(row, "receipt_amt"),
+                "historical-debt" => numeric(row, "debt_outstanding_amt"),
                 "upcoming-auction" => numeric(row, "offering_amt"),
                 "auction-result" => numeric(row, "high_yield")
                     .or_else(|| numeric(row, "high_investment_rate"))
@@ -175,7 +272,8 @@ pub fn parse_treasury_fiscal(
                     "debt" => ("USD", 1_000_000_000_000.0),
                     "avg-rate" | "auction-result" => ("percent-or-ratio", 0.25),
                     "interest-expense" => ("USD", 10_000_000_000.0),
-                    "tga-balance" | "tga-flow" => ("USD-millions", 100_000.0),
+                    "tga-balance" | "tga-flow" | "dts-debt-transactions" | "dts-cash-adjustments" | "dts-debt-limit" | "dts-tax-transfers" | "dts-tax-refunds" => ("USD-millions", 100_000.0),
+                    "mspd-summary" | "mspd-debt-limit" | "fed-debt-daily-summary" => ("USD-millions", 100_000.0),
                     "fx" => ("local-currency-per-USD", (value.abs() / 100.0).max(0.01)),
                     _ => ("USD", 1_000_000_000.0),
                 };

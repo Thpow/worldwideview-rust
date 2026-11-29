@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "fiscal-markets",
+  "dataSource": {
+    "format": "treasury-fiscal",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/schedules_fed_debt_daily_summary?sort=-record_date&page%5Bsize%5D=60"
+  },
+  "description": "Daily principal, accrued interest, and unamortized balances for public and intragovernmental federal debt with sovereign-debt key levels, MSA, and rates correlations.",
+  "format": "declarative",
+  "id": "earth.treasury-federal-debt-daily-summary",
+  "mcpCapabilities": [
+    "point-layer",
+    "fiscal-markets",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Federal Debt Daily Summary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 150
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US Treasury Washington DC",
+    "anchorLatitude": 38.897,
+    "anchorLongitude": -77.036,
+    "assetClass": "rates-sovereign-liquidity",
+    "correlationKeywords": [
+      "Treasury",
+      "federal-debt",
+      "debt-balances",
+      "rates"
+    ],
+    "datasetKind": "fed-debt-daily-summary",
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting",
+    "license": "US Treasury Fiscal Data public API; US government work/public data terms",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.treasury-debt-to-penny",
+      "earth.treasury-federal-debt-daily-activity"
+    ],
+    "theme": "treasury-fiscal",
+    "updateStrategy": "poll"
+  }
+}

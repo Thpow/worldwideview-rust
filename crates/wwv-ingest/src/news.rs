@@ -63,13 +63,43 @@ fn stable_hash(value: &str) -> u64 {
     })
 }
 
+fn decode_double_encoded_finra_url(value: String) -> String {
+    if !value.starts_with("https://www.finra.org/") || !value.contains("%25") {
+        return value;
+    }
+    let bytes = value.as_bytes();
+    let mut output = String::with_capacity(value.len());
+    let mut index = 0;
+    while index < bytes.len() {
+        if bytes[index] == b'%'
+            && index + 3 < bytes.len()
+            && bytes[index + 1] == b'2'
+            && bytes[index + 2] == b'5'
+            && bytes[index + 3].is_ascii_hexdigit()
+            && index + 4 < bytes.len()
+            && bytes[index + 4].is_ascii_hexdigit()
+        {
+            output.push('%');
+            output.push(bytes[index + 3] as char);
+            output.push(bytes[index + 4] as char);
+            index += 5;
+        } else {
+            output.push(bytes[index] as char);
+            index += 1;
+        }
+    }
+    output
+}
+
 fn resolve_link(raw: Option<String>, base_url: Option<&str>) -> Option<String> {
     let value = raw?;
     if value.starts_with("http://") || value.starts_with("https://") {
-        return Some(value);
+        return Some(decode_double_encoded_finra_url(value));
     }
     let base = url::Url::parse(base_url?).ok()?;
-    base.join(&value).ok().map(|url| url.to_string())
+    base.join(&value)
+        .ok()
+        .map(|url| decode_double_encoded_finra_url(url.to_string()))
 }
 
 fn parse_yearless_rfc2822(value: &str) -> Option<DateTime<Utc>> {

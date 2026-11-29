@@ -181,6 +181,60 @@ impl HttpSource {
         }))
     }
 
+    async fn fetch_nasdaq_trader_bytes(&self) -> Result<Vec<u8>, IngestError> {
+        let current = self
+            .fetch_bytes(render_url_template(&self.url).as_ref())
+            .await?;
+        if !self.url.contains("feed=tradehalts") {
+            return Ok(current);
+        }
+        let mut xml_payloads = vec![String::from_utf8_lossy(&current).into_owned()];
+        let today = Utc::now().with_timezone(&New_York).date_naive();
+        for offset in 0..=2 {
+            let date = today - chrono::Duration::days(offset);
+            let separator = if self.url.contains('?') { "&" } else { "?" };
+            let url = format!(
+                "{}{separator}resumedate={}",
+                render_url_template(&self.url),
+                date.format("%m%d%Y")
+            );
+            if let Ok(bytes) = self.fetch_bytes(&url).await {
+                xml_payloads.push(String::from_utf8_lossy(&bytes).into_owned());
+            }
+        }
+        let mut items = Vec::new();
+        for xml in xml_payloads {
+            let mut remainder = xml.as_str();
+            while let Some(start) = remainder.find("<item>") {
+                let Some(end) = remainder[start..].find("</item>") else {
+                    break;
+                };
+                items.push(remainder[start..start + end + "</item>".len()].to_owned());
+                remainder = &remainder[start + end + "</item>".len()..];
+            }
+        }
+        let mut combined = String::from(
+            r#"<?xml version="1.0" encoding="utf-8"?><rss version="2.0" xmlns:ndaq="http://www.nasdaqtrader.com/"><channel>"#,
+        );
+        let pub_time = |item: &str| {
+            item.find("<pubDate>")
+                .and_then(|start| {
+                    let start = start + "<pubDate>".len();
+                    item[start..].find("</pubDate>").and_then(|end| {
+                        DateTime::parse_from_rfc2822(item[start..start + end].trim()).ok()
+                    })
+                })
+                .map(|timestamp| timestamp.timestamp())
+                .unwrap_or(0)
+        };
+        items.sort_by_key(|item| std::cmp::Reverse(pub_time(item)));
+        for item in items {
+            combined.push_str(&item);
+        }
+        combined.push_str("</channel></rss>");
+        Ok(combined.into_bytes())
+    }
+
     async fn fetch_elexon_json_with_fallback(
         &self,
         placeholder: &str,
@@ -588,6 +642,8 @@ impl EntitySource for HttpSource {
                 }
                 Err(error) => return Err(error),
             }
+        } else if format == "nasdaq-trader-rss" {
+            self.fetch_nasdaq_trader_bytes().await?
         } else if format == "finra-short-volume" && self.url.contains("{finra-short-volume-date}") {
             self.fetch_finra_short_volume_bytes().await?
         } else if format == "elexon-system-prices" && self.url.contains("{elexon-settlement-date}")

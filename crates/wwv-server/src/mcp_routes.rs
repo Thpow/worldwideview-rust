@@ -824,19 +824,38 @@ async fn mcp_post(
             }
         }
         "resources/list" => Ok(Json(json!({"jsonrpc":"2.0","id":id,"result":{"resources":[
-            {"uri":"globe://layers","name":"Loaded layers","mimeType":"application/json"},
-            {"uri":"globe://sessions","name":"Active globe browser sessions","mimeType":"application/json"}
+            {"uri":"globe://sessions","name":"globe-sessions","description":"Active globe sessions for the authenticated user"},
+            {"uri":"globe://layers","name":"globe-layers","description":"Active layer map from the most-recent globe session"}
         ]}}))),
+        "resources/templates/list" => Ok(Json(
+            json!({"jsonrpc":"2.0","id":id,"result":{"resourceTemplates":[
+                {"uriTemplate":"globe://state/{sessionId}","name":"globe-state","description":"Full GlobeStateSnapshot for a specific session"}
+            ]}}),
+        )),
         "resources/read" => {
             let uri = body
                 .pointer("/params/uri")
                 .and_then(Value::as_str)
                 .unwrap_or_default();
             let text = if uri == "globe://layers" {
-                serde_json::to_string(&state.store.summary()).unwrap_or_else(|_| "{}".into())
+                let sessions = state.active_sessions(&user_id).await;
+                if sessions.is_empty() {
+                    "{}".to_owned()
+                } else {
+                    let snapshot = state.read_globe_state(&user_id, &sessions[0].0).await;
+                    serde_json::to_string(
+                        &snapshot
+                            .and_then(|snap| snap.get("layers").cloned())
+                            .unwrap_or_else(|| json!({})),
+                    )
+                    .unwrap_or_else(|_| "{}".into())
+                }
             } else if uri == "globe://sessions" {
                 let sessions = state.active_sessions(&user_id).await.into_iter().map(|(session_id,last_seen)|json!({"sessionId":session_id,"lastSeen":last_seen})).collect::<Vec<_>>();
-                serde_json::to_string(&json!({"sessions":sessions})).unwrap_or_else(|_| "{}".into())
+                serde_json::to_string(&sessions).unwrap_or_else(|_| "[]".into())
+            } else if let Some(session_id) = uri.strip_prefix("globe://state/") {
+                let snapshot = state.read_globe_state(&user_id, session_id).await;
+                serde_json::to_string(&snapshot).unwrap_or_else(|_| "null".into())
             } else {
                 return Ok(rpc_error(id, -32602, "Unknown resource"));
             };

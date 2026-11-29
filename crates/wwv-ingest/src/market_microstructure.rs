@@ -1588,23 +1588,44 @@ pub fn parse_okx_options_greeks(
         .filter(|contract| {
             contract.2 == earliest
                 && contract.6 > 0.0
-                && contract.7.abs() >= 0.15
-                && contract.7.abs() <= 0.85
+                && contract.7.abs() >= 0.35
+                && contract.7.abs() <= 0.65
         })
         .collect::<Vec<_>>();
-    let atm_iv = if near.is_empty() {
-        contracts.iter().map(|contract| contract.6).sum::<f64>() / contracts.len() as f64
-    } else {
-        near.iter().map(|contract| contract.6).sum::<f64>() / near.len() as f64
-    };
-    let put_ivs = near
+    let mut venue_atm_values = contracts
         .iter()
-        .filter(|contract| !contract.4)
+        .filter(|contract| contract.2 == earliest)
+        .filter_map(|contract| as_f64(contract.0.get("volLv")))
+        .filter(|value| *value > 0.0)
+        .collect::<Vec<_>>();
+    venue_atm_values.sort_by(f64::total_cmp);
+    let venue_atm =
+        (!venue_atm_values.is_empty()).then(|| venue_atm_values[venue_atm_values.len() / 2]);
+    let atm_iv = venue_atm.unwrap_or_else(|| {
+        if near.is_empty() {
+            contracts.iter().map(|contract| contract.6).sum::<f64>() / contracts.len() as f64
+        } else {
+            near.iter().map(|contract| contract.6).sum::<f64>() / near.len() as f64
+        }
+    });
+    let smile_wing = contracts
+        .iter()
+        .filter(|contract| {
+            contract.2 == earliest
+                && contract.6 > 0.0
+                && forward != 0.0
+                && contract.3 / forward >= 0.7
+                && contract.3 / forward <= 1.3
+        })
+        .collect::<Vec<_>>();
+    let put_ivs = smile_wing
+        .iter()
+        .filter(|contract| !contract.4 && contract.3 < forward)
         .map(|contract| contract.6)
         .collect::<Vec<_>>();
-    let call_ivs = near
+    let call_ivs = smile_wing
         .iter()
-        .filter(|contract| contract.4)
+        .filter(|contract| contract.4 && contract.3 > forward)
         .map(|contract| contract.6)
         .collect::<Vec<_>>();
     let skew = if put_ivs.is_empty() || call_ivs.is_empty() {
@@ -1730,9 +1751,12 @@ pub fn parse_okx_options_greeks(
                 side
             ),
         );
-        let bid_iv = as_f64(row.get("bidVol"));
-        let ask_iv = as_f64(row.get("askVol"));
-        let iv_spread = bid_iv.zip(ask_iv).map(|(bid, ask)| ask - bid);
+        let bid_iv = as_f64(row.get("bidVol")).filter(|value| *value > 0.0);
+        let ask_iv = as_f64(row.get("askVol")).filter(|value| *value > 0.0);
+        let iv_spread = bid_iv
+            .zip(ask_iv)
+            .map(|(bid, ask)| ask - bid)
+            .filter(|value| *value >= 0.0);
         let moneyness = if forward != 0.0 {
             strike / forward
         } else {

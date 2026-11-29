@@ -77,4 +77,6 @@ s,h,raw=raw_req('/api/ba/callback/google?state=missing&code=abc');loc=header_loc
 s,h,raw=raw_req('/api/ba/callback/google','POST',{'code':'abc','state':'body'});loc=header_location(h);check('oauth callback post redirects to get callback',s==302 and '/api/ba/callback/google?code=abc&state=body' in loc,f'status={s} location={loc}')
 s,h,raw=raw_req('/api/ba/callback/google','POST',{'code':None});check('oauth callback validates nullable fields',s==400 and b'received null' in raw,f'status={s}')
 s,b=req('/api/ba/sign-out','POST',{});check('cleanup sign-out succeeds',s==200,f'status={s}')
+s,b=req('/api/ba/revoke-session','POST',{});check('revoke-session validation precedes authentication',s==400 and b.get('code')=='VALIDATION_ERROR',f'status={s}')
+s,b=req('/api/ba/revoke-session','POST',{'token':''});check('revoke-session valid shape then requires authentication',s==401,f'status={s}')
 out={'pass':all(x['pass'] for x in checks),'checks':checks};print(json.dumps(out,indent=2));sys.exit(0 if out['pass'] else 1)

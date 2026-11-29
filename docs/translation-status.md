@@ -391,3 +391,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Matched upstream email sign-in edge behavior for invalid-email errors, unvalidated callback redirects, and timing-safe dummy password hashing on missing credentials.
 - Matched upstream revoke-session schema validation and empty-token no-op semantics, including exact null/missing-token validation failures.
 - Matched upstream update-user behavior for ignored unknown fields and session-cookie renewal after profile mutation.
+- Matched better-call validation ordering so malformed revoke-session bodies fail schema validation before authentication.

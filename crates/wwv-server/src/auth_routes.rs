@@ -6378,14 +6378,6 @@ async fn revoke_session(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    let Some(user_id) = authenticate_session(&state, &headers).await else {
-        return Err(error(
-            StatusCode::UNAUTHORIZED,
-            "UNAUTHORIZED",
-            "Unauthorized",
-        ));
-    };
-    let db = database(&state)?;
     let Some(object) = body.as_object() else {
         return Err(validation_error(vec![format!(
             "[body] Invalid input: expected object, received {}",
@@ -6397,6 +6389,14 @@ async fn revoke_session(
     if !issues.is_empty() {
         return Err(validation_error(issues));
     }
+    let Some(user_id) = authenticate_session(&state, &headers).await else {
+        return Err(error(
+            StatusCode::UNAUTHORIZED,
+            "UNAUTHORIZED",
+            "Unauthorized",
+        ));
+    };
+    let db = database(&state)?;
     let token = token.unwrap_or_default();
     sqlx::query(r#"DELETE FROM session WHERE token=$1 AND "userId"=$2"#)
         .bind(&token)

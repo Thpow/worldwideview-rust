@@ -2693,6 +2693,14 @@ NEWS_AND_TRADING_SOURCES.extend([
     for series,name,keyword in JOLTS_INDUSTRY_SPECS
 ])
 
+JOLTS_QUITS_SPECS = [
+    ("JTSQUL","FRED Total Nonfarm Quits","quits"),("JTS1000QUL","FRED Total Private Quits","private-quits"),("JTS2300QUL","FRED Construction Quits","construction-quits"),("JTS3000QUL","FRED Manufacturing Quits","manufacturing-quits"),("JTS4000QUL","FRED Trade Transportation Utilities Quits","trade-transportation-utilities-quits"),("JTS4400QUL","FRED Retail Trade Quits","retail-quits"),("JTS540099QUL","FRED Professional Business Services Quits","professional-services-quits"),("JTS6200QUL","FRED Health Care Social Assistance Quits","healthcare-quits"),("JTS7000QUL","FRED Leisure Hospitality Quits","leisure-hospitality-quits"),("JTS7100QUL","FRED Arts Entertainment Recreation Quits","arts-entertainment-recreation-quits"),("JTS7200QUL","FRED Accommodation Food Services Quits","accommodation-food-quits"),
+]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(series,name,"labor","macro",[keyword,"labor-market","jolts","labor-turnover"],["earth.fred-jtsjol","earth.fred-jtshil","earth.fred-unrate"],color="#fff7ed")
+    for series,name,keyword in JOLTS_QUITS_SPECS
+])
+
 REGIONAL_DEPTH_NEWS_SOURCES = [
     rss_news_source("earth.dw-world-news", "DW World News", "Deutsche Welle world headlines geocoded from explicit place mentions for European-perspective geopolitical and macro risk coverage.", "https://rss.dw.com/rdf/rss-en-world", "intelligence", "Berlin media center", 52.520, 13.405, "world-news", "macro-political-risk", ["world-news", "Europe", "geopolitics"], ["earth.bbc-world-news", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.dw-business-news", "DW Business News", "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.", "https://rss.dw.com/rdf/rss-en-bus", "economic", "Berlin financial media center", 52.520, 13.405, "business-news", "multi-asset", ["business", "Europe", "trade", "energy"], ["earth.ecb-press", "earth.google-news-europe-markets"]),

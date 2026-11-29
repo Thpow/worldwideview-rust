@@ -777,6 +777,23 @@ def ieso_dayahead_intertie_lmp_source():
     )
 
 
+def ieso_rt_intertie_or_lmp_source():
+    return contextualize(
+        manifest(
+            "earth.ieso-realtime-intertie-or-lmp", "IESO Real-Time Operating Reserve Prices",
+            "Official IESO five-minute real-time intertie operating-reserve LMPs for 10-minute non-synchronized and 30-minute reserve products across neighboring-market interfaces with congestion components, scarcity states, current-hour key levels, and market-structure analysis.",
+            "energy", "https://reports-public.ieso.ca/public/RealTimeIntertieORLMP/PUB_RealTimeIntertieORLMP.xml", "ieso-rt-intertie-or-lmp", 300000,
+            "#f97316", 36,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/xml,text/xml,*/*"},
+            homepage="https://reports-public.ieso.ca/public/RealTimeIntertieORLMP/",
+            license_name="IESO public market data",
+        ),
+        "IESO system operations", 43.653, -79.383, "power-markets", "energy",
+        ["power", "electricity", "operating-reserve", "ancillary-services", "scarcity", "intertie", "ontario", "energy-trading"],
+        ["earth.ieso-realtime-intertie-lmp", "earth.ieso-supply-adequacy", "earth.ieso-intertie-flows", "earth.ieso-generation-fuel-mix"],
+    )
+
+
 def miso_power_price_source():
     return contextualize(
         manifest(
@@ -1862,6 +1879,7 @@ NEWS_AND_TRADING_SOURCES.append(ieso_variable_generation_forecast_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_adequacy_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_dayahead_zonal_price_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_dayahead_intertie_lmp_source())
+NEWS_AND_TRADING_SOURCES.append(ieso_rt_intertie_or_lmp_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_fuel_mix_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_supply_demand_source())

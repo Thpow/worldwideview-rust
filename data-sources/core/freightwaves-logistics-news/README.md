@@ -1,4 +1,4 @@
-# Freight Waves Logistics News
+# FreightWaves Logistics News
 
 WorldWideView Rust data-source package for `earth.freightwaves-logistics-news`.
 

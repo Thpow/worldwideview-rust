@@ -31,7 +31,7 @@ use crate::isone::{
 use crate::market_microstructure::{
     parse_coinbase_orderbook, parse_deribit_futures_term_structure, parse_deribit_options,
     parse_deribit_orderbook_depth, parse_deribit_perpetual, parse_deribit_volatility_index,
-    parse_ecb_fx, parse_kraken_orderbook, parse_kraken_perpetuals,
+    parse_ecb_fx, parse_kraken_orderbook, parse_kraken_perpetuals, parse_okx_swap_liquidity,
 };
 use crate::miso::parse_miso_hub_prices;
 use crate::miso_ace::parse_miso_area_control_error;
@@ -1094,6 +1094,22 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             })?;
             Ok(parse_deribit_orderbook_depth(
                 &payload, &plugin_id, &context,
+            ))
+        }));
+    }
+
+    if format == "okx-swap-liquidity" {
+        let context =
+            context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+                "okx-swap-liquidity sources require x-wwv-source anchorLatitude and anchorLongitude"
+                    .to_owned()
+            })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes).map_err(|error| {
+                IngestError::Malformed(format!("invalid JSON payload: {error}"))
+            })?;
+            Ok(parse_okx_swap_liquidity(
+                &payload, &plugin_id, &context, limit,
             ))
         }));
     }

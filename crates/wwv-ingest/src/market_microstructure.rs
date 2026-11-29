@@ -1305,6 +1305,206 @@ pub fn parse_deribit_futures_term_structure(
     entities
 }
 
+pub fn parse_okx_swap_liquidity(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if limit == 0 {
+        return vec![];
+    }
+    let Some(rows) = payload.get("data").and_then(Value::as_array) else {
+        return vec![];
+    };
+    let mut markets = rows
+        .iter()
+        .filter_map(|row| {
+            let instrument = row.get("instId").and_then(Value::as_str)?;
+            if !instrument.ends_with("-USDT-SWAP") {
+                return None;
+            }
+            let asset = instrument.trim_end_matches("-USDT-SWAP");
+            if !matches!(
+                asset,
+                "BTC"
+                    | "ETH"
+                    | "SOL"
+                    | "XRP"
+                    | "DOGE"
+                    | "ADA"
+                    | "AVAX"
+                    | "LINK"
+                    | "DOT"
+                    | "TRX"
+                    | "LTC"
+                    | "BCH"
+                    | "ATOM"
+                    | "NEAR"
+                    | "UNI"
+                    | "AAVE"
+                    | "FIL"
+                    | "APT"
+                    | "ARB"
+                    | "OP"
+                    | "SUI"
+                    | "SEI"
+                    | "TON"
+                    | "INJ"
+                    | "TIA"
+                    | "PEPE"
+                    | "WIF"
+                    | "BONK"
+                    | "SHIB"
+                    | "FLOKI"
+                    | "HBAR"
+                    | "ALGO"
+                    | "XLM"
+                    | "VET"
+                    | "ICP"
+                    | "ETC"
+                    | "ENA"
+                    | "ONDO"
+                    | "JUP"
+                    | "PYTH"
+                    | "RENDER"
+                    | "FET"
+                    | "TAO"
+                    | "WLD"
+                    | "POL"
+                    | "MATIC"
+                    | "BNB"
+                    | "MKR"
+                    | "LDO"
+                    | "CRV"
+                    | "ZEC"
+                    | "HYPE"
+                    | "WLFI"
+                    | "TRUMP"
+                    | "PIEVERSE"
+                    | "BTW"
+                    | "O"
+                    | "AKE"
+                    | "MMT"
+                    | "LAB"
+                    | "PUMP"
+                    | "NIGHT"
+                    | "INIT"
+                    | "PONS"
+                    | "NES"
+            ) {
+                return None;
+            }
+            let last = as_f64(row.get("last"))?;
+            let volume_base = as_f64(row.get("volCcy24h")).or_else(|| as_f64(row.get("vol24h")))?;
+            let row_timestamp = row
+                .get("ts")
+                .and_then(Value::as_str)
+                .and_then(|raw| raw.parse::<i64>().ok())
+                .and_then(chrono::DateTime::from_timestamp_millis)
+                .unwrap_or_else(Utc::now);
+            Some((
+                instrument.to_owned(),
+                last,
+                volume_base,
+                row_timestamp,
+                row.clone(),
+            ))
+        })
+        .collect::<Vec<_>>();
+    markets.sort_by(|left, right| (right.1 * right.2).total_cmp(&(left.1 * left.2)));
+    let mut entities = Vec::new();
+    for (rank, (instrument, last, volume_base, timestamp, row)) in
+        markets.into_iter().take(limit).enumerate()
+    {
+        let asset = instrument.trim_end_matches("-USDT-SWAP");
+        let volume_usd = volume_base * last;
+        let bid = as_f64(row.get("bidPx"));
+        let ask = as_f64(row.get("askPx"));
+        let high = as_f64(row.get("high24h"));
+        let low = as_f64(row.get("low24h"));
+        let open = as_f64(row.get("open24h"));
+        let spread = bid.zip(ask).map(|(bid, ask)| ask - bid);
+        let spread_bps = spread.and_then(|spread| (last != 0.0).then_some(spread / last * 10000.0));
+        let change_pct =
+            open.and_then(|open| (open != 0.0).then_some((last - open) / open * 100.0));
+        let state = if spread_bps.is_some_and(|spread| spread >= 8.0) {
+            "wide-swap-spread"
+        } else if change_pct.is_some_and(|change| change.abs() >= 8.0) {
+            "high-velocity-swap"
+        } else if rank < 10 {
+            "liquid-swap-market"
+        } else {
+            "normal-swap-liquidity"
+        };
+        let mut entity = entity_with_context(
+            format!("okx-swap-{}", asset.to_ascii_lowercase()),
+            plugin_id,
+            context,
+            timestamp,
+            format!("OKX {asset} USDT Perpetual Liquidity"),
+        );
+        let mut properties = shared_correlation_properties(context);
+        properties.insert("newsCategory".into(), json!("crypto-market-microstructure"));
+        properties.insert("market".into(), json!("OKX USDT perpetual swaps"));
+        properties.insert("asset".into(), json!(asset));
+        properties.insert("instrumentName".into(), json!(instrument));
+        properties.insert("liquidityRank".into(), json!(rank + 1));
+        properties.insert("lastPrice".into(), json!(last));
+        properties.insert("bestBid".into(), json!(bid));
+        properties.insert("bestAsk".into(), json!(ask));
+        properties.insert("spreadBps".into(), json!(spread_bps));
+        properties.insert("volumeBase24h".into(), json!(volume_base));
+        properties.insert("volumeUsd24hEstimate".into(), json!(volume_usd));
+        properties.insert("changePct24h".into(), json!(change_pct));
+        properties.insert("high24h".into(), json!(high));
+        properties.insert("low24h".into(), json!(low));
+        properties.insert("microstructureState".into(), json!(state));
+        properties.insert(
+            "keyLevels".into(),
+            json!([
+                {"type":"24h-support","label":"24-hour low","value":low,"unit":"USDT"},
+                {"type":"24h-resistance","label":"24-hour high","value":high,"unit":"USDT"},
+                {"type":"last-price","label":"Last trade","value":last,"unit":"USDT"}
+            ]),
+        );
+        properties.insert("marketStructureAnalysis".into(), json!({
+            "alias":"MSA",
+            "scope":"OKX USDT perpetual swap liquidity",
+            "trendState":state,
+            "supportLevel":low,
+            "resistanceLevel":high,
+            "spreadBps":spread_bps,
+            "changePct24h":change_pct,
+            "volumeUsd24hEstimate":volume_usd,
+            "interpretation":"Ranked by estimated quote-volume proxy from public ticker volume times last price. Wide spreads or extreme one-day moves indicate fragile short-horizon crypto liquidity, but this ticker feed does not include funding or open interest."
+        }));
+        properties.insert("locationType".into(), json!("crypto-swap-liquidity"));
+        properties.insert("isEventLocation".into(), json!(false));
+        properties.insert(
+            "correlationKeys".into(),
+            json!([
+                "crypto",
+                "perpetual-futures",
+                "liquidity",
+                format!("asset:{}", asset.to_ascii_lowercase()),
+                format!("ticker:{}", asset.to_ascii_lowercase())
+            ]),
+        );
+        properties.insert(
+            "relatedLayers".into(),
+            json!([
+                "earth.kraken-crypto-perpetuals",
+                "earth.deribit-bitcoin-perpetual",
+                "earth.deribit-ethereum-perpetual"
+            ]),
+        );
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

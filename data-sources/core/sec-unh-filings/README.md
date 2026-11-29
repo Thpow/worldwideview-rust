@@ -1,4 +1,4 @@
-# SEC United Health Corporate Filings
+# SEC UnitedHealth Corporate Filings
 
 WorldWideView Rust data-source package for `earth.sec-unh-filings`.
 

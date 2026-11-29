@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://cointelegraph.com/rss/tag/regulation"
+  },
+  "description": "Cointelegraph crypto regulation, enforcement, legislation, taxation, central-bank, and policy headlines for digital-asset market correlation.",
+  "format": "declarative",
+  "id": "earth.cointelegraph-regulation-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Cointelegraph Regulation News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Washington DC policy center",
+    "anchorLatitude": 38.895,
+    "anchorLongitude": -77.036,
+    "assetClass": "crypto",
+    "correlationKeywords": [
+      "crypto-regulation",
+      "enforcement",
+      "legislation",
+      "taxation",
+      "policy"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://cointelegraph.com/rss",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.sec-press-releases",
+      "earth.sec-speeches-statements",
+      "earth.keylevels-bitcoin"
+    ],
+    "theme": "crypto-regulation",
+    "updateStrategy": "poll"
+  }
+}

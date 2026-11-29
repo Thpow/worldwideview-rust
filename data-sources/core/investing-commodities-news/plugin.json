@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.investing.com/rss/news_11.rss"
+  },
+  "description": "Investing.com commodity and futures headlines covering energy, metals, agriculture, shipping, inflation, and supply shocks.",
+  "format": "declarative",
+  "id": "earth.investing-commodities-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Investing.com Commodities News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "New York commodity media center",
+    "anchorLatitude": 40.706,
+    "anchorLongitude": -74.011,
+    "assetClass": "commodity-complex",
+    "correlationKeywords": [
+      "commodities",
+      "energy",
+      "metals",
+      "agriculture",
+      "futures"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.investing.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.cftc-gold-positioning",
+      "earth.cftc-wti-crude-positioning",
+      "earth.ft-commodities-news"
+    ],
+    "theme": "commodities-news",
+    "updateStrategy": "poll"
+  }
+}

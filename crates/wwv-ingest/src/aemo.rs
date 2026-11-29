@@ -217,7 +217,8 @@ pub fn parse_aemo_tradingis(
         properties.insert("interconnectorId".into(), json!(id));
         properties.insert("locationName".into(), json!(location));
         properties.insert("meteredMwFlow".into(), json!(metered_flow));
-        properties.insert("mwFlow".into(), json!(flow));
+        properties.insert("mwFlow".into(), json!(calculated_flow));
+        properties.insert("currentFlowMw".into(), json!(flow));
         properties.insert("mwLosses".into(), json!(losses));
         properties.insert("flowState".into(), json!(state));
         properties.insert("keyLevels".into(), json!([{"type":"zero-flow","label":"Zero-flow boundary","value":0.0,"unit":"MW"},{"type":"current-flow","label":"Current signed interconnector flow","value":flow,"unit":"MW"},{"type":"losses","label":"Interconnector losses","value":losses,"unit":"MW"}]));
@@ -266,6 +267,7 @@ D,TRADING,PRICE,3,"2026/11/29 11:00:00",1,NSW1,132,350,0,0,"2026/11/29 10:55:12"
             .find(|entity| entity.properties.get("interconnectorId") == Some(&json!("NSW1-QLD1")))
             .unwrap();
         assert_eq!(link.properties["mwFlow"], json!(114.25));
+        assert_eq!(link.properties["currentFlowMw"], json!(-62.0));
         assert_eq!(
             link.properties["flowState"],
             json!("forward-interconnector-flow")

@@ -157,7 +157,7 @@ pub fn parse_gateio_futures_positioning(
     } else {
         0.
     };
-    let concentration = rows.first().map(|r| r.5 / total_oi).unwrap_or(0.);
+    let concentration = rows.iter().map(|r| r.5 / total_oi).fold(0.0, f64::max);
     let state = if avg_funding >= 0.0005 {
         "crowded-long-funding"
     } else if avg_funding <= -0.0005 {

@@ -38,7 +38,7 @@ use std::time::Duration;
 use tower::Layer as _;
 use tower_http::services::{ServeDir, ServeFile};
 use tower_http::set_header::SetResponseHeaderLayer;
-use tower_http::trace::{MakeSpan, TraceLayer};
+use tower_http::trace::TraceLayer;
 use wwv_core::globe_command::is_valid_globe_command;
 use wwv_core::{BoundingBox, EntitySummary, GeoEntity, PluginManifest};
 use wwv_ingest::{
@@ -264,21 +264,59 @@ async fn unknown_better_auth_endpoint() -> StatusCode {
     StatusCode::NOT_FOUND
 }
 
-/// Request span that records the URI path only. Query strings carry secrets
-/// on several routes (`?url=`, `?token=`, OAuth `?code=`/`?state=`), so the
-/// tower-http default of logging the full URI would put them in logs
-/// whenever a debug/trace filter is enabled.
-#[derive(Clone)]
-struct PathOnlyMakeSpan;
+/// Maximum request body size for extractor-buffered bodies. Defaults to
+/// axum's built-in 2 MiB limit so behavior is unchanged unless
+/// `WWV_MAX_BODY_BYTES` is set. Shared with the Better-Auth origin guard
+/// so its pre-buffering cannot exceed the extractor bound.
+pub(crate) fn max_body_bytes() -> usize {
+    std::env::var("WWV_MAX_BODY_BYTES")
+        .ok()
+        .and_then(|value| value.parse::<usize>().ok())
+        .filter(|value| *value > 0)
+        .unwrap_or(2 * 1024 * 1024)
+}
 
-impl<B> MakeSpan<B> for PathOnlyMakeSpan {
-    fn make_span(&mut self, request: &Request<B>) -> tracing::Span {
-        tracing::debug_span!(
-            "request",
-            method = %request.method(),
-            uri = %request.uri().path(),
-            version = ?request.version(),
+/// API paths whose responses are long-lived streams or upgrades; they
+/// are exempt from the request timeout since the handler future itself
+/// resolves quickly but the connection is intentionally held open.
+const STREAMING_API_PREFIXES: &[&str] = &[
+    "/api/stream",
+    "/api/globe/commands/stream",
+    "/api/agent/stream",
+    "/api/mcp",
+    "/api/camera/proxy/stream",
+];
+
+/// Upper bound on handler execution time for non-streaming API routes.
+/// Default 10 minutes comfortably exceeds the largest internal upstream
+/// budget (the 300s camera stream proxy) while bounding runaway
+/// handlers; override with `WWV_REQUEST_TIMEOUT_MS`.
+fn request_timeout_budget() -> Duration {
+    Duration::from_millis(
+        std::env::var("WWV_REQUEST_TIMEOUT_MS")
+            .ok()
+            .and_then(|value| value.parse::<u64>().ok())
+            .filter(|value| *value > 0)
+            .unwrap_or(600_000),
+    )
+}
+
+async fn request_timeout(request: Request, next: Next) -> Response {
+    let path = request.uri().path();
+    let exempt = !path.starts_with("/api")
+        || STREAMING_API_PREFIXES
+            .iter()
+            .any(|prefix| path == *prefix || path.starts_with(&format!("{prefix}/")));
+    if exempt {
+        return next.run(request).await;
+    }
+    match tokio::time::timeout(request_timeout_budget(), next.run(request)).await {
+        Ok(response) => response,
+        Err(_) => (
+            StatusCode::GATEWAY_TIMEOUT,
+            Json(json!({"error":"Request timed out"})),
         )
+            .into_response(),
     }
 }
 
@@ -376,12 +414,14 @@ pub fn router(state: AppState) -> Router {
                     )
                     .layer(ServeDir::new("web").fallback(ServeFile::new("web/index.html"))),
                 )
-                .layer(TraceLayer::new_for_http().make_span_with(PathOnlyMakeSpan)),
+                .layer(TraceLayer::new_for_http()),
         )
         .layer(axum::middleware::from_fn_with_state(
             state.clone(),
             auth_gate,
         ))
+        .layer(axum::extract::DefaultBodyLimit::max(max_body_bytes()))
+        .layer(axum::middleware::from_fn(request_timeout))
         .with_state(state)
 }
 

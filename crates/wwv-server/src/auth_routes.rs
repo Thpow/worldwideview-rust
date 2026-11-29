@@ -727,7 +727,7 @@ pub(crate) async fn better_auth_origin_guard(request: Request, next: Next) -> Re
     let method = parts.method.clone();
     let headers = parts.headers.clone();
     let query_string = parts.uri.query().unwrap_or_default().to_owned();
-    let bytes = match axum::body::to_bytes(body, 64 * 1024 * 1024).await {
+    let bytes = match axum::body::to_bytes(body, crate::routes::max_body_bytes()).await {
         Ok(bytes) => bytes,
         Err(_) => {
             return auth_error_response(

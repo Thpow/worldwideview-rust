@@ -3039,6 +3039,66 @@ NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
     'Exxon Mobil Irving headquarters', 32.814, -96.949,
     ['XOM', 'Exxon', 'fundamentals', 'energy'], ['earth.keylevels-exxon', 'earth.options-exxon'],
 ))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-meta-fundamentals', 'Meta Platforms SEC Fundamentals',
+    'Meta SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, and ticker correlations.', '0001326801', 'META', 'Meta Platforms',
+    'Meta Menlo Park headquarters', 37.485, -122.148,
+    ['META', 'Meta', 'fundamentals', 'mega-cap-tech'], ['earth.keylevels-meta', 'earth.options-meta'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-berkshire-fundamentals', 'Berkshire Hathaway SEC Fundamentals',
+    'Berkshire Hathaway SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, and financial-sector correlations.', '0001067983', 'BRK-B', 'Berkshire Hathaway',
+    'Berkshire Hathaway Omaha headquarters', 41.256, -95.934,
+    ['BRK-B', 'Berkshire', 'fundamentals', 'financials'], ['earth.keylevels-financial-xlf', 'earth.options-financial-xlf'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-broadcom-fundamentals', 'Broadcom SEC Fundamentals',
+    'Broadcom SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, and ticker correlations.', '0001730168', 'AVGO', 'Broadcom',
+    'Broadcom Palo Alto headquarters', 37.441, -122.143,
+    ['AVGO', 'Broadcom', 'fundamentals', 'semiconductors'], ['earth.keylevels-broadcom', 'earth.options-broadcom'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-amd-fundamentals', 'AMD SEC Fundamentals',
+    'AMD SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, and ticker correlations.', '0000002488', 'AMD', 'Advanced Micro Devices',
+    'AMD Santa Clara headquarters', 37.386, -121.963,
+    ['AMD', 'semiconductors', 'fundamentals', 'AI'], ['earth.keylevels-amd', 'earth.options-amd'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-netflix-fundamentals', 'Netflix SEC Fundamentals',
+    'Netflix SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, and ticker correlations.', '0001065280', 'NFLX', 'Netflix',
+    'Netflix Los Gatos headquarters', 37.235, -121.962,
+    ['NFLX', 'Netflix', 'fundamentals', 'streaming'], ['earth.keylevels-netflix', 'earth.options-netflix'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-palantir-fundamentals', 'Palantir SEC Fundamentals',
+    'Palantir SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, and ticker correlations.', '0001321655', 'PLTR', 'Palantir Technologies',
+    'Palantir Denver headquarters', 39.739, -104.99,
+    ['PLTR', 'Palantir', 'fundamentals', 'AI'], ['earth.keylevels-palantir', 'earth.options-palantir'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-coinbase-fundamentals', 'Coinbase SEC Fundamentals',
+    'Coinbase SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, crypto-market correlations, and ticker positioning.', '0001679788', 'COIN', 'Coinbase Global',
+    'Coinbase San Francisco center', 37.774, -122.419,
+    ['COIN', 'Coinbase', 'fundamentals', 'crypto'], ['earth.keylevels-coinbase', 'earth.options-coinbase'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-strategy-fundamentals', 'Strategy SEC Fundamentals',
+    'Strategy SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, Bitcoin-treasury correlations, and ticker positioning.', '0001050446', 'MSTR', 'Strategy',
+    'Strategy Tysons headquarters', 38.918, -77.231,
+    ['MSTR', 'Strategy', 'fundamentals', 'Bitcoin-treasury'], ['earth.keylevels-microstrategy', 'earth.options-microstrategy'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-lilly-fundamentals', 'Eli Lilly SEC Fundamentals',
+    'Eli Lilly SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, and healthcare correlations.', '0000059478', 'LLY', 'Eli Lilly',
+    'Eli Lilly Indianapolis headquarters', 39.768, -86.158,
+    ['LLY', 'Eli-Lilly', 'fundamentals', 'healthcare'], ['earth.keylevels-etf-spy', 'earth.options-sp500-spy'],
+))
+NEWS_AND_TRADING_SOURCES.append(sec_company_facts_source(
+    'earth.sec-walmart-fundamentals', 'Walmart SEC Fundamentals',
+    'Walmart SEC XBRL fundamentals with revenue/income/assets/cash/debt/equity/cash-flow key levels, MSA, and consumer/retail correlations.', '0000104169', 'WMT', 'Walmart',
+    'Walmart Bentonville headquarters', 36.372, -94.208,
+    ['WMT', 'Walmart', 'fundamentals', 'consumer-retail'], ['earth.keylevels-etf-spy', 'earth.options-sp500-spy'],
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

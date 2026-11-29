@@ -35,12 +35,23 @@ pub enum AuthError {
     Database(#[from] sqlx::Error),
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq)]
 pub struct GeneratedKey {
     pub prefix: String,
     pub secret: String,
     pub hashed_secret: String,
     pub full_token: String,
+}
+
+impl std::fmt::Debug for GeneratedKey {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("GeneratedKey")
+            .field("prefix", &self.prefix)
+            .field("secret", &"[redacted]")
+            .field("hashed_secret", &"[redacted]")
+            .field("full_token", &"[redacted]")
+            .finish()
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -176,7 +187,7 @@ pub struct User {
     pub updated_at: DateTime<Utc>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
+#[derive(Clone, Serialize, Deserialize, FromRow)]
 pub struct Session {
     pub id: String,
     #[sqlx(rename = "userId")]
@@ -186,6 +197,17 @@ pub struct Session {
     #[sqlx(rename = "expiresAt")]
     #[serde(rename = "expiresAt", with = "crate::serde_millis::datetime")]
     pub expires_at: DateTime<Utc>,
+}
+
+impl std::fmt::Debug for Session {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Session")
+            .field("id", &self.id)
+            .field("user_id", &self.user_id)
+            .field("token", &"[redacted]")
+            .field("expires_at", &self.expires_at)
+            .finish()
+    }
 }
 
 pub async fn count_users(pool: &PgPool) -> Result<i64, sqlx::Error> {

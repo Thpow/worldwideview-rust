@@ -5556,14 +5556,20 @@ async fn reset_password_callback(
     axum::extract::Path(token): axum::extract::Path<String>,
     axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
     State(state): State<AppState>,
+    headers: HeaderMap,
 ) -> Result<Response, (StatusCode, Json<Value>)> {
-    let Some(callback_url) = query.get("callbackURL").filter(|value| !value.is_empty()) else {
-        return Err(error(
-            StatusCode::BAD_REQUEST,
-            "BAD_REQUEST",
-            "callbackURL is required",
-        ));
+    let Some(callback_url) = query.get("callbackURL") else {
+        return Err(validation_error(vec![
+            "[query.callbackURL] Invalid input: expected string, received undefined".to_owned(),
+        ]));
     };
+    if !callback_url.is_empty() && !trusted_callback_url(&headers, callback_url) {
+        return Err(error(
+            StatusCode::FORBIDDEN,
+            "INVALID_CALLBACK_URL",
+            "Invalid callbackURL",
+        ));
+    }
     let db = database(&state)?;
     let valid: bool = sqlx::query_scalar(
         r#"SELECT EXISTS(SELECT 1 FROM verification WHERE identifier=$1 AND "expiresAt">now())"#,
@@ -5578,12 +5584,39 @@ async fn reset_password_callback(
             &err.to_string(),
         )
     })?;
-    let sep = if callback_url.contains('?') { '&' } else { '?' };
-    let location = if valid {
-        format!("{callback_url}{sep}token={}", urlencoding::encode(&token))
+    let host = headers
+        .get(header::HOST)
+        .and_then(|value| value.to_str().ok())
+        .unwrap_or("localhost");
+    let scheme = headers
+        .get("x-forwarded-proto")
+        .and_then(|value| value.to_str().ok())
+        .unwrap_or("http");
+    let base = format!("{scheme}://{host}/api/ba");
+    let redirect_target = if valid {
+        callback_url.to_owned()
+    } else if callback_url.is_empty() {
+        format!("{base}/error")
     } else {
-        format!("{callback_url}{sep}error=INVALID_TOKEN")
+        callback_url.to_owned()
     };
+    let mut redirect_url = url::Url::parse(&redirect_target)
+        .or_else(|_| url::Url::parse(&base).and_then(|base| base.join(&redirect_target)))
+        .map_err(|_| {
+            error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "REDIRECT_FAILED",
+                "Redirect failed",
+            )
+        })?;
+    if valid {
+        redirect_url.query_pairs_mut().append_pair("token", &token);
+    } else {
+        redirect_url
+            .query_pairs_mut()
+            .append_pair("error", "INVALID_TOKEN");
+    }
+    let location = redirect_url.to_string();
     let mut response = StatusCode::FOUND.into_response();
     response.headers_mut().insert(
         header::LOCATION,

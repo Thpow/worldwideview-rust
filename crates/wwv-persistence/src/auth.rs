@@ -169,10 +169,10 @@ pub struct User {
     pub image: Option<String>,
     pub role: String,
     #[sqlx(rename = "createdAt")]
-    #[serde(rename = "createdAt")]
+    #[serde(rename = "createdAt", with = "crate::serde_millis::datetime")]
     pub created_at: DateTime<Utc>,
     #[sqlx(rename = "updatedAt")]
-    #[serde(rename = "updatedAt")]
+    #[serde(rename = "updatedAt", with = "crate::serde_millis::datetime")]
     pub updated_at: DateTime<Utc>,
 }
 
@@ -184,7 +184,7 @@ pub struct Session {
     pub user_id: String,
     pub token: String,
     #[sqlx(rename = "expiresAt")]
-    #[serde(rename = "expiresAt")]
+    #[serde(rename = "expiresAt", with = "crate::serde_millis::datetime")]
     pub expires_at: DateTime<Utc>,
 }
 
@@ -633,10 +633,10 @@ pub struct UserApiKeySummary {
     pub name: String,
     pub prefix: String,
     #[sqlx(rename = "createdAt")]
-    #[serde(rename = "createdAt")]
+    #[serde(rename = "createdAt", with = "crate::serde_millis::datetime")]
     pub created_at: DateTime<Utc>,
     #[sqlx(rename = "lastUsedAt")]
-    #[serde(rename = "lastUsedAt")]
+    #[serde(rename = "lastUsedAt", with = "crate::serde_millis::option_datetime")]
     pub last_used_at: Option<DateTime<Utc>>,
 }
 

@@ -20,19 +20,22 @@ pub struct Workspace {
     #[serde(rename = "lockedReason")]
     pub locked_reason: Option<String>,
     #[sqlx(rename = "lockedAt")]
-    #[serde(rename = "lockedAt")]
+    #[serde(rename = "lockedAt", with = "crate::serde_millis::option_datetime")]
     pub locked_at: Option<DateTime<Utc>>,
     #[sqlx(rename = "tierStampedAt")]
-    #[serde(rename = "tierStampedAt")]
+    #[serde(
+        rename = "tierStampedAt",
+        with = "crate::serde_millis::option_datetime"
+    )]
     pub tier_stamped_at: Option<DateTime<Utc>>,
     #[sqlx(rename = "trialEndsAt")]
-    #[serde(rename = "trialEndsAt")]
+    #[serde(rename = "trialEndsAt", with = "crate::serde_millis::option_datetime")]
     pub trial_ends_at: Option<DateTime<Utc>>,
     #[sqlx(rename = "createdAt")]
-    #[serde(rename = "createdAt")]
+    #[serde(rename = "createdAt", with = "crate::serde_millis::datetime")]
     pub created_at: DateTime<Utc>,
     #[sqlx(rename = "updatedAt")]
-    #[serde(rename = "updatedAt")]
+    #[serde(rename = "updatedAt", with = "crate::serde_millis::datetime")]
     pub updated_at: DateTime<Utc>,
 }
 
@@ -66,7 +69,7 @@ pub struct WorkspaceMembershipRow {
     pub workspace_id: String,
     pub role: String,
     #[sqlx(rename = "joinedAt")]
-    #[serde(rename = "joinedAt")]
+    #[serde(rename = "joinedAt", with = "crate::serde_millis::datetime")]
     pub joined_at: DateTime<Utc>,
 }
 

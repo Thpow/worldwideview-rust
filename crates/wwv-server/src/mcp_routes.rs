@@ -1540,12 +1540,23 @@ async fn mcp_post(
                             command["bbox"] = json!(bbox);
                         }
                     }
+                    let label = command
+                        .get("bbox")
+                        .and_then(Value::as_array)
+                        .map(|bbox| {
+                            format!(
+                                "bbox=[{}]",
+                                bbox.iter()
+                                    .map(|v| v.as_f64().map(|n| n.to_string()).unwrap_or_default())
+                                    .collect::<Vec<_>>()
+                                    .join(",")
+                            )
+                        })
+                        .unwrap_or_else(|| format!("lat={lat}, lng={lng}, alt={alt}"));
                     match enqueue_session_command(&state, &user_id, &args, command).await {
                         Ok(_) => Ok(text_result(
                             id,
-                            json!(format!(
-                                "fly_to command enqueued (lat={lat}, lng={lng}, alt={alt})"
-                            )),
+                            json!(format!("fly_to command enqueued ({label})")),
                         )),
                         Err(error) => Ok(text_result(id, json!(error))),
                     }

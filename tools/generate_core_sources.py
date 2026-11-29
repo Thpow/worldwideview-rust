@@ -2902,6 +2902,22 @@ NEWS_AND_TRADING_SOURCES.extend([
     for series,name,keyword in ECI_DETAIL_WAGE_SPECS
 ])
 
+ECI_DETAIL_BENEFIT_SPECS = [
+    ("CIS203G000000000I","FRED Goods-Producing Industries Benefits Employment Cost Index","goods-producing-benefits-eci"),
+    ("CIS203S000000000I","FRED Service-Providing Industries Benefits Employment Cost Index","service-providing-benefits-eci"),
+    ("CIU2033211000000I","FRED Aircraft Manufacturing Benefits Employment Cost Index","aircraft-manufacturing-benefits-eci"),
+    ("CIS2030000100000I","FRED Management Professional and Related Occupations Benefits Employment Cost Index","management-professional-occupations-benefits-eci"),
+    ("CIS2030000200000I","FRED Sales and Office Occupations Benefits Employment Cost Index","sales-office-occupations-benefits-eci"),
+    ("CIS2030000400000I","FRED Natural Resources Construction and Maintenance Occupations Benefits Employment Cost Index","natural-resources-construction-maintenance-occupations-benefits-eci"),
+    ("CIS2030000500000I","FRED Production Transportation and Material Moving Occupations Benefits Employment Cost Index","production-transportation-material-moving-occupations-benefits-eci"),
+    ("CIU2030000000510I","FRED Union Workers Benefits Employment Cost Index","union-workers-benefits-eci"),
+    ("CIU2030000000520I","FRED Nonunion Workers Benefits Employment Cost Index","nonunion-workers-benefits-eci"),
+]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(series,name,"labor","macro",["ECI",keyword,"employment-cost","benefits","wage-pressure","inflation"],["earth.fred-eciallciv","earth.fred-eciben","earth.fred-cpiaucsl"],color="#fff7ed")
+    for series,name,keyword in ECI_DETAIL_BENEFIT_SPECS
+])
+
 REGIONAL_DEPTH_NEWS_SOURCES = [
     rss_news_source("earth.dw-world-news", "DW World News", "Deutsche Welle world headlines geocoded from explicit place mentions for European-perspective geopolitical and macro risk coverage.", "https://rss.dw.com/rdf/rss-en-world", "intelligence", "Berlin media center", 52.520, 13.405, "world-news", "macro-political-risk", ["world-news", "Europe", "geopolitics"], ["earth.bbc-world-news", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.dw-business-news", "DW Business News", "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.", "https://rss.dw.com/rdf/rss-en-bus", "economic", "Berlin financial media center", 52.520, 13.405, "business-news", "multi-asset", ["business", "Europe", "trade", "energy"], ["earth.ecb-press", "earth.google-news-europe-markets"]),

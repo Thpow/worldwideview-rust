@@ -427,3 +427,7 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Matched sign-in email lowercase normalization for credential lookup.
 - Trusted the request-host origin for callback validation like upstream baseURL resolution.
 - Corrected admin ban-user and update-user validation field wiring.
+- Matched stop-impersonating response shapes: empty unauthorized and message-only not-impersonating errors.
+- Registered all upstream MCP data-query and filter tools with verbatim descriptions.
+- Matched upstream MCP server instructions, resource registrations, and state template reads.
+- Matched upstream MCP input schema field detail for data-query tools.

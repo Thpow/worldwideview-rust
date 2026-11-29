@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml"
+  },
+  "description": "US Food and Drug Administration press releases covering approvals, policy actions, safety decisions, and healthcare-market catalysts correlated with pharmaceutical, biotech, and healthcare equities.",
+  "format": "declarative",
+  "id": "earth.fda-press-releases",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "FDA Official Press Releases",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "FDA White Oak Maryland",
+    "anchorLatitude": 39.035,
+    "anchorLongitude": -76.982,
+    "assetClass": "healthcare-equities",
+    "correlationKeywords": [
+      "FDA",
+      "drug-approval",
+      "healthcare",
+      "biotech",
+      "regulation"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.sec-press-releases",
+      "earth.nasdaq-earnings-calendar-today",
+      "earth.keylevels-sp500"
+    ],
+    "theme": "healthcare-regulation",
+    "updateStrategy": "poll"
+  }
+}

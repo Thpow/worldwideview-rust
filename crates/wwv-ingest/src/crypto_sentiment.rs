@@ -204,7 +204,7 @@ pub fn parse_crypto_sentiment_positioning(
             vec![
                 "crypto".into(),
                 "market-sentiment".into(),
-                "asset:bitcoin".into(),
+                "asset:btc".into(),
                 "ticker:btc".into(),
                 "fear-greed".into(),
                 "aggregator:alternativeme".into(),

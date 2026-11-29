@@ -1564,7 +1564,7 @@ async fn mcp_post(
                         }
                     }
                     if state.redis.is_some() {
-                        if let Some((false, retry_after_ms)) = state
+                        if let Some((false, _retry_after_ms)) = state
                             .redis_sliding_window(
                                 &format!("nominatim:ratelimit:{user_id}"),
                                 1,
@@ -1574,7 +1574,7 @@ async fn mcp_post(
                         {
                             return Ok(text_result(
                                 id,
-                                json!({"error":"rate_limited","retryAfterMs":retry_after_ms}),
+                                json!({"error":"rate_limited","retryAfterMs":1000}),
                             ));
                         }
                     } else {
@@ -2337,9 +2337,6 @@ async fn mcp_post(
 
                 "list_available_plugins" => {
                     let entities = state.store.all_entities();
-                    let catalog = active_catalog(&state, &user_id)
-                        .await
-                        .map(|(_, catalog)| catalog);
                     let mut plugins = Vec::new();
                     for manifest in state.manifests.iter() {
                         let plugin_entities = entities
@@ -2349,30 +2346,14 @@ async fn mcp_post(
                         if plugin_entities.is_empty() {
                             continue;
                         }
-                        let mut entity_types = catalog
-                            .as_ref()
-                            .and_then(|catalog| catalog.get("filterDefinitions"))
-                            .and_then(Value::as_object)
-                            .and_then(|definitions| definitions.get(&manifest.id))
-                            .and_then(Value::as_array)
-                            .map(|definitions| {
-                                definitions
-                                    .iter()
-                                    .filter_map(|definition| {
-                                        definition
-                                            .get("id")
-                                            .and_then(Value::as_str)
-                                            .map(str::to_owned)
-                                    })
-                                    .collect::<Vec<_>>()
-                            })
-                            .unwrap_or_default();
-                        if entity_types.is_empty() {
-                            let mut keys = std::collections::BTreeSet::new();
-                            for entity in plugin_entities.iter().take(50) {
-                                keys.extend(entity.properties.keys().cloned());
+                        let mut seen_keys = std::collections::HashSet::new();
+                        let mut entity_types = Vec::new();
+                        for entity in plugin_entities.iter().take(50) {
+                            for key in entity.properties.keys() {
+                                if seen_keys.insert(key.clone()) {
+                                    entity_types.push(key.clone());
+                                }
                             }
-                            entity_types = keys.into_iter().collect();
                         }
                         plugins.push(json!({"pluginId":manifest.id,"pluginName":manifest.id,"entityCount":plugin_entities.len(),"entityTypes":entity_types,"source":"engine"}));
                     }

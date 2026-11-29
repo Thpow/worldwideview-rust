@@ -143,3 +143,31 @@ invariant structural rather than conventional.
 5. R5 fix — masking `Debug` impls / `secrecy` wrapper for key-material types.
 6. Tooling — a redaction-aware error type (`Redacted<T>`) plus a
    `tools/` lint that greps for `err.to_string()` in response paths.
+
+## Addendum — second-pass findings (session 2)
+
+### R6 — no `Origin` check on `/api/stream` WS upgrade (LOW, mitigated)
+
+`ws.rs::stream_events` upgrades any request that passes `auth_gate`. There
+is no `Origin` validation, so classic cross-site WebSocket hijacking is only
+blocked because session cookies are `SameSite=Lax` (not sent on cross-site
+WS upgrades). Residual exposure: ticket-auth query parameters and any
+future `SameSite=None` deployment — both bypass the cookie gate on foreign
+origins. Mitigation candidate: reuse `configured_trusted_origins()` on the
+WS upgrade, or pin `Sec-WebSocket-*`/Origin enforcement behind
+`auth_gate` for cloud edition.
+
+### R7 — `/api/ba` credential endpoints have no rate limiter (LOW)
+
+`routes.rs` applies `enforce_rate_limit` only to MCP, globe-command, and
+globe-command-stream routes. `/api/ba` sign-in/verification endpoints rely
+on `better_auth_origin_guard` (CSRF) but nothing bounds credential
+brute-force attempts. Upstream better-auth ships built-in rate limiting —
+this is a parity gap worth an upstream check before adding a limiter here.
+
+### Follow-up unit additions
+
+7. Origin validation for WS upgrade paths (R6), gated to cloud edition if
+   local/demo intentionally allow cross-origin frontends.
+8. Confirm upstream better-auth rate-limit parity for `/api/ba` sign-in;
+   add a limiter only if upstream has one (R7).

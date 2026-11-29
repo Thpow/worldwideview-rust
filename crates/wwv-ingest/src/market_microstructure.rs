@@ -1324,9 +1324,77 @@ pub fn parse_okx_swap_liquidity(
             if !instrument.ends_with("-USDT-SWAP") {
                 return None;
             }
+            let asset = instrument.trim_end_matches("-USDT-SWAP");
+            if !matches!(
+                asset,
+                "BTC"
+                    | "ETH"
+                    | "SOL"
+                    | "XRP"
+                    | "DOGE"
+                    | "ADA"
+                    | "AVAX"
+                    | "LINK"
+                    | "DOT"
+                    | "TRX"
+                    | "LTC"
+                    | "BCH"
+                    | "ATOM"
+                    | "NEAR"
+                    | "UNI"
+                    | "AAVE"
+                    | "FIL"
+                    | "APT"
+                    | "ARB"
+                    | "OP"
+                    | "SUI"
+                    | "SEI"
+                    | "TON"
+                    | "INJ"
+                    | "TIA"
+                    | "PEPE"
+                    | "WIF"
+                    | "BONK"
+                    | "SHIB"
+                    | "FLOKI"
+                    | "HBAR"
+                    | "ALGO"
+                    | "XLM"
+                    | "VET"
+                    | "ICP"
+                    | "ETC"
+                    | "ENA"
+                    | "ONDO"
+                    | "JUP"
+                    | "PYTH"
+                    | "RENDER"
+                    | "FET"
+                    | "TAO"
+                    | "WLD"
+                    | "POL"
+                    | "MATIC"
+                    | "BNB"
+                    | "MKR"
+                    | "LDO"
+                    | "CRV"
+            ) {
+                return None;
+            }
             let last = as_f64(row.get("last"))?;
             let volume_base = as_f64(row.get("volCcy24h")).or_else(|| as_f64(row.get("vol24h")))?;
-            Some((instrument.to_owned(), last, volume_base, row.clone()))
+            let row_timestamp = row
+                .get("ts")
+                .and_then(Value::as_str)
+                .and_then(|raw| raw.parse::<i64>().ok())
+                .and_then(chrono::DateTime::from_timestamp_millis)
+                .unwrap_or_else(Utc::now);
+            Some((
+                instrument.to_owned(),
+                last,
+                volume_base,
+                row_timestamp,
+                row.clone(),
+            ))
         })
         .collect::<Vec<_>>();
     markets.sort_by(|left, right| (right.1 * right.2).total_cmp(&(left.1 * left.2)));

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.energy.gov/rss/press-releases.xml"
+  },
+  "description": "US Department of Energy official announcements covering energy infrastructure, grid investment, nuclear, critical minerals, technology funding, and energy-policy catalysts.",
+  "format": "declarative",
+  "id": "earth.doe-press-releases",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "US Energy Department Press Releases",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "US Department of Energy Washington DC",
+    "anchorLatitude": 38.887,
+    "anchorLongitude": -77.026,
+    "assetClass": "energy-infrastructure",
+    "correlationKeywords": [
+      "DOE",
+      "energy-policy",
+      "grid",
+      "nuclear",
+      "critical-minerals"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.energy.gov",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.eia-press-releases",
+      "earth.wri-power-plants",
+      "earth.caiso-real-time-power-prices"
+    ],
+    "theme": "energy-policy",
+    "updateStrategy": "poll"
+  }
+}

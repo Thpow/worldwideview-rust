@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/medwatch/rss.xml"
+  },
+  "description": "US FDA MedWatch drug, device, and medical-product safety alerts for healthcare risk events, liability monitoring, and biotech/pharma trading correlation.",
+  "format": "declarative",
+  "id": "earth.fda-medwatch",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "FDA MedWatch Safety Alerts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "FDA White Oak Maryland",
+    "anchorLatitude": 39.035,
+    "anchorLongitude": -76.982,
+    "assetClass": "healthcare-equities",
+    "correlationKeywords": [
+      "FDA",
+      "MedWatch",
+      "drug-safety",
+      "medical-device",
+      "pharma"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.fda-recalls",
+      "earth.sec-current-8k-events",
+      "earth.nasdaq-economic-events-today"
+    ],
+    "theme": "medical-safety",
+    "updateStrategy": "poll"
+  }
+}

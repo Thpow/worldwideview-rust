@@ -91,9 +91,20 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         info!(count, "synthetic load-test source registered");
     }
 
+    let source_registrations = external_sources
+        .registrations
+        .iter()
+        .map(|registration| {
+            (
+                registration.source.layer_id().to_owned(),
+                registration.clone(),
+            )
+        })
+        .collect::<std::collections::HashMap<_, _>>();
     let mut manifests = scheduler.manifests();
     manifests.push(borders_manifest());
     let mut state = AppState::new(manifests);
+    state.source_registrations = std::sync::Arc::new(source_registrations);
     state.data_source_catalog = std::sync::Arc::new(serde_json::json!({
         "profile": std::env::var("WWV_DATA_SOURCE_PROFILE").unwrap_or_else(|_| "core".into()),
         "roots": wwv_ingest::external_source_roots(),

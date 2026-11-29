@@ -73,6 +73,7 @@ pub fn apply_entity_budget(entities: Vec<GeoEntity>, budget: usize) -> BudgetRes
 pub fn resolve_layer_budget(
     plugin_id: &str,
     plugin_settings: &BTreeMap<String, serde_json::Map<String, Value>>,
+    default_budget: usize,
 ) -> usize {
     plugin_settings
         .get(plugin_id)
@@ -80,7 +81,11 @@ pub fn resolve_layer_budget(
         .and_then(Value::as_f64)
         .filter(|budget| budget.is_finite() && *budget > 0.0)
         .map(|budget| budget.floor() as usize)
-        .unwrap_or(DEFAULT_LAYER_ENTITY_BUDGET)
+        .unwrap_or(if default_budget > 0 {
+            default_budget
+        } else {
+            DEFAULT_LAYER_ENTITY_BUDGET
+        })
 }
 
 #[cfg(test)]

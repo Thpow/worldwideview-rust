@@ -8,6 +8,7 @@ use tokio::task::JoinHandle;
 use tracing::{error, info};
 use wwv_core::{DataBus, EntityStore, LayerEvent, SeederHealth};
 
+#[derive(Clone)]
 pub struct SourceRegistration {
     pub source: Arc<dyn EntitySource>,
     pub interval: Duration,
@@ -98,6 +99,10 @@ impl IngestScheduler {
 
     pub fn register(&mut self, registration: SourceRegistration) {
         self.registrations.push(registration);
+    }
+
+    pub fn registrations(&self) -> &[SourceRegistration] {
+        &self.registrations
     }
 
     pub fn manifests(&self) -> Vec<wwv_core::PluginManifest> {

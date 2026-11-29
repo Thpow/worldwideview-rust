@@ -159,3 +159,28 @@ Current synchronized catalog: **29,038 packages** (2341 curated core + 19175 gen
 - `data-sources/generated-ckan-open`: validated direct GeoJSON/CSV/JSON/KML/KMZ resources, supported zipped CSV/JSON/GeoJSON files, CKAN DataStore tabular exports, and WFS services whose feature requests are rewritten to bounded GeoJSON responses.
 - `data-sources/generated-europa`: validated data.europa.eu distributions across European national/regional catalogs, including direct files and GeoJSON-capable WFS services.
 - `data-sources/community`: reserved for independently maintained private source repositories.
+
+
+## High-capacity on-demand runtime
+
+The catalog is intentionally much larger than the number of sources a browser should poll or render simultaneously. Use:
+
+```bash
+./tools/run_high_capacity.sh
+```
+
+The script sets `WWV_DATA_SOURCE_PROFILE=on-demand` (no directory profile match), enables a small starter list through `WWV_ENABLED_SOURCES`, compacts `/api/layers` to active/native manifests, caps websocket bootstrap entities through `WWV_STREAM_INITIAL_ENTITY_CAP`, lowers the default browser entity budget through `WWV_DEFAULT_LAYER_ENTITY_BUDGET`, and raises ingest concurrency for the sources that are active. Additional layers are activated through the data-source catalog search and `/api/data-sources/{id}/activate` without rescanning the package tree.
+
+Useful overrides:
+
+- `WWV_ENABLED_SOURCES`: comma-separated startup source IDs.
+- `WWV_STREAM_INITIAL_ENTITY_CAP`: maximum bootstrap entities in one websocket `ready` frame (`0` keeps the historical unbounded payload; use a small positive value to constrain it).
+- `WWV_STREAM_LAYER_ENTITY_CAP`: maximum entities sent per subscribed layer in websocket `data` frames (`0` keeps unbounded compatibility).
+- `WWV_DEFAULT_LAYER_ENTITY_BUDGET`: default entities retained per browser layer before deterministic thinning.
+- `WWV_COMPACT_MANIFEST_CATALOG=true`: browser fetches only active/native manifests; inactive discovery uses `/api/data-sources/search`.
+- `WWV_AUTO_ENABLE_ACTIVE_SOURCES`: force browser auto-enable on/off.
+- `WWV_AUTO_ENABLE_ACTIVE_SOURCE_LIMIT`: when the explicit boolean is unset, active sources auto-enable only up to this count (default 200).
+- `WWV_INGEST_CONCURRENCY`: simultaneous upstream fetches.
+- `WWV_ALLOW_UNAUTHENTICATED_LOCAL`: literal-loopback-IP-only escape hatch used by the launcher when no `DATABASE_URL` account system exists; never enable it on a shared/public instance.
+
+Do not use `WWV_DATA_SOURCE_PROFILE=all` for browser operation at current catalog scale; reserve it for offline validation or specialized backfill workers.

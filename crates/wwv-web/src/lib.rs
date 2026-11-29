@@ -240,6 +240,9 @@ struct FrontendState {
     geojson_method: String,
     layer_search_query: String,
     source_catalog_search_query: String,
+    source_catalog_results: Vec<ManifestSummary>,
+    source_catalog_results_loaded: bool,
+    source_catalog_request_generation: u64,
     marketplace_plugins: Vec<Value>,
     pending_unverified_plugins: Vec<Value>,
     unverified_selected: BTreeSet<String>,
@@ -279,7 +282,14 @@ impl FrontendState {
         let Some(entities) = self.store.entities_by_plugin.get(layer_id).cloned() else {
             return;
         };
-        let budget = resolve_layer_budget(layer_id, &self.store.data_config.plugin_settings);
+        let budget = resolve_layer_budget(
+            layer_id,
+            &self.store.data_config.plugin_settings,
+            engine_config_u32(
+                "defaultEntityBudget",
+                budget::DEFAULT_LAYER_ENTITY_BUDGET as u32,
+            ) as usize,
+        );
         let result = apply_entity_budget(entities, budget);
         self.store
             .entities_by_plugin
@@ -7399,6 +7409,16 @@ fn engine_config_value(key: &str) -> Option<String> {
         .filter(|value| !value.is_empty())
 }
 
+fn engine_config_bool(key: &str, fallback: bool) -> bool {
+    web_sys::window()
+        .and_then(|window| {
+            js_sys::Reflect::get(&window, &JsValue::from_str("WWV_ENGINE_CONFIG")).ok()
+        })
+        .and_then(|config| js_sys::Reflect::get(&config, &JsValue::from_str(key)).ok())
+        .and_then(|value| value.as_bool())
+        .unwrap_or(fallback)
+}
+
 fn engine_config_u32(key: &str, fallback: u32) -> u32 {
     let window = web_sys::window();
     window
@@ -9807,7 +9827,7 @@ fn wire_layer_search(state: &Rc<RefCell<FrontendState>>) {
                 }
             }
             if source_catalog {
-                render_source_catalog(&input_state.borrow());
+                spawn_local(refresh_source_catalog_results(input_state.clone()));
             } else {
                 sync(&input_state);
             }
@@ -10013,33 +10033,89 @@ fn render_source_catalog(state: &FrontendState) {
         return;
     };
     let mut html = String::from("<option value=\"\">Activate a data source…</option>");
-    let query = state.source_catalog_search_query.trim().to_lowercase();
-    let mut shown = 0usize;
-    for id in &state.inactive_source_ids {
-        let Some(manifest) = state.catalog_manifests.get(id) else {
-            continue;
-        };
-        if !query.is_empty()
-            && !manifest.name.to_lowercase().contains(&query)
-            && !id.to_lowercase().contains(&query)
-        {
-            continue;
+    if state.source_catalog_results_loaded {
+        for manifest in &state.source_catalog_results {
+            html.push_str(&format!(
+                "<option value=\"{}\">{}</option>",
+                escape_html(&manifest.id),
+                escape_html(&manifest.name)
+            ));
         }
-        if shown >= 200 {
-            continue;
+    } else {
+        let query = state.source_catalog_search_query.trim().to_lowercase();
+        let mut shown = 0usize;
+        for id in &state.inactive_source_ids {
+            let Some(manifest) = state.catalog_manifests.get(id) else {
+                continue;
+            };
+            if !query.is_empty()
+                && !manifest.name.to_lowercase().contains(&query)
+                && !id.to_lowercase().contains(&query)
+            {
+                continue;
+            }
+            if shown >= 200 {
+                continue;
+            }
+            shown += 1;
+            html.push_str(&format!(
+                "<option value=\"{}\">{}</option>",
+                escape_html(id),
+                escape_html(&manifest.name)
+            ));
         }
-        shown += 1;
-        html.push_str(&format!(
-            "<option value=\"{}\">{}</option>",
-            escape_html(id),
-            escape_html(&manifest.name)
-        ));
     }
     select.set_inner_html(&html);
 }
 
+async fn refresh_source_catalog_results(state: Rc<RefCell<FrontendState>>) {
+    let (query, generation) = {
+        let mut borrowed = state.borrow_mut();
+        borrowed.source_catalog_request_generation =
+            borrowed.source_catalog_request_generation.saturating_add(1);
+        (
+            borrowed.source_catalog_search_query.trim().to_owned(),
+            borrowed.source_catalog_request_generation,
+        )
+    };
+    let url = format!(
+        "/api/data-sources/search?limit=200&q={}",
+        urlencoding::encode(&query)
+    );
+    let Ok(value) = fetch_json(&url).await else {
+        return;
+    };
+    let manifests = value
+        .get("sources")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default()
+        .into_iter()
+        .filter_map(|row| serde_json::from_value::<ManifestSummary>(row).ok())
+        .collect::<Vec<_>>();
+    {
+        let mut borrowed = state.borrow_mut();
+        if borrowed.source_catalog_request_generation != generation {
+            return;
+        }
+        for manifest in &manifests {
+            borrowed
+                .catalog_manifests
+                .insert(manifest.id.clone(), manifest.clone());
+        }
+        borrowed.source_catalog_results = manifests;
+        borrowed.source_catalog_results_loaded = true;
+    }
+    render_source_catalog(&state.borrow());
+}
+
 async fn refresh_layers(state: Rc<RefCell<FrontendState>>) {
-    let catalog = fetch_json("/api/data-sources/catalog").await.ok();
+    let catalog_url = if engine_config_bool("compactManifestCatalog", false) {
+        "/api/data-sources/catalog?compact=1"
+    } else {
+        "/api/data-sources/catalog"
+    };
+    let catalog = fetch_json(catalog_url).await.ok();
     let catalog_ids = |name: &str| {
         catalog
             .as_ref()
@@ -10051,7 +10127,12 @@ async fn refresh_layers(state: Rc<RefCell<FrontendState>>) {
     };
     let active_source_ids = catalog_ids("activeIds");
     let inactive_source_ids = catalog_ids("inactiveIds");
-    match fetch_json("/api/layers").await {
+    let layers_url = if engine_config_bool("compactManifestCatalog", false) {
+        "/api/layers?compact=1"
+    } else {
+        "/api/layers"
+    };
+    match fetch_json(layers_url).await {
         Ok(Value::Array(rows)) => {
             let manifests = rows
                 .into_iter()
@@ -10060,11 +10141,11 @@ async fn refresh_layers(state: Rc<RefCell<FrontendState>>) {
             state.borrow_mut().inactive_source_ids = inactive_source_ids;
             for manifest in &manifests {
                 let mut borrowed = state.borrow_mut();
-                let native_or_active =
-                    matches!(manifest.id.as_str(), "earthquakes" | "iss" | "borders")
-                        || active_source_ids.contains(&manifest.id);
-                if native_or_active {
-                    borrowed.store.init_layer(&manifest.id, true);
+                let native = matches!(manifest.id.as_str(), "earthquakes" | "iss" | "borders");
+                let active_source = active_source_ids.contains(&manifest.id);
+                if native || active_source {
+                    let auto_enable = native || engine_config_bool("autoEnableActiveSources", true);
+                    borrowed.store.init_layer(&manifest.id, auto_enable);
                     if let Some(rendering) = manifest.rendering.clone() {
                         borrowed
                             .layer_renderings
@@ -10078,8 +10159,9 @@ async fn refresh_layers(state: Rc<RefCell<FrontendState>>) {
                     .catalog_manifests
                     .insert(manifest.id.clone(), manifest.clone());
             }
-            render_source_catalog(&state.borrow());
+            refresh_source_catalog_results(state.clone()).await;
             publish_state_catalog(state.clone()).await;
+            subscribe_active_main_stream_layers(&state);
             sync(&state);
         }
         Ok(_) => {}
@@ -10257,6 +10339,9 @@ fn apply_globe_command(state: Rc<RefCell<FrontendState>>, command: &Value) {
                 sync_dynamic_plugin_stream(&state, layer);
                 if enabled {
                     trigger_dynamic_plugin_fetch(state.clone(), layer.to_owned());
+                    subscribe_main_stream_layer(layer);
+                } else {
+                    unsubscribe_main_stream_layer(layer);
                 }
                 sync(&state);
             }
@@ -10344,7 +10429,7 @@ fn apply_stream_event(state: Rc<RefCell<FrontendState>>, event: Value) {
                         .store
                         .layers
                         .get(&entity.plugin_id)
-                        .is_none_or(|layer| layer.enabled)
+                        .is_some_and(|layer| layer.enabled)
                 });
             }
             state.borrow_mut().replace_all(entities);
@@ -10420,20 +10505,35 @@ fn apply_stream_event(state: Rc<RefCell<FrontendState>>, event: Value) {
     }
 }
 
-fn subscribe_main_stream_layer(plugin_id: &str) {
+fn send_main_stream_layer_action(plugin_id: &str, action: &str) {
     MAIN_STREAM_SOCKET.with(|slot| {
         let borrowed = slot.borrow();
         let Some(socket) = borrowed.as_ref() else {
             return;
         };
         if socket.ready_state() == web_sys::WebSocket::OPEN {
-            let frame = serde_json::json!({"action":"subscribe","pluginId":plugin_id}).to_string();
+            let frame = serde_json::json!({"action":action,"pluginId":plugin_id}).to_string();
             socket.send_with_str(&frame).ok();
         }
     });
 }
 
+fn subscribe_main_stream_layer(plugin_id: &str) {
+    send_main_stream_layer_action(plugin_id, "subscribe");
+}
+
+fn unsubscribe_main_stream_layer(plugin_id: &str) {
+    send_main_stream_layer_action(plugin_id, "unsubscribe");
+}
+
 fn subscribe_active_main_stream_layers(state: &Rc<RefCell<FrontendState>>) {
+    MAIN_STREAM_SOCKET.with(|slot| {
+        if let Some(socket) = slot.borrow().as_ref() {
+            if socket.ready_state() == web_sys::WebSocket::OPEN {
+                socket.send_with_str(r#"{"action":"selective"}"#).ok();
+            }
+        }
+    });
     let layers = state
         .borrow()
         .store
@@ -11397,6 +11497,8 @@ pub fn start() {
                     if !enabled {
                         trigger_dynamic_plugin_fetch(click_state.clone(), plugin_id.clone());
                         subscribe_main_stream_layer(&plugin_id);
+                    } else {
+                        unsubscribe_main_stream_layer(&plugin_id);
                     }
                     sync(&click_state);
                     return;
@@ -11448,7 +11550,28 @@ pub fn start() {
                 )
                 .await
                 {
-                    Ok(_) => refresh_layers(activation_state).await,
+                    Ok(_) => {
+                        {
+                            let mut borrowed = activation_state.borrow_mut();
+                            borrowed.store.init_layer(&source_id, true);
+                            borrowed.store.set_layer_active(&source_id, true);
+                            if let Some(manifest) =
+                                borrowed.catalog_manifests.get(&source_id).cloned()
+                            {
+                                borrowed
+                                    .layer_names
+                                    .insert(source_id.clone(), manifest.name.clone());
+                                if let Some(rendering) = manifest.rendering.clone() {
+                                    borrowed
+                                        .layer_renderings
+                                        .insert(source_id.clone(), rendering);
+                                }
+                            }
+                        }
+                        subscribe_main_stream_layer(&source_id);
+                        sync(&activation_state);
+                        refresh_layers(activation_state).await;
+                    }
                     Err(err) => warn(&format!("source activation failed: {err}")),
                 }
             });

@@ -42,10 +42,7 @@ use tower_http::set_header::SetResponseHeaderLayer;
 use tower_http::trace::{MakeSpan, TraceLayer};
 use wwv_core::globe_command::is_valid_globe_command;
 use wwv_core::{BoundingBox, EntitySummary, GeoEntity, PluginManifest};
-use wwv_ingest::{
-    external_source_roots, load_external_sources, spawn_source_polling, EntitySource,
-    SourceRegistration,
-};
+use wwv_ingest::{external_source_roots, spawn_source_polling, EntitySource};
 
 const STATIC_ASSET_EXTENSIONS: &[&str] = &[
     "js",
@@ -213,6 +210,23 @@ async fn session_csrf_guard(request: Request, next: Next) -> Response {
 async fn auth_gate(State(state): State<AppState>, request: Request, next: Next) -> Response {
     let path = request.uri().path().to_owned();
     if resolve_server_edition() == wwv_core::Edition::Demo {
+        return next.run(request).await;
+    }
+    if allow_unauthenticated_local() {
+        let state_changing = !matches!(
+            request.method(),
+            &axum::http::Method::GET | &axum::http::Method::HEAD | &axum::http::Method::OPTIONS
+        );
+        if state_changing
+            && path.starts_with("/api")
+            && !same_origin_browser_request(request.headers())
+        {
+            return api_error(
+                StatusCode::FORBIDDEN,
+                "Same-origin browser request required",
+            )
+            .into_response();
+        }
         return next.run(request).await;
     }
     if path.starts_with("/api") {
@@ -389,6 +403,7 @@ pub fn router(state: AppState) -> Router {
                 .route("/api/layers", get(layers))
                 .route("/api/plugins/manifests", get(layers))
                 .route("/api/data-sources/catalog", get(data_source_catalog))
+                .route("/api/data-sources/search", get(search_data_sources))
                 .route(
                     "/api/data-sources/{id}/activate",
                     post(activate_data_source),
@@ -524,7 +539,68 @@ pub fn resolve_server_edition() -> wwv_core::Edition {
     wwv_core::Edition::Local
 }
 
-async fn public_config_js() -> ([(header::HeaderName, &'static str); 1], String) {
+pub(crate) fn allow_unauthenticated_local() -> bool {
+    let bind = std::env::var("WWV_BIND").unwrap_or_else(|_| "127.0.0.1:8080".into());
+    let loopback_bind = bind
+        .parse::<std::net::SocketAddr>()
+        .is_ok_and(|address| address.ip().is_loopback());
+    let no_account_database = std::env::var("DATABASE_URL")
+        .ok()
+        .filter(|value| !value.trim().is_empty())
+        .is_none();
+    resolve_server_edition() == wwv_core::Edition::Local
+        && loopback_bind
+        && no_account_database
+        && std::env::var("WWV_ALLOW_UNAUTHENTICATED_LOCAL")
+            .is_ok_and(|value| matches!(value.as_str(), "true" | "1" | "yes"))
+}
+
+pub(crate) fn same_origin_browser_request(headers: &HeaderMap) -> bool {
+    let Some(origin) = headers
+        .get(header::ORIGIN)
+        .and_then(|value| value.to_str().ok())
+    else {
+        return false;
+    };
+    let Some(host) = headers
+        .get(header::HOST)
+        .and_then(|value| value.to_str().ok())
+    else {
+        return false;
+    };
+    let Ok(url) = url::Url::parse(origin) else {
+        return false;
+    };
+    let forwarded_scheme = headers
+        .get("x-forwarded-proto")
+        .and_then(|value| value.to_str().ok())
+        .unwrap_or("http");
+    if url.scheme() != forwarded_scheme {
+        return false;
+    }
+    let Ok(host_url) = url::Url::parse(&format!("{}://{host}", forwarded_scheme)) else {
+        return false;
+    };
+    let normalize_host = |host: &str| {
+        host.trim_start_matches('[')
+            .trim_end_matches(']')
+            .to_ascii_lowercase()
+    };
+    let host_name = normalize_host(host_url.host_str().unwrap_or_default());
+    let loopback_host = host_name.eq_ignore_ascii_case("localhost")
+        || host_name
+            .parse::<std::net::IpAddr>()
+            .is_ok_and(|address| address.is_loopback());
+    if !loopback_host {
+        return false;
+    }
+    let origin_host = normalize_host(url.host_str().unwrap_or_default());
+    origin_host == host_name && url.port_or_known_default() == host_url.port_or_known_default()
+}
+
+async fn public_config_js(
+    State(state): State<AppState>,
+) -> ([(header::HeaderName, &'static str); 1], String) {
     let configured = std::env::var("WWV_TICKET_AUTH_PLUGINS").unwrap_or_default();
     let plugins = configured
         .split(',')
@@ -538,12 +614,40 @@ async fn public_config_js() -> ([(header::HeaderName, &'static str); 1], String)
         })
         .map(|(key, value)| (key, Value::String(value)))
         .collect::<serde_json::Map<String, Value>>();
+    let configured_auto_enable = std::env::var("WWV_AUTO_ENABLE_ACTIVE_SOURCES")
+        .ok()
+        .and_then(|value| match value.as_str() {
+            "true" | "1" | "yes" => Some(true),
+            "false" | "0" | "no" => Some(false),
+            _ => None,
+        });
+    let auto_enable_limit = std::env::var("WWV_AUTO_ENABLE_ACTIVE_SOURCE_LIMIT")
+        .ok()
+        .and_then(|value| value.parse::<usize>().ok())
+        .unwrap_or(200);
+    let mut active_source_ids = catalog_ids(&state, "activeIds");
+    active_source_ids.extend(
+        state
+            .activated_source_ids
+            .read()
+            .expect("activated sources poisoned")
+            .iter()
+            .cloned(),
+    );
+    let active_source_count = active_source_ids.len();
+    let auto_enable_active_sources =
+        configured_auto_enable.unwrap_or(active_source_count <= auto_enable_limit);
     let engine_config = json!({
         "localEnginePort": std::env::var("NEXT_PUBLIC_WWV_LOCAL_ENGINE_PORT").unwrap_or_else(|_| "5000".into()),
         "localEngineBlocklist": std::env::var("NEXT_PUBLIC_WWV_LOCAL_ENGINE_BLOCKLIST").unwrap_or_default(),
         "pluginDataEngineUrl": std::env::var("NEXT_PUBLIC_WWV_PLUGIN_DATA_ENGINE_URL").ok(),
         "discoveryTimeoutMs": std::env::var("WWV_ENGINE_DISCOVERY_TIMEOUT_MS").ok().and_then(|v| v.parse::<u32>().ok()).unwrap_or(2_000),
         "discoveryRetryMs": 30_000,
+        "autoEnableActiveSources": auto_enable_active_sources,
+        "defaultEntityBudget": std::env::var("WWV_DEFAULT_LAYER_ENTITY_BUDGET").ok().and_then(|v| v.parse::<u32>().ok()).unwrap_or(5_000),
+        "streamInitialEntityCap": std::env::var("WWV_STREAM_INITIAL_ENTITY_CAP").ok().and_then(|v| v.parse::<u32>().ok()).unwrap_or(5_000),
+        "compactManifestCatalog": std::env::var("WWV_COMPACT_MANIFEST_CATALOG")
+            .is_ok_and(|value| matches!(value.as_str(), "true" | "1" | "yes")),
     });
     let bing_config = json!({
         "key": std::env::var("NEXT_PUBLIC_BING_MAPS_KEY").ok().filter(|value| !value.is_empty()),
@@ -796,15 +900,134 @@ async fn readiness(State(state): State<AppState>) -> (StatusCode, Json<Value>) {
     )
 }
 
-async fn layers(State(state): State<AppState>) -> Json<Vec<PluginManifest>> {
-    Json(state.manifests.as_ref().clone())
+fn catalog_ids(state: &AppState, key: &str) -> std::collections::BTreeSet<String> {
+    state
+        .data_source_catalog
+        .get(key)
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|id| id.as_str().map(str::to_owned))
+        .collect()
+}
+
+async fn layers(
+    State(state): State<AppState>,
+    Query(query): Query<std::collections::HashMap<String, String>>,
+) -> Json<Vec<PluginManifest>> {
+    let compact = query
+        .get("compact")
+        .is_some_and(|value| matches!(value.as_str(), "1" | "true" | "yes"));
+    if !compact {
+        return Json(state.manifests.as_ref().clone());
+    }
+    let mut active = catalog_ids(&state, "activeIds");
+    active.extend(
+        state
+            .activated_source_ids
+            .read()
+            .expect("activated sources poisoned")
+            .iter()
+            .cloned(),
+    );
+    let rows = state
+        .manifests
+        .iter()
+        .filter(|manifest| {
+            active.contains(&manifest.id)
+                || matches!(manifest.id.as_str(), "earthquakes" | "iss" | "borders")
+        })
+        .cloned()
+        .collect();
+    Json(rows)
+}
+
+#[derive(Debug, Deserialize)]
+struct DataSourceSearchQuery {
+    q: Option<String>,
+    limit: Option<usize>,
+    #[serde(rename = "includeActive")]
+    include_active: Option<bool>,
+}
+
+async fn search_data_sources(
+    State(state): State<AppState>,
+    Query(query): Query<DataSourceSearchQuery>,
+) -> Json<Value> {
+    let needle = query.q.unwrap_or_default().trim().to_lowercase();
+    let limit = query.limit.unwrap_or(200).clamp(1, 500);
+    let include_active = query.include_active.unwrap_or(false);
+    let active = catalog_ids(&state, "activeIds");
+    let disabled = catalog_ids(&state, "disabledIds");
+    let activated = state
+        .activated_source_ids
+        .read()
+        .expect("activated sources poisoned")
+        .clone();
+    let mut scored = state
+        .manifests
+        .iter()
+        .filter(|manifest| !matches!(manifest.id.as_str(), "earthquakes" | "iss" | "borders"))
+        .filter(|manifest| !disabled.contains(&manifest.id))
+        .filter(|manifest| {
+            include_active || (!active.contains(&manifest.id) && !activated.contains(&manifest.id))
+        })
+        .filter_map(|manifest| {
+            if needle.is_empty() {
+                return Some((1_u32, manifest));
+            }
+            let id = manifest.id.to_lowercase();
+            let name = manifest.name.to_lowercase();
+            let description = manifest
+                .description
+                .as_deref()
+                .unwrap_or_default()
+                .to_lowercase();
+            let category = manifest.category.as_str().to_lowercase();
+            let score = if id == needle {
+                100
+            } else if id.starts_with(&needle) {
+                80
+            } else if name.starts_with(&needle) {
+                60
+            } else if name.contains(&needle) || id.contains(&needle) {
+                40
+            } else if description.contains(&needle) || category.contains(&needle) {
+                20
+            } else {
+                0
+            };
+            (score > 0).then_some((score, manifest))
+        })
+        .collect::<Vec<_>>();
+    scored.sort_by(|(left_score, left), (right_score, right)| {
+        right_score
+            .cmp(left_score)
+            .then_with(|| left.name.cmp(&right.name))
+            .then_with(|| left.id.cmp(&right.id))
+    });
+    let total = scored.len();
+    let sources = scored
+        .into_iter()
+        .take(limit)
+        .map(|(_, manifest)| serde_json::to_value(manifest).unwrap_or(Value::Null))
+        .collect::<Vec<_>>();
+    Json(
+        json!({"sources":sources,"count":sources.len(),"totalMatched":total,"truncated":total>sources.len()}),
+    )
 }
 
 async fn entity_summary(State(state): State<AppState>) -> Json<EntitySummary> {
     Json(state.store.summary())
 }
 
-async fn data_source_catalog(State(state): State<AppState>) -> Json<Value> {
+async fn data_source_catalog(
+    State(state): State<AppState>,
+    Query(query): Query<std::collections::HashMap<String, String>>,
+) -> Json<Value> {
+    let compact = query
+        .get("compact")
+        .is_some_and(|value| matches!(value.as_str(), "1" | "true" | "yes"));
     let mut catalog = state.data_source_catalog.as_ref().clone();
     let activated: Vec<String> = state
         .activated_source_ids
@@ -840,6 +1063,12 @@ async fn data_source_catalog(State(state): State<AppState>) -> Json<Value> {
             object.insert("inactiveCount".into(), json!(inactive_count));
         }
     }
+    if compact {
+        if let Some(object) = catalog.as_object_mut() {
+            object.remove("inactiveIds");
+            object.remove("disabledIds");
+        }
+    }
     Json(catalog)
 }
 
@@ -848,7 +1077,14 @@ async fn activate_data_source(
     headers: HeaderMap,
     Path(source_id): Path<String>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    if authenticate_request(&state, &headers).await.is_none() {
+    if allow_unauthenticated_local() {
+        if !same_origin_browser_request(&headers) {
+            return Err(api_error(
+                StatusCode::FORBIDDEN,
+                "Same-origin browser request required",
+            ));
+        }
+    } else if authenticate_request(&state, &headers).await.is_none() {
         return Err(api_error(
             StatusCode::UNAUTHORIZED,
             "Authentication required",
@@ -879,11 +1115,7 @@ async fn activate_data_source(
             return Ok(Json(json!({"status":"active","pluginId":source_id})));
         }
     }
-    let external = external_source_roots()
-        .iter()
-        .flat_map(|root| load_external_sources(root))
-        .find(|source| source.source.manifest().id == source_id);
-    let Some(external) = external else {
+    let Some(registration) = state.source_registrations.get(&source_id).cloned() else {
         state
             .activated_source_ids
             .write()
@@ -892,11 +1124,7 @@ async fn activate_data_source(
         return Err(api_error(StatusCode::NOT_FOUND, "Data source not found"));
     };
     spawn_source_polling(
-        SourceRegistration {
-            source: external.source,
-            interval: external.interval,
-            enabled: true,
-        },
+        registration.with_enabled(true),
         state.store.clone(),
         state.bus.clone(),
         std::sync::Arc::new(tokio::sync::Semaphore::new(1)),
@@ -1678,6 +1906,54 @@ async fn write_mcp_result(
 #[cfg(test)]
 mod tests {
     use super::valid_session_id;
+
+    #[test]
+    fn same_origin_browser_request_requires_matching_origin_host() {
+        let mut headers = axum::http::HeaderMap::new();
+        headers.insert(axum::http::header::HOST, "127.0.0.1:8080".parse().unwrap());
+        headers.insert(
+            axum::http::header::ORIGIN,
+            "http://127.0.0.1:8080".parse().unwrap(),
+        );
+        assert!(super::same_origin_browser_request(&headers));
+        headers.insert(
+            axum::http::header::ORIGIN,
+            "https://evil.example".parse().unwrap(),
+        );
+        assert!(!super::same_origin_browser_request(&headers));
+        headers.insert(
+            axum::http::header::ORIGIN,
+            "http://127.0.0.1:8080".parse().unwrap(),
+        );
+        assert!(super::same_origin_browser_request(&headers));
+        headers.insert(
+            axum::http::header::HOST,
+            "loopback.evil.example:8080".parse().unwrap(),
+        );
+        headers.insert(
+            axum::http::header::ORIGIN,
+            "http://loopback.evil.example:8080".parse().unwrap(),
+        );
+        assert!(!super::same_origin_browser_request(&headers));
+        headers.insert(axum::http::header::HOST, "localhost".parse().unwrap());
+        headers.insert(
+            axum::http::header::ORIGIN,
+            "https://localhost".parse().unwrap(),
+        );
+        assert!(!super::same_origin_browser_request(&headers));
+        headers.insert("x-forwarded-proto", "https".parse().unwrap());
+        assert!(super::same_origin_browser_request(&headers));
+        headers.remove("x-forwarded-proto");
+        headers.insert(axum::http::header::HOST, "[::1]:8080".parse().unwrap());
+        headers.insert(
+            axum::http::header::ORIGIN,
+            "http://[::1]:8080".parse().unwrap(),
+        );
+        assert!(super::same_origin_browser_request(&headers));
+        headers.insert(axum::http::header::HOST, "127.0.0.1:8080".parse().unwrap());
+        headers.remove(axum::http::header::ORIGIN);
+        assert!(!super::same_origin_browser_request(&headers));
+    }
 
     #[test]
     fn session_id_matches_upstream_36_character_alphabet() {

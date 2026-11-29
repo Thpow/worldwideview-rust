@@ -1,8 +1,8 @@
-# FRED JOLTS Job Openings Rate
+# FRED Total Nonfarm Job Openings Rate
 
 WorldWideView Rust data-source package for `earth.fred-jtsjor`.
 
-Official FRED JTSJOR series for fred jolts job openings rate with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED JTSJOR series for fred total nonfarm job openings rate with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/JTSJOR
 - Runtime contract: `plugin.json`

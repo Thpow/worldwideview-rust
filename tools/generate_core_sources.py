@@ -2333,7 +2333,6 @@ FRED_SERIES_SPECS = [
     ("DGORDER", "FRED US Durable Goods Orders", "manufacturing", "macro", ['durable-goods', 'manufacturing', 'growth'], ['earth.fred-indpro', 'earth.fred-gdpc1']),
     ("CFNAI", "FRED Chicago Fed National Activity Index", "growth", "macro", ['growth', 'economic-activity', 'recession'], ['earth.fred-gdpc1', 'earth.fred-recprousm156n']),
     ("RECPROUSM156N", "FRED US Recession Probability", "growth", "macro", ['recession-probability', 'growth', 'macro-risk'], ['earth.fred-cfnai', 'earth.keylevels-sp500']),
-    ("CES0500000003", "FRED US Average Hourly Earnings", "labor", "macro", ['wages', 'labor', 'inflation'], ['earth.fred-cpiaucsl', 'earth.fred-payems']),
     ("U6RATE", "FRED US U-6 Underemployment Rate", "labor", "macro", ['labor', 'underemployment', 'employment'], ['earth.fred-unrate', 'earth.fred-payems']),
     ("CIVPART", "FRED US Labor Force Participation Rate", "labor", "macro", ['labor-force', 'employment', 'participation'], ['earth.fred-unrate', 'earth.fred-payems']),
     ("ECIALLCIV", "FRED Employment Cost Index", "labor", "macro", ['employment-cost', 'wages', 'inflation'], ['earth.fred-ces0500000003', 'earth.fred-cpiaucsl']),
@@ -2723,6 +2722,41 @@ NATIONAL_SECTOR_EMPLOYMENT_SPECS = [
 NEWS_AND_TRADING_SOURCES.extend([
     fred_series_source(series,name,"labor","macro",[keyword,"labor-market","payrolls","employment"],["earth.fred-payems","earth.fred-unrate","earth.fred-jtshil"],color="#f0fdf4")
     for series,name,keyword in NATIONAL_SECTOR_EMPLOYMENT_SPECS
+])
+
+CES_WAGE_HOURS_SPECS = [
+    ("CES0500000003","FRED Total Private Average Hourly Earnings","total-private-wages"),
+    ("CES1000000003","FRED Mining and Logging Average Hourly Earnings","mining-logging-wages"),
+    ("CES2000000003","FRED Construction Average Hourly Earnings","construction-wages"),
+    ("CES3000000003","FRED Manufacturing Average Hourly Earnings","manufacturing-wages"),
+    ("CES4142000003","FRED Wholesale Trade Average Hourly Earnings","wholesale-trade-wages"),
+    ("CES4200000003","FRED Retail Trade Average Hourly Earnings","retail-trade-wages"),
+    ("CES4300000003","FRED Transportation and Warehousing Average Hourly Earnings","transportation-warehousing-wages"),
+    ("CES4422000003","FRED Utilities Average Hourly Earnings","utilities-wages"),
+    ("CES5000000003","FRED Information Average Hourly Earnings","information-wages"),
+    ("CES5500000003","FRED Financial Activities Average Hourly Earnings","financial-activities-wages"),
+    ("CES6000000003","FRED Professional and Business Services Average Hourly Earnings","professional-business-services-wages"),
+    ("CES6500000003","FRED Private Education and Health Services Average Hourly Earnings","private-education-health-services-wages"),
+    ("CES7000000003","FRED Leisure and Hospitality Average Hourly Earnings","leisure-hospitality-wages"),
+    ("CES8000000003","FRED Other Services Average Hourly Earnings","other-services-wages"),
+    ("AWHAETP","FRED Total Private Average Weekly Hours","total-private-hours"),
+    ("AWHAEMAL","FRED Mining and Logging Average Weekly Hours","mining-logging-hours"),
+    ("AWHAECON","FRED Construction Average Weekly Hours","construction-hours"),
+    ("AWHAEMAN","FRED Manufacturing Average Weekly Hours","manufacturing-hours"),
+    ("AWHAEWT","FRED Wholesale Trade Average Weekly Hours","wholesale-trade-hours"),
+    ("AWHAERT","FRED Retail Trade Average Weekly Hours","retail-trade-hours"),
+    ("AWHAETAW","FRED Transportation and Warehousing Average Weekly Hours","transportation-warehousing-hours"),
+    ("AWHAEUTIL","FRED Utilities Average Weekly Hours","utilities-hours"),
+    ("AWHAEINFO","FRED Information Average Weekly Hours","information-hours"),
+    ("AWHAEFA","FRED Financial Activities Average Weekly Hours","financial-activities-hours"),
+    ("AWHAEPBS","FRED Professional and Business Services Average Weekly Hours","professional-business-services-hours"),
+    ("AWHAEEHS","FRED Private Education and Health Services Average Weekly Hours","private-education-health-services-hours"),
+    ("AWHAELAH","FRED Leisure and Hospitality Average Weekly Hours","leisure-hospitality-hours"),
+    ("AWHAEOS","FRED Other Services Average Weekly Hours","other-services-hours"),
+]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(series,name,"labor","macro",[keyword,"labor-market","wage-pressure","hours-worked","inflation"],["earth.fred-payems","earth.fred-cpiaucsl","earth.fred-uspriv"],color="#fffbeb")
+    for series,name,keyword in CES_WAGE_HOURS_SPECS
 ])
 
 REGIONAL_DEPTH_NEWS_SOURCES = [

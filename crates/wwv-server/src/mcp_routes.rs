@@ -1321,19 +1321,12 @@ async fn mcp_post(
                         .manifests
                         .iter()
                         .filter(|manifest| {
-                            manifest.id.to_ascii_lowercase().contains(&lower)
+                            (manifest.id.to_ascii_lowercase().contains(&lower)
+                                || manifest.name.to_ascii_lowercase().contains(&lower))
                                 && all.iter().any(|entity| entity.plugin_id == manifest.id)
                         })
                         .map(|manifest| manifest.id.clone())
                         .collect::<Vec<_>>();
-                    if matched.is_empty() {
-                        matched = state
-                            .manifests
-                            .iter()
-                            .filter(|manifest| manifest.id.to_ascii_lowercase().contains(&lower))
-                            .map(|manifest| manifest.id.clone())
-                            .collect();
-                    }
                     if matched.is_empty() {
                         return Ok(text_result(
                             id,
@@ -1372,8 +1365,13 @@ async fn mcp_post(
                     } else {
                         "No active globe session -- camera pan skipped."
                     };
+                    let empty_camera_note = if session_present {
+                        "Camera was panned to the area."
+                    } else {
+                        "No active globe session -- camera pan skipped."
+                    };
                     let summary = if entities.is_empty() {
-                        format!("No {entity_type} entities found near {display} (plugin: {}). The plugin is streaming but returned no data for this region and radius. {camera_note}",matched[0])
+                        format!("No {entity_type} entities found near {display} (plugin: {}). The plugin is streaming but returned no data for this region and radius. {empty_camera_note}",matched[0])
                     } else {
                         format!("Found {} {entity_type} entit{} near {display} (plugin: {}). {camera_note}",entities.len(),if entities.len()==1{"y"}else{"ies"},matched[0])
                     };

@@ -277,6 +277,7 @@ mod tests {
         assert_eq!(entities[0].timestamp.year(), 2026);
         assert_eq!(entities[0].timestamp.month(), 11);
         assert_eq!(entities[0].timestamp.day(), 25);
+    }
 
     #[test]
     fn rss_uses_embedded_datetime_when_item_date_is_missing() {

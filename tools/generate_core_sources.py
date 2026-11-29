@@ -2830,6 +2830,14 @@ NEWS_AND_TRADING_SOURCES.extend([
     for series,name,keyword in JOLTS_OTHER_SEPARATION_RATE_SPECS
 ])
 
+ECI_COMPENSATION_SPECS = [
+    ("ECIWAG","FRED Private Industry Wages and Salaries Employment Cost Index","private-wages-eci"),("ECIBEN","FRED Private Industry Benefits Employment Cost Index","private-benefits-eci"),("ECICONWAG","FRED Construction Wages and Salaries Employment Cost Index","construction-wages-eci"),("ECIMANWAG","FRED Manufacturing Wages and Salaries Employment Cost Index","manufacturing-wages-eci"),("ECIMANBEN","FRED Manufacturing Benefits Employment Cost Index","manufacturing-benefits-eci"),("ECISRVWAG","FRED Service Occupations Wages and Salaries Employment Cost Index","service-wages-eci"),("ECISRVBEN","FRED Service Occupations Benefits Employment Cost Index","service-benefits-eci"),
+]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(series,name,"labor","macro",[keyword,"employment-cost","wage-pressure","inflation"],["earth.fred-eciallciv","earth.fred-ces0500000003","earth.fred-cpiaucsl"],color="#fff7ed")
+    for series,name,keyword in ECI_COMPENSATION_SPECS
+])
+
 REGIONAL_DEPTH_NEWS_SOURCES = [
     rss_news_source("earth.dw-world-news", "DW World News", "Deutsche Welle world headlines geocoded from explicit place mentions for European-perspective geopolitical and macro risk coverage.", "https://rss.dw.com/rdf/rss-en-world", "intelligence", "Berlin media center", 52.520, 13.405, "world-news", "macro-political-risk", ["world-news", "Europe", "geopolitics"], ["earth.bbc-world-news", "earth.gdelt-global-news-events"]),
     rss_news_source("earth.dw-business-news", "DW Business News", "Deutsche Welle business, trade, energy, labor, technology, and market headlines correlated with European macro exposure.", "https://rss.dw.com/rdf/rss-en-bus", "economic", "Berlin financial media center", 52.520, 13.405, "business-news", "multi-asset", ["business", "Europe", "trade", "energy"], ["earth.ecb-press", "earth.google-news-europe-markets"]),

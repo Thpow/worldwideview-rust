@@ -5041,6 +5041,20 @@ async fn change_password(
             "New password is required",
         ));
     };
+    if new_password.len() < 8 {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "PASSWORD_TOO_SHORT",
+            "Password too short",
+        ));
+    }
+    if new_password.len() > 128 {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "PASSWORD_TOO_LONG",
+            "Password too long",
+        ));
+    }
     let existing: Option<String> = sqlx::query_scalar(
         r#"SELECT password FROM account WHERE "userId"=$1 AND "providerId"='credential'"#,
     )
@@ -5069,7 +5083,7 @@ async fn change_password(
             "Invalid password",
         ));
     }
-    let hash = hash_password(new_password).map_err(|err| {
+    let hash = hash_password_unchecked(new_password).map_err(|err| {
         error(
             StatusCode::BAD_REQUEST,
             "INVALID_PASSWORD",
@@ -5115,18 +5129,36 @@ async fn change_password(
                 &err.to_string(),
             )
         })?;
+        let dont_remember = has_dont_remember_cookie(&headers, state.secure_cookies);
         response_headers.append(
             header::SET_COOKIE,
-            HeaderValue::from_str(&session_cookie(&new_token, state.secure_cookies)).map_err(
-                |_| {
-                    error(
-                        StatusCode::INTERNAL_SERVER_ERROR,
-                        "COOKIE_FAILED",
-                        "Cookie failed",
-                    )
-                },
-            )?,
+            HeaderValue::from_str(&session_cookie_with_memory(
+                &new_token,
+                state.secure_cookies,
+                !dont_remember,
+            ))
+            .map_err(|_| {
+                error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "COOKIE_FAILED",
+                    "Cookie failed",
+                )
+            })?,
         );
+        if dont_remember {
+            response_headers.append(
+                header::SET_COOKIE,
+                HeaderValue::from_str(&dont_remember_cookie(state.secure_cookies)).map_err(
+                    |_| {
+                        error(
+                            StatusCode::INTERNAL_SERVER_ERROR,
+                            "COOKIE_FAILED",
+                            "Cookie failed",
+                        )
+                    },
+                )?,
+            );
+        }
         token = Value::String(new_token);
     }
     Ok((response_headers, Json(json!({"token":token,"user":user}))))

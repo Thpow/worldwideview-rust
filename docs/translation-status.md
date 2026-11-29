@@ -388,3 +388,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned main engine-stream lifecycle behavior with upstream reconnect guards, BFCache freeze/restore handling, visibility recovery, and deferred-close protection.
 - Translated the OAuth callback catch-all surface, including POST-to-GET redirection, media-type validation, database-backed state parsing, signed state-cookie enforcement, upstream error redirects, and no-provider behavior.
 - Matched upstream search edge behavior for mouse-hover selection, empty-result Escape handling, zero-coordinate place details, and clearing prior entity selections before place navigation.
+- Matched upstream email sign-in edge behavior for invalid-email errors, unvalidated callback redirects, and timing-safe dummy password hashing on missing credentials.

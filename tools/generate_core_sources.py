@@ -709,6 +709,23 @@ def ieso_rt_intertie_lmp_source():
     )
 
 
+def ieso_variable_generation_forecast_source():
+    return contextualize(
+        manifest(
+            "earth.ieso-variable-generation-forecast", "IESO Ontario Wind Solar Forecast",
+            "Official IESO hourly wind and solar generation forecasts by market participant/embedded organization type and Ontario zone with peak timing, 24-hour energy, ramp risk, forecast key levels, and market-structure analysis for power and gas trading.",
+            "energy", "https://reports-public.ieso.ca/public/VGForecastSummary/PUB_VGForecastSummary.xml", "ieso-variable-generation-forecast", 900000,
+            "#84cc16", 40,
+            headers={"user-agent": "WorldWideView-Rust/0.1", "accept": "application/xml,text/xml,*/*"},
+            homepage="https://reports-public.ieso.ca/public/VGForecastSummary/",
+            license_name="IESO public market data",
+        ),
+        "IESO system operations", 43.653, -79.383, "power-markets", "energy",
+        ["power", "electricity", "wind", "solar", "renewables", "forecast", "ontario", "energy-trading"],
+        ["earth.ieso-generation-fuel-mix", "earth.ieso-ontario-zonal-power-prices", "earth.ieso-realtime-intertie-lmp", "earth.eia-weekly-natural-gas-storage"],
+    )
+
+
 def miso_power_price_source():
     return contextualize(
         manifest(
@@ -1790,6 +1807,7 @@ NEWS_AND_TRADING_SOURCES.append(ieso_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_fuel_mix_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_intertie_flows_source())
 NEWS_AND_TRADING_SOURCES.append(ieso_rt_intertie_lmp_source())
+NEWS_AND_TRADING_SOURCES.append(ieso_variable_generation_forecast_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_power_price_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_fuel_mix_source())
 NEWS_AND_TRADING_SOURCES.append(ercot_supply_demand_source())

@@ -16,7 +16,7 @@ use crate::fred::parse_fred_series;
 use crate::gdelt::parse_gdelt_events;
 use crate::ieso::{
     parse_ieso_fuel_mix, parse_ieso_intertie_flows, parse_ieso_rt_intertie_lmp,
-    parse_ieso_zonal_prices,
+    parse_ieso_variable_generation_forecast, parse_ieso_zonal_prices,
 };
 use crate::isone::{
     parse_isone_dart_lmp, parse_isone_dayahead_demand, parse_isone_dayahead_lmp,
@@ -777,6 +777,17 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             })?;
         return Ok(Arc::new(move |bytes| {
             Ok(parse_ieso_fuel_mix(bytes, &plugin_id, &context, limit))
+        }));
+    }
+
+    if format == "ieso-variable-generation-forecast" {
+        let context = context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+            "ieso-variable-generation-forecast sources require x-wwv-source anchorLatitude and anchorLongitude".to_owned()
+        })?;
+        return Ok(Arc::new(move |bytes| {
+            Ok(parse_ieso_variable_generation_forecast(
+                bytes, &plugin_id, &context, limit,
+            ))
         }));
     }
 

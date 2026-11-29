@@ -1015,6 +1015,278 @@ pub fn parse_deribit_orderbook_depth(
     vec![entity]
 }
 
+fn deribit_expiry_date(instrument: &str) -> Option<NaiveDate> {
+    let token = instrument.split('-').nth(1)?;
+    if token.len() != 7 || token.eq_ignore_ascii_case("PERPETUAL") {
+        return None;
+    }
+    let day = token.get(..2)?.parse::<u32>().ok()?;
+    let month = match token.get(2..5)?.to_ascii_uppercase().as_str() {
+        "JAN" => 1,
+        "FEB" => 2,
+        "MAR" => 3,
+        "APR" => 4,
+        "MAY" => 5,
+        "JUN" => 6,
+        "JUL" => 7,
+        "AUG" => 8,
+        "SEP" => 9,
+        "OCT" => 10,
+        "NOV" => 11,
+        "DEC" => 12,
+        _ => return None,
+    };
+    let year = 2000 + token.get(5..7)?.parse::<i32>().ok()?;
+    NaiveDate::from_ymd_opt(year, month, day)
+}
+
+pub fn parse_deribit_futures_term_structure(
+    payload: &Value,
+    plugin_id: &str,
+    context: &SourceContext,
+    limit: usize,
+) -> Vec<GeoEntity> {
+    if limit == 0 {
+        return vec![];
+    }
+    let Some(rows) = payload.get("result").and_then(Value::as_array) else {
+        return vec![];
+    };
+    let asset = rows
+        .iter()
+        .find_map(|row| row.get("base_currency").and_then(Value::as_str))
+        .unwrap_or(if plugin_id.contains("eth") {
+            "ETH"
+        } else {
+            "BTC"
+        });
+    let perpetual = rows.iter().find(|row| {
+        row.get("instrument_name")
+            .and_then(Value::as_str)
+            .is_some_and(|name| name.ends_with("PERPETUAL"))
+    });
+    let Some(spot_reference) = perpetual
+        .and_then(|row| as_f64(row.get("mark_price")))
+        .filter(|value| *value != 0.0)
+    else {
+        return vec![];
+    };
+    let now_ms = rows
+        .iter()
+        .filter_map(|row| row.get("creation_timestamp").and_then(Value::as_i64))
+        .max()
+        .unwrap_or_else(|| Utc::now().timestamp_millis());
+    let timestamp = chrono::DateTime::from_timestamp_millis(now_ms).unwrap_or_else(Utc::now);
+    let today = timestamp.date_naive();
+    let mut futures = rows
+        .iter()
+        .filter_map(|row| {
+            let instrument = row.get("instrument_name").and_then(Value::as_str)?;
+            let expiry = deribit_expiry_date(instrument)?;
+            let mark = as_f64(row.get("mark_price"))?;
+            let days = (expiry - today).num_days().max(0) as f64;
+            let basis = mark - spot_reference;
+            let basis_pct = basis / spot_reference * 100.0;
+            let annualized_basis_pct = (days > 0.0).then_some(basis_pct * 365.0 / days);
+            Some((
+                instrument.to_owned(),
+                expiry,
+                days,
+                mark,
+                basis,
+                basis_pct,
+                annualized_basis_pct,
+                row.clone(),
+            ))
+        })
+        .collect::<Vec<_>>();
+    futures.sort_by_key(|future| future.1);
+    if futures.is_empty() {
+        return vec![];
+    }
+    let total_open_interest = futures
+        .iter()
+        .filter_map(|future| as_f64(future.7.get("open_interest")))
+        .sum::<f64>();
+    let total_volume_usd = futures
+        .iter()
+        .filter_map(|future| {
+            as_f64(future.7.get("volume_usd")).or_else(|| as_f64(future.7.get("volume_notional")))
+        })
+        .sum::<f64>();
+    let front = futures.first().unwrap();
+    let back = futures.last().unwrap();
+    let slope_pct = back.5 - front.5;
+    let positive = futures.iter().filter(|future| future.5 > 0.0).count();
+    let negative = futures.iter().filter(|future| future.5 < 0.0).count();
+    let state = if positive > 0 && negative > 0 {
+        "mixed-futures-curve"
+    } else if slope_pct >= 1.0 {
+        "steep-contango-curve"
+    } else if slope_pct > 0.0 {
+        "contango-curve"
+    } else if slope_pct <= -1.0 {
+        "steep-backwardation-curve"
+    } else {
+        "backwardation-curve"
+    };
+    let mut entities = Vec::new();
+    let mut aggregate = entity_with_context(
+        format!("deribit-term-structure-{}", asset.to_ascii_lowercase()),
+        plugin_id,
+        context,
+        timestamp,
+        format!("Deribit {asset} Futures Term Structure"),
+    );
+    let mut properties = shared_correlation_properties(context);
+    properties.insert(
+        "newsCategory".into(),
+        json!("crypto-futures-term-structure"),
+    );
+    properties.insert("market".into(), json!("Deribit dated futures"));
+    properties.insert("asset".into(), json!(asset));
+    properties.insert("spotReference".into(), json!(spot_reference));
+    properties.insert("futureCount".into(), json!(futures.len()));
+    properties.insert("frontExpiry".into(), json!(front.1.to_string()));
+    properties.insert("backExpiry".into(), json!(back.1.to_string()));
+    properties.insert("frontBasisPct".into(), json!(front.5));
+    properties.insert("backBasisPct".into(), json!(back.5));
+    properties.insert("curveSlopePct".into(), json!(slope_pct));
+    properties.insert("frontAnnualizedBasisPct".into(), json!(front.6));
+    properties.insert("backAnnualizedBasisPct".into(), json!(back.6));
+    properties.insert("totalOpenInterest".into(), json!(total_open_interest));
+    properties.insert("totalVolumeUsd24h".into(), json!(total_volume_usd));
+    properties.insert("termStructureState".into(), json!(state));
+    properties.insert("keyLevels".into(), json!([
+        {"type":"spot-reference","label":"Perpetual mark reference","value":spot_reference,"unit":"USD"},
+        {"type":"front-future","label":front.0,"value":front.3,"unit":"USD"},
+        {"type":"back-future","label":back.0,"value":back.3,"unit":"USD"}
+    ]));
+    properties.insert("marketStructureAnalysis".into(), json!({
+        "alias":"MSA",
+        "scope":"dated crypto futures curve versus perpetual mark reference",
+        "trendState":state,
+        "supportLevel":front.3,
+        "resistanceLevel":back.3,
+        "curveSlopePct":slope_pct,
+        "frontAnnualizedBasisPct":front.6,
+        "backAnnualizedBasisPct":back.6,
+        "interpretation":"Positive basis/contango means dated futures trade above the perpetual reference and can reflect carry demand or bullish positioning; backwardation means dated futures trade below it and can reflect stress or demand for immediate exposure. The perpetual mark is a reference proxy, not a spot execution guarantee."
+    }));
+    properties.insert(
+        "locationType".into(),
+        json!("crypto-futures-term-structure"),
+    );
+    properties.insert("isEventLocation".into(), json!(false));
+    properties.insert(
+        "correlationKeys".into(),
+        json!([
+            "crypto",
+            "futures",
+            "term-structure",
+            "basis",
+            format!("asset:{}", asset.to_ascii_lowercase())
+        ]),
+    );
+    let asset_slug = deribit_asset_slug(asset);
+    properties.insert(
+        "relatedLayers".into(),
+        json!([
+            format!("earth.deribit-{asset_slug}-perpetual"),
+            format!("earth.deribit-{asset_slug}-options"),
+            format!("earth.deribit-{asset_slug}-orderbook-depth")
+        ]),
+    );
+    aggregate.properties = properties;
+    entities.push(aggregate);
+
+    for (instrument, expiry, days, mark, _basis, basis_pct, annualized_basis_pct, row) in
+        futures.into_iter().take(limit.saturating_sub(1))
+    {
+        let bid = as_f64(row.get("bid_price"));
+        let ask = as_f64(row.get("ask_price"));
+        let spread = bid.zip(ask).map(|(bid, ask)| ask - bid);
+        let open_interest = as_f64(row.get("open_interest"));
+        let volume_usd =
+            as_f64(row.get("volume_usd")).or_else(|| as_f64(row.get("volume_notional")));
+        let future_state = if basis_pct >= 2.0 {
+            "rich-positive-basis"
+        } else if basis_pct <= -2.0 {
+            "deep-negative-basis"
+        } else if basis_pct >= 0.0 {
+            "positive-basis"
+        } else {
+            "negative-basis"
+        };
+        let mut entity = entity_with_context(
+            format!("deribit-future-{}", instrument.to_ascii_lowercase()),
+            plugin_id,
+            context,
+            timestamp,
+            format!("Deribit {instrument} Futures Basis"),
+        );
+        let mut properties = shared_correlation_properties(context);
+        properties.insert(
+            "newsCategory".into(),
+            json!("crypto-futures-term-structure"),
+        );
+        properties.insert("market".into(), json!("Deribit dated futures"));
+        properties.insert("asset".into(), json!(asset));
+        properties.insert("instrumentName".into(), json!(instrument));
+        properties.insert("expiryDate".into(), json!(expiry.to_string()));
+        properties.insert("daysToExpiry".into(), json!(days));
+        properties.insert("markPrice".into(), json!(mark));
+        properties.insert("spotReference".into(), json!(spot_reference));
+        properties.insert("basisPct".into(), json!(basis_pct));
+        properties.insert("annualizedBasisPct".into(), json!(annualized_basis_pct));
+        properties.insert("bidPrice".into(), json!(bid));
+        properties.insert("askPrice".into(), json!(ask));
+        properties.insert("spread".into(), json!(spread));
+        properties.insert("openInterest".into(), json!(open_interest));
+        properties.insert("volumeUsd24h".into(), json!(volume_usd));
+        properties.insert("termStructureState".into(), json!(future_state));
+        properties.insert("keyLevels".into(), json!([
+            {"type":"spot-reference","label":"Perpetual mark reference","value":spot_reference,"unit":"USD"},
+            {"type":"futures-mark","label":"Dated futures mark","value":mark,"unit":"USD"},
+            {"type":"expiry","label":"Expiry date","value":expiry.to_string(),"unit":"date"}
+        ]));
+        properties.insert("marketStructureAnalysis".into(), json!({
+            "alias":"MSA",
+            "scope":"single dated futures basis point",
+            "trendState":future_state,
+            "supportLevel":spot_reference,
+            "resistanceLevel":mark,
+            "basisPct":basis_pct,
+            "annualizedBasisPct":annualized_basis_pct,
+            "openInterest":open_interest,
+            "interpretation":"Annualized basis normalizes carry across expiries. Large positive or negative values can reflect positioning pressure, funding/carry economics, or liquidity dislocation around that expiry."
+        }));
+        properties.insert("locationType".into(), json!("crypto-futures-basis"));
+        properties.insert("isEventLocation".into(), json!(false));
+        properties.insert(
+            "correlationKeys".into(),
+            json!([
+                "crypto",
+                "futures",
+                "term-structure",
+                "basis",
+                format!("asset:{}", asset.to_ascii_lowercase())
+            ]),
+        );
+        properties.insert(
+            "relatedLayers".into(),
+            json!([
+                format!("earth.deribit-{asset_slug}-perpetual"),
+                format!("earth.deribit-{asset_slug}-options"),
+                format!("earth.deribit-{asset_slug}-orderbook-depth")
+            ]),
+        );
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    entities
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -1,8 +1,8 @@
-# FRED JOLTS Quits Rate
+# FRED Total Nonfarm Quits Rate
 
 WorldWideView Rust data-source package for `earth.fred-jtsqur`.
 
-Official FRED JTSQUR series for fred jolts quits rate with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
+Official FRED JTSQUR series for fred total nonfarm quits rate with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.
 
 - Upstream: https://fred.stlouisfed.org/series/JTSQUR
 - Runtime contract: `plugin.json`

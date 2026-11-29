@@ -13,7 +13,7 @@
     "pollInterval": 21600000,
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=JTSQUR"
   },
-  "description": "Official FRED JTSQUR series for fred jolts quits rate with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.",
+  "description": "Official FRED JTSQUR series for fred total nonfarm quits rate with latest observation, momentum, moving averages, rolling support/resistance key levels, MSA-style macro trend metadata, and trading-correlation keys.",
   "format": "declarative",
   "id": "earth.fred-jtsqur",
   "mcpCapabilities": [
@@ -22,7 +22,7 @@
     "news",
     "trading-correlation"
   ],
-  "name": "FRED JOLTS Quits Rate",
+  "name": "FRED Total Nonfarm Quits Rate",
   "rendering": {
     "clusterDistance": 48,
     "clusterEnabled": true,
@@ -43,16 +43,19 @@
     "assetClass": "macro",
     "correlationKeywords": [
       "JOLTS",
-      "quits",
-      "wage-pressure"
+      "quits-rate",
+      "labor-market",
+      "labor-turnover",
+      "employment-demand"
     ],
     "generatedBy": "tools/generate_core_sources.py",
     "homepage": "https://fred.stlouisfed.org/series/JTSQUR",
     "license": "FRED public graph data; series-specific source terms apply",
     "packageVersion": 1,
     "relatedLayers": [
-      "earth.fred-jtshir",
-      "earth.fred-eciallciv"
+      "earth.fred-jtshil",
+      "earth.fred-payems",
+      "earth.fred-unrate"
     ],
     "theme": "labor",
     "updateStrategy": "poll"

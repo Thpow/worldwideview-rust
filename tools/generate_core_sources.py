@@ -2439,10 +2439,7 @@ FRED_SERIES_SPECS = [
     ("HSN1F", "FRED New Single-Family Home Sales", "housing", "macro", ["new-home-sales", "housing", "construction"], ["earth.fred-computsa", "earth.fred-mspus"]),
     ("TOTALSL", "FRED Total Consumer Credit", "consumer-credit", "credit", ["consumer-credit", "household-credit", "credit-risk"], ["earth.fred-revolsl", "earth.fred-consumer"]),
     ("EMRATIO", "FRED US Employment Population Ratio", "labor", "macro", ["employment-population-ratio", "labor", "growth"], ["earth.fred-payems", "earth.fred-unrate"]),
-    ("JTSHIR", "FRED JOLTS Hires Rate", "labor", "macro", ["JOLTS", "hires", "labor-turnover"], ["earth.fred-jtsjol", "earth.fred-payems"]),
-    ("JTSQUR", "FRED JOLTS Quits Rate", "labor", "macro", ["JOLTS", "quits", "wage-pressure"], ["earth.fred-jtshir", "earth.fred-eciallciv"]),
     ("JTSLDL", "FRED JOLTS Layoffs and Discharges", "labor", "macro", ["JOLTS", "layoffs", "labor-market"], ["earth.fred-icsa", "earth.fred-unrate"]),
-    ("JTSJOR", "FRED JOLTS Job Openings Rate", "labor", "macro", ["JOLTS", "job-openings", "labor-demand"], ["earth.fred-jtsjol", "earth.fred-unrate"]),
     ("CPIUFDSL", "FRED US Food CPI", "inflation", "macro", ["food-inflation", "CPI", "consumer-prices"], ["earth.fred-cpiaucsl", "earth.google-news-agriculture-food"]),
     ("CPIENGSL", "FRED US Energy CPI", "inflation", "macro", ["energy-inflation", "CPI", "gasoline"], ["earth.fred-cpiaucsl", "earth.eia-weekly-petroleum-balance"]),
     ("CUSR0000SAH1", "FRED US Shelter CPI", "inflation", "macro", ["shelter-inflation", "housing", "CPI"], ["earth.fred-cpiaucsl", "earth.fred-houst"]),
@@ -2778,6 +2775,18 @@ CES_WEEKLY_EARNINGS_SPECS = [
 NEWS_AND_TRADING_SOURCES.extend([
     fred_series_source(series,name,"labor","macro",[keyword,"labor-market","wage-pressure","consumer-income"],["earth.fred-payems","earth.fred-cpiaucsl","earth.fred-uspriv"],color="#fefce8")
     for series,name,keyword in CES_WEEKLY_EARNINGS_SPECS
+])
+
+JOLTS_RATE_INDUSTRY_SPECS = [
+    ("","Total Nonfarm"),("1000","Total Private"),("2300","Construction"),("3000","Manufacturing"),("3200","Durable Goods Manufacturing"),("4000","Trade Transportation Utilities"),("4400","Retail Trade"),("540099","Professional and Business Services"),("6000","Private Education and Health Services"),("6200","Health Care and Social Assistance"),("7000","Leisure and Hospitality"),("7100","Arts Entertainment and Recreation"),("7200","Accommodation and Food Services"),("9000","Government"),
+]
+JOLTS_RATE_METRIC_SPECS = [
+    ("JOR","Job Openings Rate","job-openings-rate"),("HIR","Hires Rate","hires-rate"),("QUR","Quits Rate","quits-rate"),("TSR","Total Separations Rate","separations-rate"),
+]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source("JTS"+industry+metric,"FRED "+industry_name+" "+metric_name,"labor","macro",["JOLTS",keyword,"labor-market","labor-turnover","employment-demand"],["earth.fred-jtshil","earth.fred-payems","earth.fred-unrate"],color="#f8fafc")
+    for industry,industry_name in JOLTS_RATE_INDUSTRY_SPECS
+    for metric,metric_name,keyword in JOLTS_RATE_METRIC_SPECS
 ])
 
 REGIONAL_DEPTH_NEWS_SOURCES = [

@@ -46,7 +46,12 @@ fn numeric_near_time(
     reference_time: DateTime<Utc>,
 ) -> Option<f64> {
     let target = reference_time - Duration::seconds(seconds_ago);
-    let interval = sample_interval_seconds(rows);
+    let field_rows = rows
+        .iter()
+        .filter(|(_, values)| values.get(field_index).copied().flatten().is_some())
+        .cloned()
+        .collect::<Vec<_>>();
+    let interval = sample_interval_seconds(&field_rows);
     let tolerance = (interval / 2).max(300);
     rows.iter()
         .filter_map(|(timestamp, values)| {
@@ -117,6 +122,10 @@ pub fn parse_ndbc_realtime(
     }
     let timestamp = rows[0].0;
 
+    let wind_observed_at = first_numeric_with_time(&rows, 6).map(|(time, _)| time.to_rfc3339());
+    let wave_observed_at = first_numeric_with_time(&rows, 8).map(|(time, _)| time.to_rfc3339());
+    let pressure_observed_at =
+        first_numeric_with_time(&rows, 12).map(|(time, _)| time.to_rfc3339());
     let wind_ms = first_numeric(&rows, 6);
     let gust_ms = first_numeric(&rows, 7);
     let wave_m = first_numeric(&rows, 8);
@@ -166,6 +175,18 @@ pub fn parse_ndbc_realtime(
     properties.insert("publisher".into(), json!("NOAA National Data Buoy Center"));
     properties.insert("stationId".into(), json!(station_id));
     properties.insert("stationName".into(), json!(context.anchor_label));
+    properties.insert(
+        "windObservedAt".into(),
+        wind_observed_at.map(Value::from).unwrap_or(Value::Null),
+    );
+    properties.insert(
+        "waveObservedAt".into(),
+        wave_observed_at.map(Value::from).unwrap_or(Value::Null),
+    );
+    properties.insert(
+        "pressureObservedAt".into(),
+        pressure_observed_at.map(Value::from).unwrap_or(Value::Null),
+    );
     properties.insert("riskState".into(), json!(risk_state));
     properties.insert(
         "windSpeedMs".into(),

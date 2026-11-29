@@ -60,7 +60,7 @@ fn interval_timestamp(date: &str, hour: u32, interval: u32) -> Option<DateTime<U
     }
     let date = NaiveDate::parse_from_str(date, "%Y-%m-%d").ok()?;
     let hour_start = date.and_hms_opt(hour - 1, 0, 0)?;
-    let naive = hour_start + chrono::Duration::minutes(interval as i64 * 5);
+    let naive = hour_start + chrono::Duration::minutes((interval - 1) as i64 * 5);
     let eastern_standard = FixedOffset::west_opt(5 * 60 * 60)?;
     Some(
         eastern_standard
@@ -360,7 +360,7 @@ fn ieso_interval_timestamp(date: &str, hour: u32, interval: u32) -> Option<DateT
     }
     let naive = date.and_hms_opt(0, 0, 0)?
         + chrono::Duration::hours((hour - 1) as i64)
-        + chrono::Duration::minutes((interval - 1) as i64 * 5);
+        + chrono::Duration::minutes(interval as i64 * 5);
     let eastern_standard = FixedOffset::west_opt(5 * 60 * 60)?;
     Some(
         eastern_standard

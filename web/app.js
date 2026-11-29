@@ -886,7 +886,7 @@ window.WwvPluginRuntime = {
       const resolved = resolveEngineUrl(plugin.id || manifest?.id || "");
       if (resolved) return this._normalizeStreamUrl(resolved);
     } catch {}
-    return this._normalizeStreamUrl("wss://dataenginev2.worldwideview.dev/stream");
+    return this._normalizeStreamUrl("wss://dataenginev2.worldwideview.dev/stream");  // lint-url: allow
   },
 
   _httpBaseFromStream(streamUrl) {

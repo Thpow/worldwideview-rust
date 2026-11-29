@@ -1,0 +1,69 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://hormuz.data-tracking.net/api/ships?zone=strait"
+  },
+  "description": "Live vessels inside the Strait of Hormuz tracking zone with positions, speed, course, destination, flag, ship category, and energy-chokepoint correlations.",
+  "fieldMapping": {
+    "heading": "course",
+    "id": "mmsi",
+    "label": "name",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "properties": {},
+    "speed": "speed",
+    "timestamp": "timestamp"
+  },
+  "format": "declarative",
+  "id": "earth.hormuz-strait-live-traffic",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Strait of Hormuz Live Vessel Traffic",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Strait of Hormuz maritime chokepoint",
+    "anchorLatitude": 26.566,
+    "anchorLongitude": 56.25,
+    "assetClass": "energy-logistics",
+    "correlationKeywords": [
+      "Strait-of-Hormuz",
+      "vessels",
+      "oil-shipping",
+      "maritime-chokepoint"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://hormuz.data-tracking.net/",
+    "license": "Strait of Hormuz Ship Monitor free public JSON API; no key required",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.polymarket-oil-shipping-risk",
+      "earth.keylevels-wti-crude",
+      "earth.hellenic-shipping-news"
+    ],
+    "theme": "maritime-chokepoints",
+    "updateStrategy": "poll"
+  }
+}

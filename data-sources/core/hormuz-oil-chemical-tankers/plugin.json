@@ -1,0 +1,68 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://hormuz.data-tracking.net/api/ships?category=Oil%2FChemical%20Tanker"
+  },
+  "description": "Live oil and chemical tankers around the Strait of Hormuz with positions, course, destination, flag, and refined-products/chemical logistics correlations.",
+  "fieldMapping": {
+    "heading": "course",
+    "id": "mmsi",
+    "label": "name",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "properties": {},
+    "speed": "speed",
+    "timestamp": "timestamp"
+  },
+  "format": "declarative",
+  "id": "earth.hormuz-oil-chemical-tankers",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Hormuz Oil/Chemical Tankers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Strait of Hormuz maritime chokepoint",
+    "anchorLatitude": 26.566,
+    "anchorLongitude": 56.25,
+    "assetClass": "energy-logistics",
+    "correlationKeywords": [
+      "oil-tankers",
+      "chemicals",
+      "Hormuz",
+      "energy-logistics"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://hormuz.data-tracking.net/",
+    "license": "Strait of Hormuz Ship Monitor free public JSON API; no key required",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-wti-crude",
+      "earth.oilprice-energy-news"
+    ],
+    "theme": "maritime-chokepoints",
+    "updateStrategy": "poll"
+  }
+}

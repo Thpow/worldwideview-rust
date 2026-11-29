@@ -3324,6 +3324,57 @@ NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'New York metals market center', 40.706, -74.011,
     ['silver', 'metals', 'commodities', 'prediction-markets'], ['earth.keylevels-etf-slv', 'earth.oilprice-energy-news'],
 ))
+
+def hormuz_ships_source(id_, name, description, query, keywords, related_layers,
+                        color="#f97316"):
+    url = "https://hormuz.data-tracking.net/api/ships" + query
+    return contextualize(
+        manifest(
+            id_, name, description, "maritime", url, "json-mapped", 300000, color, 1000,
+            mapping=mapping("mmsi", "latitude", "longitude", label="name", timestamp="timestamp",
+                            altitude=None, heading="course", speed="speed"),
+            homepage="https://hormuz.data-tracking.net/",
+            license_name="Strait of Hormuz Ship Monitor free public JSON API; no key required",
+        ),
+        "Strait of Hormuz maritime chokepoint", 26.566, 56.250,
+        "maritime-chokepoints", "energy-logistics", keywords, related_layers,
+    )
+
+NEWS_AND_TRADING_SOURCES.append(hormuz_ships_source(
+    'earth.hormuz-strait-live-traffic', 'Strait of Hormuz Live Vessel Traffic',
+    'Live vessels inside the Strait of Hormuz tracking zone with positions, speed, course, destination, flag, ship category, and energy-chokepoint correlations.', '?zone=strait',
+    ['Strait-of-Hormuz', 'vessels', 'oil-shipping', 'maritime-chokepoint'], ['earth.polymarket-oil-shipping-risk', 'earth.keylevels-wti-crude', 'earth.hellenic-shipping-news'], color='#22d3ee',
+))
+NEWS_AND_TRADING_SOURCES.append(hormuz_ships_source(
+    'earth.hormuz-crude-oil-tankers', 'Hormuz Crude Oil Tankers',
+    'Live crude-oil tankers around the Persian Gulf, Gulf of Oman, and Strait of Hormuz with positions, speed, course, destination, flag, and energy-logistics correlations.', '?category=Crude%20Oil%20Tanker',
+    ['crude-oil', 'tankers', 'Hormuz', 'energy-logistics'], ['earth.keylevels-wti-crude', 'earth.kalshi-wti-price-markets', 'earth.oilprice-energy-news'], color='#ef4444',
+))
+NEWS_AND_TRADING_SOURCES.append(hormuz_ships_source(
+    'earth.hormuz-oil-chemical-tankers', 'Hormuz Oil/Chemical Tankers',
+    'Live oil and chemical tankers around the Strait of Hormuz with positions, course, destination, flag, and refined-products/chemical logistics correlations.', '?category=Oil%2FChemical%20Tanker',
+    ['oil-tankers', 'chemicals', 'Hormuz', 'energy-logistics'], ['earth.keylevels-wti-crude', 'earth.oilprice-energy-news'], color='#f97316',
+))
+NEWS_AND_TRADING_SOURCES.append(hormuz_ships_source(
+    'earth.hormuz-oil-products-tankers', 'Hormuz Oil Products Tankers',
+    'Live refined-oil-products tankers around the Strait of Hormuz with positions, course, destination, flag, and fuel-supply correlations.', '?category=Oil%20Products%20Tanker',
+    ['refined-products', 'tankers', 'gasoline', 'Hormuz'], ['earth.keylevels-gasoline', 'earth.kalshi-naturalgas-price-markets', 'earth.oilprice-energy-news'], color='#facc15',
+))
+NEWS_AND_TRADING_SOURCES.append(hormuz_ships_source(
+    'earth.hormuz-bulk-carriers', 'Hormuz Bulk Carriers',
+    'Live dry-bulk carriers around the Strait of Hormuz with positions, course, destination, flag, and commodity-shipping correlations.', '?category=Bulk%20Carrier',
+    ['dry-bulk', 'bulk-carriers', 'commodity-shipping', 'Hormuz'], ['earth.keylevels-copper', 'earth.hellenic-shipping-news'], color='#a16207',
+))
+NEWS_AND_TRADING_SOURCES.append(hormuz_ships_source(
+    'earth.hormuz-container-ships', 'Hormuz Container Ships',
+    'Live container ships around the Strait of Hormuz with positions, course, destination, flag, and supply-chain correlations.', '?category=Container%20Ship',
+    ['containers', 'shipping', 'supply-chain', 'Hormuz'], ['earth.freightwaves-logistics-news', 'earth.splash247-shipping-news'], color='#3b82f6',
+))
+NEWS_AND_TRADING_SOURCES.append(hormuz_ships_source(
+    'earth.hormuz-general-cargo', 'Hormuz General Cargo Ships',
+    'Live general-cargo vessels around the Strait of Hormuz with positions, course, destination, flag, and regional-trade correlations.', '?category=General%20Cargo',
+    ['general-cargo', 'shipping', 'regional-trade', 'Hormuz'], ['earth.gcaptain-maritime-news', 'earth.seatrade-maritime-news'], color='#22c55e',
+))
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

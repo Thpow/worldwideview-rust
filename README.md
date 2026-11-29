@@ -23,7 +23,18 @@ The upstream TypeScript product has a much larger feature surface (auth, marketp
 cargo run -p wwv-server
 ```
 
-Open `http://localhost:8080`. Optional environment variables:
+Open `http://localhost:8080`.
+### High-capacity catalog mode
+
+For the expanded multi-thousand-source catalog, use on-demand operation:
+
+```bash
+./tools/run_high_capacity.sh
+```
+
+This mode starts a small seed set, serves only active/native manifests to the browser, caps the initial websocket replay, applies smaller per-layer entity budgets, and lets additional sources be activated from the catalog search as needed. `WWV_ENABLED_SOURCES` can override the seed set.
+
+Optional environment variables:
 
 - `WWV_BIND` — listen address, default `127.0.0.1:8080`
 - `WWV_ENABLE_LIVE_INGEST` — set to `true` to poll open public feeds

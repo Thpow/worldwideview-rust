@@ -34,8 +34,21 @@ fn layer_fetched_at(state: &AppState, layer_id: &str) -> String {
         .unwrap_or_else(|| wwv_core::format_js_timestamp(&chrono::Utc::now()))
 }
 
+fn stream_layer_entity_cap() -> usize {
+    std::env::var("WWV_STREAM_LAYER_ENTITY_CAP")
+        .ok()
+        .and_then(|raw| raw.parse::<usize>().ok())
+        .unwrap_or(0)
+}
+
 fn data_frame(state: &AppState, layer_id: &str) -> serde_json::Value {
-    let entities = state.store.layer_entities(layer_id);
+    let mut entities = state.store.layer_entities(layer_id);
+    let total_count = entities.len();
+    let cap = stream_layer_entity_cap();
+    let truncated = cap > 0 && total_count > cap;
+    if truncated {
+        entities.truncate(cap);
+    }
     json!({
         "type":"data",
         "pluginId":layer_id,
@@ -43,19 +56,21 @@ fn data_frame(state: &AppState, layer_id: &str) -> serde_json::Value {
             "source":layer_id,
             "fetchedAt":layer_fetched_at(state, layer_id),
             "items":entities,
-            "totalCount":entities.len(),
+            "totalCount":total_count,
+            "itemsTruncated":truncated,
         },
     })
 }
 
 /// Maximum entities bundled into the initial `ready` snapshot, configured by
-/// `WWV_WS_READY_ENTITY_CAP`. At large source-package counts an unbounded dump
+/// `WWV_STREAM_INITIAL_ENTITY_CAP` (or legacy `WWV_WS_READY_ENTITY_CAP`). At large source-package counts an unbounded dump
 /// produces frames too large for clients to parse; per-layer `data`/`snapshot`
 /// broadcasts backfill the remainder after connect. Unset or `0` keeps the
 /// historical unbounded payload.
 fn ready_entity_cap() -> usize {
-    std::env::var("WWV_WS_READY_ENTITY_CAP")
+    std::env::var("WWV_STREAM_INITIAL_ENTITY_CAP")
         .ok()
+        .or_else(|| std::env::var("WWV_WS_READY_ENTITY_CAP").ok())
         .and_then(|raw| raw.parse::<usize>().ok())
         .unwrap_or(0)
 }
@@ -95,12 +110,13 @@ async fn handle_socket(mut socket: WebSocket, state: AppState) {
 
     let mut receiver = state.bus.subscribe();
     let mut subscriptions = HashSet::<String>::new();
+    let mut selective_mode = false;
     loop {
         tokio::select! {
             event = receiver.recv() => {
                 match event {
                     Ok(event) => {
-                        let payload = if subscriptions.is_empty() {
+                        let payload = if !selective_mode {
                             serde_json::to_string(&event).ok()
                         } else {
                             let layer = match &event {
@@ -158,7 +174,14 @@ async fn handle_socket(mut socket: WebSocket, state: AppState) {
                     Some(Ok(Message::Text(text))) => {
                         if let Ok(message) = serde_json::from_str::<serde_json::Value>(&text) {
                             let action = message.get("action").and_then(serde_json::Value::as_str).unwrap_or_default();
+                            if action == "selective" {
+                                selective_mode = true;
+                                continue;
+                            }
                             let plugin_id = message.get("pluginId").and_then(serde_json::Value::as_str).unwrap_or_default().replace('_', "-");
+                            if matches!(action, "subscribe" | "unsubscribe") {
+                                selective_mode = true;
+                            }
                             if !plugin_id.is_empty() && action == "subscribe" {
                                 subscriptions.insert(plugin_id.clone());
                                 let frame = if state.store.has_layer(&plugin_id) {

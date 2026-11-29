@@ -2134,8 +2134,9 @@ pub fn external_source_roots() -> Vec<PathBuf> {
     )
 }
 
-#[derive(Debug, Clone, Default)]
+#[derive(Clone, Default)]
 pub struct ExternalRegistrationReport {
+    pub registrations: Vec<crate::SourceRegistration>,
     pub total_discovered: usize,
     pub active_ids: Vec<String>,
     pub inactive_ids: Vec<String>,
@@ -2145,7 +2146,8 @@ pub struct ExternalRegistrationReport {
 /// Register external source packages with environment-driven activation controls.
 ///
 /// `WWV_DATA_SOURCE_PROFILE` is `core` by default: first-party curated packages
-/// under `data-sources/core`. Use `generated`, `all`, or comma-separated profiles.
+/// under `data-sources/core`. Use `generated`, `all`, `on-demand`, or comma-separated profiles.
+/// `on-demand` registers every package for discovery but activates none unless explicitly enabled.
 /// `WWV_ENABLED_SOURCES` and `WWV_DISABLED_SOURCES` accept comma-separated plugin ids
 /// and override profile inclusion/exclusion.
 pub fn register_external_sources(
@@ -2185,11 +2187,13 @@ pub fn register_external_sources(
                 .as_ref()
                 .is_some_and(|enabled| enabled.iter().any(|enabled_id| enabled_id == &id));
             let active = profile_match || explicit_match;
-            scheduler.register(crate::SourceRegistration {
+            let registration = crate::SourceRegistration {
                 source: external.source,
                 interval: external.interval,
                 enabled: active,
-            });
+            };
+            report.registrations.push(registration.clone());
+            scheduler.register(registration);
             if active {
                 report.active_ids.push(id);
             } else {

@@ -61,6 +61,10 @@ marked **[secret]** — never log or echo them (see
 | `WWV_DATA_SOURCE_PROFILE` | `core` | Source profile selection |
 | `WWV_ENABLED_SOURCES` / `WWV_DISABLED_SOURCES` | — | Source allow/deny lists |
 | `WWV_INGEST_CONCURRENCY` | — | Scheduler parallelism cap |
+| `WWV_STREAM_INITIAL_ENTITY_CAP` / `WWV_STREAM_LAYER_ENTITY_CAP` | unbounded | Websocket bootstrap/per-layer entity caps |
+| `WWV_DEFAULT_LAYER_ENTITY_BUDGET` | `5000` | Browser per-layer rendering budget |
+| `WWV_COMPACT_MANIFEST_CATALOG` | off | Serve active/native manifests only to the browser |
+| `WWV_AUTO_ENABLE_ACTIVE_SOURCES` / `WWV_AUTO_ENABLE_ACTIVE_SOURCE_LIMIT` | auto ≤200 | Browser startup auto-enable controls |
 | `WWV_SOURCE_HTTP_TIMEOUT_MS` | — | Per-request feed timeout |
 | `WWV_AI_NEWS_FEEDS` / `WWV_AI_REFRESH_SECONDS` / `WWV_DISABLE_AI_INTELLIGENCE` | — | AI news layer controls |
 | `WWV_TRADING_MODE` / `WWV_TRADING_AUTONOMY` | — | Execution layer gating |

@@ -331,7 +331,7 @@ pub fn parse_cboe_volatility(
             "resistanceLevel":rolling20_high.map(round2),
             "interpretation":"Cboe volatility indices are options-implied risk regime inputs. Short-term volatility above longer-term volatility indicates backwardation/stress; VVIX and SKEW expose demand for volatility itself and tail-risk protection."
         }));
-        properties.insert("timestampMeaning".into(), json!("Official index close timestamp at 4pm US Eastern on closeDate; values are end-of-day index history, not real-time quotes."));
+        properties.insert("timestampMeaning".into(), json!("Official index close timestamp at the regular 4pm or scheduled early-close 1pm US Eastern on closeDate; values are end-of-day index history, not real-time quotes."));
         properties.insert("locationName".into(), json!("Cboe Chicago options market"));
         properties.insert("locationType".into(), json!("market-infrastructure"));
         properties.insert("isEventLocation".into(), json!(false));

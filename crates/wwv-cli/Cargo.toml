@@ -9,7 +9,13 @@ rust-version.workspace = true
 
 [dependencies]
 clap.workspace = true
+dialoguer = "0.12"
+dirs = "6"
+serde.workspace = true
 serde_json.workspace = true
 tokio.workspace = true
 wwv-core = { path = "../wwv-core" }
 wwv-ingest = { path = "../wwv-ingest" }
+
+[dev-dependencies]
+tempfile = "3"

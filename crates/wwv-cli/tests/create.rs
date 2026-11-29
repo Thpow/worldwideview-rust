@@ -9,7 +9,7 @@ use serde_json::Value;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
-const CLI: &str = env!("CARGO_BIN_EXE_wwv");
+const CLI: &str = env!("CARGO_BIN_EXE_wwv-cli");
 
 fn run_create(cwd: &Path, args: &[&str]) -> (Option<i32>, String, String) {
     let output = Command::new(CLI)

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "news-rss",
+    "method": "GET",
+    "pollInterval": 900000,
+    "url": "https://breakingdefense.com/feed/"
+  },
+  "description": "Breaking Defense coverage of defense technology, Pentagon policy, procurement, weapons production, military modernization, and defense-contractor catalysts.",
+  "format": "declarative",
+  "id": "earth.breakingdefense-defense-news",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Breaking Defense News",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Washington DC Defense Hub",
+    "anchorLatitude": 38.907,
+    "anchorLongitude": -77.037,
+    "assetClass": "defense-geopolitical-risk",
+    "correlationKeywords": [
+      "defense-technology",
+      "Pentagon",
+      "procurement",
+      "weapons-production",
+      "military-modernization",
+      "defense-contractors"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://breakingdefense.com",
+    "license": "public RSS feed; article rights remain with publishers",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.middleeastmonitor-geopolitics",
+      "earth.aviationweek-aerospace-news",
+      "earth.reliefweb-humanitarian-updates"
+    ],
+    "theme": "defense-security",
+    "updateStrategy": "poll"
+  }
+}

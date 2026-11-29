@@ -60,6 +60,25 @@ fn validation_error(messages: Vec<String>) -> (StatusCode, Json<Value>) {
     )
 }
 
+fn js_coerce_number(text: &str) -> Option<f64> {
+    let trimmed = text.trim();
+    if trimmed.is_empty() {
+        return Some(0.0);
+    }
+    if let Some(hex) = trimmed
+        .strip_prefix("0x")
+        .or_else(|| trimmed.strip_prefix("0X"))
+    {
+        return i64::from_str_radix(hex, 16).ok().map(|value| value as f64);
+    }
+    match trimmed {
+        "Infinity" | "+Infinity" => return Some(f64::INFINITY),
+        "-Infinity" => return Some(-f64::INFINITY),
+        _ => {}
+    }
+    trimmed.parse::<f64>().ok().filter(|value| !value.is_nan())
+}
+
 fn js_coerce_string(value: &Value) -> String {
     match value {
         Value::String(text) => text.clone(),
@@ -2101,12 +2120,32 @@ async fn list_better_auth_api_keys(
     ] {
         validate_query_string_field(&raw, key, false)?;
     }
+    let mut numeric_issues = Vec::new();
+    for key in ["limit", "offset"] {
+        if let Some(text) = raw.get(key).and_then(Value::as_str) {
+            match js_coerce_number(text) {
+                None => numeric_issues.push(format!(
+                    "[query.{key}] Invalid input: expected number, received NaN"
+                )),
+                Some(number) if number.fract() != 0.0 => numeric_issues.push(format!(
+                    "[query.{key}] Invalid input: expected int, received number"
+                )),
+                Some(number) if number < 0.0 => numeric_issues.push(format!(
+                    "[query.{key}] Too small: expected number to be >=0"
+                )),
+                _ => {}
+            }
+        }
+    }
     if let Some(direction) = raw.get("sortDirection").and_then(Value::as_str) {
         if direction != "asc" && direction != "desc" {
-            return Err(validation_error(vec![
+            numeric_issues.push(
                 "[query.sortDirection] Invalid option: expected one of \"asc\"|\"desc\"".to_owned(),
-            ]));
+            );
         }
+    }
+    if !numeric_issues.is_empty() {
+        return Err(validation_error(numeric_issues));
     }
     let query: std::collections::HashMap<String, String> = raw
         .iter()
@@ -2140,8 +2179,16 @@ async fn list_better_auth_api_keys(
         rows.reverse();
     }
     let total = rows.len();
-    let offset = query.get("offset").and_then(|v| v.parse::<usize>().ok());
-    let limit = query.get("limit").and_then(|v| v.parse::<usize>().ok());
+    let offset = query
+        .get("offset")
+        .and_then(|v| js_coerce_number(v))
+        .filter(|v| v.is_finite() && *v >= 0.0)
+        .map(|v| v as usize);
+    let limit = query
+        .get("limit")
+        .and_then(|v| js_coerce_number(v))
+        .filter(|v| v.is_finite() && *v >= 0.0)
+        .map(|v| v as usize);
     let offset_value = offset.unwrap_or(0).min(rows.len());
     let rows = rows.split_off(offset_value);
     let rows = if let Some(limit) = limit {

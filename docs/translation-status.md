@@ -421,3 +421,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Matched get-access-token and refresh-token schema validation before authentication plus empty unauthorized responses.
 - Matched api-key update userId coercion and matching-session acceptance semantics.
 - Matched one-time-token verify expired-session cookie ordering.
+- Matched api-key list numeric query coercion and integer validation semantics.

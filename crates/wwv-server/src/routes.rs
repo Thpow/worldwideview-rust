@@ -523,7 +523,14 @@ pub fn resolve_server_edition() -> wwv_core::Edition {
 }
 
 fn allow_unauthenticated_local() -> bool {
+    let loopback_bind = matches!(
+        std::env::var("WWV_BIND").as_deref(),
+        Err(_) | Ok("localhost:8080") | Ok("[::1]:8080")
+    ) || std::env::var("WWV_BIND").is_ok_and(|bind| {
+        bind.starts_with("127.") || bind.starts_with("localhost:") || bind.starts_with("[::1]:")
+    });
     resolve_server_edition() == wwv_core::Edition::Local
+        && loopback_bind
         && std::env::var("WWV_ALLOW_UNAUTHENTICATED_LOCAL")
             .is_ok_and(|value| matches!(value.as_str(), "true" | "1" | "yes"))
 }

@@ -9,9 +9,12 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 export WWV_ENABLE_LIVE_INGEST="${WWV_ENABLE_LIVE_INGEST:-true}"
 if [[ -z "${DATABASE_URL:-}" && -z "${WWV_ALLOW_UNAUTHENTICATED_LOCAL+x}" ]]; then
   # The high-capacity launcher is a local loopback run mode. Without a database
-  # there is no account system to authenticate against, so opt this invocation
-  # into local unauthenticated access rather than stranding the catalog login.
-  export WWV_ALLOW_UNAUTHENTICATED_LOCAL=true
+  # there is no account system to authenticate against, so opt loopback-only
+  # invocations into local unauthenticated access rather than stranding login.
+  case "${WWV_BIND:-127.0.0.1:8080}" in
+    127.*|localhost:*|"[::1]"*) export WWV_ALLOW_UNAUTHENTICATED_LOCAL=true ;;
+    *) export WWV_ALLOW_UNAUTHENTICATED_LOCAL=false ;;
+  esac
 fi
 export WWV_DATA_SOURCE_PROFILE="${WWV_DATA_SOURCE_PROFILE:-on-demand}"
 if [[ -z "${WWV_ENABLED_SOURCES+x}" ]]; then

@@ -372,3 +372,4 @@ Do not make this repository public until these gaps are closed or explicitly acc
 - Aligned reset-password callback query validation, trusted-callback enforcement, and absolute redirect construction with upstream behavior.
 - Aligned disabled change-email/delete-user schema validation ordering and exact composed errors with upstream Better Auth.
 - Aligned send-verification-email and verify-email schema validation plus trusted callback enforcement with upstream Better Auth.
+- Aligned generated Better Auth user, session, account, organization, and verification identifiers to upstream 32-character alphanumeric IDs.

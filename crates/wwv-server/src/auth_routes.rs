@@ -21,11 +21,10 @@ use serde::Deserialize;
 use serde_json::{json, Value};
 use sha2::Sha256;
 use std::collections::HashMap;
-use uuid::Uuid;
 use wwv_persistence::{
     authenticate_password, create_session_with_metadata, create_user_with_password,
-    delete_session_by_token, get_session_user, hash_password, hash_password_unchecked,
-    verify_password,
+    delete_session_by_token, generate_better_auth_id, get_session_user, hash_password,
+    hash_password_unchecked, verify_password,
 };
 
 #[derive(Debug)]
@@ -1125,7 +1124,7 @@ async fn ensure_jwks_key(
         rand::rng().fill_bytes(&mut seed);
         let signing = SigningKey::from_bytes(&seed);
         let verifying = signing.verifying_key();
-        let kid = Uuid::new_v4().to_string();
+        let kid = generate_better_auth_id();
         let x = base64url(&verifying.to_bytes());
         let d = base64url(&seed);
         let public_jwk =
@@ -1498,7 +1497,7 @@ async fn create_better_auth_api_key(
     delete_expired_api_keys(db.pool()).await;
     let plaintext = random_api_key(prefix);
     let hashed = hash_api_key(&plaintext);
-    let id = Uuid::new_v4().to_string();
+    let id = generate_better_auth_id();
     let start = plaintext.chars().take(6).collect::<String>();
     sqlx::query(
         r#"INSERT INTO "apiKey" (id,"userId","configId",name,key,start,prefix,"expiresAt",remaining,"refillAmount","refillInterval","rateLimitEnabled","rateLimitTimeWindow","rateLimitMax",permissions,enabled,"referenceId","requestCount") VALUES ($1,$2,'default',$3,$4,$5,$6,$7,NULL,NULL,NULL,TRUE,86400000,10,NULL,TRUE,$2,0)"#,
@@ -1998,7 +1997,7 @@ async fn generate_one_time_token(
     sqlx::query(
         r#"INSERT INTO verification (id,identifier,value,"expiresAt") VALUES ($1,$2,$3,$4)"#,
     )
-    .bind(Uuid::new_v4().to_string())
+    .bind(generate_better_auth_id())
     .bind(format!("one-time-token:{token}"))
     .bind(&session_token)
     .bind(expires)
@@ -2310,7 +2309,7 @@ async fn create_organization(
             "Organization already exists",
         ));
     }
-    let id = Uuid::new_v4().to_string();
+    let id = generate_better_auth_id();
     let logo = body.get("logo").and_then(Value::as_str).map(str::to_owned);
     let metadata = body
         .get("metadata")
@@ -2331,7 +2330,7 @@ async fn create_organization(
                 &err.to_string(),
             )
         })?;
-    let member_id = Uuid::new_v4().to_string();
+    let member_id = generate_better_auth_id();
     sqlx::query(
         r#"INSERT INTO member (id,"organizationId","userId",role) VALUES ($1,$2,$3,'owner')"#,
     )
@@ -3464,7 +3463,7 @@ async fn invite_member(
             "Invitation limit reached",
         ));
     }
-    let id = Uuid::new_v4().to_string();
+    let id = generate_better_auth_id();
     let role = roles.join(",");
     let expires = Utc::now() + Duration::hours(48);
     sqlx::query(r#"INSERT INTO invitation (id,"organizationId",email,role,status,"expiresAt","inviterId") VALUES ($1,$2,$3,$4,'pending',$5,$6)"#)
@@ -3691,7 +3690,7 @@ async fn accept_invitation(
             "Invitation not found",
         ));
     }
-    let member_id = Uuid::new_v4().to_string();
+    let member_id = generate_better_auth_id();
     let created_at = Utc::now();
     if let Err(err) = sqlx::query(r#"INSERT INTO member (id,"organizationId","userId",role,"createdAt") VALUES ($1,$2,$3,$4,$5)"#)
         .bind(&member_id).bind(&row.1).bind(&user_id).bind(&row.3).bind(created_at)
@@ -4655,7 +4654,7 @@ async fn admin_create_user(
             "You are not allowed to set a non-existent role value",
         ));
     }
-    let user_id = Uuid::new_v4().to_string();
+    let user_id = generate_better_auth_id();
     let role = roles.join(",");
     let mut tx = db.pool().begin().await.map_err(|err| {
         error(
@@ -4691,7 +4690,7 @@ async fn admin_create_user(
             )
         })?;
         sqlx::query(r#"INSERT INTO account (id,"userId","accountId","providerId",password) VALUES ($1,$2,$2,'credential',$3)"#)
-            .bind(Uuid::new_v4().to_string())
+            .bind(generate_better_auth_id())
             .bind(&user_id)
             .bind(hash)
             .execute(&mut *tx)
@@ -5771,7 +5770,7 @@ async fn reset_password(
         .rows_affected();
     if updated == 0 {
         sqlx::query(r#"INSERT INTO account (id,"userId","accountId","providerId",password) VALUES ($1,$2,$2,'credential',$3)"#)
-            .bind(Uuid::new_v4().to_string()).bind(&user_id).bind(&hash).execute(db.pool()).await
+            .bind(generate_better_auth_id()).bind(&user_id).bind(&hash).execute(db.pool()).await
             .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR,"ACCOUNT_CREATE_FAILED",&err.to_string()))?;
     }
     Ok(Json(json!({"status":true})))
@@ -6078,7 +6077,7 @@ async fn admin_set_user_password(
         .rows_affected();
     if updated == 0 {
         sqlx::query(r#"INSERT INTO account (id,"userId","accountId","providerId",password) VALUES ($1,$2,$3,'credential',$4)"#)
-            .bind(Uuid::new_v4().to_string()).bind(user_id).bind(user_id).bind(&hash).execute(db.pool()).await
+            .bind(generate_better_auth_id()).bind(user_id).bind(user_id).bind(&hash).execute(db.pool()).await
             .map_err(|err| error(StatusCode::INTERNAL_SERVER_ERROR, "ACCOUNT_CREATE_FAILED", &err.to_string()))?;
     }
     Ok(Json(json!({"status":true})))
@@ -6331,7 +6330,7 @@ async fn admin_impersonate_user(
         ));
     };
     let token = random_session_token();
-    let session_id = Uuid::new_v4().to_string();
+    let session_id = generate_better_auth_id();
     let expires = Utc::now() + Duration::hours(1);
     sqlx::query(r#"INSERT INTO session (id,"userId",token,"expiresAt","impersonatedBy") VALUES ($1,$2,$3,$4,$5)"#)
         .bind(&session_id).bind(target_id).bind(&token).bind(expires).bind(&actor_id).execute(db.pool()).await

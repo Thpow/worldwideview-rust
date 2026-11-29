@@ -5398,6 +5398,44 @@ for row in [
 ]:
     NEWS_AND_TRADING_SOURCES.append(openfda_enforcement_source(*row))
 
+METRO_HOUSING_METROS = [
+    ("35620","New York Metro",40.713,-74.006),
+    ("31080","Los Angeles Metro",34.052,-118.244),
+    ("16980","Chicago Metro",41.878,-87.630),
+    ("19100","Dallas Metro",32.777,-96.797),
+    ("26420","Houston Metro",29.760,-95.370),
+    ("47900","Washington DC Metro",38.907,-77.037),
+    ("33100","Miami Metro",25.762,-80.192),
+    ("37980","Philadelphia Metro",39.953,-75.165),
+    ("12060","Atlanta Metro",33.749,-84.388),
+    ("38060","Phoenix Metro",33.448,-112.074),
+    ("41860","San Francisco Metro",37.775,-122.419),
+    ("40140","Riverside Metro",33.981,-117.375),
+    ("19820","Detroit Metro",42.331,-83.046),
+    ("42660","Seattle Metro",47.606,-122.332),
+    ("33460","Minneapolis Metro",44.978,-93.265),
+    ("41740","San Diego Metro",32.716,-117.161),
+    ("45300","Tampa Metro",27.951,-82.457),
+    ("19740","Denver Metro",39.739,-104.990),
+    ("12580","Baltimore Metro",39.290,-76.612),
+]
+METRO_HOUSING_METRICS = [
+    ("MEDLISPRI","Median Listing Price","median-listing-price","home-prices","#fb7185",["Realtor","housing","median-listing-price","home-prices"]),
+    ("ACTLISCOU","Active Listing Count","active-listings","housing-inventory","#f97316",["Realtor","housing","active-listings","inventory"]),
+    ("MEDDAYONMAR","Median Days on Market","days-on-market","housing-liquidity","#a78bfa",["Realtor","housing","days-on-market","liquidity"]),
+    ("NEWLISCOU","New Listing Count","new-listings","housing-supply","#38bdf8",["Realtor","housing","new-listings","supply"]),
+    ("PRIREDCOU","Price Reduced Count","price-reductions","housing-seller-pressure","#ef4444",["Realtor","housing","price-reductions","seller-pressure"]),
+    ("PRIINCCOU","Price Increased Count","price-increases","housing-demand","#22c55e",["Realtor","housing","price-increases","demand"]),
+    ("PENLISCOU","Pending Listing Count","pending-listings","housing-demand","#14b8a6",["Realtor","housing","pending-listings","demand"]),
+    ("MEDLISPRIPERSQUFEE","Median Listing Price per Square Foot","price-per-square-foot","housing-valuation","#e879f9",["Realtor","housing","price-per-square-foot","valuation"]),
+]
+METRO_HOUSING_RELATED=["earth.fred-csushpinsa","earth.fred-mortgage30us","earth.fred-houst"]
+NEWS_AND_TRADING_SOURCES.extend([
+    fred_series_source(metric+code,f"FRED {metro} {metric_name}",theme,asset,keywords+[metro,"metro-housing","real-estate"],METRO_HOUSING_RELATED,anchor_label=metro,latitude=latitude,longitude=longitude,color=color)
+    for code,metro,latitude,longitude in METRO_HOUSING_METROS
+    for metric,metric_name,theme,asset,color,keywords in METRO_HOUSING_METRICS
+])
+
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

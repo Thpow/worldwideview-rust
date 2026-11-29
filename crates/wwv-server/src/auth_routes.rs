@@ -487,7 +487,7 @@ fn configured_trusted_origins() -> Vec<String> {
     origins
 }
 
-fn trusted_origin(headers: &HeaderMap, origin: &str) -> bool {
+pub(crate) fn trusted_origin(headers: &HeaderMap, origin: &str) -> bool {
     let edition = resolve_server_edition();
     if edition == wwv_core::Edition::Local {
         return true;
@@ -8226,7 +8226,13 @@ pub fn auth_router() -> Router<AppState> {
 
 #[cfg(test)]
 mod tests {
-    use super::{matches_origin_pattern, session_cookie, verify_cookie_value, wildcard_match};
+    use super::{
+        matches_origin_pattern, session_cookie, trusted_origin, verify_cookie_value, wildcard_match,
+    };
+    use axum::http::{header, HeaderMap, HeaderValue};
+    use std::sync::Mutex;
+
+    static ENV_LOCK: Mutex<()> = Mutex::new(());
 
     #[test]
     fn secure_session_cookie_uses_better_auth_prefix() {
@@ -8280,5 +8286,49 @@ mod tests {
             "custom://host/path",
             "https://host"
         ));
+    }
+
+    #[test]
+    fn trusted_origin_follows_edition_and_configured_origins() {
+        let _lock = ENV_LOCK.lock().expect("env lock");
+        let saved: Vec<(&'static str, Option<String>)> = [
+            "WWV_EDITION",
+            "NEXT_PUBLIC_WWV_EDITION",
+            "BETTER_AUTH_TRUSTED_ORIGINS",
+        ]
+        .into_iter()
+        .map(|key| (key, std::env::var(key).ok()))
+        .collect();
+        let restore = |saved: &[(&'static str, Option<String>)]| {
+            for (key, value) in saved {
+                match value {
+                    Some(value) => std::env::set_var(key, value),
+                    None => std::env::remove_var(key),
+                }
+            }
+        };
+
+        std::env::remove_var("NEXT_PUBLIC_WWV_EDITION");
+
+        // Local edition trusts every origin (developer machines).
+        std::env::set_var("WWV_EDITION", "local");
+        let headers = HeaderMap::new();
+        assert!(trusted_origin(&headers, "https://evil.example"));
+
+        // Other editions only trust configured origins.
+        std::env::set_var("WWV_EDITION", "cloud");
+        std::env::set_var("BETTER_AUTH_TRUSTED_ORIGINS", "https://app.example.com");
+        assert!(trusted_origin(&headers, "https://app.example.com"));
+        assert!(!trusted_origin(&headers, "https://evil.example"));
+        assert!(!trusted_origin(&headers, "https://app.example.com.evil"));
+
+        // An origin matching the request Host header is trusted even when not
+        // configured, so the server's own frontend can open WebSockets.
+        let mut hosted = HeaderMap::new();
+        hosted.insert(header::HOST, HeaderValue::from_static("wwv.example.com"));
+        assert!(trusted_origin(&hosted, "https://wwv.example.com"));
+        assert!(!trusted_origin(&hosted, "https://wwv.example.com:4443"));
+
+        restore(&saved);
     }
 }

@@ -2,7 +2,7 @@ use crate::marketplace_routes::{marketplace_cors, marketplace_plugin_ticket};
 use crate::rate_limit::{enforce_rate_limit, key_verify_limiter};
 use crate::resolve_server_edition;
 use crate::state::AppState;
-use aes_gcm::{aead::Aead, Aes256Gcm, KeyInit, Nonce};
+use aes_gcm::{aead::Aead, Aes256Gcm, KeyInit};
 use axum::extract::{Request, State};
 use axum::http::{header, HeaderMap, HeaderValue, StatusCode};
 use axum::middleware::Next;
@@ -1476,7 +1476,7 @@ fn encrypt_jwk_private(plaintext: &str) -> Result<String, String> {
     pbkdf2::pbkdf2_hmac::<sha2::Sha256>(master.as_bytes(), &salt, 100_000, &mut key);
     let cipher = Aes256Gcm::new_from_slice(&key).map_err(|_| "invalid encryption key")?;
     let ciphertext = cipher
-        .encrypt(Nonce::from_slice(&nonce_bytes), plaintext.as_bytes())
+        .encrypt(&nonce_bytes.into(), plaintext.as_bytes())
         .map_err(|_| "encryption failed")?;
     Ok(json!({
         "salt":base64url(&salt),
@@ -1498,13 +1498,15 @@ fn decrypt_jwk_private(stored: &str) -> Result<String, String> {
                 .unwrap_or_default(),
         )
         .map_err(|_| "invalid salt")?;
-    let nonce_bytes = URL_SAFE_NO_PAD
+    let nonce_bytes: [u8; 12] = URL_SAFE_NO_PAD
         .decode(
             envelope
                 .get("nonce")
                 .and_then(Value::as_str)
                 .unwrap_or_default(),
         )
+        .map_err(|_| "invalid nonce")?
+        .try_into()
         .map_err(|_| "invalid nonce")?;
     let ciphertext = URL_SAFE_NO_PAD
         .decode(
@@ -1519,9 +1521,7 @@ fn decrypt_jwk_private(stored: &str) -> Result<String, String> {
         let mut key = [0u8; 32];
         pbkdf2::pbkdf2_hmac::<sha2::Sha256>(master.as_bytes(), &salt, 100_000, &mut key);
         if let Ok(cipher) = Aes256Gcm::new_from_slice(&key) {
-            if let Ok(decrypted) =
-                cipher.decrypt(Nonce::from_slice(&nonce_bytes), ciphertext.as_ref())
-            {
+            if let Ok(decrypted) = cipher.decrypt(&nonce_bytes.into(), ciphertext.as_ref()) {
                 plaintext = Some(decrypted);
                 break;
             }

@@ -6,7 +6,7 @@ use crate::rate_limit::{
 };
 use crate::state::AppState;
 use aes_gcm::aead::Aead;
-use aes_gcm::{Aes256Gcm, KeyInit, Nonce};
+use aes_gcm::{Aes256Gcm, KeyInit};
 use axum::extract::Request;
 use axum::extract::{Query, State};
 use axum::http::HeaderValue;
@@ -343,7 +343,7 @@ pub(crate) fn encrypt_credential(
     pbkdf2::pbkdf2_hmac::<Sha256>(master.as_bytes(), &salt, 100_000, &mut key);
     let cipher = Aes256Gcm::new_from_slice(&key).map_err(|_| "invalid encryption key")?;
     let encrypted = cipher
-        .encrypt(Nonce::from_slice(&nonce_bytes), plain_text.as_bytes())
+        .encrypt(&nonce_bytes.into(), plain_text.as_bytes())
         .map_err(|_| "credential encryption failed")?;
     if encrypted.len() < 16 {
         return Err("credential encryption failed".into());
@@ -365,7 +365,11 @@ pub(crate) fn decrypt_credential(
     let master = std::env::var("ENCRYPTION_MASTER_KEY")
         .map_err(|_| "ENCRYPTION_MASTER_KEY env var is required".to_owned())?;
     let salt = BASE64.decode(salt_b64).map_err(|_| "invalid salt")?;
-    let nonce = BASE64.decode(nonce_b64).map_err(|_| "invalid nonce")?;
+    let nonce: [u8; 12] = BASE64
+        .decode(nonce_b64)
+        .map_err(|_| "invalid nonce")?
+        .try_into()
+        .map_err(|_| "invalid nonce")?;
     let (ciphertext_b64, tag_b64) = ciphertext_payload
         .split_once('.')
         .ok_or_else(|| "Invalid ciphertext payload".to_owned())?;
@@ -377,7 +381,7 @@ pub(crate) fn decrypt_credential(
     pbkdf2::pbkdf2_hmac::<Sha256>(master.as_bytes(), &salt, 100_000, &mut key);
     let cipher = Aes256Gcm::new_from_slice(&key).map_err(|_| "invalid encryption key")?;
     let plain = cipher
-        .decrypt(Nonce::from_slice(&nonce), encrypted.as_ref())
+        .decrypt(&nonce.into(), encrypted.as_ref())
         .map_err(|_| "credential decryption failed")?;
     String::from_utf8(plain).map_err(|_| "credential is not utf-8".into())
 }

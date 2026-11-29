@@ -2725,7 +2725,7 @@ NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'earth.kalshi-ethereum-markets', 'Kalshi Ethereum Prediction Markets',
     'Live regulated Ethereum price-outcome markets with probability key levels, spreads, turnover, and crypto correlations.', 'KXETH',
     'New York digital-asset market center', 40.706, -74.011,
-    ['Ethereum', 'crypto', 'price-outcomes', 'prediction-markets'], ['earth.keylevels-ethereum', 'earth.options-ethereum-etha', 'earth.polymarket-crypto-etf-flow-markets'],
+    ['Ethereum', 'crypto', 'price-outcomes', 'prediction-markets'], ['earth.keylevels-ethereum-etha', 'earth.options-ethereum-etha', 'earth.polymarket-crypto-etf-flow-markets'],
 ))
 NEWS_AND_TRADING_SOURCES.append(kalshi_source(
     'earth.kalshi-us-housing-inventory', 'Kalshi US Housing Inventory Markets',

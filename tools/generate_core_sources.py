@@ -2151,6 +2151,21 @@ SEC_COMPANY_FILINGS_SPECS = [
 NEWS_AND_TRADING_SOURCES.extend(sec_company_filings_source(*spec) for spec in SEC_COMPANY_FILINGS_SPECS)
 
 
+NEWS_AND_TRADING_SOURCES.append(contextualize(
+    manifest(
+        "earth.cboe-volatility-term-structure", "Cboe Volatility Term Structure",
+        "Official Cboe end-of-day volatility-index intelligence across VIX, VIX9D, VIX3M, VVIX, VXN, VXD, and SKEW with term-structure state, volatility regimes, momentum, moving averages, rolling support/resistance key levels, MSA, and options-trading correlations.",
+        "economic", "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+        "cboe-volatility-term-structure", 21600000, "#f97316", 20,
+        homepage="https://www.cboe.com/tradable_products/vix/vix_historical_data",
+        license_name="Cboe public index history; index values subject to Cboe terms",
+        cluster_enabled=True,
+    ),
+    "Cboe Chicago options market", 41.876, -87.632, "options-volatility", "equity-options",
+    ["Cboe", "VIX", "VVIX", "SKEW", "volatility", "options", "term-structure"],
+    ["earth.keylevels-vix", "earth.options-sp500-spy", "earth.options-nasdaq-qqq", "earth.cftc-vix-positioning"],
+))
+
 SOURCES.extend(NEWS_AND_TRADING_SOURCES)
 
 

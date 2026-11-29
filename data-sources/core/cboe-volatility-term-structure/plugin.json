@@ -1,0 +1,63 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "cboe-volatility-term-structure",
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+  },
+  "description": "Official Cboe end-of-day volatility-index intelligence across VIX, VIX9D, VIX3M, VVIX, VXN, VXD, and SKEW with term-structure state, volatility regimes, momentum, moving averages, rolling support/resistance key levels, MSA, and options-trading correlations.",
+  "format": "declarative",
+  "id": "earth.cboe-volatility-term-structure",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Cboe Volatility Term Structure",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 20
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Cboe Chicago options market",
+    "anchorLatitude": 41.876,
+    "anchorLongitude": -87.632,
+    "assetClass": "equity-options",
+    "correlationKeywords": [
+      "Cboe",
+      "VIX",
+      "VVIX",
+      "SKEW",
+      "volatility",
+      "options",
+      "term-structure"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.cboe.com/tradable_products/vix/vix_historical_data",
+    "license": "Cboe public index history; index values subject to Cboe terms",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.keylevels-vix",
+      "earth.options-sp500-spy",
+      "earth.options-nasdaq-qqq",
+      "earth.cftc-vix-positioning"
+    ],
+    "theme": "options-volatility",
+    "updateStrategy": "poll"
+  }
+}

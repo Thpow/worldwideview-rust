@@ -4,6 +4,7 @@ mod bitget;
 mod bitstamp;
 mod caiso;
 pub mod cboe;
+mod cboe_volatility;
 mod cftc;
 mod coinbase;
 mod coingecko;

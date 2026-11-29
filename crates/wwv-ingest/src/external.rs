@@ -6,6 +6,7 @@ use crate::caiso::{
     parse_caiso_fuel_mix, parse_caiso_lmp, parse_caiso_net_demand, parse_caiso_ra_capacity,
 };
 use crate::cboe::parse_cboe_daily_options_statistics;
+use crate::cboe_volatility::parse_cboe_volatility;
 use crate::cftc::{parse_cftc_cot, parse_cftc_socrata};
 use crate::coinbase::parse_coinbase_spot_liquidity;
 use crate::coingecko::parse_coingecko_derivatives_positioning;
@@ -1304,6 +1305,18 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
             Ok(parse_sec_fails_to_deliver(
                 bytes, &plugin_id, &context, limit,
             ))
+        }));
+    }
+
+    if format == "cboe-volatility-term-structure" {
+        let context = context_from_metadata(manifest.source_metadata.as_ref()).ok_or_else(|| {
+            "cboe-volatility-term-structure sources require x-wwv-source anchorLatitude and anchorLongitude"
+                .to_owned()
+        })?;
+        return Ok(Arc::new(move |bytes| {
+            let payload: Value = serde_json::from_slice(bytes)
+                .map_err(|error| IngestError::Malformed(error.to_string()))?;
+            Ok(parse_cboe_volatility(&payload, &plugin_id, &context))
         }));
     }
 

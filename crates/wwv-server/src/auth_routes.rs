@@ -116,6 +116,17 @@ fn required_string_field(
     }
 }
 
+fn json_body_object(
+    body: &Value,
+) -> Result<&serde_json::Map<String, Value>, (StatusCode, Json<Value>)> {
+    body.as_object().ok_or_else(|| {
+        validation_error(vec![format!(
+            "[body] Invalid input: expected object, received {}",
+            zod_type(body)
+        )])
+    })
+}
+
 fn parse_email_credentials(
     body: &Value,
     sign_up: bool,
@@ -5178,20 +5189,16 @@ async fn change_password(
         ));
     };
     let db = database(&state)?;
-    let Some(current_password) = body.get("currentPassword").and_then(Value::as_str) else {
-        return Err(error(
-            StatusCode::BAD_REQUEST,
-            "INVALID_PASSWORD",
-            "Current password is required",
-        ));
-    };
-    let Some(new_password) = body.get("newPassword").and_then(Value::as_str) else {
-        return Err(error(
-            StatusCode::BAD_REQUEST,
-            "INVALID_PASSWORD",
-            "New password is required",
-        ));
-    };
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    let new_password_value = required_string_field(object, "newPassword", &mut issues);
+    let current_password_value = required_string_field(object, "currentPassword", &mut issues);
+    optional_bool(object, "revokeOtherSessions", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
+    let new_password = new_password_value.as_deref().unwrap_or_default();
+    let current_password = current_password_value.as_deref().unwrap_or_default();
     if new_password.len() < 8 {
         return Err(error(
             StatusCode::BAD_REQUEST,
@@ -5558,9 +5565,15 @@ async fn reset_password(
     axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    let token = body
-        .get("token")
-        .and_then(Value::as_str)
+    let object = json_body_object(&body)?;
+    let mut issues = Vec::new();
+    let new_password_value = required_string_field(object, "newPassword", &mut issues);
+    let body_token = optional_string(object, "token", &mut issues);
+    if !issues.is_empty() {
+        return Err(validation_error(issues));
+    }
+    let token = body_token
+        .as_deref()
         .or_else(|| query.get("token").map(String::as_str))
         .unwrap_or_default();
     if token.is_empty() {
@@ -5570,13 +5583,7 @@ async fn reset_password(
             "Invalid token",
         ));
     }
-    let Some(new_password) = body.get("newPassword").and_then(Value::as_str) else {
-        return Err(error(
-            StatusCode::BAD_REQUEST,
-            "INVALID_PASSWORD",
-            "New password is required",
-        ));
-    };
+    let new_password = new_password_value.as_deref().unwrap_or_default();
     if new_password.len() < 8 {
         return Err(error(
             StatusCode::BAD_REQUEST,

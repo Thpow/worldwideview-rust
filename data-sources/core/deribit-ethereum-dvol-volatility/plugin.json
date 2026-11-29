@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "deribit-volatility-index",
+    "method": "GET",
+    "pollInterval": 60000,
+    "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=ETH&start_timestamp={now-unix-ms-minus48h}&end_timestamp={now-unix-ms}&resolution=1D"
+  },
+  "description": "Deribit Ethereum DVOL implied-volatility index with daily range, close momentum, volatility compression/expansion state, key levels, MSA, and crypto/options correlations.",
+  "format": "declarative",
+  "id": "earth.deribit-ethereum-dvol-volatility",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Deribit Ethereum DVOL Volatility",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 30
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Dubai crypto derivatives market",
+    "anchorLatitude": 25.204,
+    "anchorLongitude": 55.271,
+    "assetClass": "crypto",
+    "correlationKeywords": [
+      "Ethereum",
+      "DVOL",
+      "implied-volatility",
+      "crypto-options"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.deribit.com",
+    "license": "public exchange/market data API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.deribit-ethereum-options",
+      "earth.deribit-ethereum-perpetual"
+    ],
+    "theme": "eth",
+    "updateStrategy": "poll"
+  }
+}

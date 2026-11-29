@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "deribit-orderbook-depth",
+    "method": "GET",
+    "pollInterval": 10000,
+    "url": "https://www.deribit.com/api/v2/public/get_order_book?instrument_name=BTC-PERPETUAL&depth=10"
+  },
+  "description": "Live Deribit BTC perpetual top-ten order-book depth, bid/ask imbalance, spread, mark/index relation, open interest, key levels, and short-horizon microstructure metadata.",
+  "format": "declarative",
+  "id": "earth.deribit-bitcoin-orderbook-depth",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "news",
+    "trading-correlation"
+  ],
+  "name": "Deribit Bitcoin Perpetual Order Book",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 30
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "anchorLabel": "Dubai crypto derivatives market",
+    "anchorLatitude": 25.204,
+    "anchorLongitude": 55.271,
+    "assetClass": "crypto",
+    "correlationKeywords": [
+      "Bitcoin",
+      "order-book",
+      "liquidity",
+      "market-microstructure"
+    ],
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.deribit.com",
+    "license": "public exchange/market data API response",
+    "packageVersion": 1,
+    "relatedLayers": [
+      "earth.deribit-bitcoin-perpetual",
+      "earth.coinbase-bitcoin-orderbook",
+      "earth.kraken-bitcoin-orderbook"
+    ],
+    "theme": "btc",
+    "updateStrategy": "poll"
+  }
+}

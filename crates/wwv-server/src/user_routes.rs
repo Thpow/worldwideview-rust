@@ -117,7 +117,7 @@ async fn create_key(
     Ok((
         StatusCode::CREATED,
         Json(
-            json!({"key": {"id": id, "name": name, "createdAt": chrono::Utc::now(), "fullToken": generated.full_token}}),
+            json!({"key": {"id": id, "name": name, "createdAt": wwv_core::format_js_timestamp(&chrono::Utc::now()), "fullToken": generated.full_token}}),
         ),
     ))
 }

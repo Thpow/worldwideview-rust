@@ -89,6 +89,7 @@ pub struct GeoEntity {
     pub speed: Option<f64>,
     #[serde(
         default = "default_entity_timestamp",
+        serialize_with = "crate::serde_millis::datetime::serialize",
         deserialize_with = "deserialize_entity_timestamp"
     )]
     pub timestamp: DateTime<Utc>,
@@ -147,6 +148,16 @@ mod tests {
         assert_eq!(json["pluginId"], "plugin");
         assert!(json.get("layerId").is_none());
         assert!(json.get("position").is_none());
+    }
+
+    #[test]
+    fn entity_serializes_javascript_millisecond_timestamps() {
+        let timestamp = DateTime::parse_from_rfc3339("2026-01-15T12:00:00.123456Z")
+            .unwrap()
+            .with_timezone(&Utc);
+        let entity = GeoEntity::new("id", "plugin", 1.0, 2.0, timestamp);
+        let json = serde_json::to_value(entity).unwrap();
+        assert_eq!(json["timestamp"], "2026-01-15T12:00:00.123Z");
     }
 
     #[test]

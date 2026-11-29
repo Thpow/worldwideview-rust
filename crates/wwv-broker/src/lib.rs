@@ -170,7 +170,9 @@ pub struct BrokerOrderRecord {
     pub request: serde_json::Value,
     pub response: serde_json::Value,
     pub error: Option<String>,
+    #[serde(with = "wwv_core::serde_millis::datetime")]
     pub created_at: DateTime<Utc>,
+    #[serde(with = "wwv_core::serde_millis::datetime")]
     pub updated_at: DateTime<Utc>,
 }
 
@@ -183,6 +185,7 @@ pub struct BrokerAuditEvent {
     pub signal_id: Option<String>,
     pub order_id: Option<String>,
     pub details: serde_json::Value,
+    #[serde(with = "wwv_core::serde_millis::datetime")]
     pub created_at: DateTime<Utc>,
 }
 
@@ -199,6 +202,7 @@ pub struct BrokerExecutionState {
     pub orders: Vec<BrokerOrderRecord>,
     pub audit: Vec<BrokerAuditEvent>,
     pub last_error: Option<String>,
+    #[serde(with = "wwv_core::serde_millis::option_datetime")]
     pub updated_at: Option<DateTime<Utc>>,
 }
 
@@ -653,6 +657,7 @@ pub struct OAuthBegin {
     pub authorization_url: String,
     pub state: String,
     pub redirect_uri: String,
+    #[serde(with = "wwv_core::serde_millis::datetime")]
     pub expires_at: DateTime<Utc>,
 }
 

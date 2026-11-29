@@ -1164,8 +1164,8 @@ async fn status(State(state): State<AppState>, headers: HeaderMap) -> Json<Value
         "encryptionMasterKeyConfigured": std::env::var("ENCRYPTION_MASTER_KEY").is_ok(),
     });
     if let Some((created, updated)) = credential {
-        response["connectedAt"] = created.to_rfc3339().into();
-        response["lastUpdated"] = updated.to_rfc3339().into();
+        response["connectedAt"] = wwv_core::format_js_timestamp(&created).into();
+        response["lastUpdated"] = wwv_core::format_js_timestamp(&updated).into();
     }
     Json(response)
 }

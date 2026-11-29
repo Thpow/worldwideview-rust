@@ -33,6 +33,7 @@ Open `http://localhost:8080`. Optional environment variables:
 - `WWV_DATA_SOURCE_DIRS` — source-package roots separated by the platform path-list separator (`:` on Unix, `;` on Windows), default `data-sources`
 - `WWV_DATA_SOURCE_PROFILE` — active package profile, default `core`; use `all`, `generated`, or comma-separated profiles
 - `WWV_ENABLED_SOURCES` / `WWV_DISABLED_SOURCES` — comma-separated plugin-id overrides
+- `WWV_WS_READY_ENTITY_CAP` — optional cap on entities in the initial WebSocket `ready` payload; per-layer stream frames backfill the remainder. Unset or `0` sends everything
 
 The extensible 1000+ source-package architecture is documented in [`docs/data-source-ecosystem.md`](docs/data-source-ecosystem.md).
 
